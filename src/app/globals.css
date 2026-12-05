@@ -3472,6 +3472,183 @@ body:has(#profile) main .font-botanical { font-size: max(1em, 0.9rem); }
 [data-ground='lavender'] ol[aria-label='Growth stages'] .evo-path-lit { border-top: 4px solid var(--card-violet-500); }
 
 /*
+ * WHAT'S NEXT, EXPLORER? (ui/whats-next)
+ *
+ * Flat fills only: lavender surface, saturated card-violet header, a hard pixel bevel. Two
+ * one-shot motions, both `steps()`, both listed in the reduced-motion block at the end of this
+ * section: the tiles step in one after another (600ms in all), and the primary tile hops once.
+ * The base style of every element is its END STATE, so removing the animation lands on the
+ * finished panel. Opacity and transform only.
+ */
+@keyframes wn-tile-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes wn-hop {
+  0% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.wn-panel {
+  margin-top: 1.25rem;
+  overflow: hidden;
+  text-align: left;
+  background: var(--card-violet-50);
+  border: 2px solid var(--card-violet-300);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 0 var(--card-violet-700);
+  color: #38204f;
+}
+.wn-head {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--card-violet-500);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.wn-intro {
+  margin: 0;
+  padding: 0.5rem 0.75rem 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.wn-loop {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem 0;
+  list-style: none;
+}
+.wn-step {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.25rem 0.25rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #fff;
+  border: 2px solid var(--card-violet-200);
+  border-radius: 6px;
+  color: #5f2f94;
+}
+.wn-step[data-state='done'] {
+  background: var(--card-leaf-200);
+  border-color: var(--card-leaf-500);
+  color: #38204f;
+}
+.wn-step[data-state='now'] {
+  background: var(--card-violet-500);
+  border-color: var(--card-violet-700);
+  color: #fff;
+}
+.wn-tiles {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.75rem;
+  list-style: none;
+}
+.wn-tile {
+  background: #fff;
+  border: 2px solid var(--card-violet-200);
+  border-radius: 8px;
+  box-shadow: 0 2px 0 0 var(--card-violet-300);
+  animation: wn-tile-in 200ms steps(3) both;
+}
+.wn-tile:nth-child(2) {
+  animation-delay: 150ms;
+}
+.wn-tile:nth-child(3) {
+  animation-delay: 300ms;
+}
+.wn-tile[data-primary='true'] {
+  border-color: var(--card-violet-500);
+  box-shadow: 0 2px 0 0 var(--card-violet-700);
+}
+.wn-tile[data-primary='true'] .wn-art {
+  animation: wn-hop 300ms steps(3) 400ms 1 both;
+}
+.wn-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.625rem;
+  color: inherit;
+  text-decoration: none;
+}
+.wn-link:hover,
+.wn-link:focus-visible {
+  background: var(--card-violet-50);
+}
+.wn-art {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--card-leaf-100);
+  border: 2px solid var(--card-leaf-500);
+  border-radius: 6px;
+}
+.wn-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: #38204f;
+}
+.wn-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.125rem;
+}
+.wn-title {
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.wn-detail {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: #5f2f94;
+  overflow-wrap: anywhere;
+}
+.wn-note {
+  margin: 0;
+  padding: 0 0.75rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: #5f2f94;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wn-tile,
+  .wn-tile[data-primary='true'] .wn-art {
+    animation: none !important;
+    opacity: 1;
+    transform: none !important;
+  }
+}
+
+/*
  * ─────────────────────────────────────────────────────────────────────────────
  * EARNED MOMENTS AND CAMERA FEEDBACK (ui/earned-moments-ui)
  *

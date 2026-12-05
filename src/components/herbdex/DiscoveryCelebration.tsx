@@ -20,6 +20,7 @@ import { FIELD_FRAMES } from '@/lib/field-frames';
 import { consumeJustUnlocked } from '@/lib/unlocked-field-cards';
 import { levelUpId } from '@/lib/earned-moments';
 import { markAnnounced } from '@/lib/earned-moments-store';
+import { WhatsNextPanel } from '../ui/WhatsNextPanel';
 
 /**
  * The discovery celebration: reveal, reward, progress.
@@ -715,6 +716,10 @@ export function DiscoveryCelebration({
           </button>
         </>
       )}
+
+      {/* Last on purpose: the controls above never wait for it. It mounts once the reveal has
+          finished (or been skipped) so its one-shot arrival is actually seen. */}
+      {(intro === 'done' || skipped) && <WhatsNextPanel herbId={herb.id} />}
     </div>
   );
 }
