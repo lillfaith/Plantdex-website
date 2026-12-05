@@ -105,6 +105,8 @@ const USER_TABLES = [
   // client-readable and so not exportable; they go with the auth user through ON DELETE CASCADE.
   'capture_receipts',
   'discovery_grandfathered',
+  // Added with server-recorded daily research offers (0017): which dailies this account was offered.
+  'research_daily_offers',
 ] as const;
 
 const CORS_HEADERS: Record<string, string> = {
@@ -212,7 +214,7 @@ Deno.serve(async (req) => {
     // Tables from migration 0016 exist only in projects it has been applied to; a missing
     // relation there means there is nothing to delete, not that deletion failed.
     const missing = error && (error.code === 'PGRST205' || error.code === '42P01');
-    if (error && !(missing && (table === 'capture_receipts' || table === 'discovery_grandfathered'))) {
+    if (error && !(missing && (table === 'capture_receipts' || table === 'discovery_grandfathered' || table === 'research_daily_offers'))) {
       // `table` is one of our own constants; the database's message is not, and is logged only.
       console.error(`delete-account: could not delete rows from ${table}`, error);
       return json(

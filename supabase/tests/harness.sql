@@ -93,3 +93,20 @@ begin
   insert into auth.users (created_at) values (p_created) returning id into u;
   return u;
 end $$;
+
+-- `research_completions` as 0001 defines it (0013 later removed the client insert policy; a
+-- migration that gates it must be tested against that shape, so the insert policy is omitted).
+create table public.research_completions (
+  user_id uuid not null references auth.users on delete cascade,
+  task_id text not null,
+  completed_at timestamptz not null default now(),
+  primary key (user_id, task_id)
+);
+alter table public.research_completions enable row level security;
+create policy "own research completions read" on public.research_completions
+  for select using (auth.uid() = user_id);
+grant select on public.research_completions to anon, authenticated;
+create role service_role bypassrls;
+grant all on all tables in schema public to service_role;
+grant usage on schema public to service_role;
+alter default privileges in schema public grant all on tables to service_role;

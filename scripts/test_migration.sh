@@ -67,6 +67,16 @@ echo "── $MIGRATION (second application: must be a no-op) ──"
 echo "── tests ──"
 "${PSQL[@]}" -f "$TESTS" 2>&1 | sed -e 's/^psql.*NOTICE:  //' -e '/^$/d'
 
+# A migration may ship `<tests>.concurrency.sh`, sourced here with PORT and DB set.
+HOOK="${TESTS%.sql}.concurrency.sh"
+if [ -f "$HOOK" ]; then
+  # shellcheck disable=SC1090
+  . "$HOOK"
+  echo
+  echo "All migration tests passed."
+  exit 0
+fi
+
 # ── Concurrency, which needs genuinely parallel sessions ─────────────────────
 # 0008-specific: it races the discovery cap and the redemption claim, neither of which
 # exists for another migration. Skipped rather than failed, so this runner stays general.

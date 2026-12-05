@@ -40,6 +40,9 @@ export interface ReconcileOutcome {
   masteredIds: string[];
   completedResearchIds: string[];
   newAchievementIds: string[];
+  /** Signed in only: the server's board for `boardDay` (UTC), including today's ticked tasks. */
+  dailyOffers?: string[];
+  boardDay?: string;
 }
 
 /** A write the server permanently refused. `code` is a stable reason string (see collection-refusal.ts). */
