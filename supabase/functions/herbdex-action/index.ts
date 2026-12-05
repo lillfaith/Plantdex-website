@@ -41,6 +41,9 @@ const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
  */
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 
+/** Bound on how many legacy ids are even counted for the log line; nothing here is ever paid. */
+const MAX_DAILY_TASK_IDS = 8;
+
 interface ReconcileRequest {
   /** DEPRECATED AND IGNORED. Old clients still send it; the server never treats it as proof of an offer. */
   dailyTaskIds?: string[];
@@ -108,9 +111,12 @@ Deno.serve(async (req) => {
   if (userError || !userData.user) return json({ error: 'Not authenticated' }, 401);
   const userId = userData.user.id;
 
-  // Drained and discarded: see ReconcileRequest.
+  // Never authority: see ReconcileRequest. Only the COUNT of ignored legacy ids is logged (no ids, no
+  // user), so a rollout can see old clients disappear.
   try {
-    (await req.json()) as ReconcileRequest;
+    const body = (await req.json()) as ReconcileRequest;
+    const ignored = Array.isArray(body.dailyTaskIds) ? body.dailyTaskIds.slice(0, MAX_DAILY_TASK_IDS).length : 0;
+    if (ignored > 0) console.info(`herbdex-action: ignored ${ignored} legacy dailyTaskIds`);
   } catch {
     // No body, or not JSON.
   }
@@ -202,7 +208,7 @@ Deno.serve(async (req) => {
       );
       return !results.some((r) => r.error);
     },
-    canWriteDerived: () => SUPABASE_SERVICE_ROLE_KEY !== '',
+    canWriteDerived: (needsDerivedWrite) => !(needsDerivedWrite && !SUPABASE_SERVICE_ROLE_KEY),
     now: () => new Date(),
   };
 

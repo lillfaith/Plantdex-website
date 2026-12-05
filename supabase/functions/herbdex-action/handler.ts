@@ -43,8 +43,8 @@ export interface HandlerDeps {
   saveMastered(ids: string[], at: string): Promise<boolean>;
   saveStandingResearch(ids: string[], at: string): Promise<boolean>;
   saveAchievements(ids: string[], at: string): Promise<boolean>;
-  /** False when a derived write would be impossible (no service credential). */
-  canWriteDerived(): boolean;
+  /** False when a derived write is needed and impossible (no service credential). */
+  canWriteDerived(needsDerivedWrite: boolean): boolean;
   now(): Date;
 }
 
@@ -107,7 +107,7 @@ export async function handleReconcile(deps: HandlerDeps): Promise<HandlerResult>
   const dailyIds = researchOutcome.completedIds.filter((id) => id.startsWith('daily:'));
 
   const needsDerivedWrite = masteryOutcome.masteredIds.length > 0 || researchOutcome.completedIds.length > 0;
-  if (needsDerivedWrite && !deps.canWriteDerived()) return FAILED;
+  if (!deps.canWriteDerived(needsDerivedWrite)) return FAILED;
 
   const paid: string[] = [];
   for (const id of dailyIds) {

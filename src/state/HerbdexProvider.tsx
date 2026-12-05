@@ -5,7 +5,7 @@ import type { DiscoveryResult, Herb, HerbdexState } from '@/lib/types';
 import { createLocalStorageAdapter, type HerbdexStorage } from '@/lib/storage';
 import { createRemoteHerbdexStorage } from '@/lib/remote-herbdex-storage';
 import { useAuth } from './AuthProvider';
-import { ANONYMOUS_SCOPE, recordUnlocks } from '@/lib/unlocked-field-cards';
+import { recordUnlocks } from '@/lib/unlocked-field-cards';
 import { progressFromState, type Progress } from '@/lib/progression';
 import { masteryTotals, stageFor, type MasteryStage } from '@/lib/mastery';
 import {
@@ -16,7 +16,13 @@ import {
   type ResearchTask,
   type ResearchWorld,
 } from '@/lib/research';
-import { clearBoard, refreshBoard, useResearchBoard } from '@/lib/research-board';
+import {
+  ANONYMOUS_SCOPE,
+  clearBoard,
+  refreshBoard,
+  setServerBoard,
+  useResearchBoard,
+} from '@/lib/research-board';
 import { useSightingCounts } from '@/lib/sightings-store';
 import { PRINTED_DECK_SIZE } from '@/lib/deck';
 import { discoveryEvent, researchEvent, track } from '@/lib/analytics';
@@ -105,7 +111,10 @@ export function HerbdexProvider({
   );
 
   const sightingCounts = useSightingCounts();
-  const boardIds = useResearchBoard();
+  // One scope for everything the board touches, so a previous account's ids are never read
+  // (or sent) for a render during an account switch.
+  const scope = userId ?? ANONYMOUS_SCOPE;
+  const boardIds = useResearchBoard(scope);
 
   const world = useMemo(() => buildWorld(state, sightingCounts), [state, sightingCounts]);
 
@@ -139,8 +148,13 @@ export function HerbdexProvider({
 
   useEffect(() => {
     if (!ready) return;
-    refreshBoard(world, localDateKey());
+    // Signed out only: a signed-in board is decided by the server (herbdex-action) and arrives
+    // with the reconcile answer below. Never top it up locally.
+    if (!userId) refreshBoard(world, localDateKey(), scope);
     void store.reconcile(world, [...STANDING_TASKS, ...dailyTasks]).then((outcome) => {
+      if (userId && outcome.dailyOffers && outcome.boardDay) {
+        setServerBoard(scope, outcome.dailyOffers, outcome.boardDay);
+      }
       /*
        * Publish the delta ONLY when something was actually recorded. Setting it on every
        * reconcile would re-render every consumer on every state change for no news, and an
@@ -165,7 +179,7 @@ export function HerbdexProvider({
         if (kind) track(researchEvent(kind));
       }
     });
-  }, [store, ready, world, dailyTasks]);
+  }, [store, ready, world, dailyTasks, userId, scope]);
 
   /*
    * FIELD CARD UNLOCKS ARE RECORDED WHERE THE CROSSING HAPPENS, WHICH IS HERE.
@@ -228,8 +242,8 @@ export function HerbdexProvider({
     store.reset();
     // The board is a separate store, so resetting progress has to clear it too — otherwise
     // yesterday's tasks survive a reset and instantly re-complete.
-    clearBoard();
-  }, [store]);
+    clearBoard(scope);
+  }, [store, scope]);
 
   const value = useMemo<HerbdexContextValue>(() => {
     const totals = masteryTotals(state);

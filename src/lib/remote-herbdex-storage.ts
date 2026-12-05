@@ -168,13 +168,10 @@ export function createRemoteHerbdexStorage(userId: string): HerbdexStorage {
       // Never rejects: a failed save is retried by the next save, and is no reason to refuse
       // to reconcile what DID land.
       await Promise.allSettled([...inFlight]);
-      const dailyTaskIds = activeTasks
-        .filter((task) => task.kind === 'daily')
-        .map((task) => task.id);
-
-      const { data, error } = await supabase.functions.invoke('herbdex-action', {
-        body: { dailyTaskIds },
-      });
+      // No task ids are sent: the server decides and records which dailies it offers (0017), and a
+      // client-supplied id is never proof of an offer. `activeTasks` is the local-fallback signature.
+      void activeTasks;
+      const { data, error } = await supabase.functions.invoke('herbdex-action', { body: {} });
       if (error) {
         console.warn('[plantdex] mastery/research reconciliation failed', error);
         return null;

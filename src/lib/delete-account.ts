@@ -3,6 +3,7 @@ import { STORAGE_KEY } from './storage';
 import { REVEALS_STORAGE_KEY } from './reveals';
 import { PLAYER_PROFILE_STORAGE_KEY } from './player-profile';
 import { SEED_SHELF_STORAGE_KEY } from './seed-shelf';
+import { LEGACY_RESEARCH_BOARD_KEY } from './research-board';
 
 /**
  * CLOSING AN ACCOUNT, from the browser's side.
@@ -42,7 +43,9 @@ const LOCAL_KEYS = [
   PLAYER_PROFILE_STORAGE_KEY,
   SEED_SHELF_STORAGE_KEY,
   'plantdex.sightings.v1',
-  'plantdex.research-board.v1',
+  // The pre-scoping key. Per-account boards are `plantdex.research-board.v1:<scope>` and are
+  // taken by the `plantdex.` prefix sweep in clearLocalData.
+  LEGACY_RESEARCH_BOARD_KEY,
 ];
 
 export async function deleteAccount(): Promise<DeleteAccountResult> {

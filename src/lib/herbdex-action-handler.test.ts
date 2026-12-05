@@ -18,7 +18,7 @@ interface Deps {
   saveMastered(ids: string[], at: string): Promise<boolean>;
   saveStandingResearch(ids: string[], at: string): Promise<boolean>;
   saveAchievements(ids: string[], at: string): Promise<boolean>;
-  canWriteDerived(): boolean;
+  canWriteDerived(needs: boolean): boolean;
   now(): Date;
 }
 interface Result { status: number; body: { completedResearchIds: string[]; dailyOffers: string[]; boardDay: string; masteredIds: string[] } }
@@ -111,8 +111,10 @@ describe('the exploit: a client cannot choose what it is paid for', () => {
   });
   it('the request body is not an input: the handler has no parameter for task ids, and index.ts ignores the field', () => {
     const src = readFileSync('supabase/functions/herbdex-action/index.ts', 'utf8');
-    const uses = src.match(/dailyTaskIds/g) ?? [];
-    expect(uses).toHaveLength(1); // only the deprecated interface member
+    // Only the deprecated interface member and the ignored-count log line ever mention it.
+    const lines = src.split('\n').filter((l) => l.includes('dailyTaskIds'));
+    expect(lines).toHaveLength(3);
+    expect(src).not.toMatch(/researchTaskById|dailyTaskIds[^\n]*(recordOffers|payDaily)/);
     expect(src).toContain('DEPRECATED AND IGNORED');
     expect(readFileSync('supabase/functions/herbdex-action/handler.ts', 'utf8')).not.toContain('dailyTaskIds');
   });
