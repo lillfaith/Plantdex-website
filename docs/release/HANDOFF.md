@@ -37,5 +37,8 @@ Integration wiring needed at merge: mount `CollectionRefusalNotice` and `EarnedM
 ## Open blockers before enforcement can go live
 B1 production posture unconfirmed (run `docs/release/production-security-posture-check.sql` read-only). B2 receipt minimum-confidence decision. B3 grandfather cutoff + import policy approval. B4 journal points (pays only with a held server card; no change made). B5 deploy new client first (flags on). B6 TEST enforcement-ON matrix (needs approval to flip TEST). B7 iPhone rehearsal. B8 daily-offers deployment approval (migration 0017 + function). B9 Safari reload/session fix.
 
+## Integration status (2026-12-05)
+`preview/security` (pushed) = integration + rollback + camera-only + scan-route + untrusted-import + research-board-scope + earned moments (all 5) + refusal-notice and earned-moment mounts. tsc clean; full vitest 2832 passed. NOT yet merged: `coord/daily-offers` (agent running), `ui/whats-next` (agent running, based on preview/security), podium. Provider scope wiring comes with daily-offers.
+
 ## Next (this cycle)
 1 finish `coord/daily-offers`; 2 build `preview/security` = integration + all security branches + earned moments, resolve conflicts, full `npm run verify`; 3 first-player "WHAT'S NEXT" component (UI lane, separate branch, after security integration is stable); 4 iPhone rehearsal ZIP from the combined preview.
