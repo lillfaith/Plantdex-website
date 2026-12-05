@@ -1,8 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { emptyState } from '../_shared/herbdex/herbdex-state.ts';
-import { reconcileMastery, reconcileResearch } from '../_shared/herbdex/herbdex-reducer.ts';
-import { buildWorld, STANDING_TASKS, researchTaskById } from '../_shared/herbdex/research.ts';
 import type { HerbdexState } from '../_shared/herbdex/types.ts';
+import { handleReconcile, type DailyPayResult, type HandlerDeps, type OfferRow } from './handler.ts';
 
 /**
  * herbdex-action — the ONE place mastery and Field Research completion get recomputed
@@ -24,6 +23,11 @@ import type { HerbdexState } from '../_shared/herbdex/types.ts';
  * actually stops one player from mutating another's rows, exactly as
  * `supabase/migrations/0001_accounts.sql` enforces at the database layer regardless of
  * what this function does or doesn't check.
+ *
+ * DAILY FIELD RESEARCH (migration 0017). The request body is NOT read for task ids any more.
+ * A daily pays only for an offer this function recorded (`record_daily_offers`, from the world
+ * it read itself), through `complete_daily_research`, which also enforces the per-UTC-day cap.
+ * The request logic lives in `./handler.ts`; this file only wires it to Supabase.
  */
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
@@ -36,18 +40,9 @@ const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
  * this function can see. The key never leaves this function and is never logged.
  */
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
-/** More daily ids than any real board offers is a request trying to complete tasks in bulk. */
-const MAX_DAILY_TASK_IDS = 8;
 
 interface ReconcileRequest {
-  /**
-   * Ids of the player's currently-open daily board, as the client already computed them
-   * (see `src/lib/research-board.ts`). Picking which dailies are "on offer today" is a
-   * deterministic, low-stakes UI concern scoped to the viewer's own local date — there is
-   * nothing to gain by forging it, because the thing that actually pays out XP is
-   * `progressForTask(...).qualifies`, re-verified below from this function's own reads.
-   * An id that doesn't resolve (stale, unknown) is silently dropped by `researchTaskById`.
-   */
+  /** DEPRECATED AND IGNORED. Old clients still send it; the server never treats it as proof of an offer. */
   dailyTaskIds?: string[];
 }
 
@@ -99,148 +94,118 @@ function json(body: unknown, status = 200): Response {
 }
 
 Deno.serve(async (req) => {
-  // Answered before the auth check on purpose: a preflight never carries credentials, so
-  // rejecting it for having no Authorization header rejects every browser call there is.
+  // Answered before the auth check on purpose: a preflight never carries credentials.
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
 
   const authHeader = req.headers.get('Authorization');
   if (!authHeader) return json({ error: 'Missing Authorization header' }, 401);
 
-  // Scoped to the caller's own JWT: every query below runs under THEIR identity and is
-  // bound by the RLS policies in supabase/migrations/0001_accounts.sql. This client is
-  // never given the service-role key, so there is no privileged bypass to misuse.
+  // Scoped to the caller's own JWT: every READ below runs under THEIR identity and RLS.
   const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     global: { headers: { Authorization: authHeader } },
   });
-
   const { data: userData, error: userError } = await supabase.auth.getUser();
   if (userError || !userData.user) return json({ error: 'Not authenticated' }, 401);
   const userId = userData.user.id;
 
-  let body: ReconcileRequest = {};
+  // Drained and discarded: see ReconcileRequest.
   try {
-    body = await req.json();
+    (await req.json()) as ReconcileRequest;
   } catch {
-    // No body, or not JSON: treat as "no daily tasks currently offered".
+    // No body, or not JSON.
   }
 
-  const [discoveries, learned, mastered, research, achievements, sightings] =
-    await Promise.all([
-      supabase.from('discoveries').select('herb_id, discovered_at').eq('user_id', userId),
-      supabase.from('learned').select('herb_id, learned_at').eq('user_id', userId),
-      supabase.from('mastered').select('herb_id, mastered_at').eq('user_id', userId),
-      supabase
-        .from('research_completions')
-        .select('task_id, completed_at')
-        .eq('user_id', userId),
-      supabase
-        .from('unlocked_achievements')
-        .select('achievement_id, unlocked_at')
-        .eq('user_id', userId),
-      supabase.from('sightings').select('herb_id').eq('user_id', userId),
-    ]);
-
-  for (const [name, result] of Object.entries({
-    discoveries,
-    learned,
-    mastered,
-    research,
-    achievements,
-    sightings,
-  })) {
-    if (result.error) {
-      return json({ error: `Failed to load ${name}: ${result.error.message}` }, 500);
-    }
-  }
-
-  const state: HerbdexState = {
-    ...emptyState(),
-    discoveries: rowsToRecord(discoveries.data, 'herb_id', 'discovered_at'),
-    learned: rowsToRecord(learned.data, 'herb_id', 'learned_at'),
-    mastered: rowsToRecord(mastered.data, 'herb_id', 'mastered_at'),
-    research: rowsToRecord(research.data, 'task_id', 'completed_at'),
-    achievements: rowsToRecord(achievements.data, 'achievement_id', 'unlocked_at'),
-  };
-
-  const sightingCounts: Record<string, number> = {};
-  for (const row of sightings.data ?? []) {
-    const herbId = (row as { herb_id?: unknown }).herb_id;
-    if (typeof herbId === 'string') {
-      sightingCounts[herbId] = (sightingCounts[herbId] ?? 0) + 1;
-    }
-  }
-
-  const world = buildWorld(state, sightingCounts);
-  const offered = Array.isArray(body.dailyTaskIds) ? body.dailyTaskIds.slice(0, MAX_DAILY_TASK_IDS) : [];
-  const activeDailyTasks = offered
-    .filter((id): id is string => typeof id === 'string')
-    .map((id) => researchTaskById(id))
-    .filter((task): task is NonNullable<typeof task> => task !== undefined);
-  const activeTasks = [...STANDING_TASKS, ...activeDailyTasks];
-
-  const masteryOutcome = reconcileMastery(state, sightingCounts);
-  const researchOutcome = reconcileResearch(masteryOutcome.state, world, activeTasks);
-
-  const at = new Date().toISOString();
-  const newAchievementIds = [
-    ...masteryOutcome.newAchievementIds,
-    ...researchOutcome.newAchievementIds,
-  ];
-
-  // Every write below is a no-op on conflict — the same (user_id, entity_id) uniqueness
-  // that already governs discoveries — so a retried request (a flaky connection, a
-  // duplicate click) can never double-write a row or double-pay XP for it.
-  // `PromiseLike`, not `Promise`: a PostgREST builder is a thenable that only issues its
-  // request when awaited. `Promise.all` takes thenables happily; typing this as `Promise`
-  // is what `deno check` rejects, and `deno check` is how this function is validated
-  // (the project's tsconfig excludes supabase/**, so nothing else would catch it).
-  const needsDerivedWrite =
-    masteryOutcome.masteredIds.length > 0 || researchOutcome.completedIds.length > 0;
-  if (needsDerivedWrite && !SUPABASE_SERVICE_ROLE_KEY) {
-    return json({ error: 'Progress could not be recorded. Please try again later.' }, 500);
-  }
   const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY || SUPABASE_ANON_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const writes: PromiseLike<{ error: unknown }>[] = [];
-  for (const herbId of masteryOutcome.masteredIds) {
-    writes.push(
-      admin
-        .from('mastered')
-        .upsert(
-          { user_id: userId, herb_id: herbId, mastered_at: at },
-          { onConflict: 'user_id,herb_id', ignoreDuplicates: true },
-        ),
-    );
-  }
-  for (const taskId of researchOutcome.completedIds) {
-    writes.push(
-      admin
-        .from('research_completions')
-        .upsert(
-          { user_id: userId, task_id: taskId, completed_at: at },
-          { onConflict: 'user_id,task_id', ignoreDuplicates: true },
-        ),
-    );
-  }
-  for (const achievementId of newAchievementIds) {
-    writes.push(
-      supabase
-        .from('unlocked_achievements')
-        .upsert(
-          { user_id: userId, achievement_id: achievementId, unlocked_at: at },
-          { onConflict: 'user_id,achievement_id', ignoreDuplicates: true },
-        ),
-    );
-  }
-  const results = await Promise.all(writes);
-  if (results.some((result) => result.error)) {
-    return json({ error: 'Progress could not be recorded. Please try again later.' }, 500);
-  }
 
-  return json({
-    masteredIds: masteryOutcome.masteredIds,
-    completedResearchIds: researchOutcome.completedIds,
-    newAchievementIds,
-  });
+  const deps: HandlerDeps = {
+    async load() {
+      const [discoveries, learned, mastered, research, achievements, sightings, offers] = await Promise.all([
+        supabase.from('discoveries').select('herb_id, discovered_at').eq('user_id', userId),
+        supabase.from('learned').select('herb_id, learned_at').eq('user_id', userId),
+        supabase.from('mastered').select('herb_id, mastered_at').eq('user_id', userId),
+        supabase.from('research_completions').select('task_id, completed_at').eq('user_id', userId),
+        supabase.from('unlocked_achievements').select('achievement_id, unlocked_at').eq('user_id', userId),
+        supabase.from('sightings').select('herb_id').eq('user_id', userId),
+        supabase
+          .from('research_daily_offers')
+          .select('task_id, board_day')
+          .eq('user_id', userId)
+          .order('offered_at', { ascending: true }),
+      ]);
+      for (const [name, result] of Object.entries({
+        discoveries, learned, mastered, research, achievements, sightings, 'research_daily_offers': offers,
+      })) {
+        if (result.error) throw new Error(`${name}: ${result.error.message}`);
+      }
+      const state: HerbdexState = {
+        ...emptyState(),
+        discoveries: rowsToRecord(discoveries.data, 'herb_id', 'discovered_at'),
+        learned: rowsToRecord(learned.data, 'herb_id', 'learned_at'),
+        mastered: rowsToRecord(mastered.data, 'herb_id', 'mastered_at'),
+        research: rowsToRecord(research.data, 'task_id', 'completed_at'),
+        achievements: rowsToRecord(achievements.data, 'achievement_id', 'unlocked_at'),
+      };
+      const sightingCounts: Record<string, number> = {};
+      for (const row of sightings.data ?? []) {
+        const herbId = (row as { herb_id?: unknown }).herb_id;
+        if (typeof herbId === 'string') sightingCounts[herbId] = (sightingCounts[herbId] ?? 0) + 1;
+      }
+      return { state, sightingCounts, offers: (offers.data ?? []) as OfferRow[] };
+    },
+    async recordOffers(taskIds) {
+      const { data, error } = await admin.rpc('record_daily_offers', {
+        p_user: userId,
+        p_task_ids: taskIds,
+        p_board_size: taskIds.length,
+      });
+      if (error) throw new Error(error.message);
+      const out = data as { board_day: string; open: string[] };
+      return { boardDay: out.board_day, open: out.open ?? [] };
+    },
+    async payDaily(taskId) {
+      const { data, error } = await admin.rpc('complete_daily_research', {
+        p_user: userId,
+        p_task_id: taskId,
+      });
+      if (error) throw new Error(error.message);
+      return data as DailyPayResult;
+    },
+    async saveMastered(ids, at) {
+      const results = await Promise.all(
+        ids.map((herbId) =>
+          admin
+            .from('mastered')
+            .upsert({ user_id: userId, herb_id: herbId, mastered_at: at }, { onConflict: 'user_id,herb_id', ignoreDuplicates: true }),
+        ),
+      );
+      return !results.some((r) => r.error);
+    },
+    async saveStandingResearch(ids, at) {
+      const results = await Promise.all(
+        ids.map((taskId) =>
+          admin
+            .from('research_completions')
+            .upsert({ user_id: userId, task_id: taskId, completed_at: at }, { onConflict: 'user_id,task_id', ignoreDuplicates: true }),
+        ),
+      );
+      return !results.some((r) => r.error);
+    },
+    async saveAchievements(ids, at) {
+      const results = await Promise.all(
+        ids.map((achievementId) =>
+          supabase
+            .from('unlocked_achievements')
+            .upsert({ user_id: userId, achievement_id: achievementId, unlocked_at: at }, { onConflict: 'user_id,achievement_id', ignoreDuplicates: true }),
+        ),
+      );
+      return !results.some((r) => r.error);
+    },
+    canWriteDerived: () => SUPABASE_SERVICE_ROLE_KEY !== '',
+    now: () => new Date(),
+  };
+
+  const result = await handleReconcile(deps);
+  return json(result.body, result.status);
 });
