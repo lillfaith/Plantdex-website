@@ -185,6 +185,9 @@ describe('the three ways in', () => {
   });
 });
 
+// JSX wraps prose across source lines; compare on collapsed whitespace.
+const FLAT_START = START_CODE.replace(/\s+/g, ' ');
+
 describe('the entry page does not overstate what a scan does', () => {
   it('says CONFIRM, not scan, as the thing that unlocks an entry', () => {
     /*
@@ -194,8 +197,22 @@ describe('the entry page does not overstate what a scan does', () => {
      * at" — so the page that sends people to the scanner must not describe scanning itself as
      * the thing that unlocks a card.
      */
-    expect(START_CODE).toContain('Confirm a match and its Plantdex entry');
+    expect(FLAT_START).toContain(
+      'Scan one with the in-app camera while signed in, then confirm the match and its Plantdex entry unlocks',
+    );
     expect(/scan (?:one|it) and its Plantdex entry/i.test(START_CODE)).toBe(false);
+  });
+
+  it('never says a library photo or a signed-out scan unlocks a card', () => {
+    for (const overclaim of [
+      /any photo/i,
+      /library photo/i,
+      /(?:photo|upload)s? (?:from|in) (?:your|the) (?:library|gallery|camera roll)[^.]*unlock/i,
+      /signed[- ]out[^.]*unlock/i,
+      /without (?:an account|signing in)[^.]*unlock/i,
+    ]) {
+      expect(overclaim.test(FLAT_START), `${overclaim} overstates what unlocks a card`).toBe(false);
+    }
   });
 
   it('promises the shelf only what `isShelfEligible` will actually accept', () => {
@@ -220,7 +237,9 @@ describe('the entry page does not overstate what a scan does', () => {
   it('keeps the same distinction in the outcomes captions', () => {
     // The lead sentence and the picture beneath it must not disagree about what unlocks a
     // card — two places saying different things is how one of them becomes the stale one.
-    expect(START_CODE).toContain('Confirm the match and its Plantdex entry unlocks.');
+    expect(FLAT_START).toContain(
+      'With the in-app camera, signed in: confirm the match and its Plantdex entry unlocks.',
+    );
     expect(START_CODE).toContain('If we recognise it');
   });
 });
