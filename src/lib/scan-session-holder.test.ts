@@ -8,6 +8,9 @@ import {
   clearCaptureSessions,
   currentCaptureSession,
   ensureCaptureSession,
+  installSessionResilience,
+  revalidateCaptureSession,
+  OPEN_TIMEOUT_MS,
   spendCaptureSession,
 } from './scan-session-holder';
 
@@ -108,7 +111,7 @@ describe('what the player is told (rehearsal blocker 2)', () => {
       expect(m, why).not.toMatch(/try the camera again\.?$/i);
     }
     expect(captureUnavailableMessage('expired')).toMatch(/take the photo again/);
-    expect(captureUnavailableMessage('too_many_open_sessions')).toMatch(/few minutes/);
+    expect(captureUnavailableMessage('too_many_open_sessions')).toMatch(/expire within ten minutes; wait a little/);
   });
 
   it('never points at a route to a card that skips the camera', () => {
@@ -132,5 +135,81 @@ describe('the scan panel wiring', () => {
   });
   it('forgets sessions when the account signs out', () => {
     expect(panel).toMatch(/if \(!user\) clearCaptureSessions\(\)/);
+  });
+});
+
+describe('session resilience (Safari reload / bfcache / backgrounding)', () => {
+  const fakeEnv = (state = 'visible') => {
+    const handlers: Record<string, Array<(e: { persisted?: boolean }) => void>> = {};
+    const add = (t: string, f: (e: { persisted?: boolean }) => void) => { (handlers[t] ??= []).push(f); };
+    const remove = (t: string, f: (e: { persisted?: boolean }) => void) => { handlers[t] = (handlers[t] ?? []).filter((x) => x !== f); };
+    const doc = { visibilityState: state, addEventListener: add, removeEventListener: remove };
+    const win = { addEventListener: add, removeEventListener: remove };
+    const fire = (t: string, e: { persisted?: boolean } = {}) => (handlers[t] ?? []).forEach((f) => f(e));
+    return { doc, win, fire };
+  };
+
+  it('pageshow persisted drops a session that aged out while frozen; non-persisted does nothing', async () => {
+    await ensureCaptureSession('u1', async () => ok('s1', 0), () => 0);
+    const t = SESSION_REUSE_MS + 1;
+    const env = fakeEnv();
+    installSessionResilience(env.doc, env.win, () => t);
+    env.fire('pageshow', { persisted: false });
+    expect(captureSessionFailure('u1')).toBeNull();
+    env.fire('pageshow', { persisted: true });
+    expect(currentCaptureSession('u1', 0)).toBeNull();
+    const open = vi.fn(async () => ok('s2', t));
+    await ensureCaptureSession('u1', open, () => t);
+    expect(open).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps a still-fresh session across a short background, drops it after a long one', async () => {
+    await ensureCaptureSession('u1', async () => ok('s1', 0), () => 0);
+    let t = 30_000;
+    const env = fakeEnv('visible');
+    installSessionResilience(env.doc, env.win, () => t);
+    env.fire('visibilitychange');
+    expect(currentCaptureSession('u1', t)?.sessionId).toBe('s1');
+    t = 10 * 60 * 1000;
+    env.doc.visibilityState = 'hidden';
+    env.fire('visibilitychange');
+    expect(currentCaptureSession('u1', 0)?.sessionId).toBe('s1'); // hidden: nothing evaluated
+    env.doc.visibilityState = 'visible';
+    env.fire('visibilitychange');
+    expect(currentCaptureSession('u1', 0)).toBeNull();
+  });
+
+  it('a clock that moved backwards is never trusted', async () => {
+    await ensureCaptureSession('u1', async () => ok('s1', 100_000), () => 100_000);
+    expect(currentCaptureSession('u1', 50_000)).toBeNull();
+    expect(revalidateCaptureSession(50_000)).toBe(true);
+  });
+
+  it('online clears a stale failure so the next capture asks again, and uninstall removes listeners', async () => {
+    await ensureCaptureSession('u1', async () => ({ ok: false, code: 'network' }), () => 0);
+    const env = fakeEnv();
+    const off = installSessionResilience(env.doc, env.win, () => 0);
+    env.fire('online');
+    expect(captureSessionFailure('u1')).toBeNull();
+    off();
+    await ensureCaptureSession('u1', async () => ({ ok: false, code: 'network' }), () => 0);
+    env.fire('online');
+    expect(captureSessionFailure('u1')).toBe('network');
+  });
+
+  it('an open request that never answers does not block the camera forever', async () => {
+    vi.useFakeTimers();
+    try {
+      const p = ensureCaptureSession('u1', () => new Promise<OpenSessionResult>(() => {}), () => 0);
+      await vi.advanceTimersByTimeAsync(OPEN_TIMEOUT_MS + 1);
+      await p;
+      expect(captureSessionFailure('u1')).toBe('network');
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('the cap message is actionable and never says to retry immediately', () => {
+    const m = captureUnavailableMessage('too_many_open_sessions');
+    expect(m).toMatch(/several unfinished camera sessions/);
+    expect(m).not.toMatch(/now\b.*collect|immediately/i);
   });
 });
