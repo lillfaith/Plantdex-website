@@ -1,11 +1,11 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { DiscoveryResult, Herb, HerbdexState } from '@/lib/types';
 import { createLocalStorageAdapter, type HerbdexStorage } from '@/lib/storage';
 import { createRemoteHerbdexStorage } from '@/lib/remote-herbdex-storage';
 import { useAuth } from './AuthProvider';
-import { recordUnlocks } from '@/lib/unlocked-field-cards';
+import { recordUnlocks, revokeUnsupportedUnlocks } from '@/lib/unlocked-field-cards';
 import { progressFromState, type Progress } from '@/lib/progression';
 import { masteryTotals, stageFor, type MasteryStage } from '@/lib/mastery';
 import {
@@ -129,6 +129,9 @@ export function HerbdexProvider({
 
   const earnedMoments = useEarnedMoments();
 
+  // Unlock ordinals this provider recorded, per scope; the only ones a refusal may take back.
+  const recordedHere = useRef(new Map<string, Set<number>>());
+
   // Every state the store publishes after hydration is authoritative (hydration, reconcile
   // reloads, local writes). The first one per account is the baseline and fires nothing.
   useEffect(() => {
@@ -231,9 +234,32 @@ export function HerbdexProvider({
    */
   useEffect(() => {
     if (!ready) return;
+    const unlockScope = userId ?? ANONYMOUS_SCOPE;
     const fresh = recordUnlocks(progress.xp, userId ?? ANONYMOUS_SCOPE);
+    if (fresh.length > 0) {
+      const mine = recordedHere.current.get(unlockScope) ?? new Set<number>();
+      for (const slot of fresh) mine.add(slot.ordinal);
+      recordedHere.current.set(unlockScope, mine);
+    }
     fresh.forEach(() => track('xp_card_unlocked'));
   }, [ready, progress.xp, userId]);
+
+  /*
+   * A REFUSED WRITE TAKES BACK ONLY THE UNLOCKS IT CAUSED. An optimistic discovery can cross a
+   * Field Card threshold before the server answers; when the write is permanently refused the
+   * collection rolls back and the unlock recorded from that XP must go too. Only ordinals this
+   * provider recorded itself are candidates, and only those the rolled-back XP no longer
+   * supports are removed, so older unlocks and anything the XP still supports are untouched.
+   * The refusal and the rolled-back state arrive in one snapshot, so `progress.xp` is already
+   * the authoritative figure here.
+   */
+  useEffect(() => {
+    if (!ready || !refusal) return;
+    const unlockScope = userId ?? ANONYMOUS_SCOPE;
+    const mine = recordedHere.current.get(unlockScope);
+    if (!mine) return;
+    for (const o of revokeUnsupportedUnlocks([...mine], progress.xp, unlockScope)) mine.delete(o);
+  }, [ready, refusal, progress.xp, userId]);
 
   /*
    * ANALYTICS HANGS OFF THE PROVIDER, not off buttons.

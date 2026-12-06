@@ -7,6 +7,7 @@ import {
   fieldCardUnlockState,
   recordUnlocks,
   resolveUnlocked,
+  revokeUnsupportedUnlocks,
   unlockedAt,
 } from './unlocked-field-cards';
 import { FIELD_CARD_SLOTS } from './field-cards';
@@ -228,5 +229,27 @@ describe('an unlock records without the research panel ever mounting', () => {
     for (const forbidden of ['applyDiscovery', 'reconcileMastery', "from './herbdex-reducer'"]) {
       expect(store, `the unlock store reaches for ${forbidden}`).not.toContain(forbidden);
     }
+  });
+});
+
+describe('revokeUnsupportedUnlocks', () => {
+  it('removes only named, unsupported unlocks and the reveal for them', () => {
+    recordUnlocks(XP[1]!, 'a');
+    recordUnlocks(XP[2]!, 'a'); // ordinal 2 is the fresh crossing
+    expect(fieldCardUnlockState('a').justUnlocked).toEqual([2]);
+    const removed = revokeUnsupportedUnlocks([2], XP[1]!, 'a');
+    expect(removed).toEqual([2]);
+    const st = fieldCardUnlockState('a');
+    expect(Object.keys(st.record)).toEqual(['1']);
+    expect(st.justUnlocked).toEqual([]);
+  });
+  it('never touches an unlock the XP still supports or one not named', () => {
+    recordUnlocks(XP[2]!, 'a');
+    expect(revokeUnsupportedUnlocks([2], XP[2]!, 'a')).toEqual([]);
+    expect(revokeUnsupportedUnlocks([], 0, 'a')).toEqual([]);
+    expect(Object.keys(fieldCardUnlockState('a').record).sort()).toEqual(['1', '2']);
+    // older, un-named unlock 1 survives a rollback to zero XP
+    expect(revokeUnsupportedUnlocks([2], 0, 'a')).toEqual([2]);
+    expect(Object.keys(fieldCardUnlockState('a').record)).toEqual(['1']);
   });
 });

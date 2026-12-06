@@ -6,6 +6,7 @@ import {
   hasImportBeenOffered,
   hasLocalProgressToImport,
   importLocalProgress,
+  type ImportOutcome,
   markImportOffered,
 } from '@/lib/import-local-progress';
 
@@ -21,6 +22,7 @@ export function ImportLocalProgressDialog({ userId }: { userId: string }) {
     'checking',
   );
   const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<ImportOutcome | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -62,12 +64,17 @@ export function ImportLocalProgressDialog({ userId }: { userId: string }) {
     // used at all is the product question; how much anyone had is not.
     track('progress_imported');
     markImportOffered(userId);
+    setResult(outcome);
     setStatus('done');
     // The Herbdex store already hydrated from (empty) server rows before this import ran;
-    // reloading is the simplest way to pick up what just got written without adding a
-    // force-rehydrate path to herbdex-store.ts for what is a one-time action.
-    window.location.reload();
+    // reloading (on Continue, so the result can be read first) picks up what was written
+    // without adding a force-rehydrate path to herbdex-store.ts for a one-time action.
   }, [userId]);
+
+  const onContinue = useCallback(() => {
+    ref.current?.close();
+    window.location.reload();
+  }, []);
 
   const onSkip = useCallback(() => {
     // Skipping still spends the offer — CLAUDE.md's contract is "offered once per account,
@@ -84,14 +91,44 @@ export function ImportLocalProgressDialog({ userId }: { userId: string }) {
       className="panel m-auto w-[min(26rem,calc(100vw-2rem))] p-5 text-violet-100 backdrop:bg-plum-950/88 backdrop:backdrop-blur-sm"
     >
       <h2 id="import-title" className="font-display text-lg font-bold text-gold-plate">
-        Bring your progress with you?
+        {status === 'done' ? 'Import finished' : 'Bring your progress with you?'}
       </h2>
-      <p className="mt-2 text-sm text-violet-200">
-        This device already has discoveries, sightings or achievements saved locally. Import
-        them into this account so they follow you to any device you sign in on. Nothing on
-        this device is deleted either way.
-      </p>
+      {status === 'done' && result ? (
+        <div className="mt-2 space-y-2 text-sm text-violet-200">
+          {result.parts.sightings.imported > 0 && (
+            <p>Your sightings and journal notes were imported.</p>
+          )}
+          {result.leftOnDevice.discoveries > 0 && (
+            <p>
+              {result.leftOnDevice.discoveries}{' '}
+              {result.leftOnDevice.discoveries === 1 ? 'card' : 'cards'} logged on this device
+              before collecting required the in-app camera stay on this device; scan a plant
+              while signed in to collect it on your account.
+            </p>
+          )}
+          {result.refused.length > 0 && (
+            <p>A few entries could not be added to your account and remain on this device.</p>
+          )}
+        </div>
+      ) : (
+        <p className="mt-2 text-sm text-violet-200">
+          This device already has sightings and journal notes saved locally. Import them into
+          this account so they follow you to any device you sign in on. Nothing on this device
+          is deleted either way.
+        </p>
+      )}
       {error && <p className="mt-3 text-sm text-stat-temp">{error}</p>}
+      {status === 'done' ? (
+        <div className="mt-5 flex sm:justify-end">
+          <button
+            type="button"
+            onClick={onContinue}
+            className="min-h-11 rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep hover:bg-gold-400"
+          >
+            Continue
+          </button>
+        </div>
+      ) : (
       <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <button
           type="button"
@@ -110,6 +147,7 @@ export function ImportLocalProgressDialog({ userId }: { userId: string }) {
           {status === 'importing' ? 'Importing…' : 'Import my progress'}
         </button>
       </div>
+      )}
     </dialog>
   );
 }

@@ -163,6 +163,36 @@ export function recordUnlocks(
 }
 
 /**
+ * Take back unlocks that were recorded from XP the server then refused.
+ *
+ * THE RATCHET'S ONE LEGITIMATE EXCEPTION, AND IT IS NARROW. An optimistic discovery can push
+ * XP over a threshold before the server answers; if the write is permanently refused the
+ * collection rolls back, and an unlock recorded from XP that never existed would otherwise
+ * stay forever. The caller names exactly the ordinals it recorded in this session; only those
+ * can be removed, and only when the (rolled-back) `xp` no longer supports them. An older
+ * unlock, or one the XP still supports, is never touched. The pending reveal is dropped for
+ * the same ordinals so nothing announces a card that was not earned.
+ *
+ * Returns the ordinals actually removed.
+ */
+export function revokeUnsupportedUnlocks(
+  candidates: readonly number[],
+  xp: number,
+  scope: string = ANONYMOUS_SCOPE,
+): number[] {
+  if (candidates.length === 0) return [];
+  const supported = new Set(slotsUnlockedAt(xp).map((slot) => slot.ordinal));
+  const current = read(scope);
+  const drop = candidates.filter((o) => !supported.has(o) && current[String(o)]);
+  if (drop.length === 0) return [];
+  const next: UnlockRecord = { ...current };
+  for (const o of drop) delete next[String(o)];
+  justUnlocked = justUnlocked.filter((o) => !drop.includes(o));
+  commit(scope, next);
+  return drop;
+}
+
+/**
  * Every slot this player holds: reached by current XP, OR recorded earlier.
  *
  * The union is the ratchet. A slot recorded in the past stays unlocked even if the XP that

@@ -105,7 +105,8 @@ export default function StartPage() {
         "SCAN ONE AND ITS ENTRY UNLOCKS" made the scanner sound like the thing that decides.
         It is not, and the entire scan screen is built on it not being: the identifier
         proposes, the player taps to confirm, and `discover()` runs on that tap and nowhere
-        else. A suggestion from a photograph is not a discovery — that separation is what
+        else (collecting requires the in-app camera while signed in; the card page's old
+        two-tap path no longer collects). A suggestion from a photograph is not a discovery — that separation is what
         keeps the collection meaning "plants I actually identified" rather than "things a
         model guessed at" — so the copy now says CONFIRM A MATCH, which is what really
         unlocks an entry.
@@ -117,8 +118,8 @@ export default function StartPage() {
         honest subset, and it is a smaller promise that the product actually keeps.
       */}
       <p className="mt-4 text-base leading-relaxed text-violet-200">
-        Find the plants from your cards growing near you. Confirm a match and its Plantdex entry
-        unlocks &mdash; and recognized species outside Collection 01 are kept on
+        Find the plants from your cards growing near you. Scan one with the in-app camera while
+        signed in, then confirm the match and its Plantdex entry unlocks &mdash; and recognized species outside Collection 01 are kept on
         your Seed Shelf.
       </p>
 
@@ -183,7 +184,7 @@ export default function StartPage() {
               One of the {PRINTED_DECK_SIZE}
             </span>
             <span className="mt-0.5 text-xs leading-relaxed text-violet-300">
-              Confirm the match and its Plantdex entry unlocks.
+              With the in-app camera, signed in: confirm the match and its Plantdex entry unlocks.
             </span>
           </li>
 

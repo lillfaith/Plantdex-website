@@ -7,6 +7,8 @@ import { emptyState } from '@/lib/herbdex-state';
 import { PRINTED_CARDS } from '@/lib/deck';
 import { progressFromState } from '@/lib/progression';
 import type { HerbdexState } from '@/lib/types';
+import { ANONYMOUS_SCOPE, fieldCardUnlockState, recordUnlocks } from '@/lib/unlocked-field-cards';
+import { FIELD_CARD_SLOTS } from '@/lib/field-cards';
 
 const auth = vi.hoisted(() => ({ user: null as { id: string } | null }));
 vi.mock('./AuthProvider', () => ({ useAuth: () => ({ user: auth.user }) }));
@@ -191,5 +193,53 @@ describe('HerbdexProvider refusal', () => {
     act(() => root.render(element(controllableAdapter().adapter)));
     await flush();
     expect(latest.lastRefusal).toBeNull();
+  });
+
+  /** A server state sitting just under the first Field Card threshold, plus the card that crosses it. */
+  function nearThreshold() {
+    const first = FIELD_CARD_SLOTS[0]!.xp;
+    const server = emptyState();
+    for (const card of PRINTED_CARDS) {
+      server.discoveries[card.id] = AT;
+      const xp = progressFromState(server).xp;
+      if (xp >= first) {
+        delete server.discoveries[card.id];
+        // Walk back until a single further card crosses the line.
+        return { server, crosser: card };
+      }
+    }
+    throw new Error('deck cannot cross the first threshold');
+  }
+
+  it('a refused discovery that would cross a Field Card threshold leaves no unlock and no reveal', async () => {
+    const { server, crosser } = nearThreshold();
+    expect(progressFromState(server).xp).toBeLessThan(FIELD_CARD_SLOTS[0]!.xp);
+    const ctl = controllableAdapter(server);
+    mount(ctl.adapter);
+    await flush();
+    act(() => {
+      latest.discover(crosser);
+    });
+    await flush();
+    expect(latest.lastRefusal).not.toBeNull();
+    const st = fieldCardUnlockState(ANONYMOUS_SCOPE);
+    expect(st.record['1']).toBeUndefined();
+    expect(st.justUnlocked).toEqual([]);
+  });
+
+  it('a legitimate crossing still unlocks once, and an older unlock survives a later refusal', async () => {
+    const { server, crosser } = nearThreshold();
+    // An unlock from an earlier session, which no rollback may touch.
+    recordUnlocks(FIELD_CARD_SLOTS[0]!.xp, ANONYMOUS_SCOPE, '2025-01-01T00:00:00.000Z');
+    const ctl = controllableAdapter(server);
+    ctl.allow();
+    mount(ctl.adapter);
+    await flush();
+    act(() => {
+      latest.discover(crosser);
+    });
+    await flush();
+    expect(latest.lastRefusal).toBeNull();
+    expect(fieldCardUnlockState(ANONYMOUS_SCOPE).record['1']).toBe('2025-01-01T00:00:00.000Z');
   });
 });
