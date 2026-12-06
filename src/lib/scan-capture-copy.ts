@@ -80,7 +80,7 @@ export function captureUnavailableMessage(why: CaptureUnavailable): string {
     case 'not_signed_in':
       return 'Sign in to collect a plant from a camera photo. Signed out, a photo can only look a plant up: add another photo of the same plant, or sign in and try again.';
     case 'too_many_open_sessions':
-      return 'Earlier camera tries are still open and clear within about ten minutes. You can add another photo of the same plant to look it up now, or open the camera again in a few minutes to collect.';
+      return 'You have several unfinished camera sessions. They expire within ten minutes; wait a little and try again to collect. Meanwhile you can add another photo of the same plant to look it up.';
     case 'daily_session_limit':
       return 'You have reached today’s limit of camera collections. Add another photo of the same plant to look it up, or try the camera again tomorrow.';
     case 'network':

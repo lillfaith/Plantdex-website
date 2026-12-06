@@ -51,6 +51,7 @@ import {
   clearCaptureSessions,
   currentCaptureSession,
   ensureCaptureSession,
+  installSessionResilience,
   spendCaptureSession,
 } from '@/lib/scan-session-holder';
 import { captureUnavailableMessage } from '@/lib/scan-capture-copy';
@@ -126,6 +127,8 @@ export function ScanPanel() {
   useEffect(() => {
     if (!user) clearCaptureSessions();
   }, [user]);
+  // After a bfcache restore, a long background or a reconnect, age out a session that is no longer provably fresh.
+  useEffect(() => installSessionResilience(document, window), []);
 
   /*
    * TWO STAGES, AND DELIBERATELY NOT THREE.

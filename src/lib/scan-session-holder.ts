@@ -45,9 +45,18 @@ function slotFor(userId: string): Held {
   return held;
 }
 
+/**
+ * A negative age means the wall clock moved BACKWARDS since the session opened (manual change, NTP
+ * step, a device restored from sleep): the age is then unknowable, so the session is never trusted.
+ */
 function fresh(session: CaptureSession | null, now: number): session is CaptureSession {
-  return !!session && now - session.openedAtMs < SESSION_REUSE_MS;
+  if (!session) return false;
+  const age = now - session.openedAtMs;
+  return age >= 0 && age < SESSION_REUSE_MS;
 }
+
+/** Longest an open request may stay pending before the camera screen stops waiting for it. */
+export const OPEN_TIMEOUT_MS = 15_000;
 
 /** The session this account can send right now, or null. Never opens one. */
 export function currentCaptureSession(userId: string, now: number = Date.now()): CaptureSession | null {
@@ -73,7 +82,7 @@ export function ensureCaptureSession(
   if (fresh(slot.session, now())) return Promise.resolve();
   if (slot.inflight) return slot.inflight;
   slot.session = null;
-  const request = open().then(
+  const request = withTimeout(open(), OPEN_TIMEOUT_MS).then(
     (opened) => {
       // The account may have changed while this was in flight; never hand its session to another.
       if (held !== slot) return;
@@ -92,6 +101,54 @@ export function ensureCaptureSession(
   });
   slot.inflight = request;
   return request;
+}
+
+function withTimeout(p: Promise<OpenSessionResult>, ms: number): Promise<OpenSessionResult> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve({ ok: false, code: 'network' }), ms);
+    p.then(
+      (r) => { clearTimeout(timer); resolve(r); },
+      () => { clearTimeout(timer); resolve({ ok: false, code: 'network' }); },
+    );
+  });
+}
+
+/**
+ * Drop the held session if it is no longer provably fresh, and forget a stale failure so the next
+ * capture asks the server again instead of repeating an old answer. Never opens or sends anything.
+ * Returns whether a session was dropped. A dropped session is simply left to expire server-side.
+ */
+export function revalidateCaptureSession(now: number = Date.now()): boolean {
+  if (!held) return false;
+  held.failure = null;
+  if (held.session && !fresh(held.session, now)) {
+    held.session = null;
+    return true;
+  }
+  return false;
+}
+
+interface Doc { visibilityState: string; addEventListener(t: string, f: () => void): void; removeEventListener(t: string, f: () => void): void }
+interface Win { addEventListener(t: string, f: (e: { persisted?: boolean }) => void): void; removeEventListener(t: string, f: (e: { persisted?: boolean }) => void): void }
+
+/**
+ * Re-check the held session on the events after which memory and timers cannot be trusted: a
+ * bfcache restore (`pageshow` persisted), returning to a tab that was hidden, and coming back online.
+ * Timers are frozen while hidden, so only the wall clock is believed, and only conservatively.
+ * Never stores anything. Returns an uninstall function.
+ */
+export function installSessionResilience(doc: Doc, win: Win, now: () => number = Date.now): () => void {
+  const check = () => { revalidateCaptureSession(now()); };
+  const onShow = (e: { persisted?: boolean }) => { if (e.persisted) check(); };
+  const onVisible = () => { if (doc.visibilityState === 'visible') check(); };
+  win.addEventListener('pageshow', onShow);
+  win.addEventListener('online', check);
+  doc.addEventListener('visibilitychange', onVisible);
+  return () => {
+    win.removeEventListener('pageshow', onShow);
+    win.removeEventListener('online', check);
+    doc.removeEventListener('visibilitychange', onVisible);
+  };
 }
 
 /** The server answered about this session (used or refused): it can never be sent again. */
