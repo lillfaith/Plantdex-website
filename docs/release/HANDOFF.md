@@ -1,6 +1,6 @@
 # PlantDex coordinator handoff (living document; update on every integration step)
 
-Last updated: 2026-12-05. Nothing below is merged to `integration` or deployed. Production untouched. TEST enforcement OFF (baseline).
+Last updated: 2026-12-06. Nothing below is merged to `integration` or deployed. Production untouched. TEST enforcement OFF (baseline).
 
 ## Standing rules
 TEST project only (`vgjehmwcpavflbfhbbrp`); never production (`vygiamigomwlvnwkryyl`) without explicit owner approval; no migrations/function deploys/enforcement changes without an approved plan; no paid provider calls for visual work; lanes per `agents/ownership.json`; agent-guard per branch; one concise report. Deferred (do not start): Tamagotchi progression, customizable Garden, Garden+Quests World, 85-card expansion, expanded profiles, multiplayer.
@@ -39,6 +39,10 @@ B1 production posture unconfirmed (run `docs/release/production-security-posture
 
 ## Integration status (2026-12-05)
 `preview/security` (pushed) = integration + rollback + camera-only + scan-route + untrusted-import + research-board-scope + earned moments (all 5) + refusal-notice and earned-moment mounts. tsc clean; full vitest 2832 passed. NOT yet merged: `coord/daily-offers` (agent running), `ui/whats-next` (agent running, based on preview/security), podium. Provider scope wiring comes with daily-offers.
+
+## Milestone 'finish and validate security' (2026-12-06)
+`preview/security` @ `30169735` (pushed) = previous combined + `coord/security-gaps` (Field Card unlock rollback, /start + import-dialog copy) + `ui/start-copy-test` + `agent/scan/session-resilience` (Safari: pageshow/visibility/online revalidation, cap message, 15s open timeout) + `coord/security-e2e` (TEST matrix suite + runbook, NOT run). Full `npm run verify` on the pre-e2e merge: exit 0, 2890 passed / 15 skipped (check:edge included). TEST-only ZIP: /tmp/PlantDexTest-security.zip (TEST ref only; no prod ref, no service key). Decisions + ordered plan: `docs/release/security-decisions-and-test-plan.md`. STOPPED for owner approval before: TEST read-only preflight, 0017 apply, function deploy, enforcement-ON window, production read-only check, migration for D6 (evict oldest unused capture session).
+Open minor: refusal notice and earned-moment card share the same fixed position (stack if both show); 'From this device' note for local-only progress suggested for /account; guard CLI needs `--base <ref>` (positional ref ignored).
 
 ## Next (this cycle)
 1 finish `coord/daily-offers`; 2 build `preview/security` = integration + all security branches + earned moments, resolve conflicts, full `npm run verify`; 3 first-player "WHAT'S NEXT" component (UI lane, separate branch, after security integration is stable); 4 iPhone rehearsal ZIP from the combined preview.
