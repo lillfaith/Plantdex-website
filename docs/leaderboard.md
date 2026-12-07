@@ -14,7 +14,7 @@ screen. The board measures the other thing: how much real field work somebody ha
 | | Points | Once per |
 |---|---|---|
 | A species recorded for the first time | 50 | species, ever |
-| The first qualifying Field Journal entry for it | 15 | species, ever — and at most 4 a day |
+| A Field Journal entry (your own note; no board points since 0019) | 0 | n/a |
 | A completed Field Research challenge | 100 | task |
 
 A qualifying entry is one for a species already in the collection that carries a

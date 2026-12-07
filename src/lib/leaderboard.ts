@@ -81,8 +81,11 @@ import type { Sighting } from './sightings';
 export const LEADERBOARD_POINTS = {
   /** The first — and only — record of a species in this player's collection. */
   discovery: 50,
-  /** The first qualifying field journal entry for a species already discovered. */
-  journalEntry: 15,
+  /**
+   * A journal entry is the player's own note and pays nothing on the board. Owner direction: competitive
+   * points follow in-app capture, and nothing links a sighting to a capture receipt. Mirrors migration 0019.
+   */
+  journalEntry: 0,
   /**
    * A completed Field Research challenge: a Collection challenge or a seasonal ladder.
    *
@@ -317,7 +320,7 @@ function utcDayOf(iso: string): string {
  */
 export type JournalAward =
   | { awarded: true; points: number }
-  | { awarded: false; reason: 'not-qualifying' | 'species-already-paid' | 'daily-cap' };
+  | { awarded: false; reason: 'not-qualifying' | 'species-already-paid' | 'daily-cap' | 'journal-unscored' };
 
 export function awardForEntry(
   entry: ScorableSighting,
@@ -347,6 +350,8 @@ export function awardForEntry(
   );
   if (earlier) return { awarded: false, reason: 'species-already-paid' };
 
+  // The journal pays no board points (0019); keep the rule data-driven so a future scored tier needs one edit.
+  if (LEADERBOARD_POINTS.journalEntry === 0) return { awarded: false, reason: 'journal-unscored' };
   return { awarded: true, points: LEADERBOARD_POINTS.journalEntry };
 }
 
@@ -388,7 +393,7 @@ export const SCORING_RULES: readonly { points: number; what: string }[] = [
   },
   {
     points: LEADERBOARD_POINTS.journalEntry,
-    what: 'Your first real Field Journal entry for that species',
+    what: 'Field Journal entries are your own notes and earn no board points',
   },
   {
     points: LEADERBOARD_POINTS.challenge,

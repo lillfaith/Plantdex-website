@@ -145,7 +145,7 @@ export function BoardScreen(props: BoardScreenProps) {
             icon={<PixelIcon uri={pixelObject('book')} size={26} />}
             label="entries"
             value={ownReady ? shownOwn.score.journalEntries : null}
-            worth={SCORING_RULES[1]?.points}
+            worth={SCORING_RULES[1]?.points || undefined}
           />
           <ScoreTile
             tone="gold"

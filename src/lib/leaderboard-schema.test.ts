@@ -48,6 +48,12 @@ const SQL = readFileSync(
  * bans — `sightings.region`, a points column, a daily namespace. A check run against the raw
  * text fails on the explanation rather than on the SQL.
  */
+// The standings function as it stands today: 0019 replaced 0013's, changing only the journal rate.
+const LATEST = readFileSync(
+  join(import.meta.dirname, '..', '..', 'supabase', 'migrations', '0019_leaderboard_journal_zero.sql'),
+  'utf8',
+);
+
 const STATEMENTS = SQL.replace(/--[^\n]*/g, '');
 
 describe('the migration and the client agree on every number', () => {
@@ -58,10 +64,19 @@ describe('the migration and the client agree on every number', () => {
 
   it('multiplies by the same point values', () => {
     for (const [source, value] of Object.entries(LEADERBOARD_POINTS)) {
-      expect(SQL, `the SQL does not multiply by ${value} for ${source}`).toMatch(
+      expect(LATEST, `the SQL does not multiply by ${value} for ${source}`).toMatch(
         new RegExp(`\\* ${value}\\)`),
       );
     }
+  });
+
+  it('0019 keeps the pinned signature and pays journal entries nothing', () => {
+    const sig = (t: string) => /returns table \(([\s\S]*?)\)\s*language sql/.exec(t)?.[1]?.replace(/\s+/g, ' ');
+    const m13 = readFileSync(join(import.meta.dirname, '..', '..', 'supabase', 'migrations', '0013_leaderboard_integrity.sql'), 'utf8');
+    expect(sig(LATEST)).toBeTruthy();
+    expect(sig(LATEST)).toBe(sig(m13));
+    expect(LEADERBOARD_POINTS.journalEntry).toBe(0);
+    expect(LATEST).not.toMatch(/\* 15\)/);
   });
 
   it('uses the same minimum note length', () => {
