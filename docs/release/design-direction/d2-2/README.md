@@ -105,8 +105,8 @@ Other areas (reviewed from B's and C's renders):
    where D2 and D2.1 showed it above the action. It should sit above "Check traits to collect".
 9. B's filter sheet gives every chip its own border, which reintroduces the boxed look D2.2 set out to remove; a
    tinted selected chip and unbordered others would match the system.
-10. B's Field Pass stamps use a pink-red ring; pink is allowed as decoration, but next to the new red destructive
-    semantic the hue is close enough to be worth shifting toward orchid.
+10. B's Field Pass "First Find" stamp is inked in `#7a1f17`, which is `--d2-danger-900`, the destructive token. The
+    system reserves red for destruction; the stamp should take an orchid or ink colour instead.
 11. B's fixture captions sit in the home-indicator area under the nav; useful for honesty, but in a real build that
     strip is empty, so screenshots slightly overstate bottom density.
 12. C's Garden at true +33% scale finally makes plants the subject, but the scene art (fence, lamp, path) is still
