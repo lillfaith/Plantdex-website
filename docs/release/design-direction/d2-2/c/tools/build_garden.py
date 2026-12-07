@@ -87,7 +87,7 @@ def garden(w, h, k, modal=False):
     else:
         b += header()
         b += '<div class="g-title" style="top:64px"><h1>Your Garden</h1><p>%s</p></div>' % (
-            ('<span class="d2-fixture" style="font-size:14px">%d</span> plant%s growing' % (n, '' if n == 1 else 's')) if n else 'Every plant you collect grows here')
+            ('<span class="d2-fixture" style="font-size:14px">%d</span> plant%s growing' % (n, '' if n == 1 else 's')) if n else 'Collected plants grow here')
     # bottom: stepped fade, then open canvas on plum-950 (no bordered panel)
     if n:
         herb, st, name, num, stage = plants[0]; line, act = COPY[k]
