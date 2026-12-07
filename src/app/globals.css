@@ -3757,6 +3757,9 @@ body:has(#profile) main .font-botanical { font-size: max(1em, 0.9rem); }
   box-shadow: 0 3px 0 0 var(--card-violet-700);
   color: #38204f;
   animation: earned-rise 360ms steps(3) both;
+  /* Bounded so the refusal notice's fixed offset above it can never be overlapped. */
+  max-height: 10.5rem;
+  overflow-y: auto;
 }
 .earned-settled,
 .earned-settled * {
@@ -4704,6 +4707,15 @@ html:has(main[data-shade='learn']) { background: #b7b7f5; }
 @media (min-width: 640px) {
   .refusal-host {
     bottom: 1.5rem;
+  }
+}
+/* Both notices share one anchor; when an earned moment is showing, the refusal sits above it. */
+body:has(.earned-card) .refusal-host {
+  bottom: calc(5rem + env(safe-area-inset-bottom) + 11rem);
+}
+@media (min-width: 640px) {
+  body:has(.earned-card) .refusal-host {
+    bottom: 12.5rem;
   }
 }
 .refusal-card {

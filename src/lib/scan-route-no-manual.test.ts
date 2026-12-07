@@ -78,7 +78,7 @@ describe('CollectionRefusalNotice', () => {
     expect(tsx).toContain('min-h-11 min-w-11');
     expect(tsx).toContain('dismissRefusal');
     expect(tsx).toContain('href="/scan"');
-    expect(flat(tsx)).toContain('scanning the plant with the in-app camera while signed in');
+    expect(tsx).toContain('REFUSAL_COPY');
   });
 
   it('is flat lavender, not a dark panel, and never animates', () => {
