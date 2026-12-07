@@ -1,0 +1,153 @@
+{
+ "template": "s-curve cottage",
+ "size": [
+  130,
+  206
+ ],
+ "ground_top": 72,
+ "path_cells(col,row,16px)": [
+  [
+   4,
+   0
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   8
+  ]
+ ],
+ "sprite_slots": [
+  {
+   "id": 0,
+   "shape": "oval",
+   "foot": [
+    29,
+    125
+   ],
+   "bed_xy": [
+    4,
+    106
+   ],
+   "size": [
+    50,
+    35
+   ]
+  },
+  {
+   "id": 1,
+   "shape": "kidney",
+   "foot": [
+    107,
+    119
+   ],
+   "bed_xy": [
+    84,
+    100
+   ],
+   "size": [
+    46,
+    35
+   ]
+  },
+  {
+   "id": 2,
+   "shape": "round",
+   "foot": [
+    22,
+    161
+   ],
+   "bed_xy": [
+    2,
+    142
+   ],
+   "size": [
+    40,
+    35
+   ]
+  },
+  {
+   "id": 3,
+   "shape": "bean",
+   "foot": [
+    104,
+    153
+   ],
+   "bed_xy": [
+    76,
+    134
+   ],
+   "size": [
+    56,
+    35
+   ]
+  },
+  {
+   "id": 4,
+   "shape": "oval",
+   "foot": [
+    31,
+    199
+   ],
+   "bed_xy": [
+    6,
+    180
+   ],
+   "size": [
+    50,
+    35
+   ]
+  },
+  {
+   "id": 5,
+   "shape": "oval",
+   "foot": [
+    107,
+    189
+   ],
+   "bed_xy": [
+    84,
+    170
+   ],
+   "size": [
+    46,
+    35
+   ]
+  }
+ ],
+ "note": "foot = sprite bbox-bottom/centre anchor in art px"
+}
