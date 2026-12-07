@@ -35,3 +35,45 @@ Nested rounded cards; gradient buttons; glows and blurred shadows; badge spam; d
 
 ## Owner-facing checklist
 Does the screen have one hero? Can I remove a container and still understand it? Is there any text under 12px? Is gold used only for reward? Is the primary action an object?
+
+---
+
+# Three art-direction briefs (for parallel exploration)
+
+All three honour the twelve principles, existing fonts (Fraunces display, Outfit UI), existing routes and the safety/XP constraints. None imitates another property.
+
+## A. Field Guide Plate
+**Idea:** the app is a printed naturalist's portfolio plus Japanese stationery box. Paper and ink; every collectible is a specimen plate.
+- **Palette roles:** ground = warm paper (new N2, lavender-tinted cream from `violet-100`); ink = `plum-900`; reward = `gold-500` as a small wax-seal/stamp; pink only on Scan; each plate gets a card-derived wash.
+- **Type:** Fraunces italic for Latin, Fraunces roman for common names, Outfit letter-spaced caps for plate numbers ("PLATE 01").
+- **Nav:** a row of five tabs printed as index tabs on the bottom edge of the page; active tab lifts and is inked.
+- **Home:** an open portfolio page: last plant as a large plate, one handwritten line ("Help Dandelion grow"), generous margin; deck link as a tiny colophon.
+- **Scan capture:** a blank plate with corner marks (N3); camera fills the plate window; shutter is a round ink stamp; Scout sketched in the margin.
+- **Identification result:** the photo is taped above a printed candidate plate; confidence in a caption ("A likely match"), look-alike detail drawn small beside; safety line as a footnote.
+- **Collection:** a binder of plates two-up; unfound = faint outline with plate number and clue; themed covers as stationery boxes.
+- **Garden:** an herbarium sheet per plant in a pinned grid; sprites as pressed specimens growing through stages; page turns instead of scroll jumps.
+- **Reveal:** plate slides out of an envelope, wax seal presses, card appears centred on bare paper.
+
+## B. Pocket Dex
+**Idea:** you hold a small handheld field computer; the screen shows the game, the device shell is the chrome.
+- **Palette roles:** shell = `plum-700..950` with lavender buttons; screen ground = four-tone lavender/plum ramp; gold = LED/reward; pink = camera lens ring; card-derived colour only inside the screen.
+- **Type:** Fraunces for names on the "screen", Outfit caps on the shell labels.
+- **Nav:** the device's physical key row (N4), one key per destination, pressed state is a pixel inset; a d-pad scrolls lists.
+- **Home:** the device idling: big sprite breathing in a diorama window, status line ("Next: find Dandelion"), single big A-style key = Start hunt.
+- **Scan capture:** screen becomes a viewfinder with brackets (N5), side LED glows once on focus; shutter key on the shell; Scout as an on-screen assistant.
+- **Identification result:** dex page: big portrait left, number and fixed fields right (name, Latin, season), candidate list as menu rows with a cursor; "None match" is the last row.
+- **Collection:** roster list beside a large preview; silhouettes for unseen; count shown as "found/45" in the shell header only.
+- **Garden:** a small diorama screen with plants on a grid; cursor selects, tap shows stage in words.
+- **Reveal:** screen blanks, silhouette, a scan-line wipe, card flips, device LED blinks; "Scan another" key.
+
+## C. Dusk Meadow World
+**Idea:** the whole app is one evening landscape you walk through; screens are places.
+- **Palette roles:** sky/ground = `plum-950..700` to `violet-900`; grass and mid layers sampled from the existing forest greens; gold = fireflies and reward; pink = Scout and Scan sunset band; card-derived colour = that plant's flower in the near layer.
+- **Type:** Fraunces large headings sitting directly on the scene; Outfit labels on dark scene areas only (contrast >= 4.5:1).
+- **Nav:** a path of five stones/signposts along the bottom foreground (N6); selected stone lights and a sprite stands on it; foreground tufts overlap the bar.
+- **Home:** meadow at dusk, the last-found plant large mid-ground, a lantern-like prompt with one verb; progress as fireflies counted in words, not a bar.
+- **Scan capture:** camera feed with the same horizon silhouette along the bottom; Scout waits at the edge; shutter is a glowing seed ring.
+- **Identification result:** the photo is a picture frame hung on a fence post; candidate plants are small sprites standing beneath it; the chosen one steps forward.
+- **Collection:** a long shelf-wall/stone wall of cards in niches (reuse Seed Shelf wood logic), silhouettes as empty niches.
+- **Garden:** the hero screen: the full meadow with each plant at its own spot (N1 + N7), parallax scroll sideways, halo on the mastered plant.
+- **Reveal:** night falls on the meadow, a lantern lights a silhouette, card flips, sprite plants itself in the garden spot (PDF reward sequence).
