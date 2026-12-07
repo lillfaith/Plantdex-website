@@ -5254,3 +5254,11 @@ body:has([data-reveal-open]) :is(.nav-bar, .d2-sticky) { display: none; }
 /* The footer is the last element of every page, so it carries the derived clearance on a phone. */
 @media (max-width: 639px) { .site-footer { padding-bottom: var(--d2-clear-b); } }
 @media (prefers-reduced-motion: reduce) { .d2-btn:active { transform: none; } }
+
+/* D2.3 reveal: dark cinematic vignette, one light shaft, a companion beside the name. No animation of its own. */
+.d2-reveal { position: relative; isolation: isolate; }
+.d2-reveal::before { content: ''; position: absolute; inset: -1rem -1rem 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(100deg, transparent 38%, rgb(255 229 160 / 0.10) 48%, rgb(255 229 160 / 0.04) 56%, transparent 66%),
+    radial-gradient(ellipse at 50% 38%, transparent 30%, var(--d2-plum-950) 100%); }
+.d2-reveal-companion { display: block; width: 36px; height: 36px; flex: none; }

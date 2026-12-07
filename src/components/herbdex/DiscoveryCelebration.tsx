@@ -303,6 +303,12 @@ export function DiscoveryCelebration({
   useEffect(() => {
     markAnnounced([levelUpId(shownLevelNumber), levelUpId(afterLevelNumber)]);
   }, [shownLevelNumber, afterLevelNumber]);
+  // The reveal is a full-screen moment: the shell's bottom navigation hides while it is open.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute('data-reveal-open', 'true');
+    return () => root.removeAttribute('data-reveal-open');
+  }, []);
   const barPct =
     barPhase === 'start'
       ? before.fraction * 100
@@ -313,7 +319,7 @@ export function DiscoveryCelebration({
         : after.fraction * 100;
 
   return (
-    <div className="ff-celebrate text-center">
+    <div className="ff-celebrate d2-reveal text-center">
       {/*
         IN THE FLOW AND RIGHT-ALIGNED, not absolutely positioned in the corner. This body is
         mounted inside a <dialog> owned by the CALLER — two of them, on two routes — and an
@@ -355,12 +361,19 @@ export function DiscoveryCelebration({
         </p>
       ) : (
         <p className="text-xs font-bold tracking-[0.2em] text-violet-300 uppercase">
-          New discovery
+          New card collected
         </p>
       )}
-      <h2 id="celebrate-title" className="font-display mt-1 text-2xl font-bold text-gold-plate">
-        {herb.commonName}
-      </h2>
+      <div className="mt-1 flex items-end justify-center gap-2">
+        {inGarden && hasSprite(herb.id) && (
+          <span aria-hidden="true" className="d2-reveal-companion">
+            <PlantSprite herbId={herb.id} stage="sprout" alt="" fit frozen />
+          </span>
+        )}
+        <h2 id="celebrate-title" className="font-display text-2xl font-bold text-gold-plate">
+          {herb.commonName}
+        </h2>
+      </div>
       <p className="font-botanical text-sm text-violet-300 italic">{herb.scientificName}</p>
 
       {/*
@@ -371,7 +384,7 @@ export function DiscoveryCelebration({
         The faces are absolutely positioned, so an invisible sizer establishes the box —
         the same structure as `CardFlip`, for the same reason.
       */}
-      <div className="flip-scene relative mx-auto mt-4 w-44">
+      <div className="flip-scene relative mx-auto mt-4 w-[min(250px,64vw)]">
         {/* The sprite alone on the dark: grey at first, then lit into its colours and playing
             its own animation. Decorative; the plant is named in the heading above. */}
         {(intro === 'grey' || intro === 'lit' || intro === 'out') && (
@@ -740,11 +753,11 @@ export function DiscoveryCelebration({
       <div data-celebration-destinations="true" className="ff-actionbar ff-celebrate-bar mt-3">
         {inGarden && (
           <Link href={gardenPlantHref(herb.id)} onClick={onClose} className="ff-btn ff-btn--reward ff-btn--block">
-            See {herb.commonName} grow
+            View in garden
           </Link>
         )}
         <Link href="/scan" onClick={onClose} className={`ff-btn ff-btn--block ${inGarden ? 'ff-btn--secondary' : 'ff-btn--primary'}`}>
-          Scan another
+          Scan again
         </Link>
       </div>
 
