@@ -20,6 +20,12 @@ Never use production credentials or data.
 - [ ] Photo-library import is clearly an identification lookup, not a collection route, with enforcement ON (see plan).
 - [ ] No location or EXIF reaches the server (inspect the request; the app re-encodes).
 
+## Sign-in return (First Find)
+These are TWO SEPARATE checks. They can pass or fail independently: a link can complete sign-in and still open Safari instead of the app, and the app can open without the account being confirmed.
+- [ ] **FF-EMAIL (email confirmation).** On the TEST Supabase project the redirect allow-list accepts the redirect: `capacitor://localhost/**`, the web origin (`https://plantdex.online/**` or the test origin) and a wildcard for the `returnTo` query (`.../account/**`). Create an account from `/scan` while signed out; the confirmation email arrives; tapping the link completes sign-in (the account page shows the signed-in state). Pass even if the link opened in Safari. Fail if Supabase falls back to the Site URL or refuses the redirect.
+- [ ] **FF-RETURN (return to the app).** Tapping that link on the phone opens the **Plantdex app** (not Safari) and lands on the intended target (`/scan/`). NOT IMPLEMENTED: the app has no universal link or custom URL scheme registered, so this is expected to FAIL today. Recorded as an owner question: choose universal links (`https://plantdex.online/account/` associated with the app) or a custom scheme, then add it to the wrapper. Until decided, the browser landing on `/account/?returnTo=%2Fscan%2F` and forwarding to `/scan/` is the supported behaviour on web only.
+- [ ] Signed in on web, the same `returnTo` lands on `/scan/` after password sign-in; an off-site or malformed `returnTo` is ignored.
+
 ## Identify and collect
 - [ ] Status shows two honest stages; the photo is on screen before the wait; result arrives (typically 2-5 s).
 - [ ] Dandelion: candidates listed, receipt-backed candidate offers **Collect**; the confirm sentence about what is being recorded is shown.
