@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = R.rsplit('/docs/', 1)[0]
 HERBS = json.load(open(REPO + '/src/data/herbs.json'))['herbs']
-SYS = '../../system/d2-system.css'
+SYS = '../../system/d21-system.css'
 SC = '../../../d-botanical-adventure/assets/scene/'; SPR = '../../../d-botanical-adventure/assets/spr/'
 ENV = '../../environment/'; OBJ = ENV + 'garden/objects/'; CA = '../assets/cards/'
 LOGO = '../../../d-hybrid/assets/plantdex-logo.png'; PH = '../../../d-hybrid/assets/photo/'
@@ -16,8 +16,6 @@ EXTRA = '''.lt{color:#2a1450}.lt .d2-btn--tertiary{color:#2a1450}.lt .d2-cap,.lt
 .tap{min-height:44px}.chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;font:700 15px var(--d2-sans);background:var(--d2-plum-800);color:var(--d2-lav-100);border:2px solid var(--d2-plum-700);white-space:nowrap}
 .chip.on{background:var(--d2-lav-200);color:var(--d2-ink);border-color:var(--d2-lav-200)}
 .lt .chip{background:#fff;color:#2a1450;border-color:#d9c9a4}.lt .chip.on{background:#2a1450;color:#fff;border-color:#2a1450}
-.seg3{display:flex;background:var(--d2-plum-900);border:2px solid var(--d2-plum-700)}.seg3 span{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;font:700 15px var(--d2-sans);color:var(--d2-lav-200)}.seg3 span.on{background:var(--d2-lav-200);color:var(--d2-ink)}
-.pit{height:10px;background:var(--d2-plum-700);position:relative}.pit i{position:absolute;inset:0 auto 0 0;background:var(--d2-lav-300)}.pit i.g{background:var(--d2-gold-300)}
 .tile{position:relative;width:100%;aspect-ratio:400/648}.tile>img.art{width:100%;height:100%;display:block}
 .lock{position:absolute;inset:0;background:linear-gradient(170deg,#2e1a52,#21113d 62%,#170d2b);border:3px dashed #9d7be0;overflow:hidden}
 .lock .sil{position:absolute;left:50%;top:50%;width:150%;transform:translate(-50%,-50%);image-rendering:pixelated;filter:brightness(0) invert(1);opacity:.28}
@@ -102,13 +100,13 @@ def tile(i, cols, state):
 def toggle(cols):
     b = lambda c, lab: f'<span class="tap" aria-label="{lab} view" style="display:flex;align-items:center;gap:6px;padding:0 {12 if cols==c else 13}px;background:{"#e6d3fa" if cols==c else "transparent"};color:{"#2a1450" if cols==c else "#e6d3fa"};font:700 15px var(--d2-sans)">{ic("grid"+str(c),"#2a1450" if cols==c else "#e6d3fa")}{lab if cols==c else ""}</span>'
     return f'<div style="display:flex;border:2px solid #42296f;background:#21113d;flex:none">{b(2,"Large")}{b(3,"Compact")}</div>'
-def seg(cur): return '<div class="seg3">' + ''.join(f'<span class="{"on" if s==cur else ""}">{s}</span>' for s in ('Cards', 'Seed shelf', 'Journal')) + '</div>'
+def seg(cur): return '<div class="d2-seg">' + ''.join(f'<span class="{"on" if s==cur else ""}">{s}</span>' for s in ('Cards', 'Seed shelf', 'Journal')) + '</div>'
 def collection(cols, ids, scroll=False):
     gap = 16 if cols == 2 else 10
     grid = ''.join(tile(i, cols, S) for i in ids)
     srch = f'<div class="row tap" style="flex:1;min-width:0;padding:0 12px;background:#2e1a52;border:2px solid #42296f;gap:10px"><img src="{SC}g-search-lilac.png" style="width:22px;height:22px;image-rendering:pixelated" alt=""><span class="d2-body" style="color:#c9a8ee">Search</span></div>'
     ctl = '' if scroll else f"""<div class="row" style="justify-content:space-between;align-items:baseline;margin-top:10px;flex-wrap:wrap;gap:2px 12px"><p class="d2-label" style="font-size:18px">14 of 45 discovered</p><p class="d2-cap">4 learned · 3 mastered</p></div>
- <div class="pit" style="margin-top:6px"><i style="width:31%"></i></div>
+ <div class="d2-bar" style="margin-top:6px"><i style="width:31%"></i></div>
  <div class="row" style="margin-top:10px;gap:8px">{srch}{toggle(cols)}</div>
  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><span class="chip on">All 45</span><span class="chip">Discovered</span><span class="chip">Learned</span><span class="chip">Mastered</span><span class="chip">Undiscovered</span></div>"""
     mini = f'<div class="row" style="margin-top:8px;justify-content:space-between"><span class="chip on">All 45</span><span class="chip" style="padding:0 12px"><img src="{SC}g-search-lilac.png" style="width:22px;height:22px;image-rendering:pixelated" alt="Search"></span>{toggle(cols)}</div>' if scroll else ''
@@ -119,7 +117,7 @@ def collection(cols, ids, scroll=False):
 for cols in (2, 3): page(f'01-collection-{cols}col', collection(cols, range(1, 13)), 'cards')
 page('01c-collection-scrolled-45', collection(2, range(13, 25), True), 'cards', sizes=ONE)
 page('01d-collection-empty', f'''{header('Collection')}
-<div class="d2-abs" style="{G};top:62px">{seg('Cards')}<p class="d2-label" style="font-size:18px;margin-top:10px">0 of 45 discovered</p><div class="pit" style="margin-top:6px"><i style="width:1%"></i></div></div>
+<div class="d2-abs" style="{G};top:62px">{seg('Cards')}<p class="d2-label" style="font-size:18px;margin-top:10px">0 of 45 discovered</p><div class="d2-bar" style="margin-top:6px"><i style="width:1%"></i></div></div>
 <div class="d2-abs d2-notch" style="{G};top:150px;background:#2e1a52;padding:14px;border-left:4px solid #dd9ef6"><p class="d2-label" style="font-size:18px">Your collection starts outdoors</p><p class="d2-body" style="margin-top:4px">Find a plant, photograph it with the camera and its card unlocks here.</p></div>
 <div class="d2-abs" style="{G};top:292px;bottom:calc(var(--d2-nav-h) + var(--d2-safe-b));overflow:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start;padding-right:8px">{''.join(tile(i,2,{}) for i in (1,2,3,4))}</div>
 {actions(BTN('primary','Scan a plant'))}''', 'cards')
@@ -184,7 +182,7 @@ page('03a-field-pass', f'''{header('Field Pass', av_on=True)}
  <p class="d2-sci" style="position:absolute;left:0;right:0;top:12px;text-align:center;color:#ffe5a0;font-size:16px">PlantDex Field Pass</p>
  <div style="position:absolute;left:18px;top:46px">{ring('laurel', 92)}</div>
  <div style="position:absolute;left:128px;right:12px;top:44px"><h2 class="d2-title" style="font-size:28px">Mara</h2><p class="d2-label" style="color:#ffe5a0;margin-top:2px">Seedling Scholar</p><p class="d2-cap" style="margin-top:4px">Laurel frame</p></div>
- <div style="position:absolute;left:18px;right:18px;top:146px"><div class="row" style="justify-content:space-between"><p class="d2-label" style="font-size:18px">Level <span class="dash">[n]</span></p><p class="d2-cap"><span class="dash">[actual XP]</span> to next</p></div><div class="pit" style="margin-top:6px;height:12px"><i class="g" style="width:65%"></i></div></div>
+ <div style="position:absolute;left:18px;right:18px;top:146px"><div class="row" style="justify-content:space-between"><p class="d2-label" style="font-size:18px">Level <span class="dash">[n]</span></p><p class="d2-cap"><span class="dash">[actual XP]</span> to next</p></div><div class="d2-bar d2-bar--gold" style="margin-top:6px;height:12px"><i style="width:65%"></i></div></div>
  <div style="position:absolute;left:18px;right:18px;top:196px;height:52px;display:flex;gap:10px;align-items:center;background:#170d2b;padding:0 10px;border-left:4px solid #dd9ef6"><img src="{SPR}trifolium-pratense-growing.png" style="width:72px;image-rendering:pixelated;margin:-10px 0 -6px -6px" alt=""><p class="d2-cap" style="color:#f6ebfd;line-height:1.25"><b style="font-size:14px">Sidekick: Red Clover</b><br>Learn its card to help it grow.</p></div>
  {flora()}</div>
 <div class="d2-abs" style="{G};top:392px"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">{''.join(f'<div style="background:#2e1a52;padding:4px 2px;text-align:center"><p class="d2-label" style="font-size:18px">{a}</p><p class="d2-cap">{b}</p></div>' for a,b in [('14 / 45','Discovered'),('4','Learned'),('3','Mastered')])}</div>

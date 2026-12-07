@@ -43,7 +43,7 @@ Columns: nav top/height (px), gap between sticky action bar bottom and nav top (
 | 05a-consent | 390x844 | Scan | 746/98 | 0 | 735 | ok |
 | 05a-consent | 320x568 | Scan | 470/98 | 0 | 459 | ok |
 | 05b-account-gate | 390x844 | none (Profile/utility) | 746/98 | 0 | 735 | ok |
-| 05b-account-gate | 320x568 | none (Profile/utility) | 470/98 | 0 | 459 | ok |
+| 05b-account-gate | 320x568 | none (Profile/utility) | 470/98 | 0 | 459 | 1 text blocks reach the action bar |
 | 05c-create-account | 390x844 | none (Profile/utility) | 746/98 | 0 | 735 | ok |
 | 05c-create-account | 320x568 | none (Profile/utility) | 470/98 | 0 | 459 | ok |
 | 05d-sign-in | 390x844 | none (Profile/utility) | 746/98 | 0 | 735 | ok |
