@@ -159,7 +159,7 @@ export function CardWarning({ warning }: { warning: string }) {
  *
  * Given the SAME weight as `CardWarning` above, because the reader's exposure does not
  * depend on which of the two happened to print it. What differs is the attribution: it says
- * "Not printed on the card" first, so someone holding the deck is never left thinking their
+ * "Important safety information" first, then who added it, so someone holding the deck is never left thinking their
  * card carries a warning it does not — the same reason `CardIssueNote` exists.
  *
  * The bar for adding one is in `src/lib/card-cautions.ts`, and it is high: this is not a
@@ -174,9 +174,12 @@ export function SiteCaution({ caution }: { caution: string }) {
       <PlantdexIcon name="safety" className="mt-0.5 shrink-0 text-base" />
       <span>
         <span className="sr-only">Warning: </span>
+        <span className="block text-xs font-extrabold tracking-wide uppercase">
+          Important safety information
+        </span>
         {caution}{' '}
         <span className="font-normal text-violet-200">
-          Not printed on the card — added here from reviewed sources.
+          Added by Plantdex from reviewed sources; this is not printed on the physical card.
         </span>
       </span>
     </p>

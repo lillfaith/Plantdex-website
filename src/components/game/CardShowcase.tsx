@@ -1,5 +1,6 @@
 'use client';
 
+import { traitLabel } from '@/lib/trait-labels';
 import { useCallback, useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -375,8 +376,7 @@ export function CardShowcase({ cards }: { cards: readonly Herb[] }) {
           disclaimer — `SafetyNotice` at the foot of the homepage is a separate thing and stays.
         */}
         <p className="mx-auto mt-1.5 max-w-sm text-xs leading-relaxed text-violet-400">
-          Traditional and historical use, as printed. Not medical advice, and not a claim that
-          this plant treats anything.
+          Traditional uses, as printed on the card. Not proof of medical effect.
         </p>
         {/*
           KEYED BY HERB ID, which is the whole of the sequential reveal: a new key means React
@@ -394,7 +394,7 @@ export function CardShowcase({ cards }: { cards: readonly Herb[] }) {
               className="showcase-trait rounded-full border border-violet-600/70 bg-plum-800/70 px-3 py-1 text-sm font-semibold text-violet-100"
               style={{ animationDelay: `${index * TRAIT_STAGGER}ms` }}
             >
-              {trait}
+              {traitLabel(trait)}
             </li>
           ))}
         </ul>

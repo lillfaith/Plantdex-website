@@ -129,7 +129,7 @@ export const SITE_CAUTIONS: Record<string, string> = {
 /**
  * The site-added caution for a card, if it has one.
  *
- * Rendered with `SiteCaution`, which is prefixed "Not printed on the card." — a reader
+ * Rendered with `SiteCaution`, which is headed "Important safety information" and attributed to Plantdex's reviewed sources — a reader
  * comparing screen to deck must never be left thinking their card says something it does
  * not.
  */

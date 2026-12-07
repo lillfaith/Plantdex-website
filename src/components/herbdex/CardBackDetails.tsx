@@ -170,7 +170,7 @@ function TermsOnCard({ herb }: { herb: Herb }) {
   if (!terms.length) return null;
   return (
     <div data-testid="terms-on-card" className="space-y-1.5">
-      <p className={`${MICRO_LABEL} text-ink-2`}>Words on this card</p>
+      <p className={`${MICRO_LABEL} text-violet-200`}>Words on this card</p>
       {terms.map((t) => (
         <details key={t.id} className="rounded-lg border border-violet-700/60 bg-plum-800/45 px-3 py-2">
           <summary className="cursor-pointer text-sm font-bold text-violet-50">

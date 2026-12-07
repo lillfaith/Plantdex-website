@@ -145,3 +145,13 @@ describe('site cautions', () => {
     expect(PRINTED_CARDS.filter((herb) => herb.warning).map((h) => h.cardNumber)).toEqual([33]);
   });
 });
+
+describe('site caution wording (D2.3)', () => {
+  it('is headed "Important safety information" and keeps its attribution', async () => {
+    const { readFileSync } = await import('node:fs');
+    const src = readFileSync('src/components/SafetyNotice.tsx', 'utf8');
+    expect(src).toContain('Important safety information');
+    expect(src).toContain('from reviewed sources');
+    expect(src).toContain('not printed on the physical card');
+  });
+});
