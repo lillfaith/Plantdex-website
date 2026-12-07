@@ -1,0 +1,14 @@
+/* D2.3 delta on d22-system.css. Link AFTER it. MOCKUP ONLY. */
+/* Scan: SELECTED must differ from resting. Resting = gold key only. Selected = key lifts out of the bar (inverted: ink glyph on ivory ring) + ivory bar + label. */
+.d2-tab.scan:not([aria-current=page]) .key{box-shadow:inset 0 -4px 0 var(--d2-gold-700),inset 0 2px 0 var(--d2-gold-100)}
+.d2-tab.scan[aria-current=page] .key{background:var(--d2-ivory);box-shadow:inset 0 -4px 0 #cdbf9c,0 0 0 3px var(--d2-plum-900),0 0 0 5px var(--d2-gold-500)}
+/* ONE active indicator for the other four tabs: ivory top bar + tinted cell + underlined label (already in d22). Nothing else (no dots, no glow). */
+/* Card stage tokens */
+:root{--d2-stage-undisc-bg:#241446;--d2-stage-undisc-edge:#4a3a70;--d2-stage-learned:var(--d2-lav-300);--d2-stage-mastered:var(--d2-gold-500)}
+.stage-undiscovered{box-shadow:inset 0 0 0 2px var(--d2-stage-undisc-edge)}                /* no gold, ever */
+.stage-learned{box-shadow:0 0 0 2px var(--d2-stage-learned)}                                /* lavender, understated */
+.stage-mastered{box-shadow:0 0 0 2px var(--d2-stage-mastered),0 0 0 4px var(--d2-plum-950)} /* earned gold border */
+/* Insignia */
+.ins{width:48px;height:48px;image-rendering:pixelated;display:block}.ins.sm{width:40px;height:40px}.ins.lg{width:60px;height:60px}
+/* Simulated surface has no provenance chrome: provenance lives outside the frame. */
+.d23-screen .d2-mock{display:none}
