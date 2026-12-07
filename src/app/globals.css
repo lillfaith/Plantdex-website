@@ -4781,118 +4781,6 @@ html:has(main[data-shade='learn']) { background: #b7b7f5; }
 /* The white "Edit profile" link sits on the pale hero plate here. */
 [data-shade] [class*='tap-44'][class*='absolute'][class~='text-white'] { color: var(--color-violet-200); }
 
-/*
- * COLLECTION REFUSAL NOTICE. Flat lavender surface and a saturated card-violet header, the same
- * look as the earned-moment card. Pure status: no animation at all (so nothing to add to the
- * reduced-motion block), no scrim, and it only takes pointer events inside its own box, above
- * the bottom nav. White on card-violet-500 is 5.2:1; #38204f on card-violet-50 is well over 7:1.
- */
-.refusal-host {
-  position: fixed;
-  inset-inline: 0.75rem;
-  bottom: calc(5rem + env(safe-area-inset-bottom));
-  z-index: 55;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-}
-@media (min-width: 640px) {
-  .refusal-host {
-    bottom: 1.5rem;
-  }
-}
-/* Both notices share one anchor; when an earned moment is showing, the refusal sits above it. */
-body:has(.earned-card) .refusal-host {
-  bottom: calc(5rem + env(safe-area-inset-bottom) + 11rem);
-}
-@media (min-width: 640px) {
-  body:has(.earned-card) .refusal-host {
-    bottom: 12.5rem;
-  }
-}
-.refusal-card {
-  pointer-events: auto;
-  width: 100%;
-  max-width: 24rem;
-  overflow: hidden;
-  background: var(--card-violet-50);
-  border: 2px solid var(--card-violet-300);
-  border-radius: 12px;
-  box-shadow: 0 3px 0 0 var(--card-violet-700);
-  color: #38204f;
-}
-.refusal-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0 0.5rem 0 0.75rem;
-  background: var(--card-violet-500);
-  color: #fff;
-}
-.refusal-kicker {
-  margin: 0;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.refusal-dismiss {
-  flex: none;
-  padding-inline: 0.75rem;
-  margin-block: 0.125rem;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #fff;
-  background: #38204f;
-  border: 2px solid var(--card-violet-300);
-  border-radius: 8px;
-  cursor: pointer;
-}
-.refusal-dismiss:hover,
-.refusal-dismiss:focus-visible {
-  background: var(--card-violet-700);
-}
-.refusal-body {
-  padding: 0.625rem 0.75rem 0.75rem;
-}
-.refusal-text {
-  margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.45;
-}
-.refusal-link {
-  display: inline-flex;
-  align-items: center;
-  margin-top: 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--card-violet-900);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* SCAN: CAMERA IN REACH. The capture section moves above the XP panel and daily-goal strip on a phone, so the in-app camera entry and its
-   one-line "only an in-app camera photo can collect a card" note are visible without scrolling. Order only: no element is removed, the
-   consent, receipt and identify-only rules inside the panel are untouched, and focus order is unchanged for keyboard users beyond that move.
-   Selector hangs off the section's own label so it follows the markup if the scan lane edits it. */
-@media (max-width: 639px) {
-  main[data-shade='scan'] div:has(> section[aria-label='Identify a plant']) { display: flex; flex-direction: column; }
-  main[data-shade='scan'] div:has(> section[aria-label='Identify a plant']) > section[aria-label='Identify a plant'] { order: -1; }
-}
-
-/* SCAN (phone, preview): the camera tile also moves above the how-collecting tutorial, so the order is scout, heading, tagline, CAMERA,
-   then tutorial. Visual order only; the permanent DOM order is requested in agents/requests/ui-scan-camera-in-reach.md. */
-@media (max-width: 639px) {
-  main[data-shade='scan'] { display: flex; flex-direction: column; }
-  main[data-shade='scan'] > div:has(section[aria-label='Identify a plant']) { order: 1; }
-  main[data-shade='scan'] > section[aria-label='How collecting works'],
-  main[data-shade='scan'] > section[aria-label='How collecting works'] + p { order: 2; }
-  main[data-shade='scan'] > div.mt-8 { order: 3; }
-}
-
 /* ═════════════════════════════════════════════════════════════════════════════
  * FIRST-FIND DESIGN SYSTEM (`ff-*`).
  *
@@ -5012,10 +4900,10 @@ body:has(.earned-card) .refusal-host {
 .ff-paper .ff-btn--destructive { color: var(--ff-danger-ink); border-color: var(--ff-danger-ink); }
 /* REWARD: the Garden action after a verified award. The largest, only with `ff-reveal`. */
 .ff-btn--reward { min-height: 3.5rem; background: linear-gradient(180deg, var(--color-gold-300), var(--color-gold-500)); color: var(--color-plum-900); border-color: color-mix(in srgb, var(--color-gold-300) 80%, white); box-shadow: var(--ff-glow); font-size: 1.0625rem; }
-.ff-btn--reward:hover { filter: brightness(1.06); }
+.ff-btn--reward:hover { background: var(--color-gold-300); }
 .ff-btn--reward:active { transform: translateY(2px); }
 /* DISABLED / LOCKED: stays readable (>= 4.5:1 on ground), says why in adjacent text, not a tooltip. */
-.ff-btn[disabled], .ff-btn[aria-disabled='true'], .ff-btn.is-locked { background: var(--color-plum-700); color: var(--color-violet-300); border: 2px dashed color-mix(in srgb, var(--color-violet-500) 55%, transparent); box-shadow: none; transform: none; cursor: not-allowed; filter: none; }
+.ff-btn[disabled], .ff-btn[aria-disabled='true'], .ff-btn.is-locked { background: var(--color-plum-700); color: var(--color-violet-300); border: 2px dashed color-mix(in srgb, var(--color-violet-500) 55%, transparent); box-shadow: none; transform: none; cursor: not-allowed; }
 .ff-btn--block { display: flex; width: 100%; }
 .ff-link { color: var(--color-gold-400); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
 
@@ -5043,7 +4931,7 @@ body:has(.earned-card) .refusal-host {
 .ff-actionbar--row { grid-template-columns: 1fr 1fr; }
 /* Plant character plinth: the sprite stands on a lit patch, like the Home creatures. */
 .ff-plinth { position: relative; display: grid; place-items: end center; }
-.ff-plinth::after { content: ''; position: absolute; inset: auto 12% -0.25rem; height: 1.25rem; border-radius: 50%; background: color-mix(in srgb, var(--color-botanical-400) 30%, transparent); filter: none; z-index: 0; }
+.ff-plinth::after { content: ''; position: absolute; inset: auto 12% -0.25rem; height: 1.25rem; border-radius: 50%; background: color-mix(in srgb, var(--color-botanical-400) 30%, transparent); z-index: 0; }
 .ff-plinth > * { position: relative; z-index: 1; }
 /* Photo + name row for a result. */
 .ff-photo { border-radius: var(--ff-r-md); border: 2px solid var(--ff-edge); background: var(--color-plum-950); object-fit: cover; }
@@ -5093,13 +4981,16 @@ body:has(main[data-shade='scan']) [data-page-theme='scan'] { --pt-a: #17101c; --
 main[data-shade='scan'][data-ground='lavender'] {
   --color-violet-50: #fbf5ff; --color-violet-100: #f6ebfd; --color-violet-200: #ecd4fb;
   --color-violet-300: #ddd0ef; --color-violet-400: #dd9ef6; --color-gold-300: #fff0b3; --color-gold-400: #ffe27a;
+  --lav-surface: var(--color-plum-800); --lav-surface-2: var(--color-plum-700);
+  --lav-edge: color-mix(in srgb, var(--color-violet-500) 45%, transparent); --lav-drop: var(--color-plum-950);
   color: var(--color-violet-200);
 }
+body:has(main[data-shade='scan']) footer { background: var(--color-plum-950); border-top: 1px solid var(--ff-edge); --color-violet-100: #f6ebfd; --color-violet-200: #ecd4fb; --color-violet-300: #ddd0ef; --color-violet-400: #dd9ef6; --color-gold-400: #ffe27a; }
 main[data-shade='scan'] .panel,
 main[data-shade='scan'] .scanner-frame,
 main[data-shade='scan'] [data-ui-placeholder='camera-capture'] {
   background: linear-gradient(180deg, var(--color-plum-800), var(--color-plum-900));
-  border: 1px solid var(--ff-edge); border-radius: var(--ff-r-lg); box-shadow: var(--ff-shadow); backdrop-filter: none;
+  border: 1px solid var(--ff-edge); border-radius: var(--ff-r-lg); box-shadow: var(--ff-shadow);
 }
 main[data-shade='scan'] [data-ui-placeholder='provider-consent'] {
   --color-violet-100: var(--ff-ink); --color-violet-200: var(--ff-ink); --color-violet-300: var(--ff-ink-soft);
@@ -5112,3 +5003,123 @@ main[data-shade='scan'] [data-ui-placeholder='provider-consent'] {
 [data-scan-outcome='rejected'], [data-scan-outcome='offline'], [data-scan-outcome='timeout'], [data-scan-outcome='refused'] { --ff-tone: var(--color-pink-accent); }
 [data-scan-outcome='unsupported'], [data-scan-outcome='repeat'] { --ff-tone: var(--color-violet-500); }
 [data-scan-outcome][data-earned='true'] { --ff-tone: var(--color-gold-500); }
+main[data-shade='scan'] aside, main[data-shade='scan'] [role='note'], main[data-shade='scan'] > div.mt-8 > aside {
+  background: color-mix(in srgb, var(--color-gold-500) 10%, var(--color-plum-800));
+  border-color: color-mix(in srgb, var(--color-gold-500) 45%, transparent);
+  border-width: 1px; border-left-width: 4px; border-radius: var(--ff-r-md); box-shadow: none;
+}
+main[data-shade='scan'] [data-ui-placeholder='provider-consent'] .text-gold-plate { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ff-ink); }
+main[data-shade='scan'] .text-mystery-pink { color: var(--ff-danger); }
+
+/*
+ * COLLECTION REFUSAL NOTICE. Flat lavender surface and a saturated card-violet header, the same
+ * look as the earned-moment card. Pure status: no animation at all (so nothing to add to the
+ * reduced-motion block), no scrim, and it only takes pointer events inside its own box, above
+ * the bottom nav. White on card-violet-500 is 5.2:1; #38204f on card-violet-50 is well over 7:1.
+ */
+.refusal-host {
+  position: fixed;
+  inset-inline: 0.75rem;
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+  z-index: 55;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .refusal-host {
+    bottom: 1.5rem;
+  }
+}
+/* Both notices share one anchor; when an earned moment is showing, the refusal sits above it. */
+body:has(.earned-card) .refusal-host {
+  bottom: calc(5rem + env(safe-area-inset-bottom) + 11rem);
+}
+@media (min-width: 640px) {
+  body:has(.earned-card) .refusal-host {
+    bottom: 12.5rem;
+  }
+}
+.refusal-card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 24rem;
+  overflow: hidden;
+  background: var(--card-violet-50);
+  border: 2px solid var(--card-violet-300);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 0 var(--card-violet-700);
+  color: #38204f;
+}
+.refusal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.5rem 0 0.75rem;
+  background: var(--card-violet-500);
+  color: #fff;
+}
+.refusal-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.refusal-dismiss {
+  flex: none;
+  padding-inline: 0.75rem;
+  margin-block: 0.125rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #38204f;
+  border: 2px solid var(--card-violet-300);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.refusal-dismiss:hover,
+.refusal-dismiss:focus-visible {
+  background: var(--card-violet-700);
+}
+.refusal-body {
+  padding: 0.625rem 0.75rem 0.75rem;
+}
+.refusal-text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.refusal-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--card-violet-900);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* SCAN: CAMERA IN REACH. The capture section moves above the XP panel and daily-goal strip on a phone, so the in-app camera entry and its
+   one-line "only an in-app camera photo can collect a card" note are visible without scrolling. Order only: no element is removed, the
+   consent, receipt and identify-only rules inside the panel are untouched, and focus order is unchanged for keyboard users beyond that move.
+   Selector hangs off the section's own label so it follows the markup if the scan lane edits it. */
+@media (max-width: 639px) {
+  main[data-shade='scan'] div:has(> section[aria-label='Identify a plant']) { display: flex; flex-direction: column; }
+  main[data-shade='scan'] div:has(> section[aria-label='Identify a plant']) > section[aria-label='Identify a plant'] { order: -1; }
+}
+
+/* SCAN (phone, preview): the camera tile also moves above the how-collecting tutorial, so the order is scout, heading, tagline, CAMERA,
+   then tutorial. Visual order only; the permanent DOM order is requested in agents/requests/ui-scan-camera-in-reach.md. */
+@media (max-width: 639px) {
+  main[data-shade='scan'] { display: flex; flex-direction: column; }
+  main[data-shade='scan'] > div:has(section[aria-label='Identify a plant']) { order: 1; }
+  main[data-shade='scan'] > section[aria-label='How collecting works'],
+  main[data-shade='scan'] > section[aria-label='How collecting works'] + p { order: 2; }
+  main[data-shade='scan'] > div.mt-8 { order: 3; }
+}
+

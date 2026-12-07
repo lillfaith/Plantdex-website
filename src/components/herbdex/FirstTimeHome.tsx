@@ -47,7 +47,7 @@ export function FirstTimeHome({ deck }: { deck?: ReactNode }) {
 
         {herb && (
           <div className="mt-4 flex items-end gap-3" data-first-home-reward="true">
-            <div className="ff-plinth w-[44%] shrink-0">
+            <div className="ff-plinth w-[50%] shrink-0">
               <PlantSprite herbId={herb.id} stage="flowering" fit alt="" className="w-full" />
             </div>
             <figure className="m-0 min-w-0 flex-1 pb-1">
@@ -56,7 +56,7 @@ export function FirstTimeHome({ deck }: { deck?: ReactNode }) {
                 alt={`The ${herb.commonName} card, shown as an example`}
                 width={400}
                 height={560}
-                className="card-frame mx-auto block h-auto w-[78%] overflow-hidden rounded-xl shadow-card"
+                className="card-frame mx-auto block h-auto w-[84%] overflow-hidden rounded-xl shadow-card"
               />
               <figcaption className="ff-meta mt-2 text-center">Example: the {herb.commonName} card</figcaption>
             </figure>
