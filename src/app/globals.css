@@ -4778,3 +4778,13 @@ html:has(main[data-shade='learn']) { background: #b7b7f5; }
   main[data-shade='scan'] div:has(> section[aria-label='Identify a plant']) { display: flex; flex-direction: column; }
   main[data-shade='scan'] div:has(> section[aria-label='Identify a plant']) > section[aria-label='Identify a plant'] { order: -1; }
 }
+
+/* SCAN (phone, preview): the camera tile also moves above the how-collecting tutorial, so the order is scout, heading, tagline, CAMERA,
+   then tutorial. Visual order only; the permanent DOM order is requested in agents/requests/ui-scan-camera-in-reach.md. */
+@media (max-width: 639px) {
+  main[data-shade='scan'] { display: flex; flex-direction: column; }
+  main[data-shade='scan'] > div:has(section[aria-label='Identify a plant']) { order: 1; }
+  main[data-shade='scan'] > section[aria-label='How collecting works'],
+  main[data-shade='scan'] > section[aria-label='How collecting works'] + p { order: 2; }
+  main[data-shade='scan'] > div.mt-8 { order: 3; }
+}

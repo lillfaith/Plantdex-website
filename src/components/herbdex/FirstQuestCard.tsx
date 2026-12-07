@@ -23,7 +23,7 @@ import { ProfileAvatar } from '../profile/ProfileAvatar';
  * `cta` is false on /herbdex, where the scanner sits directly beneath: a second button to
  * the same place forty pixels away reads as a page that cannot decide what it wants.
  */
-export function FirstQuestCard({ cta = true }: { cta?: boolean }) {
+export function FirstQuestCard({ cta = true, browse = false }: { cta?: boolean; browse?: boolean }) {
   const { ready, discoveredCount } = useHerbdex();
   if (!ready || discoveredCount > 0) return null;
 
@@ -42,8 +42,8 @@ export function FirstQuestCard({ cta = true }: { cta?: boolean }) {
         Make your first find
       </h2>
       <p className="mt-1 text-sm leading-relaxed text-violet-100">
-        Scan any plant with the in-app camera while signed in. It counts once you confirm
-        the scan.{' '}
+        Scan a plant that has a Plantdex card with the in-app camera while signed in.
+        It counts once you confirm the scan. A photo from your library only identifies.{' '}
         {!cta && 'Use the scanner just below.'}
       </p>
       {badge && amberRing && (
@@ -65,6 +65,13 @@ export function FirstQuestCard({ cta = true }: { cta?: boolean }) {
         >
           Find my first plant
         </Link>
+      )}
+      {cta && browse && (
+        <p className="mt-2 text-center text-xs font-semibold">
+          <Link href="/herbdex" className="tap-44 inline-flex items-center text-violet-100 underline decoration-gold-500/70 underline-offset-4 hover:text-white">
+            Browse cards
+          </Link>
+        </p>
       )}
     </section>
   );

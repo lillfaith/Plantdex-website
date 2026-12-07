@@ -69,7 +69,7 @@ export default function HomePage() {
   );
 
   return (
-    <main id="main" data-ground="lavender" data-shade="home" className="mx-auto max-w-5xl px-4 pt-7 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-16">
+    <main id="main" data-ground="lavender" data-shade="home" className="mx-auto max-w-5xl px-4 pt-3 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-16">
       <PageAtmosphere theme="home" />
       <section className="text-center">
         {/* Species count, not card count: the printed deck is 47 cards because it also
@@ -80,7 +80,7 @@ export default function HomePage() {
           far end rather than stopping, so the line reads as light catching an edge instead
           of as a border somebody drew. `aria-hidden` on both: the sentence is the content.
         */}
-        <p className="home-eyebrow flex items-center justify-center gap-3 max-sm:pt-10 text-xs font-bold tracking-[0.25em] text-violet-300 uppercase">
+        <p className="home-eyebrow flex items-center justify-center gap-3 max-sm:pt-8 text-xs font-bold tracking-[0.25em] text-violet-300 uppercase">
           <span
             aria-hidden="true"
             className="hidden h-px w-16 bg-gradient-to-r from-transparent to-gold-500/50 sm:block"
@@ -218,7 +218,7 @@ export default function HomePage() {
             shown to a player with no discoveries and nobody else: it renders nothing once a find exists. It links to /scan
             and pays nothing itself; no new progression. */}
         <div className="mx-auto max-w-md text-left">
-          <FirstQuestCard />
+          <FirstQuestCard browse />
         </div>
 
         {/*

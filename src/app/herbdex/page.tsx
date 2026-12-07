@@ -33,14 +33,24 @@ export default function HerbdexPage() {
   const fieldCards = [...FIELD_CARDS].sort((a, b) => a.cardNumber - b.cardNumber);
 
   return (
-    <main id="main" data-ground="lavender" data-palette="card" className="mx-auto max-w-6xl px-4 py-8">
+    <main id="main" data-ground="lavender" data-palette="card" className="mx-auto max-w-6xl px-4 pt-6 pb-8 sm:py-8">
       <PageAtmosphere theme="collection" />
       <TrackView event="herbdex_opened" />
       {/* Above the header, because it is about that progress, and inline in the page flow
           rather than a modal so it never interrupts anyone. It renders nothing until a
           signed-out player has enough collection to be worth protecting. */}
       <LocalProgressNotice />
-      <CollectionHeader />
+      {/* The full Field Naturalist panel folds away on every width: the cards are the page. Collapsed by default, a
+          native <details> so it is keyboard-operable with no script; the panel inside is unchanged and stays mounted. */}
+      <details className="panel group mb-3 px-3" data-part="progress">
+        <summary className="tap-44 flex cursor-pointer list-none items-center justify-between gap-2 text-[0.8rem] font-extrabold tracking-[0.08em] uppercase ground-ink">
+          <span>Your progress</span>
+          <span aria-hidden="true" className="text-violet-400 transition-transform group-open:rotate-90">&rsaquo;</span>
+        </summary>
+        <div className="pb-3">
+          <CollectionHeader />
+        </div>
+      </details>
 
       {/* CARDS FIRST. A collection page that opens on four panels and shows its first card below the fold
           reads as a settings screen; the heading and grid now follow the progress card directly and the
