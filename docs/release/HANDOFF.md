@@ -1,6 +1,6 @@
 # PlantDex coordinator handoff (living document; update on every integration step)
 
-Last updated: 2026-12-06. Nothing below is merged to `integration` or deployed. Production untouched. TEST enforcement OFF (baseline).
+Last updated: 2026-12-07. TEST release candidate built: `preview/release-candidate` (see `docs/release/test-release-candidate.md`; one known test failure, ownership.json orphan). TEST has 0016/0018/0019 applied, 0017 not. Nothing below is merged to `integration` or deployed. Production untouched. TEST enforcement OFF (baseline).
 
 ## Standing rules
 TEST project only (`vgjehmwcpavflbfhbbrp`); never production (`vygiamigomwlvnwkryyl`) without explicit owner approval; no migrations/function deploys/enforcement changes without an approved plan; no paid provider calls for visual work; lanes per `agents/ownership.json`; agent-guard per branch; one concise report. Deferred (do not start): Tamagotchi progression, customizable Garden, Garden+Quests World, 85-card expansion, expanded profiles, multiplayer.
