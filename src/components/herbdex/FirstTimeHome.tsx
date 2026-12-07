@@ -117,9 +117,18 @@ export function FirstTimeHome({ deck }: { deck?: ReactNode }) {
  * ordinary hero is in the HTML (so the page is never empty to a crawler) but held invisible, so a
  * new player never sees the returning layout flash before theirs.
  */
-export function HomeFirstTimeGate({ first, children }: { first: ReactNode; children: ReactNode }) {
+export function HomeFirstTimeGate({
+  first,
+  returning,
+  children,
+}: {
+  first: ReactNode;
+  returning?: ReactNode;
+  children: ReactNode;
+}) {
   const { ready, discoveredCount } = useHerbdex();
   if (ready && discoveredCount === 0) return <div className="ff-gate" data-ready="true">{first}</div>;
+  if (ready && returning) return <div className="ff-gate" data-ready="true">{returning}</div>;
   return (
     <div className="ff-gate" data-ready={ready ? 'true' : 'false'}>
       {children}

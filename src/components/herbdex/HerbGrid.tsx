@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Herb, Rarity, Season } from '@/lib/types';
 import { RARITIES, SEASONS } from '@/lib/types';
 import { HABITATS, HABITAT_LABEL, matchesHabitatFilter, type HabitatClass } from '@/lib/habitat';
@@ -10,6 +11,8 @@ import { HerbCard } from './HerbCard';
 import { FIELD_CARDS_TOTAL, unlockXpFor } from '@/lib/field-cards';
 import { CURRENT_COLLECTION } from '@/lib/collection';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
+
+const VIEW_KEY = 'plantdex.collection.view';
 
 type StatusFilter = 'all' | 'discovered' | 'learned' | 'undiscovered' | 'mastered';
 
@@ -73,6 +76,47 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
   const [season, setSeason] = useState<Season | 'all'>('all');
   const [habitat, setHabitat] = useState<HabitatClass | 'all'>('all');
   const [query, setQuery] = useState('');
+  const [density, setDensity] = useState<2 | 3>(2);
+  const sheetRef = useRef<HTMLDialogElement>(null);
+
+  // Search, filters and scroll survive leaving for a card and coming back (session only).
+  const [restored, setRestored] = useState(false);
+  /* eslint-disable react-hooks/set-state-in-effect -- sessionStorage exists only on the client; restoring after mount avoids a hydration mismatch */
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(VIEW_KEY);
+      if (raw) {
+        const v = JSON.parse(raw) as Record<string, unknown>;
+        if (typeof v.status === 'string' && STATUS_OPTIONS.some((o) => o.value === v.status)) setStatus(v.status as StatusFilter);
+        if (typeof v.rarity === 'string' && (v.rarity === 'all' || (RARITIES as readonly string[]).includes(v.rarity))) setRarity(v.rarity as Rarity | 'all');
+        if (typeof v.season === 'string' && (v.season === 'all' || (SEASONS as readonly string[]).includes(v.season))) setSeason(v.season as Season | 'all');
+        if (typeof v.habitat === 'string' && (v.habitat === 'all' || (HABITATS as readonly string[]).includes(v.habitat))) setHabitat(v.habitat as HabitatClass | 'all');
+        if (typeof v.query === 'string') setQuery(v.query);
+        if (v.density === 3) setDensity(3);
+        if (typeof v.scroll === 'number') requestAnimationFrame(() => window.scrollTo(0, v.scroll as number));
+      }
+    } catch {
+      /* storage unavailable: the view simply starts fresh */
+    }
+    setRestored(true);
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    if (!restored) return;
+    const save = () => {
+      try {
+        sessionStorage.setItem(VIEW_KEY, JSON.stringify({ status, rarity, season, habitat, query, density, scroll: window.scrollY }));
+      } catch {
+        /* ignore */
+      }
+    };
+    save();
+    window.addEventListener('pagehide', save);
+    return () => {
+      save();
+      window.removeEventListener('pagehide', save);
+    };
+  }, [restored, status, rarity, season, habitat, query, density]);
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -170,135 +214,146 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
     habitat !== 'all' ? HABITAT_LABEL[habitat] : null,
   ].filter((label): label is string => Boolean(label));
 
-  const PILLS: { value: StatusFilter; label: string; count: number }[] = [
-    { value: 'all', label: 'All', count: herbs.length },
-    { value: 'discovered', label: 'Found', count: discoveredCount },
-    { value: 'learned', label: 'Learned', count: learnedCount },
-    { value: 'mastered', label: 'Mastered', count: masteredCount },
-  ];
+  const resetAll = () => {
+    setStatus('all');
+    setRarity('all');
+    setSeason('all');
+    setHabitat('all');
+    setQuery('');
+  };
+
+  // Counts are over the printed deck against the CURRENT other filters' absence: each option
+  // says how many cards sit under it, so an empty result is predicted rather than discovered.
+  const stageCount = (value: StatusFilter): number =>
+    herbs.filter((h) => {
+      const d = ready && isDiscovered(h.id);
+      if (value === 'all') return true;
+      if (value === 'discovered') return d;
+      if (value === 'undiscovered') return !d;
+      if (value === 'learned') return ready && Boolean(state.learned[h.id]);
+      return ready && isMastered(h.id);
+    }).length;
+  const rarityCount = (r: Rarity) => herbs.filter((h) => h.rarity === r).length;
+  const seasonCount = (x: Season) => herbs.filter((h) => h.season === x).length;
+  const habitatCount = (x: HabitatClass) => herbs.filter((h) => matchesHabitatFilter(h.id, x)).length;
+
+  const gridCols = density === 3 ? 'grid-cols-3 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3';
+
+  const section = (label: string, children: React.ReactNode) => (
+    <fieldset className="mt-4 border-0 p-0">
+      <legend className="d2-eyebrow mb-2">{label}</legend>
+      <div className="flex flex-wrap gap-2">{children}</div>
+    </fieldset>
+  );
 
   return (
-    <div>
-      <div
-        role="group"
-        aria-label="Show cards by status"
-        className="lav-track mb-3 grid grid-cols-4 rounded-full bg-plum-900 p-0.5"
-      >
-        {PILLS.map((pill) => (
-          <button
-            key={pill.value}
-            type="button"
-            aria-pressed={status === pill.value}
-            onClick={() => setStatus(pill.value)}
-            className={`min-h-11 rounded-full px-1 text-[0.78rem] font-bold whitespace-nowrap transition-colors ${
-              status === pill.value
-                ? 'chip-selected-deep'
-                : 'text-violet-200 hover:text-violet-50'
-            }`}
-          >
-            {pill.label} ({pill.count})
-          </button>
-        ))}
-      </div>
-      <div className="space-y-3">
-        <label className="block">
+    <div className="env-collect -mx-1 px-1">
+      <nav aria-label="Collection sections" className="d2-label flex gap-5">
+        <span aria-current="page" className="inline-flex min-h-11 items-center border-b-2 border-gold-400 font-bold text-violet-50">
+          Cards
+        </span>
+        <Link href="/seed-shelf" className="inline-flex min-h-11 items-center text-violet-200 underline-offset-4 hover:underline">
+          Seed Shelf
+        </Link>
+        <Link href="/journal" className="inline-flex min-h-11 items-center text-violet-200 underline-offset-4 hover:underline">
+          Journal
+        </Link>
+      </nav>
+      <p className="d2-cap" data-collection-progress="true">
+        {ready
+          ? `${discoveredCount} of ${herbs.length} found \u00b7 ${learnedCount} learned \u00b7 ${masteredCount} mastered`
+          : `${herbs.length} printed cards`}
+      </p>
+
+      <div className="mt-2 flex items-center gap-2">
+        <label className="min-w-0 flex-1">
           <span className="sr-only">Search your discovered herbs by name or card number</span>
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search discovered herbs or card number…"
-            className="min-h-11 w-full rounded-full lav-input border-2 border-violet-600 bg-plum-900 px-4 text-sm text-violet-100 placeholder:text-violet-400"
+            placeholder="Search found cards or #"
+            className="d2-field w-full"
           />
         </label>
-
-        <details className="group">
-          <summary className="tap-44 flex cursor-pointer list-none items-center justify-between gap-2 text-[0.72rem] font-extrabold tracking-[0.1em] uppercase ground-ink">
-            <span className="flex items-center gap-1.5">
-              <span
-                aria-hidden="true"
-                className="text-base leading-none transition-transform group-open:rotate-90 motion-reduce:transition-none"
-              >
-                &rsaquo;
-              </span>
-              Filters
-            </span>
-            {/*
-              A folded control that shows only the word "Filters" hides its own state: a
-              player who narrowed to Winter yesterday comes back to a short grid and no
-              visible reason for it. The active ones are named here, so folding costs the
-              rows and not the answer.
-            */}
-            <span className={activeFilters.length > 0 ? 'text-gold-400' : 'text-violet-400'}>
-              {activeFilters.length > 0 ? activeFilters.join(' · ') : 'None'}
-            </span>
-          </summary>
-
-          {/*
-            WRAPPED, NOT SCROLLED. Each of these four rows used to be its own horizontal
-            scroller, which on a phone meant four independent scroll positions, a chip
-            sheared in half at the right edge ("Way…" for Wayside) and a scrollbar track
-            drawn across the panel. At 44px pills there was no room to do anything else; at
-            30px there is, so they wrap and every option is simply visible.
-          */}
-          <div className="mt-2 space-y-2">
-        <div>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by what is missing">
-            <Chip
-              active={status === 'undiscovered'}
-              onClick={() => setStatus(status === 'undiscovered' ? 'all' : 'undiscovered')}
+        <button
+          type="button"
+          onClick={() => sheetRef.current?.showModal()}
+          className="d2-btn d2-btn--secondary !w-auto shrink-0"
+          aria-haspopup="dialog"
+        >
+          Filters{activeFilters.length > 0 ? ` (${activeFilters.length})` : ''}
+        </button>
+        <div role="group" aria-label="Cards per row" className="flex shrink-0">
+          {([2, 3] as const).map((n) => (
+            <button
+              key={n}
+              type="button"
+              aria-pressed={density === n}
+              aria-label={`${n} columns`}
+              onClick={() => setDensity(n)}
+              className={`d2-label min-h-11 min-w-11 ${density === n ? 'bg-plum-700 text-violet-50' : 'text-violet-200'}`}
             >
-              Not found yet
-            </Chip>
-          </div>
+              {n}
+            </button>
+          ))}
         </div>
-
-        <div>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by encounter rate">
-            <Chip active={rarity === 'all'} onClick={() => setRarity('all')}>
-              Any rate
-            </Chip>
-            {RARITIES.map((value) => (
-              <Chip key={value} active={rarity === value} onClick={() => setRarity(value)}>
-                {value}
-              </Chip>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by season">
-            <Chip active={season === 'all'} onClick={() => setSeason('all')}>
-              Any season
-            </Chip>
-            {SEASONS.map((value) => (
-              <Chip key={value} active={season === value} onClick={() => setSeason(value)}>
-                {SEASON_LABEL[value]}
-              </Chip>
-            ))}
-          </div>
-        </div>
-
-        {/*
-          Habitat filters on PRIMARY only — see the predicate above. The label says "grows
-          in" rather than naming a place, because a class is a kind of ground, not a
-          location.
-        */}
-        <div>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by habitat">
-            <Chip active={habitat === 'all'} onClick={() => setHabitat('all')}>
-              Any habitat
-            </Chip>
-            {HABITATS.map((value) => (
-              <Chip key={value} active={habitat === value} onClick={() => setHabitat(value)}>
-                {HABITAT_LABEL[value]}
-              </Chip>
-            ))}
-          </div>
-        </div>
-          </div>
-        </details>
       </div>
+      {activeFilters.length > 0 && (
+        <p className="d2-cap mt-1">Showing: {activeFilters.join(' \u00b7 ')}</p>
+      )}
+
+      <dialog ref={sheetRef} aria-labelledby="filter-sheet-title" className="filter-sheet m-0 mt-auto w-full max-w-none rounded-t-2xl bg-plum-900 p-4 text-violet-100 backdrop:bg-black/60">
+        <div className="flex items-center justify-between">
+          <h2 id="filter-sheet-title" className="d2-section">Filter cards</h2>
+          <button type="button" className="d2-btn d2-btn--tertiary" onClick={() => sheetRef.current?.close()}>
+            Done
+          </button>
+        </div>
+        {section(
+          'Stage',
+          STATUS_OPTIONS.map((o) => (
+            <Chip key={o.value} active={status === o.value} onClick={() => setStatus(o.value)}>
+              {o.label} ({stageCount(o.value)})
+            </Chip>
+          )),
+        )}
+        {section(
+          'Encounter rate',
+          <>
+            <Chip active={rarity === 'all'} onClick={() => setRarity('all')}>Any ({herbs.length})</Chip>
+            {RARITIES.map((v) => (
+              <Chip key={v} active={rarity === v} onClick={() => setRarity(v)}>{v} ({rarityCount(v)})</Chip>
+            ))}
+          </>,
+        )}
+        {section(
+          'Season',
+          <>
+            <Chip active={season === 'all'} onClick={() => setSeason('all')}>Any ({herbs.length})</Chip>
+            {SEASONS.map((v) => (
+              <Chip key={v} active={season === v} onClick={() => setSeason(v)}>{SEASON_LABEL[v]} ({seasonCount(v)})</Chip>
+            ))}
+          </>,
+        )}
+        {section(
+          'Habitat',
+          <>
+            <Chip active={habitat === 'all'} onClick={() => setHabitat('all')}>Any ({herbs.length})</Chip>
+            {HABITATS.map((v) => (
+              <Chip key={v} active={habitat === v} onClick={() => setHabitat(v)}>{HABITAT_LABEL[v]} ({habitatCount(v)})</Chip>
+            ))}
+          </>,
+        )}
+        <div className="mt-5 flex items-center justify-between gap-3">
+          <button type="button" className="d2-btn d2-btn--secondary !w-auto" onClick={resetAll}>
+            Reset filters
+          </button>
+          <button type="button" className="d2-btn d2-btn--primary !w-auto" onClick={() => sheetRef.current?.close()}>
+            Show {visible.length} {visible.length === 1 ? 'card' : 'cards'}
+          </button>
+        </div>
+      </dialog>
 
       <p aria-live="polite" className="ground-ink mt-4 text-xs font-semibold">
         Showing {visible.length} of {herbs.length} cards
@@ -324,11 +379,14 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
       )}
 
       {visible.length === 0 ? (
-        <p className="panel mt-3 p-6 text-center text-sm text-violet-300">
-          No cards match these filters.
-        </p>
+        <div className="panel mt-3 p-6 text-center text-sm text-violet-300">
+          <p>No cards match these filters.</p>
+          <button type="button" className="d2-btn d2-btn--secondary mt-3" onClick={resetAll}>
+            Reset filters
+          </button>
+        </div>
       ) : (
-        <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+        <ul className={`mt-3 grid ${gridCols} gap-3 lg:grid-cols-4 xl:grid-cols-6`}>
           {visible.map((herb, index) => (
             <li key={herb.id} data-tour={index === 0 ? 'first-card' : undefined}>
               <HerbCard
@@ -381,7 +439,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
             themselves and are not part of {CURRENT_COLLECTION.shortName}.
           </p>
 
-          <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+          <ul className={`mt-3 grid ${gridCols} gap-3 lg:grid-cols-4 xl:grid-cols-6`}>
             {visibleFieldCards.map((herb) => {
               const discovered = ready && isDiscovered(herb.id);
               const threshold = unlockXpFor(herb.id) ?? 0;

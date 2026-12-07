@@ -4,7 +4,7 @@ import { ACHIEVEMENTS } from "@/lib/achievements";
 import { useHerbdex } from "@/state/HerbdexProvider";
 import { illustration } from "@/lib/pixel-icons";
 import { PlantdexIcon } from "../icons/PlantdexIcon";
-import { achievementIcon } from "../icons/achievement-icons";
+import { Insignia } from "../ui/Insignia";
 import { PixelIcon } from "../herbdex/HerbalVisuals";
 
 /**
@@ -58,11 +58,7 @@ export function AchievementsSection() {
                       : 'border-violet-600/60 bg-plum-900/50 text-violet-400/70'
                   }`}
                 >
-                  <PlantdexIcon
-                    name={achievementIcon(achievement.id)}
-                    aria-hidden="true"
-                    className={isEarned ? '' : 'opacity-60'}
-                  />
+                  <Insignia id={achievement.id} earned={isEarned} />
                   {!isEarned && (
                     <PlantdexIcon
                       name="locked"
@@ -97,11 +93,9 @@ export function AchievementsSection() {
               const isEarned = Boolean(ready && state.achievements[achievement.id]);
               return (
                 <li key={achievement.id} className="flex items-start gap-2 text-xs">
-                  <PlantdexIcon
-                    name={achievementIcon(achievement.id)}
-                    aria-hidden="true"
-                    className={`mt-0.5 shrink-0 text-base ${isEarned ? 'text-gold-300' : 'text-violet-500'}`}
-                  />
+                  <span className="shrink-0">
+                    <Insignia id={achievement.id} earned={isEarned} size="sm" />
+                  </span>
                   <span className={isEarned ? 'text-violet-100' : 'text-violet-300'}>
                     <span className="font-bold">{achievement.name}</span>
                     {isEarned ? ' (unlocked)' : ' (locked)'} &mdash; {achievement.description}

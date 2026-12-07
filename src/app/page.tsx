@@ -10,6 +10,7 @@ import { assetPath } from '@/lib/asset-path';
 import { PlantdexIcon } from '@/components/icons/PlantdexIcon';
 import { TakeTourButton } from '@/components/start/TakeTourButton';
 import { HomeQuestEntry } from '@/components/start/HomeQuestEntry';
+import { ReturningHome } from '@/components/herbdex/ReturningHome';
 import { FirstQuestCard } from '@/components/herbdex/FirstQuestCard';
 import { FirstTimeHome, HomeFirstTimeGate } from '@/components/herbdex/FirstTimeHome';
 import { EYEBROW } from '@/components/ui/accents';
@@ -73,7 +74,7 @@ export default function HomePage() {
     <main id="main" data-ground="lavender" data-shade="home" className="mx-auto max-w-5xl px-4 pt-3 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-16">
       <PageAtmosphere theme="home" />
       <noscript><style>{`.ff-gate{opacity:1!important}`}</style></noscript>
-      <HomeFirstTimeGate first={<FirstTimeHome deck={<DeckCta placement="home" />} />}>
+      <HomeFirstTimeGate first={<FirstTimeHome deck={<DeckCta placement="home" />} />} returning={<ReturningHome deck={<DeckCta placement="home" />} />}>
       <section className="text-center">
         {/* Species count, not card count: the printed deck is 47 cards because it also
             carries an icon guide and a disclaimer. /shop states both; saying "45-card deck"
