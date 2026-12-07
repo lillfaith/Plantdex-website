@@ -20,3 +20,8 @@ No (no UI design, spend, safety or production effect).
 
 ## Decision
 approved: requested by owner in session 2026-12-07 (first-find path)
+
+## Addendum: ScanPanel mounts (scan lane request `scan-first-find-scanpanel-mounts.md`)
+Applied hunks 1-5 on `coord/first-find-wiring` (gate, review actions, returnTo on the rate-limit link, footer line removed); hunk 6 (single-flight key) left as the follow-up the request marks optional. `scan-first-find.ts`'s local returnTo stub replaced by `return-to.ts`. No receipt, consent, camera, request or XP path touched.
+
+approved: requested by owner in session 2026-12-07 (first-find path)
