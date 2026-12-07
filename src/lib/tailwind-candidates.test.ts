@@ -65,6 +65,6 @@ describe('tailwind can see every class that is written', () => {
   // The class this actually cost us, asserted directly so the reveal cannot lose it again.
   it('keeps the reveal card at a fixed width', () => {
     const reveal = readFileSync('src/components/herbdex/DiscoveryCelebration.tsx', 'utf8');
-    expect(reveal).toMatch(/className="flip-scene[^"]*\bw-44\b/);
+    expect(reveal).toMatch(/className="flip-scene[^"]*\bw-\[min\(250px,64vw\)\]/);
   });
 });

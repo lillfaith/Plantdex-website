@@ -44,10 +44,13 @@ export function ScanStageResults({
   const primaryIsAngle = view.next === 'another-angle';
   const primaryIsNone = view.next === 'none-match';
   return (
-    <section aria-label="Identification result" data-scan-stage="results" data-result-band={view.band} className="panel space-y-4 p-4">
+    <section aria-label="Identification result" data-scan-stage="results" data-result-band={view.band} className="env-play panel space-y-4 p-4">
       {photoUrl && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={photoUrl} alt="Your photo" className="mx-auto max-h-56 w-auto rounded-xl object-cover" />
+        <figure className="text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={photoUrl} alt="Your photo" className="mx-auto max-h-56 w-auto rounded-xl object-cover" />
+          <figcaption className="mt-1 text-xs font-semibold text-violet-300">Your photo</figcaption>
+        </figure>
       )}
       <div className="space-y-1 text-center">
         <h2 className="font-display text-2xl font-bold text-gold-plate [overflow-wrap:anywhere]">{view.headline}</h2>

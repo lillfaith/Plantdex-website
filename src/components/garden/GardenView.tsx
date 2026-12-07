@@ -45,6 +45,7 @@ export function GardenView() {
    * after 1.2s, the same beat `MasteryTrack` uses to retire its own earned flag, so the
    * announcement ends by itself rather than sitting on the page until you navigate away.
    */
+  const [picked, setPicked] = useState<string | null>(null);
   const justAdvanced = useGardenMoments();
   // Optional fourth form, shown in the Garden only. Off unless the build flag is set; never
   // changes the mastery word, the growth stage or anything the progression reads.
@@ -68,11 +69,10 @@ export function GardenView() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     tile?.classList.add('garden-spotlight');
     tile?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
-    setPicked(id);
+    queueMicrotask(() => setPicked(id));
     tile?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
   }, [ready, plantedKey]);
   // Contextual selection: tapping a bed selects its plant; the action panel below answers for it.
-  const [picked, setPicked] = useState<string | null>(null);
   const selectedId =
     garden.find((entry) => entry.herbId === picked)?.herbId ?? garden[0]?.herbId ?? null;
   const selectedEntry = garden.find((entry) => entry.herbId === selectedId) ?? null;

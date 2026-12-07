@@ -113,7 +113,7 @@ const TABLE: Record<Exclude<ScanOutcomeKind, 'confirmed-new' | 'unsupported'>, O
   timeout: N('timeout', 'That took too long', 'We did not get an answer in time. Nothing was unlocked. Retrying checks first whether this scan was already recorded.', 'retry', 'Retry'),
   library: N('library', 'Identification only', 'This observation includes a library photo, so it can suggest a plant but cannot unlock a card.', 'camera', 'Take a photo with the camera'),
   'signed-out': N('signed-out', 'Sign in to collect', 'You can identify plants without an account. Collecting a card needs an account and an in-app camera photo. This result will not be added after you sign in; take a new photo then.', 'sign-in', 'Sign in to collect'),
-  weak: N('weak', 'Not sure enough to collect', 'The match was too uncertain to unlock a card. A clearer photo or another angle can help. It is a suggestion, not an answer.', 'angle', 'Try another angle'),
+  weak: N('weak', 'We need a clearer photo', 'The match was too uncertain to unlock a card. A clearer photo or another angle can help. It is a suggestion, not an answer.', 'angle', 'Try another angle'),
   ambiguous: N('ambiguous', 'Several possible plants', 'More than one plant fits this photo. Compare them, or say none match. You do not have to pick one.', 'angle', 'Try another angle'),
   repeat: N('repeat', 'Already in your collection', 'You already hold this card, so nothing new was added. Open it to see what is left to learn.', 'open-card', 'Open the card'),
   refused: N('refused', 'Not recorded', 'This find could not be recorded, so nothing was unlocked.', 'retry', 'Retry'),
@@ -125,8 +125,8 @@ export function outcomeNotice(kind: ScanOutcomeKind, opts: { shelfEligible?: boo
   }
   if (kind === 'unsupported') {
     return opts.shelfEligible
-      ? N('unsupported', 'Not one of the cards', 'Plantdex has no card for this species. You can keep it on your Seed Shelf. It earns no XP.', 'shelf', 'Save to Seed Shelf')
-      : N('unsupported', 'Not one of the cards', 'Plantdex has no card for this, and it cannot go on the Seed Shelf. Nothing was recorded.', 'none', null);
+      ? N('unsupported', 'This plant does not have a PlantDex card yet', 'Plantdex has no card for this species. You can keep it on your Seed Shelf. It earns no XP.', 'shelf', 'Save to Seed Shelf')
+      : N('unsupported', 'This plant does not have a PlantDex card yet', 'Plantdex has no card for this, and it cannot go on the Seed Shelf. Nothing was recorded.', 'none', null);
   }
   return TABLE[kind];
 }
