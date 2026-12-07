@@ -2,7 +2,9 @@
 
 import type { Herb } from '@/lib/types';
 import type { MasteryStage } from '@/lib/mastery';
-import { MASTERY_STAGE_LABEL } from '@/lib/mastery';
+import { MASTERY_STAGE_LABEL, MASTERY_STAGES } from '@/lib/mastery';
+import { traitLabel } from '@/lib/trait-labels';
+import Link from 'next/link';
 import { cardLabel } from '@/lib/collection';
 import { LEAF_ASPECT, pixelLeaf } from '@/lib/pixel-art';
 import { useHerbdex } from '@/state/HerbdexProvider';
@@ -102,6 +104,52 @@ export function SpeciesHero({
               </span>
               <GrowSpriteCta herb={herb} />
             </div>
+
+            {/* Medicinal (traditional) uses straight after the name: as printed, framed as tradition. */}
+            {herb.back.healingTraits.length > 0 && (
+              <p data-testid="hero-traditional-uses" className="mt-3 text-sm font-semibold text-violet-50">
+                <span className="block text-[0.72rem] font-extrabold tracking-[0.08em] text-violet-200 uppercase">
+                  Traditional uses, as printed
+                </span>
+                {herb.back.healingTraits.slice(0, 4).map(traitLabel).join(' · ')}
+              </p>
+            )}
+            {discovered && stage && (
+              <ol aria-label="Collection progress" className="mt-2 flex flex-wrap gap-1">
+                {MASTERY_STAGES.map((st, i) => {
+                  const reached = i <= MASTERY_STAGES.indexOf(stage);
+                  return (
+                    <li
+                      key={st}
+                      aria-current={st === stage ? 'step' : undefined}
+                      className={`rounded-full border px-2 py-0.5 text-[0.72rem] font-bold ${
+                        reached
+                          ? 'border-gold-500 bg-gold-500/15 text-gold-300'
+                          : 'border-violet-600 text-violet-200'
+                      }`}
+                    >
+                      <span className="sr-only">{reached ? 'Reached: ' : 'Not yet: '}</span>
+                      {MASTERY_STAGE_LABEL[st]}
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+            <p className="mt-2 flex flex-wrap gap-x-4 text-sm font-semibold">
+              <a href="#safety" className="inline-flex min-h-11 items-center text-gold-300 underline underline-offset-2">
+                Safety information
+              </a>
+              {discovered && (
+                <>
+                  <Link href="/garden" className="inline-flex min-h-11 items-center text-violet-100 underline underline-offset-2">
+                    See in Garden
+                  </Link>
+                  <Link href="/journal" className="inline-flex min-h-11 items-center text-violet-100 underline underline-offset-2">
+                    Field Journal
+                  </Link>
+                </>
+              )}
+            </p>
 
             {discoveredAt && (
               <p className="mt-2 text-[0.72rem] text-violet-300">

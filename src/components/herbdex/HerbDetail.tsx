@@ -397,7 +397,7 @@ export function HerbDetail({ herb }: { herb: Herb }) {
         {/* Healing Traits and Traditional Preparation are both on this page, so this
             carries the `standard` weight — named to the risk a plant page actually raises.
             Downgrading it to `brief` would be a safety regression dressed as a tweak. */}
-        <div className="mt-10 max-w-3xl">
+        <div id="safety" className="mt-10 max-w-3xl scroll-mt-20">
           <SafetyNotice context="Traditional use is not evidence, and finding a plant is not identifying it. Never eat, drink or apply one you are not certain of." />
         </div>
       </>
