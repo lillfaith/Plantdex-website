@@ -57,7 +57,6 @@
         "src/components/SiteFooter.tsx",
         "src/components/herbdex/FirstTimeHome.tsx",
         "src/components/herbdex/HerbCard.tsx",
-        "src/components/herbdex/HerbGrid.tsx",
         "src/components/herbdex/ReturningHome.tsx",
         "src/components/profile/FieldPass.tsx",
         "src/components/profile/ProfileView.tsx",
