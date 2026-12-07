@@ -4908,3 +4908,7 @@ main[data-ground='midnight'] .scan-title-text { color: var(--d2-lav-100); text-s
 main[data-ground='midnight'] .scan-pip { background: var(--d2-gold-500); border-color: var(--d2-gold-700); }
 main[data-ground='midnight'] .cf-label, main[data-ground='midnight'] .cf-rule { color: var(--d2-lav-100); }
 main[data-ground='midnight'] .cf-hint { color: var(--d2-lav-200); }
+
+/* ---- Reveal (approved d2-3): a FULL-SCREEN dark vignette, not a bordered modal. The d2-reveal layer inside draws the light shaft. ---- */
+dialog:has(.ff-celebrate) { inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 1rem 1rem 0; border: 0; border-radius: 0; box-shadow: none; background: var(--d2-plum-950); overflow-y: auto; }
+dialog:has(.ff-celebrate) .ff-celebrate { max-width: 26rem; margin-inline: auto; }
