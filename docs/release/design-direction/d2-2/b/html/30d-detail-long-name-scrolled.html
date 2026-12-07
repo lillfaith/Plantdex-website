@@ -11,7 +11,7 @@
 .lt .backbtn{color:var(--d2-ink)}
 /* ---------- collection ---------- */
 .ctabs{display:flex;gap:22px;height:44px;align-items:stretch}
-.ctabs a{display:flex;align-items:center;font:500 15px var(--d2-sans);color:var(--d2-lav-300);text-decoration:none;position:relative;white-space:nowrap}
+.ctabs a{min-width:44px;justify-content:center;display:flex;align-items:center;font:500 15px var(--d2-sans);color:var(--d2-lav-300);text-decoration:none;position:relative;white-space:nowrap}
 .ctabs a[aria-current]{color:var(--d2-lav-100);font-weight:700}
 .ctabs a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;background:var(--d2-ivory)}
 .csum{display:flex;align-items:baseline;gap:6px;font:400 13px/1.3 var(--d2-sans);color:var(--d2-lav-200);white-space:nowrap}
@@ -20,7 +20,7 @@
 .sbar i{display:block;height:100%}
 .ctl{display:flex;gap:8px;margin-top:10px}
 .srch{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;background:var(--d2-plum-800);font:400 15px var(--d2-sans);color:#cdb9ea;white-space:nowrap;overflow:hidden}
-.ibtn{display:flex;align-items:center;justify-content:center;gap:7px;height:44px;min-width:44px;padding:0 12px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--d2-plum-600);font:500 15px var(--d2-sans);color:var(--d2-lav-100);white-space:nowrap}
+.ibtn{display:flex;align-items:center;justify-content:center;gap:7px;height:44px;min-width:44px;padding:0 12px;background:transparent;box-shadow:inset 0 0 0 1.5px #8f74c4;font:500 15px var(--d2-sans);color:var(--d2-lav-100);white-space:nowrap}
 .ibtn.sq{padding:0;width:44px}
 .ibtn .n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;background:var(--d2-lav-200);color:var(--d2-ink);font:700 12px var(--d2-sans)}
 .grid{display:grid;gap:16px 12px;margin-top:14px}
@@ -72,7 +72,7 @@
 .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font:500 13px var(--d2-sans);color:var(--d2-lav-200)}
 .meta span{display:inline-flex;align-items:center;gap:6px}
 .flip{display:flex;justify-content:center;margin-top:10px;gap:0}
-.flip a{min-height:44px;min-width:84px;display:flex;align-items:center;justify-content:center;font:500 15px var(--d2-sans);color:var(--d2-lav-300);box-shadow:inset 0 0 0 1.5px var(--d2-plum-600)}
+.flip a{min-height:44px;min-width:84px;display:flex;align-items:center;justify-content:center;font:500 15px var(--d2-sans);color:var(--d2-lav-300);box-shadow:inset 0 0 0 1.5px #8f74c4}
 .flip a[aria-pressed=true]{background:var(--d2-lav-200);color:var(--d2-ink);font-weight:700;box-shadow:none}
 .pd-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(242,199,92,0),rgba(242,199,92,.7),rgba(242,199,92,0))}
 .ed{background:var(--d2-ivory);color:var(--d2-ink);--d2-focus:var(--d2-plum-950)}
@@ -99,7 +99,7 @@
 .paper{position:relative;z-index:2;background:linear-gradient(#fbf4e4,#f6ecd6);color:var(--d2-ink);padding:14px 14px 12px;box-shadow:0 0 0 1px #d9c59c}
 .paper .d2-cap{color:var(--d2-ink-2)}
 .paper::before{content:"";position:absolute;inset:5px;border:1px solid #e3d2ac;pointer-events:none}
-.pp-head{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--d2-sans);letter-spacing:.16em;color:var(--d2-ink-2)}
+.pp-head{display:flex;justify-content:space-between;align-items:center;font:500 13px var(--d2-sans);letter-spacing:.14em;color:var(--d2-ink-2)}
 .who{display:flex;gap:14px;align-items:center;margin-top:12px}
 .av{position:relative;width:84px;height:84px;flex:none}
 .av .in{position:absolute;inset:8px;border-radius:50%;background:#3b2370;overflow:hidden}
@@ -109,9 +109,9 @@
 .mount{position:absolute;left:14px;top:16px;width:var(--cw)}
 .mount img{width:var(--cw);display:block;border-radius:6px;box-shadow:0 6px 14px rgba(42,20,80,.35)}
 .mount i{position:absolute;width:14px;height:14px;border:3px solid #b8892a}
-.lbl{font:500 12px var(--d2-sans);letter-spacing:.06em;color:var(--d2-ink-2)}
+.lbl{font:500 13px var(--d2-sans);letter-spacing:.05em;color:var(--d2-ink-2)}
 .stamps{display:flex;gap:10px;justify-content:space-between;margin-top:12px}
-.stamp{flex:1;min-width:0;height:64px;border:2px solid;border-radius:50%;display:grid;place-items:center;text-align:center;font:600 11.5px/1.1 var(--d2-sans);letter-spacing:.04em;text-transform:uppercase;padding:0 6px}
+.stamp{flex:1;min-width:0;height:64px;border:2px solid;border-radius:50%;display:grid;place-items:center;text-align:center;font:600 12.5px/1.1 var(--d2-sans);letter-spacing:.02em;padding:0 4px}
 /* ---------- scan ---------- */
 .tracker{display:flex;gap:6px;align-items:center;font:500 13px var(--d2-sans);color:var(--d2-lav-300);white-space:nowrap}
 .tracker .on{color:var(--d2-lav-100)}.tracker .dn{color:var(--d2-gold-300)}
@@ -122,7 +122,7 @@
 .conf{display:flex;align-items:center;gap:8px;font:500 14px var(--d2-sans)}
 .conf .sg{display:flex;gap:3px}.conf .sg i{width:18px;height:8px;background:var(--d2-plum-600)}.conf .sg i.f{background:var(--d2-lav-200)}
 .cand{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--d2-plum-700)}
-.nocard{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(-45deg,rgba(201,168,238,.08) 0 5px,transparent 5px 10px);box-shadow:inset 0 0 0 1.5px var(--d2-plum-600);color:var(--d2-lav-300);font:500 12px/1.25 var(--d2-sans)}
+.nocard{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(-45deg,rgba(201,168,238,.08) 0 5px,transparent 5px 10px);box-shadow:inset 0 0 0 1.5px #8f74c4;color:var(--d2-lav-300);font:500 13px/1.25 var(--d2-sans)}
 .warnline{border-left:3px solid var(--d2-gold-300);padding:2px 0 2px 10px;font:400 14px/1.45 var(--d2-sans);color:var(--d2-lav-100)}
 /* ---------- journal ---------- */
 .nb{background:var(--d2-ivory);color:var(--d2-ink);background-image:repeating-linear-gradient(transparent 0 31px,#e7d8b6 31px 32px);background-position:0 12px}
@@ -146,9 +146,9 @@
 .brow .s{font:400 13px var(--d2-sans);color:var(--d2-lav-300)}
 .brow .p{font:600 16px var(--d2-sans);color:var(--d2-lav-100)}
 .you{background:rgba(66,41,111,.45);margin:0 -16px;padding:0 16px}
-@media (max-width:340px){.stagebox{--cw:104px;--sw:102px;height:236px}.who .av{transform:scale(.86);margin:-6px}.pd-card{width:176px!important}.hide320{display:none!important}.ctabs{gap:16px}.ctabs a{font-size:15px}}
+@media (max-width:340px){.stamps{gap:4px}.stamp{transform:none!important;letter-spacing:0}.amb-ph{aspect-ratio:3/1!important}.stamp{height:58px}.stagebox{--cw:104px;--sw:102px;height:236px}.who .av{transform:scale(.86);margin:-6px}.pd-card{width:176px!important}.hide320{display:none!important}.ctabs{gap:16px}.ctabs a{font-size:15px}}
 </style></head>
-<body><div class="d2-screen env-play" data-scroll="520"><div class="d2-mock">MOCKUP: design exploration, not the app</div><div class="mock-fx">Fixture: Broad Leaf Plantain is Mastered for this player</div><header class="d2-header"><a class="backbtn"><svg class="ic" width="8" height="14" viewBox="0 0 4 7" shape-rendering="crispEdges" style="" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#f6ebfd"/><rect x="2" y="1" width="1" height="1" fill="#f6ebfd"/><rect x="3" y="1" width="1" height="1" fill="#f6ebfd"/><rect x="1" y="2" width="1" height="1" fill="#f6ebfd"/><rect x="2" y="2" width="1" height="1" fill="#f6ebfd"/><rect x="0" y="3" width="1" height="1" fill="#f6ebfd"/><rect x="1" y="3" width="1" height="1" fill="#f6ebfd"/><rect x="1" y="4" width="1" height="1" fill="#f6ebfd"/><rect x="2" y="4" width="1" height="1" fill="#f6ebfd"/><rect x="2" y="5" width="1" height="1" fill="#f6ebfd"/><rect x="3" y="5" width="1" height="1" fill="#f6ebfd"/><rect x="3" y="6" width="1" height="1" fill="#f6ebfd"/></svg>Collection</a><a class="d2-avatar" aria-label="Field Pass (profile)" style=""><img src="../../../../../../public/cards/animated/still/taraxacum-officinale.png" alt=""></a></header>
+<body><div class="d2-screen env-play" data-scroll="520" data-scroll-small="520"><div class="d2-mock">MOCKUP: design exploration, not the app</div><div class="mock-fx">Fixture: Broad Leaf Plantain is Mastered for this player</div><header class="d2-header"><a class="backbtn"><svg class="ic" width="8" height="14" viewBox="0 0 4 7" shape-rendering="crispEdges" style="" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#f6ebfd"/><rect x="2" y="1" width="1" height="1" fill="#f6ebfd"/><rect x="3" y="1" width="1" height="1" fill="#f6ebfd"/><rect x="1" y="2" width="1" height="1" fill="#f6ebfd"/><rect x="2" y="2" width="1" height="1" fill="#f6ebfd"/><rect x="0" y="3" width="1" height="1" fill="#f6ebfd"/><rect x="1" y="3" width="1" height="1" fill="#f6ebfd"/><rect x="1" y="4" width="1" height="1" fill="#f6ebfd"/><rect x="2" y="4" width="1" height="1" fill="#f6ebfd"/><rect x="2" y="5" width="1" height="1" fill="#f6ebfd"/><rect x="3" y="5" width="1" height="1" fill="#f6ebfd"/><rect x="3" y="6" width="1" height="1" fill="#f6ebfd"/></svg>Collection</a><a class="d2-avatar" aria-label="Field Pass (profile)" style=""><img src="../../../../../../public/cards/animated/still/taraxacum-officinale.png" alt=""></a></header>
 <div class="d2-scroll" style="padding-top:0">
 <div class="pd-top" style="padding-top:62px;padding-bottom:26px">
  <img class="pd-card" src="../../../../../../public/cards/plantago-major.webp" style="width:214px" alt="Card 14, Broad Leaf Plantain, front">

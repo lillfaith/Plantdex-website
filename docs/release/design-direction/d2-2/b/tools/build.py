@@ -44,7 +44,7 @@ CSS = r'''
 .lt .backbtn{color:var(--d2-ink)}
 /* ---------- collection ---------- */
 .ctabs{display:flex;gap:22px;height:44px;align-items:stretch}
-.ctabs a{display:flex;align-items:center;font:500 15px var(--d2-sans);color:var(--d2-lav-300);text-decoration:none;position:relative;white-space:nowrap}
+.ctabs a{min-width:44px;justify-content:center;display:flex;align-items:center;font:500 15px var(--d2-sans);color:var(--d2-lav-300);text-decoration:none;position:relative;white-space:nowrap}
 .ctabs a[aria-current]{color:var(--d2-lav-100);font-weight:700}
 .ctabs a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;background:var(--d2-ivory)}
 .csum{display:flex;align-items:baseline;gap:6px;font:400 13px/1.3 var(--d2-sans);color:var(--d2-lav-200);white-space:nowrap}
@@ -53,7 +53,7 @@ CSS = r'''
 .sbar i{display:block;height:100%}
 .ctl{display:flex;gap:8px;margin-top:10px}
 .srch{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;background:var(--d2-plum-800);font:400 15px var(--d2-sans);color:#cdb9ea;white-space:nowrap;overflow:hidden}
-.ibtn{display:flex;align-items:center;justify-content:center;gap:7px;height:44px;min-width:44px;padding:0 12px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--d2-plum-600);font:500 15px var(--d2-sans);color:var(--d2-lav-100);white-space:nowrap}
+.ibtn{display:flex;align-items:center;justify-content:center;gap:7px;height:44px;min-width:44px;padding:0 12px;background:transparent;box-shadow:inset 0 0 0 1.5px #8f74c4;font:500 15px var(--d2-sans);color:var(--d2-lav-100);white-space:nowrap}
 .ibtn.sq{padding:0;width:44px}
 .ibtn .n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;background:var(--d2-lav-200);color:var(--d2-ink);font:700 12px var(--d2-sans)}
 .grid{display:grid;gap:16px 12px;margin-top:14px}
@@ -105,7 +105,7 @@ CSS = r'''
 .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font:500 13px var(--d2-sans);color:var(--d2-lav-200)}
 .meta span{display:inline-flex;align-items:center;gap:6px}
 .flip{display:flex;justify-content:center;margin-top:10px;gap:0}
-.flip a{min-height:44px;min-width:84px;display:flex;align-items:center;justify-content:center;font:500 15px var(--d2-sans);color:var(--d2-lav-300);box-shadow:inset 0 0 0 1.5px var(--d2-plum-600)}
+.flip a{min-height:44px;min-width:84px;display:flex;align-items:center;justify-content:center;font:500 15px var(--d2-sans);color:var(--d2-lav-300);box-shadow:inset 0 0 0 1.5px #8f74c4}
 .flip a[aria-pressed=true]{background:var(--d2-lav-200);color:var(--d2-ink);font-weight:700;box-shadow:none}
 .pd-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(242,199,92,0),rgba(242,199,92,.7),rgba(242,199,92,0))}
 .ed{background:var(--d2-ivory);color:var(--d2-ink);--d2-focus:var(--d2-plum-950)}
@@ -132,7 +132,7 @@ CSS = r'''
 .paper{position:relative;z-index:2;background:linear-gradient(#fbf4e4,#f6ecd6);color:var(--d2-ink);padding:14px 14px 12px;box-shadow:0 0 0 1px #d9c59c}
 .paper .d2-cap{color:var(--d2-ink-2)}
 .paper::before{content:"";position:absolute;inset:5px;border:1px solid #e3d2ac;pointer-events:none}
-.pp-head{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--d2-sans);letter-spacing:.16em;color:var(--d2-ink-2)}
+.pp-head{display:flex;justify-content:space-between;align-items:center;font:500 13px var(--d2-sans);letter-spacing:.14em;color:var(--d2-ink-2)}
 .who{display:flex;gap:14px;align-items:center;margin-top:12px}
 .av{position:relative;width:84px;height:84px;flex:none}
 .av .in{position:absolute;inset:8px;border-radius:50%;background:#3b2370;overflow:hidden}
@@ -142,9 +142,9 @@ CSS = r'''
 .mount{position:absolute;left:14px;top:16px;width:var(--cw)}
 .mount img{width:var(--cw);display:block;border-radius:6px;box-shadow:0 6px 14px rgba(42,20,80,.35)}
 .mount i{position:absolute;width:14px;height:14px;border:3px solid #b8892a}
-.lbl{font:500 12px var(--d2-sans);letter-spacing:.06em;color:var(--d2-ink-2)}
+.lbl{font:500 13px var(--d2-sans);letter-spacing:.05em;color:var(--d2-ink-2)}
 .stamps{display:flex;gap:10px;justify-content:space-between;margin-top:12px}
-.stamp{flex:1;min-width:0;height:64px;border:2px solid;border-radius:50%;display:grid;place-items:center;text-align:center;font:600 11.5px/1.1 var(--d2-sans);letter-spacing:.04em;text-transform:uppercase;padding:0 6px}
+.stamp{flex:1;min-width:0;height:64px;border:2px solid;border-radius:50%;display:grid;place-items:center;text-align:center;font:600 12.5px/1.1 var(--d2-sans);letter-spacing:.02em;padding:0 4px}
 /* ---------- scan ---------- */
 .tracker{display:flex;gap:6px;align-items:center;font:500 13px var(--d2-sans);color:var(--d2-lav-300);white-space:nowrap}
 .tracker .on{color:var(--d2-lav-100)}.tracker .dn{color:var(--d2-gold-300)}
@@ -155,7 +155,7 @@ CSS = r'''
 .conf{display:flex;align-items:center;gap:8px;font:500 14px var(--d2-sans)}
 .conf .sg{display:flex;gap:3px}.conf .sg i{width:18px;height:8px;background:var(--d2-plum-600)}.conf .sg i.f{background:var(--d2-lav-200)}
 .cand{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--d2-plum-700)}
-.nocard{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(-45deg,rgba(201,168,238,.08) 0 5px,transparent 5px 10px);box-shadow:inset 0 0 0 1.5px var(--d2-plum-600);color:var(--d2-lav-300);font:500 12px/1.25 var(--d2-sans)}
+.nocard{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(-45deg,rgba(201,168,238,.08) 0 5px,transparent 5px 10px);box-shadow:inset 0 0 0 1.5px #8f74c4;color:var(--d2-lav-300);font:500 13px/1.25 var(--d2-sans)}
 .warnline{border-left:3px solid var(--d2-gold-300);padding:2px 0 2px 10px;font:400 14px/1.45 var(--d2-sans);color:var(--d2-lav-100)}
 /* ---------- journal ---------- */
 .nb{background:var(--d2-ivory);color:var(--d2-ink);background-image:repeating-linear-gradient(transparent 0 31px,#e7d8b6 31px 32px);background-position:0 12px}
@@ -179,7 +179,7 @@ CSS = r'''
 .brow .s{font:400 13px var(--d2-sans);color:var(--d2-lav-300)}
 .brow .p{font:600 16px var(--d2-sans);color:var(--d2-lav-100)}
 .you{background:rgba(66,41,111,.45);margin:0 -16px;padding:0 16px}
-@media (max-width:340px){.stagebox{--cw:104px;--sw:102px;height:236px}.who .av{transform:scale(.86);margin:-6px}.pd-card{width:176px!important}.hide320{display:none!important}.ctabs{gap:16px}.ctabs a{font-size:15px}}
+@media (max-width:340px){.stamps{gap:4px}.stamp{transform:none!important;letter-spacing:0}.amb-ph{aspect-ratio:3/1!important}.stamp{height:58px}.stagebox{--cw:104px;--sw:102px;height:236px}.who .av{transform:scale(.86);margin:-6px}.pd-card{width:176px!important}.hide320{display:none!important}.ctabs{gap:16px}.ctabs a{font-size:15px}}
 '''
 
 def px(rows, pal, s=2, extra=''):
@@ -231,12 +231,12 @@ def header(title=None, back=None, av='taraxacum-officinale', av_on=False, light=
     return (f'<header class="d2-header">{left}<a class="d2-avatar" aria-label="Field Pass (profile)"'
             f'{" aria-current=page" if av_on else ""} style="{ring}"><img src="{still(av)}" alt=""></a></header>')
 
-def page(name, body, active=None, sizes=BOTH, cls='env-play', bar=0, light=False, fixture=None, scroll=0, extra_css=''):
+def page(name, body, active=None, sizes=BOTH, cls='env-play', bar=0, light=False, fixture=None, scroll=0, extra_css='', scroll_small=None):
     barcls = {0: '', 1: ' has-bar-1', 2: ' has-bar-2'}[bar]
     fxl = f'<div class="mock-fx">{fixture}</div>' if fixture else ''
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{name}</title><link rel="stylesheet" href="{SYS}"><style>:root{{--d2-safe-b:34px}}{CSS}{extra_css}</style></head>
-<body><div class="d2-screen {cls}{barcls}{" lt" if light else ""}" data-scroll="{scroll}"><div class="d2-mock">{MOCK}</div>{fxl}{body}{nav(active) if active != "none" else ""}</div></body></html>'''
+<body><div class="d2-screen {cls}{barcls}{" lt" if light else ""}" data-scroll="{scroll}" data-scroll-small="{scroll if scroll_small is None else scroll_small}"><div class="d2-mock">{MOCK}</div>{fxl}{body}{nav(active) if active != "none" else ""}</div></body></html>'''
     open(f'{B}/html/{name}.html', 'w').write(html)
     for w, h in sizes: SHOTS.append((name, w, h))
 
@@ -486,7 +486,7 @@ def tracker(k):  # 0 photographed, 1 suggested, 2 collected
     return '<div class="tracker" aria-label="Scan progress">' + '<i></i>'.join(out) + '</div>'
 
 SAFE = '<p class="warnline" style="margin-top:14px">A suggestion only. Never eat, drink or apply a plant because an app named it.</p>'
-FX_PH = 'Photos: fixture stand-ins for the player\'s camera photos'
+FX_PH = 'photos are fixture stand-ins'
 
 def photo_review(name, sizes):
     body = f'''{header("Scan")}
@@ -496,14 +496,14 @@ def photo_review(name, sizes):
  <p class="d2-cap" style="margin-top:4px">Only the photos you took are shown. Nothing is sent until you tap Identify this plant.</p>
  <div class="ph" style="margin-top:12px;aspect-ratio:4/3"><img src="{PH}dandelion-flower-head.webp" alt="Your photo 1"><span class="t">1 · Whole plant</span></div>
  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px">
-  <div class="ph" style="aspect-ratio:1;box-shadow:0 0 0 2px var(--d2-ivory)"><img src="{PH}dandelion-flower-head.webp" alt=""><span class="t" style="font-size:12px">1</span></div>
-  <div class="ph" style="aspect-ratio:1"><img src="{PH}dandelion-rosette-leaf.webp" alt="Your photo 2"><span class="t" style="font-size:12px">2 · Leaf + stem</span></div>
+  <div class="ph" style="aspect-ratio:1;box-shadow:0 0 0 2px var(--d2-ivory)"><img src="{PH}dandelion-flower-head.webp" alt=""><span class="t">1</span></div>
+  <div class="ph" style="aspect-ratio:1"><img src="{PH}dandelion-rosette-leaf.webp" alt="Your photo 2"><span class="t">2 · Leaf + stem</span></div>
   <a class="nocard" style="aspect-ratio:1;font-size:13px">{ic("plus", "#c9a8ee")}<span>Add Detail<br>(optional)</span></a>
  </div>
  <p class="d2-cap" style="margin-top:12px;color:var(--d2-lav-100)">Taken with the in-app camera. That makes it eligible to collect; it is not proof of where the plant was.</p>
 </div></div>
 {actions('<a class="d2-btn d2-btn--primary d2-notch">Identify this plant</a><a class="d2-btn d2-btn--secondary d2-notch">' + ic("camera") + 'Retake a photo</a>')}'''
-    page(name, body, 'scan', sizes=sizes, bar=2, fixture=FX_PH)
+    page(name, body, 'scan', sizes=sizes, bar=2, fixture='Photos are fixture stand-ins for the player\'s own')
 photo_review('40a-scan-photo-review', BOTH)
 
 def likely(name, sizes):
@@ -524,7 +524,7 @@ def likely(name, sizes):
  {SAFE}
 </div></div>
 {actions('<a class="d2-btn d2-btn--primary d2-notch">Check traits to collect</a><a class="d2-btn d2-btn--tertiary">Not this plant</a>')}'''
-    page(name, body, 'scan', sizes=sizes, bar=2, fixture='Fixture: Dandelion not yet discovered. ' + FX_PH)
+    page(name, body, 'scan', sizes=sizes, bar=2, fixture='Fixture: Dandelion undiscovered; ' + FX_PH)
 likely('40b-scan-likely', BOTH)
 
 def ambiguous(name, sizes):
@@ -540,7 +540,7 @@ def ambiguous(name, sizes):
     body = f'''{header("Scan")}
 <div class="d2-scroll sc"><div class="gut">
  {tracker(1)}
- <div class="ph" style="margin-top:12px;aspect-ratio:2/1"><img src="{PH}dandelion-flower-head.webp" alt="Your photo" style="object-position:50% 40%"><span class="t">Your photo</span></div>
+ <div class="ph amb-ph" style="margin-top:12px;aspect-ratio:2/1"><img src="{PH}dandelion-flower-head.webp" alt="Your photo" style="object-position:50% 40%"><span class="t">Your photo</span></div>
  <div class="d2-eyebrow" style="margin-top:14px">Two plants fit</div>
  <h2 class="d2-title" style="margin-top:4px">Which is closer?</h2>
  <p class="d2-cap" style="margin:4px 0 8px">The identifier cannot separate these two. Neither is chosen for you, and having a Plantdex card does not make one more likely.</p>
@@ -548,7 +548,7 @@ def ambiguous(name, sizes):
  {SAFE}
 </div></div>
 {actions('<a class="d2-btn d2-btn--tertiary">' + ic("camera") + ' Take another photo</a>')}'''
-    page(name, body, 'scan', sizes=sizes, bar=1, fixture='Fixture: Dandelion not yet discovered. ' + FX_PH)
+    page(name, body, 'scan', sizes=sizes, bar=1, fixture='Fixture: Dandelion undiscovered; ' + FX_PH)
 ambiguous('40c-scan-ambiguous', BOTH)
 
 def held(name, st, sizes):
@@ -578,7 +578,7 @@ def held(name, st, sizes):
  {SAFE}
 </div></div>
 {actions(f'<a class="d2-btn d2-btn--primary d2-notch">{prim}</a><a class="d2-btn d2-btn--tertiary">{sec}</a>')}'''
-    page(name, body, 'scan', sizes=sizes, bar=2, fixture=f'State fixture: Dandelion already {STAGE_W[st]}. ' + FX_PH)
+    page(name, body, 'scan', sizes=sizes, bar=2, fixture=f'State fixture: Dandelion already {STAGE_W[st]}; ' + FX_PH)
 held('40d-scan-already-discovered', 'discovered', BOTH)
 held('40e-scan-mastery-attempt', 'learned', BOTH)
 
@@ -610,7 +610,7 @@ def outcome(name, eyebrow, title, text, k, prim, sec=None, photo=True, dim=False
     body = f'''{header("Scan")}<div class="d2-scroll sc"><div class="gut">{tracker(k)}{ph}
  <div class="d2-eyebrow" style="margin-top:14px">{eyebrow}</div><h2 class="d2-title" style="margin-top:4px">{title}</h2>
  <p class="d2-body" style="margin-top:8px;color:var(--d2-lav-200)">{text}</p>{tg}{SAFE}</div></div>{actions(acts)}'''
-    page(name, body, 'scan', sizes=ONE, bar=2 if sec else 1, fixture=FX_PH if photo else None)
+    page(name, body, 'scan', sizes=ONE, bar=2 if sec else 1, fixture='Photos are fixture stand-ins' if photo else None)
 
 outcome('41a-scan-weak', 'A weak match', 'Maybe Dandelion', 'The photo may be blurry or too far away. This is not a confirmed identification and nothing was collected. Try a closer photo of the whole plant in good light.', 1, 'Take another photo', 'Not this plant')
 outcome('41b-scan-rejected', 'Not recognised as a plant', 'This does not look like a plant', 'The identifier did not find a plant in this photo. Nothing was suggested or collected.', 1, 'Take another photo', 'Back to Scan', dim=True)
@@ -641,9 +641,9 @@ def journal(name, sizes):
     page(name, body, 'cards', sizes=sizes, fixture='Fixture entries')
 journal('50a-journal', BOTH)
 
-def journal_edit(name, sizes):
+def journal_edit(name, sizes, scroll=0):
     body = f'''<header class="d2-header" style="background:var(--d2-ivory)"><a class="backbtn" style="color:var(--d2-ink)">{ic('back','#2a1450')}Journal</a><span style="font:600 17px var(--d2-serif);color:var(--d2-ink)">Edit note</span><span style="width:52px"></span></header>
-<div class="d2-scroll ed gut" style="padding-top:64px">
+<div class="d2-scroll ed gut" style="padding-top:64px;padding-bottom:400px">
  <div class="row" style="gap:10px"><img src="{still("taraxacum-officinale")}" class="d2-px" style="width:68px" alt=""><div><div style="font:600 18px var(--d2-serif)">Dandelion</div><div class="d2-cap">Sighting · {fx("2 Jun")}</div></div></div>
  <label class="d2-label" style="display:block;margin:14px 0 6px" for="note">Note</label>
  <div class="d2-field d2-focus" id="note" style="min-height:112px;line-height:1.45;outline:3px solid var(--d2-plum-950);outline-offset:3px">Growing in the cracks by the steps, two flowers open. Seed head starting on the left one.<span style="border-left:2px solid var(--d2-ink);margin-left:1px"></span></div>
@@ -651,8 +651,8 @@ def journal_edit(name, sizes):
 </div>
 <div class="d2-actions d2-actions--row" style="bottom:300px;padding-bottom:12px;background:var(--d2-ivory);border-top:1px solid #e2d3b0"><a class="d2-btn d2-btn--tertiary" style="color:var(--d2-ink)">Cancel</a><a class="d2-btn d2-btn--primary d2-notch" style="flex:1">Save note</a></div>
 <div class="d2-kbd" aria-hidden="true">simulated keyboard (300px). Not Safari evidence.</div>'''
-    page(name, body, 'none', sizes=sizes, cls='env-learn', light=True, fixture='Keyboard is a simulated rectangle')
-journal_edit('50b-journal-edit-keyboard', BOTH)
+    page(name, body, 'none', sizes=sizes, cls='env-learn', light=True, fixture='Keyboard is a simulated rectangle', scroll_small=scroll)
+journal_edit('50b-journal-edit-keyboard', BOTH, scroll=64)
 
 def packet_svg(sp, w=84):
     p = PACK[sp]; g = p['grid']; f = p['fill']
@@ -721,7 +721,7 @@ def render(only=None):
             if only and not any(o in name for o in only): continue
             pg = br.new_page(viewport={'width': w, 'height': h}, device_scale_factor=3)
             pg.goto(f'file://{B}/html/{name}.html'); pg.wait_for_timeout(250)
-            pg.evaluate("()=>{const s=document.querySelector('.d2-screen');const y=+s.dataset.scroll;if(y){const c=document.querySelector('.d2-scroll');c.scrollTop=y}}")
+            pg.evaluate("()=>{const s=document.querySelector('.d2-screen');const y=innerWidth<340?+s.dataset.scrollSmall:+s.dataset.scroll;if(y){const c=document.querySelector('.d2-scroll');c.scrollTop=y}}")
             suf = '' if (w, h) == (390, 844) else f'-{w}x{h}'
             pg.screenshot(path=f'{B}/png/{name}{suf}.png'); pg.close()
         br.close()

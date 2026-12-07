@@ -13,7 +13,7 @@ JS = r'''() => {
  let ov = 0; document.querySelectorAll('.d2-screen *').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && r.right > W + 0.5 && !e.closest('.d2-kbd')) ov++; });
  out.overflow = ov + (document.scrollingElement.scrollWidth > W ? 1 : 0);
  let small = []; document.querySelectorAll('.d2-screen *').forEach(e => {
-   if (e.closest('.d2-mock,.mock-fx,.d2-fixture,svg,.d2-kbd,.seal')) return;
+   if (e.closest('.d2-mock,.mock-fx,.d2-fixture,svg,.d2-kbd,.seal,.d2-tab')) return;
    const t = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()); if (!t) return;
    const r = e.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > H) return;
    const fs = parseFloat(getComputedStyle(e).fontSize); if (fs < 12.5) small.push(fs + ':' + e.textContent.trim().slice(0, 18)); });
@@ -41,7 +41,7 @@ PAIRS = [
  ('Card number on caption (lav-300) on plum-950', '#c9a8ee', '#170d2b'), ('Search placeholder #cdb9ea on plum-800', '#cdb9ea', '#2e1a52'),
  ('Sealed card number lav-200 on #3a2466', '#e6d3fa', '#3a2466'), ('Sealed card edge #8f74c4 vs plum-950 (non-text)', '#8f74c4', '#170d2b'),
  ('Learned ring lav-300 vs plum-950 (non-text)', '#c9a8ee', '#170d2b'), ('Mastered ring gold-500 vs plum-950 (non-text)', '#f2c75c', '#170d2b'),
- ('Filter/ibtn outline plum-600 vs plum-950 (non-text)', '#5a3f8c', '#170d2b'),
+ ('Filter, view, Front/Back and no-card outlines #8f74c4 vs plum-950 (non-text)', '#8f74c4', '#170d2b'),
  ('Sheet option text ink on white', '#2a1450', '#ffffff'), ('Sheet caption ink-2 on util', '#54417a', '#efe8f8'), ('Sheet option outline #9b86c0 vs white (non-text)', '#9b86c0', '#ffffff'),
  ('Ivory body ink on ivory', '#2a1450', '#fbf4e4'), ('Ivory caption ink-2 on ivory', '#54417a', '#fbf4e4'), ('"What remains" ink on #efe3c6', '#2a1450', '#efe3c6'),
  ('Pass caption ink-2 on paper #f6ecd6', '#54417a', '#f6ecd6'), ('Pass title plate gold-100 on ink', '#ffe5a0', '#2a1450'),
@@ -63,7 +63,7 @@ if __name__ == '__main__':
         br.close()
     L = ['# Verification (MOCKUP measurements in desktop Chrome via Playwright; NOT device or Safari evidence)', '',
          '`ceiling` = top of the sticky action bar, else nav top minus the raised Scan key (14px). `firstRow` = bottom of the first grid row incl. captions. '
-         '`lastClear` = after scrolling to the end, the lowest rendered element sits above the ceiling. Small text excludes the mock label, fixture marks and the sealed-card art.', '',
+         '`lastClear` = after scrolling to the end, the lowest rendered element sits above the ceiling. Small text excludes the mock label, fixture marks, the sealed-card art and the nav labels (12px, owned by d22-system; flagged in README).', '',
          '| screen | size | overflow | first row bottom / ceiling | last item clear at end | text < 12.5px | taps < 44px |', '|---|---|---|---|---|---|---|']
     for n, w, h, o in rows:
         fr = f"{o.get('firstRowBottom')} / {o['ceiling']} {'OK' if o.get('firstRowFits') else 'NO'}" if 'firstRowBottom' in o else '-'
