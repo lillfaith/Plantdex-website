@@ -1,0 +1,299 @@
+{
+ "generated": "2026-12-07",
+ "base": "preview/first-find-3 @3c8a4040",
+ "note": "Paths relative to repo root; public/ is served from site root (/cards/...). Card art is generated; never hand-edit herbs.json, sprites.json or sprite PNGs.",
+ "assets": [
+  {
+   "id": "card-front",
+   "path": "public/cards/{herbId}.webp",
+   "count": 54,
+   "size": [
+    800,
+    1295
+   ],
+   "kind": "photo/illustrated card",
+   "use": "hero object in reveal, collection detail; NOT a background"
+  },
+  {
+   "id": "card-thumb",
+   "path": "public/cards/thumb/{herbId}.webp",
+   "count": 54,
+   "size": [
+    400,
+    648
+   ],
+   "use": "grid cards"
+  },
+  {
+   "id": "card-chip",
+   "path": "public/cards/chip/{herbId}.webp",
+   "count": 54,
+   "size": [
+    112,
+    181
+   ],
+   "use": "tiny strips, research chips"
+  },
+  {
+   "id": "card-back",
+   "path": "public/cards/back/{herbId}.webp",
+   "count": 54,
+   "size": [
+    800,
+    1295
+   ],
+   "use": "flip side"
+  },
+  {
+   "id": "card-portrait-sprite",
+   "path": "public/cards/sprite/{herbId}.webp",
+   "count": 54,
+   "size": [
+    276,
+    276
+   ],
+   "use": "static portrait; per-species colour sampling source"
+  },
+  {
+   "id": "animated-sheet",
+   "path": "public/cards/animated/{herbId}[-sprout|-growing].png",
+   "count": 163,
+   "size": [
+    2380,
+    140
+   ],
+   "frame": [
+    170,
+    140
+   ],
+   "note": "horizontal strip, frames/fps in src/data/sprites.json; 54 species x 3 stages =162, plus scout sheet",
+   "use": "characters; frame 0 = resting pose"
+  },
+  {
+   "id": "animated-still",
+   "path": "public/cards/animated/still/{herbId}[-stage].png",
+   "count": 163,
+   "size": [
+    170,
+    140
+   ],
+   "use": "static sprite (CSS background, pixelated)"
+  },
+  {
+   "id": "sprite-manifest",
+   "path": "src/data/sprites.json",
+   "use": "frameWidth/Height, frames, fps, personality, content ink box (fractions), stages"
+  },
+  {
+   "id": "scout",
+   "path": "public/scan/scout.png",
+   "size": [
+    2380,
+    140
+   ],
+   "use": "Scan mascot sheet (14 frames of 170x140)"
+  },
+  {
+   "id": "logo",
+   "path": "public/plantdex-logo.png",
+   "size": [
+    640,
+    683
+   ],
+   "use": "badge logo; Home hero/reveal stamp"
+  },
+  {
+   "id": "app-icon",
+   "path": "src/app/icon.png"
+  },
+  {
+   "id": "product-photos",
+   "path": "public/product/*.webp (+thumb/)",
+   "count": 6,
+   "use": "shop only (deck, pouches, stickers); real physical objects"
+  },
+  {
+   "id": "dandelion-reference",
+   "path": "public/reference/dandelion/dandelion-flower-head.webp",
+   "use": "Boss Form reference photo"
+  },
+  {
+   "id": "boss-form-photos",
+   "path": "public/boss-form/*.webp",
+   "count": 10,
+   "use": "challenge photographs (flag off)"
+  },
+  {
+   "id": "pixel-forest",
+   "path": "src/lib/pixel-art.ts#pixelForest",
+   "type": "code",
+   "size": [
+    48,
+    14
+   ],
+   "use": "tileable fern/mushroom strip data URI; foreground strip (repeat-x, integer scale)"
+  },
+  {
+   "id": "pixel-island",
+   "path": "src/lib/pixel-art.ts#pixelIsland",
+   "type": "code",
+   "size": [
+    44,
+    22
+   ],
+   "use": "floating island; Garden/Habitat vignette"
+  },
+  {
+   "id": "pixel-leaf",
+   "path": "src/lib/pixel-art.ts#pixelLeaf",
+   "type": "code",
+   "size": [
+    9,
+    8
+   ]
+  },
+  {
+   "id": "pixel-objects",
+   "path": "src/lib/pixel-art.ts#pixelObject",
+   "type": "code",
+   "names": [
+    "book",
+    "magnifier",
+    "mortar",
+    "emblem"
+   ],
+   "use": "small icons"
+  },
+  {
+   "id": "botanical-stage",
+   "path": "src/components/challenges/BotanicalStage.tsx",
+   "type": "code",
+   "use": "pine silhouettes (SVG), drifting seeds, golden light; contained wrapper - reusable scene scaffold"
+  },
+  {
+   "id": "seed-packet",
+   "path": "src/lib/seed-packet.ts + src/components/seedshelf/SeedPacket.tsx",
+   "type": "generated",
+   "use": "procedural pixel packets; collectible object"
+  },
+  {
+   "id": "shelf-decor",
+   "path": "src/components/seedshelf/ (wood boards, pots)",
+   "type": "code",
+   "use": "wood-700 wall, planks, pots: the only existing diegetic environment besides forest strip"
+  },
+  {
+   "id": "garden-stages",
+   "path": "public/cards/animated/*-sprout|-growing|(base)",
+   "note": "sprout/growing/flowering = mastery stage; src/lib/garden.ts"
+  },
+  {
+   "id": "frames",
+   "path": "src/lib/field-frames.ts",
+   "ids": [
+    "field-notes",
+    "amber-ring",
+    "laurel",
+    "compass-rose",
+    "bloom",
+    "starlight"
+   ],
+   "use": "CSS avatar frames, not images"
+  },
+  {
+   "id": "icons",
+   "path": "src/components/icons/PlantdexIcon.tsx, achievement-icons.ts",
+   "type": "code",
+   "use": "line/pixel icons"
+  },
+  {
+   "id": "fonts",
+   "path": "src/app/layout.tsx",
+   "value": "Outfit (UI), Fraunces (display/serif)"
+  },
+  {
+   "id": "colour-tokens",
+   "path": "src/app/globals.css",
+   "value": "plum-950..600, violet-900..100, gold-500/400/300, pink-accent #f280b3, wood-700..400, brand-plum #170d2b"
+  },
+  {
+   "id": "page-atmosphere",
+   "path": "src/components/PageAtmosphere.tsx",
+   "use": "fixed gradient ground per page; docs/page-themes.md"
+  }
+ ],
+ "can_be_full_width_background": [
+  "pixel-forest (as foreground strip only, 48x14 tile)",
+  "BotanicalStage scaffold",
+  "shelf-decor wood wall (Seed Shelf)",
+  "PageAtmosphere gradients (flat, not environments)"
+ ],
+ "cannot_be_background": [
+  "card art (portrait objects)",
+  "product photos",
+  "sprite sheets (characters)"
+ ],
+ "new_assets_required": [
+  {
+   "id": "N1",
+   "name": "Dusk meadow parallax set",
+   "purpose": "Home, Garden, Reveal, Field Board ground (Direction C; usable in A/B as tinted)",
+   "files": "3 PNG strips: far hills+sky 195x140 tileable-x, mid trees/fence 195x100 tileable-x, near grass+flowers 195x48 tileable-x (authored px, shown 2x-3x pixelated)",
+   "placement": "full width, behind/around content; near strip overlaps HUD edge"
+  },
+  {
+   "id": "N2",
+   "name": "Paper ground tile",
+   "purpose": "Direction A ground, Journal, Profile",
+   "size": "128x128 seamless, 4-6 colours, cream + faint fibre",
+   "placement": "body background, repeat"
+  },
+  {
+   "id": "N3",
+   "name": "Plate caption slip + specimen corner marks",
+   "purpose": "A: label, plate number, ruled frame",
+   "size": "9-slice 24x24 plus 4 corner marks 12x12",
+   "placement": "under/around card and journal plates"
+  },
+  {
+   "id": "N4",
+   "name": "Pocket device shell",
+   "purpose": "B: bezel around content, speaker grille, D-pad row as nav",
+   "size": "9-slice 48x48 + nav key sprites 7 x 24x24 (2 states)",
+   "placement": "outer frame, bottom nav"
+  },
+  {
+   "id": "N5",
+   "name": "Viewfinder brackets + shutter ring",
+   "purpose": "Scan capture (all directions)",
+   "size": "corner 16x16 x4, shutter 48x48 3 states",
+   "placement": "over camera feed"
+  },
+  {
+   "id": "N6",
+   "name": "Pixel nav icon set",
+   "purpose": "Home, Scan, Collection, Garden, Journal (+World/Profile)",
+   "size": "24x24, active+idle",
+   "placement": "bottom nav"
+  },
+  {
+   "id": "N7",
+   "name": "Empty garden plot + silhouette seed",
+   "purpose": "empty-state (PDF p7, p14)",
+   "size": "64x48 plot, uses existing sprite silhouette",
+   "placement": "Garden"
+  },
+  {
+   "id": "N8",
+   "name": "Reveal burst",
+   "purpose": "silhouette glint -> card flip (one-shot)",
+   "size": "8 frames of 128x128, or CSS-only",
+   "placement": "behind card"
+  }
+ ],
+ "minimal_first": [
+  "N1",
+  "N5",
+  "N6"
+ ]
+}
