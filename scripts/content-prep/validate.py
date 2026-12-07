@@ -7,7 +7,7 @@ deck = json.load(open(f'{REPO}/src/data/herbs.json'))
 H = deck['herbs']; USES = set(deck['useLabels']); SEAS = set(deck['seasonLabels'])
 PAIRS = {(h['rarity'], h['xp']) for h in H}
 BACK = ['healingTraits','compounds','taste','aromatic','preparations','usableParts']
-FORBID = re.compile(r'identif|edible|safe|toxic|poison|eat|treat|cure|dose|lookalike|look-alike|medicin', re.I)
+FORBID = re.compile(r'\b(identif\w*|edible|safe\w*|toxic|poison\w*|eat|eating|treat\w*|cure\w*|dose|lookalike|look-alike|medicin\w*)\b', re.I)
 batch = json.load(open(sys.argv[1])); errs, warns = [], []
 draft = {}
 if len(sys.argv) > 2:

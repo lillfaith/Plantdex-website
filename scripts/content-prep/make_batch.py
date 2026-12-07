@@ -31,6 +31,18 @@ if mode == 'montage':
         for j, (n, d, h) in enumerate(sub):
             c.paste(Image.open(d + '/back.png').convert('RGB').crop((50, 100, 750, 1150)).resize((525, 788)), (j * 525, 0))
         c.save(f'{out}/backs{tag}.png')
+    import numpy as np
+    def count(im, rows, pred, gap=25):
+        a = np.asarray(im)[rows[0]:rows[1], 40:560].astype(int); m = pred(a); cols = np.where(m.sum(axis=0) > 2)[0]
+        if not len(cols): return 0
+        return 1 + int((np.diff(cols) > gap).sum())
+    for n, d, h in cs:
+        im = Image.open(d + '/front.png').convert('RGB')
+        w = count(im, (760, 840), lambda a: (a[..., 2] > 170) & (a[..., 0] < 130) & (a[..., 1] > 130))
+        s_ = count(im, (850, 915), lambda a: (a[..., 0] > 240) & (a[..., 1] > 200) & (a[..., 2] < 110), 6)
+        t = count(im, (925, 1000), lambda a: (a[..., 0] > 200) & (a[..., 1] < 60) & (a[..., 2] < 60))
+        ok = (w, s_, t) == (h['stats']['water'], h['stats']['sun'], h['stats']['temperature'])
+        print(f"#{n} PIPCOUNT art w/s/t={w}/{s_}/{t} draft={h['stats']['water']}/{h['stats']['sun']}/{h['stats']['temperature']} {'OK' if ok else 'MISMATCH'}")
     for n, d, h in cs:
         b = h['back']; print(f"#{n} {h['commonName']} | {h['scientificName']} | {h['rarity']} {h['season']} uses={h['uses']} stats={h['stats']['water']}/{h['stats']['sun']}/{h['stats']['temperature']}")
         for k in ('healingTraits', 'compounds', 'taste', 'aromatic', 'preparations', 'usableParts'): print('   ', k, b[k])
