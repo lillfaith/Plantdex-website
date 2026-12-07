@@ -31,6 +31,9 @@ import { DiscoveryCelebration } from '../herbdex/DiscoveryCelebration';
 import { IdentifyTraitsPanel } from './IdentifyTraitsPanel';
 import { ScanCaution } from './ScanCaution';
 import { ScanOutcome } from './ScanOutcome';
+import { ScanCollectGate } from './ScanCollectGate';
+import { ScanReviewActions } from './ScanReviewActions';
+import { withReturnTo } from '@/lib/scan-first-find';
 import { SaveToSeedShelf } from '../seedshelf/SaveToSeedShelf';
 import { ProviderConsent, useProviderConsent } from './ProviderConsent';
 import {
@@ -636,6 +639,9 @@ export function ScanPanel() {
               ? `Ready with ${photos.length} photo${photos.length === 1 ? '' : 's'}.${photoMinimum === 1 && photos.length < 3 ? ' Extra angles are optional.' : ''}`
               : `Add ${photoMinimum - photos.length} more photo${photoMinimum - photos.length === 1 ? '' : 's'} to identify.`}
         </p>
+        <div className="mt-4">
+          <ScanCollectGate signedIn={!!user} />
+        </div>
         <span
           aria-hidden="true"
           className="scan-forest mt-4 block"
@@ -754,7 +760,7 @@ export function ScanPanel() {
             {rateLimited && !rateLimited.signedIn && (
               <p className="mt-2 text-sm text-violet-300">
                 <Link
-                  href="/account"
+                  href={withReturnTo('/account', '/scan')}
                   className="font-semibold text-gold-400 underline underline-offset-2 hover:text-gold-300"
                 >
                   Create a free account
@@ -1252,19 +1258,20 @@ export function ScanPanel() {
                 )}
               </>
             )}
-
-            {typeof result.remaining === 'number' && (
-              <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-violet-300">
-                <span aria-hidden="true" className="inline-block h-2 w-2 shrink-0 bg-gold-500" />
-                <span>
-                  <span className="font-bold tabular-nums text-gold-300">
-                    {result.remaining} identification{result.remaining === 1 ? '' : 's'}
-                  </span>{' '}
-                  left today.
-                </span>
-              </p>
-            )}
           </section>
+        )}
+
+        {result && result.candidates.length > 0 && !confirmed && (
+          <ScanReviewActions
+            onNoneMatch={() => setResult(null)}
+            onAnotherAngle={() => {
+              setResult(null);
+              document
+                .querySelector('[data-scan-add-angle], [data-slot-role]')
+                ?.scrollIntoView({ block: 'center' });
+            }}
+            onRetry={canIdentify && !busy && !outOfScans ? () => void run(photos) : undefined}
+          />
         )}
 
         {confirmBlock && !confirmed && (

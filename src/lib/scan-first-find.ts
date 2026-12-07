@@ -27,19 +27,12 @@ export const ADD_ANGLE = 'Add another angle';
 
 // --- sign in -----------------------------------------------------------------------------
 
-/**
- * STUB of the coordinator's `src/lib/return-to.ts` (`withReturnTo(path, target)`), coded to the
- * agreed signature until `coord/first-find-wiring` lands. Same-origin relative paths only.
- * Replace the body with an import when that file exists.
- */
-export function safeReturnPath(raw: string | null | undefined): string | null {
-  if (!raw || !raw.startsWith('/') || raw.startsWith('//') || raw.includes('\\') || /[\u0000-\u001f]/.test(raw)) return null;
-  return raw;
-}
+import { sanitizeReturnTo, validTarget, withReturnTo as withReturnToValidated } from './return-to';
 
+/** Validated by the coordinator's `return-to.ts`: app routes only, never an arbitrary path. */
+export const safeReturnPath = sanitizeReturnTo;
 export function withReturnTo(path: string, target: string | null | undefined): string {
-  const safe = safeReturnPath(target);
-  return safe ? `${path}?returnTo=${encodeURIComponent(safe)}` : path;
+  return withReturnToValidated(path, target);
 }
 
 /**
@@ -49,7 +42,9 @@ export function withReturnTo(path: string, target: string | null | undefined): s
  */
 export function signInHref(target?: string | null): string {
   const base = withReturnTo('/account', '/scan');
-  const safe = safeReturnPath(target ?? null);
+  // DISPLAY-ONLY herb id, validated against the catalogue; never part of any request.
+  const raw = target?.startsWith('/herbdex/') ? target.slice('/herbdex/'.length).replace(/\/$/, '') : target;
+  const safe = validTarget(raw ?? null);
   return safe ? `${base}&target=${encodeURIComponent(safe)}` : base;
 }
 

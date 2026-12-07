@@ -14,7 +14,7 @@ const fieldClass =
 const submitClass =
   'min-h-11 w-full rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep hover:bg-gold-400 disabled:opacity-60';
 
-export function SignUpForm() {
+export function SignUpForm({ returnTo }: { returnTo?: string | null } = {}) {
   const { signUp } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -27,7 +27,7 @@ export function SignUpForm() {
       setStatus('saving');
       setError(null);
       track('signup_started');
-      const result = await signUp(email, password);
+      const result = await signUp(email, password, returnTo);
       if (result.error) {
         setError(result.error);
         setStatus('idle');
@@ -41,7 +41,7 @@ export function SignUpForm() {
       track('signup_completed');
       setStatus(result.needsConfirmation ? 'sent' : 'done');
     },
-    [email, password, signUp],
+    [email, password, signUp, returnTo],
   );
 
   if (status === 'sent') {
@@ -162,7 +162,13 @@ export function SignInForm({ onForgotPassword }: { onForgotPassword: () => void 
  * account with that email" would turn this form into a way for anyone to check which
  * addresses are registered, and a player's email is the one identifier this app holds.
  */
-export function ForgotPasswordForm({ onCancel }: { onCancel: () => void }) {
+export function ForgotPasswordForm({
+  onCancel,
+  returnTo,
+}: {
+  onCancel: () => void;
+  returnTo?: string | null;
+}) {
   const { requestPasswordReset } = useAuth();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'saving' | 'sent'>('idle');
@@ -173,7 +179,7 @@ export function ForgotPasswordForm({ onCancel }: { onCancel: () => void }) {
       event.preventDefault();
       setStatus('saving');
       setError(null);
-      const result = await requestPasswordReset(email);
+      const result = await requestPasswordReset(email, returnTo);
       if (result.error) {
         setError(result.error);
         setStatus('idle');

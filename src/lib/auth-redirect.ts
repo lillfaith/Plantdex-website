@@ -29,6 +29,8 @@
  * knows it.
  */
 
+import { withReturnTo } from './return-to';
+
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 export const PASSWORD_RESET_PATH = '/account/reset/';
@@ -46,11 +48,25 @@ function absoluteUrl(origin: string, path: string): string {
 }
 
 /** Absolute URL of the password-reset page for the deployment `origin` serves. */
-export function passwordResetRedirectUrl(origin: string): string {
-  return absoluteUrl(origin, PASSWORD_RESET_PATH);
+export function passwordResetRedirectUrl(origin: string, returnTo?: string | null): string {
+  return absoluteUrl(origin, withReturnTo(PASSWORD_RESET_PATH, returnTo));
 }
 
 /** Absolute URL a signup confirmation link should return to. */
-export function signupConfirmRedirectUrl(origin: string): string {
-  return absoluteUrl(origin, SIGNUP_CONFIRM_PATH);
+export function signupConfirmRedirectUrl(origin: string, returnTo?: string | null): string {
+  return absoluteUrl(origin, withReturnTo(SIGNUP_CONFIRM_PATH, returnTo));
 }
+
+/*
+ * RETURN TARGET (first-find path). Both redirects may carry a validated `returnTo` query
+ * (`return-to.ts`; an invalid value is dropped, never forwarded). What it CANNOT carry:
+ *  - Supabase matches the redirect against its allow-list; a URL with a query string only
+ *    matches if the allow-list entry has a wildcard (`.../account/**`). Otherwise Supabase
+ *    falls back to the Site URL and the target is lost: the player is still signed in, just
+ *    not sent back. That is a dashboard setting no test can reach (docs/custom-domain.md).
+ *  - Inside the native wrapper `window.location.origin` is `capacitor://localhost`, which a
+ *    mail client cannot open: the confirmation link lands in a browser, not the app. Return
+ *    works for in-app password sign-in (no email step) and for web email links only.
+ *  - It is never stored. A player who confirms on another device or after the URL is gone
+ *    lands on /account/ with no target, which is correct.
+ */

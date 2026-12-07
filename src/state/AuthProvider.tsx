@@ -35,11 +35,11 @@ interface AuthContextValue {
   configured: boolean;
   session: Session | null;
   user: User | null;
-  signUp: (email: string, password: string) => Promise<SignUpResult>;
+  signUp: (email: string, password: string, returnTo?: string | null) => Promise<SignUpResult>;
   signIn: (email: string, password: string) => Promise<AuthResult>;
   signOut: () => Promise<void>;
   /** Email a recovery link. Resolves without error even when no such account exists. */
-  requestPasswordReset: (email: string) => Promise<AuthResult>;
+  requestPasswordReset: (email: string, returnTo?: string | null) => Promise<AuthResult>;
   /** Set a new password for the session a recovery link established. */
   updatePassword: (password: string) => Promise<AuthResult>;
   /**
@@ -103,7 +103,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       configured: supabase !== null,
       session,
       user: session?.user ?? null,
-      async signUp(email, password) {
+      async signUp(email, password, returnTo) {
         if (!supabase) return { error: NOT_CONFIGURED, needsConfirmation: false };
         // `emailRedirectTo` matters only once "Confirm email" is on in the Supabase
         // dashboard — which is exactly why it is easy to leave out. Without it the
@@ -113,7 +113,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: signupConfirmRedirectUrl(window.location.origin) },
+          options: { emailRedirectTo: signupConfirmRedirectUrl(window.location.origin, returnTo) },
         });
         return {
           error: error?.message ?? null,
@@ -134,10 +134,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setRecovering(false);
         await supabase.auth.signOut();
       },
-      async requestPasswordReset(email) {
+      async requestPasswordReset(email, returnTo) {
         if (!supabase) return { error: NOT_CONFIGURED };
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: passwordResetRedirectUrl(window.location.origin),
+          redirectTo: passwordResetRedirectUrl(window.location.origin, returnTo),
         });
         return { error: error?.message ?? null };
       },

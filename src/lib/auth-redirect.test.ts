@@ -77,3 +77,25 @@ describe('signupConfirmRedirectUrl', () => {
     );
   });
 });
+
+describe('returnTo carried through the email redirects', () => {
+  it('appends a validated returnTo to both, and nothing when absent', () => {
+    const o = 'https://plantdex.online';
+    expect(signupConfirmRedirectUrl(o, '/scan/')).toMatch(/\/account\/\?returnTo=%2Fscan%2F$/);
+    expect(passwordResetRedirectUrl(o, '/scan/')).toMatch(/\/account\/reset\/\?returnTo=%2Fscan%2F$/);
+    expect(signupConfirmRedirectUrl(o)).toMatch(/\/account\/$/);
+  });
+
+  it('drops an invalid returnTo instead of forwarding it', () => {
+    for (const bad of ['https://evil.example', '//evil.example', 'javascript:1', '/%2f%2fevil']) {
+      expect(signupConfirmRedirectUrl('https://plantdex.online', bad)).toMatch(/\/account\/$/);
+      expect(passwordResetRedirectUrl('https://plantdex.online', bad)).toMatch(/\/account\/reset\/$/);
+    }
+  });
+
+  it('works with the native wrapper origin (the link itself cannot reopen the app)', () => {
+    expect(signupConfirmRedirectUrl('capacitor://localhost', '/scan/')).toMatch(
+      /^capacitor:\/\/localhost\/.*account\/\?returnTo=%2Fscan%2F$/,
+    );
+  });
+});

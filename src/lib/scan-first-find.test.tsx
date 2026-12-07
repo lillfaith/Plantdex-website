@@ -44,15 +44,15 @@ describe('signed-out collect area', () => {
     expect(html).toContain('Sign in to collect');
     expect(html).toContain('Identify only');
     expect(html).toContain('Browse cards');
-    expect(html).toContain('href="/account?returnTo=%2Fscan&amp;target=%2Fherbdex%2Ftaraxacum-officinale"');
-    expect(collectGate({ signedIn: false }).signInHref).toBe('/account?returnTo=%2Fscan');
+    expect(html).toContain('href="/account?returnTo=%2Fscan%2F&amp;target=taraxacum-officinale"');
+    expect(collectGate({ signedIn: false }).signInHref).toBe('/account?returnTo=%2Fscan%2F');
   });
   it('renders nothing when signed in', () => {
     expect(renderToStaticMarkup(<ScanCollectGate signedIn />)).toBe('');
   });
   it('rejects off-site and malformed targets (open redirect)', () => {
     for (const bad of ['https://evil.test', '//evil.test', 'javascript:alert(1)', '/a\\b', '']) expect(safeReturnPath(bad)).toBeNull();
-    expect(signInHref('//evil.test')).toBe('/account?returnTo=%2Fscan');
+    expect(signInHref('//evil.test')).toBe('/account?returnTo=%2Fscan%2F');
     expect(withReturnTo('/account', '/scan')).toContain('returnTo=');
   });
   it('the target is display-only: it appears in no request, ranking or claim module', () => {

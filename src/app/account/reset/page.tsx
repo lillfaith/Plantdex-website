@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { returnToFrom } from '@/lib/return-to';
 import { useAuth } from '@/state/AuthProvider';
 import { NewPasswordForm } from '@/components/auth/AuthForms';
 import { SafetyNotice } from '@/components/SafetyNotice';
@@ -21,6 +22,10 @@ import { SafetyNotice } from '@/components/SafetyNotice';
 export default function ResetPasswordPage() {
   const { ready, configured, user, recovering } = useAuth();
   const [done, setDone] = useState(false);
+  const [returnTo, setReturnTo] = useState<string | null>(null);
+  useEffect(() => {
+    setReturnTo(returnToFrom(window.location.search));
+  }, []);
 
   return (
     <main id="main" className="mx-auto max-w-md px-4 py-8">
@@ -40,10 +45,10 @@ export default function ResetPasswordPage() {
             Your password has been changed. Your collection is exactly as you left it.
           </p>
           <Link
-            href="/account"
+            href={returnTo ?? '/account'}
             className="mt-4 inline-flex min-h-11 items-center rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep hover:bg-gold-400"
           >
-            Go to your account
+            {returnTo ? 'Carry on' : 'Go to your account'}
           </Link>
         </section>
       )}

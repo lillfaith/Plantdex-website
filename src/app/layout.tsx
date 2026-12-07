@@ -12,6 +12,7 @@ import { AppWalkthrough } from '@/components/start/AppWalkthrough';
 import { EarnedMomentMount } from '@/state/EarnedMomentMount';
 import { CollectionRefusalNotice } from '@/components/ui/CollectionRefusalNotice';
 import { BoardTrophyLink } from '@/components/leaderboard/BoardTrophyLink';
+import { welcomeHeadScript } from '@/lib/first-run';
 import './globals.css';
 
 const outfit = Outfit({
@@ -51,7 +52,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${outfit.variable} ${fraunces.variable}`} suppressHydrationWarning>
+      <head>
+        {/* First-frame bridge: reads localStorage only, writes nothing, never decides to show the welcome. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: welcomeHeadScript(process.env.NEXT_PUBLIC_BASE_PATH ?? ''),
+          }}
+        />
+      </head>
       <body>
         {/* Before the skip link in the DOM but behind everything on screen: it is fixed at
             -z-10 and aria-hidden, so it is never a tab stop and never read aloud. */}
