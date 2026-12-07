@@ -2,7 +2,7 @@
   "name": "plantdex-website",
   "version": "0.2.0",
   "private": true,
-  "description": "Plantdex \u2014 storefront and Herbdex companion app for the Plantdex herbalism card deck.",
+  "description": "Plantdex — storefront and Herbdex companion app for the Plantdex herbalism card deck.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -24,12 +24,16 @@
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
+    "@capacitor/camera": "8.2.6",
+    "@capacitor/core": "8.6.2",
     "@supabase/supabase-js": "^2.112.3",
     "next": "16.3.2",
     "react": "19.1.1",
     "react-dom": "19.1.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.6.2",
+    "@capacitor/ios": "8.6.2",
     "@tailwindcss/postcss": "4.1.13",
     "@types/node": "22.18.1",
     "@types/react": "19.1.13",

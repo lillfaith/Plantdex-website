@@ -385,6 +385,17 @@
     {
       "owner": "coordinator",
       "tier": 1,
+      "why": "iOS wrapper spike (TEST only). The native project, its Info.plist usage strings, the Capacitor config and the isolated bridge under src/lib/native-wrapper change what Apple reviews and what permissions the app asks for, so they land as one reviewed change and are never edited by a feature lane. The bridge is flag-gated (NEXT_PUBLIC_NATIVE_WRAPPER) and must stay out of the static export when off. Wiring it into src/components/scan is a Shared Change Request to the scan lane.",
+      "globs": [
+        "capacitor.config.ts",
+        "ios/**",
+        "src/lib/native-wrapper/**",
+        "scripts/ios-*"
+      ]
+    },
+    {
+      "owner": "coordinator",
+      "tier": 1,
       "catchAll": true,
       "why": "Anything not named above is a shared file until somebody decides otherwise.",
       "globs": [

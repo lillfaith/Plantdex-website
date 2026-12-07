@@ -60,6 +60,9 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BOSS_FORMS: process.env.NEXT_PUBLIC_BOSS_FORMS ?? 'off',
     NEXT_PUBLIC_CONFIRM_SCAN_RPC: process.env.NEXT_PUBLIC_CONFIRM_SCAN_RPC ?? 'off',
     NEXT_PUBLIC_CAMERA_CAPTURE: process.env.NEXT_PUBLIC_CAMERA_CAPTURE ?? 'off',
+    // iOS wrapper spike. Literal 'off' unless set, so the bundler drops src/lib/native-wrapper's Capacitor
+    // imports from the static export. `native-wrapper.test.ts` pins this line.
+    NEXT_PUBLIC_NATIVE_WRAPPER: process.env.NEXT_PUBLIC_NATIVE_WRAPPER ?? 'off',
     NEXT_PUBLIC_SCAN_CONSENT: process.env.NEXT_PUBLIC_SCAN_CONSENT ?? 'off',
     NEXT_PUBLIC_MULTI_REGION: process.env.NEXT_PUBLIC_MULTI_REGION ?? 'off',
     NEXT_PUBLIC_EXPANSION_PILOT: process.env.NEXT_PUBLIC_EXPANSION_PILOT ?? 'off',
