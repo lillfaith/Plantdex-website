@@ -207,6 +207,7 @@
         "src/lib/export-*",
         "src/lib/supabase-client*",
         "src/lib/auth-redirect*",
+        "src/lib/return-to*",
         "src/lib/analytics*",
         "src/lib/asset-path*",
         "src/lib/delete-account*",

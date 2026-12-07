@@ -38,7 +38,7 @@ export function sanitizeReturnTo(raw: unknown): string | null {
   const path = '/' + segments.join('/');
   let ok = EXACT_ROUTES.includes(path);
   if (!ok && segments.length === 2 && segments[0] === 'herbdex') {
-    ok = getCatalogueEntry(segments[1]) !== undefined;
+    ok = getCatalogueEntry(segments[1] ?? '') !== undefined;
   }
   return ok ? path + '/' : null;
 }

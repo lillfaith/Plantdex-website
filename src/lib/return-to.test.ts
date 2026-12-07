@@ -124,3 +124,16 @@ describe('boundaries', () => {
     expect(src('./auth-redirect.ts')).not.toMatch(/discover|herbdex-reducer/);
   });
 });
+
+describe('account flow wiring', () => {
+  const page = src('../app/account/page.tsx');
+  it('reads returnTo from the URL once and never stores it', () => {
+    expect(page).toMatch(/returnToFrom\(window\.location\.search\)/);
+    expect(page).not.toMatch(/localStorage|sessionStorage/);
+  });
+  it('passes it to sign-up and reset, and only navigates (no reducer or discovery)', () => {
+    expect(page).toMatch(/<SignUpForm returnTo=\{returnTo\}/);
+    expect(page).toMatch(/<ForgotPasswordForm[\s\S]*?returnTo=\{returnTo\}/);
+    expect(page).not.toMatch(/discover\(|herbdex-reducer|useHerbdex/);
+  });
+});

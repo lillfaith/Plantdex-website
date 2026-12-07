@@ -1,7 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { hasImportBeenOffered, hasLocalProgressToImport } from '@/lib/import-local-progress';
+import { returnToFrom } from '@/lib/return-to';
 import { useAuth } from '@/state/AuthProvider';
 import { ForgotPasswordForm, SignInForm, SignUpForm } from '@/components/auth/AuthForms';
 import { ImportLocalProgressDialog } from '@/components/auth/ImportLocalProgressDialog';
@@ -10,6 +13,34 @@ import { SafetyNotice } from '@/components/SafetyNotice';
 export default function AccountPage() {
   const { ready, configured, user } = useAuth();
   const [forgot, setForgot] = useState(false);
+  const router = useRouter();
+  // Read once from the URL, validated, and held in component state only: never stored, so
+  // it cannot leak to the next account on a shared device. Read in an effect (not
+  // useSearchParams) because this page is a static export.
+  const [returnTo, setReturnTo] = useState<string | null>(null);
+  useEffect(() => {
+    setReturnTo(returnToFrom(window.location.search));
+  }, []);
+  // Navigation only. Arriving here signed in sends the player on; it records nothing and
+  // credits nothing, so a scan made while signed out is never retro-credited by this hop.
+  // It waits for the one-time local-progress offer first: that dialog lives on THIS page, and
+  // leaving before it opens would defer a player's device progress to a later visit.
+  const userId = user?.id ?? null;
+  useEffect(() => {
+    if (!(configured && ready && userId && returnTo)) return;
+    let cancelled = false;
+    const go = () => {
+      if (!cancelled) router.replace(returnTo);
+    };
+    if (hasImportBeenOffered(userId)) {
+      go();
+    } else {
+      hasLocalProgressToImport().then((has) => (has ? undefined : go()), go);
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [configured, ready, userId, returnTo, router]);
 
   return (
     <main id="main" className="mx-auto max-w-md px-4 py-8">
@@ -57,7 +88,7 @@ export default function AccountPage() {
             )}
             <div className="mt-4">
               {forgot ? (
-                <ForgotPasswordForm onCancel={() => setForgot(false)} />
+                <ForgotPasswordForm onCancel={() => setForgot(false)} returnTo={returnTo} />
               ) : (
                 <SignInForm onForgotPassword={() => setForgot(true)} />
               )}
@@ -71,7 +102,7 @@ export default function AccountPage() {
                 Create an account
               </h2>
               <div className="mt-4">
-                <SignUpForm />
+                <SignUpForm returnTo={returnTo} />
               </div>
             </section>
           )}
