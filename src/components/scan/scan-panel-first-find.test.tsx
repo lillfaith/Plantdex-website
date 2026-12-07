@@ -6,15 +6,18 @@ const auth = vi.hoisted(() => ({ user: null as null | { id: string } }));
 vi.mock('@/state/AuthProvider', () => ({
   useAuth: () => ({ user: auth.user, ready: true, configured: true }),
 }));
-vi.mock('@/state/HerbdexProvider', () => ({
+vi.mock('@/state/HerbdexProvider', async () => {
+  const { progressFromXp } = await import('@/lib/progression');
+  return {
   useHerbdex: () => ({
     discover: () => ({ awarded: false }),
     isDiscovered: () => false,
     ready: true,
-    progress: { xp: 0, level: 1 },
+    progress: progressFromXp(0),
     state: { discoveries: {}, learned: {}, mastered: {}, research: {}, achievements: {} },
   }),
-}));
+  };
+});
 
 import { ScanPanel } from './ScanPanel';
 import {
@@ -31,14 +34,16 @@ function render(user: { id: string } | null): string | null {
   auth.user = user;
   try {
     return renderToStaticMarkup(<ScanPanel />);
-  } catch {
-    return null; // other providers missing in this harness; wiring assertions below still hold
+  } catch (e) {
+    void e;
+    return null;
   }
 }
 
 describe('ScanPanel mounts the First Find components', () => {
   it('signed out: the real sign-in gate renders with returnTo=/scan/, identify-only and browse', () => {
     const html = render(null);
+    expect(html, 'ScanPanel must render in the harness').not.toBeNull();
     if (html) {
       expect(html).toContain('data-scan-collect-gate="signed-out"');
       expect(html).toContain('returnTo=%2Fscan%2F');
