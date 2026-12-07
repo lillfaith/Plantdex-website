@@ -1,0 +1,6 @@
+# Shared Change Request (scan lane / coordinator): put the in-app camera entry in reach on /scan
+
+- From lane: ui   Branch: ui/checkpoint-1   Mockup: PlantDex Design Review p.3 ("Scan needs its camera in reach") and p.13.
+- Today `src/app/scan/page.tsx` + `ScanPanel.tsx` order: scout, heading, tagline, CollectFlow demo, XP/daily-goal panel (`ScanGoal`), the "Take one photo" strip, then the capture tile. At 390x844 the "Take a photo" tile starts at y=805, behind the bottom nav.
+- Done by the ui lane WITHOUT touching those files: a phone-only CSS rule in `globals.css` (`order: -1` on `section[aria-label='Identify a plant']`), which puts the capture tile at y=599 and keeps the "in-app camera can unlock a card; library only identifies" sentence in view. No element removed; consent, receipts, identify-only rule untouched.
+- Asks (scan lane owns): (1) make that order real in `ScanPanel.tsx` so the CSS rule can be deleted; (2) per the review, shrink `CollectFlow` to a compact first-use strip (replay optional) and show the daily-goal/XP panel only after a scan; (3) the demo scans a red clover and reveals a dandelion: use one verified pair (review p.3). Wording of the capture note stays the owner's (D7).

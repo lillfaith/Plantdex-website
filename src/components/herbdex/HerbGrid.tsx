@@ -318,7 +318,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
         what is behind it.
       */}
       {ready && discoveredCount === 0 && (
-        <p className="ground-ink mt-1 text-xs">
+        <p className="ground-ink mt-1 hidden text-xs sm:block">
           Undiscovered species stay hidden until you find them outside.
         </p>
       )}

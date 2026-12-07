@@ -4769,3 +4769,12 @@ html:has(main[data-shade='learn']) { background: #b7b7f5; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* SCAN: CAMERA IN REACH. The capture section moves above the XP panel and daily-goal strip on a phone, so the in-app camera entry and its
+   one-line "only an in-app camera photo can collect a card" note are visible without scrolling. Order only: no element is removed, the
+   consent, receipt and identify-only rules inside the panel are untouched, and focus order is unchanged for keyboard users beyond that move.
+   Selector hangs off the section's own label so it follows the markup if the scan lane edits it. */
+@media (max-width: 639px) {
+  main[data-shade='scan'] div:has(> section[aria-label='Identify a plant']) { display: flex; flex-direction: column; }
+  main[data-shade='scan'] div:has(> section[aria-label='Identify a plant']) > section[aria-label='Identify a plant'] { order: -1; }
+}

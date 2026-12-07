@@ -102,7 +102,7 @@ export function CollectionHeader() {
         </div>
         <p className="mt-1.5 text-[0.9rem] leading-snug text-violet-200">{progressionSubtext(progress)}</p>
         {ready && progress.xp === 0 && (
-          <p className="mt-1 text-xs text-violet-400">
+          <p className="mt-1 hidden text-xs text-violet-400 sm:block">
             Earn XP by exploring and completing Field Research. Higher levels unlock digital Field
             Cards.
           </p>
@@ -127,7 +127,7 @@ export function CollectionHeader() {
           label="Cards mastered"
         />
       </dl>
-      <p className="-mt-2 text-center text-xs text-violet-400">
+      <p className="-mt-2 hidden text-center text-xs text-violet-400 sm:block">
         Found &rarr; learned &rarr; found again &rarr; mastered.
       </p>
 

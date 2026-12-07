@@ -10,6 +10,7 @@ import { assetPath } from '@/lib/asset-path';
 import { PlantdexIcon } from '@/components/icons/PlantdexIcon';
 import { TakeTourButton } from '@/components/start/TakeTourButton';
 import { HomeQuestEntry } from '@/components/start/HomeQuestEntry';
+import { FirstQuestCard } from '@/components/herbdex/FirstQuestCard';
 import { EYEBROW } from '@/components/ui/accents';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 
@@ -212,6 +213,13 @@ export default function HomePage() {
             );
           })}
         </ul>
+
+        {/* FIRST FIND LEADS. The existing starter objective (the `first-find` achievement and its Amber Ring frame),
+            shown to a player with no discoveries and nobody else: it renders nothing once a find exists. It links to /scan
+            and pays nothing itself; no new progression. */}
+        <div className="mx-auto max-w-md text-left">
+          <FirstQuestCard />
+        </div>
 
         {/*
           THE BUY BUTTON LEADS, AND IT IS THE PAGE'S ONLY ONE.
