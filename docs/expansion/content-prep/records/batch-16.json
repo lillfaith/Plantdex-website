@@ -1,0 +1,736 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 16,
+ "cards": [
+  {
+   "record": {
+    "id": "amorpha-canescens",
+    "cardNumber": 132,
+    "commonName": "Leadplant",
+    "scientificName": "Amorpha canescens",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "summer",
+    "uses": [
+     "topical",
+     "wound"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Eczema aid",
+      "Wound aid",
+      "Anti-parasitic",
+      "Anti-rheumatic"
+     ],
+     "compounds": [
+      "Flavonoids",
+      "Tannins",
+      "Phenolics"
+     ],
+     "taste": [
+      "Sweet",
+      "Earthy",
+      "Floral"
+     ],
+     "aromatic": [
+      "Floral",
+      "Honeyed",
+      "Mild"
+     ],
+     "preparations": [
+      "Tea",
+      "Root Decoction",
+      "Wash"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Root"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #132, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Amorpha Canescens",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/132_amorpha-canescens/front.png",
+    "back": "expansion/cards/132_amorpha-canescens/back.png",
+    "pdf": "expansion/cards/132_amorpha-canescens/amorpha-canescens_132.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Leadplant?",
+      "options": [
+       "Winter",
+       "Spring",
+       "Autumn",
+       "Summer"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Leadplant?",
+      "options": [
+       "Rare",
+       "Epic",
+       "Common",
+       "Uncommon"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Leadplant's card list under Usable Parts?",
+      "options": [
+       "Hip",
+       "Needle",
+       "Leaf",
+       "Sap"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Leadplant's card list?",
+      "options": [
+       "Phenolics",
+       "Catechins",
+       "Sulfur compounds",
+       "Taraxasterol"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "dalea-purpurea",
+    "cardNumber": 133,
+    "commonName": "Purple Prairie Clover",
+    "scientificName": "Dalea purpurea",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "summer",
+    "uses": [
+     "digestive",
+     "tea"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Digestive aid",
+      "Heart health",
+      "Circulatory support",
+      "Respiratory aid"
+     ],
+     "compounds": [
+      "Flavonoids",
+      "Tannins",
+      "Phenolics"
+     ],
+     "taste": [
+      "Mild",
+      "Floral",
+      "Sweet"
+     ],
+     "aromatic": [
+      "Floral",
+      "Sweet",
+      "Mild"
+     ],
+     "preparations": [
+      "Tea",
+      "Chewed Root",
+      "Decoction"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower",
+      "Root"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #133, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Dalea Purpurea",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/133_dalea-purpurea/front.png",
+    "back": "expansion/cards/133_dalea-purpurea/back.png",
+    "pdf": "expansion/cards/133_dalea-purpurea/dalea-purpurea_133.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Purple Prairie Clover?",
+      "options": [
+       "Spring",
+       "Autumn",
+       "Winter",
+       "Summer"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Purple Prairie Clover?",
+      "options": [
+       "Uncommon",
+       "Common",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Purple Prairie Clover's card list under Usable Parts?",
+      "options": [
+       "Nut",
+       "Fruit",
+       "Leaf",
+       "Resin"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Purple Prairie Clover's card list?",
+      "options": [
+       "Verbascoside",
+       "Flavonoids",
+       "Silica",
+       "Citronellal"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "echinacea-angustifolia",
+    "cardNumber": 134,
+    "commonName": "Narrowleaf Purple Coneflower",
+    "scientificName": "Echinacea angustifolia",
+    "rarity": "Rare",
+    "xp": 300,
+    "season": "summer",
+    "uses": [
+     "immune",
+     "lungs"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Oral numbing",
+      "Immune aid",
+      "Cold support",
+      "Pain relief",
+      "Salivary aid"
+     ],
+     "compounds": [
+      "Echinacoside",
+      "Cichoric acid",
+      "Alkamides"
+     ],
+     "taste": [
+      "Bitter",
+      "Tingling",
+      "Pungent"
+     ],
+     "aromatic": [
+      "Earthy",
+      "Rooty",
+      "Pungent"
+     ],
+     "preparations": [
+      "Root Tincture",
+      "Root Decoction",
+      "Leaf Tea"
+     ],
+     "usableParts": [
+      "Root",
+      "Leaf",
+      "Flower"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #134, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Echinacea Angustifolia",
+    "encounterRate": "Rare",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/134_echinacea-angustifolia/front.png",
+    "back": "expansion/cards/134_echinacea-angustifolia/back.png",
+    "pdf": "expansion/cards/134_echinacea-angustifolia/echinacea-angustifolia_134.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Narrowleaf Purple Coneflower?",
+      "options": [
+       "Winter",
+       "Summer",
+       "Autumn",
+       "Spring"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Narrowleaf Purple Coneflower?",
+      "options": [
+       "Uncommon",
+       "Common",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Narrowleaf Purple Coneflower's card list under Usable Parts?",
+      "options": [
+       "Cone",
+       "Twigs",
+       "Seed",
+       "Flower"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Narrowleaf Purple Coneflower's card list?",
+      "options": [
+       "Sesquiterpene lactones",
+       "Polyphenols",
+       "Volatile oils",
+       "Alkamides"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "artemisia-frigida",
+    "cardNumber": 135,
+    "commonName": "Fringed Sagewort",
+    "scientificName": "Artemisia frigida",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "summer",
+    "uses": [
+     "digestive",
+     "tea"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Digestive aid",
+      "Cold support",
+      "Bitter tonic",
+      "Fever aid",
+      "Menstrual support"
+     ],
+     "compounds": [
+      "Terpenoids",
+      "Flavonoids",
+      "Thujone"
+     ],
+     "taste": [
+      "Bitter",
+      "Aromatic",
+      "Herbal"
+     ],
+     "aromatic": [
+      "Sage",
+      "Herbal",
+      "Aromatic"
+     ],
+     "preparations": [
+      "Seasoning",
+      "Incense",
+      "Infusion"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #135, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Artemisia Frigida",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/135_artemisia-frigida/front.png",
+    "back": "expansion/cards/135_artemisia-frigida/back.png",
+    "pdf": "expansion/cards/135_artemisia-frigida/artemisia-frigida_135.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Fringed Sagewort?",
+      "options": [
+       "Autumn",
+       "Winter",
+       "Spring",
+       "Summer"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Fringed Sagewort?",
+      "options": [
+       "Common",
+       "Epic",
+       "Uncommon",
+       "Rare"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Fringed Sagewort's card list under Usable Parts?",
+      "options": [
+       "Leaf",
+       "Nut",
+       "Cone",
+       "Seed"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Fringed Sagewort's card list?",
+      "options": [
+       "Flavonoids",
+       "Quebecol",
+       "Anthocyanins",
+       "Allicin"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "serenoa-repens",
+    "cardNumber": 136,
+    "commonName": "Saw Palmetto",
+    "scientificName": "Serenoa repens",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "autumn",
+    "uses": [
+     "urinary",
+     "edible"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 5
+    },
+    "back": {
+     "healingTraits": [
+      "Urinary aid",
+      "Hair health",
+      "Anti-inflam."
+     ],
+     "compounds": [
+      "Lauric acid",
+      "Oleic acid",
+      "Beta-sitosterol"
+     ],
+     "taste": [
+      "Soapy",
+      "Rancid",
+      "Peppery"
+     ],
+     "aromatic": [
+      "Earthy",
+      "Nutty",
+      "Musky"
+     ],
+     "preparations": [
+      "Berry Extract",
+      "Dried Berry",
+      "Palm Heart",
+      "Basketry"
+     ],
+     "usableParts": [
+      "Berry",
+      "Shoot",
+      "Leaf"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #136, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Serenoa Repens",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 5
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/136_serenoa-repens/front.png",
+    "back": "expansion/cards/136_serenoa-repens/back.png",
+    "pdf": "expansion/cards/136_serenoa-repens/serenoa-repens_136.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Saw Palmetto?",
+      "options": [
+       "Autumn",
+       "Winter",
+       "Summer",
+       "Spring"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Saw Palmetto?",
+      "options": [
+       "Common",
+       "Uncommon",
+       "Epic",
+       "Rare"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Saw Palmetto's card list under Usable Parts?",
+      "options": [
+       "Seed",
+       "Nut",
+       "Berry",
+       "Root"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Saw Palmetto's card list?",
+      "options": [
+       "Lauric acid",
+       "Hypericin",
+       "Sucrose",
+       "Allantoin"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}
