@@ -3080,68 +3080,16 @@ main[data-shade='home'] .home-stage {
   border-radius: 24px;
 }
 main[data-shade='home'] .home-stage .home-name-strip { left: 6px; right: 6px; bottom: 6px; }
-.pd-panel {
-  background: linear-gradient(180deg, #fff 0%, var(--card-violet-50) 100%);
-  border: 2px solid var(--card-violet-300);
-  border-radius: 16px;
-  box-shadow: inset 0 2px 0 #fff, 0 3px 0 0 var(--card-violet-700);
-  color: #38204f;
-}
-.pd-tile {
-  background: linear-gradient(180deg, #fff 0%, var(--card-orchid-50) 100%);
-  border: 2px solid var(--card-orchid-300);
-  border-radius: 12px;
-  box-shadow: inset 0 2px 0 #fff, 0 3px 0 0 var(--card-orchid-700);
-  color: #38204f;
-}
-.pd-tile[data-tone='leaf'] { background: linear-gradient(180deg, #fff, var(--card-leaf-100)); border-color: var(--card-leaf-500); box-shadow: inset 0 2px 0 #fff, 0 3px 0 0 var(--card-leaf-700); }
-.pd-tile[data-tone='pink'] { background: linear-gradient(180deg, #fff, var(--card-pink-200)); border-color: var(--card-pink-500); box-shadow: inset 0 2px 0 #fff, 0 3px 0 0 var(--card-pink-700); }
-.pd-tile[data-tone='gold'] { background: linear-gradient(180deg, #fff, var(--card-gold-100)); border-color: var(--card-gold-500); box-shadow: inset 0 2px 0 #fff, 0 3px 0 0 var(--card-gold-700); }
-.pd-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 1.5rem;
-  padding: 0 0.6rem;
-  border-radius: 999px;
-  border: 2px solid var(--card-violet-500);
-  background: var(--card-violet-50);
-  color: #38204f;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.pd-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 1.25rem;
-  border-radius: 999px;
-  border: 2px solid var(--card-violet-700);
-  background: linear-gradient(180deg, var(--card-violet-300) 0%, var(--card-violet-500) 100%);
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.45), 0 4px 0 0 var(--card-violet-900);
-  color: #fff;
-  font-weight: 800;
-  text-shadow: 0 1px 0 rgb(77 25 130 / 0.6);
-}
-.pd-btn:active { transform: translateY(2px); box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.45), 0 2px 0 0 var(--card-violet-900); }
-.pd-btn-quiet {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 1.1rem;
-  border-radius: 999px;
-  border: 2px solid var(--card-violet-500);
-  background: #fff;
-  box-shadow: 0 3px 0 0 var(--card-violet-700);
-  color: #38204f;
-  font-weight: 800;
-}
+/* D2.3.1: the "Palette V2" component vocabulary on the midnight ground: flat plum surfaces, one hairline, light text, pixel-flat buttons. */
+.pd-panel { background: var(--d2-plum-800); border: 1px solid var(--d2-plum-600); border-radius: 0; box-shadow: none; color: var(--d2-lav-100); }
+.pd-tile { background: var(--d2-plum-800); border: 1px solid var(--d2-plum-600); border-radius: 0; box-shadow: none; color: var(--d2-lav-100); }
+.pd-tile[data-tone='leaf'] { border-color: #5aa66a; }
+.pd-tile[data-tone='pink'] { border-color: #c77aa6; }
+.pd-tile[data-tone='gold'] { border-color: var(--d2-gold-700); }
+.pd-badge { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 1.5rem; padding: 0 0.6rem; border: 1px solid var(--d2-plum-600); background: var(--d2-plum-700); color: var(--d2-lav-100); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.pd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.25rem; border: 0; background: var(--d2-gold-500); color: var(--d2-ink); box-shadow: inset 0 -4px 0 var(--d2-gold-700), inset 0 2px 0 var(--d2-gold-100); font-weight: 700; }
+.pd-btn:active { transform: translateY(2px); }
+.pd-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.1rem; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px var(--d2-lav-300); color: var(--d2-lav-100); font-weight: 600; }
 /* The pill header is the deep-tone emphasis on each panel; cream on deep violet is ~9:1. */
 /* The botanical record photo is the card's own artwork and keeps its crop; it is just not allowed to fill the whole page. */
 
