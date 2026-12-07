@@ -156,9 +156,9 @@ export function growTrack(
 export function growCtaLabel(stage: MasteryStage): string | null {
   switch (stage) {
     case 'discovered':
-      return 'Grow your sprite';
+      return 'Learn this card';
     case 'learned':
-      return 'Keep growing';
+      return 'Find it again outdoors';
     case 'mastered':
       return null;
   }

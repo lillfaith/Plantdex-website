@@ -118,8 +118,8 @@ describe('the growth quest is derived, never a second checklist', () => {
   });
 
   it('offers a CTA at every stage that has one, and a state at the one that does not', () => {
-    expect(growCtaLabel('discovered')).toBe('Grow your sprite');
-    expect(growCtaLabel('learned')).toBe('Keep growing');
+    expect(growCtaLabel('discovered')).toBe('Learn this card');
+    expect(growCtaLabel('learned')).toBe('Find it again outdoors');
     expect(growCtaLabel('mastered')).toBeNull();
   });
 

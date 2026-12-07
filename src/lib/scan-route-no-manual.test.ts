@@ -25,7 +25,7 @@ describe('the card page routes to Scan and unlocks nothing', () => {
   it('links to the scanner with a 44px-plus primary action', () => {
     expect(panel).toContain("from 'next/link'");
     expect(panel).toContain('href="/scan"');
-    expect(panel).toContain('Scan it to collect');
+    expect(panel).toContain('Open Scan');
     expect(panel).toMatch(/min-h-12/);
   });
 

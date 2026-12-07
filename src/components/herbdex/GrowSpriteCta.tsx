@@ -1,10 +1,11 @@
-'use client';
+"use client";
 
-import type { Herb } from '@/lib/types';
-import { growCtaLabel } from '@/lib/grow-track';
-import { tracksMastery } from '@/lib/mastery';
-import { useHerbdex } from '@/state/HerbdexProvider';
-import { PlantdexIcon } from '../icons/PlantdexIcon';
+import type { Herb } from "@/lib/types";
+import { growCtaLabel } from "@/lib/grow-track";
+import Link from "next/link";
+import { MASTERY_STAGE_BLURB, tracksMastery } from "@/lib/mastery";
+import { useHerbdex } from "@/state/HerbdexProvider";
+import { PlantdexIcon } from "../icons/PlantdexIcon";
 
 /**
  * "Grow your sprite" — the way into the growth track, sitting under the sprite it grows.
@@ -72,19 +73,33 @@ export function GrowSpriteCta({ herb }: { herb: Herb }) {
   // the one next action. Same words and same anchor as before.
   if (!label) {
     return (
-      <span className="inline-flex items-center gap-1 text-[0.72rem] font-extrabold tracking-[0.08em] text-botanical-200 uppercase">
-        <PlantdexIcon name="mastered" className="shrink-0 text-sm" aria-hidden="true" />
-        Fully grown
-      </span>
+      <Link
+        href="/garden"
+        className="inline-flex min-h-9 items-center gap-1 text-[0.72rem] font-extrabold tracking-[0.08em] text-botanical-200 uppercase underline underline-offset-2"
+      >
+        <PlantdexIcon
+          name="mastered"
+          className="shrink-0 text-sm"
+          aria-hidden="true"
+        />
+        View companion
+      </Link>
     );
   }
 
   return (
-    <a
-      href="#card-mastery"
-      className="inline-flex min-h-9 items-center rounded-full bg-violet-600/40 px-3 text-[0.72rem] leading-tight font-extrabold tracking-[0.06em] text-violet-100 uppercase transition-colors hover:bg-violet-600/70"
-    >
-      {label} <span aria-hidden="true">&nbsp;&rarr;</span>
-    </a>
+    <>
+      <a
+        href="#card-mastery"
+        className="inline-flex min-h-9 items-center rounded-full bg-violet-600/40 px-3 text-[0.72rem] leading-tight font-extrabold tracking-[0.06em] text-violet-100 uppercase transition-colors hover:bg-violet-600/70"
+      >
+        {label} <span aria-hidden="true">&nbsp;&rarr;</span>
+      </a>
+      {stage === "learned" && (
+        <span className="mt-1 block text-[0.72rem] leading-snug text-violet-200">
+          {MASTERY_STAGE_BLURB.learned}
+        </span>
+      )}
+    </>
   );
 }

@@ -20,7 +20,7 @@ import { PlantdexIcon } from '../icons/PlantdexIcon';
  */
 export function DiscoverPanel({
   herb,
-  label = 'Scan it to collect',
+  label = 'Open Scan',
   showStamp = true,
 }: {
   herb: Herb;
