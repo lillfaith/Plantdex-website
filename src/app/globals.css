@@ -5262,3 +5262,11 @@ body:has([data-reveal-open]) :is(.nav-bar, .d2-sticky) { display: none; }
     linear-gradient(100deg, transparent 38%, rgb(255 229 160 / 0.10) 48%, rgb(255 229 160 / 0.04) 56%, transparent 66%),
     radial-gradient(ellipse at 50% 38%, transparent 30%, var(--d2-plum-950) 100%); }
 .d2-reveal-companion { display: block; width: 36px; height: 36px; flex: none; }
+
+/* D2.3 garden: scenic top from the d2-2 environment art, flat beds, selection as a lighter lawn (no box). */
+.d2-garden-bed { background: linear-gradient(var(--d2-plum-800), var(--d2-plum-900)); position: relative; }
+.d2-garden-bed::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 96px; background: url('/env/garden22-empty.png') top center / 100% auto no-repeat; image-rendering: pixelated; opacity: 0.9; pointer-events: none; }
+.d2-garden-bed > ul { position: relative; }
+.d2-bed::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: 3.6rem; height: 10px; border-radius: 50%; background: var(--d2-plum-950); opacity: 0.55; z-index: 0; }
+.d2-bed[data-selected='true'] { background: color-mix(in srgb, var(--d2-lav-300) 14%, transparent); }
+.d2-garden-action { background: var(--d2-plum-800); border: 1px solid var(--d2-plum-700); }
