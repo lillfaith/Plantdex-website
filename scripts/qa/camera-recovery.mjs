@@ -47,8 +47,8 @@ await page.goto(ORIGIN + '/scan/', { waitUntil: 'load' });
 await page.waitForTimeout(1500);
 
 // Explicitly deny camera for this origin.
-await ctx.clearPermissions();
-const open = page.getByRole('button', { name: /take a photo|open camera|start camera|use camera/i }).first();
+// Context created with permissions: [] already refuses camera; clearPermissions() would reset to 'prompt', which headless Chromium cannot answer (getUserMedia hangs).
+const open = page.getByRole('button', { name: /take a photo|add photo|open camera|start camera|use camera/i }).first();
 check('an open-camera control exists', (await open.count()) > 0);
 if (await open.count()) await open.click();
 await page.waitForTimeout(1500);
@@ -66,7 +66,7 @@ await page.evaluate(() => {
   window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
 });
 await page.waitForTimeout(1200);
-const retry = page.getByRole('button', { name: /try again/i }).first();
+const retry = page.getByRole('button', { name: /try again|open camera/i }).first(); // after recovery the panel re-arms to a quiet 'Open camera' (no silent auto-start)
 if (await retry.count()) { await retry.click(); await page.waitForTimeout(2000); }
 const live = await page.locator('video').evaluateAll((vs) => vs.filter((v) => v.srcObject && v.srcObject.getTracks().some((t) => t.readyState === 'live')).length);
 check('allowed: a live camera stream starts', live > 0, `live videos=${live}`);
