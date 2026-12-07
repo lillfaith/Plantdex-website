@@ -440,9 +440,10 @@ export function ScanPanel() {
        * `discover()` below is still the idempotent call it always was: after a successful claim
        * the contract lets the ordinary insert through, so claim comes first, never after.
        */
+      const { score: floorScore } = candidate; // provider score, used only to skip a claim the server would refuse
       const wasHeld = isDiscovered(herb.id);
       const receipt = result?.receipts?.[candidate.scientificName];
-      const gate = { channel: sentChannel, signedIn: Boolean(user), wasHeld, receipt };
+      const gate = { channel: sentChannel, signedIn: Boolean(user), wasHeld, receipt, score: floorScore };
       const claim = shouldClaim(gate) ? await claimDiscovery(receipt!.id) : null;
       const decision = decideConfirm({ ...gate, claim });
       setConfirmBlock(decision.allow ? null : decision.line);

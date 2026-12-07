@@ -4700,6 +4700,15 @@ html:has(main[data-shade='learn']) { background: #b7b7f5; }
     bottom: 1.5rem;
   }
 }
+/* Both notices share one anchor; when an earned moment is showing, the refusal sits above it. */
+body:has(.earned-card) .refusal-host {
+  bottom: calc(5rem + env(safe-area-inset-bottom) + 11rem);
+}
+@media (min-width: 640px) {
+  body:has(.earned-card) .refusal-host {
+    bottom: 12.5rem;
+  }
+}
 .refusal-card {
   pointer-events: auto;
   width: 100%;

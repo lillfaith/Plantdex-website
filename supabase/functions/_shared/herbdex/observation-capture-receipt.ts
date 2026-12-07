@@ -33,6 +33,19 @@ export const CAPTURE_CONFIG = {
   maxImages: 3,
 } as const;
 
+/**
+ * THE RECEIPT CONFIDENCE FLOOR (single constant; mirrored by `capture_config().receipt_min_score` in
+ * migration 0018, which the database enforces). A candidate whose provider score is below this earns no
+ * receipt and `claim_discovery` refuses one that somehow exists. A spam filter, not proof of identity.
+ * PROVISIONAL, owner-reviewable: docs/release/receipt-confidence-decision.md.
+ */
+export const RECEIPT_MIN_SCORE = 0.15;
+
+/** True when a provider score clears the floor. A missing or non-finite score never does. */
+export function meetsReceiptFloor(score: number | undefined): boolean {
+  return typeof score === 'number' && Number.isFinite(score) && score >= RECEIPT_MIN_SCORE;
+}
+
 /** `identify-plant` capture outcomes. Stable strings: a client switches on these, never on prose. */
 export const CAPTURE_CODES = [
   'capture_not_signed_in',
@@ -87,12 +100,16 @@ export interface ReceiptItem {
   eligibility: Eligibility;
   rank_position: RankPosition;
   species_confidence: SpeciesConfidence;
+  /** The provider's own score for this candidate; the database re-checks it against the floor. */
+  score: number;
 }
 
 export interface CaptureCandidate {
   match: PlantMatch;
   rankPosition: RankPosition;
   speciesConfidence: SpeciesConfidence;
+  /** Provider score. Absent means no receipt (fail closed). */
+  score?: number;
 }
 
 /**
@@ -108,7 +125,8 @@ export interface CaptureCandidate {
 export function receiptItemsFor(candidates: readonly CaptureCandidate[]): ReceiptItem[] {
   const seen = new Set<string>();
   const items: ReceiptItem[] = [];
-  for (const { match, rankPosition, speciesConfidence } of candidates) {
+  for (const { match, rankPosition, speciesConfidence, score } of candidates) {
+    if (!meetsReceiptFloor(score)) continue; // below the floor: no receipt, whatever the match
     if (!match.confirmable || !match.herbId || !match.observedTaxon) continue;
     if (!isReceiptEligibility(match.eligibility)) continue;
     if (seen.has(match.herbId)) continue; // one receipt per card per observation (the table is unique on it)
@@ -120,6 +138,7 @@ export function receiptItemsFor(candidates: readonly CaptureCandidate[]): Receip
       eligibility: match.eligibility,
       rank_position: rankPosition,
       species_confidence: speciesConfidence,
+      score: score as number,
     });
   }
   return items;

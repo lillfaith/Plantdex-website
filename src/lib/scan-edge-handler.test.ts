@@ -212,7 +212,7 @@ describe('purpose=collect', () => {
     expect(issue.p_user).toBe(ALICE);
     expect(issue.p_session).toBe(SESSION);
     expect(issue.p_items).toEqual([
-      { herb_id: 'taraxacum-officinale', observed_taxon_key: 'taraxacum officinale', observed_taxon_rank: 'species', eligibility: 'exact', rank_position: 'top', species_confidence: 'high' },
+      { herb_id: 'taraxacum-officinale', observed_taxon_key: 'taraxacum officinale', observed_taxon_rank: 'species', eligibility: 'exact', rank_position: 'top', species_confidence: 'high', score: expect.any(Number) },
     ]);
 
     const body = out.body as { candidates: Array<Record<string, unknown>>; capture: unknown };

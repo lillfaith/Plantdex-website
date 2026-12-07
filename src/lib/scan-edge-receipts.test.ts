@@ -203,13 +203,13 @@ describe('the local receiptItemsFor is the real one', () => {
       const match = matchScientificName(name);
       for (const rankPosition of ['top', 'listed'] as const) {
         const speciesConfidence = confidences[i % 4]!;
-        const input = [{ match, rankPosition, speciesConfidence }];
+        const input = [{ match, rankPosition, speciesConfidence, score: 0.6 }];
         expect(edgeReceiptItemsFor(input), name).toEqual(clientReceiptItemsFor(input));
         checked += 1;
       }
     }
     // Whole lists, with duplicates and a mix.
-    const all = names.map((name, i) => ({ match: matchScientificName(name), rankPosition: i === 0 ? ('top' as const) : ('listed' as const), speciesConfidence: confidences[i % 4]! }));
+    const all = names.map((name, i) => ({ match: matchScientificName(name), rankPosition: i === 0 ? ('top' as const) : ('listed' as const), speciesConfidence: confidences[i % 4]!, score: 0.6 }));
     for (let start = 0; start < all.length; start += 3) {
       const slice = all.slice(start, start + 5);
       expect(edgeReceiptItemsFor(slice)).toEqual(clientReceiptItemsFor(slice));
@@ -219,7 +219,7 @@ describe('the local receiptItemsFor is the real one', () => {
   it('and issues at least one receipt for every card species, so the comparison is not vacuous', () => {
     for (const herb of CATALOGUE) {
       const match = matchScientificName(herb.scientificName);
-      const items = edgeReceiptItemsFor([{ match, rankPosition: 'top', speciesConfidence: speciesConfidenceFor(match.observedTaxon!.rank, 0.9) }]);
+      const items = edgeReceiptItemsFor([{ match, score: 0.6, rankPosition: 'top', speciesConfidence: speciesConfidenceFor(match.observedTaxon!.rank, 0.9) }]);
       expect(items.length, herb.scientificName).toBe(match.confirmable && match.eligibility !== 'legacyGenus' ? 1 : 0);
     }
   });

@@ -85,9 +85,11 @@ describe('a species pays once, however many times it is written about', () => {
     const first = entry('dandelion', { notes: REAL_NOTE, at: '2026-05-04T09:00:00.000Z' });
     const second = entry('dandelion', { notes: REAL_NOTE, at: '2026-05-04T11:00:00.000Z' });
 
+    // Journal entries pay no board points (0019): the first entry is unscored, not "paid".
+    expect(LEADERBOARD_POINTS.journalEntry).toBe(0);
     expect(awardForEntry(first, [first], DISCOVERED)).toEqual({
-      awarded: true,
-      points: LEADERBOARD_POINTS.journalEntry,
+      awarded: false,
+      reason: 'journal-unscored',
     });
     expect(awardForEntry(second, [first, second], DISCOVERED)).toEqual({
       awarded: false,

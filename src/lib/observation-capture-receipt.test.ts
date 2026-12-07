@@ -7,6 +7,7 @@ import { ELIGIBILITIES, SPECIES_CONFIDENCES, type PlantMatch } from './plant-mat
 import {
   CAPTURE_CODES,
   CAPTURE_CONFIG,
+  RECEIPT_MIN_SCORE,
   CAPTURE_WORDS,
   CAPTURE_WORDS_FORBIDDEN,
   CLAIM_CODES,
@@ -47,7 +48,23 @@ const cand = (match: PlantMatch, over: Partial<CaptureCandidate> = {}): CaptureC
   match,
   rankPosition: 'top',
   speciesConfidence: 'high',
+  score: 0.8,
   ...over,
+});
+
+describe('receipt confidence floor', () => {
+  const MIG18 = readFileSync(path.join(ROOT, 'supabase/migrations/0018_receipt_confidence_floor.sql'), 'utf8');
+  it('RECEIPT_MIN_SCORE equals capture_config().receipt_min_score in 0018', () => {
+    expect(Number(/'receipt_min_score',\s*([0-9.]+)/.exec(MIG18)?.[1])).toBe(RECEIPT_MIN_SCORE);
+  });
+  it('a 1% candidate, a missing score and a non-finite score earn no receipt; the floor itself does', () => {
+    const m = confirmable({});
+    expect(receiptItemsFor([cand(m, { score: 0.01 })])).toEqual([]);
+    expect(receiptItemsFor([cand(m, { score: undefined })])).toEqual([]);
+    expect(receiptItemsFor([cand(m, { score: Number.NaN })])).toEqual([]);
+    expect(receiptItemsFor([cand(m, { score: RECEIPT_MIN_SCORE - 0.001 })])).toEqual([]);
+    expect(receiptItemsFor([cand(m, { score: RECEIPT_MIN_SCORE })])).toHaveLength(1);
+  });
 });
 
 describe('the TypeScript mirror equals the SQL, in both directions', () => {
@@ -255,6 +272,7 @@ describe('receiptItemsFor: which candidates earn a receipt', () => {
         eligibility: 'exact',
         rank_position: 'top',
         species_confidence: 'high',
+        score: 0.8,
       },
     ]);
   });

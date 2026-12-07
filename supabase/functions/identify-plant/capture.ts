@@ -391,7 +391,7 @@ export async function issueForCandidates<C extends ResponseCandidate>(
         : 'unresolved') as SpeciesConfidence,
     };
   });
-  const items = receiptItemsFor(scored.map((s) => ({ ...s.key, speciesConfidence: s.speciesConfidence })));
+  const items = receiptItemsFor(scored.map((s) => ({ ...s.key, speciesConfidence: s.speciesConfidence, score: s.candidate.score })));
   if (items.length === 0) {
     return { candidates: [...candidates], capture: { accepted: true, code: 'no_eligible_candidate' } };
   }
