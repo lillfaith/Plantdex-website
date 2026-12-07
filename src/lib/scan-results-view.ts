@@ -87,8 +87,8 @@ export function resultView(input: {
 
   const headline =
     band === 'none' ? 'No suitable match'
-    : band === 'weak' ? 'Not sure what this is'
-    : band === 'several' ? 'Several plants are possible'
+    : band === 'weak' ? 'We need a clearer photo'
+    : band === 'several' ? 'Possible match'
     : top ? `Likely ${top.commonName ?? top.scientificName}` : 'Likely match';
 
   return {

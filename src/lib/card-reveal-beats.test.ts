@@ -111,8 +111,8 @@ describe('destination', () => {
     expect(plantIdFromHash('#plant-<script>')).toBeNull();
     expect(plantIdFromHash('#other')).toBeNull();
     const code = strip(CELEBRATION);
-    expect(code).toContain('See {herb.commonName} grow');
-    expect(code).toContain('Scan another');
+    expect(code).toContain('View in garden');
+    expect(code).toContain('Scan again');
   });
 
   it('the Amber Ring is a link, never an automatic equip', () => {

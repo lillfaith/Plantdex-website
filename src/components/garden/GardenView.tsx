@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import Link from 'next/link';
 import { PRINTED_DECK_SIZE, getPrintedCard, printedCardsInDeckOrder } from '@/lib/deck';
@@ -15,6 +15,7 @@ import { Art } from '@/components/challenges/ChallengeArt';
 import { GrowthPlaceholder } from '../GrowthLoader';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { FirstUseHint } from '../ui/FirstUseHint';
+import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
 
 /**
@@ -45,6 +46,7 @@ export function GardenView() {
    * after 1.2s, the same beat `MasteryTrack` uses to retire its own earned flag, so the
    * announcement ends by itself rather than sitting on the page until you navigate away.
    */
+  const [picked, setPicked] = useState<string | null>(null);
   const justAdvanced = useGardenMoments();
   // Optional fourth form, shown in the Garden only. Off unless the build flag is set; never
   // changes the mastery word, the growth stage or anything the progression reads.
@@ -68,8 +70,14 @@ export function GardenView() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     tile?.classList.add('garden-spotlight');
     tile?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    queueMicrotask(() => setPicked(id));
     tile?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
   }, [ready, plantedKey]);
+  // Contextual selection: tapping a bed selects its plant; the action panel below answers for it.
+  const selectedId =
+    garden.find((entry) => entry.herbId === picked)?.herbId ?? garden[0]?.herbId ?? null;
+  const selectedEntry = garden.find((entry) => entry.herbId === selectedId) ?? null;
+  const selectedHerb = selectedId ? getPrintedCard(selectedId) : null;
   const stageSignature = garden.map((entry) => `${entry.herbId}:${entry.stage}`).join(',');
 
   // Pausing offscreen sprites is `PlantSprite`'s own job now (one shared observer; see
@@ -86,7 +94,7 @@ export function GardenView() {
   }, [ready, stageSignature]);
 
   return (
-    <main id="main" data-ground="lavender" data-palette="card" className="mx-auto max-w-5xl px-4 py-8">
+    <main id="main" data-ground="lavender" data-palette="card" className="env-play d2-garden mx-auto max-w-5xl px-4 py-8">
       <h1 className="font-display text-3xl font-extrabold text-gold-plate">My Garden</h1>
       <p className="mt-1 text-sm text-violet-300">
         Every plant you&apos;ve found, growing as you get to know it.
@@ -102,7 +110,7 @@ export function GardenView() {
       </p>
 
       {/* The bed: fuller as the collection grows. */}
-      <div data-tour="garden-bed" className="panel mt-4 min-h-64 overflow-hidden p-4">
+      <div data-tour="garden-bed" style={{ ['--d2-garden-art' as string]: `url(${assetPath('/env/garden22-empty.png')})` }} className="d2-garden-bed mt-4 min-h-64 overflow-hidden rounded-2xl p-4 pt-24">
         {!ready ? (
           <GrowthPlaceholder className="h-48" label="Loading your garden" />
         ) : garden.length === 0 ? (
@@ -126,7 +134,7 @@ export function GardenView() {
               href="/scan"
               className="mt-4 inline-flex min-h-11 items-center rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep hover:bg-gold-400"
             >
-              Identify a plant
+              Scan a plant
             </Link>
           </div>
         ) : (
@@ -153,7 +161,13 @@ export function GardenView() {
                   */}
                   <Link
                     href={action ? `/herbdex/${herb.id}#card-mastery` : `/herbdex/${herb.id}`}
-                    className="group relative flex flex-col items-center rounded-xl p-2 transition-colors hover:bg-plum-600/50"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      setPicked(herbId);
+                    }}
+                    aria-current={herbId === selectedId ? 'true' : undefined}
+                    data-selected={herbId === selectedId ? 'true' : undefined}
+                    className="d2-bed group relative flex flex-col items-center rounded-xl p-2 transition-colors"
                   >
                     {/* An earned Boss Form's tile gets a thin notched gold frame. It is an overlay
                         (absolute, no layout), so the tile keeps exactly the size and spacing of its
@@ -165,7 +179,7 @@ export function GardenView() {
                         pine and a dandelion share one ground line and the bed reads as a
                         planting rather than a row of stickers. Growth is carried by the
                         DRAWING now, not by scaling one image up and down. */}
-                    <span data-glow={bossForms.has(herbId) || flowering ? 'gold' : stage === 'growing' ? 'pink' : 'violet'} className="sprite-glow relative flex h-20 w-full items-end justify-center">
+                    <span data-glow={bossForms.has(herbId) || flowering ? 'gold' : stage === 'growing' ? 'pink' : 'violet'} className="sprite-glow relative flex h-[106px] w-full items-end justify-center">
                       {/* An earned Boss Form stands on a mossy stone step with a gold rim: still,
                           and part of the bed rather than a trophy stand. */}
                       {bossForms.has(herbId) && <span aria-hidden="true" className="boss-pedestal" />}
@@ -235,6 +249,60 @@ export function GardenView() {
           </ul>
         )}
       </div>
+
+      {garden.length > 0 && (
+        <nav aria-label="Planted companions" className="d2-garden-list mt-3 rounded-2xl p-3">
+          <p className="text-xs font-bold tracking-wide text-violet-300 uppercase">Your plants</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {garden.map(({ herbId, stage }) => {
+              const herb = getPrintedCard(herbId);
+              if (!herb) return null;
+              return (
+                <li key={herbId}>
+                  <button
+                    type="button"
+                    aria-pressed={herbId === selectedId}
+                    onClick={() => setPicked(herbId)}
+                    className="d2-garden-chip tap-44 rounded-full px-3 text-xs font-semibold"
+                  >
+                    {herb.commonName} · {MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[stage]]}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
+
+      {selectedHerb && selectedEntry && (
+        <section aria-live="polite" aria-label="Selected plant" className="d2-garden-action mt-3 rounded-2xl p-4">
+          <p className="font-display text-lg font-bold text-gold-plate">{selectedHerb.commonName}</p>
+          <p className="text-sm text-violet-200">
+            {MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[selectedEntry.stage]]}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {/* The existing mastery track on the card page; opening it records nothing. */}
+            {selectedEntry.stage === 'sprout' && (
+              <Link href={`/herbdex/${selectedHerb.id}#card-mastery`} className="ff-btn ff-btn--primary">
+                Learn {selectedHerb.commonName}
+              </Link>
+            )}
+            {selectedEntry.stage === 'growing' && (
+              <Link href={`/herbdex/${selectedHerb.id}#card-mastery`} className="ff-btn ff-btn--primary">
+                Master {selectedHerb.commonName}
+              </Link>
+            )}
+            {selectedEntry.stage === 'flowering' && (
+              <Link href="/scan" className="ff-btn ff-btn--primary">
+                Scan a plant
+              </Link>
+            )}
+            <Link href={`/herbdex/${selectedHerb.id}`} className="ff-btn ff-btn--secondary">
+              Open {selectedHerb.commonName} profile
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* The three stages are already labelled under every sprite, so this says what the
           labels cannot: what moves a plant along, and that waiting never does. */}

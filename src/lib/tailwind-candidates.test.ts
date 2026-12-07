@@ -65,6 +65,16 @@ describe('tailwind can see every class that is written', () => {
   // The class this actually cost us, asserted directly so the reveal cannot lose it again.
   it('keeps the reveal card at a fixed width', () => {
     const reveal = readFileSync('src/components/herbdex/DiscoveryCelebration.tsx', 'utf8');
-    expect(reveal).toMatch(/className="flip-scene[^"]*\bw-44\b/);
+    expect(reveal).toMatch(/className="flip-scene[^"]*\bw-\[min\(250px,64vw\)\]/);
+  });
+});
+
+describe('garden asset URLs', () => {
+  it('never roots an asset URL at "/" without going through assetPath', () => {
+    const src = readFileSync('src/components/garden/GardenView.tsx', 'utf8');
+    expect(src).toContain("assetPath('/env/garden22-empty.png')");
+    expect(src).not.toMatch(/url\(['"]?\/env\//);
+    expect(src).not.toMatch(/(src|href)=["']\/(env|cards|sprites)\//);
+    expect(readFileSync('src/app/globals.css', 'utf8')).not.toMatch(/url\(['"]?\/env\//);
   });
 });
