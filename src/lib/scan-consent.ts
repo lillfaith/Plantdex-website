@@ -51,6 +51,17 @@ export const CONSENT_COPY = {
   privacyLink: 'Privacy details',
 } as const;
 
+/**
+ * The sentence shown. When the deployment publishes which provider it ships
+ * (`NEXT_PUBLIC_IDENTIFICATION_PROVIDER` = plantnet | plantid) the notice names that one only;
+ * the client cannot read the function's own secret config, so otherwise it keeps the neutral
+ * both-providers wording rather than guess.
+ */
+export function consentBodyFor(providerEnv: string | undefined): string {
+  const name = providerEnv === 'plantid' ? 'Plant.id (by Kindwise)' : providerEnv === 'plantnet' ? 'Pl@ntNet' : null;
+  return name ? `PlantDex sends your selected photo(s) to ${name} to suggest which plant you photographed.` : CONSENT_COPY.body;
+}
+
 /** The current stamp. Changes when the wording version or the provider set changes. */
 export function consentStamp(): string {
   return `v${CONSENT_WORDING_VERSION}:${IDENTIFICATION_PROVIDERS.map((p) => p.id).join('+')}`;

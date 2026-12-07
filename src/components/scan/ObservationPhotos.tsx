@@ -6,6 +6,7 @@ import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { isCameraCaptureEnabled } from '@/lib/scan-capture';
 import { CameraCapturePanel } from './CameraCapturePanel';
 import { channelForPhotos } from '@/lib/scan-flow';
+import { ADD_ANGLE, LIBRARY_PATH } from '@/lib/scan-first-find';
 import { MAX_OBSERVATION_PHOTOS, minPhotosFor, type ObservationPhoto } from '@/lib/scans';
 
 /**
@@ -112,6 +113,7 @@ export function ObservationPhotos({
   const [capturingSlot, setCapturingSlot] = useState<string | null>(null);
   const [held, setHeld] = useState<Record<string, Held | undefined>>({});
   const [duplicate, setDuplicate] = useState<string | null>(null);
+  const [anglesOpen, setAnglesOpen] = useState(false);
   const inputs = useRef<Record<string, HTMLInputElement | null>>({});
 
   /*
@@ -194,6 +196,9 @@ export function ObservationPhotos({
     !isRequired(slot) || (cameraOn && count === 0 && slot.key !== SLOTS[0]!.key);
 
   const firstEmpty = SLOTS.find((slot) => !held[slot.key]);
+  /* PROGRESSIVE DISCLOSURE (camera on): one required whole-plant shot first; the optional angles appear after the first shot or on request. Hidden slots stay mounted so their inputs and state survive. */
+  const showAngles = !cameraOn || count > 0 || anglesOpen;
+  const slotHidden = (index: number): boolean => index > 0 && !showAngles;
 
   return (
     <div className="space-y-3">
@@ -230,7 +235,7 @@ export function ObservationPhotos({
           const one = held[slot.key];
           const active = !one && firstEmpty?.key === slot.key;
           return (
-            <li key={slot.key} className={`flex flex-col items-center ${index === 0 ? 'col-span-2' : ''}`}>
+            <li key={slot.key} hidden={slotHidden(index)} className={`${slotHidden(index) ? 'hidden' : 'flex'} flex-col items-center ${index === 0 ? 'col-span-2' : ''}`}>
               <div className="relative w-full">
                 <button
                   type="button"
@@ -318,6 +323,32 @@ export function ObservationPhotos({
           );
         })}
       </ol>
+
+      {cameraOn && (
+        <div className="flex flex-col items-center gap-2">
+          {!showAngles && (
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={() => setAnglesOpen(true)}
+              data-scan-add-angle="true"
+              className="min-h-11 rounded-full border border-violet-500 px-5 text-sm font-bold text-violet-100 hover:bg-violet-600/30 disabled:opacity-60"
+            >
+              {ADD_ANGLE}
+            </button>
+          )}
+          {/* A DISTINCT PATH, never a collect one: a library photo is source 'import', which `channelForPhotos` reads as a lookup. */}
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={() => inputs.current[(firstEmpty ?? SLOTS[0]!).key]?.click()}
+            data-scan-library="true"
+            className="min-h-11 text-sm font-semibold text-gold-400 underline underline-offset-2 hover:text-gold-300 disabled:opacity-60"
+          >
+            {LIBRARY_PATH.label}
+          </button>
+        </div>
+      )}
 
       {cameraOn &&
         capturingSlot &&
