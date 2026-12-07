@@ -8,7 +8,7 @@ import {
   type CameraStream,
 } from '@/lib/scan-capture-camera';
 import { ANONYMOUS_CAPTURE_SCOPE, type CaptureState } from '@/lib/scan-capture';
-import { captureStateCopy } from '@/lib/scan-capture-copy';
+import { captureStateCopy, isAppleWebKit } from '@/lib/scan-capture-copy';
 import { SHUTTER_MS, shutterPlan } from '@/lib/scan-shutter';
 import { captureWithNativeCamera, loadNativeCameraDeps, nativeCaptureEnabled } from '@/lib/native-wrapper/native-camera';
 
@@ -84,11 +84,30 @@ export function CameraCapturePanel({
         setState(camera.state);
       }
     };
+    /*
+     * COMING BACK FROM SETTINGS. A player who denied, opened Settings and allowed the camera returns to
+     * this same page: the old remembered block must not outlive the change. Re-read the permission (no
+     * prompt) whenever the page is shown or focused, and on the permission's own change event where the
+     * browser fires one. Safari fires neither reliably, which is why "Try again" always re-asks.
+     */
+    const reread = () => {
+      if (document.visibilityState === 'hidden') return;
+      void camera.refresh().then(() => setState(camera.state));
+    };
     document.addEventListener('visibilitychange', hide);
+    document.addEventListener('visibilitychange', reread);
     window.addEventListener('pagehide', hide);
+    window.addEventListener('pageshow', reread);
+    window.addEventListener('focus', reread);
+    const unwatch = camera.watch(() => setState(camera.state));
+    reread();
     return () => {
       document.removeEventListener('visibilitychange', hide);
+      document.removeEventListener('visibilitychange', reread);
       window.removeEventListener('pagehide', hide);
+      window.removeEventListener('pageshow', reread);
+      window.removeEventListener('focus', reread);
+      unwatch();
       camera.release();
     };
   }, [camera]);
@@ -160,7 +179,10 @@ export function CameraCapturePanel({
     fireShutter();
   };
 
-  const copy = captureStateCopy(state, { native });
+  const copy = captureStateCopy(state, {
+    native,
+    safari: typeof navigator !== 'undefined' && isAppleWebKit(navigator.userAgent),
+  });
 
   return (
     <section
@@ -188,6 +210,13 @@ export function CameraCapturePanel({
       <p role="status" aria-live="polite" className="text-sm leading-relaxed text-violet-200">
         {copy.message}
       </p>
+      {copy.steps && (
+        <ol className="list-decimal space-y-1 pl-5 text-sm leading-relaxed text-violet-200" data-camera-recovery-steps="true">
+          {copy.steps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      )}
       {!shutter && (
       <div className="flex flex-col gap-2 sm:flex-row">
         {state === 'granted' && (
@@ -205,7 +234,7 @@ export function CameraCapturePanel({
             onClick={() => void open()}
             className="min-h-11 rounded-full border border-gold-500 bg-gold-500/15 px-5 text-sm font-bold text-gold-300 hover:bg-gold-500/25"
           >
-            {state === 'not-asked' ? 'Open camera' : 'Try the camera again'}
+            {copy.openLabel}
           </button>
         )}
         <button
