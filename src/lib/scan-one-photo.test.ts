@@ -78,16 +78,14 @@ describe('the server refuses independently of the button', () => {
 });
 
 describe('copy says extra angles are optional and never proof of presence', () => {
-  const ui = readFileSync('src/components/scan/ObservationPhotos.tsx', 'utf8');
+  const ui = readFileSync('src/components/scan/ObservationPhotos.tsx', 'utf8') + readFileSync('src/lib/scan-stage.ts', 'utf8');
   it('says optional and accuracy-only', () => {
-    expect(ui).toMatch(/More angles are optional/);
-    expect(ui).toMatch(/extra angles optional/);
+    expect(ui).toMatch(/Extra angles are optional/);
   });
   it('never implies extra photos prove anything', () => {
     // Only the strings a player reads; the file's own comments may discuss proof.
     const visible = [
-      ...ui.matchAll(/More angles are optional[\s\S]*?<\/span>/g),
-      ...ui.matchAll(/extra angles optional[^`]*/g),
+      ...ui.matchAll(/Extra angles are optional[^`]*/g),
     ]
       .map((m) => m[0])
       .join(' ');
@@ -97,7 +95,7 @@ describe('copy says extra angles are optional and never proof of presence', () =
   it('the button floor follows the channel', () => {
     const panel = readFileSync('src/components/scan/ScanPanel.tsx', 'utf8');
     expect(panel).toContain('minPhotosFor(channelForPhotos(photos))');
-    expect(ui).toContain('minPhotosFor(channel)');
+    expect(ui).toContain('rulesFor(mode)'); // scan-stage.rulesFor delegates to minPhotosFor
   });
 });
 

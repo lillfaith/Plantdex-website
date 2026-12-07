@@ -21,8 +21,7 @@ describe('what the scan screen asks for follows the identification mode, and the
   });
 
   it('the counter, the slots and the button all read the same minimum, derived from scan-stage', () => {
-    expect(photos).toMatch(/rulesFor\(mode\)\.min/);
-    expect(photos).toMatch(/const ready = count >= minimum/);
+    expect(photos).toMatch(/slotRequired\(mode/);
     expect(photos).toMatch(/captureCounter\(mode, count\)/);
     expect(panel).toMatch(/photoMinimum = minPhotosFor\(channelForPhotos\(photos\)\)/);
     expect(panel).toMatch(/canIdentify = photos\.length >= photoMinimum/);

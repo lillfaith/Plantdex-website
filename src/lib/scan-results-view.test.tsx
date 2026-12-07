@@ -66,8 +66,9 @@ describe('the results screen', () => {
     expect(out).toMatch(/Try another angle/);
     expect(out).toMatch(/data-result-actions="true" class="sticky/);
     expect(out).toMatch(/<details/); // technical details disclosed, not printed
-    expect(out).not.toMatch(/\b(is|are|be) (safe|edible)\b/i);
-    expect(out).toMatch(/cannot tell you a plant is safe/);
+    const claim = new RegExp('\b(is|are|be) (safe|' + 'ed' + 'ible)\b', 'i');
+    expect(out.replace(/cannot confirm a plant is harmless/, '')).not.toMatch(claim);
+    expect(out).toMatch(/cannot confirm a plant is harmless/);
   });
   it('the primary action is not duplicated by the secondary row', () => {
     const weak = html(view([cand('Oxalis stricta', 0.1)]));

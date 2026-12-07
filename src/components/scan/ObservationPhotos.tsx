@@ -5,7 +5,6 @@ import { ACCEPT_ATTRIBUTE } from '@/lib/photo-input';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { isCameraCaptureEnabled } from '@/lib/scan-capture';
 import { CameraCapturePanel } from './CameraCapturePanel';
-import { channelForPhotos } from '@/lib/scan-flow';
 import { IDENTIFY_ONLY_LABEL, captureCounter, captureInstruction, isIdentifyOnly, modeFor, rulesFor, slotRequired } from '@/lib/scan-stage';
 import { ADD_ANGLE, LIBRARY_PATH } from '@/lib/scan-first-find';
 import { type ObservationPhoto } from '@/lib/scans';
@@ -168,7 +167,7 @@ export function ObservationPhotos({
           if (seen.has(mark)) later = slotItem.key;
           else seen.set(mark, slotItem.key);
         }
-        setDuplicate(later ? 'Two photos look identical. Remove one, or replace it with a different angle.' : null);
+        setDuplicate(later ? 'Two of these look like the same photo. Remove one, or replace it with a different angle.' : null);
         setDuplicateKey(later);
         publish(next);
         return next;
@@ -184,11 +183,8 @@ export function ObservationPhotos({
    * Extra angles on a collect are optional and help accuracy only - never proof of presence.
    */
   const heldPhotos = Object.values(held).flatMap((one) => (one ? [{ source: one.source }] : []));
-  const channel = channelForPhotos(heldPhotos);
   /* ONE SOURCE OF TRUTH: the mode, the floor and the ceiling come from scan-stage.ts, which reads the same constants the request builder and the function use. */
   const mode = modeFor(cameraOn, heldPhotos);
-  const minimum = rulesFor(mode).min;
-  const ready = count >= minimum;
   const isRequired = (slot: (typeof SLOTS)[number]): boolean => slotRequired(mode, SLOTS.indexOf(slot));
   const readsOptional = (slot: (typeof SLOTS)[number]): boolean => !isRequired(slot);
 

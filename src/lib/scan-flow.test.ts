@@ -55,8 +55,8 @@ describe('copy never claims presence', () => {
       expect(message.length).toBeGreaterThan(10);
       expect(message).not.toMatch(claims);
     }
-    expect(captureStateCopy('denied').message).toMatch(/browser settings/);
-    expect(captureStateCopy('denied').canOpen).toBe(false);
+    expect(captureStateCopy('denied').steps?.join(' ')).toMatch(/settings/i);
+    expect(captureStateCopy('denied').canOpen).toBe(true); // Try again re-asks; see scan-camera-recovery.test.tsx
   });
   it('failure states point at the identify-only fallback, never at a card', () => {
     for (const state of ['denied', 'no-device', 'in-use', 'insecure-context', 'unsupported', 'error'] as const) {

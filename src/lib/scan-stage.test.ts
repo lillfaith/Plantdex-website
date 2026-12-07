@@ -88,7 +88,7 @@ describe('NO PHOTO BYTES BEFORE CONSENT: a network spy', () => {
   it('zero requests before consent, exactly one after', async () => {
     vi.stubEnv('NEXT_PUBLIC_SCAN_CONSENT', 'on');
     const storage = memory();
-    const fetchSpy = vi.fn(async (_photos: string[]) => ({ ok: true }));
+    const fetchSpy = vi.fn<(photos: string[]) => Promise<{ ok: boolean }>>(async () => ({ ok: true }));
     const identify = async (photos: string[]) => { await fetchSpy(photos); return 'result'; };
     const gate = createIdentifyGate({ allowed: () => mayTransmit(storage, 'device'), identify });
     // Review -> Continue -> the player has not accepted: every attempt is refused before the network.

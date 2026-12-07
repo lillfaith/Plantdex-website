@@ -81,7 +81,7 @@ export function ScanStageResults({
 
       {/* SHORT, NEAR THE DECISION, never "safe". The full text is /safety. */}
       <p className="text-xs leading-relaxed text-violet-300" data-safety-short="true">
-        A photo cannot tell you a plant is safe to eat, drink or handle.{' '}
+        A photo cannot confirm a plant is harmless to eat, drink or handle.{' '}
         <Link href="/safety" className="underline underline-offset-2">Full safety guidance</Link>
       </p>
 

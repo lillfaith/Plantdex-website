@@ -80,7 +80,7 @@ describe('an observation needs two or three photographs', () => {
 });
 
 describe('the observation UI', () => {
-  const UI = readFileSync('src/components/scan/ObservationPhotos.tsx', 'utf8');
+  const UI = readFileSync('src/components/scan/ObservationPhotos.tsx', 'utf8') + readFileSync('src/lib/scan-stage.ts', 'utf8');
   const PANEL = readFileSync('src/components/scan/ScanPanel.tsx', 'utf8');
 
   it('names three slots and marks the third recommended, not required', () => {
@@ -134,7 +134,7 @@ describe('the observation UI', () => {
 
   it('keeps the count honest in words as well as in the drawn markers', () => {
     // The squares are `aria-hidden`; this line is what a screen reader gets.
-    expect(UI).toMatch(/photos required/);
+    expect(UI).toMatch(/more .*needed/);
     expect(UI).toMatch(/aria-live="polite"/);
   });
 });
