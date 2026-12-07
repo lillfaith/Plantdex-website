@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { returnToFrom } from '@/lib/return-to';
+import { returnToFrom, targetFrom } from '@/lib/return-to';
 
 const subscribe = () => () => {};
 
@@ -13,6 +13,27 @@ export function useReturnTo(): string | null {
   return useSyncExternalStore(
     subscribe,
     () => returnToFrom(window.location.search),
+    () => null,
+  );
+}
+
+/** The validated, display-only `target` herb id from the URL (null on the server). Never stored. */
+export function useTarget(): string | null {
+  return useSyncExternalStore(
+    subscribe,
+    () => targetFrom(window.location.search),
+    () => null,
+  );
+}
+
+/** `?mode=signin|create` from the URL, so a refresh mid-flow keeps the form the player chose. */
+export function useAuthModeParam(): 'signin' | 'create' | null {
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      const m = new URLSearchParams(window.location.search).get('mode');
+      return m === 'signin' || m === 'create' ? m : null;
+    },
     () => null,
   );
 }

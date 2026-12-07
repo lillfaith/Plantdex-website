@@ -1,6 +1,9 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useAuthModeParam } from '@/components/auth/useReturnTo';
+import { returnLabel } from '@/lib/return-to';
+import { getCatalogueEntry } from '@/lib/catalogue';
 import { useAuth } from '@/state/AuthProvider';
 import { track } from '@/lib/analytics';
 
@@ -10,11 +13,25 @@ import { track } from '@/lib/analytics';
  */
 
 const fieldClass =
-  'mt-1 min-h-11 w-full rounded-lg border border-violet-600 bg-plum-700/70 px-3 text-sm text-violet-100';
+  'mt-1 min-h-11 w-full scroll-my-24 rounded-lg border border-violet-600 bg-plum-700/70 px-3 text-sm text-violet-100';
 const submitClass =
   'min-h-11 w-full rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep hover:bg-gold-400 disabled:opacity-60';
 
-export function SignUpForm({ returnTo }: { returnTo?: string | null } = {}) {
+const NATIVE = process.env.NEXT_PUBLIC_NATIVE_WRAPPER === 'on';
+
+/** Moves focus to an element when it first appears, so a status change is announced and in view. */
+function useFocusOnMount<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: false });
+  }, []);
+  return ref;
+}
+
+export function SignUpForm({
+  returnTo,
+  onSwitchToSignIn,
+}: { returnTo?: string | null; onSwitchToSignIn?: () => void } = {}) {
   const { signUp } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -46,10 +63,7 @@ export function SignUpForm({ returnTo }: { returnTo?: string | null } = {}) {
 
   if (status === 'sent') {
     return (
-      <p className="text-sm text-violet-200">
-        Check <span className="font-semibold text-gold-300">{email}</span> to confirm your
-        account, then sign in below.
-      </p>
+      <SentNotice email={email} returnTo={returnTo} onSwitchToSignIn={onSwitchToSignIn} />
     );
   }
 
@@ -57,8 +71,8 @@ export function SignUpForm({ returnTo }: { returnTo?: string | null } = {}) {
     // The account page swaps this whole form out the moment `onAuthStateChange` fires, so
     // this is a brief acknowledgement rather than a screen anyone reads for long.
     return (
-      <p className="text-sm text-violet-200">
-        Account created — signing you in…
+      <p role="status" className="text-sm text-violet-200">
+        Account created. Signing you in…
       </p>
     );
   }
@@ -88,11 +102,57 @@ export function SignUpForm({ returnTo }: { returnTo?: string | null } = {}) {
           className={fieldClass}
         />
       </label>
-      {error && <p className="text-sm text-stat-temp">{error}</p>}
+      {error && <p role="alert" className="text-sm text-stat-temp">{error}</p>}
       <button type="submit" disabled={status === 'saving'} className={submitClass}>
-        {status === 'saving' ? 'Creating account…' : 'Create account'}
+        {status === 'saving' ? 'Creating account…' : returnTo ? 'Start collecting' : 'Create account'}
       </button>
     </form>
+  );
+}
+
+/**
+ * After a sign-up that needs a confirmation email. Says only what can be carried:
+ *  - web: the link returns to this site and, when the project's redirect allow-list permits the
+ *    query string, to the page the player started from; otherwise they land signed in on the
+ *    account page and can sign in with the same details.
+ *  - native app: the link opens in the phone's browser, not the app (the app's own origin is not
+ *    a web address), so the honest instruction is to come back and sign in.
+ * Never claims an email arrived or that an account is ready.
+ */
+function SentNotice({
+  email,
+  returnTo,
+  onSwitchToSignIn,
+}: {
+  email: string;
+  returnTo?: string | null;
+  onSwitchToSignIn?: () => void;
+}) {
+  const ref = useFocusOnMount<HTMLDivElement>();
+  const where = returnLabel(returnTo);
+  return (
+    <div ref={ref} tabIndex={-1} role="status" className="space-y-3 text-sm text-violet-200 outline-none">
+      <p>
+        Check <span className="font-semibold text-gold-300">{email}</span> for a link to confirm your
+        account.
+      </p>
+      <p className="text-xs text-violet-300">
+        {NATIVE
+          ? 'The link opens in your browser. When it says you are confirmed, come back to this app and sign in with the same email and password.'
+          : where
+            ? `The link brings you back here${returnTo ? ` and on to ${where}` : ''}. If it opens on a different device or browser, sign in with the same email and password instead.`
+            : 'The link brings you back here. If it opens on a different device or browser, sign in with the same email and password instead.'}
+      </p>
+      {onSwitchToSignIn && (
+        <button
+          type="button"
+          onClick={onSwitchToSignIn}
+          className="min-h-11 rounded-full border border-violet-500 px-5 text-sm font-semibold text-violet-100 hover:bg-plum-600"
+        >
+          I have confirmed. Sign in
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -140,7 +200,7 @@ export function SignInForm({ onForgotPassword }: { onForgotPassword: () => void 
           className={fieldClass}
         />
       </label>
-      {error && <p className="text-sm text-stat-temp">{error}</p>}
+      {error && <p role="alert" className="text-sm text-stat-temp">{error}</p>}
       <button type="submit" disabled={saving} className={submitClass}>
         {saving ? 'Signing in…' : 'Sign in'}
       </button>
@@ -225,7 +285,7 @@ export function ForgotPasswordForm({
           className={fieldClass}
         />
       </label>
-      {error && <p className="text-sm text-stat-temp">{error}</p>}
+      {error && <p role="alert" className="text-sm text-stat-temp">{error}</p>}
       <button type="submit" disabled={status === 'saving'} className={submitClass}>
         {status === 'saving' ? 'Sending…' : 'Send reset link'}
       </button>
@@ -280,10 +340,97 @@ export function NewPasswordForm({ onDone }: { onDone: () => void }) {
           className={fieldClass}
         />
       </label>
-      {error && <p className="text-sm text-stat-temp">{error}</p>}
+      {error && <p role="alert" className="text-sm text-stat-temp">{error}</p>}
       <button type="submit" disabled={saving} className={submitClass}>
         {saving ? 'Saving…' : 'Set new password'}
       </button>
     </form>
+  );
+}
+
+type AuthMode = 'create' | 'signin' | 'forgot';
+
+function writeModeToUrl(mode: AuthMode) {
+  try {
+    const url = new URL(window.location.href);
+    if (mode === 'forgot') url.searchParams.delete('mode');
+    else url.searchParams.set('mode', mode);
+    window.history.replaceState(window.history.state, '', url);
+  } catch {
+    /* the URL is a convenience, never a requirement */
+  }
+}
+
+/**
+ * The signed-out door: ONE form at a time, with the choice stated plainly.
+ *
+ * A player who arrives from First Find (a returnTo is present) is almost certainly new, so the
+ * default is "create account" with a primary "Start collecting"; "I already have an account"
+ * is one tap away and is the default for anybody who reached this page without a destination.
+ * The mode is kept in the URL (`?mode=`) so a refresh mid-flow does not flip it, and the
+ * returnTo/target ride along untouched. Nothing here is stored.
+ */
+export function AuthEntry({ returnTo, target }: { returnTo: string | null; target?: string | null }) {
+  const [picked, setPicked] = useState<AuthMode | null>(null);
+  const urlMode = useAuthModeParam();
+  const mode: AuthMode = picked ?? urlMode ?? (returnTo ? 'create' : 'signin');
+  const formRef = useRef<HTMLDivElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    formRef.current?.querySelector<HTMLElement>('input, button')?.focus();
+  }, [mode]);
+
+  const choose = (next: AuthMode) => {
+    setPicked(next);
+    writeModeToUrl(next);
+  };
+  const where = returnLabel(returnTo);
+  const plant = target ? getCatalogueEntry(target)?.commonName : null;
+
+  const tab = (id: Exclude<AuthMode, 'forgot'>, label: string) => (
+    <button
+      type="button"
+      aria-pressed={mode === id}
+      onClick={() => choose(id)}
+      className={`min-h-11 flex-1 rounded-full px-3 text-sm font-bold ${
+        mode === id ? 'bg-gold-500 text-violet-deep' : 'text-violet-100 hover:bg-plum-600'
+      }`}
+    >
+      {label}
+    </button>
+  );
+
+  return (
+    <section className="panel p-5" aria-labelledby="auth-heading" data-auth-mode={mode}>
+      <h2 id="auth-heading" className="font-display text-lg font-bold text-gold-plate">
+        {mode === 'forgot' ? 'Reset your password' : mode === 'create' ? 'Start collecting' : 'Welcome back'}
+      </h2>
+      {mode !== 'forgot' && (
+        <>
+          <p className="mt-1 text-xs text-violet-300">
+            {where
+              ? `An account is how a find becomes a card. When you are in, you go straight back to ${where}${plant ? `, looking for ${plant}` : ''}.`
+              : 'Your collection follows you to any device you sign in on.'}
+          </p>
+          <div role="group" aria-label="Account" className="mt-4 flex gap-1 rounded-full border border-violet-600 p-1">
+            {tab('create', 'New here')}
+            {tab('signin', 'I have an account')}
+          </div>
+        </>
+      )}
+      <div ref={formRef} className="mt-4">
+        {mode === 'forgot' ? (
+          <ForgotPasswordForm onCancel={() => choose('signin')} returnTo={returnTo} />
+        ) : mode === 'signin' ? (
+          <SignInForm onForgotPassword={() => setPicked('forgot')} />
+        ) : (
+          <SignUpForm returnTo={returnTo} onSwitchToSignIn={() => choose('signin')} />
+        )}
+      </div>
+    </section>
   );
 }

@@ -16,7 +16,14 @@ import {
  * unconditionally by the account page so it keeps a stable position in the tree even
  * though `showModal()` only actually opens it once its own effect decides it should.
  */
-export function ImportLocalProgressDialog({ userId }: { userId: string }) {
+export function ImportLocalProgressDialog({
+  userId,
+  onSkipped,
+}: {
+  userId: string;
+  /** Called after the player skips the offer, so the account page can carry on to a returnTo. */
+  onSkipped?: () => void;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const [status, setStatus] = useState<'checking' | 'offering' | 'importing' | 'done'>(
     'checking',
@@ -82,7 +89,8 @@ export function ImportLocalProgressDialog({ userId }: { userId: string }) {
     // the app's error, not the player's decision.
     markImportOffered(userId);
     ref.current?.close();
-  }, [userId]);
+    onSkipped?.();
+  }, [userId, onSkipped]);
 
   return (
     <dialog

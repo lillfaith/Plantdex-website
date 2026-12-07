@@ -1,23 +1,23 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { hasImportBeenOffered, hasLocalProgressToImport } from '@/lib/import-local-progress';
-import { useReturnTo } from '@/components/auth/useReturnTo';
+import { useReturnTo, useTarget } from '@/components/auth/useReturnTo';
 import { useAuth } from '@/state/AuthProvider';
-import { ForgotPasswordForm, SignInForm, SignUpForm } from '@/components/auth/AuthForms';
+import { AuthEntry } from '@/components/auth/AuthForms';
 import { ImportLocalProgressDialog } from '@/components/auth/ImportLocalProgressDialog';
 import { SafetyNotice } from '@/components/SafetyNotice';
 
 export default function AccountPage() {
   const { ready, configured, user } = useAuth();
-  const [forgot, setForgot] = useState(false);
   const router = useRouter();
   // Read once from the URL, validated, and held in component state only: never stored, so
   // it cannot leak to the next account on a shared device. Read in an effect (not
   // useSearchParams) because this page is a static export.
   const returnTo = useReturnTo();
+  const target = useTarget();
   // Navigation only. Arriving here signed in sends the player on; it records nothing and
   // credits nothing, so a scan made while signed out is never retro-credited by this hop.
   // It waits for the one-time local-progress offer first: that dialog lives on THIS page, and
@@ -38,6 +38,12 @@ export default function AccountPage() {
       cancelled = true;
     };
   }, [configured, ready, userId, returnTo, router]);
+
+  // After the player skips the one-time import offer there is no reload to re-run the effect
+  // above, so the dialog tells us it is out of the way and we carry on from here.
+  const carryOn = useCallback(() => {
+    if (returnTo) router.replace(returnTo);
+  }, [returnTo, router]);
 
   return (
     <main id="main" className="mx-auto max-w-md px-4 py-8">
@@ -73,36 +79,8 @@ export default function AccountPage() {
       {configured && !ready && <p className="mt-4 text-sm text-violet-300">Loading…</p>}
 
       {configured && ready && !user && (
-        <div className="mt-6 space-y-8">
-          <section className="panel p-5">
-            <h2 className="text-sm font-bold tracking-wide text-gold-400 uppercase">
-              {forgot ? 'Reset your password' : 'Sign in'}
-            </h2>
-            {!forgot && (
-              <p className="mt-1 text-xs text-violet-400">
-                Your collection follows you to any device you sign in on.
-              </p>
-            )}
-            <div className="mt-4">
-              {forgot ? (
-                <ForgotPasswordForm onCancel={() => setForgot(false)} returnTo={returnTo} />
-              ) : (
-                <SignInForm onForgotPassword={() => setForgot(true)} />
-              )}
-            </div>
-          </section>
-          {/* Hidden while resetting: offering "create an account" to someone who just said
-              they already have one is how a player ends up with two. */}
-          {!forgot && (
-            <section className="panel p-5">
-              <h2 className="text-sm font-bold tracking-wide text-gold-400 uppercase">
-                Create an account
-              </h2>
-              <div className="mt-4">
-                <SignUpForm returnTo={returnTo} />
-              </div>
-            </section>
-          )}
+        <div className="mt-6">
+          <AuthEntry returnTo={returnTo} target={target} />
         </div>
       )}
 
@@ -133,7 +111,7 @@ export default function AccountPage() {
               IT STAYS HERE, NOT ON THE PROFILE. Its effect fires on `userId`, and a player
               who has just signed in lands on THIS page — so this is the only place the
               local-progress offer reliably gets a chance to appear. */}
-          <ImportLocalProgressDialog userId={user.id} />
+          <ImportLocalProgressDialog userId={user.id} onSkipped={carryOn} />
         </div>
       )}
 

@@ -79,3 +79,20 @@ export function withReturnTo(
   if (t) q.set(TARGET_PARAM, t);
   return `${path}?${q.toString()}`;
 }
+
+/** A short plain-words name for a validated return path, for "you will go back to ..." copy. */
+export function returnLabel(path: string | null | undefined): string | null {
+  const safe = sanitizeReturnTo(path);
+  if (!safe) return null;
+  const labels: Record<string, string> = {
+    '/scan/': 'Scan',
+    '/garden/': 'your Garden',
+    '/quests/': 'Quests',
+    '/herbdex/': 'your Collection',
+    '/herbdex/research/': 'Field Research',
+    '/profile/': 'your profile',
+    '/seed-shelf/': 'the Seed Shelf',
+  };
+  if (labels[safe]) return labels[safe];
+  return safe.startsWith('/herbdex/') ? 'that card' : null;
+}
