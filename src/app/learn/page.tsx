@@ -7,6 +7,7 @@ import { HABITATS, HABITAT_BLURB, HABITAT_LABEL, herbIdsInHabitat } from '@/lib/
 import { GEORGIA } from '@/lib/region-species';
 import { isFindable } from '@/lib/quest-board';
 import { PRINTED_DECK_SIZE } from '@/lib/deck';
+import { ExploreAtlas, type AtlasBand } from '@/components/explore/ExploreAtlas';
 
 /** Real counts: printed cards of each habitat class that are recorded in Georgia (confirmed or likely). */
 const RECORDED = new Set(GEORGIA.filter((entry) => isFindable(entry)).map((entry) => entry.herbId));
@@ -38,76 +39,62 @@ const SECTIONS: {
   { href: '/safety', object: 'emblem', accent: '#ffd45c', title: 'Herbal safety', body: 'Warnings and how to stay careful.' },
 ];
 
+const CROPS: Record<string, { crop: number; flora: { name: string; width: number; left: number }[] }> = {
+  woodland: { crop: 42, flora: [{ name: 'fern', width: 150, left: 244 }, { name: 'foxglove', width: 66, left: 276 }] },
+  meadow: { crop: 66, flora: [{ name: 'coneflower', width: 96, left: 264 }, { name: 'rudbeckia', width: 96, left: 296 }] },
+  wetland: { crop: 48, flora: [] },
+  wayside: { crop: 66, flora: [] },
+  garden: { crop: 66, flora: [{ name: 'phlox', width: 96, left: 268 }, { name: 'lavender', width: 90, left: 302 }] },
+};
+const BANDS: AtlasBand[] = ATLAS.map(({ habitat, total }) => ({
+  habitat,
+  label: HABITAT_LABEL[habitat],
+  blurb: HABITAT_BLURB[habitat],
+  total,
+  recordedIds: herbIdsInHabitat(habitat).filter((id) => RECORDED.has(id)),
+  ...(CROPS[habitat] ?? { crop: 48, flora: [] }),
+}));
+
 export default function LearnPage() {
   return (
-    <main id="main" data-ground="midnight" data-shade="learn" className="mx-auto max-w-3xl px-4 py-8">
+    <main id="main" data-ground="midnight" data-shade="learn" className="env-play d2-explore mx-auto max-w-[520px] pb-8">
       <PageAtmosphere theme="learn" />
-      <h1 className="font-display text-3xl font-extrabold text-gold-plate">Explore</h1>
-      {/*
-        WHAT "LEARN" MEANS HERE, WHICH IS NARROWER THAN THE WORD.
+      <div className="px-4 pt-6">
+        <h1 className="d2-display text-violet-50">Explore</h1>
+        {/* Guides and reference for the deck: the vocabulary on the cards, not a course in identification. */}
+        <p className="d2-sr-only sr-only">Guides and reference for the deck.</p>
+      </div>
+      <nav aria-label="Explore sections" className="d2-tabs mx-4 mt-2">
+        <a href="#atlas" aria-current="true">Atlas</a>
+        <Link href="/herbdex/research">Research</Link>
+        <a href="#learn">Learn</a>
+      </nav>
 
-        "Background for the deck" describes a category, not a use. A first-time visitor
-        reading a nav label called Learn reasonably expects to be taught plants — and this
-        section teaches VOCABULARY: the words printed on the cards, the methods those words
-        name, and the safety language the rest of the site is written in. Saying so is what
-        stops the page being opened for the wrong reason and closed disappointed.
+      <ExploreAtlas bands={BANDS} recordedTotal={RECORDED.size} deckSize={PRINTED_DECK_SIZE} />
 
-        IT MAY NOT OPEN WITH THE GLOSSARY'S OWN WORDS. The first draft read "What the words
-        on the cards mean", and the Glossary card two lines below begins "What the words
-        mean" — the same sentence twice within one screen, which reads as a stutter and makes
-        the intro look like a caption for the first card rather than for all three. The nav
-        label and the three destinations are unchanged; only this sentence is.
-      */}
-      <p className="mt-1 text-sm leading-relaxed text-violet-300">Guides and reference for the deck.</p>
-
-      <section aria-labelledby="atlas-heading" className="mt-5">
-        <h2 id="atlas-heading" className="font-display text-xl font-bold text-gold-300">Atlas</h2>
-        <p className="mt-1 text-xs text-violet-300">
-          Statewide records, not what grows near you. {RECORDED.size} of {PRINTED_DECK_SIZE} cards are recorded in Georgia.
-        </p>
-        <ul className="mt-3 space-y-2">
-          {ATLAS.map(({ habitat, total, recorded }) => (
-            <li key={habitat}>
-              <Link href="/herbdex" className="learn-tile flex min-h-16 w-full flex-col gap-0.5 px-4 py-3">
-                <span className="font-display text-lg font-bold text-gold-300">{HABITAT_LABEL[habitat]}</span>
-                <span className="text-xs text-violet-200">{HABITAT_BLURB[habitat]}</span>
-                <span className="text-xs font-semibold text-violet-100">
-                  {recorded} of {total} {HABITAT_LABEL[habitat]} cards recorded in Georgia
-                </span>
+      <section id="learn" aria-labelledby="learn-heading" className="px-4 pt-8">
+        <h2 id="learn-heading" className="d2-section">Learn</h2>
+        <ul className="mt-3 grid grid-cols-2 gap-3">
+          {SECTIONS.map((section) => (
+            <li key={section.href}>
+              <Link
+                href={section.href}
+                style={{ ['--accent' as string]: section.accent }}
+                className="learn-tile flex h-full min-h-36 flex-col items-center gap-1.5 px-3 pt-3 pb-3.5 text-center"
+              >
+                <span aria-hidden="true" className="learn-art block h-[72px] w-[72px]" style={{ backgroundImage: pixelObject(section.object) }} />
+                <h3 className="d2-label d2-label--strong">{section.title}</h3>
+                <p className="d2-cap">{section.body}</p>
               </Link>
             </li>
           ))}
         </ul>
+        {/* An index page: the warning belongs on the page that actually describes methods,
+            and /safety is listed above as a destination in its own right. */}
+        <div className="mt-8">
+          <SafetyNotice variant="brief" />
+        </div>
       </section>
-
-      <h2 className="font-display mt-8 text-xl font-bold text-gold-300">Learn</h2>
-      <ul className="mt-3 grid grid-cols-2 gap-3.5">
-        {SECTIONS.map((section) => (
-          <li key={section.href}>
-            <Link
-              href={section.href}
-              style={{ ['--accent' as string]: section.accent }}
-              className="learn-tile flex h-full min-h-40 flex-col items-center gap-1.5 px-3 pt-3 pb-3.5 text-center"
-            >
-              <span
-                aria-hidden="true"
-                className="learn-art block h-[72px] w-[72px]"
-                style={{ backgroundImage: pixelObject(section.object) }}
-              />
-              <h2 className="font-display text-lg leading-tight font-bold text-gold-300">
-                {section.title}
-              </h2>
-              <p className="text-xs leading-snug text-violet-200">{section.body}</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      {/* An index page: the warning belongs on the page that actually describes methods,
-          and /safety is listed above as a destination in its own right. */}
-      <div className="mt-8">
-        <SafetyNotice variant="brief" />
-      </div>
     </main>
   );
 }

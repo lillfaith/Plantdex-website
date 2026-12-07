@@ -9,12 +9,15 @@ import { buildGarden, nextStageHint, MASTERY_BY_GARDEN_STAGE } from '@/lib/garde
 import { MASTERY_STAGE_LABEL } from '@/lib/mastery';
 import { clearAdvanced, recordStages, useGardenMoments } from '@/lib/garden-moments';
 import { GrowthSprite } from './GrowthSprite';
+import { BEDS, BEDS_PER_SCENE, FILL_ORDER, SCENE_H, SCENE_W, sceneFor } from '@/lib/garden-scene';
+import { hasStageArt, spriteFor } from '@/lib/plant-sprites';
 import { useAuth } from '@/state/AuthProvider';
 import { useBossForms } from '@/lib/boss-forms';
 import { Art } from '@/components/challenges/ChallengeArt';
 import { GrowthPlaceholder } from '../GrowthLoader';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { FirstUseHint } from '../ui/FirstUseHint';
+import { StickyAction } from '../ui/StickyAction';
 import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
 
@@ -47,6 +50,7 @@ export function GardenView() {
    * announcement ends by itself rather than sitting on the page until you navigate away.
    */
   const [picked, setPicked] = useState<string | null>(null);
+  const [page, setPage] = useState<number | null>(null);
   const justAdvanced = useGardenMoments();
   // Optional fourth form, shown in the Garden only. Off unless the build flag is set; never
   // changes the mastery word, the growth stage or anything the progression reads.
@@ -71,7 +75,7 @@ export function GardenView() {
     tile?.classList.add('garden-spotlight');
     tile?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     queueMicrotask(() => setPicked(id));
-    tile?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+    tile?.focus({ preventScroll: true });
   }, [ready, plantedKey]);
   // Contextual selection: tapping a bed selects its plant; the action panel below answers for it.
   const selectedId =
@@ -93,215 +97,188 @@ export function GardenView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, stageSignature]);
 
+  const total = garden.length;
+  const scenes = Math.max(1, Math.ceil(total / BEDS_PER_SCENE));
+  const selectedIndex = garden.findIndex((entry) => entry.herbId === selectedId);
+  const scene = Math.min(page ?? (selectedIndex >= 0 ? Math.floor(selectedIndex / BEDS_PER_SCENE) : 0), scenes - 1);
+  const onScene = garden.slice(scene * BEDS_PER_SCENE, (scene + 1) * BEDS_PER_SCENE);
+  const art = sceneFor(onScene.length);
+  const select = (id: string) => {
+    setPicked(id);
+    setPage(null);
+  };
+  const primary = selectedHerb && selectedEntry
+    ? selectedEntry.stage === 'sprout'
+      ? { href: `/herbdex/${selectedHerb.id}#card-mastery`, label: `Learn ${selectedHerb.commonName}` }
+      : selectedEntry.stage === 'growing'
+        ? { href: `/herbdex/${selectedHerb.id}#card-mastery`, label: `Master ${selectedHerb.commonName}` }
+        : { href: '/scan', label: 'Scan a plant' }
+    : { href: '/scan', label: 'Scan a plant' };
+  const stageIdx = selectedEntry ? (selectedEntry.stage === 'sprout' ? 0 : selectedEntry.stage === 'growing' ? 1 : 2) : -1;
+
   return (
-    <main id="main" data-ground="midnight" data-palette="card" className="env-play d2-garden mx-auto max-w-5xl px-4 py-8">
-      <h1 className="font-display text-3xl font-extrabold text-gold-plate">My Garden</h1>
-      <p className="mt-1 text-sm text-violet-300">
-        Every plant you&apos;ve found, growing as you get to know it.
-      </p>
-
-      <FirstUseHint id="garden" />
-
-      <p aria-live="polite" className="mt-4 text-xs font-semibold text-violet-200">
-        {garden.length} of {PRINTED_DECK_SIZE} species planted
-        {masteredCount > 0 && (
-          <span className="text-violet-400"> · {masteredCount} flowering</span>
-        )}
-      </p>
-
-      {/* The bed: fuller as the collection grows. */}
-      <div data-tour="garden-bed" style={{ ['--d2-garden-art' as string]: `url(${assetPath('/env/garden22-empty.png')})` }} className="d2-garden-bed mt-4 min-h-64 overflow-hidden rounded-2xl p-4 pt-24">
-        {!ready ? (
-          <GrowthPlaceholder className="h-48" label="Loading your garden" />
-        ) : garden.length === 0 ? (
-          <div className="py-10 text-center">
-            <p className="text-4xl" aria-hidden="true">
-              <PlantdexIcon name="garden" />
-            </p>
-            <p className="mt-3 text-sm text-violet-200">Your garden is empty ground.</p>
-            <p className="mt-1 text-sm text-violet-300">
-              Every plant you discover takes root here.
-            </p>
-            {/*
-              IT SENT AN EMPTY GARDEN TO AN EMPTY HERBDEX. A player looking at bare ground has
-              discovered nothing — which means the collection this button opened was 45
-              silhouettes and a 0% bar, a second empty page reached by following the only
-              advice the first one gave. The action that actually plants something is the
-              scanner, so that is where the one button on this state points. The copy above
-              it is unchanged.
-            */}
-            <Link
-              href="/scan"
-              className="mt-4 inline-flex min-h-11 items-center rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep hover:bg-gold-400"
-            >
-              Scan a plant
-            </Link>
-          </div>
-        ) : (
-          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
-            {garden.map(({ herbId, stage }) => {
-              const herb = getPrintedCard(herbId);
-              if (!herb) return null;
-              const action = nextStageHint(stage);
-              const flowering = stage === 'flowering';
-              const advanced = justAdvanced.includes(herbId);
-              return (
-                <li key={herbId} id={`plant-${herbId}`}>
-                  {/*
-                    THE TILE LANDS ON THE TRACK, NOT THE TOP OF THE PAGE.
-
-                    The line under each sprite already names the next step — "Learn its card",
-                    "Find it again" — and tapping it opened a long plant page at the top,
-                    leaving the player to find the panel that answers it eleven sections down.
-                    The hash is `MasteryTrack`'s existing anchor, the same one the hero CTA and
-                    the discovery celebration use, so all three land in one place.
-
-                    Absent once flowering: `nextStageHint` is null there, and a finished plant
-                    should open its card rather than a track with nothing left on it.
-                  */}
-                  <Link
-                    href={action ? `/herbdex/${herb.id}#card-mastery` : `/herbdex/${herb.id}`}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      setPicked(herbId);
-                    }}
-                    aria-current={herbId === selectedId ? 'true' : undefined}
-                    data-selected={herbId === selectedId ? 'true' : undefined}
-                    className="d2-bed group relative flex flex-col items-center rounded-xl p-2 transition-colors"
-                  >
-                    {/* An earned Boss Form's tile gets a thin notched gold frame. It is an overlay
-                        (absolute, no layout), so the tile keeps exactly the size and spacing of its
-                        neighbours. STATIC, and only for a form the server recorded. */}
-                    {bossForms.has(herbId) && (
-                      <span aria-hidden="true" className="boss-frame" />
-                    )}
-                    {/* Every sprite gets the same box and stands on its bottom edge, so a
-                        pine and a dandelion share one ground line and the bed reads as a
-                        planting rather than a row of stickers. Growth is carried by the
-                        DRAWING now, not by scaling one image up and down. */}
-                    <span data-glow={bossForms.has(herbId) || flowering ? 'gold' : stage === 'growing' ? 'pink' : 'violet'} className="sprite-glow relative flex h-[106px] w-full items-end justify-center">
-                      {/* An earned Boss Form stands on a mossy stone step with a gold rim: still,
-                          and part of the bed rather than a trophy stand. */}
-                      {bossForms.has(herbId) && <span aria-hidden="true" className="boss-pedestal" />}
-                      {/* The Boss frame is wider than its tile below 380px (about 83px of ink in 61px at
-                          320), so it is drawn at 80% there, standing on the same ground line. The art
-                          is also left of centre in its own frame (ink spans 2%-78% of the width), so it
-                          is nudged right until the mane and seed puffs sit inside the gold frame. */}
-                      <span className={`relative z-10 flex h-full w-full items-end justify-center ${bossForms.has(herbId) ? 'origin-bottom translate-x-[9px] scale-[0.8] pb-1 min-[380px]:translate-x-[11px] min-[380px]:scale-100' : ''}`}>
-                        <GrowthSprite
-                          herb={herb}
-                          stage={bossForms.has(herbId) ? 'boss' : stage}
-                          advanced={advanced}
-                        />
-                      </span>
-                    </span>
-
-                    {/*
-                      THE FINISHED STATE, AND IT IS STATIC. A mature plant is rooted, so it
-                      stands on a lit strip of soil while the younger two do not. `soil-line`
-                      already exists and is used by the profile's garden strip; nothing here
-                      glows, pulses or loops, because the one thing that would cheapen
-                      "finished" is making it flicker for as long as you look at it.
-                    */}
-                    {flowering && !bossForms.has(herbId) && (
-                      <span aria-hidden="true" className="soil-line mt-0.5 h-0.5 w-10 rounded-full" />
-                    )}
-
-                    <span className="mt-1 line-clamp-2 w-full text-center text-xs leading-tight font-semibold break-words text-violet-100">
-                      {herb.commonName}
-                    </span>
-
-                    {/*
-                      TWO LINES, ANSWERING TWO QUESTIONS. The first says why this plant is at
-                      this stage — the mastery word, not the growth word, because the drawing
-                      already shows a sprout and repeating it teaches nothing. The second says
-                      what moves it next, and is simply absent on a mastered card, which is
-                      what makes a shorter tile read as a finished one.
-
-                      NOT ALSO `sr-only`. The hint used to be screen-reader-only and invisible
-                      to everyone else; duplicating it now that it is visible would just make a
-                      screen reader say it twice. This IS the accessible text.
-                    */}
-                    <span
-                      className={`text-center text-[0.72rem] ${
-                        bossForms.has(herbId)
-                          ? '-my-0.5 bg-gold-400 px-1.5 py-0.5 leading-none font-extrabold whitespace-nowrap text-plum-950 shadow-[0_2px_0_var(--color-wood-500)]'
-                          : flowering
-                            ? 'font-bold text-gold-300'
-                            : 'text-violet-300'
-                      }`}
-                    >
-                      {/* A Boss Form is the primary status when earned: one label, never "Mastered" and
-                        "Boss Form" side by side. */}
-                      {bossForms.has(herbId) && <Art name="crown" className="mr-1 hidden h-3 w-3 align-[-1px] min-[380px]:inline" />}
-                      {bossForms.has(herbId)
-                        ? 'Boss Form'
-                        : MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[stage]]}
-                    </span>
-
-                    {action && (
-                      <span className="text-center text-[0.72rem] text-violet-400">{action}</span>
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+    <main id="main" data-ground="midnight" className="env-play d2-garden mx-auto max-w-[520px]" style={{ paddingBottom: 'var(--d2-clear-b)' }}>
+      {/* THE ENVIRONMENT IS THE PAGE. The approved scene is a single 130x206 pixel painting with six beds; plants stand in
+          the beds at the approved sprite scale, and the title sits in its sky. */}
+      <div
+        data-tour="garden-bed"
+        className="d2-gscene"
+        style={{ ['--garden-art' as string]: `url(${assetPath(`/env/garden22-${art.art}.png`)})` }}
+      >
+        <div className="d2-gscene__title">
+          <h1 className="d2-display">Your Garden</h1>
+          <p aria-live="polite" className="d2-body">
+            {ready ? (total === 0 ? 'Nothing planted yet' : `${total} ${total === 1 ? 'plant' : 'plants'} growing`) : 'Loading your garden'}
+            <span className="sr-only">
+              {' '}
+              {total} of {PRINTED_DECK_SIZE} species planted{masteredCount > 0 ? `, ${masteredCount} flowering` : ''}
+            </span>
+          </p>
+        </div>
+        {art.extraSoil.map((bedId) => {
+          const b = BEDS[bedId]!;
+          return (
+            <span
+              key={bedId}
+              aria-hidden="true"
+              className="d2-gscene__soil"
+              style={{ left: `${(b.bed[0] / SCENE_W) * 100}%`, top: `${(b.bed[1] / SCENE_H) * 100}%`, width: `${(b.size[0] / SCENE_W) * 100}%`, height: `${(b.size[1] / SCENE_H) * 100}%` }}
+            />
+          );
+        })}
+        {ready &&
+          onScene.map(({ herbId, stage }, i) => {
+            const herb = getPrintedCard(herbId);
+            if (!herb) return null;
+            const bed = BEDS[FILL_ORDER[i]!]!;
+            const boss = bossForms.has(herbId);
+            const drawStage = boss ? 'boss' : stage;
+            const sprite = spriteFor(herbId, hasStageArt(herbId, drawStage) ? drawStage : 'flowering');
+            if (!sprite) return null;
+            const selected = herbId === selectedId;
+            const word = boss ? 'Boss Form' : MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[stage]];
+            return (
+              <button
+                key={herbId}
+                type="button"
+                id={`plant-${herbId}`}
+                className="d2-gscene__plant"
+                aria-pressed={selected}
+                aria-label={`${herb.commonName}, ${word}`}
+                data-selected={selected ? 'true' : undefined}
+                onClick={() => select(herbId)}
+                style={{
+                  left: `${(bed.foot[0] / SCENE_W) * 100}%`,
+                  top: `${(bed.foot[1] / SCENE_H) * 100}%`,
+                  ['--fw' as string]: sprite.frameWidth,
+                  ['--fh' as string]: sprite.frameHeight,
+                  // Stand the INK on the bed, not the frame: feet at the bed's foot point, ink centred on it.
+                  ['--cx' as string]: ((sprite.content?.left ?? 0) + (sprite.content?.right ?? 1)) / 2,
+                  ['--cb' as string]: sprite.content?.bottom ?? 1,
+                }}
+              >
+                <GrowthSprite herb={herb} stage={drawStage} advanced={justAdvanced.includes(herbId)} />
+                {selected && <span aria-hidden="true" className="d2-gscene__mark" />}
+              </button>
+            );
+          })}
+        {ready &&
+          onScene.map(({ herbId }, i) => {
+            const herb = getPrintedCard(herbId);
+            if (!herb) return null;
+            const bed = BEDS[FILL_ORDER[i]!]!;
+            return (
+              <span
+                key={herbId}
+                aria-hidden="true"
+                className="d2-gscene__stake"
+                style={{ left: `${((bed.foot[0] + 8) / SCENE_W) * 100}%`, top: `${((bed.foot[1] + 2) / SCENE_H) * 100}%` }}
+              >
+                #{String(herb.cardNumber).padStart(2, '0')}
+              </span>
+            );
+          })}
       </div>
 
-      {garden.length > 0 && (
-        <nav aria-label="Planted companions" className="d2-garden-list mt-3 rounded-2xl p-3">
-          <p className="text-xs font-bold tracking-wide text-violet-300 uppercase">Your plants</p>
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {garden.map(({ herbId, stage }) => {
-              const herb = getPrintedCard(herbId);
-              if (!herb) return null;
-              return (
-                <li key={herbId}>
-                  <button
-                    type="button"
-                    aria-pressed={herbId === selectedId}
-                    onClick={() => setPicked(herbId)}
-                    className="d2-garden-chip tap-44 rounded-full px-3 text-xs font-semibold"
-                  >
-                    {herb.commonName} · {MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[stage]]}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+      {scenes > 1 && (
+        <div className="d2-gpager px-4" role="group" aria-label="Garden pages">
+          <button type="button" className="d2-btn d2-btn--secondary !w-auto" disabled={scene === 0} onClick={() => setPage(scene - 1)}>
+            Earlier plants
+          </button>
+          <span className="d2-cap" aria-live="polite">Bed set {scene + 1} of {scenes}</span>
+          <button type="button" className="d2-btn d2-btn--secondary !w-auto" disabled={scene >= scenes - 1} onClick={() => setPage(scene + 1)}>
+            More plants
+          </button>
+        </div>
       )}
 
-      {selectedHerb && selectedEntry && (
-        <section aria-live="polite" aria-label="Selected plant" className="d2-garden-action mt-3 rounded-2xl p-4">
-          <p className="font-display text-lg font-bold text-gold-plate">{selectedHerb.commonName}</p>
-          <p className="text-sm text-violet-200">
-            {MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[selectedEntry.stage]]}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {/* The existing mastery track on the card page; opening it records nothing. */}
-            {selectedEntry.stage === 'sprout' && (
-              <Link href={`/herbdex/${selectedHerb.id}#card-mastery`} className="ff-btn ff-btn--primary">
-                Learn {selectedHerb.commonName}
-              </Link>
-            )}
-            {selectedEntry.stage === 'growing' && (
-              <Link href={`/herbdex/${selectedHerb.id}#card-mastery`} className="ff-btn ff-btn--primary">
-                Master {selectedHerb.commonName}
-              </Link>
-            )}
-            {selectedEntry.stage === 'flowering' && (
-              <Link href="/scan" className="ff-btn ff-btn--primary">
-                Scan a plant
-              </Link>
-            )}
-            <Link href={`/herbdex/${selectedHerb.id}`} className="ff-btn ff-btn--secondary">
-              Open {selectedHerb.commonName} profile
-            </Link>
+      {/* ONE CONSOLIDATED DETAIL for whichever plant is selected: who it is, where it is on the way, what moves it next. */}
+      <section aria-live="polite" aria-label="Selected plant" className="d2-gsheet px-4">
+        {!ready ? (
+          <GrowthPlaceholder className="h-24" label="Loading your garden" />
+        ) : total === 0 || !selectedHerb || !selectedEntry ? (
+          <div data-empty="true">
+            <p className="d2-title">Your garden is empty ground.</p>
+            <p className="d2-body mt-2 text-violet-200">Every plant you discover takes root here.</p>
+            {/* The action that plants something is the scanner, not an empty Collection. */}
           </div>
-        </section>
+        ) : (
+          <>
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="d2-title min-w-0 break-words">
+                {selectedHerb.commonName}
+                <span className="d2-gsheet__num"> #{String(selectedHerb.cardNumber).padStart(2, '0')}</span>
+              </h2>
+              <Link href={`/herbdex/${selectedHerb.id}`} className="d2-btn d2-btn--tertiary shrink-0">
+                Open card
+              </Link>
+            </div>
+            <ol aria-label="Growth" className="d2-gtrack">
+              {['Found', 'Learned', 'Mastered'].map((label, i) => (
+                <li key={label} data-state={i < stageIdx ? 'done' : i === stageIdx ? 'current' : 'todo'} aria-current={i === stageIdx ? 'step' : undefined}>
+                  <i aria-hidden="true" />
+                  {label}
+                </li>
+              ))}
+            </ol>
+            <p className="d2-body d2-gsheet__next">
+              {bossForms.has(selectedHerb.id) ? 'Boss Form earned. ' : ''}
+              {nextStageHint(selectedEntry.stage) ?? 'Mastered. Scan another plant to keep exploring.'}
+            </p>
+          </>
+        )}
+      </section>
+
+      {ready && (
+        <StickyAction label="Garden action">
+          <Link href={primary.href} className="d2-btn d2-btn--primary">
+            {primary.label}
+          </Link>
+        </StickyAction>
+      )}
+
+      <div className="px-4">
+      <FirstUseHint id="garden" />
+
+      {total > 0 && (
+        <details className="d2-glist mt-4">
+          <summary className="d2-label">All your plants ({total})</summary>
+          <nav aria-label="Planted companions">
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {garden.map(({ herbId, stage }) => {
+                const herb = getPrintedCard(herbId);
+                if (!herb) return null;
+                return (
+                  <li key={herbId}>
+                    <button type="button" aria-pressed={herbId === selectedId} onClick={() => select(herbId)} className="d2-garden-chip tap-44 rounded-full px-3 text-xs font-semibold">
+                      {herb.commonName} · {MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[stage]]}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </details>
       )}
 
       {/* The three stages are already labelled under every sprite, so this says what the
@@ -368,6 +345,7 @@ export function GardenView() {
           &rarr;
         </span>
       </Link>
+      </div>
     </main>
   );
 }
