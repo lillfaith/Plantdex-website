@@ -12,7 +12,7 @@ import { AppWalkthrough } from '@/components/start/AppWalkthrough';
 import { EarnedMomentMount } from '@/state/EarnedMomentMount';
 import { CollectionRefusalNotice } from '@/components/ui/CollectionRefusalNotice';
 import { BoardTrophyLink } from '@/components/leaderboard/BoardTrophyLink';
-import { welcomeHeadScript } from '@/lib/first-run';
+import { WelcomeHeadScript } from '@/state/WelcomeHeadScript';
 import './globals.css';
 
 const outfit = Outfit({
@@ -55,11 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${outfit.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <head>
         {/* First-frame bridge: reads localStorage only, writes nothing, never decides to show the welcome. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: welcomeHeadScript(process.env.NEXT_PUBLIC_BASE_PATH ?? ''),
-          }}
-        />
+        <WelcomeHeadScript />
       </head>
       <body>
         {/* Before the skip link in the DOM but behind everything on screen: it is fixed at
