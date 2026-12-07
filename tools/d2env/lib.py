@@ -127,3 +127,12 @@ def sprite(herb, stage=''):
     # lossless check: upscaling returns the original
     assert list(small.resize(im.size, Image.NEAREST).getdata()) == list(im.getdata()), fn
     return from_img(small)
+
+DUSK = {'leaf1':'leaf3','leaf2':'leaf3','leaf3':'leaf4','leaf4':'leaf5','leaf5':'leaf6','pink1':'pink3','pink3':'pink5','ivory':'lav3','cream2':'lav3','gold3':'gold4','gold4':'gold5','lav3':'lav4','sky3':'lav4','sky2':'lav3','earth1':'earth2','earth2':'earth3'}
+def grade(c, m=DUSK):
+    """remap palette keys one step darker/cooler for dusk scenery (still palette colours only)"""
+    inv = {rgb(k): rgb(v) for k, v in m.items()}
+    o = C(c.w, c.h)
+    for y in range(c.h):
+        for x in range(c.w): o.p[y][x] = inv.get(c.p[y][x], c.p[y][x])
+    return o

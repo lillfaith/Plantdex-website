@@ -132,151 +132,226 @@ def grass_tufts(c, r, y0, y1, n, ramp=('leaf5','leaf3','leaf2')):
         for k in range(s+1): c.set(x-k//2-1, y-k, ramp[1]); c.set(x+k//2+1, y-k, ramp[2] if k>1 else ramp[1])
         c.set(x, y, ramp[0]); c.set(x, y-1, ramp[0])
 
-# ---------------- habitats ----------------
+# ---------------- habitats (v2: flora set, three planes, per-habitat light) ----------------
+import flora as F
+def haze(c, y0, y1, col, lv=6):
+    for y in range(y0, y1):
+        for x in range(W):
+            if c.solid(x, y) and BAYER[y%4][x%4] < lv: c.set(x, y, col)
+
+def broadleaf(h, crown, seed, ramps, trunk=('earth2','earth3','earth4'), tw=5, moss=False, ol_col='ink'):
+    r = rnd(seed); c = C(int(crown*2.8), h); cx = c.w//2; th = int(h*.5)
+    for y in range(h-th, h):
+        wd = tw//2 + (1 if y > h-5 else 0) + (1 if y > h-3 else 0)
+        for dx in range(-wd, wd+1):
+            col = trunk[0] if dx == -wd else trunk[2] if dx >= wd-1 else trunk[1]
+            if (y*3+dx) % 7 == 0 and abs(dx) < wd: col = trunk[2]
+            if moss and dx < 0 and (y+dx) % 3 == 0: col = 'leaf3'
+            c.set(cx+dx, y, col)
+    for k, (dx, dy, sc) in enumerate(((-.55,.62,.75),(.55,.6,.75),(0,.35,.95),(-.3,.16,.8),(.32,.14,.78))):
+        sphere(c, cx+dx*crown, crown*(.9+dy*.55)+1, crown*sc, crown*sc*.82, ramps[0], rim=ramps[3])
+    for dx, dy, sc in ((-.4,.5,.6),(.45,.45,.6),(0,.2,.7),(-.1,.8,.5)):
+        sphere(c, cx+dx*crown, crown*(.9+dy*.5), crown*sc, crown*sc*.8, ramps[1], rim=ramps[3])
+    sphere(c, cx-crown*.28, crown*.7, crown*.42, crown*.34, ramps[2])
+    c = pad(c, 1); outline(c, ol_col); return c
+
+def birch(h, seed):
+    c = C(26, h); cx = 13
+    for y in range(h//3, h):
+        for dx in (-1, 0, 1): c.set(cx+dx, y, 'ivory' if dx < 1 else 'stone2')
+        if (y*5) % 7 < 2: c.set(cx, y, 'outline'); c.set(cx-1, y, 'outline') if y%2 else None
+    for dx, dy, rx, ry in ((-6,h//4,6,7),(5,h//4+1,6,7),(0,h//6,7,8)):
+        sphere(c, cx+dx, dy+5, rx, ry, ['leaf4','leaf3','leaf2','leaf1'], rim='leaf5')
+    c = pad(c, 1); outline(c, 'leaf6'); return c
+
+def willow(h, seed):
+    r = rnd(seed); c = C(36, h); cx = 18
+    for y in range(h//3, h):
+        for dx in range(-2, 3): c.set(cx+dx, y, 'earth3' if dx < 1 else 'earth4')
+    for dx, dy, rx, ry in ((-8,8,9,6),(8,8,9,6),(0,5,11,7)): sphere(c, cx+dx, dy+4, rx, ry, ['leaf5','leaf4','leaf3','leaf2'], rim='teal5')
+    for i in range(14):
+        x = cx-14+i*2+r.randint(0,1); ln = r.randint(h//3, h//2+4)
+        for k in range(ln): c.set(x, 14+k, 'leaf3' if k % 3 else 'leaf2' if i%2 else 'leaf4')
+    c = pad(c, 1); outline(c, 'teal5'); return c
+
+def logpile():
+    c = C(30, 10); 
+    for y in range(2, 9):
+        for x in range(1, 28): c.set(x, y, 'earth3' if y < 5 else 'earth4')
+    c.hline(1, 2, 27, 'earth2'); 
+    for x in range(2, 26, 5): c.set(x, 5, 'earth5'); c.set(x+1, 4, 'earth5')
+    for x in (4, 12, 21): c.set(x, 2, 'leaf3'); c.set(x+1, 2, 'leaf2'); c.set(x+1, 1, 'leaf3')
+    sphere(c, 28, 5, 2, 3.5, ['earth4','earth3','earth2','earth1'])
+    c = pad(c, 1); outline(c, 'ink'); shadow(c, 18, 11, 14, 2); return c
+
 def woodland():
     c = C(W, H); r = rnd(31)
-    band_fill(c, [('leaf6',0),('teal5',22),('leaf5',40)], H)
-    # distant trunks (hazy) 
-    for x in (8, 30, 55, 83, 108, 124):
-        for y in range(0, 40): c.set(x, y, 'leaf5'); c.set(x+1, y, 'teal5')
-    # canopy mass
-    for x in range(0, W, 8): sphere(c, x+r.randint(-2,2), 2, 9, 8, ['leaf6','leaf6','leaf5','leaf4'])
-    # light shafts: sparse dither diagonals
-    for k, x0 in enumerate((26, 62, 95)):
-        for y in range(6, 60):
-            for dx in range(-2+ (y//30), 3+(y//12)):
-                x = x0 + (y*5)//9 + dx
-                if (x+y)%2==0 and BAYER[y%4][x%4] < 7-abs(dx): c.set(x, y, 'gold3' if y>30 or True else 'cream2')
-    # floor
-    for y in range(38, H):
-        for x in range(W): c.set(x, y, 'earth3' if ((x//3+y)%7==0 and y>40) else 'earth4' if (y-38) < 18 else 'earth5')
-    for x in range(W): 
-        if BAYER[38%4][x%4] < 8: c.set(x, 38, 'leaf5')
-    for _ in range(60): c.set(r.randrange(W), r.randint(40, H-1), r.choice(['earth3','earth3','earth2','leaf4','earth5']))
-    for _ in range(14): x=r.randrange(W); y=r.randint(40, 66); c.set(x,y,'earth2'); c.set(x+1,y,'gold5')
-    # mid trees
-    put(c, ol(tree(46, 11, ['leaf6','leaf5','leaf4','leaf3'], ('earth3','earth4'), tw=6, seed=2), 'ink', (22, 44, 9, 2.5)), 26, 54)
-    put(c, ol(tree(50, 12, ['leaf6','leaf5','leaf4','leaf4'], ('earth3','earth4'), tw=7, seed=3), 'ink', (22, 48, 9, 2.5)), 100, 56)
-    put(c, ol(objs.rock(16, 10, 5), 'ink'), 62, 58)
-    for x, y, s in ((42, 56, 1), (84, 52, 2), (14, 62, 3), (116, 64, 4)): put(c, ol(fern(12, s), 'ink', (8, 11, 7, 1.6)), x, y)
-    for x, y in ((52, 66), (72, 64), (94, 68), (22, 70)): put(c, ol(trillium(), 'ink', (6,10,4,1.5)), x, y)
-    put(c, ol(fern(20, 8), 'ink'), 10, 78); put(c, ol(fern(22, 9), 'ink'), 120, 79); put(c, ol(fern(16, 5), 'ink'), 66, 80)
+    band_fill(c, [('leaf6',0),('teal5',26),('leaf5',44)], H)
+    for x in (6, 24, 48, 70, 92, 114):   # hazy far trunks
+        for y in range(0, 46):
+            c.set(x, y, 'teal5'); c.set(x+1, y, 'leaf5'); c.set(x+2, y, 'teal5' if y%2 else 'leaf6')
+    haze(c, 0, 46, 'teal3', 1)
+    for x in range(-4, W+8, 9): sphere(c, x+r.randint(-2,2), 1, 10, 9, ['leaf6','leaf6','leaf5','leaf4'])
+    # light shafts: three, brighter near the floor, with pools
+    for x0, k in ((24, 1), (66, 1), (98, 1)):
+        for y in range(6, 62):
+            for dx in range(-1-(y//18), 2+(y//9)):
+                x = x0+(y*5)//8+dx
+                if BAYER[y%4][x%4] < 5 - abs(dx)//2: c.set(x, y, 'gold3' if y > 22 else 'cream2')
+    for y in range(44, H):
+        for x in range(W): c.set(x, y, 'earth4' if y < 66 else 'earth5')
+    for dy, lv in ((-1,4),(0,8),(1,12)):
+        for x in range(W): c.set(x, 44+dy, 'earth4' if BAYER[(44+dy)%4][x%4] < lv else 'leaf5')
+    for _ in range(90): c.set(r.randrange(W), r.randint(46, H-1), r.choice(['earth3','earth3','earth2','leaf4','earth5','gold5']))
+    for (cx, cy) in ((44, 60), (88, 66), (110, 58)):    # light pools on the floor
+        for (x, y) in ellipse_mask(cx, cy, 10, 3):
+            if BAYER[y%4][x%4] < 6: c.set(x, y, 'gold5' if (x+y)%3 else 'gold3')
+    put(c, broadleaf(62, 14, 2, (['leaf6','leaf5','leaf4','leaf3'],['leaf5','leaf4','leaf3','leaf2'],['leaf4','leaf3','leaf2','leaf1'],'leaf6'), ('earth3','earth4','earth5'), tw=7, moss=True), 24, 66)
+    put(c, broadleaf(66, 15, 3, (['leaf6','leaf5','leaf4','leaf4'],['leaf5','leaf4','leaf3','leaf3'],['leaf4','leaf3','leaf3','leaf2'],'leaf6'), ('earth3','earth4','earth5'), tw=8, moss=True), 104, 68)
+    shadow(c, 32, 68, 14, 2.4); shadow(c, 112, 70, 14, 2.4)
+    put(c, logpile(), 70, 66)
+    put(c, ol(objs.rock(16, 10, 5), 'ink', (10,10,9,2)), 52, 72)
+    for x, y, h in ((46, 72, 12), (84, 74, 14), (10, 84, 22), (122, 84, 24)): put(c, F.fern_l(x, h), x, y)
+    for x, y in ((58, 80), (96, 80), (30, 81), (72, 83)): put(c, ol(trillium(), 'ink', (6,10,4,1.5)), x, y)
     return c
 
 def meadow():
     c = C(W, H); r = rnd(41)
-    band_fill(c, [('sky3',0),('sky2',14),('ivory',27)], 34)
-    for (cx, cy) in ((24,9),(88,6),(110,16)):
+    band_fill(c, [('sky3',0),('sky2',10),('ivory',22),('cream2',31)], 36)
+    for (cx, cy, sc) in ((22,9,1),(90,6,1.2),(112,18,.8)):
         for dx, dy, rx, ry in ((-6,1,6,2.5),(0,-1,7,3.5),(7,1,6,2.5)):
-            for (x,y) in ellipse_mask(cx+dx, cy+dy, rx, ry):
+            for (x,y) in ellipse_mask(cx+dx*sc, cy+dy, rx*sc, ry):
                 if y <= cy+2: c.set(x, y, 'ivory' if y <= cy else 'lav3')
-    sphere(c, 106, 7, 5, 5, ['gold3','cream2','ivory','ivory'])
-    ridge_fill(c, 28, 4, 0.5, 'teal3', 'sky2'); ridge_fill(c, 34, 3, 2.1, 'leaf3', 'leaf2', harm=(2,5,9))
-    for y in range(40, H): c.hline(0, y, W, 'leaf3')
-    band_fill_g = [('leaf3',36),('leaf2',50),('leaf3',64)]
-    for y in range(36, H):
-        k = max(i for i,(n,y0) in enumerate(band_fill_g) if y >= y0); c.hline(0, y, W, band_fill_g[k][0])
-    for (n0,_),(n1,yb) in zip(band_fill_g, band_fill_g[1:]):
+    sphere(c, 106, 20, 6, 6, ['gold3','cream2','ivory','ivory'])
+    ridge_fill(c, 29, 4, 0.5, 'teal3', 'sky2'); haze(c, 24, 40, 'sky2', 2)
+    ridge_fill(c, 35, 3, 2.1, 'leaf3', 'leaf2', harm=(2,5,9)); haze(c, 33, 44, 'teal3', 2)
+    for x, h in ((12,9),(30,7),(70,10),(100,8)): put(c, ol(broadleaf(h+6, 4, x, (['leaf5','leaf4','leaf3','leaf3'],['leaf4','leaf3','leaf2','leaf2'],['leaf3','leaf2','leaf2','leaf1'],'leaf5'), tw=1, ol_col='leaf6'), 'leaf6'), x, 42)
+    gb = [('leaf3',40),('leaf2',54),('leaf3',68)]
+    for y in range(40, H):
+        k = max(i for i,(n,y0) in enumerate(gb) if y >= y0); c.hline(0, y, W, gb[k][0])
+    for (n0,_),(n1,yb) in zip(gb, gb[1:]):
         for dy, lv in ((-1,4),(0,8),(1,12)):
             for x in range(W): c.set(x, yb+dy, n1 if BAYER[(yb+dy)%4][x%4] < lv else n0)
-    grass_tufts(c, r, 38, H-1, 80)
-    # distant flower dots
-    for _ in range(40):
-        x, y = r.randrange(W), r.randint(36, 50); c.set(x, y, r.choice(['gold4','pink3','lav3','ivory']))
-    for x, y, h in ((18,52,10),(52,50,9),(92,54,11),(118,50,9)): put(c, ol(rud(h), 'leaf5'), x, y)
-    for x, y, h in ((30,62,15),(72,60,14),(106,66,16)): put(c, ol(coneflower(h), 'leaf5', (6, h+2, 4, 1.4)), x, y)
-    for x, y in ((8,70),(48,68),(88,72)): put(c, ol(rud(15), 'leaf5'), x, y)
-    for x, y, h in ((60,76,20),(14,76,22),(120,76,21)): put(c, ol(coneflower(h, ('pink5','pink3')), 'leaf5'), x, y)
-    for x in (4, 40, 78, 112): 
-        for k in range(10): c.set(x+k//4, 76-k, 'leaf4'); c.set(x+1+k//4, 76-k, 'leaf5')
+    grass_tufts(c, r, 42, H-1, 90)
+    for _ in range(50):
+        x, y = r.randrange(W), r.randint(40, 56); c.set(x, y, r.choice(['gold4','pink3','lav3','ivory']))
+    far = [F.goldenrod_l(1, 12), F.aster(1)]
+    for x, y in ((14,50),(44,48),(76,50),(106,49),(124,52)): put(c, far[x%2], x, y)
+    mid = [(F.rudbeckia_l(2), 30), (F.coneflower_l(3, h=20), 78), (F.aster(6), 54), (F.clover_l(5), 104)]
+    for o, x in mid: put(c, o, x, 66 + (x % 5))
+    nr = [(F.coneflower_l(7, h=32), 14), (F.coneflower_l(9, ('ivory','lav3','plum5'), 30), 64), (F.goldenrod_l(10, 30), 116), (F.grass_l(3, 22), 38), (F.grass_l(4, 20), 90)]
+    for o, x in nr: put(c, o, x, 83)
     return c
+
+def pickerel():
+    c = C(14, 20); F.stem(c, 6, 19, 8, 0, 'leaf3'); sphere(c, 4, 14, 4, 3, F.GM); sphere(c, 9, 13, 4, 3, F.GR)
+    for i in range(5): c.set(6, 7-i if False else 3+i*1, 'lav3'); c.set(5+(i%2)*2, 3+i, 'lav4'); c.set(6, 3+i, 'plum5' if i%2 else 'lav3')
+    c = pad(c, 1); outline(c, 'teal5'); return c
 
 def wetland():
     c = C(W, H); r = rnd(51)
-    band_fill(c, [('sky2',0),('ivory',16)], 28)
-    ridge_fill(c, 24, 2, .3, 'teal3', 'sky2', harm=(2,4,9))
-    for x, h in ((14,26),(46,22),(74,24),(108,27)):   # far willow-ish trees
-        t = ol(tree(h, 7, ['teal5','leaf5','teal3','leaf3'], ('earth4','earth5'), rim='teal5', tw=2, seed=x), 'outline'); put(c, t, x, 30)
-    for y in range(26, 32): c.hline(0, y, W, 'leaf5')
-    for x in range(0, W, 3): c.set(x, 25, 'leaf4')
-    # water
-    for y in range(32, 60): c.hline(0, y, W, 'teal3' if y < 42 else 'teal5')
-    for (n0,n1,yb) in (('teal3','teal5',42),):
-        for dy, lv in ((-1,4),(0,8),(1,12)):
-            for x in range(W): c.set(x, yb+dy, n1 if BAYER[(yb+dy)%4][x%4] < lv else n0)
-    for _ in range(30):   # reflection dashes
-        x, y = r.randrange(W), r.randint(30, 58); c.hline(x, y, r.randint(2, 6), 'sky2' if y < 42 else 'teal3')
-    for x in range(0, W, 5): pass
-    for x in (20, 46, 80, 100):   # tree reflections
-        for y in range(32, 40): c.set(x+(y%3)-1, y, 'leaf5')
-    # mud + bank
-    for y in range(58, H): c.hline(0, y, W, 'earth3' if y < 66 else 'earth4')
-    for x in range(W): 
-        if BAYER[58%4][x%4] < 8: c.set(x, 58, 'earth3')
-    grass_tufts(c, r, 59, 70, 24, ('leaf5','leaf3','leaf2'))
-    for _ in range(40): c.set(r.randrange(W), r.randint(60, H-1), r.choice(['earth2','earth5','stone4']))
-    for x, y, w in ((30,46,12),(52,52,9),(86,48,12),(104,55,10),(70,43,8)): put(c, lily(w), x, y)
-    for x, y, h in ((6,62,34),(14,60,28),(112,62,32),(122,64,36),(104,61,26),(44,60,22)): put(c, ol(cattail(h, x), 'teal5', (4,h-1,3,1)), x, y)
-    for x, y in ((64,64),(90,66),(26,68)):
-        for k in range(14): c.set(x+(k//5), y-k, 'leaf3'); c.set(x+1+k//5, y-k, 'leaf4')
-        for k in range(5): c.set(x+1+k//5, y-14-k, 'plum5' if k%2 else 'lav4'); c.set(x+2+k//5,y-14-k,'lav3')
-    put(c, ol(objs.rock(14, 8, 9), 'ink'), 76, 70)
+    band_fill(c, [('lav3',0),('pink1',12),('ivory',22),('sky2',30)], 36)
+    ridge_fill(c, 28, 2, .3, 'teal3', 'lav3', harm=(2,4,9)); haze(c, 22, 40, 'sky2', 2)
+    for y in range(30, 36): c.hline(0, y, W, 'leaf5')
+    for x in range(0, W, 3): c.set(x, 29, 'leaf4')
+    for x, h in ((12,38),(110,40)): put(c, willow(h, x), x, 36)
+    for x, h in ((44,20),(60,17),(80,22)): put(c, ol(broadleaf(h, 5, x, (['teal5','leaf5','teal3','leaf4'],['leaf5','teal3','leaf3','leaf3'],['teal3','leaf3','leaf2','leaf2'],'teal5'), tw=1, ol_col='teal5'), 'teal5'), x, 36)
+    for y in range(36, 62): c.hline(0, y, W, 'teal3' if y < 46 else 'teal5')
+    for dy, lv in ((-1,4),(0,8),(1,12)):
+        for x in range(W): c.set(x, 46+dy, 'teal5' if BAYER[(46+dy)%4][x%4] < lv else 'teal3')
+    for x in (12, 110):   # willow reflections: broken vertical strokes
+        for y in range(38, 52):
+            for dx in range(-8, 9, 2):
+                if (y+dx) % 3 == 0: c.set(x+dx, y, 'leaf5' if y > 44 else 'leaf4')
+    for _ in range(36): x, y = r.randrange(W), r.randint(38, 60); c.hline(x, y, r.randint(2, 7), 'sky2' if y < 48 else 'teal3')
+    for y in range(60, H): c.hline(0, y, W, 'earth3' if y < 68 else 'earth4')
+    for dy, lv in ((-1,4),(0,8),(1,12)):
+        for x in range(W): c.set(x, 61+dy, 'earth3' if BAYER[(61+dy)%4][x%4] < lv else 'teal5')
+    grass_tufts(c, r, 61, 74, 30)
+    for _ in range(50): c.set(r.randrange(W), r.randint(62, H-1), r.choice(['earth2','earth5','stone4']))
+    for x, y, w in ((26,48,12),(50,54,10),(84,50,13),(106,57,10),(68,45,8),(38,58,9)): put(c, lily(w), x, y)
+    for x, y in ((8,66),(20,64),(110,66),(122,68),(98,63)):
+        for k in range(2): put(c, ol(cattail(r.randint(22,32), x+k), 'teal5', (4,20,3,1)), x+k*6-3, y+(k%2))
+    for x, y in ((64,66),(92,69),(26,70)): put(c, pickerel(), x, y)
+    put(c, ol(objs.rock(16, 9, 9), 'ink', (10,9,8,2)), 76, 74); 
+    for x, y in ((56,80),(86,82),(30,82),(116,82)): put(c, F.grass_l(x, 18), x, y)
     return c
+
+def pole(h):
+    c = C(7, h); c.vline(3, 0, h, 'earth3'); c.vline(2, 0, h, 'earth2'); c.vline(4, 0, h, 'earth4'); c.hline(0, 4, 7, 'earth3'); c.hline(1, 9, 5, 'earth3')
+    for x in (0, 6): c.set(x, 3, 'stone2')
+    return ol(c, 'ink')
 
 def wayside():
     c = C(W, H); r = rnd(61)
-    band_fill(c, [('sky3',0),('sky2',12),('ivory',22)], 30)
-    ridge_fill(c, 25, 3, 1.2, 'teal3', 'sky2'); 
-    for x in range(W): 
-        for y in range(30, 44): c.set(x, y, 'leaf3')
-    for x, h in ((12,24),(96,28),(120,22)): put(c, ol(tree(h, 7, ['leaf5','leaf4','leaf3','leaf2'], seed=x, rim='leaf6'), 'leaf6'), x, 36)
-    # fence posts + wire
-    for x in range(8, W, 22):
-        c.vline(x, 30, 12, 'earth3'); c.vline(x+1, 30, 12, 'earth4'); c.set(x, 30, 'earth2')
-    for y in (33, 38): c.hline(0, y, W, 'plum5') 
-    # road (asphalt), shoulder
+    band_fill(c, [('sky3',0),('sky2',14),('ivory',24)], 32)
+    for (cx, cy) in ((28,10),(88,14)):
+        for dx, dy, rx, ry in ((-7,1,7,2.5),(0,-1,8,3.5),(8,1,6,2.5)):
+            for (x,y) in ellipse_mask(cx+dx, cy+dy, rx, ry):
+                if y <= cy+2: c.set(x, y, 'ivory' if y <= cy else 'lav3')
+    ridge_fill(c, 27, 3, 1.2, 'teal3', 'sky2'); haze(c, 25, 34, 'sky2', 2)
+    for y in range(32, 46): c.hline(0, y, W, 'leaf3' if y > 36 else 'leaf4')
+    for x, h in ((10,30),(36,24),(96,32),(122,26)): put(c, broadleaf(h, 7, x, (['leaf5','leaf4','leaf3','leaf3'],['leaf4','leaf3','leaf2','leaf2'],['leaf3','leaf2','leaf1','leaf1'],'leaf5'), tw=3, ol_col='leaf6'), x, 40)
+    for x in range(8, W, 20):   # fence
+        c.vline(x, 32, 13, 'earth3'); c.vline(x+1, 32, 13, 'earth4'); c.set(x, 32, 'earth2')
+    for y in (35, 41): c.hline(0, y, W, 'plum5')
+    put(c, pole(40), 70, 46); c.line(73, 28, 120, 30, 'outline') ; c.line(67, 28, 10, 30, 'outline')
     for y in range(46, 62): c.hline(0, y, W, 'stone4' if y < 58 else 'plum5')
-    for y in range(58, 62): c.hline(0, y, W, 'plum5')
-    for x in range(W): 
-        if (x//10)%2==0: c.hline(x, 52, 1, 'gold3'); 
-    for _ in range(40): c.set(r.randrange(W), r.randint(47, 57), 'plum5' if r.random()<.5 else 'stone2')
     c.hline(0, 46, W, 'stone2'); c.hline(0, 61, W, 'earth2')
-    # gravel verge + grass
+    for x in range(W):
+        if (x//9)%2==0: c.set(x, 52, 'gold3'); c.set(x, 53, 'gold3') if False else None
+    for _ in range(50): c.set(r.randrange(W), r.randint(47, 57), 'plum5' if r.random()<.5 else 'stone2')
     for y in range(62, H): c.hline(0, y, W, 'earth2' if y < 66 else 'leaf3')
-    for _ in range(40): c.set(r.randrange(W), r.randint(62, 66), r.choice(['earth1','earth3','stone2']))
-    grass_tufts(c, r, 44, 45, 6); grass_tufts(c, r, 66, H-1, 50)
-    for x, y, h in ((10,78,16),(48,80,18),(88,78,17),(118,80,15)): put(c, ol(chicory(h), 'leaf5'), x, y)
-    for x, y, h in ((28,80,18),(70,82,20),(104,83,19)): put(c, ol(qal(h), 'leaf5'), x, y)
-    for x, y, h in ((38,83,22),(96,79,20),(6,83,18)): put(c, ol(goldenrod(h), 'leaf5'), x, y)
-    for x, y in ((58,81),(20,82),(80,83)): put(c, ol(plantain(), 'leaf5'), x, y)
+    for _ in range(46): c.set(r.randrange(W), r.randint(62, 66), r.choice(['earth1','earth3','stone2','stone4']))
+    grass_tufts(c, r, 66, H-1, 60)
+    for o, x, y in ((F.goldenrod_l(4, 20), 72, 71), (F.aster(5), 112, 74),
+                    (F.qal_l(6, 34), 28, 83), (F.goldenrod_l(7, 34), 62, 83), (F.coneflower_l(8, ('lav3','lav4','plum5'), 34), 96, 83), (F.clover_l(9), 8, 83), (F.grass_l(5, 18), 124, 83)): put(c, o, x, y)
     return c
+
+def arch():
+    c = C(34, 40)
+    for x in (4, 28):
+        c.vline(x, 14, 26, 'earth3'); c.vline(x+1, 14, 26, 'earth4'); c.vline(x-1, 14, 26, 'earth2')
+    for x in range(4, 30):
+        yy = 8 + int(((x-16)/12)**2*6); c.set(x, yy, 'earth3'); c.set(x, yy+1, 'earth4')
+    for x in range(2, 32):
+        yy = 7 + int(((x-16)/12)**2*6)
+        for k in range(0, 3): c.set(x, yy+k, 'leaf4' if (x+k)%3 else 'leaf3')
+    for (x, y) in ((6,10),(11,6),(17,5),(23,7),(28,11),(4,20),(29,22),(7,28),(27,30),(14,8),(20,9),(5,16),(30,17)):
+        c.set(x, y, 'pink5'); c.set(x+1, y, 'pink3'); c.set(x, y-1, 'pink1')
+    return ol(c, 'leaf6')
 
 def garden_day():
     c = C(W, H); r = rnd(71)
-    band_fill(c, [('sky3',0),('sky2',12),('ivory',24)], 34)
-    # hedge + picket fence at back
-    for y in range(22, 40): c.hline(0, y, W, 'leaf5' if y > 28 else 'leaf4')
-    for x in range(0, W, 9): sphere(c, x+4, 24, 6, 5, objs.GM, rim='leaf5')
-    for x in range(0, W, 13): 
-        for dy in range(10): c.set(x, 32+dy, 'ivory'); c.set(x+1, 32+dy, 'cream2'); c.set(x+2,32+dy,'stone2')
-        c.set(x+1, 31, 'ivory')
-    c.hline(0, 35, W, 'cream2'); c.hline(0, 40, W, 'stone2')
-    # lawn
-    for y in range(42, H): c.hline(0, y, W, 'leaf3' if y < 56 else 'leaf2')
+    band_fill(c, [('sky3',0),('sky2',10),('ivory',22)], 30)
+    for y in range(20, 40): c.hline(0, y, W, 'leaf5' if y > 28 else 'leaf4')
+    for x in range(0, W, 9): sphere(c, x+4, 22, 6, 5, objs.GM, rim='leaf5')
+    for x in range(0, W, 12):
+        for dy in range(11): c.set(x, 30+dy, 'ivory'); c.set(x+1, 30+dy, 'cream2'); c.set(x+2, 30+dy, 'stone2')
+        c.set(x+1, 29, 'ivory'); c.set(x, 30, 'ivory'); c.set(x+2, 30, 'stone2')
+    c.hline(0, 33, W, 'cream2'); c.hline(0, 38, W, 'stone2')
+    for y in range(42, H): c.hline(0, y, W, 'leaf3' if y < 58 else 'leaf2')
     for dy, lv in ((-1,4),(0,8),(1,12)):
-        for x in range(W): c.set(x, 56+dy, 'leaf2' if BAYER[(56+dy)%4][x%4] < lv else 'leaf3')
-    grass_tufts(c, r, 44, H-1, 50)
-    # raised mulch bed with planting, left & centre
-    bd = objs.bed(84, 22, 'long', 4); c.paste(bd, 4, 44)
-    for x, y, f in ((14,57,objs.lavender()),(34,58,objs.phlox()),(98-30,58,objs.daisy())): c.paste(f, x-f.w//2, y-f.h+2)
-    for x, y, h in ((12,52,26),(62,52,28),(88,52,24)): put(c, ol(hollyhock(h), 'leaf5'), x, y)
-    put(c, ol(birdbath(), 'outline', (9,22,8,2)), 100, 60)
-    # flagstone path in fg
-    for k in range(4):
-        x = 10 + k*28 + (k%2)*6; y = 66 + (k%2)*3
-        s = C(18, 8); sphere(s, 9, 4, 8, 3.2, ['stone4','stone4','stone2','lav3']); s = ol(s, 'stone4', (11,6,8,2.2)); c.paste(s, x, y+4)
-    for x, y in ((6,68),(76,70),(120,66)): put(c, ol(objs.phlox(), 'leaf5'), x, y+8)
-    put(c, ol(objs.lavender(), 'leaf5'), 60, 82); put(c, ol(objs.daisy(), 'leaf5'), 114, 83)
+        for x in range(W): c.set(x, 58+dy, 'leaf2' if BAYER[(58+dy)%4][x%4] < lv else 'leaf3')
+    grass_tufts(c, r, 44, H-1, 56)
+    put(c, arch(), 100, 54)
+    # timber-edged raised bed with a mulch top
+    bd = C(88, 26)
+    for y in range(4, 22):
+        for x in range(2, 86): bd.set(x, y, 'earth4' if (x+y*3)%11 else 'earth3')
+    bd.hline(1, 3, 86, 'earth1'); bd.hline(1, 4, 86, 'earth2'); 
+    for y in range(22, 25):
+        for x in range(1, 87): bd.set(x, y, 'earth3' if y < 24 else 'earth5')
+    bd.vline(1, 3, 22, 'earth2'); bd.vline(86, 3, 22, 'earth4')
+    for x in range(8, 86, 14): bd.set(x, 23, 'earth5'); bd.set(x, 22, 'earth4')
+    bd = pad(bd, 1); outline(bd, 'earth5'); shadow(bd, 46, 27, 42, 2.4)
+    c.paste(bd, 4, 52)
+    for o, x, y in ((F.lavender_l(3, 22), 16, 68), (F.foxglove(4, 30), 30, 68), (F.phlox_l(), 44, 70), (F.rudbeckia_l(5), 60, 70), (F.foxglove(6, 26), 74, 68), (F.lavender_l(7, 24), 84, 69)): put(c, o, x, y)
+    put(c, ol(birdbath(), 'outline', (9,22,8,2)), 108, 74)
+    for k in range(5):   # flagstone path, front, slightly curving
+        x = 8 + k*22 + (k%2)*4; y = 76 + (k%2)*2
+        s = C(20, 9); sphere(s, 10, 4.5, 9, 3.6, ['stone4','stone4','stone2','lav3']); s = ol(s, 'stone4', (12,6,9,2.3)); c.paste(s, x, y)
+    for o, x, y in ((F.aster(8), 12, 84), (F.clover_l(2), 118, 83), (F.grass_l(7, 14), 64, 84)): put(c, o, x, y)
     return c
 
 HABS = {'woodland': woodland, 'meadow': meadow, 'wetland': wetland, 'wayside': wayside, 'garden': garden_day}
