@@ -24,3 +24,11 @@ Target: TEST `vgjehmwcpavflbfhbbrp` ONLY. Production `vygiamigomwlvnwkryyl` is n
 
 Both migrations are idempotent (`if not exists` / `create or replace`); local PG applied each twice (`scripts/test_migration_0018.sh`).
 Rollback: re-run 0016's `create or replace` bodies from the previous file for `capture_config`/`issue_capture_receipts`/`claim_discovery`, and 0013's `leaderboard_standings`; the `score` column is additive and can stay.
+
+## Result (2026-12-07, TEST only)
+- run-migration 47751654544: failed harmlessly, project was `COMING_UP` (HTTP 400, nothing executed). Retried once after it was `ACTIVE_HEALTHY`.
+- 0018: run 47751879217, HTTP 201; confirm step lists `capture_receipts.score numeric`.
+- 0019: run 47751983821, HTTP 201 (function-only, no table to list).
+- identify-plant: deploy run 47752092478, "Deployed Functions on project vgjehmwcpavflbfhbbrp: identify-plant", CORS preflight 204.
+- `check:edge`: exit 0 before deploy.
+- Read-only verify SQL not executable by any existing workflow; `enforcing` remains unconfirmed remotely (owner to paste the file). 0017, herbdex-action, delete-account: not applied or deployed.
