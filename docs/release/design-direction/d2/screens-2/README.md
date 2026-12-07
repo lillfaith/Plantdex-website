@@ -1,35 +1,54 @@
-# D2 Screens-2: Collection, Plant Detail, Field Pass, Scan, Consent/Account, Field Board
+# D2 screens-2 (reconciled): Collection, Plant Detail, Field Pass, Scan outcomes, Consent/Account, Field Board
 
-MOCKUPS ONLY, not the app. Every PNG is labelled "MOCKUP: design exploration, not the app". Sample data throughout (player "Mara", 14 of 45 found); real values come from the player's records. `html/` is committed, `png/` are 390x844 DPR3 (and `-320x568` where marked), rebuild with `python3 tools/build.py && python3 tools/sheet.py`.
-Overview: `contact-sheet.png`; 2-col vs 3-col: `collection-compare.png`.
+MOCKUPS ONLY. Static HTML mockups rendered with Playwright (Chrome, DPR3); nothing here runs from a working app build. Every PNG says "MOCKUP: design exploration, not the app". No merge, deploy, production data or frozen build touched. Sample player "Mara" (14 of 45 discovered, 4 learned, 3 mastered; level and XP are shown as `[n]` / `[actual XP]` because they are derived in the app).
 
-## Dependency note (important)
-`origin/design/d2-screens-1` (S1's `d2-system.css`) and `origin/design/d2-environment` (E's assets) had NOT been pushed when this was built. I built on D's `dx.css` tokens and buttons plus a small `s2.css` (nav, chips, locked tile, meter). The 5-item nav (Home, Collection, Scan, Garden, Explore) with the avatar top-right for Profile is drawn here from D's nav icons plus an Explore compass I drew. Both should be swapped for S1's system and E's assets when they land; nothing here should be treated as the final component CSS.
+Files: `png/` (49 full-res renders; `-320x568` suffix for 320), `html/`, `contact-sheet-390.png`, `contact-sheet-320.png`, `collection-compare.png`, `verify.md` (measurements), `contrast.txt`, `tools/` (`build.py`, `verify.py`, `sheet.py`, `contrast.py`). Rebuild: `python3 tools/build.py && python3 tools/verify.py && python3 tools/sheet.py`.
 
-## What changed vs D, and why
-1. Collection: shelf dividers removed; one consistent tile (authentic card art, hard pixel shadow, same aspect 400:648). Mastery is a 3-pip marker plus the word (colour never alone); mastered also gets a small gold diamond-star on the card corner. Undiscovered: a dark card-shaped frame with the plant's own ghosted sprite silhouette, a large card number and a lock plus "Not found yet" (in 2-col also "Find it outdoors"). Progress is one line ("14 of 45 found", bar, "8 learned, 3 mastered") with filter chips and search. Recommendation: 2-col default (card text is readable), 3-col as a compact toggle (card text is not readable at ~108px, so captions carry number and stage only).
-2. Plant detail: back button labelled "Collection"; card sits on a purple glow and a stepped (pixel) edge leads into the ivory sheet instead of a hard cut; the Front/Back toggle straddles that edge as a hinge, with a flip icon, so the flip is visible and has text. Found / Learned / Mastered track uses only the app's real definitions (mastery.ts blurbs). Rarity gem sits on the card art only. Scrolled state shows a compact sticky header ("Dandelion", "Show card") and an action bar above the nav (no overlap). Back-of-card view and locked variant included (locked: back disabled with lock, "Read this card without finding it" kept as the app's reveal path, XP left as `[actual XP]`).
-3. Field Pass: a framed pass with a gold double border, pixel leaf corner ornaments, a faint ghosted sprite (existing art) and the earned frame (Laurel) around the signature plant; name and title, then Level, XP bar and sidekick. Frames page lists all six with real conditions from `field-frames.ts` and titles from `field-titles.ts`; locked ones show a lock, "To unlock:" and true progress only where derivable (Bloom 3 of 10 mastered; Starlight 14 of 45). Privacy line: profile is private to the player; the Field Board shows only the opt-in display name, region and counts.
-4. Scan: aligned side-by-side photos (equal squares, centre guides, same crop) on every result. Confidence and rarity are visibly separate: confidence = magnifier + four rectangular segments + words, located in the match block; rarity = a plum gem plate that lives only on the card thumbnail. A one-line key explains it. States: likely, ambiguous (nothing preselected, button disabled until chosen), weak, no match, library "Identify only" (cannot collect, camera only). Every state keeps "A suggestion only. Never eat or use a plant because an app named it."
-5. Consent and account: plain lavender, no scenery; labels exactly "Create account", "Sign in", "Continue without collecting"; consent says what is sent and that it can be declined.
-6. Field Board: pedestal podium with sprites, then a plain readable list. Provisional/self-reported line first. Two players tie for 1st and the next is shown 3rd; points rule shown in words. Join sheet states what is and is not published. Competition is on the Explore tab, not the primary game flow.
+## What changed since the first pass
+- **One nav, one system.** All screens now link `../../system/d2-system.css` (S1) and use its `d2-nav` (gold square Scan key, flat pixel icons, 12px labels, 34px safe-area inset), `d2-header` with the Profile avatar, `d2-actions` sticky bar and `d2-btn` buttons. My local `s2.css` and the signpost nav are deleted. The only extra CSS is a small block inside `tools/build.py` (chips, tiles, meter), flagged below. When S1's consolidated `d21-system.css` lands, change the one `SYS` path and fold that block in.
+- **E's art.** Field Pass base uses E's garden objects (lavender, rudbeckia, blossom shrub, phlox) at integer 2x; the Field Board podium sits on E's sky/hills/treeline layers with E's pine and shrub. No E podium or ornament asset exists, so the podium plinths are still CSS.
+- **Demo data matches the app.** Region is Georgia everywhere. The stage is called "Discovered" (the app's term; owner may change). Board arithmetic follows the rule (50 per species, 100 per challenge, journal 0): 16x50=800; 14x50+1x100=800 (a real tie, shown "Tied 1st", next is 3rd); the Field Pass counts agree with the board.
+- **Collection**: 2-col default plus a visible Large/Compact toggle (active option shows its word); states distinguishable without colour (shape + label + frame): undiscovered = dashed frame + lock glyph + "Undiscovered" + ghost silhouette; discovered = sprout glyph; learned = book glyph + solid lavender frame; mastered = star glyph + double gold frame + corner star. Filters wrap instead of clipping (fixed at 320). Access to Cards, Seed shelf and Journal is the segmented control inside Collection (per S1's mapping). Added: 45-card scrolled view with position chip and scroll rail, empty state, Seed shelf and Journal screens, long names ("Broad Leaf Plantain").
+- **Field Pass**: rebuilt as a compact pass so it fits 320 without compression (the earlier version cut the XP line and overlapped the sidekick). Signature plant in earned Laurel frame, title, level bar, sidekick, flora border, counts; Customize screen lists the seven settings from `player-profile.ts`; frames and titles list uses `field-frames.ts` / `field-titles.ts` conditions verbatim.
+- **Scan outcomes**: every screen carries a three-step tracker (Photographed, Suggested, Collected) so scanning, suggesting and collecting are visibly different; only the Likely/Ambiguous screens offer a Collect action, library photos are identify-only. States: photo review, likely, ambiguous, weak, rejected (not a plant), library, expired, failed, offline, refusal. Confidence = magnifier + rectangular segments + words, rarity = gem plate on the card only.
+- **Consent/Account/Board** on the system, labels exactly "Create account", "Sign in", "Continue without collecting"; sign-in keyboard-open state; Join-the-board sheet.
 
-## Accessibility: computed contrast (`contrast.txt`, WCAG)
-Ink on ivory 14.6:1; ink-soft on ivory 7.9:1; world text on plum-950 16.1:1 (soft 13.2:1); button ink on gold 10.0:1; chip ink on lav-200 11.5:1; nav label 12.3:1; gold active nav 12.3:1; locked caption 12.4:1; disabled button label 5.8:1; ink-soft on plain ground 7.3:1. All at or above 4.5:1. Minimum text 14px except the MOCKUP label. Tap targets 44-52px.
+## Verification (see `verify.md` for every number)
+49 renders at 390x844 and 320x568: no horizontal overflow on any; sticky action bar sits flush on the nav (gap 0, nav 98px = 64 + 34 safe area); selected tab correct on all (profile-owned and utility screens correctly select none); all buttons, chips and toggles at least 44px; no text under 12.5px outside the mock label. Keyboard-open (300px keyboard): nav hidden, bar docks to the keyboard; at 320 only the focused Password field fits above the bar (Email scrolls off, as it would). Three 320 screens still run body text under the sticky bar (locked detail, likely, join board): the content scrolls under the bar's fade; the app needs bottom padding equal to the bar height. This is a layout simulation, not real iOS keyboard or notch behaviour.
 
-## 320px
-Collection 3-col: chip row is cut at the edge (intended scroll hint), caption 14px fits. Plant detail and scan fit. Field Pass at 320 is compressed (smaller frame, XP line hidden) and everything below the pass is behind the nav; it needs scrolling in the real app. Nav labels are 13px; "Collection" is tight at 320. Not rendered at 320: board, consent forms (single column, expected fine, unverified).
+## Contrast (computed, WCAG; `contrast.txt`)
+Ink on ivory 14.6:1, caption ink-2 on ivory 7.9:1 and on lavender 7.3:1, world text 16.1:1, lav-200 caption 13:1, search placeholder on plum-800 7.5:1, glyph colours on plum-950 (sprout 8.9, book 9.2, star 12.9), gold button ink 10.0:1, disabled label 4.6:1, nav 12.3:1. Non-text: locked frame 5.2:1 and dashed stage nodes 5.1:1 (both raised from ~2.3-2.7 in this pass, which failed 3:1).
 
-## Artwork status
-Production (existing, unchanged): card fronts/backs, sprites, photos, nav icons from D. Placeholder: locked silhouettes (a CSS filter on the sprite stills, an artist should draw real mystery silhouettes), podium plinths (CSS blocks; E's assets not available), pass corner leaves, Explore compass, lock/gem/star pixel icons (hand-coded SVG). Needs an artist: Field Pass frame and ornament set, six frame rings (here CSS approximations of the app's styles), podium scene, Explore icon.
+## PROVENANCE
+| item | kind | source |
+|---|---|---|
+| All 49 screens | static HTML mockup, rendered by Playwright; not from a working build | `tools/build.py` |
+| Card fronts and backs, 45 thumbs | production art, unmodified | `public/cards/*` (copied to `assets/cards`) |
+| Silhouettes on locked tiles | placeholder: CSS filter on the plant's own sprite still | needs an artist |
+| Plant sprites (avatar, sidekick, podium) | production sprites | `d-botanical-adventure/assets/spr` (only 7 species exist there) |
+| Nav and header glyphs | S1's flat pixel icons | `d-botanical-adventure/assets/scene/g-*` |
+| Pass flora, podium backdrop and trees | E's art, production candidates per E's ASSET-STATUS | `d2/environment` |
+| Podium plinths, 1st/3rd blocks | placeholder CSS | needs an artist |
+| Frame rings (6) | approximations of the app's CSS frame styles | needs real frame art |
+| Lock, sprout, book, star, gem, grid, check glyphs | hand-coded pixel SVG placeholders | fold into S1's icon set |
+| Seed packets (shelf) | placeholder boxes with a sprout; real packets are generated | `seed-packet.ts` |
+| Photos | existing D photo set | `d-hybrid/assets/photo` |
+| Copy/rules | app terms (`mastery.ts`, `field-frames.ts`, `field-titles.ts`, leaderboard rules) | read from repo |
 
-## Remaining weaknesses
-Collection viewport shows only ~1.5 rows in 2-col (inherent). The Field Pass is better but ornament is still modest. The step edge on detail is a CSS clip, not authored art. Rarity gem is one shape for every tier (tiers undifferentiated here). Podium sprites are the 7 available D sprites, not the winners' real plants.
+## Honest self-critique
+- The Field Pass is more collectible than before but the "frame" is still a CSS double border; a distinctive PlantDex frame needs authored art, and E's flora is generic.
+- The pass shows the same flora regardless of the player; no personalisation of ornament.
+- 320 collection first view is mostly controls (two rows of chips); a real app should collapse filters into one sheet or let them scroll away, which the scrolled state demonstrates but a static frame cannot.
+- Locked silhouettes are blobby sprite stills; they are intriguing but not good.
+- Mastered vs learned in the 3-col view relies on the small frame, caption word and glyph; at 108px the double frame is subtle.
+- Eleven scan screens share one template, which is consistent but repetitive; none has a bespoke illustration.
+- The mock label overlaps header content at 320 (S1's system behaviour, not changed here).
+- Rank-after-tie ("3rd") and board counts are assumptions; keyboard and safe-area are simulated only.
 
 ## Owner questions
-1. The app says "Discovered"; this brief says "Found". Which word? (I used Found.)
-2. Should undiscovered tiles show the plant's name or only the number? (Only number shown.)
-3. "Continue without collecting": confirm what it does. The app currently works fully signed-out on-device; I wrote "identify plants, but nothing is saved to a collection".
-4. After a tie for 1st, is the next rank 3rd or 2nd in the app? (Shown 3rd; unverified.)
-5. Should journal notes show on the board at all (points are 0)? Shown as "0".
-6. Should the avatar replace the Field Pass entry elsewhere (e.g. Home)?
+1. "Discovered" (app) or "Found" (brief) for stage one? Default here: Discovered.
+2. Should undiscovered tiles show the name or only the number? (Number only.)
+3. "Continue without collecting": confirm meaning, since the app works fully signed-out on-device.
+4. After a tie for 1st, is the next rank 3rd or 2nd in the app?
+5. Does the avatar show the signature plant (here) or the sidekick (S1's system description)?
+6. Is Seed shelf as a Collection segment acceptable (S1's mapping) given it is not a card collection?

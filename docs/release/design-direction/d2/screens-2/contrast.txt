@@ -17,6 +17,6 @@
 12.24:1  Title gold-100 on pass plum-800  (#ffe5a0 on #2e1a52)
 7.79:1  Disabled button label on plum-700  (#d9ccf0 on #42296f)
 12.27:1  Board note lav on plum-900  (#e3d3f3 on #21113d)
-2.68:1  Locked ghost sprite (non-text, 3:1 target) #6b4fa0 border on plum-900  (#6b4fa0 on #21113d)
+5.23:1  Locked ghost sprite (non-text, 3:1 target) #9d7be0 locked frame on plum-900  (#9d7be0 on #21113d)
 9.77:1  Confidence seg filled vs empty (non-text) ink on d9c9a4  (#2a1450 on #d9c9a4)
-2.27:1  Dashed frame vs ivory (non-text) #b9a77c on #fffaf0  (#b9a77c on #fffaf0)
+5.06:1  Dashed frame vs ivory (non-text) #7c6a3f on #fffaf0  (#7c6a3f on #fffaf0)
