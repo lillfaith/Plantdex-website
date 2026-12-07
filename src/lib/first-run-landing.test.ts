@@ -74,7 +74,6 @@ describe('landing rules for the first launch', () => {
 
   it('resumes after a reload: seen persisted means no overlay; not yet seen means it returns', () => {
     markWelcomeSeen('device');
-    clearWelcomeState; // a reload keeps storage; only memory resets
     expect(shouldShowWelcome({ ...fresh, seen: welcomeSeen('device') })).toBe(false);
   });
 
