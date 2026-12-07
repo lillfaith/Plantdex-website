@@ -13,13 +13,14 @@ WCAG contrast of key pairs (computed from hex; composited backgrounds approximat
  4.84  Filter, view, Front/Back and no-card outlines #8f74c4 vs plum-950 (non-text)
 15.98  Sheet option text ink on white
  7.28  Sheet caption ink-2 on util
- 3.20  Sheet option outline #9b86c0 vs white (non-text)
+11.58  Sheet option text ink on unselected tint #e2d7f1
+15.98  Selected sheet option white on ink
 14.58  Ivory body ink on ivory
  7.94  Ivory caption ink-2 on ivory
 12.53  "What remains" ink on #efe3c6
  7.41  Pass caption ink-2 on paper #f6ecd6
 12.91  Pass title plate gold-100 on ink
- 8.79  Stamp red #7a1f17 on paper
+ 7.51  Stamp orchid-ink #6b2c8f on paper
 11.26  Stamp green #1c3527 on paper
 14.38  Scan photo tag lav-100 on scrim (approx #251640)
  5.97  Confidence filled seg lav-200 vs plum-600 empty (non-text)

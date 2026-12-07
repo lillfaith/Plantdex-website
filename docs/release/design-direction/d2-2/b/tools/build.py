@@ -95,7 +95,7 @@ CSS = r'''
 .sheet .grab{width:40px;height:4px;background:#b9a6d6;margin:0 auto 10px}
 .sheet h4{font:600 13px var(--d2-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--d2-ink-2);margin:14px 0 8px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;font:500 15px var(--d2-sans);color:var(--d2-ink);box-shadow:inset 0 0 0 1.5px #9b86c0;background:#fff}
+.opt{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;font:500 15px var(--d2-sans);color:var(--d2-ink);background:#e2d7f1}
 .opt[aria-pressed=true]{background:var(--d2-ink);color:#fff;box-shadow:none;font-weight:700}
 .opt .k{font-weight:400;opacity:.8}
 .opt .dia{color:inherit}
@@ -179,7 +179,7 @@ CSS = r'''
 .brow .s{font:400 13px var(--d2-sans);color:var(--d2-lav-300)}
 .brow .p{font:600 16px var(--d2-sans);color:var(--d2-lav-100)}
 .you{background:rgba(66,41,111,.45);margin:0 -16px;padding:0 16px}
-@media (max-width:340px){.stamps{gap:4px}.stamp{transform:none!important;letter-spacing:0}.amb-ph{aspect-ratio:3/1!important}.stamp{height:58px}.stagebox{--cw:104px;--sw:102px;height:236px}.who .av{transform:scale(.86);margin:-6px}.pd-card{width:176px!important}.hide320{display:none!important}.ctabs{gap:16px}.ctabs a{font-size:15px}}
+@media (max-width:340px){.hero2{grid-template-columns:1fr 92px!important}.hero2 .d2-display,.hero2+.d2-eyebrow{margin-top:10px}.stamps{gap:4px}.stamp{transform:none!important;letter-spacing:0}.amb-ph{aspect-ratio:3/1!important}.stamp{height:58px}.stagebox{--cw:104px;--sw:102px;height:236px}.who .av{transform:scale(.86);margin:-6px}.pd-card{width:176px!important}.hide320{display:none!important}.ctabs{gap:16px}.ctabs a{font-size:15px}}
 '''
 
 def px(rows, pal, s=2, extra=''):
@@ -365,7 +365,7 @@ def field_pass(name, sizes, scroll=0):
     flora = (f'<img src="{ENV}flora/goldenrod.png" class="d2-px" style="position:absolute;right:6px;bottom:6px;width:60px;opacity:.9">'
              f'<img src="{ENV}flora/clover.png" class="d2-px" style="position:absolute;right:62px;bottom:6px;width:48px">'
              f'<img src="{ENV}flora/tall-grass.png" class="d2-px" style="position:absolute;left:150px;bottom:6px;width:52px;opacity:.85">')
-    stampcol = ['#7a1f17', '#1c3527', '#3d0a63']
+    stampcol = ['#6b2c8f', '#1c3527', '#2a1450']
     stamps = ''.join(f'<div class="stamp" style="color:{c};border-color:{c};transform:rotate({r}deg)">{t}</div>'
                      for t, c, r in zip(('First Find', 'Backyard Forager', 'Field Researcher'), stampcol, (-6, 3, -2)))
     body = f'''{header("Field Pass", av="oxalis-stricta", av_on=True)}
@@ -510,7 +510,7 @@ def likely(name, sizes):
     body = f'''{header("Scan")}
 <div class="d2-scroll sc"><div class="gut">
  {tracker(1)}
- <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:12px;align-items:stretch">
+ <div class="hero2" style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:12px;align-items:stretch">
   <div class="ph"><img src="{PH}dandelion-flower-head.webp" alt="Your photo"><span class="t">Your photo</span></div>
   <div style="position:relative"><img src="{thumb(1)}" alt="The Dandelion card" style="width:100%;display:block;border-radius:5px"><span class="ph-t" style="position:absolute;left:6px;bottom:6px;padding:3px 8px;background:rgba(23,13,43,.86);font:500 13px var(--d2-sans)">The card</span></div>
  </div>
@@ -519,9 +519,9 @@ def likely(name, sizes):
  <div class="d2-sci" style="color:var(--d2-lav-200)">Taraxacum officinale</div>
  <div class="conf" style="margin-top:10px"><span class="sg"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>Likely, not certain</div>
  <p class="d2-body" style="margin-top:10px;color:var(--d2-lav-200)">Card 01 is not in your collection yet. Check its traits against the plant in front of you, then collect it.</p>
+ {SAFE}
  <h3 class="d2-label" style="margin-top:18px;color:var(--d2-lav-300)">Other suggestions</h3>
  <div class="cand"><div class="nocard" style="height:64px">No card</div><div><div class="d2-label">Cat’s-ear</div><div class="d2-cap" style="font-style:italic">Hypochaeris radicata</div><div class="d2-cap">Related species · not collectible</div></div><span class="conf"><span class="sg"><i class="f"></i><i></i><i></i><i></i></span></span></div>
- {SAFE}
 </div></div>
 {actions('<a class="d2-btn d2-btn--primary d2-notch">Check traits to collect</a><a class="d2-btn d2-btn--tertiary">Not this plant</a>')}'''
     page(name, body, 'scan', sizes=sizes, bar=2, fixture='Fixture: Dandelion undiscovered; ' + FX_PH)
@@ -543,9 +543,9 @@ def ambiguous(name, sizes):
  <div class="ph amb-ph" style="margin-top:12px;aspect-ratio:2/1"><img src="{PH}dandelion-flower-head.webp" alt="Your photo" style="object-position:50% 40%"><span class="t">Your photo</span></div>
  <div class="d2-eyebrow" style="margin-top:14px">Two plants fit</div>
  <h2 class="d2-title" style="margin-top:4px">Which is closer?</h2>
- <p class="d2-cap" style="margin:4px 0 8px">The identifier cannot separate these two. Neither is chosen for you, and having a Plantdex card does not make one more likely.</p>
+ <p class="d2-cap" style="margin:4px 0 0">The identifier cannot separate these two. Neither is chosen for you, and having a Plantdex card does not make one more likely.</p>
+ <div style="margin-bottom:12px">{SAFE}</div>
  {r1}{r2}
- {SAFE}
 </div></div>
 {actions('<a class="d2-btn d2-btn--tertiary">' + ic("camera") + ' Take another photo</a>')}'''
     page(name, body, 'scan', sizes=sizes, bar=1, fixture='Fixture: Dandelion undiscovered; ' + FX_PH)
@@ -567,7 +567,7 @@ def held(name, st, sizes):
     body = f'''{header("Scan")}
 <div class="d2-scroll sc"><div class="gut">
  {tracker(1)}
- <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:12px">
+ <div class="hero2" style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:12px">
   <div class="ph"><img src="{PH}dandelion-flower-head.webp" alt="Your photo"><span class="t">Your photo</span></div>
   <div style="position:relative"><img src="{thumb(1)}" alt="Your Dandelion card" style="width:100%;display:block;border-radius:5px;box-shadow:0 0 0 2px var(--d2-plum-950),0 0 0 4px {"var(--d2-lav-300)" if st == "learned" else "transparent"}"><span style="position:absolute;left:6px;bottom:6px;padding:3px 8px;background:rgba(23,13,43,.86);font:500 13px var(--d2-sans)">Your card</span></div>
  </div>

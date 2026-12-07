@@ -62,7 +62,7 @@
 .sheet .grab{width:40px;height:4px;background:#b9a6d6;margin:0 auto 10px}
 .sheet h4{font:600 13px var(--d2-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--d2-ink-2);margin:14px 0 8px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;font:500 15px var(--d2-sans);color:var(--d2-ink);box-shadow:inset 0 0 0 1.5px #9b86c0;background:#fff}
+.opt{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;font:500 15px var(--d2-sans);color:var(--d2-ink);background:#e2d7f1}
 .opt[aria-pressed=true]{background:var(--d2-ink);color:#fff;box-shadow:none;font-weight:700}
 .opt .k{font-weight:400;opacity:.8}
 .opt .dia{color:inherit}
@@ -146,12 +146,12 @@
 .brow .s{font:400 13px var(--d2-sans);color:var(--d2-lav-300)}
 .brow .p{font:600 16px var(--d2-sans);color:var(--d2-lav-100)}
 .you{background:rgba(66,41,111,.45);margin:0 -16px;padding:0 16px}
-@media (max-width:340px){.stamps{gap:4px}.stamp{transform:none!important;letter-spacing:0}.amb-ph{aspect-ratio:3/1!important}.stamp{height:58px}.stagebox{--cw:104px;--sw:102px;height:236px}.who .av{transform:scale(.86);margin:-6px}.pd-card{width:176px!important}.hide320{display:none!important}.ctabs{gap:16px}.ctabs a{font-size:15px}}
+@media (max-width:340px){.hero2{grid-template-columns:1fr 92px!important}.hero2 .d2-display,.hero2+.d2-eyebrow{margin-top:10px}.stamps{gap:4px}.stamp{transform:none!important;letter-spacing:0}.amb-ph{aspect-ratio:3/1!important}.stamp{height:58px}.stagebox{--cw:104px;--sw:102px;height:236px}.who .av{transform:scale(.86);margin:-6px}.pd-card{width:176px!important}.hide320{display:none!important}.ctabs{gap:16px}.ctabs a{font-size:15px}}
 </style></head>
 <body><div class="d2-screen env-play has-bar-2" data-scroll="0" data-scroll-small="0"><div class="d2-mock">MOCKUP: design exploration, not the app</div><div class="mock-fx">Fixture: Dandelion undiscovered; photos are fixture stand-ins</div><header class="d2-header"><h1 class="d2-section">Scan</h1><a class="d2-avatar" aria-label="Field Pass (profile)" style=""><img src="../../../../../../public/cards/animated/still/taraxacum-officinale.png" alt=""></a></header>
 <div class="d2-scroll sc"><div class="gut">
  <div class="tracker" aria-label="Scan progress"><span class="dn">✓ Photographed</span><i></i><span class="on">Suggested</span><i></i><span class="">Collected</span></div>
- <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:12px;align-items:stretch">
+ <div class="hero2" style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:12px;align-items:stretch">
   <div class="ph"><img src="../../../../../../public/reference/dandelion/dandelion-flower-head.webp" alt="Your photo"><span class="t">Your photo</span></div>
   <div style="position:relative"><img src="../../../../../../public/cards/thumb/taraxacum-officinale.webp" alt="The Dandelion card" style="width:100%;display:block;border-radius:5px"><span class="ph-t" style="position:absolute;left:6px;bottom:6px;padding:3px 8px;background:rgba(23,13,43,.86);font:500 13px var(--d2-sans)">The card</span></div>
  </div>
@@ -160,8 +160,8 @@
  <div class="d2-sci" style="color:var(--d2-lav-200)">Taraxacum officinale</div>
  <div class="conf" style="margin-top:10px"><span class="sg"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>Likely, not certain</div>
  <p class="d2-body" style="margin-top:10px;color:var(--d2-lav-200)">Card 01 is not in your collection yet. Check its traits against the plant in front of you, then collect it.</p>
+ <p class="warnline" style="margin-top:14px">A suggestion only. Never eat, drink or apply a plant because an app named it.</p>
  <h3 class="d2-label" style="margin-top:18px;color:var(--d2-lav-300)">Other suggestions</h3>
  <div class="cand"><div class="nocard" style="height:64px">No card</div><div><div class="d2-label">Cat’s-ear</div><div class="d2-cap" style="font-style:italic">Hypochaeris radicata</div><div class="d2-cap">Related species · not collectible</div></div><span class="conf"><span class="sg"><i class="f"></i><i></i><i></i><i></i></span></span></div>
- <p class="warnline" style="margin-top:14px">A suggestion only. Never eat, drink or apply a plant because an app named it.</p>
 </div></div>
 <div class="d2-actions"><a class="d2-btn d2-btn--primary d2-notch">Check traits to collect</a><a class="d2-btn d2-btn--tertiary">Not this plant</a></div><nav class="d2-nav" aria-label="Main"><a class="d2-tab"><img src="../../../d-botanical-adventure/assets/scene/g-home-lilac.png" alt=""><span>Home</span></a><a class="d2-tab"><img src="../../../d-botanical-adventure/assets/scene/g-cards-lilac.png" alt=""><span>Collection</span></a><a class="d2-tab scan" aria-current="page"><span class="key"><img src="../../../d-botanical-adventure/assets/scene/g-scan-ink.png" alt=""></span><span>Scan</span></a><a class="d2-tab"><img src="../../../d-botanical-adventure/assets/scene/g-garden-lilac.png" alt=""><span>Garden</span></a><a class="d2-tab"><img src="../../../d-botanical-adventure/assets/scene/g-compass-lilac.png" alt=""><span>Explore</span></a></nav></div></body></html>
