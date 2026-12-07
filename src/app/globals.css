@@ -5318,3 +5318,13 @@ body:has([data-reveal-open]) :is(.nav-bar, .d2-sticky) { display: none; }
 .ff-dusk__tag { position: absolute; left: 16px; top: 10px; z-index: 5; max-width: calc(100% - 32px); padding: 5px 8px; background: var(--d2-ivory); color: var(--d2-ink); font: 600 12px/1.2 var(--font-sans, system-ui); letter-spacing: 0.06em; text-transform: uppercase; }
 @media (max-width: 340px) { .ff-dusk { --u: 3.4px; } }
 @media (max-height: 600px) { .ff-dusk { height: calc(var(--u) * 70); } .ff-dusk__card { width: 84px; } .ff-dusk__plant { width: 76px; } .ff-dusk__tag { top: auto; bottom: 6px; } }
+
+/* D2.3: the plant profile's reading half already sits on ivory, so the older parchment-and-wood
+   field-guide frame inside it is a second frame. Drop the frame; keep the ink tokens. */
+.learn-ivory .field-guide {
+  margin-top: 0;
+  padding: 0.5rem 0 1rem;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}

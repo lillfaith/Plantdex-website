@@ -1,0 +1,179 @@
+{
+ "marks": {
+  "home:discovered": {
+   "first": false,
+   "text": "Skip to main content\nHome\nCollection\nScan\nGarden\nExplore\nSign in\n\n1 OF 45 CARDS FOUND\n\nYou found Dandelion\n\nIts card names Kaempferol among its signature compounds. Read the card and pass its check to learn it.\n\nLearn its card\nALSO WAITING\nCards ready to learn\n›\nField Research in progress\n›\nPROGRESS\n\nLevel 1 · Seedling\n\n100 of 250 XP to the next level · 500 XP to the next Field Card\n\nSee the deck\n\nThe collectible field companion this world is built around.\n\nCARDS FROM THE DECK\n\nThe first Plantdex collection begins with 45 plants — with room for the world to grow.\n\nDandelion\n\nTaraxacum officina"
+  },
+  "collection:discovered": {
+   "cls": "relative rounded-[var(--radius-card)] stage-discovered",
+   "attrs": "class=relative rounded-[var(--radius-card)] stage-discovered data-stage-treatment=stage-discovered",
+   "count": [
+    "1 of 45",
+    "45 of 45"
+   ]
+  },
+  "profile:discovered": {
+   "ivory": true,
+   "safety": false,
+   "stage": [
+    "Discovered",
+    "Learned",
+    "Mastered",
+    "Discovered"
+   ],
+   "enlarge": true
+  },
+  "garden:discovered": {
+   "list": true,
+   "stages": []
+  },
+  "fieldpass:discovered": {
+   "passport": true,
+   "insignia": 20,
+   "text": [
+    "Level 1",
+    "1/ 45",
+    "0/ 45",
+    "0/ 45",
+    "2/ 16",
+    "0/19"
+   ]
+  },
+  "explore": {
+   "atlas": true,
+   "research": true,
+   "seasons": true
+  },
+  "home:learned": {
+   "first": false,
+   "text": "Skip to main content\nHome\nCollection\nScan\nGarden\nExplore\nSign in\n\n1 OF 45 CARDS FOUND\n\nMaster Dandelion\n\nFind this plant again and log the sighting to master the card. Mastery needs a sighting you log yourself.\n\nFind it again\nALSO WAITING\nField Research in progress\n›\nPROGRESS\n\nLevel 1 · Seedling\n\n150 of 250 XP to the next level · 450 XP to the next Field Card\n\nSee the deck\n\nThe collectible field companion this world is built around.\n\nCARDS FROM THE DECK\n\nThe first Plantdex collection begins with 45 plants — with room for the world to grow.\n\nDandelion\n\nTaraxacum officinale\n\n#01\n·\nEncounter rate"
+  },
+  "collection:learned": {
+   "cls": "relative rounded-[var(--radius-card)] stage-learned",
+   "attrs": "class=relative rounded-[var(--radius-card)] stage-learned data-stage-treatment=stage-learned",
+   "count": [
+    "1 of 45",
+    "45 of 45"
+   ]
+  },
+  "profile:learned": {
+   "ivory": true,
+   "safety": false,
+   "stage": [
+    "Discovered",
+    "Learned",
+    "Mastered",
+    "Discovered"
+   ],
+   "enlarge": true
+  },
+  "garden:learned": {
+   "list": true,
+   "stages": []
+  },
+  "fieldpass:learned": {
+   "passport": true,
+   "insignia": 20,
+   "text": [
+    "Level 1",
+    "1/ 45",
+    "1/ 45",
+    "0/ 45",
+    "2/ 16",
+    "0/19"
+   ]
+  },
+  "home:mastered": {
+   "first": false,
+   "text": "Skip to main content\nHome\nCollection\nScan\nGarden\nExplore\nSign in\n\n1 OF 45 CARDS FOUND\n\nSummer Field Research\n\n22 cards, best found in summer.\n\nDiscover 3 summer plants\n1 / 3\nLearn 2 summer cards\n1 / 2\nMaster 1 summer card\n1 / 1\nOpen Field Research\nPROGRESS\n\nLevel 2 · Sprout\n\n250 of 600 XP to the next level · 350 XP to the next Field Card\n\nSee the deck\n\nThe collectible field companion this world is built around.\n\nCARDS FROM THE DECK\n\nThe first Plantdex collection begins with 45 plants — with room for the world to grow.\n\nDandelion\n\nTaraxacum officinale\n\n#01\n·\nEncounter rate:\nCommon\n\n‹\n›\nHEALING "
+  },
+  "collection:mastered": {
+   "cls": "relative rounded-[var(--radius-card)] stage-mastered",
+   "attrs": "class=relative rounded-[var(--radius-card)] stage-mastered data-stage-treatment=stage-mastered",
+   "count": [
+    "1 of 45",
+    "45 of 45"
+   ]
+  },
+  "profile:mastered": {
+   "ivory": true,
+   "safety": false,
+   "stage": [
+    "Discovered",
+    "Learned",
+    "Mastered",
+    "Discovered"
+   ],
+   "enlarge": true
+  },
+  "garden:mastered": {
+   "list": true,
+   "stages": []
+  },
+  "fieldpass:mastered": {
+   "passport": true,
+   "insignia": 20,
+   "text": [
+    "Level 2",
+    "1/ 45",
+    "1/ 45",
+    "1/ 45",
+    "2/ 16",
+    "0/19"
+   ]
+  }
+ },
+ "errors": [],
+ "results": [
+  {
+   "id": "home-first: hero + example tag",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "home-first: headline",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "home-first: Scan primary opens /scan or sign-in",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "nav: five tabs",
+   "ok": true,
+   "note": "Home|Collection|Scan|Garden|Explore|Herbal safety|Privacy|Terms|Returns|The deck"
+  },
+  {
+   "id": "home-first: no h-scroll 390",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "home-first no h-scroll 390x844",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "profile: nothing clipped beyond viewport 390x844",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "home-first no h-scroll 320x568",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "profile: nothing clipped beyond viewport 320x568",
+   "ok": false,
+   "note": "flex items-center gap-2 ; text-xs font-semibold text-violet-200 ; text-violet-400 ; flex items-center gap-2 ; text-xs font-semibold text-violet-200"
+  },
+  {
+   "id": "learning: entry button present",
+   "ok": false,
+   "note": ""
+  }
+ ]
+}

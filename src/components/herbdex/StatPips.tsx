@@ -49,7 +49,7 @@ export function StatPips({ stats }: { stats: HerbStats }) {
         const value = stats[row.key];
         return (
           <div key={row.key} className="flex items-center gap-3">
-            <dt className="flex w-32 shrink-0 items-center gap-1.5 text-xs font-medium text-violet-200">
+            <dt className="flex w-24 shrink-0 min-[380px]:w-32 items-center gap-1.5 text-xs font-medium text-violet-200">
               <PlantdexIcon name={row.icon} className="text-sm" />
               {row.label}
             </dt>
