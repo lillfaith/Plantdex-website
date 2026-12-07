@@ -359,7 +359,7 @@ export function HerbDetail({ herb }: { herb: Herb }) {
         Neither <dialog> is in this list. Both sit below, at fixed positions.
       */}
       {/* The expanded profile: four tabs, Field Identification first. See ProfileTabs. */}
-      <div className="mt-10">
+      <div className="env-learn learn-ivory mt-10" data-testid="field-guide-half">
         <ProfileTabs herb={herb} access={discovered ? 'discovered' : 'readable'} />
       </div>
 

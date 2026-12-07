@@ -5254,3 +5254,27 @@ body:has([data-reveal-open]) :is(.nav-bar, .d2-sticky) { display: none; }
 /* The footer is the last element of every page, so it carries the derived clearance on a phone. */
 @media (max-width: 639px) { .site-footer { padding-bottom: var(--d2-clear-b); } }
 @media (prefers-reduced-motion: reduce) { .d2-btn:active { transform: none; } }
+
+/*
+ * D2.3 FIELD-GUIDE HALF OF THE PLANT PROFILE. The hero above stays a dark exhibition; the
+ * reading half sits on ivory (env-learn). Same technique as `field-guide`: re-point the
+ * text tokens inside one container so existing sections draw ink on ivory without being
+ * rewritten. Every re-pointed text shade is >= 4.5:1 on --d2-ivory.
+ */
+.learn-ivory {
+  --color-violet-50: #2a1450;
+  --color-violet-100: #2a1450;
+  --color-violet-200: #3d2a66;
+  --color-violet-300: #54417a;
+  --color-violet-400: #54417a;
+  --color-gold-300: #6b4a00;
+  --color-gold-400: #6b4a00;
+  --color-botanical-50: #1f5a2c;
+  --color-botanical-200: #1f5a2c;
+  --color-botanical-400: #2a6a38;
+  background: var(--d2-ivory);
+  color: var(--d2-ink);
+  border-radius: 1.25rem;
+  padding: 1rem;
+  box-shadow: inset 0 0 0 2px var(--d2-ivory-2);
+}

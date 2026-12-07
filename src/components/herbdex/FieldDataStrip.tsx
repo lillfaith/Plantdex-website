@@ -1,5 +1,5 @@
 import type { Herb } from '@/lib/types';
-import { RARITY_LABEL, SEASON_LABEL } from '@/lib/deck';
+import { RARITY_LABEL, SEASON_LABEL, USE_LABEL } from '@/lib/deck';
 import { StatPips } from './StatPips';
 import { Panel } from '../ui/Panel';
 import { SectionHeader } from '../ui/SectionHeader';
@@ -42,6 +42,25 @@ export function FieldDataStrip({ herb }: { herb: Herb }) {
         </p>
         <StatPips stats={herb.stats} />
       </div>
+      {/* Only what the card itself prints: counts of symbols and the printed labels. No invented scale. */}
+      <details data-testid="card-symbols" className="mt-2.5 rounded-xl border border-violet-700/60 bg-plum-800/45 px-3 py-2">
+        <summary className="min-h-11 cursor-pointer py-2 text-sm font-bold text-violet-50">
+          What the card symbols mean
+        </summary>
+        <ul className="space-y-1.5 pb-2 text-xs leading-relaxed text-violet-200">
+          <li>Water: {herb.stats.water} of 5 droplets are printed on the card.</li>
+          <li>Sun: {herb.stats.sun} of 5 suns are printed on the card.</li>
+          <li>Temperature: {herb.stats.temperature} of 5 thermometers are printed on the card.</li>
+          <li>
+            Encounter rate: the card prints &ldquo;{RARITY_LABEL[herb.rarity]}&rdquo;. It is the
+            tier printed on the card.
+          </li>
+          <li>
+            Use badges: {herb.uses.map((u) => USE_LABEL[u]).join(', ') || 'none printed'}. These
+            are the card&rsquo;s own category labels, not claims that the plant treats anything.
+          </li>
+        </ul>
+      </details>
     </Panel>
   );
 }
