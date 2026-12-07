@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import type { Herb } from '@/lib/types';
 import { assetPath } from '@/lib/asset-path';
@@ -38,6 +38,8 @@ import { PlantdexIcon } from '../icons/PlantdexIcon';
 export function CardFlip({ herb, size = 'default' }: { herb: Herb; size?: 'default' | 'hero' }) {
   const [showBack, setShowBack] = useState(false);
   const panelId = useId();
+  const zoomRef = useRef<HTMLDialogElement>(null);
+  const zoomTitle = useId();
 
   const frontAlt = `Front of Plantdex card ${herb.cardNumber}: ${herb.commonName} (${herb.scientificName})`;
   const backAlt = `Back of Plantdex card ${herb.cardNumber}: ${herb.commonName}. The same information is listed in text below.`;
@@ -104,6 +106,49 @@ export function CardFlip({ herb, size = 'default' }: { herb: Herb; size?: 'defau
         <PlantdexIcon name="flip" className="text-base" />
         {showBack ? 'Show card front' : 'Show card back'}
       </button>
+
+      {size === 'hero' && (
+        <>
+          <button
+            type="button"
+            onClick={() => zoomRef.current?.showModal()}
+            className="mx-auto mt-2 flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-semibold text-violet-200 underline underline-offset-2 hover:text-gold-300 sm:mx-0"
+          >
+            Enlarge card
+          </button>
+          {/* Native modal dialog: focus is trapped, Escape closes, the browser handles pinch-zoom. */}
+          <dialog
+            ref={zoomRef}
+            aria-labelledby={zoomTitle}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) zoomRef.current?.close();
+            }}
+            className="m-auto max-h-[100dvh] w-[min(34rem,100vw)] max-w-none overflow-auto bg-transparent p-3 text-violet-100 backdrop:bg-plum-950/90"
+          >
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h2 id={zoomTitle} className="text-sm font-bold">
+                {herb.commonName} — card {showBack ? 'back' : 'front'}
+              </h2>
+              <button
+                type="button"
+                autoFocus
+                onClick={() => zoomRef.current?.close()}
+                className="min-h-11 rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep hover:bg-gold-400"
+              >
+                Close
+              </button>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={assetPath(showBack ? herb.backImage : herb.image)}
+              alt={showBack ? backAlt : frontAlt}
+              width={800}
+              height={1295}
+              className="h-auto w-full rounded-[var(--radius-card)]"
+            />
+          </dialog>
+        </>
+      )}
     </div>
   );
 }
