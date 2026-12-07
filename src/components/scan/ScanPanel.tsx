@@ -1005,30 +1005,24 @@ export function ScanPanel() {
                   back, see below), so its place is a locked tile; a collected one shows its thumb.
                 */}
                 {(preview || result.candidates[0]?.match.confirmable) && (
-                  <div data-scan-compare="true" className="mt-4 flex items-end justify-center gap-4">
+                  <div data-scan-compare="true" className="pd-compare mt-4">
                     {preview && (
-                      <figure className="m-0 text-center">
+                      <figure className="pd-compare__fig">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={preview} alt="Your photo of the plant" className="mx-auto h-28 w-auto max-w-[9rem] rounded-lg object-cover ring-1 ring-violet-600" />
-                        <figcaption className="mt-1 text-xs font-semibold text-violet-300">Your photo</figcaption>
+                        <img src={preview} alt="Your photo of the plant" />
+                        <figcaption>Your photo</figcaption>
                       </figure>
                     )}
                     {(() => {
                       const lead = result.candidates[0];
                       const leadHerb = lead?.match.confirmable && lead.match.herbId ? getCatalogueEntry(lead.match.herbId) : null;
                       if (!leadHerb) return null;
-                      const owned = ready && isDiscovered(leadHerb.id);
                       return (
-                        <figure className="m-0 text-center">
-                          {owned ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={assetPath(leadHerb.thumb)} alt={`The ${leadHerb.commonName} card`} className="mx-auto h-28 w-auto rounded-lg object-cover" />
-                          ) : (
-                            <div aria-hidden="true" className="mx-auto flex h-28 w-20 items-center justify-center rounded-lg border-2 border-dashed border-violet-500 text-violet-300">
-                              <PlantdexIcon name="locked" className="text-2xl" />
-                            </div>
-                          )}
-                          <figcaption className="mt-1 text-xs font-semibold text-violet-300">The card</figcaption>
+                        <figure className="pd-compare__fig">
+                          {/* D2.3.1 (approved 40a/40b): the REAL card art beside the photograph, so the player compares like with like. Presentation only: nothing is recorded or awarded by seeing it. */}
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={assetPath(leadHerb.thumb)} alt={`The ${leadHerb.commonName} card`} />
+                          <figcaption>The card</figcaption>
                         </figure>
                       );
                     })()}
