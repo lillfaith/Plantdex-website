@@ -17,7 +17,7 @@ def header(title='',avatar_on=False,logo=True):
     return '<header class="d2-header">%s<div class="d2-avatar%s" role="button" aria-label="Profile"><img src="%staraxacum-officinale.png" alt=""></div></header>'%(t,' on' if avatar_on else '',SPR)
 def page(body,extra='',safe=34,title='d2'):
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title>'
-     '<link rel="stylesheet" href="%s"><style>:root{--d2-safe-b:%dpx}%s</style></head><body><div class="d2-screen"><div class="d2-mock">%s</div>%s</div></body></html>')%(title,'../system/d2-system.css',safe,extra,MOCK,body)
+     '<link rel="stylesheet" href="%s"><style>:root{--d2-safe-b:%dpx}%s</style></head><body><div class="d2-screen"><div class="d2-mock">%s</div>%s</div></body></html>')%(title,'../system/d21-system.css',safe,extra,MOCK,body)
 def write(name,html):
     p=os.path.join(D2,'src',name+'.html'); open(p,'w').write(html); return p
 def render(items):
@@ -41,3 +41,10 @@ def escene(top,ground=None):
     """E's 5 seamless layers stacked (130x158 art px at 3x), centred, cropped at 320 by the screen."""
     h=''.join('<img class="d2-px d2-abs" src="%s" style="left:50%%;margin-left:-195px;width:390px;top:%dpx" alt="">'%(EN%k,top+y*3) for k,y in YS)
     return h+'<div class="d2-abs" style="left:0;right:0;top:%dpx;bottom:0;background:#1f3324"></div>'%(top+158*3)+('<img class="d2-px d2-abs" src="../assets/%s.png" style="left:50%%;margin-left:-195px;width:390px;top:%dpx" alt="">'%(ground,top+158*3) if ground else '')
+from PIL import Image as _I
+def spr_px(name,cx,foot,extra=''):
+    """real sprite at the shared grid: 5 file px = 1 art px = 3 CSS px, so css = file*0.6. cx/foot = bottom-centre of the ink."""
+    p=os.path.join(D2,'..','d-botanical-adventure','assets','spr',name+'.png'); w,h=_I.open(p).size; W,H=round(w*.6),round(h*.6)
+    return '<img class="d2-px d2-abs" src="%s%s.png" style="left:%dpx;top:%dpx;width:%dpx;%s" alt="">'%(SPR,name,cx-W//2,foot-H,W,extra)
+def shadow(cx,foot,w=60):
+    return '<div class="d2-abs" style="left:%dpx;top:%dpx;width:%dpx;height:9px;background:rgba(42,26,69,.47)"></div>'%(cx-w//2+6,foot-6,w)

@@ -2,12 +2,12 @@
 from PIL import Image
 import json,random
 E='../environment/garden/'
-sc=Image.open(E+'scene-garden-empty.png').convert('RGBA')
-kit=json.load(open(E+'garden-kit.json'))['garden-scene']['sprite_slots']
+sc=Image.open(E+'scene-garden-scurve-empty.png').convert('RGBA')
+kit=json.load(open(E+'template-scurve.json'))['sprite_slots']
 random.seed(2)
 for s in kit:
     bx,by=s['bed_xy'];w,h=s['size']
     bed=Image.open(E+'beds/bed-%s.png'%s['shape']).convert('RGBA'); 
     # clear the old bed area with grass then lay bed
     sc.alpha_composite(bed,(bx,by))
-sc.save('../assets/e-garden-base.png');print('ok')
+sc.save('../assets/e-garden-scurve-base.png');print('ok')

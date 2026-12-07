@@ -1,0 +1,618 @@
+{
+ "explore-full-320": {
+  "vh": 568,
+  "hscroll": false,
+  "nav": {
+   "top": 504,
+   "h": 64
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   64,
+   61
+  ],
+  "navSelected": [
+   "Explore"
+  ],
+  "under44": [],
+  "overflowText": []
+ },
+ "explore-full": {
+  "vh": 844,
+  "hscroll": false,
+  "nav": {
+   "top": 746,
+   "h": 98
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   78,
+   61
+  ],
+  "navSelected": [
+   "Explore"
+  ],
+  "under44": [],
+  "overflowText": []
+ },
+ "explore-twocol-320": {
+  "vh": 568,
+  "hscroll": false,
+  "nav": {
+   "top": 504,
+   "h": 64
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   64,
+   61
+  ],
+  "navSelected": [
+   "Explore"
+  ],
+  "under44": [],
+  "overflowText": []
+ },
+ "explore-twocol": {
+  "vh": 844,
+  "hscroll": false,
+  "nav": {
+   "top": 746,
+   "h": 98
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   78,
+   61
+  ],
+  "navSelected": [
+   "Explore"
+  ],
+  "under44": [],
+  "overflowText": []
+ },
+ "garden-empty-320": {
+  "vh": 568,
+  "hscroll": false,
+  "nav": {
+   "top": 504,
+   "h": 64
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   64,
+   61
+  ],
+  "navSelected": [
+   "Garden"
+  ],
+  "act": {
+   "top": 425,
+   "bottom": 504,
+   "h": 79
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "garden-empty": {
+  "vh": 844,
+  "hscroll": false,
+  "nav": {
+   "top": 746,
+   "h": 98
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   78,
+   61
+  ],
+  "navSelected": [
+   "Garden"
+  ],
+  "act": {
+   "top": 641,
+   "bottom": 746,
+   "h": 105
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "garden-learned-320": {
+  "vh": 568,
+  "hscroll": false,
+  "nav": {
+   "top": 504,
+   "h": 64
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   64,
+   61
+  ],
+  "navSelected": [
+   "Garden"
+  ],
+  "act": {
+   "top": 398,
+   "bottom": 504,
+   "h": 106
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "garden-learned": {
+  "vh": 844,
+  "hscroll": false,
+  "nav": {
+   "top": 746,
+   "h": 98
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   78,
+   61
+  ],
+  "navSelected": [
+   "Garden"
+  ],
+  "act": {
+   "top": 597,
+   "bottom": 746,
+   "h": 149
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "garden-sprout-320": {
+  "vh": 568,
+  "hscroll": false,
+  "nav": {
+   "top": 504,
+   "h": 64
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   64,
+   61
+  ],
+  "navSelected": [
+   "Garden"
+  ],
+  "act": {
+   "top": 398,
+   "bottom": 504,
+   "h": 106
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "garden-sprout": {
+  "vh": 844,
+  "hscroll": false,
+  "nav": {
+   "top": 746,
+   "h": 98
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   78,
+   61
+  ],
+  "navSelected": [
+   "Garden"
+  ],
+  "act": {
+   "top": 615,
+   "bottom": 746,
+   "h": 131
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "home-collector-320": {
+  "vh": 568,
+  "hscroll": false,
+  "nav": {
+   "top": 504,
+   "h": 64
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   64,
+   61
+  ],
+  "navSelected": [
+   "Home"
+  ],
+  "act": {
+   "top": 425,
+   "bottom": 504,
+   "h": 79
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "home-collector": {
+  "vh": 844,
+  "hscroll": false,
+  "nav": {
+   "top": 746,
+   "h": 98
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   78,
+   61
+  ],
+  "navSelected": [
+   "Home"
+  ],
+  "act": {
+   "top": 667,
+   "bottom": 746,
+   "h": 79
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "home-first-find-320": {
+  "vh": 568,
+  "hscroll": false,
+  "nav": {
+   "top": 504,
+   "h": 64
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   64,
+   61
+  ],
+  "navSelected": [
+   "Home"
+  ],
+  "act": {
+   "top": 425,
+   "bottom": 504,
+   "h": 79
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "home-first-find": {
+  "vh": 844,
+  "hscroll": false,
+  "nav": {
+   "top": 746,
+   "h": 98
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   78,
+   61
+  ],
+  "navSelected": [
+   "Home"
+  ],
+  "act": {
+   "top": 667,
+   "bottom": 746,
+   "h": 79
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "home-learning-320": {
+  "vh": 568,
+  "hscroll": false,
+  "nav": {
+   "top": 504,
+   "h": 64
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   64,
+   61
+  ],
+  "navSelected": [
+   "Home"
+  ],
+  "act": {
+   "top": 425,
+   "bottom": 504,
+   "h": 79
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "home-learning": {
+  "vh": 844,
+  "hscroll": false,
+  "nav": {
+   "top": 746,
+   "h": 98
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   78,
+   61
+  ],
+  "navSelected": [
+   "Home"
+  ],
+  "act": {
+   "top": 667,
+   "bottom": 746,
+   "h": 79
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "home-mastery-320": {
+  "vh": 568,
+  "hscroll": false,
+  "nav": {
+   "top": 504,
+   "h": 64
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   64,
+   61
+  ],
+  "navSelected": [
+   "Home"
+  ],
+  "act": {
+   "top": 425,
+   "bottom": 504,
+   "h": 79
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "home-mastery": {
+  "vh": 844,
+  "hscroll": false,
+  "nav": {
+   "top": 746,
+   "h": 98
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   78,
+   61
+  ],
+  "navSelected": [
+   "Home"
+  ],
+  "act": {
+   "top": 667,
+   "bottom": 746,
+   "h": 79
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "home-new-320": {
+  "vh": 568,
+  "hscroll": false,
+  "nav": {
+   "top": 504,
+   "h": 64
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   64,
+   61
+  ],
+  "navSelected": [
+   "Home"
+  ],
+  "act": {
+   "top": 382,
+   "bottom": 504,
+   "h": 122
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "home-new": {
+  "vh": 844,
+  "hscroll": false,
+  "nav": {
+   "top": 746,
+   "h": 98
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   78,
+   61
+  ],
+  "navSelected": [
+   "Home"
+  ],
+  "act": {
+   "top": 597,
+   "bottom": 746,
+   "h": 149
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "home-research-320": {
+  "vh": 568,
+  "hscroll": false,
+  "nav": {
+   "top": 504,
+   "h": 64
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   64,
+   61
+  ],
+  "navSelected": [
+   "Home"
+  ],
+  "act": {
+   "top": 425,
+   "bottom": 504,
+   "h": 79
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "home-research": {
+  "vh": 844,
+  "hscroll": false,
+  "nav": {
+   "top": 746,
+   "h": 98
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   78,
+   61
+  ],
+  "navSelected": [
+   "Home"
+  ],
+  "act": {
+   "top": 667,
+   "bottom": 746,
+   "h": 79
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "keyboard-open-320": {
+  "vh": 568,
+  "hscroll": false,
+  "act": {
+   "top": 273,
+   "bottom": 352,
+   "h": 79
+  },
+  "actToNav": null,
+  "actToKbd": 0,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "keyboard-open": {
+  "vh": 844,
+  "hscroll": false,
+  "act": {
+   "top": 465,
+   "bottom": 544,
+   "h": 79
+  },
+  "actToNav": null,
+  "actToKbd": 0,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "reveal-320": {
+  "vh": 568,
+  "hscroll": false,
+  "nav": {
+   "top": 504,
+   "h": 64
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   64,
+   61
+  ],
+  "navSelected": [],
+  "act": {
+   "top": 425,
+   "bottom": 504,
+   "h": 79
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ },
+ "reveal": {
+  "vh": 844,
+  "hscroll": false,
+  "nav": {
+   "top": 746,
+   "h": 98
+  },
+  "navBottomGap": 0,
+  "tabMin": [
+   78,
+   61
+  ],
+  "navSelected": [],
+  "act": {
+   "top": 615,
+   "bottom": 746,
+   "h": 131
+  },
+  "actToNav": 0,
+  "actToKbd": null,
+  "underBar": [],
+  "under44": [],
+  "overflowText": []
+ }
+}
