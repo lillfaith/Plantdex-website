@@ -5,15 +5,18 @@ DD=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
 SKIP=('/assets/','/environment/garden/','/environment/flora/','/reveal/layers/','/reveal/particles/','/environment/scenery/')
 # (regex on path relative to design-direction, status, note)
 R=[
+ (r'^d2-2/compare/src-d2/', 'SUPERSEDED','D2 images restored from git history (commits 49a8e78e, 47a1b6df) only so before/after sheets can show them.'),
+ (r'^d2-2/compare/', 'FINAL','Before/after sheets: D2 | D2.1 | D2.2. Review aids, not screens.'),
+ (r'^d2-2/mobile/', 'REFERENCE','Mobile investigation test pages (MOCKUP measurements, see mobile-verification.md). Not product screens.'),
  (r'^d2-2/', 'FINAL','D2.2 authoritative (this pass). Supersedes every D, D2 and D2.1 image of the same screen.'),
  (r'^d2/environment/reveal/storyboard/', 'SUPERSEDED','Old D2 reveal storyboard. Replaced by the D2.2 reveal storyboard.'),
  (r'^d2/environment/reveal/storyboard-v2/', 'SUPERSEDED','D2.1 environment reveal storyboard. Replaced by the D2.2 reveal storyboard.'),
  (r'^d2/environment/', 'REFERENCE','Environment art source (E). Assets, not screens. Status per ASSET-STATUS.md.'),
- (r'^d2/png/(home-|reveal|garden-|explore-)', 'SUPERSEDED','D2.1 screen; replaced by the D2.2 version (Home: d2-2/home; Garden, Reveal, Explore: d2-2 branch C work).'),
+ (r'^d2/png/(home-|reveal|garden-|explore-)', 'SUPERSEDED','D2.1 screen; replaced by the D2.2 version (Home: d2-2/home/png; Garden, Reveal, Explore: d2-2/c/png).'),
  (r'^d2/png/d21-system-sheet', 'SUPERSEDED','Replaced by d2-2/d22-system.css + d22-system.md.'),
  (r'^d2/png/(destination-mapping|keyboard-open)', 'REFERENCE','Approved D2.1 foundation (nav architecture / keyboard state). Keep; restyle in implementation.'),
  (r'^d2/png/contact-sheet', 'SUPERSEDED','D2.1 contact sheet.'),
- (r'^d2/screens-2/png/(01|02|03|04a|04b|04c|06)', 'SUPERSEDED','D2.1 screen in a D2.2 review area (Collection, Plant Detail, Field Pass, photo review, likely/ambiguous, Field Board); replaced by the D2.2 version.'),
+ (r'^d2/screens-2/png/(01|02|03|04|06)', 'SUPERSEDED','D2.1 screen redrawn in D2.2 (Collection, Plant Detail, Field Pass, all scan outcomes, Field Board); replaced by the D2.2 version in d2-2/b/ (where B delivered it; see README for any gap).'),
  (r'^d2/screens-2/png/', 'REFERENCE','D2.1 state coverage that D2.2 did not redraw. Still the current design for this STATE; restyle with d22-system on implementation.'),
  (r'^d2/screens-2/', 'SUPERSEDED','D2.1 screens-2 comparison / contact sheet.'),
  (r'^d-hybrid/', 'SUPERSEDED','Direction D. Historical; keep for provenance.'),

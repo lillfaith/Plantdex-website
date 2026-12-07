@@ -1,0 +1,323 @@
+{
+ "size": [
+  130,
+  206
+ ],
+ "ground_top": 72,
+ "art_px_css": 3,
+ "sprite_art_px_css": 4,
+ "slots": {
+  "empty": [
+   {
+    "id": 0,
+    "shape": "oval",
+    "foot": [
+     27,
+     120
+    ],
+    "bed_xy": [
+     2,
+     108
+    ],
+    "size": [
+     50,
+     22
+    ],
+    "occupied": false
+   },
+   {
+    "id": 1,
+    "shape": "kidney",
+    "foot": [
+     106,
+     114
+    ],
+    "bed_xy": [
+     82,
+     102
+    ],
+    "size": [
+     48,
+     22
+    ],
+    "occupied": false
+   },
+   {
+    "id": 2,
+    "shape": "round",
+    "foot": [
+     24,
+     160
+    ],
+    "bed_xy": [
+     2,
+     148
+    ],
+    "size": [
+     44,
+     22
+    ],
+    "occupied": false
+   },
+   {
+    "id": 3,
+    "shape": "bean",
+    "foot": [
+     104,
+     154
+    ],
+    "bed_xy": [
+     78,
+     142
+    ],
+    "size": [
+     52,
+     22
+    ],
+    "occupied": false
+   },
+   {
+    "id": 4,
+    "shape": "oval",
+    "foot": [
+     29,
+     200
+    ],
+    "bed_xy": [
+     4,
+     188
+    ],
+    "size": [
+     50,
+     22
+    ],
+    "occupied": false
+   },
+   {
+    "id": 5,
+    "shape": "oval",
+    "foot": [
+     106,
+     192
+    ],
+    "bed_xy": [
+     82,
+     180
+    ],
+    "size": [
+     48,
+     22
+    ],
+    "occupied": false
+   }
+  ],
+  "sprout": [
+   {
+    "id": 0,
+    "shape": "oval",
+    "foot": [
+     27,
+     120
+    ],
+    "bed_xy": [
+     2,
+     108
+    ],
+    "size": [
+     50,
+     22
+    ],
+    "occupied": true
+   },
+   {
+    "id": 1,
+    "shape": "kidney",
+    "foot": [
+     106,
+     114
+    ],
+    "bed_xy": [
+     82,
+     102
+    ],
+    "size": [
+     48,
+     22
+    ],
+    "occupied": false
+   },
+   {
+    "id": 2,
+    "shape": "round",
+    "foot": [
+     24,
+     160
+    ],
+    "bed_xy": [
+     2,
+     148
+    ],
+    "size": [
+     44,
+     22
+    ],
+    "occupied": false
+   },
+   {
+    "id": 3,
+    "shape": "bean",
+    "foot": [
+     104,
+     154
+    ],
+    "bed_xy": [
+     78,
+     142
+    ],
+    "size": [
+     52,
+     22
+    ],
+    "occupied": false
+   },
+   {
+    "id": 4,
+    "shape": "oval",
+    "foot": [
+     29,
+     200
+    ],
+    "bed_xy": [
+     4,
+     188
+    ],
+    "size": [
+     50,
+     22
+    ],
+    "occupied": false
+   },
+   {
+    "id": 5,
+    "shape": "oval",
+    "foot": [
+     106,
+     192
+    ],
+    "bed_xy": [
+     82,
+     180
+    ],
+    "size": [
+     48,
+     22
+    ],
+    "occupied": false
+   }
+  ],
+  "learned": [
+   {
+    "id": 0,
+    "shape": "oval",
+    "foot": [
+     27,
+     120
+    ],
+    "bed_xy": [
+     2,
+     108
+    ],
+    "size": [
+     50,
+     22
+    ],
+    "occupied": true
+   },
+   {
+    "id": 1,
+    "shape": "kidney",
+    "foot": [
+     106,
+     114
+    ],
+    "bed_xy": [
+     82,
+     102
+    ],
+    "size": [
+     48,
+     22
+    ],
+    "occupied": true
+   },
+   {
+    "id": 2,
+    "shape": "round",
+    "foot": [
+     24,
+     160
+    ],
+    "bed_xy": [
+     2,
+     148
+    ],
+    "size": [
+     44,
+     22
+    ],
+    "occupied": false
+   },
+   {
+    "id": 3,
+    "shape": "bean",
+    "foot": [
+     104,
+     154
+    ],
+    "bed_xy": [
+     78,
+     142
+    ],
+    "size": [
+     52,
+     22
+    ],
+    "occupied": true
+   },
+   {
+    "id": 4,
+    "shape": "oval",
+    "foot": [
+     29,
+     200
+    ],
+    "bed_xy": [
+     4,
+     188
+    ],
+    "size": [
+     50,
+     22
+    ],
+    "occupied": false
+   },
+   {
+    "id": 5,
+    "shape": "oval",
+    "foot": [
+     106,
+     192
+    ],
+    "bed_xy": [
+     82,
+     180
+    ],
+    "size": [
+     48,
+     22
+    ],
+    "occupied": false
+   }
+  ]
+ }
+}
