@@ -35,3 +35,9 @@ def plate(txt,sub='',top=0,left=16,right=16,cls=''):
     return '<div class="d2-abs d2-notch" style="left:%dpx;right:%dpx;top:%dpx;background:rgba(23,13,43,.88);padding:10px 14px;%s"><div class="d2-label">%s</div>%s</div>'%(left,right,top,cls,txt,('<div class="d2-cap" style="margin-top:2px">%s</div>'%sub) if sub else '')
 def stage_diamonds(n):
     return ''.join('<i style="display:inline-block;width:9px;height:9px;margin-right:3px;background:%s;clip-path:polygon(50%% 0,100%% 50%%,50%% 100%%,0 50%%)"></i>'%('#ffd54a' if i<n else '#5a4a80') for i in range(3))
+EN='../environment/scenery/layer-%s.png'
+YS=[('sky',0),('hills',72),('treeline',82),('meadow',106),('foreground',124)]
+def escene(top,ground=None):
+    """E's 5 seamless layers stacked (130x158 art px at 3x), centred, cropped at 320 by the screen."""
+    h=''.join('<img class="d2-px d2-abs" src="%s" style="left:50%%;margin-left:-195px;width:390px;top:%dpx" alt="">'%(EN%k,top+y*3) for k,y in YS)
+    return h+'<div class="d2-abs" style="left:0;right:0;top:%dpx;bottom:0;background:#1f3324"></div>'%(top+158*3)+('<img class="d2-px d2-abs" src="../assets/%s.png" style="left:50%%;margin-left:-195px;width:390px;top:%dpx" alt="">'%(ground,top+158*3) if ground else '')

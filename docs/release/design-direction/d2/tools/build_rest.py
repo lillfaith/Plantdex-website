@@ -5,26 +5,27 @@ def scene(top,f='ph-home-scene'):  # PLACEHOLDER backdrop (E's hero art swaps in
     return '<img class="d2-px d2-abs" src="%s%s.png" style="left:50%%;margin-left:-195px;top:%dpx;width:390px" alt="">'%(A,f,top)
 def home(w,h,returning):
     gy=370 if w==390 else 250
-    b=scene(gy-98*3)
+    b=escene(30 if w==390 else 0,'ph-meadow-ground')
     # light pool + shadows: one light, upper-left, shadows fall down-right
-    cx=w//2; cw=150 if w==390 else (90 if returning else 128); ch=int(cw*1.62); cardtop=268 if w==390 else (140 if returning else 232); base_=cardtop+ch
+    cx=w//2; cw=150 if w==390 else (90 if returning else 100); ch=int(cw*1.62); cardtop=268 if w==390 else (140 if returning else 176); base_=cardtop+ch
     b+='<div class="d2-abs" style="left:%dpx;top:%dpx;width:300px;height:110px;border-radius:50%%;background:radial-gradient(closest-side,rgba(255,229,160,.45),rgba(255,229,160,0));"></div>'%(cx-150,base_-60)
     cardx=cx+10
     b+='<div class="d2-abs" style="left:%dpx;top:%dpx;width:%dpx;height:16px;background:rgba(42,26,69,.47);border-radius:50%%"></div>'%(cardx-cw//2+14,base_-6,cw)
     b+='<img class="d2-abs" src="%s" style="left:%dpx;top:%dpx;width:%dpx;transform:rotate(3deg);box-shadow:5px 6px 0 rgba(42,26,69,.47)" alt="Dandelion card">'%(CARD,cardx-cw//2,cardtop,cw)
-    sw=116 if w==390 else (72 if returning else 96)
+    sw=116 if w==390 else (72 if returning else 80)
     b+='<div class="d2-abs" style="left:%dpx;top:%dpx;width:80px;height:12px;background:rgba(42,26,69,.47);border-radius:50%%"></div>'%(14,base_-6)
     b+='<img class="d2-px d2-abs" src="%staraxacum-officinale.png" style="left:%dpx;top:%dpx;width:%dpx" alt="Dandelion sprite">'%(SPR,-6,base_-int(sw*0.69)+8,sw)
+    b+='<div class="d2-abs" style="left:0;right:0;top:0;height:230px;background:linear-gradient(rgba(23,13,43,.7),rgba(23,13,43,0))"></div>'
     b+=header()
     if not returning:
-        b+='<div class="d2-abs" style="left:16px;right:16px;top:66px"><p class="d2-sci" style="color:#dd9ef6">Your first adventure</p><h1 class="d2-display" style="color:#fbf4ff;margin-top:2px">Find a plant.<br>Collect its card.</h1>'+('<p class="d2-body" style="margin-top:8px;max-width:300px">Point your camera at a plant growing outside. PlantDex suggests what it is, and you decide.</p>' if w==390 else '')+'</div>'
-        under='<div class="d2-abs" style="left:16px;right:16px;top:%dpx"><p class="d2-label d2-gold">Find one: get its card and a garden seedling.</p></div>'%(base_+22)
+        b+='<div class="d2-abs" style="left:16px;right:16px;top:66px"><p class="d2-sci" style="color:#dd9ef6">Your first adventure</p><h1 class="d2-display" style="color:#fbf4ff;margin-top:2px;'+('' if w==390 else 'font-size:28px')+'">Find a plant.<br>Collect its card.</h1>'+('<p class="d2-body" style="margin-top:8px;max-width:300px">Point your camera at a plant growing outside. PlantDex suggests what it is, and you decide.</p>' if w==390 else '')+'</div>'
+        under='' if w!=390 else '<div class="d2-abs" style="left:16px;right:16px;top:%dpx"><p class="d2-label d2-gold">Find one: get its card and a garden seedling.</p></div>'%(base_+22)
         b+=under
         b+='<div class="d2-actions"><a class="d2-btn d2-btn--primary d2-notch">Open the camera</a><p class="d2-cap" style="text-align:center">PlantDex only suggests. It never says a plant is safe to eat or touch.</p></div>'
     else:
-        b+='<div class="d2-abs" style="left:16px;right:16px;top:66px"><p class="d2-sci" style="color:#dd9ef6">Welcome back, [actual name]</p><h1 class="d2-title" style="color:#fbf4ff;margin-top:2px;%s">Find a plant.<br>Collect its card.</h1></div>'%("" if w==390 else "font-size:24px")
+        b+='<div class="d2-abs" style="left:16px;right:16px;top:66px"><p class="d2-sci" style="color:#dd9ef6">Welcome back, [actual name]</p><h1 class="d2-title" style="color:#fbf4ff;margin-top:2px;'+('' if w==390 else 'font-size:28px')+'">Find a plant.<br>Collect its card.</h1></div>'
         rows=[('Level [actual value]','[actual value] XP to Level [actual value]','bar'),('Today: Field Research','[actual task text] ([actual value]/[actual value])',''),('Last find: Dandelion','Learned. Master it to see it flower.','')]
-        y=base_+(24 if w==390 else 14); rows=rows if w==390 else rows[:2]
+        y=base_+(24 if w==390 else 14); rows=rows[:2]
         b+='<div class="d2-abs d2-notch" style="left:16px;right:16px;top:%dpx;background:rgba(23,13,43,.92);padding:%dpx 14px">'%(y,10 if w==390 else 2)
         for t,s,k in rows:
             b+='<div style="padding:6px 0;border-bottom:1px solid #42296f"><div class="d2-label">%s</div><div class="d2-cap">%s</div>%s</div>'%(t,s,'<div style="height:8px;margin-top:6px;background:#42296f"><div style="width:38%;height:8px;background:#c9a8ee"></div></div>' if k else '')
