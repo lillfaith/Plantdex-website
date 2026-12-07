@@ -30,7 +30,6 @@ export function sanitizeReturnTo(raw: unknown): string | null {
   // Percent-encoding, backslash, control characters, whitespace, query, fragment and colon
   // are refused outright rather than decoded and re-checked: decoding is where the tricks
   // (%2f%2f, %5c, %2e%2e, double encoding) live.
-  // eslint-disable-next-line no-control-regex
   if (/[%\\\u0000-\u001f\u007f?#:\s]/.test(raw)) return null;
   if (!raw.startsWith('/') || raw.startsWith('//')) return null;
   const segments = raw.slice(1).replace(/\/$/, '').split('/');

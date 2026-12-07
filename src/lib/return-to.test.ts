@@ -128,7 +128,7 @@ describe('boundaries', () => {
 describe('account flow wiring', () => {
   const page = src('../app/account/page.tsx');
   it('reads returnTo from the URL once and never stores it', () => {
-    expect(page).toMatch(/returnToFrom\(window\.location\.search\)/);
+    expect(page).toMatch(/useReturnTo\(\)/);
     expect(page).not.toMatch(/localStorage|sessionStorage/);
   });
   it('passes it to sign-up and reset, and only navigates (no reducer or discovery)', () => {

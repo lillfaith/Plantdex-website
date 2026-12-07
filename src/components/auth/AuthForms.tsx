@@ -187,7 +187,7 @@ export function ForgotPasswordForm({
       }
       setStatus('sent');
     },
-    [email, requestPasswordReset],
+    [email, requestPasswordReset, returnTo],
   );
 
   if (status === 'sent') {
