@@ -94,6 +94,7 @@ def run(out: Path, limit: int | None, get=None, sleep: float = 0.3) -> list[dict
         except Exception as error:  # one bad card must not hide the other 84
             base.update(t_pass="", t_reason="not run", error=str(error)[:120])
         rows.append(base)
+        print("ROW|" + "|".join(str(base.get(k, "")) for k in FIELDS), flush=True)
         time.sleep(sleep)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="") as fh:
