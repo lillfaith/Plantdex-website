@@ -47,7 +47,7 @@ export function CardFlip({ herb, size = 'default' }: { herb: Herb; size?: 'defau
   return (
     <div>
       <div
-        className={`flip-scene mx-auto sm:mx-0 ${
+        className={`flip-scene mx-auto max-w-full sm:mx-0 ${
           // The profile hero is the one place the printed card should dominate, so it gets
           // its own width rather than the grid's.
           size === 'hero' ? 'w-64 sm:w-72 lg:w-[21rem]' : 'w-56 sm:w-64'

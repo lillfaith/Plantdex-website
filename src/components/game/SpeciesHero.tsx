@@ -62,7 +62,7 @@ export function SpeciesHero({
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10">
-      <div className="justify-self-center lg:justify-self-start">
+      <div className="min-w-0 max-w-full justify-self-center lg:justify-self-start">
         <div className="relative">
           <RarityAura rarity={herb.rarity} size="hero" />
           <div className="card-tilt relative z-10 [filter:var(--hero-drop,drop-shadow(0_18px_44px_rgba(23,16,28,0.7)))]">
@@ -89,7 +89,7 @@ export function SpeciesHero({
             <p className="text-[0.72rem] font-bold tracking-[0.1em] text-violet-300 uppercase tabular-nums">
               {cardLabel(herb)}
             </p>
-            <h1 className="font-display text-gold-plate mt-1 text-3xl leading-[1.05] font-extrabold">
+            <h1 className="font-display text-gold-plate mt-1 text-3xl leading-[1.05] font-extrabold break-words">
               {herb.commonName}
             </h1>
             <p className="font-botanical mt-0.5 text-base text-violet-200 italic">
