@@ -2607,7 +2607,7 @@ html[data-page-hidden] .plant-sprite {
 .field-guide .panel,
 .field-guide .field-panel,
 .field-guide .panel-raised {
-  backdrop-filter: none;
+ 
   background: rgb(255 250 232 / 0.55);
   border-color: rgb(120 84 40 / 0.45);
 }
@@ -4803,7 +4803,7 @@ li[data-reached] > .pd-dia::before { display: none; }
 
 .pd-meta span:nth-child(2) { text-transform: capitalize; }
 /* The reading half is ONE ivory sheet: sections are separated by a hairline and a serif heading, not by nested outlined boxes. */
-.pd-rest :is(.panel, .field-panel, .game-panel, .science-panel, .panel-raised) { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding-left: 0; padding-right: 0; backdrop-filter: none; }
+.pd-rest :is(.panel, .field-panel, .game-panel, .science-panel, .panel-raised) { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
 .pd-rest :is(.field-panel, .game-panel, .science-panel) { border-top: 1px solid #d9c79c; padding-top: 18px; }
 .pd-rest :is(h2, h3, h4)[class*='font-display'], .pd-rest .field-panel :is(h2, h3) { font-family: var(--d2-serif); color: var(--d2-ink); text-shadow: none; background: none; -webkit-text-fill-color: currentColor; }
 .pd-rest [role='tablist'] { border-bottom: 1px solid #d9c79c; gap: 0; }
@@ -4835,7 +4835,6 @@ li[data-reached] > .pd-dia::before { display: none; }
 /* ---- Learning (approved 70a-70c): ivory full screen, serif question, plum action foot ---- */
 dialog.pd-learn { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: var(--d2-ivory); color: var(--d2-ink); --d2-focus: var(--d2-plum-950); overflow: hidden; }
 dialog.pd-learn[open] { display: flex; flex-direction: column; }
-dialog.pd-learn::backdrop { background: var(--d2-ivory); }
 .pd-learn__head { flex: none; padding: 8px var(--d2-gutter, 16px) 0; }
 .pd-learn__leave { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; background: none; border: 0; padding: 0; font: 500 16px var(--d2-sans); color: var(--d2-ink); cursor: pointer; }
 .pd-learn__leave:hover { text-decoration: underline; text-underline-offset: 3px; }
