@@ -763,7 +763,7 @@ export function DiscoveryCelebration({
           See {herb.commonName} grow
         </Link>
       )}
-      {!(next && /scan/i.test(next.dismissLabel)) && (
+      {(
         <Link
           href="/scan"
           onClick={onClose}
