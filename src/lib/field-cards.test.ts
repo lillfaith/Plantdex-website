@@ -667,7 +667,7 @@ describe('the Field Card band in the Herbdex grid', () => {
   it('keeps the stage marker and rarity badge for a FOUND card only', () => {
     // Earning grants reading. The stage marker is a record of a real find and must not
     // appear on a card nobody has been outdoors for.
-    const marker = tile.indexOf('{discovered && (\n            <span\n              className={`absolute top-1.5 right-1.5');
+    const marker = tile.indexOf('{discovered && (\n              <span className={stage === ');
     expect(marker, 'the mastery marker is no longer gated on discovery').toBeGreaterThan(-1);
   });
 

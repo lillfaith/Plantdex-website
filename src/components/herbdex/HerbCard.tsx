@@ -57,6 +57,12 @@ export type FieldCardUnlock =
   /** Past the threshold. The card is readable and owned — but still not FOUND. */
   | { kind: 'earned' };
 
+function stageClassFor(showFace: boolean, discovered: boolean, stage: MasteryStage | null): string {
+  if (!showFace) return 'stage-undiscovered';
+  if (!discovered) return 'stage-discovered';
+  return stage === 'mastered' ? 'stage-mastered' : stage === 'learned' ? 'stage-learned' : 'stage-discovered';
+}
+
 export function HerbCard({
   herb,
   discovered,
@@ -101,7 +107,7 @@ export function HerbCard({
       gilding only the found ones would make the frame a second discovery signal on a tile
       that already carries two.
     */
-    <div className="relative">
+    <div className={`relative rounded-[var(--radius-card)] ${stageClassFor(showFace, discovered, stage)}`} data-stage-treatment={stageClassFor(showFace, discovered, stage)}>
       <RarityAura rarity={herb.rarity} concealed={!showFace} />
       <Link
         href={`/herbdex/${herb.id}`}
@@ -175,25 +181,6 @@ export function HerbCard({
           */}
           {showFace && <CardFoil rarity={herb.rarity} />}
 
-          {showFace && (
-            <span data-on-plum className="absolute top-1.5 left-1.5 rounded-md bg-plum-950/75 px-1.5 py-0.5 text-[0.72rem] font-bold text-gold-400 tabular-nums">
-              {number}
-            </span>
-          )}
-
-          {discovered && (
-            <span
-              className={`absolute top-1.5 right-1.5 rounded-full px-1.5 py-0.5 text-[0.72rem] font-bold ${
-                stage === 'mastered'
-                  ? 'bg-gold-500 text-violet-deep'
-                  : 'bg-plum-950/80 text-gold-400'
-              }`}
-              data-on-plum
-            >
-              <PlantdexIcon name={STAGE_MARK[stage ?? 'discovered']} className="block text-[0.72rem]" />
-              <span className="sr-only">{stageLabel}</span>
-            </span>
-          )}
         </div>
 
         <div className="herb-strip space-y-0.5 bg-plum-800/90 px-2 pt-1.5 pb-2">
@@ -203,6 +190,17 @@ export function HerbCard({
             }`}
           >
             {showFace ? herb.commonName : '???'}
+          </p>
+          {/* Marks live OUTSIDE the art: the number is gold only once the card is held, and the
+              stage is a word plus a glyph, never a colour alone. */}
+          <p className="flex items-center justify-between gap-1 text-[0.72rem] leading-none font-bold tabular-nums">
+            <span className={showFace ? 'text-gold-400' : 'text-violet-300'}>{number}</span>
+            {discovered && (
+              <span className={stage === 'mastered' ? 'text-gold-300' : 'text-violet-200'}>
+                <PlantdexIcon name={STAGE_MARK[stage ?? 'discovered']} className="mr-0.5 inline text-[0.72rem]" />
+                {stageLabel}
+              </span>
+            )}
           </p>
           {/*
             QUIET, NOT ABSENT. This line used to be a filled pill under every one of the 45

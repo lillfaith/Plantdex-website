@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { emptyState } from './herbdex-state';
-import { homeStateFor, homeWaiting } from './home-state';
+import { homeStateFor, homeWaiting } from './profile-home-state';
 import { PRINTED_CARDS } from './deck';
 
 const [a, b, c] = PRINTED_CARDS;

@@ -5,3 +5,6 @@ src/components/herbdex/ReturningHome.tsx | home | adaptive Home states | owner-a
 src/components/herbdex/FirstTimeHome.tsx | home | gate gains a returning slot | owner-approved D2.3 implementation 2026-12-07
 src/app/page.tsx | home | Home mounts ReturningHome | owner-approved D2.3 implementation 2026-12-07
 public/insignia/ | home | D2.3 insignia PNGs (32) | owner-approved D2.3 implementation 2026-12-07
+src/components/herbdex/HerbGrid.tsx | home | compact collection toolbar + filter sheet | owner-approved D2.3 implementation 2026-12-07
+src/components/herbdex/HerbCard.tsx | home | stage-* treatments, marks outside art | owner-approved D2.3 implementation 2026-12-07
+src/lib/field-cards.test.ts | home | marker pin follows moved stage mark (assertion only) | owner-approved D2.3 implementation 2026-12-07

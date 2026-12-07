@@ -9,7 +9,7 @@ import { assetPath } from '@/lib/asset-path';
 import { ACHIEVEMENTS } from '@/lib/achievements';
 import { progressForTask } from '@/lib/research';
 import { fieldCardProgress } from '@/lib/field-cards';
-import { homeCandidates, homeStateFor, homeWaiting, type HomeStateId } from '@/lib/home-state';
+import { homeCandidates, homeStateFor, homeWaiting, type HomeStateId } from '@/lib/profile-home-state';
 import { nextStepFor } from '@/lib/mastery';
 import { PlantSprite } from '../PlantSprite';
 import { Insignia } from '../ui/Insignia';
