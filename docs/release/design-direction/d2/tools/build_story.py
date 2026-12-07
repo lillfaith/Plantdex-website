@@ -1,6 +1,6 @@
 from d2lib import *
-from build_rest import reveal
-FR=[(0,'0 ms','Stage dims, nothing shown yet. Skip is available from here.'),(2,'180 ms','Light pool and rays fade in behind the empty stage.'),(3,'350 ms','Card fades in at 90% scale.'),(4,'550 ms','Card settles to 100%; "New card" and the name appear.'),(5,'700 ms','Sprout sprite pops in beside the card (one 2px rise).'),(6,'900 ms','Reward summary rows fade in together: only values that were committed.'),(8,'1200 ms','Buttons arrive: View in garden (primary), Scan another. Skip is removed.')]
+from build_reveal import reveal
+FR=[(0,'0 ms','Stage dims, nothing shown yet. Skip is available from here.'),(2,'180 ms','Sun-burst backdrop (E art) and mound fade in (pixel layers, no CSS glow).'),(3,'350 ms','Card fades in at 90% scale.'),(4,'550 ms','Card settles to 100%; "New card" and the name appear.'),(5,'700 ms','Sprout sprite (beside, never over the card) and pixel particles appear.'),(6,'900 ms','Reward summary rows fade in together: only values that were committed.'),(8,'1200 ms','Buttons arrive: View in garden (primary), Scan another. Skip is removed.')]
 def build():
     out=[]
     for i,(s,t,c) in enumerate(FR):
