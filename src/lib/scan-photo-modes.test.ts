@@ -20,19 +20,16 @@ describe('what the scan screen asks for follows the identification mode, and the
     expect(collectAllowed('collect')).toBe(true);
   });
 
-  it('the counter, the slots and the button all read the same minimum', () => {
-    expect(photos).toMatch(/minPhotosFor\(channel\)/);
+  it('the counter, the slots and the button all read the same minimum, derived from scan-stage', () => {
+    expect(photos).toMatch(/rulesFor\(mode\)\.min/);
     expect(photos).toMatch(/const ready = count >= minimum/);
+    expect(photos).toMatch(/captureCounter\(mode, count\)/);
     expect(panel).toMatch(/photoMinimum = minPhotosFor\(channelForPhotos\(photos\)\)/);
     expect(panel).toMatch(/canIdentify = photos\.length >= photoMinimum/);
   });
 
-  it('says each mode in its own words: camera = one photo, library = identification only and two photos, no pilot = two or three', () => {
-    expect(photos).toMatch(/Take <span[^>]*>one photo<\/span> with the camera/);
-    expect(photos).toMatch(/A library photo can/);
-    expect(photos).toMatch(/not collect it/);
-    expect(photos).toMatch(/2 or 3 photos of the same plant/);
-    expect(photos).toMatch(/1 camera photo needed/);
-    expect(photos).toMatch(/photos required/);
+  it('carries no hard-coded counts: the words come from scan-stage and are pinned to the constants there', () => {
+    expect(photos).not.toMatch(/2 or 3 photos|one photo<|1 camera photo needed|recommended/);
+    expect(photos).toMatch(/captureInstruction\(mode\)/);
   });
 });

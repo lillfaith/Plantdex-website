@@ -6,8 +6,9 @@ import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { isCameraCaptureEnabled } from '@/lib/scan-capture';
 import { CameraCapturePanel } from './CameraCapturePanel';
 import { channelForPhotos } from '@/lib/scan-flow';
+import { IDENTIFY_ONLY_LABEL, captureCounter, captureInstruction, isIdentifyOnly, modeFor, rulesFor, slotRequired } from '@/lib/scan-stage';
 import { ADD_ANGLE, LIBRARY_PATH } from '@/lib/scan-first-find';
-import { MAX_OBSERVATION_PHOTOS, minPhotosFor, type ObservationPhoto } from '@/lib/scans';
+import { type ObservationPhoto } from '@/lib/scans';
 
 /**
  * TWO TO THREE PHOTOGRAPHS OF ONE INDIVIDUAL PLANT.
@@ -113,6 +114,7 @@ export function ObservationPhotos({
   const [capturingSlot, setCapturingSlot] = useState<string | null>(null);
   const [held, setHeld] = useState<Record<string, Held | undefined>>({});
   const [duplicate, setDuplicate] = useState<string | null>(null);
+  const [duplicateKey, setDuplicateKey] = useState<string | null>(null);
   const [anglesOpen, setAnglesOpen] = useState(false);
   const inputs = useRef<Record<string, HTMLInputElement | null>>({});
 
@@ -157,14 +159,17 @@ export function ObservationPhotos({
          * is sometimes deliberate. Refusing would cost real observations to prevent a mistake
          * the player can see for themselves in the previews.
          */
-        const marks = Object.entries(next)
-          .filter(([, one]) => one)
-          .map(([, one]) => fingerprint(one!.file));
-        setDuplicate(
-          new Set(marks).size !== marks.length
-            ? 'Two of these look like the same photo. Different angles identify a plant better.'
-            : null,
-        );
+        const seen = new Map<string, string>();
+        let later: string | null = null;
+        for (const slotItem of SLOTS) {
+          const one = next[slotItem.key];
+          if (!one) continue;
+          const mark = fingerprint(one.file);
+          if (seen.has(mark)) later = slotItem.key;
+          else seen.set(mark, slotItem.key);
+        }
+        setDuplicate(later ? 'Two photos look identical. Remove one, or replace it with a different angle.' : null);
+        setDuplicateKey(later);
         publish(next);
         return next;
       });
@@ -180,20 +185,12 @@ export function ObservationPhotos({
    */
   const heldPhotos = Object.values(held).flatMap((one) => (one ? [{ source: one.source }] : []));
   const channel = channelForPhotos(heldPhotos);
-  const minimum = minPhotosFor(channel);
+  /* ONE SOURCE OF TRUTH: the mode, the floor and the ceiling come from scan-stage.ts, which reads the same constants the request builder and the function use. */
+  const mode = modeFor(cameraOn, heldPhotos);
+  const minimum = rulesFor(mode).min;
   const ready = count >= minimum;
-  const closeRequired = minimum > 1;
-  /*
-   * WHICH SLOTS ARE REQUIRED FOLLOWS THE FLOOR TOO. The leaf-and-stem slot is declared required for a two-photo lookup, but with ONE camera
-   * photograph needed it said "Required" (to a screen reader) and showed no "(optional)" beside a footer reading "1 camera photo needed", so the
-   * page contradicted itself. Only the whole-plant slot stays required in a collect; the close-up becomes optional with the rest.
-   */
-  const isRequired = (slot: (typeof SLOTS)[number]): boolean => (slot.key === 'close' ? closeRequired : slot.required);
-
-  /* What the player is TOLD about each slot. With the live camera and nothing held yet, one camera photo is all that is needed, so the supporting
-     angles read as optional; the floor itself (`minPhotosFor`) is untouched and still decides when the button enables. */
-  const readsOptional = (slot: (typeof SLOTS)[number]): boolean =>
-    !isRequired(slot) || (cameraOn && count === 0 && slot.key !== SLOTS[0]!.key);
+  const isRequired = (slot: (typeof SLOTS)[number]): boolean => slotRequired(mode, SLOTS.indexOf(slot));
+  const readsOptional = (slot: (typeof SLOTS)[number]): boolean => !isRequired(slot);
 
   const firstEmpty = SLOTS.find((slot) => !held[slot.key]);
   /* PROGRESSIVE DISCLOSURE (camera on): one required whole-plant shot first; the optional angles appear after the first shot or on request. Hidden slots stay mounted so their inputs and state survive. */
@@ -207,27 +204,18 @@ export function ObservationPhotos({
         into a single answer, so photographs of two different plants produce a confident
         result about neither. It sits above the slots because it governs all of them.
       */}
-      <p className="flex items-center gap-3 holo-border rounded-full px-4 py-2.5 text-sm leading-snug text-violet-100">
+      <p className="flex items-center gap-3 holo-border rounded-full px-4 py-2.5 text-sm leading-snug text-violet-100" data-capture-mode={mode}>
         <span aria-hidden="true" className="shrink-0 text-2xl text-violet-300">
           <PlantdexIcon name="scan" />
         </span>
-        {cameraOn && channel === 'lookup' && count > 0 ? (
-          <span>
-            A library photo can <span className="font-semibold text-gold-300">identify</span> a plant but
-            not collect it. Add <span className="font-semibold text-gold-300">2 or 3 photos of the same plant</span>,
-            or use the camera to collect.
-          </span>
-        ) : cameraOn ? (
-          <span>
-            Take <span className="font-semibold text-gold-300">one photo</span> with the camera.
-            More angles are optional &mdash; keep them to the same plant.
-          </span>
-        ) : (
-          <span>
-            Take <span className="font-semibold text-gold-300">2 or 3 photos of the same plant</span>{' '}
-            &mdash; the same individual, not two plants of the same kind.
-          </span>
-        )}
+        <span>
+          {isIdentifyOnly(mode) && (
+            <span data-identify-only="true" className="pd-badge mr-2 !min-h-0 !px-2 !py-0.5 !text-[0.72rem]">
+              {IDENTIFY_ONLY_LABEL}
+            </span>
+          )}
+          {captureInstruction(mode)}
+        </span>
       </p>
 
       <ol className="grid grid-cols-2 gap-3">
@@ -341,7 +329,10 @@ export function ObservationPhotos({
           <button
             type="button"
             disabled={disabled}
-            onClick={() => inputs.current[(firstEmpty ?? SLOTS[0]!).key]?.click()}
+            onClick={() => {
+              setCapturingSlot(null); // switching to the library clears any camera panel and its notice
+              inputs.current[(firstEmpty ?? SLOTS[0]!).key]?.click();
+            }}
             data-scan-library="true"
             className="min-h-11 text-sm font-semibold text-gold-400 underline underline-offset-2 hover:text-gold-300 disabled:opacity-60"
           >
@@ -374,19 +365,23 @@ export function ObservationPhotos({
           );
         })()}
 
-      {duplicate && <p className="text-sm text-stat-temp">{duplicate}</p>}
+      {duplicate && (
+        <p className="flex flex-wrap items-center gap-2 text-sm text-stat-temp" data-duplicate-warning="true">
+          {duplicate}
+          {duplicateKey && (
+            <button
+              type="button"
+              onClick={() => put(SLOTS.find((one) => one.key === duplicateKey)!, undefined)}
+              className="min-h-11 rounded-full border border-violet-500 px-4 text-sm font-bold text-violet-100"
+            >
+              Remove the copy
+            </button>
+          )}
+        </p>
+      )}
 
       <p className="text-center text-xs font-semibold text-violet-300" aria-live="polite">
-        {count} of {MAX_OBSERVATION_PHOTOS} added ·{' '}
-        {ready ? (
-          <span className="text-gold-300">ready to identify</span>
-        ) : (
-          <span>
-            {minimum === 1 || (cameraOn && count === 0)
-              ? `1 camera photo needed · extra angles optional (up to ${MAX_OBSERVATION_PHOTOS})`
-              : `${minimum} photos required · ${MAX_OBSERVATION_PHOTOS} recommended`}
-          </span>
-        )}
+        {captureCounter(mode, count)}
       </p>
     </div>
   );
