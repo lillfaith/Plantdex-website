@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import Link from 'next/link';
 import { PRINTED_DECK_SIZE, getPrintedCard, printedCardsInDeckOrder } from '@/lib/deck';
@@ -14,6 +14,8 @@ import { useBossForms } from '@/lib/boss-forms';
 import { Art } from '@/components/challenges/ChallengeArt';
 import { GrowthPlaceholder } from '../GrowthLoader';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
+import { FirstUseHint } from '../ui/FirstUseHint';
+import { plantIdFromHash } from '@/lib/find-reveal';
 
 /**
  * My Garden — every species the player has discovered, growing as they engage with it.
@@ -51,6 +53,24 @@ export function GardenView() {
     user?.id,
     garden.filter((entry) => entry.stage === 'flowering').map((entry) => entry.herbId),
   );
+  /*
+   * DEEP LINK: `/garden#plant-<id>` opens THAT plant's tile ("See Dandelion grow"). The hash is
+   * read once the garden has data, scrolled to and ringed (static, no loop), and only for a plant
+   * the player actually has — an id that is not planted (or not a card) is ignored, so the link
+   * cannot reveal or imply a plant that is not theirs. It reads no store beyond what is already here.
+   */
+  const [spotlight, setSpotlight] = useState<string | null>(null);
+  const plantedKey = garden.map((entry) => entry.herbId).join(',');
+  useEffect(() => {
+    if (!ready) return;
+    const id = plantIdFromHash(window.location.hash);
+    if (!id || !plantedKey.split(',').includes(id)) return;
+    setSpotlight(id);
+    const tile = document.getElementById(`plant-${id}`);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tile?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    tile?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+  }, [ready, plantedKey]);
   const stageSignature = garden.map((entry) => `${entry.herbId}:${entry.stage}`).join(',');
 
   // Pausing offscreen sprites is `PlantSprite`'s own job now (one shared observer; see
@@ -72,6 +92,8 @@ export function GardenView() {
       <p className="mt-1 text-sm text-violet-300">
         Every plant you&apos;ve found, growing as you get to know it.
       </p>
+
+      <FirstUseHint id="garden" />
 
       <p aria-live="polite" className="mt-4 text-xs font-semibold text-violet-200">
         {garden.length} of {PRINTED_DECK_SIZE} species planted
@@ -117,7 +139,11 @@ export function GardenView() {
               const flowering = stage === 'flowering';
               const advanced = justAdvanced.includes(herbId);
               return (
-                <li key={herbId}>
+                <li
+                  key={herbId}
+                  id={`plant-${herbId}`}
+                  className={spotlight === herbId ? 'garden-spotlight' : undefined}
+                >
                   {/*
                     THE TILE LANDS ON THE TRACK, NOT THE TOP OF THE PAGE.
 

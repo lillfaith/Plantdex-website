@@ -15,6 +15,7 @@ import { TrackView } from '@/components/analytics/TrackView';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 import { DeckCta } from '@/components/shop/DeckCta';
 import { CURRENT_COLLECTION } from '@/lib/collection';
+import { FirstUseHint } from '@/components/ui/FirstUseHint';
 
 export const metadata: Metadata = {
   title: 'My Collection',
@@ -108,6 +109,7 @@ export default function HerbdexPage() {
       {/* Renders only while the collection is genuinely empty, and carries its own scan button:
           the page no longer has a row of shortcuts for a first-time player to find it in. */}
       <FirstQuestCard />
+      <FirstUseHint id="collection" />
 
       <div className="mt-3" data-part="recent">
         <RecentFindsStrip />
