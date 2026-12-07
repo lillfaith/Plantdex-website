@@ -128,7 +128,12 @@ describe('the observation UI', () => {
   it('disables the identify button below the minimum instead of hiding it', () => {
     // A control that vanishes teaches nothing; one visibly not ready, beside a count saying
     // why, tells somebody exactly what remains.
-    expect(PANEL).toContain('disabled={!canIdentify || busy}');
+    // The stage components now own the control (ScanPanel hosts them): the primary button is
+    // always rendered once a photo exists and is disabled while busy or out of scans, and the
+    // panel still computes canIdentify from the minimum.
+    const STAGE = readFileSync('src/components/scan/ScanStageCapture.tsx', 'utf8');
+    expect(STAGE).toContain('disabled={busy || outOfScans}');
+    expect(STAGE).toContain('data-stage-primary');
     expect(PANEL).toContain('canIdentify');
   });
 

@@ -132,8 +132,11 @@ describe('account flow wiring', () => {
     expect(page).not.toMatch(/localStorage|sessionStorage/);
   });
   it('passes it to sign-up and reset, and only navigates (no reducer or discovery)', () => {
-    expect(page).toMatch(/<SignUpForm returnTo=\{returnTo\}/);
-    expect(page).toMatch(/<ForgotPasswordForm[\s\S]*?returnTo=\{returnTo\}/);
+    // The page hands returnTo to AuthEntry, which passes it to every form it renders.
+    const forms = src('../components/auth/AuthForms.tsx');
+    expect(page).toMatch(/<AuthEntry returnTo=\{returnTo\}/);
+    expect(forms).toMatch(/<SignUpForm returnTo=\{returnTo\}/);
+    expect(forms).toMatch(/<ForgotPasswordForm[\s\S]*?returnTo=\{returnTo\}/);
     expect(page).not.toMatch(/discover\(|herbdex-reducer|useHerbdex/);
   });
 });
