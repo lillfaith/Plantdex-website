@@ -55,14 +55,14 @@ page('02-home-returning','world',f'''
 # ---------------- 03 Scan capture (camera dominates)
 page('03-scan-capture','world',f'''
 <div class="dx-abs" style="left:var(--dx-gutter);top:26px;right:var(--dx-gutter);display:flex;justify-content:space-between;align-items:baseline"><h1 class="dx-h2" style="font-size:24px">Scan a plant</h1><span class="dx-meta dx-soft">Camera</span></div>
-<div class="dx-abs" style="left:0;right:0;top:70px;bottom:calc(var(--dx-nav-h) + 168px);overflow:hidden;background:#000">
+<div class="dx-abs" style="left:0;right:0;top:70px;bottom:calc(var(--dx-nav-h) + 156px);overflow:hidden;background:#000">
  {img('photo/dandelion-flower-head.webp','','width:100%;height:100%;object-fit:cover')}
  <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bb"></i>
  <p class="dx-label dx-notch" style="position:absolute;left:50%;transform:translateX(-50%);bottom:18px;background:#fbf4e4;color:#2a1450;padding:9px 16px;white-space:nowrap;font-size:15px">Fit one plant in the frame</p></div>
-<div class="dx-abs" style="left:0;right:0;bottom:var(--dx-nav-h);height:168px;background:#170d2b">
- <div class="dx-abs" style="left:calc(var(--dx-gutter) + 6px);top:26px;text-align:center"><div class="dx-notch" style="width:52px;height:52px;background:#e6d3fa;display:flex;align-items:center;justify-content:center;margin:0 auto">{ICON_LIB}</div><div class="dx-meta dx-soft" style="margin-top:6px">Identify only</div></div>
- <div class="dx-abs" style="left:50%;top:14px;margin-left:-39px;width:78px;height:78px;background:#ffd54a;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);display:flex;align-items:center;justify-content:center" role="img" aria-label="Take photo"><div style="width:58px;height:58px;background:#f2c75c;border:5px solid #2a1450;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)"></div></div>
- <p class="dx-meta dx-soft dx-abs" style="left:var(--dx-gutter);right:var(--dx-gutter);bottom:10px;text-align:center">Camera photos can add a card. Library photos only identify.</p></div>
+<div class="dx-abs" style="left:0;right:0;bottom:var(--dx-nav-h);height:156px;background:#170d2b">
+ <div class="dx-abs" style="left:calc(var(--dx-gutter) + 6px);top:58px;text-align:center"><div class="dx-notch" style="width:52px;height:52px;background:#e6d3fa;display:flex;align-items:center;justify-content:center;margin:0 auto">{ICON_LIB}</div><div class="dx-meta dx-soft" style="margin-top:6px">Identify only</div></div>
+ <div class="dx-abs" style="left:50%;top:46px;margin-left:-39px;width:78px;height:78px;background:#ffd54a;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);display:flex;align-items:center;justify-content:center" role="img" aria-label="Take photo"><div style="width:58px;height:58px;background:#f2c75c;border:5px solid #2a1450;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)"></div></div>
+ <p class="dx-meta dx-soft dx-abs" style="left:var(--dx-gutter);right:var(--dx-gutter);top:8px;text-align:center">Camera photos can add a card. Library photos only identify.</p></div>
 ''',css='.br{position:absolute;width:30px;height:30px;border:0 solid #fff}.tl{left:22px;top:22px;border-width:5px 0 0 5px}.tr{right:22px;top:22px;border-width:5px 5px 0 0}.bl{left:22px;bottom:70px;border-width:0 0 5px 5px}.bb{right:22px;bottom:70px;border-width:0 5px 5px 0}',navon='scan')
 # ---------------- 04 Camera blocked (plain)
 page('04-camera-blocked','plain',f'''
@@ -99,7 +99,7 @@ page('06-consent','plain',f'''
 ''',navon='scan')
 # ---------------- 07 Identifying (world: night meadow)
 page('07-identifying','world',f'''
-<div class="dx-abs" style="inset:0;background:#0f0820"></div>{img('scene/night-meadow.png','dx-layer','bottom:-60px')}
+<div class="dx-abs" style="inset:0;background:#0f0820"></div>{img('scene/night-meadow.png','dx-layer','bottom:-110px')}
 <div class="dx-abs" style="left:50%;top:60px;margin-left:-105px;width:210px"><div style="position:relative;background:#fffaf0;padding:7px;box-shadow:8px 10px 0 #0b0618">{img('photo/dandelion-flower-head.webp','','display:block;width:100%;height:210px;object-fit:cover')}<i class="sc a"></i><i class="sc b"></i></div></div>
 <div class="dx-abs" style="left:var(--dx-gutter);right:var(--dx-gutter);top:340px;text-align:center"><h1 class="dx-h1" style="font-style:italic">Looking closely...</h1>
 <div style="display:flex;gap:6px;margin:18px auto 0;max-width:260px"><span style="flex:1;height:8px;background:#ffd54a"></span><span style="flex:1;height:8px;background:#ffd54a;opacity:.5"></span></div>
@@ -110,14 +110,14 @@ def photostrip(h='150px'):
     return f'<div class="dx-abs" style="left:0;right:0;top:22px;height:{h};display:flex;gap:4px;background:#fbf4e4"><div style="flex:1;position:relative;overflow:hidden">{img("photo/dandelion-flower-head.webp","","width:100%;height:100%;object-fit:cover")}<span class="dx-meta dx-notch" style="position:absolute;left:8px;bottom:8px;background:#fbf4e4;color:#2a1450;padding:2px 8px;font-weight:600">Your photo</span></div><div style="flex:1;position:relative;overflow:hidden">{img("ref/dandelion-flower-stalk.webp" if False else "photo/dandelion-flower-stalk.webp","","width:100%;height:100%;object-fit:cover")}<span class="dx-meta dx-notch" style="position:absolute;left:8px;bottom:8px;background:#fbf4e4;color:#2a1450;padding:2px 8px;font-weight:600">Reference</span></div></div>'
 # ---------------- 08 Result likely (paper)
 page('08-result-likely','paper',f'''
-{photostrip('clamp(104px,23vh,200px)')}
-<div class="dx-abs" style="left:var(--dx-gutter);right:var(--dx-gutter);top:calc(clamp(104px,23vh,200px) + 36px)">
-<div class="dx-abs" style="right:0;top:4px">{img('card/thumb-taraxacum-officinale.webp','','display:block;width:clamp(78px,24vw,104px);height:auto;box-shadow:5px 7px 0 #d9c9a4;transform:rotate(3deg)')}</div><p class="dx-eyebrow">A likely match</p><h1 class="dx-name">Dandelion</h1><p class="dx-sci" style="margin-top:2px">Taraxacum officinale</p>
-<p class="dx-label" style="margin-top:8px"><span class="dx-pips"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>&nbsp; Likely, not certain</p>
-<p class="dx-body" style="margin-top:10px;font-size:16px">Compare the flower head and leaves with the reference. Look-alikes exist.</p>
+{photostrip('clamp(88px,calc(100vh - 560px),200px)')}
+<div class="dx-abs" style="left:var(--dx-gutter);right:var(--dx-gutter);top:calc(clamp(88px,calc(100vh - 560px),200px) + 36px);padding-right:0">
+<div class="dx-abs" style="right:0;top:4px">{img('card/thumb-taraxacum-officinale.webp','r8c','display:block;width:clamp(78px,24vw,104px);height:auto;box-shadow:5px 7px 0 #d9c9a4;transform:rotate(3deg)')}</div><div style="padding-right:calc(clamp(78px,24vw,104px) + 14px)"><p class="dx-eyebrow">A likely match</p><h1 class="dx-name">Dandelion</h1><p class="dx-sci" style="margin-top:2px">Taraxacum officinale</p>
+<p class="dx-label" style="margin-top:8px"><span class="dx-pips"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>&nbsp; Likely, not certain</p></div>
+<p class="dx-body r8b" style="margin-top:14px;font-size:16px">Compare the flower head and leaves with the reference. Look-alikes exist.</p>
 <p class="dx-meta" style="margin-top:8px;border-left:4px solid #b3417c;padding-left:10px">A suggestion only. Never eat or use a plant because an app named it.</p></div>
 <div class="dx-actions"><a class="dx-btn dx-btn--primary dx-notch">Collect Dandelion</a><a class="dx-btn dx-btn--tertiary">Not this plant</a></div>
-''',navon='scan')
+''',css='@media (max-height:600px){.r8c{width:60px!important}.r8b{font-size:15px!important;margin-top:8px!important}.dx-name{font-size:26px}.dx-eyebrow{font-size:16px}}',navon='scan')
 # ---------------- 09 Result ambiguous
 def cand(img_,name,sci,word,sel,note):
     bg='background:#e6d3fa;' if sel else ''
@@ -165,19 +165,19 @@ page('13-reveal','world',f'''
 <div class="dx-abs" style="inset:0;background:#0b0618">{img('scene/reveal-stage.png','dx-layer','top:0')}</div>
 <div class="dx-abs" style="left:var(--dx-gutter);right:var(--dx-gutter);top:30px;text-align:center"><p class="dx-eyebrow dx-gold" style="font-size:17px;margin-bottom:4px">New card</p><h1 class="dx-h1" style="font-size:clamp(25px,7.6vw,32px)">You found a Dandelion</h1></div>
 <div class="dx-abs" style="left:50%;top:clamp(88px,12vw,104px);width:var(--cw);margin-left:calc(var(--cw) / -2)">{img('card/taraxacum-officinale.webp','','display:block;width:100%;height:auto;box-shadow:9px 12px 0 #0b0618;transform:rotate(-2deg)')}</div>
-<div class="dx-abs" style="left:var(--dx-gutter);right:var(--dx-gutter);top:calc(clamp(88px,12vw,104px) + var(--cw) * 1.62 + 20px)"><ul style="list-style:none;display:grid;gap:5px;max-width:300px;margin:0 auto">
+<div class="dx-abs" style="left:var(--dx-gutter);right:var(--dx-gutter);top:calc(clamp(88px,12vw,104px) + var(--cw) * 1.62 + 20px)"><ul style="list-style:none;display:grid;gap:3px;max-width:300px;margin:0 auto">
 <li class="dx-reward"><i></i><span><span class="dx-placeholder">{PH}</span> XP earned</span></li>
 <li class="dx-label" style="display:flex;gap:8px;align-items:center"><i style="width:10px;height:10px;background:#dd9ef6;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)"></i>Added to your cards</li>
 <li class="dx-label" style="display:flex;gap:8px;align-items:center"><i style="width:10px;height:10px;background:#dd9ef6;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)"></i>Planted in your garden</li></ul></div>
 <div class="dx-actions no-nav" style="padding-bottom:14px"><a class="dx-btn dx-btn--reward dx-notch">See Dandelion grow</a><a class="dx-btn dx-btn--tertiary" style="color:#f6ebfd;min-height:40px">Scan another plant</a></div>
-''',css='.dx-screen{--cw:clamp(150px,min(66vw,38vh),272px)}',shownav=False)
+''',css='.dx-screen{--cw:clamp(150px,calc((100vh - 400px) / 1.62),min(70vw,272px))}',shownav=False)
 # ---------------- 14 garden (+14b first find only)
 def garden(name,full):
     sc='garden-world' if full else 'garden-first'
     others=(sprite('achillea-millefolium-sprout',78-57,234-136*.5*0+0-40,.5)+sprite('prunella-vulgaris-growing',300-57,228-132*.5*0-40,.5)+sprite('trifolium-pratense',90-115,444-142,1)+sprite('plantago-major-growing',300-115,466-142,1)) if full else ''
     page(name,'world',f'''
 {img(f'scene/{sc}.png','dx-layer','top:-150px')}
-<div class="dx-abs" style="left:var(--dx-gutter);right:var(--dx-gutter);top:28px"><h1 class="dx-h1" style="font-size:clamp(28px,8.4vw,34px)">Your meadow</h1></div>
+<div class="dx-abs" style="left:0;right:0;top:0;height:84px;background:linear-gradient(#170d2b 0 44px,#21113d 44px 68px,#34205e 68px 84px)"></div><div class="dx-abs" style="left:var(--dx-gutter);right:var(--dx-gutter);top:28px"><h1 class="dx-h1" style="font-size:clamp(28px,8.4vw,34px)">Your meadow</h1></div>
 {others}
 {sprite('taraxacum-officinale-sprout',198-230,648-0.875*320,2)}
 <div class="dx-abs" style="left:calc(50% - 8px);top:488px;width:16px;height:16px;background:#ffd54a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)"></div>
