@@ -19,7 +19,7 @@
   --dx-t-name:clamp(26px,8vw,34px); --dx-t-body:17px; --dx-t-label:16px; --dx-t-meta:14px;
   /* space: 4px base */
   --dx-s1:4px; --dx-s2:8px; --dx-s3:12px; --dx-s4:16px; --dx-s5:24px; --dx-s6:32px;
-  --dx-gutter:clamp(16px,5.1vw,20px); --dx-nav-h:64px; --dx-tap:48px;
+  --dx-gutter:clamp(16px,5.1vw,20px); --dx-nav-h:68px; --dx-tap:48px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--dx-plum-950);font-family:var(--dx-sans);-webkit-font-smoothing:antialiased}
@@ -78,11 +78,11 @@ html,body{background:var(--dx-plum-950);font-family:var(--dx-sans);-webkit-font-
 .dx-pips i{width:10px;height:10px;background:#5a4a80;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .dx-pips i.f{background:var(--dx-lav-400)} .is-paper .dx-pips i{background:#d9c9a4} .is-paper .dx-pips i.f{background:var(--dx-ink)}
 /* sticky action area sits above nav */
-.dx-actions{position:absolute;left:0;right:0;bottom:var(--dx-nav-h);padding:0 var(--dx-gutter) var(--dx-s3);display:flex;flex-direction:column;align-items:center;gap:var(--dx-s2);z-index:20}
+.dx-actions{position:absolute;left:0;right:0;bottom:calc(var(--dx-nav-h) + 14px);padding:0 var(--dx-gutter) var(--dx-s3);display:flex;flex-direction:column;align-items:center;gap:var(--dx-s2);z-index:20}
 .dx-actions.no-nav{bottom:0;padding-bottom:var(--dx-s5)}
 /* nav: 5 destinations; Scan is a raised signpost */
 .dx-nav{position:absolute;left:0;right:0;bottom:0;height:var(--dx-nav-h);display:flex;justify-content:space-around;align-items:flex-end;padding-bottom:5px;background:var(--dx-plum-900);border-top:3px solid var(--dx-plum-700);z-index:40}
 .dx-nav div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--dx-text-world-soft);width:20%}
 .dx-nav div.on{color:var(--dx-gold-300)}
-.dx-nav img{width:48px;height:auto;image-rendering:pixelated;display:block}
-.dx-nav div.scan img{width:42px;margin-top:-24px}
+.dx-nav img{width:60px;height:auto;image-rendering:pixelated;display:block}
+.dx-nav div.scan img{width:60px;margin-top:-18px}
