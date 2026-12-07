@@ -14,6 +14,13 @@ import { PlantdexIcon } from '../icons/PlantdexIcon';
 /** The species shown as the example. Presentation only: a find may be any plant. */
 const EXAMPLE = 'taraxacum-officinale';
 
+const DUSK_LAYERS = [
+  ['sky', 'ff-dusk__sky'],
+  ['hills', 'ff-dusk__hills'],
+  ['treeline', 'ff-dusk__treeline'],
+  ['meadow', 'ff-dusk__meadow'],
+] as const;
+
 /**
  * THE FIRST-TIME HOME: one welcome, one action.
  *
@@ -34,9 +41,9 @@ export function FirstTimeHome({ deck }: { deck?: ReactNode }) {
         {herb && (
           <div className="ff-dusk" data-first-home-reward="true">
             <span className="ff-dusk__tag">Example: what you could find</span>
-            {(['sky', 'hills', 'treeline', 'meadow'] as const).map((layer) => (
+            {DUSK_LAYERS.map(([layer, cls]) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={layer} className={`ff-dusk__${layer}`} src={assetPath(`/env/dusk-${layer}.png`)} alt="" aria-hidden="true" />
+              <img key={layer} className={cls} src={assetPath(`/env/dusk-${layer}.png`)} alt="" aria-hidden="true" />
             ))}
             <div className="ff-dusk__shade" aria-hidden="true" />
             <div className="ff-dusk__stand">
