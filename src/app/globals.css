@@ -5302,3 +5302,19 @@ body:has([data-reveal-open]) :is(.nav-bar, .d2-sticky) { display: none; }
 .d2-spark { position: absolute; width: 4px; height: 4px; background: var(--d2-gold-100); z-index: -1; pointer-events: none; animation: d2-spark-in 600ms ease-out 400ms 1 both; }
 @keyframes d2-spark-in { from { opacity: 0; } to { opacity: 0.85; } }
 @media (prefers-reduced-motion: reduce) { .d2-spark { animation: none; opacity: 0.85; } }
+
+/* D2.3 first-time hero: approved d2 scenery layers stacked under a dusk multiply, real card art
+   and companion standing in front. Presentation only; the tag says it is an example. */
+.ff-dusk { --u: 4px; position: relative; height: calc(var(--u) * 96); overflow: hidden; background: #120a26; }
+.ff-dusk > img { position: absolute; left: 0; width: 100%; height: auto; image-rendering: pixelated; display: block; }
+.ff-dusk__sky { top: calc(var(--u) * -8); }
+.ff-dusk__hills { bottom: calc(var(--u) * 34); }
+.ff-dusk__treeline { bottom: calc(var(--u) * 16); }
+.ff-dusk__meadow { bottom: 0; }
+.ff-dusk__shade { position: absolute; inset: 0; background: #2a1850; opacity: 0.4; mix-blend-mode: multiply; z-index: 1; }
+.ff-dusk__stand { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 6); z-index: 2; display: flex; justify-content: center; align-items: flex-end; gap: 8px; }
+.ff-dusk__card { width: clamp(96px, 31vw, 124px); transform: rotate(-3deg); box-shadow: 0 0 0 2px var(--color-plum-950), 0 6px 0 rgba(0, 0, 0, 0.35); }
+.ff-dusk__plant { width: clamp(88px, 27vw, 112px); margin-left: -4px; }
+.ff-dusk__tag { position: absolute; left: 16px; top: 10px; z-index: 5; max-width: calc(100% - 32px); padding: 5px 8px; background: var(--d2-ivory); color: var(--d2-ink); font: 600 12px/1.2 var(--font-sans, system-ui); letter-spacing: 0.06em; text-transform: uppercase; }
+@media (max-width: 340px) { .ff-dusk { --u: 3.4px; } }
+@media (max-height: 600px) { .ff-dusk { height: calc(var(--u) * 70); } .ff-dusk__card { width: 84px; } .ff-dusk__plant { width: 76px; } .ff-dusk__tag { top: auto; bottom: 6px; } }

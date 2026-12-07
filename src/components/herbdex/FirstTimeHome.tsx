@@ -6,13 +6,10 @@ import type { ReactNode } from 'react';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { useAuth } from '@/state/AuthProvider';
 import { COLLECT_REQUIREMENTS, firstQuestActions } from '@/lib/first-quest-copy';
-import { getAchievement } from '@/lib/achievements';
-import { FIELD_FRAMES } from '@/lib/field-frames';
 import { getPrintedCard } from '@/lib/deck';
 import { assetPath } from '@/lib/asset-path';
 import { PlantSprite } from '../PlantSprite';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
-import { ProfileAvatar } from '../profile/ProfileAvatar';
 
 /** The species shown as the example. Presentation only: a find may be any plant. */
 const EXAMPLE = 'taraxacum-officinale';
@@ -30,63 +27,54 @@ export function FirstTimeHome({ deck }: { deck?: ReactNode }) {
   const { user, configured } = useAuth();
   const actions = firstQuestActions({ signedIn: !!user, accountsConfigured: configured });
   const herb = getPrintedCard(EXAMPLE);
-  const badge = getAchievement('first-find');
-  const amberRing = FIELD_FRAMES.find((f) => f.id === 'amber-ring');
 
   return (
-    <section aria-labelledby="first-home-heading" data-first-time-home="true" className="mx-auto max-w-md pt-10 text-left sm:pt-14">
-      <div className="ff-ground--stage ff-rise overflow-hidden px-4 pt-5 pb-4">
-        <p className="ff-eyebrow">Welcome to Plantdex</p>
-        <h1 id="first-home-heading" className="ff-title mt-1">
-          Find your first plant
-        </h1>
-        <p className="ff-body mt-2 text-violet-100">
-          Photograph a plant growing near you. If it matches a card, the card is yours and the plant
-          starts growing in your Garden.
-        </p>
-
+    <section aria-labelledby="first-home-heading" data-first-time-home="true" className="mx-auto max-w-md pt-6 text-left sm:pt-10">
+      <div className="ff-rise overflow-hidden">
         {herb && (
-          <div className="mt-4 flex items-end gap-3" data-first-home-reward="true">
-            <div className="ff-plinth w-[50%] shrink-0">
-              <PlantSprite herbId={herb.id} stage="flowering" fit alt="" className="w-full" />
-            </div>
-            <figure className="m-0 min-w-0 flex-1 pb-1">
+          <div className="ff-dusk" data-first-home-reward="true">
+            <span className="ff-dusk__tag">Example: what you could find</span>
+            {(['sky', 'hills', 'treeline', 'meadow'] as const).map((layer) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={layer} className={`ff-dusk__${layer}`} src={assetPath(`/env/dusk-${layer}.png`)} alt="" aria-hidden="true" />
+            ))}
+            <div className="ff-dusk__shade" aria-hidden="true" />
+            <div className="ff-dusk__stand">
               <Image
                 src={assetPath(herb.thumb)}
                 alt={`The ${herb.commonName} card, shown as an example`}
                 width={400}
                 height={560}
-                className="card-frame mx-auto block h-auto w-[84%] overflow-hidden rounded-xl shadow-card"
+                className="card-frame ff-dusk__card h-auto overflow-hidden"
               />
-              <figcaption className="ff-meta mt-2 text-center">Example: the {herb.commonName} card</figcaption>
-            </figure>
+              <div className="ff-dusk__plant">
+                <PlantSprite herbId={herb.id} stage="flowering" fit alt="" className="w-full" />
+              </div>
+            </div>
           </div>
         )}
 
-        {badge && amberRing && (
-          <ul className="mt-4 flex items-center gap-4" aria-label="Your first find also earns">
-            <li className="ff-label flex items-center gap-2 text-gold-300">
-              <PlantdexIcon name="sprout" className="text-2xl text-gold-400" />
-              {badge.name} badge
-            </li>
-            <li className="ff-label flex items-center gap-2 text-gold-300">
-              <ProfileAvatar herbId={EXAMPLE} frame={amberRing} size="xs" />
-              {amberRing.name} frame
-            </li>
-          </ul>
-        )}
-
-        <Link href={actions.primary.href} className="ff-btn ff-btn--primary ff-btn--block mt-5">
-          {actions.primary.label}
-        </Link>
-        {actions.secondary && (
-          <p className="mt-1 text-center">
-            <Link href={actions.secondary.href} className="ff-btn ff-btn--tertiary">
-              {actions.secondary.label}
-            </Link>
+        <div className="px-4 pt-4 pb-4">
+          <h1 id="first-home-heading" className="ff-title text-center">
+            Find a plant. Collect its card.
+          </h1>
+          <p className="ff-body mt-2 flex items-start gap-2 text-violet-100">
+            <PlantdexIcon name="learn" className="mt-0.5 shrink-0 text-xl text-violet-300" />
+            <span>Each card teaches a plant&apos;s traditional medicinal uses.</span>
           </p>
-        )}
-        {actions.note && <p className="ff-meta mt-1 text-center">{actions.note}</p>}
+
+          <Link href={actions.primary.href} className="ff-btn ff-btn--primary ff-btn--block mt-5">
+            <PlantdexIcon name="scan" className="text-xl" />
+            {actions.primary.href === '/scan' ? 'Scan a plant' : actions.primary.label}
+          </Link>
+          {actions.secondary && (
+            <p className="mt-1 text-center">
+              <Link href={actions.secondary.href} className="ff-btn ff-btn--tertiary">
+                {actions.secondary.label}
+              </Link>
+            </p>
+          )}
+          {actions.note && <p className="ff-meta mt-1 text-center">{actions.note}</p>}
 
         <details className="ff-paper mt-3 px-3 py-1" data-first-home-details="true">
           <summary className="ff-label flex min-h-11 cursor-pointer items-center">What counts as a find?</summary>
@@ -100,6 +88,7 @@ export function FirstTimeHome({ deck }: { deck?: ReactNode }) {
             <p className="ff-body mt-2">A photo from your library can identify a plant but never collects it.</p>
           </div>
         </details>
+        </div>
       </div>
 
       <p className="mt-4 text-center">

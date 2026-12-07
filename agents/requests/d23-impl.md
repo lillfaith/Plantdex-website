@@ -12,3 +12,7 @@ src/lib/field-cards.test.ts | home | marker pin follows moved stage mark (assert
 src/components/profile/ProfileView.tsx | home | Field Pass replaces hero | owner-approved D2.3 implementation 2026-12-07
 src/components/profile/FieldPass.tsx | home | ivory Field Pass | owner-approved D2.3 implementation 2026-12-07
 src/lib/field-board-access.test.ts | home | edit-entry assertion follows Customize pass | owner-approved D2.3 implementation 2026-12-07
+public/env/dusk-sky.png | home | D2.3 first-time hero scenery (approved d2 environment layers) | owner-approved D2.3 implementation 2026-12-07
+public/env/dusk-hills.png | home | same | owner-approved D2.3 implementation 2026-12-07
+public/env/dusk-treeline.png | home | same | owner-approved D2.3 implementation 2026-12-07
+public/env/dusk-meadow.png | home | same | owner-approved D2.3 implementation 2026-12-07
