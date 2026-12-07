@@ -9,11 +9,12 @@ import {
   markWelcomeSeen,
   shouldShowWelcome,
   useWelcomeSeen,
+  welcomeLanding,
   welcomeSeen,
 } from '@/lib/first-run';
 import { TOUR_EVENT } from '@/lib/welcome-tour';
 import { startWalkthrough, useWalkthroughDone } from '@/lib/walkthrough';
-import { SCENES } from './WelcomeScenes';
+import { FirstWelcome, SCENES } from './WelcomeScenes';
 
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
@@ -104,6 +105,17 @@ export function WelcomeIntro() {
     if (!open && node.open) node.close();
   }, [open]);
 
+  /*
+   * THE FIRST-FRAME COVER COMES OFF HERE, AFTER THE DECISION AND NEVER BEFORE IT. The head script
+   * sets `data-welcome="pending"` so the page is violet dusk, not white or Home, until this runs;
+   * the dialog has been opened (or deliberately not) by the effect above in the same commit.
+   * The CSS animation is the safety net if hydration never gets here.
+   */
+  useEffect(() => {
+    if (!ready) return;
+    document.documentElement.setAttribute('data-welcome', 'seen');
+  }, [ready, open]);
+
   // Land on the new scene's heading so a screen reader announces it. Not on first paint:
   // there focus belongs on the primary button.
   useEffect(() => {
@@ -111,8 +123,9 @@ export function WelcomeIntro() {
     frame.current?.querySelector<HTMLElement>('#welcome-title')?.focus();
   }, [index]);
 
-  function dismiss() {
-    markWelcomeSeen(scope);
+  function dismiss(exit: 'skip' | 'escape' | 'find' | 'explore' = 'skip') {
+    // Every exit writes the flag; only the two explicit actions navigate (their own links).
+    if (welcomeLanding(exit).markSeen) markWelcomeSeen(scope);
     setRequested(false);
     frame.current?.close();
   }
@@ -121,13 +134,15 @@ export function WelcomeIntro() {
   const Scene = SCENES[index]?.Component ?? SCENES[0]!.Component;
 
   return (
+    <>
+    <div aria-hidden="true" className="welcome-cover" />
     <dialog
       ref={frame}
       aria-labelledby="welcome-title"
       /* `onCancel` covers Escape, so every route out writes the flag. */
       onCancel={(event) => {
         event.preventDefault();
-        dismiss();
+        dismiss('escape');
       }}
       className="welcome-sheet"
     >
@@ -135,6 +150,7 @@ export function WelcomeIntro() {
       <span aria-hidden="true" className="welcome-frame" />
 
       <header className="relative flex items-center justify-between px-5 pt-5">
+        {requested ? (
         <ol
           aria-label={`Step ${index + 1} of ${SCENES.length}`}
           className="flex items-center gap-1.5 pl-2"
@@ -149,9 +165,12 @@ export function WelcomeIntro() {
             />
           ))}
         </ol>
+        ) : (
+          <span />
+        )}
         <button
           type="button"
-          onClick={dismiss}
+          onClick={() => dismiss('skip')}
           className="tap-44 inline-flex items-center justify-center rounded px-3 text-xs font-bold tracking-[0.1em] text-violet-100 uppercase transition-colors hover:text-white focus-visible:text-white"
         >
           Skip
@@ -161,21 +180,25 @@ export function WelcomeIntro() {
 
       <div className="welcome-scene relative mx-auto w-full max-w-md px-5 text-center">
         <div key={index} className="welcome-scene-in">
+          {!requested ? (
+            <FirstWelcome onLeave={() => dismiss('find')} />
+          ) : (
           <Scene
             returning={discoveredCount > 0}
-            onLeave={dismiss}
+            onLeave={() => dismiss('find')}
             onNext={() => setIndex((one) => Math.min(SCENES.length - 1, one + 1))}
             // Close the intro first (which also records that it was seen), then hand over.
             onTour={() => {
-              dismiss();
+              dismiss('skip');
               startWalkthrough();
             }}
             tourDone={tourDone}
           />
+          )}
         </div>
       </div>
 
-      {!last && index > 0 && (
+      {requested && !last && index > 0 && (
         <footer className="relative mx-auto flex w-full max-w-md items-center gap-3 px-6 pb-6">
           <button
             type="button"
@@ -195,5 +218,6 @@ export function WelcomeIntro() {
         </footer>
       )}
     </dialog>
+    </>
   );
 }

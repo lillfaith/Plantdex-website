@@ -14,6 +14,7 @@ import { spriteFor } from '@/lib/plant-sprites';
 import type { GardenStage } from '@/lib/garden';
 import { getAchievement } from '@/lib/achievements';
 import { FIELD_FRAMES } from '@/lib/field-frames';
+import { WELCOME_ACTIONS } from '@/lib/first-run';
 
 /**
  * The tour's scenes, in order. Five scenes, each drawn to fit a small phone. The shell only knows this list.
@@ -93,7 +94,7 @@ const GREETING_ROW = (() => {
   return { items, shift: (padRight - padLeft) / 2 };
 })();
 
-function Welcome({ onNext }: SceneProps) {
+function Welcome({ onNext, hideStart = false }: SceneProps & { hideStart?: boolean }) {
   return (
     <>
       <p className="text-[0.72rem] font-bold tracking-[0.28em] text-gold-300 uppercase">
@@ -126,14 +127,16 @@ function Welcome({ onNext }: SceneProps) {
         unlock your environment&rsquo;s secrets.
       </p>
       {/* Focus lands here on open, not on Skip: Skip is the least useful first stop. */}
-      <button
-        autoFocus
-        type="button"
-        onClick={onNext}
-        className="arcade-key mx-auto mt-5 inline-flex min-h-12 items-center justify-center rounded-full welcome-key px-8 text-sm font-bold tracking-wide uppercase transition-colors"
-      >
-        Start collecting
-      </button>
+      {!hideStart && (
+        <button
+          autoFocus
+          type="button"
+          onClick={onNext}
+          className="arcade-key mx-auto mt-5 inline-flex min-h-12 items-center justify-center rounded-full welcome-key px-8 text-sm font-bold tracking-wide uppercase transition-colors"
+        >
+          Start collecting
+        </button>
+      )}
     </>
   );
 }
@@ -473,6 +476,35 @@ function Explore({ returning, onLeave, onTour, tourDone }: SceneProps) {
         className="tap-44 inline-flex items-center justify-center text-sm font-bold text-violet-200 underline-offset-2 hover:text-violet-100 hover:underline"
       >
         Or look around the deck first
+      </Link>
+    </>
+  );
+}
+
+/**
+ * THE ONE MANDATORY SCREEN. Two actions, both leaving the welcome for good; Skip lives in the
+ * shell. Everything else the tour used to say is shown at first use of each page, or on request
+ * through `SCENES` (the replayable tour). It promises no XP: a first find earns a badge and a
+ * profile frame, and the plant's own card pays whatever the ledger says.
+ */
+export function FirstWelcome({ onLeave }: Pick<SceneProps, 'onLeave'>) {
+  return (
+    <>
+      <Welcome returning={false} onLeave={onLeave} onNext={onLeave} onTour={onLeave} tourDone hideStart />
+      <Link
+        href={WELCOME_ACTIONS.find}
+        onClick={onLeave}
+        autoFocus
+        className="arcade-key mx-auto mt-5 inline-flex min-h-12 w-full max-w-xs items-center justify-center rounded-full welcome-key px-8 text-sm font-bold tracking-wide uppercase transition-colors"
+      >
+        Find my first plant
+      </Link>
+      <Link
+        href={WELCOME_ACTIONS.explore}
+        onClick={onLeave}
+        className="tap-44 mt-1 inline-flex items-center justify-center text-sm font-bold text-gold-300 underline-offset-2 hover:text-gold-200 hover:underline"
+      >
+        Explore the deck
       </Link>
     </>
   );
