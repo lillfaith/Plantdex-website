@@ -1,29 +1,34 @@
 from d2lib import *
 from PIL import Image
 TOPC='#%02x%02x%02x'%Image.open(os.path.join(D2,'assets/e-garden-base.png')).convert('RGB').getpixel((2,0))
-SLOT0=dict(foot=(29,125),bed=(4,106),size=(50,35))
-def garden(w,h,dandelion):
-    top=96 if w==390 else -70
+SLOT0=dict(foot=(29,125),bed=(4,106),size=(50,35)); SLOT1=dict(bed=(82,102),size=(50,35))
+CAPT={'empty':None,'sprout':('Dandelion','Found','1','Learn Dandelion','Read its card and answer a short check to grow it.','taraxacum-officinale-sprout'),
+      'learned':('Dandelion','Learned','2','Master Dandelion','Open its card to see what mastery needs. Mastered plants flower.','taraxacum-officinale-growing')}
+def garden(w,h,k):
+    small=w==320; top=96 if not small else -70; c=CAPT[k]
     b='<div class="d2-abs" style="left:0;right:0;top:0;height:%dpx;background:%s"></div>'%(top+4,TOPC)
     b+='<img class="d2-px d2-abs" src="%se-garden-base.png" style="left:50%%;margin-left:-195px;top:%dpx;width:390px" alt="">'%(A,top)
-    fx=SLOT0['foot'][0]*3-195+w//2; fy=SLOT0['foot'][1]*3+top
-    bx=SLOT0['bed'][0]*3-195+w//2; by=SLOT0['bed'][1]*3+top
-    if dandelion:
-        b+='<img class="d2-px d2-abs" src="%staraxacum-officinale-growing.png" style="left:%dpx;top:%dpx;width:138px" alt="Dandelion, learned">'%(SPR,fx-69,fy-96+12)
+    ox=w//2-195
+    fx=SLOT0['foot'][0]*3+ox; fy=SLOT0['foot'][1]*3+top; bx=SLOT0['bed'][0]*3+ox; by=SLOT0['bed'][1]*3+top
+    # future hook (not built): one quiet planting mark on the next bed, 5px plus, plum-on-soil
+    hx=(SLOT1['bed'][0]+25)*3+ox; hy=(SLOT1['bed'][1]+17)*3+top
+    b+='<div class="d2-abs" style="left:%dpx;top:%dpx;width:15px;height:3px;background:#8a6a42"></div><div class="d2-abs" style="left:%dpx;top:%dpx;width:3px;height:15px;background:#8a6a42"></div>'%(hx-6,hy,hx,hy-6)
+    if c:
+        b+=shadow(fx,fy,66)+spr_px(c[5],fx,fy)
+        b+='<div class="d2-abs d2-sel" style="left:%dpx;top:%dpx;width:%dpx;height:%dpx"></div>'%(bx,by,150,105)
     else:
-        b+='<div class="d2-abs" style="left:%dpx;top:%dpx;width:%dpx;height:%dpx;border:3px dashed #ffd54a"></div>'%(bx-3,by-3,50*3+6,35*3+6)
-        b+='<div class="d2-abs" style="left:%dpx;top:%dpx;width:18px;height:18px;background:#ffd54a;clip-path:polygon(50%% 0,100%% 50%%,50%% 100%%,0 50%%)"></div>'%(fx-9,by-30)
-    b+='<div class="d2-abs" style="left:0;right:0;top:0;height:170px;background:linear-gradient(rgba(23,13,43,.75),rgba(23,13,43,0))"></div>'
+        b+='<div class="d2-abs" style="left:%dpx;top:%dpx;width:150px;height:105px;border:3px dashed #ffd54a"></div>'%(bx,by)
     b+=header('Garden')
-    b+='<div class="d2-abs" style="left:16px;right:16px;top:64px"><h1 class="d2-title" style="color:#fbf4ff">Your Garden</h1><p class="d2-body" style="margin-top:4px;max-width:320px">%s</p></div>'%('Dandelion grows here. It reached this stage when you learned its card.' if dandelion else 'Each plant you find grows here as you learn it.')
-    if not dandelion and w==390:
-        b+='<div class="d2-abs d2-notch" style="left:16px;right:16px;top:%dpx;background:rgba(23,13,43,.92);padding:10px 14px"><div class="d2-label d2-gold">Your first plot</div><div class="d2-cap">Sprout when found, growing when learned, flowering when mastered.</div></div>'%(by+35*3+14 if w==390 else by+35*3+10)
-    b+='<div class="d2-actions">'+('<div class="d2-label" style="align-self:flex-start">Dandelion <span style="font-weight:500">%s Learned. Master it to see it flower.</span></div>'%stage_diamonds(2) if dandelion else '')+'<a class="d2-btn d2-btn--primary d2-notch">Find a plant</a></div>'+nav('garden')
-    return b
+    b+='<div class="d2-abs d2-plate d2-plate--scrim" style="left:16px;right:16px;top:62px"><h1 class="d2-section" style="color:#fbf4ff">Your Garden</h1><p class="d2-cap" style="margin-top:2px">%s</p></div>'%('Plants you find grow here as you learn and master them.' if not small else 'Found plants grow here.')
+    if c:
+        bar='<div class="d2-actions"><div style="align-self:stretch;display:flex;justify-content:space-between;align-items:center"><span class="d2-label">%s <span class="d2-stage">%s</span> %s</span></div>%s<a class="d2-btn d2-btn--primary d2-notch">%s</a></div>'%(c[0],''.join('<i class="f"></i>' if i<int(c[2]) else '<i></i>' for i in range(3)),c[1],'' if small else '<p class="d2-cap" style="align-self:flex-start">%s</p>'%c[4],c[3])
+    else:
+        bar='<div class="d2-actions">%s<a class="d2-btn d2-btn--primary d2-notch">Find a plant</a></div>'%('' if small else '<p class="d2-cap" style="align-self:flex-start">Your first plant will grow in the outlined bed.</p>')
+    return b+bar+nav('garden')
 def build():
     out=[]
-    for dand,nm in ((0,'garden-empty'),(1,'garden-dandelion')):
+    for k in CAPT:
         for w,h,suf in ((390,844,''),(320,568,'-320')):
-            n=nm+suf; write(n,page(garden(w,h,dand),title=n,safe=34 if w==390 else 0)); out.append((n,w,h,False))
+            n='garden-%s%s'%(k,suf); write(n,page(garden(w,h,k),title=n,safe=34 if w==390 else 0)); out.append((n,w,h,False))
     return out
 if __name__=='__main__': render(build())

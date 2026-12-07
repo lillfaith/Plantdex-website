@@ -9,8 +9,8 @@ def band(w,top,h,sprite='taraxacum-officinale',card=False,cw=114):
     ox=(w-390)//2
     s=L(EH+'hero-background-layers-flat@3x.png',ox,0,390)+L(EH+'card-shelf-prop@3x.png',ox+18,322,222)
     # flat shadow (one plum shape, down-right), then sprite standing on the ground at the right of the bench
-    s+='<div class="d2-abs" style="left:%dpx;top:%dpx;width:92px;height:12px;background:rgba(42,26,69,.47)"></div>'%(ox+270,350)
-    if sprite: s+=L(SPR+sprite+'.png',ox+243,262,138)
+    s+=shadow(ox+312,358,84)
+    if sprite: s+=spr_px(sprite,ox+312,358)
     if card: s+='<img class="d2-abs" src="%s" style="left:%dpx;top:%dpx;width:%dpx;box-shadow:4px 5px 0 rgba(42,26,69,.47)" alt="Dandelion card">'%(CARD,ox+130-cw//2,322-int(cw*1.62),cw)
     s+=L(EH+'hero-foreground-overlay@3x.png',ox,372,390)
     return '<div class="d2-abs" style="left:0;right:0;top:%dpx;height:%dpx;overflow:hidden"><div class="d2-abs" style="left:0;right:0;top:%dpx;height:396px">%s</div></div>'%(0,h,-top,s)
