@@ -1,7 +1,7 @@
 # D2.3 final refinement (design mockups only)
 
 Branch `design/d2-3-final`, built on D2.2 final. No app code, no deploy, production untouched. Mockups do not prove the app works.
-Rebuild: `python3 tools/build_insignia.py`, `python3 tools/build_home23.py`. Spec: `d23-system.md` + `d23-system.css`.
+Contact sheets: `png/contact-sheet-390.png`, `png/contact-sheet-320.png` (Home A/B/D/F, reveal, profile, learning, collection stages). Rebuild: `python3 tools/build_insignia.py`, `python3 tools/build_home23.py`. Spec: `d23-system.md` + `d23-system.css`.
 
 ## What changed and why
 | Item | Change | Why |
@@ -13,7 +13,7 @@ Rebuild: `python3 tools/build_insignia.py`, `python3 tools/build_home23.py`. Spe
 | Home D ready to master | Future Flowering state is no longer faded out: dashed gold outline, gold caption; requirement reads "confirm the sighting" | Contrast of the next state |
 | Home F collector | Signature card + companion on scenery, 5 individual insignia with names, two locked "closest next" insignia with real conditions, one compact progress line | Showcase rather than dashboard; fewer counters |
 | Reveal | "if first" removed; the first-find state lists First Find outright; 390 + 320 re-rendered | No conditional text on the simulated surface |
-Previews: `png/home-{1-new,2-first-find,4-mastery,6-collector}-{390x844,320x568}.png` (DPR 2), `png/reveal-390x844.png`, `png/reveal-320-320x568.png`. Home C and E are unchanged from D2.2 (`../d2-2/home/png`). Sample player values (names, XP, levels) are mockup values; rules, card art, traits and achievement text are real.
+Education screens (merged from `design/d2-3-edu`, built by the other lane): `edu/README.md`, `edu/plant-data-inventory.md`, `edu/png/` (profiles across densities and stages, learning, collection stages). Previews: `png/home-{1-new,2-first-find,4-mastery,6-collector}-{390x844,320x568}.png` (DPR 2), `png/reveal-390x844.png`, `png/reveal-320-320x568.png`. Home C and E are unchanged from D2.2 (`../d2-2/home/png`). Sample player values (names, XP, levels) are mockup values; rules, card art, traits and achievement text are real.
 
 ## Classification
 - **A complete/keep:** Home C, E; Garden, Explore, Scan layouts from D2.2; reveal sequence and timings (locked).
@@ -30,6 +30,7 @@ Previews: `png/home-{1-new,2-first-find,4-mastery,6-collector}-{390x844,320x568}
 | Home D ready to master | M | M |
 | Home F collector | M | M |
 | Reveal first-find final | M | M |
+| Edu: profile (rich, sparse, warnings, undiscovered, mastered), learning, collection stages | M | M (representative; see `edu/README.md`) |
 | Insignia (16 x earned/locked) | sheet | n/a |
 | Returning-with-nothing, signed-out, error variants of Home | U | U |
 | 200% text, desktop/tablet, 375/430 | U | U |
