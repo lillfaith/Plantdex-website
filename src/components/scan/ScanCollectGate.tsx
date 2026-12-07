@@ -1,0 +1,27 @@
+import Link from 'next/link';
+import { collectGate } from '@/lib/scan-first-find';
+
+/**
+ * The collect area for a player who may not collect yet. Signed out: a REAL sign-in link that
+ * returns to /scan, an "Identify only" statement, and "Browse cards" which needs no account.
+ * Renders nothing when signed in. It records nothing and replays no earlier result.
+ */
+export function ScanCollectGate({ signedIn, target }: { signedIn: boolean; target?: string | null }) {
+  const gate = collectGate({ signedIn, target });
+  if (!gate.signInHref) return null;
+  return (
+    <section aria-label="Collecting" data-scan-collect-gate="signed-out" className="panel space-y-2 p-4 text-center">
+      <Link
+        href={gate.signInHref}
+        className="inline-flex min-h-11 items-center justify-center rounded-full border border-gold-500 bg-gold-500/15 px-5 text-sm font-bold text-gold-300 hover:bg-gold-500/25"
+      >
+        {gate.primary}
+      </Link>
+      <p className="text-sm font-semibold text-violet-100">Identify only</p>
+      <p className="text-xs text-violet-300">Library photos can identify a plant but cannot collect a card.</p>
+      <Link href={gate.browseHref} className="inline-block text-sm font-semibold text-gold-400 underline underline-offset-2">
+        {gate.browseLabel}
+      </Link>
+    </section>
+  );
+}
