@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { hasImportBeenOffered, hasLocalProgressToImport } from '@/lib/import-local-progress';
-import { returnToFrom } from '@/lib/return-to';
+import { useReturnTo } from '@/components/auth/useReturnTo';
 import { useAuth } from '@/state/AuthProvider';
 import { ForgotPasswordForm, SignInForm, SignUpForm } from '@/components/auth/AuthForms';
 import { ImportLocalProgressDialog } from '@/components/auth/ImportLocalProgressDialog';
@@ -17,10 +17,7 @@ export default function AccountPage() {
   // Read once from the URL, validated, and held in component state only: never stored, so
   // it cannot leak to the next account on a shared device. Read in an effect (not
   // useSearchParams) because this page is a static export.
-  const [returnTo, setReturnTo] = useState<string | null>(null);
-  useEffect(() => {
-    setReturnTo(returnToFrom(window.location.search));
-  }, []);
+  const returnTo = useReturnTo();
   // Navigation only. Arriving here signed in sends the player on; it records nothing and
   // credits nothing, so a scan made while signed out is never retro-credited by this hop.
   // It waits for the one-time local-progress offer first: that dialog lives on THIS page, and

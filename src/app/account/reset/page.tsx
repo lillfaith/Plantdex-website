@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import { returnToFrom } from '@/lib/return-to';
+import { useState } from 'react';
+import { useReturnTo } from '@/components/auth/useReturnTo';
 import { useAuth } from '@/state/AuthProvider';
 import { NewPasswordForm } from '@/components/auth/AuthForms';
 import { SafetyNotice } from '@/components/SafetyNotice';
@@ -22,10 +22,7 @@ import { SafetyNotice } from '@/components/SafetyNotice';
 export default function ResetPasswordPage() {
   const { ready, configured, user, recovering } = useAuth();
   const [done, setDone] = useState(false);
-  const [returnTo, setReturnTo] = useState<string | null>(null);
-  useEffect(() => {
-    setReturnTo(returnToFrom(window.location.search));
-  }, []);
+  const returnTo = useReturnTo();
 
   return (
     <main id="main" className="mx-auto max-w-md px-4 py-8">
