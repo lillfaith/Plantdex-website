@@ -3210,6 +3210,10 @@ body:has(#profile) main .font-botanical { font-size: max(1em, 0.9rem); }
 
 /* Mastery: the three stages are ONE connected progression (a bevelled rail with a solid pixel path between the stages), centred and
    capped in width, instead of three islands spread across a full-width panel. */
+/*
+ * WHAT'S NEXT, EXPLORER? (ui/whats-next)
+ * Flat fills, hard pixel bevel, two one-shot stepped motions, all named in the reduced-motion block that ends this section.
+ */
 @keyframes wn-tile-in {
   from {
     transform: translateY(8px);
@@ -3398,6 +3402,10 @@ body:has(#profile) main .font-botanical { font-size: max(1em, 0.9rem); }
  * real capture event; `.shutter-brackets` fills its nearest positioned ancestor; add
  * `.scout-waiting` to `ScanScout`'s className ONLY while identification is in flight.
  * ─────────────────────────────────────────────────────────────────────────────
+ */
+/*
+ * EARNED MOMENTS AND CAMERA FEEDBACK (ui/earned-moments-ui)
+ * Every animation runs once and rests, uses steps(), animates opacity and transform only, and is named in the reduced-motion block at the end.
  */
 @keyframes earned-rise {
   from {
