@@ -60,7 +60,7 @@ export function ExploreAtlas({ bands, recordedTotal, deckSize }: { bands: AtlasB
                 <span className="d2-band__count">
                   <b>{band.recordedIds.length} of {band.total}</b> {band.label} cards are recorded in Georgia
                 </span>
-                <span className="d2-band__blurb">
+                <span className="d2-band__note">
                   {band.blurb}
                   {ready && (
                     <span className="d2-band__mine"> You have collected {mine(band.recordedIds)} of them</span>

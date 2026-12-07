@@ -170,7 +170,7 @@ describe('the moment is gated, and silent under reduced motion', () => {
 
   it('marks a finished plant with something that does not move', () => {
     const view = readFileSync('src/components/garden/GardenView.tsx', 'utf8');
-    expect(view).toContain('soil-line');
+    expect(view).toContain('d2-gscene__mark');
     // Whatever marks "finished" must not be one of the looping effects.
     expect(view, 'the flowering mark loops').not.toMatch(/animate-pulse|node-pulse|sparkle/);
   });

@@ -4619,7 +4619,7 @@ body:has(.earned-card) .refusal-host {
 .d2-band__txt { display: block; padding: 8px var(--d2-gutter) 0; }
 .d2-band__count { display: block; font: 500 15px/1.35 var(--d2-sans); color: var(--d2-lav-100); }
 .d2-band__count b { color: var(--d2-ivory); font-weight: 700; }
-.d2-band__blurb { display: block; margin-top: 3px; font: 400 14px/1.35 var(--d2-sans); color: var(--d2-lav-200); }
+.d2-band__note { display: block; margin-top: 3px; font: 400 14px/1.35 var(--d2-sans); color: var(--d2-lav-200); }
 .d2-band__mine { color: var(--d2-gold-300); font-weight: 500; }
 .d2-band:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
 

@@ -7,7 +7,7 @@ import { HABITATS, HABITAT_BLURB, HABITAT_LABEL, herbIdsInHabitat } from '@/lib/
 import { GEORGIA } from '@/lib/region-species';
 import { isFindable } from '@/lib/quest-board';
 import { PRINTED_DECK_SIZE } from '@/lib/deck';
-import { ExploreAtlas, type AtlasBand } from '@/components/explore/ExploreAtlas';
+import { ExploreAtlas, type AtlasBand } from '@/components/learn/ExploreAtlas';
 
 /** Real counts: printed cards of each habitat class that are recorded in Georgia (confirmed or likely). */
 const RECORDED = new Set(GEORGIA.filter((entry) => isFindable(entry)).map((entry) => entry.herbId));

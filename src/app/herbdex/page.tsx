@@ -42,6 +42,12 @@ export default function HerbdexPage() {
           signed-out player has enough collection to be worth protecting. */}
       <LocalProgressNotice />
       <h1 className="sr-only">My Collection</h1>
+      <p className="d2-cap mt-1">
+        Spotted something growing?{' '}
+        <Link href="/scan" className="font-bold text-violet-50 underline underline-offset-4">
+          Identify a plant
+        </Link>
+      </p>
       <div className="mt-2">
         <HerbGrid herbs={herbs} fieldCards={fieldCards} />
       </div>
@@ -52,15 +58,6 @@ export default function HerbdexPage() {
           (`launch-loop.test.ts`). Text, not rectangles: the primary nav carries Scan too. */}
       <nav aria-label="More ways to explore" className="d2-body mt-6 space-y-1 text-center text-violet-100">
         <p>
-          Spotted something growing?{' '}
-          <Link
-            href="/scan"
-            className="tap-44 inline-flex items-center font-bold text-violet-50 underline decoration-2 underline-offset-4"
-          >
-            Identify a plant
-          </Link>
-        </p>
-        <p className="-mt-1">
           Found a plant with no card?{' '}
           <Link
             href="/seed-shelf"

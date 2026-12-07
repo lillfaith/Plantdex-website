@@ -149,12 +149,11 @@ export function GardenView() {
             const herb = getPrintedCard(herbId);
             if (!herb) return null;
             const bed = BEDS[FILL_ORDER[i]!]!;
-            const boss = bossForms.has(herbId);
-            const drawStage = boss ? 'boss' : stage;
+            const drawStage = bossForms.has(herbId) ? 'boss' : stage;
             const sprite = spriteFor(herbId, hasStageArt(herbId, drawStage) ? drawStage : 'flowering');
             if (!sprite) return null;
             const selected = herbId === selectedId;
-            const word = boss ? 'Boss Form' : MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[stage]];
+            const word = bossForms.has(herbId) ? 'Boss Form' : MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[stage]];
             return (
               <button
                 key={herbId}
@@ -175,6 +174,8 @@ export function GardenView() {
                   ['--cb' as string]: sprite.content?.bottom ?? 1,
                 }}
               >
+                {bossForms.has(herbId) && <span aria-hidden="true" className="boss-pedestal" />}
+                {bossForms.has(herbId) && <span aria-hidden="true" className="boss-frame" />}
                 <GrowthSprite herb={herb} stage={drawStage} advanced={justAdvanced.includes(herbId)} />
                 {selected && <span aria-hidden="true" className="d2-gscene__mark" />}
               </button>

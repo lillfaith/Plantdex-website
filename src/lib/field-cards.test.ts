@@ -667,7 +667,7 @@ describe('the Field Card band in the Herbdex grid', () => {
   it('keeps the stage marker and rarity badge for a FOUND card only', () => {
     // Earning grants reading. The stage marker is a record of a real find and must not
     // appear on a card nobody has been outdoors for.
-    const marker = tile.indexOf('{discovered && (\n              <span className={stage === ');
+    const marker = tile.indexOf('{discovered ? (\n            <p className="d2-card__stage"');
     expect(marker, 'the mastery marker is no longer gated on discovery').toBeGreaterThan(-1);
   });
 
@@ -675,7 +675,7 @@ describe('the Field Card band in the Herbdex grid', () => {
     // "Not discovered" is right for a printed card and wrong here: going outdoors does
     // nothing for a Field Card until the threshold is crossed.
     expect(tile).toContain("XP to unlock");
-    expect(tile).toContain("locked ? `${locked.xp.toLocaleString()} XP to unlock` : 'Not discovered'");
+    expect(tile).toContain("locked ? `Earned with XP \\u00b7 ${locked.xp.toLocaleString()} XP`");
   });
 
   it('orders them by the number printed on the artwork, so they land after #45', () => {
