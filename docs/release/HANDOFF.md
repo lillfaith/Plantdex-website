@@ -46,3 +46,12 @@ Open minor: refusal notice and earned-moment card share the same fixed position 
 
 ## Next (this cycle)
 1 finish `coord/daily-offers`; 2 build `preview/security` = integration + all security branches + earned moments, resolve conflicts, full `npm run verify`; 3 first-player "WHAT'S NEXT" component (UI lane, separate branch, after security integration is stable); 4 iPhone rehearsal ZIP from the combined preview.
+
+## Launch track B (branch `coord/launch-b`, base `preview/security` @ 30169735 + `coord/security-fix-plan` docs)
+Nothing applied to any remote DB, nothing deployed, no enforcement change.
+- Merge order check: `coord/daily-offers` (24c50972), `agent/discoveries/board-podium`, `ui/whats-next` were already ancestors of `preview/security`; nothing missing. Daily-offers provider wiring (scope, `setServerBoard`) and both shell mounts were already present.
+- Wiring done: `CollectionRefusalNotice` now uses shared `REFUSAL_COPY` / `CollectionRefusal` types (UI-local copies removed); it sits above the earned-moment card when both show (`body:has(.earned-card)` rule). `/start` and import-dialog copy were already in via `coord/security-gaps`.
+- B2 receipt floor: `RECEIPT_MIN_SCORE = 0.15`, migration `0018_receipt_confidence_floor.sql`, edge + client; decision record `docs/release/receipt-confidence-decision.md`. Local PG: `scripts/test_migration_0018.sh`.
+- B4 journal points: migration `0019_leaderboard_journal_zero.sql` (same signature, journal pays 0), `leaderboard.ts` mirror, copy, tests.
+- Needs redeploy of `identify-plant` (synced `_shared` changed) and apply of 0018/0019 to TEST only after owner approval.
+- verify: lint/tsc/check:edge/build green; vitest 2889 passed, 17 skipped; 3 files cannot load only because `jsdom` is not installed in this sandbox.
