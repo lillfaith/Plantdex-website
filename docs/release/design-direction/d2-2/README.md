@@ -11,7 +11,7 @@ progression actions, state coverage, a11y intent); D2.2 is a targeted art-direct
 | Which images are FINAL / SUPERSEDED / REFERENCE | `INDEX.md` |
 | Shared tokens + component definitions | `d22-system.css`, `d22-system.md` |
 | Returning Home (6 states, priority rule) | `home/README.md`, `home/png/` |
-| Collection, Field Pass, Plant Detail, ID results, Journal / Seed Shelf / Field Board | `b/` (agent B) |
+| Collection, Field Pass, Plant Detail, ID results, Journal / Seed Shelf / Field Board | `b/` (agent B; measurements in `b/verify.md`) |
 | Garden, Reveal + storyboard, Explore | `c/` (agent C) |
 | Before / after vs D2 and D2.1 | `compare/png/` |
 | Contact sheets, one per review area | `contact/` |
@@ -111,8 +111,9 @@ Other areas (reviewed from B's and C's renders):
     strip is empty, so screenshots slightly overstate bottom density.
 12. C's Garden at true +33% scale finally makes plants the subject, but the scene art (fence, lamp, path) is still
     denser than the plants in the empty state; the reveal's star field is sparse enough at 390 and slightly busy at 320.
-13. B's branch was delivered as "WIP" and has no README of its own; its decisions above are read from its renders and
-    HTML. If B pushes more after this merge, `INDEX.md` and the sheets need a rebuild (scripts listed above).
+13. B's branch is merged at c16ac2d3 (visual-review fixes, `b/verify.md`, `b/contrast.txt`) but has no README of its
+    own; B's decisions above are read from its renders, HTML and verify.md. Items 8-10 were re-checked after that
+    merge and still apply. If B pushes again, re-merge and rerun the sheet and index scripts listed above.
 
 ## Mockup fixtures vs production data
 - **Production data/assets used as-is**: card art and numbers, common/scientific names, rarity, xp values (100/300/500
