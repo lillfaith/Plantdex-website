@@ -63,7 +63,7 @@ for (const [name, st] of [['nothing', S(0, 0, 0)], ['discovered', S(1, 0, 0)], [
     for (let attempt = 0; attempt < 20 && !done; attempt++) {
       await go(page, `/herbdex/${H}`); await page.locator('#tab-mastery-challenges').click().catch(() => {}); await page.locator('button', { hasText: /Take the card check/i }).first().click().catch(() => {}); await page.waitForTimeout(400);
       for (let q = 0; q < 6; q++) {
-        const opts = page.locator('dialog[open] ul li button'); if (!(await opts.count())) { done = true; break; }
+        const opts = page.locator('dialog[open] .pd-learn__opt'); if (!(await opts.count())) { done = true; break; }
         const labels = await opts.allInnerTexts(); const key = q + ':' + labels.slice().sort().join('|');
         const tried = (known[key] ??= { bad: new Set(), good: null });
         const idx = tried.good !== null ? labels.indexOf(tried.good) : labels.findIndex((l) => !tried.bad.has(l));
@@ -71,12 +71,12 @@ for (const [name, st] of [['nothing', S(0, 0, 0)], ['discovered', S(1, 0, 0)], [
         const fb = await page.evaluate(() => document.querySelector('dialog[open]')?.innerText ?? '');
         if (/Correct!/.test(fb)) { tried.good = labels[idx]; seen = true; if (!shot) { shot = true; await page.screenshot({ path: 'docs/release/d23-impl/shots/real-build-mocked-network_learning-correct_390x844.png' }); } }
         else { tried.bad.add(labels[idx]); break; }
-        const nx = page.locator('dialog[open] button:not([disabled])', { hasText: /next|finish|continue|done|complete/i }).first(); if (!(await nx.count())) { done = true; break; } await nx.click().catch(() => {}); await page.waitForTimeout(400);
+        const nx = page.locator('dialog[open] button:not([disabled])', { hasText: /next|result/i }).first(); if (!(await nx.count())) { done = true; break; } await nx.click().catch(() => {}); await page.waitForTimeout(400);
       }
-      if (/learned/i.test(await page.evaluate(() => document.body.innerText)) && !(await page.locator('dialog[open] ul li button').count())) done = true;
+      if (/learned/i.test(await page.evaluate(() => document.body.innerText)) && !(await page.locator('dialog[open] .pd-learn__opt').count())) done = true;
     }
     r('learning: "Correct!" shown', seen); await page.waitForTimeout(600);
-    const lt = await page.evaluate(() => document.body.innerText); const m = (lt.match(/[A-Za-z ]+ learned!?/i) || ['none'])[0]; r('learning: "<Plant> learned!" copy', /Dandelion learned/i.test(lt), m);
+    const lt = await page.evaluate(() => document.body.innerText); const m = (lt.match(/You know your [A-Za-z ]+ card/i) || ['none'])[0]; r('learning: "<Plant> learned!" copy', /know your Dandelion card/i.test(lt), m);
     await page.screenshot({ path: 'docs/release/d23-impl/shots/real-build-mocked-network_learning-success_390x844.png' }); }
   await c.close(); }
 { const { c, page } = await ctx(S(1, 1, 1)); const r = (id, ok, note = '') => out.live.push({ id, ok, note });
