@@ -52,6 +52,32 @@ function Chip({
   );
 }
 
+function SearchIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="d2-search__icon" shapeRendering="crispEdges" fill="currentColor">
+      <path d="M3 2h5v1h1v5H8v1H3V8H2V3h1zM4 3v1H3v3h1v1h3V7h1V4H7V3zM9 9h1v1h1v1h1v1h1v1h-2v-1h-1v-1H9z" />
+    </svg>
+  );
+}
+function FunnelIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="h-5 w-5 shrink-0" shapeRendering="crispEdges" fill="currentColor">
+      <path d="M1 2h14v2h-1v1h-1v1h-2v1H9v6H7V7H5V6H3V5H2V4H1z" />
+    </svg>
+  );
+}
+/** The glyph shows what a tap WILL give: `cols` squares across. */
+function GridIcon({ cols }: { cols: 2 | 3 }) {
+  const n = cols; const cell = 16 / (n * 2 - 1);
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="h-5 w-5" shapeRendering="crispEdges" fill="currentColor">
+      {Array.from({ length: n * n }, (_, i) => (
+        <rect key={i} x={(i % n) * cell * 2} y={Math.floor(i / n) * cell * 2} width={cell} height={cell} />
+      ))}
+    </svg>
+  );
+}
+
 /**
  * The collection grid and its filters.
  *
@@ -249,7 +275,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
   return (
     <div className="env-collect -mx-1 px-1">
       <nav aria-label="Collection sections" className="d2-label flex gap-5">
-        <span aria-current="page" className="inline-flex min-h-11 items-center border-b-2 border-gold-400 font-bold text-violet-50">
+        <span aria-current="page" className="inline-flex min-h-11 items-center d2-subtab-cur font-bold text-violet-50">
           Cards
         </span>
         <Link href="/seed-shelf" className="inline-flex min-h-11 items-center text-violet-200 underline-offset-4 hover:underline">
@@ -259,45 +285,58 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
           Journal
         </Link>
       </nav>
-      <p className="d2-cap" data-collection-progress="true">
-        {ready
-          ? `${discoveredCount} of ${herbs.length} found \u00b7 ${learnedCount} learned \u00b7 ${masteredCount} mastered`
-          : `${herbs.length} printed cards`}
+      <p className="d2-body mt-1 text-violet-100" data-collection-progress="true">
+        {ready ? (
+          <>
+            <b className="d2-section tabular-nums">{discoveredCount}</b> of {herbs.length} discovered
+            <span aria-hidden="true"> {'\u00b7'} </span>
+            <span className="sr-only">, </span>
+            {learnedCount} learned
+            <span aria-hidden="true"> {'\u00b7'} </span>
+            <span className="sr-only">, </span>
+            {masteredCount} mastered
+          </>
+        ) : (
+          `${herbs.length} printed cards`
+        )}
       </p>
+      <div aria-hidden="true" className="d2-segbar mt-2">
+        <i data-seg="mastered" style={{ width: `${ready ? (masteredCount / herbs.length) * 100 : 0}%` }} />
+        <i data-seg="learned" style={{ width: `${ready ? (Math.max(learnedCount - masteredCount, 0) / herbs.length) * 100 : 0}%` }} />
+        <i data-seg="found" style={{ width: `${ready ? (Math.max(discoveredCount - learnedCount, 0) / herbs.length) * 100 : 0}%` }} />
+      </div>
 
-      <div className="mt-2 flex items-center gap-2">
-        <label className="min-w-0 flex-1">
+      <div className="mt-4 flex items-stretch gap-2">
+        <label className="d2-search min-w-0 flex-1">
           <span className="sr-only">Search your discovered herbs by name or card number</span>
+          <SearchIcon />
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search found cards or #"
-            className="d2-field w-full"
+            placeholder="Search"
+            className="d2-field"
           />
         </label>
         <button
           type="button"
           onClick={() => sheetRef.current?.showModal()}
-          className="d2-btn d2-btn--secondary !w-auto shrink-0"
+          className="d2-btn d2-btn--secondary d2-tool !w-auto shrink-0"
           aria-haspopup="dialog"
+          aria-label={activeFilters.length > 0 ? `Filter, ${activeFilters.length} active` : 'Filter'}
         >
-          Filters{activeFilters.length > 0 ? ` (${activeFilters.length})` : ''}
+          <FunnelIcon />
+          <span>Filter{activeFilters.length > 0 ? ` (${activeFilters.length})` : ''}</span>
         </button>
-        <div role="group" aria-label="Cards per row" className="flex shrink-0">
-          {([2, 3] as const).map((n) => (
-            <button
-              key={n}
-              type="button"
-              aria-pressed={density === n}
-              aria-label={`${n} columns`}
-              onClick={() => setDensity(n)}
-              className={`d2-label min-h-11 min-w-11 ${density === n ? 'bg-plum-700 text-violet-50' : 'text-violet-200'}`}
-            >
-              {n}
-            </button>
-          ))}
-        </div>
+        <button
+          type="button"
+          onClick={() => setDensity(density === 2 ? 3 : 2)}
+          className="d2-btn d2-btn--secondary d2-tool d2-tool--icon !w-11 shrink-0 !px-0"
+          aria-label={`Cards per row: ${density}. Switch to ${density === 2 ? 3 : 2}`}
+          data-density={density}
+        >
+          <GridIcon cols={density === 2 ? 3 : 2} />
+        </button>
       </div>
       {activeFilters.length > 0 && (
         <p className="d2-cap mt-1">Showing: {activeFilters.join(' \u00b7 ')}</p>
@@ -355,7 +394,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
         </div>
       </dialog>
 
-      <p aria-live="polite" className="ground-ink mt-4 text-xs font-semibold">
+      <p aria-live="polite" className="sr-only">
         Showing {visible.length} of {herbs.length} cards
       </p>
       {/*

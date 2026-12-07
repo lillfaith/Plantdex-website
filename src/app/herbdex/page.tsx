@@ -41,32 +41,21 @@ export default function HerbdexPage() {
           rather than a modal so it never interrupts anyone. It renders nothing until a
           signed-out player has enough collection to be worth protecting. */}
       <LocalProgressNotice />
-      {/* The full Field Naturalist panel folds away on every width: the cards are the page. Collapsed by default, a
-          native <details> so it is keyboard-operable with no script; the panel inside is unchanged and stays mounted. */}
-      <details className="panel group mb-3 px-3" data-part="progress">
-        <summary className="tap-44 flex cursor-pointer list-none items-center justify-between gap-2 text-[0.8rem] font-extrabold tracking-[0.08em] uppercase ground-ink">
-          <span>Your progress</span>
-          <span aria-hidden="true" className="text-violet-400 transition-transform group-open:rotate-90">&rsaquo;</span>
-        </summary>
-        <div className="pb-3">
-          <CollectionHeader />
-        </div>
-      </details>
+      <h1 className="sr-only">My Collection</h1>
+      <div className="mt-2">
+        <HerbGrid herbs={herbs} fieldCards={fieldCards} />
+      </div>
 
-      {/* CARDS FIRST. A collection page that opens on four panels and shows its first card below the fold
-          reads as a settings screen; the heading and grid now follow the progress card directly and the
-          Field Board door, first-quest, recent finds, research and links sit under the grid. Order only:
-          every block is unchanged, and the first-quest card still renders only while the collection is empty. */}
       {/* TWO PLAIN LINES WHERE THREE SHORTCUT TILES WERE. Plant ID has to stay reachable from
           the Collection in words a person would look for (`plant-id-safety.test.ts`), and the
           Seed Shelf is a kept thing that is effectively lost if nothing here points at it
           (`launch-loop.test.ts`). Text, not rectangles: the primary nav carries Scan too. */}
-      <nav aria-label="More ways to explore" className="ground-ink mt-3 text-center text-xs font-semibold">
+      <nav aria-label="More ways to explore" className="d2-body mt-6 space-y-1 text-center text-violet-100">
         <p>
           Spotted something growing?{' '}
           <Link
             href="/scan"
-            className="tap-44 inline-flex items-center font-extrabold text-violet-800 underline decoration-pink-accent decoration-2 underline-offset-4 hover:text-violet-900"
+            className="tap-44 inline-flex items-center font-bold text-violet-50 underline decoration-2 underline-offset-4"
           >
             Identify a plant
           </Link>
@@ -75,31 +64,32 @@ export default function HerbdexPage() {
           Found a plant with no card?{' '}
           <Link
             href="/seed-shelf"
-            className="tap-44 inline-flex items-center font-extrabold text-violet-800 underline decoration-pink-accent decoration-2 underline-offset-4 hover:text-violet-900"
+            className="tap-44 inline-flex items-center font-bold text-violet-50 underline decoration-2 underline-offset-4"
           >
             Open your Seed Shelf
           </Link>
         </p>
       </nav>
 
-      <div className="mt-4 flex items-center gap-3">
-        <span aria-hidden="true" className="h-0.5 flex-1 bg-gradient-to-r from-transparent to-gold-500" />
-        <h1 className="font-display flex items-center gap-3 px-1 text-3xl font-extrabold text-violet-50"><span aria-hidden="true" className="pixel-diamond" />My Collection<span aria-hidden="true" className="pixel-diamond" /></h1>
-        <span aria-hidden="true" className="h-0.5 flex-1 bg-gradient-to-l from-transparent to-gold-500" />
-      </div>
-      {/* Collection identity, stated once. The deck is complete as it stands: this names it
-          rather than implying anything is missing from it. */}
-      <p className="ground-ink mt-2 text-center text-xs font-bold tracking-wide uppercase">
+      <p className="d2-cap mt-6 text-center tracking-wide uppercase">
         {CURRENT_COLLECTION.size} cards · {CURRENT_COLLECTION.shortName}
       </p>
-      <p className="ground-ink mt-1 hidden text-center text-xs sm:block">
+      <p className="d2-cap mt-1 hidden text-center sm:block">
         {CURRENT_COLLECTION.shortName} is the {CURRENT_COLLECTION.size}-card physical Plantdex
         deck. Found a plant in the wild? Open its card and log it.
       </p>
 
-      <div className="mt-4">
-        <HerbGrid herbs={herbs} fieldCards={fieldCards} />
-      </div>
+      {/* The full Field Naturalist panel folds away on every width: the cards are the page. Collapsed by default, a
+          native <details> so it is keyboard-operable with no script; the panel inside is unchanged and stays mounted. */}
+      <details className="panel group mt-6 px-3" data-part="progress">
+        <summary className="tap-44 flex cursor-pointer list-none items-center justify-between gap-2 text-[0.8rem] font-extrabold tracking-[0.08em] uppercase ">
+          <span>Your progress</span>
+          <span aria-hidden="true" className="text-violet-400 transition-transform group-open:rotate-90">&rsaquo;</span>
+        </summary>
+        <div className="pb-3">
+          <CollectionHeader />
+        </div>
+      </details>
 
       {/* The Field Board's door, directly beneath your progress. */}
       <div className="mt-8" data-part="board">
