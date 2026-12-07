@@ -35,7 +35,7 @@ export function firstQuestActions(input: { signedIn: boolean; accountsConfigured
     };
   }
   return {
-    primary: { label: 'Sign in to collect', href: '/account' },
+    primary: { label: 'Sign in to collect', href: '/account?returnTo=%2Fscan%2F' },
     secondary: { label: 'Identify only', href: '/scan' },
     note: 'Without an account a scan can identify a plant but cannot collect its card.',
   };

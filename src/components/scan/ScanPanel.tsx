@@ -20,7 +20,9 @@ import {
 } from '@/lib/scans';
 import { useSightingsStore } from '@/lib/sightings-store';
 import { localDateKey } from '@/lib/research';
-import { ObservationPhotos } from './ObservationPhotos';
+import { ScanStageCapture } from './ScanStageCapture';
+import { ScanStageConsent } from './ScanStageConsent';
+import { stageFor } from '@/lib/scan-stage';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { ScanGoal } from './ScanGoal';
 import { pixelForest } from '@/lib/pixel-art';
@@ -36,7 +38,7 @@ import { ScanOutcomeNotice, ScanReviewActions } from './ScanReviewActions';
 import { confirmFlight, confirmKey, confirmOutcomeKind, withReturnTo, type ScanOutcomeKind } from '@/lib/scan-first-find';
 import { meetsReceiptFloor } from '@/lib/observation-capture-receipt';
 import { SaveToSeedShelf } from '../seedshelf/SaveToSeedShelf';
-import { ProviderConsent, useProviderConsent } from './ProviderConsent';
+import { useProviderConsent } from './ProviderConsent';
 import {
   CAMERA_OFF_NOTICE,
   COLLECT_NOTE,
@@ -570,6 +572,20 @@ export function ScanPanel() {
   const consentPending = consent.required && !(consent.known && consent.accepted);
   const photoMinimum = minPhotosFor(channelForPhotos(photos));
   const canIdentify = photos.length >= photoMinimum && !outOfScans && !consentPending;
+  // ONE STAGE AT A TIME (scan lane's `stageFor`). `scanStage` because `stage` above is the
+  // busy sub-state. Capture stays MOUNTED (only hidden) so held photographs survive the
+  // consent and results stages.
+  const [consentRequested, setConsentRequested] = useState(false);
+  const scanStage = stageFor({
+    photoCount: photos.length,
+    minimum: photoMinimum,
+    consentNeeded: consentPending,
+    consentRequested,
+    busy,
+    hasResult: !!result,
+    confirmed: !!confirmed,
+  });
+  const showCapture = scanStage === 'capture' || scanStage === 'review';
 
   /*
    * DERIVED ON RENDER, FROM THE RESULT ITSELF. No state and nothing stored: the summary is a
@@ -616,13 +632,20 @@ export function ScanPanel() {
 
       <section aria-label="Identify a plant">
         <ScanCollectGate signedIn={!!user} compact />
-        <ObservationPhotos
-          key={cameraKey}
-          onChange={setPhotos}
-          disabled={busy || outOfScans}
-          scope={user?.id ?? null}
-          onCameraOpen={openSession}
-        />
+        <div hidden={!showCapture}>
+          <ScanStageCapture
+            key={cameraKey}
+            stage={scanStage === 'review' ? 'review' : 'capture'}
+            photoCount={photos.length}
+            consentNeeded={consentPending}
+            busy={busy}
+            outOfScans={outOfScans}
+            onPhotos={setPhotos}
+            scope={user?.id ?? null}
+            onCameraOpen={openSession}
+            onContinue={() => setConsentRequested(true)}
+            onIdentify={() => void run(photos)}
+          />
         {isCameraCaptureEnabled() && (
           <p
             data-ui-placeholder="capture-channel"
@@ -631,7 +654,7 @@ export function ScanPanel() {
             {channelForPhotos(photos) === 'collect'
               ? COLLECT_NOTE
               : photos.length > 0
-                ? LOOKUP_NOTICE.heading
+                ? null
                 : user
                   ? 'Camera preview (test). Photos taken with the in-app camera can collect a new card; library photos identify only.'
                   : 'Camera preview (test). Sign in to collect a new card from an in-app camera photo; signed out, scans identify only.'}
@@ -652,40 +675,20 @@ export function ScanPanel() {
           Fill the frame with one plant
         </p>
 
-        {/*
-          A BUTTON, NOT A LABEL: there are two separate moments, gathering photographs and
-          asking, and the control that asks has to be its own button so it can be DISABLED.
-          Disabled rather than hidden: one that is visibly not ready, beside a line saying why,
-          tells somebody exactly what remains.
-        */}
-        {consent.required && consent.known && !consent.accepted && (
-          <div className="mt-4">
-            <ProviderConsent
-              onAccept={consent.accept}
-              onDecline={consent.decline}
-              declined={consent.declined}
-            />
-          </div>
-        )}
-        {/*
-          Reachable once a photo is held: the action sits in a bar that sticks just above the
-          fixed bottom nav, so it is visible and 56px tall without scrolling at 390x844.
-        */}
-        <div
-          data-scan-action-bar="true"
-          className={`mt-3 ${photos.length > 0 ? 'sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 -mx-1 rounded-3xl bg-plum-950/85 p-1' : ''}`}
-        >
-        <button
-          type="button"
-          disabled={!canIdentify || busy}
-          onClick={() => void run(photos)}
-          className="arcade-key inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full holo-fill px-6 text-base font-extrabold tracking-wide text-plum-900 transition-[filter] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-80"
-        >
-          <PlantdexIcon name="scan" className="text-2xl" aria-hidden="true" />
-          {busy ? 'Identifying…' : outOfScans ? 'Daily limit reached' : 'Get Identification'}
-          {!busy && !outOfScans && <span aria-hidden="true">&rarr;</span>}
-        </button>
         </div>
+        {scanStage === 'consent' && (
+          <ScanStageConsent
+            photoCount={photos.length}
+            declined={consent.declined}
+            onAccept={() => {
+              consent.accept();
+              setConsentRequested(false);
+              void run(photos);
+            }}
+            onDecline={consent.decline}
+            onBack={() => setConsentRequested(false)}
+          />
+        )}
         <p className="mt-2 text-center text-xs text-violet-300" aria-live="polite">
           {outOfScans
             ? 'You have used all of today\u2019s scans. They reset at midnight UTC.'

@@ -71,7 +71,9 @@ describe('no component outside the scan lane writes a discovery', () => {
 describe('CollectionRefusalNotice', () => {
   const tsx = read('src/components/ui/CollectionRefusalNotice.tsx');
   const css = read('src/app/globals.css');
-  const block = css.slice(css.indexOf('.refusal-host {'));
+  const lastRule = css.lastIndexOf('.refusal-');
+  // Only the refusal rules: later sections of globals.css (other components) may animate.
+  const block = css.slice(css.indexOf('.refusal-host {'), css.indexOf('\n}\n', lastRule) + 3);
 
   it('is a status region with a 44px dismiss and a Scan link', () => {
     expect(tsx).toContain('role="status"');

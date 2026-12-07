@@ -202,7 +202,11 @@ describe('wiring (source guards)', () => {
   const panel = readFileSync('src/components/scan/ScanPanel.tsx', 'utf8');
   it('the identify button stays disabled until accepted and the scope reaches identifyPlant', () => {
     expect(panel).toContain('!(consent.known && consent.accepted)');
-    expect(panel).toContain('!canIdentify || busy');
+    // The identify action lives in the stage components: Continue (consent still to ask) or
+    // Identify, and Identify is reachable only from `review`, which requires consent resolved.
+    expect(panel).toContain('consentNeeded: consentPending');
+    expect(panel).toContain('onAccept={() => {');
+    expect(readFileSync('src/components/scan/ScanStageCapture.tsx', 'utf8')).toContain('disabled={busy || outOfScans}');
     expect(panel).toContain('consentScope: consent.scope');
   });
   it('introduces no tracking', () => {
