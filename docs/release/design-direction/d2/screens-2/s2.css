@@ -16,7 +16,7 @@
 .s2-tile>img.art{width:100%;height:100%;display:block;box-shadow:5px 7px 0 #0b0618}
 .s2-lock{position:absolute;inset:0;background:linear-gradient(170deg,#2e1a52 0%,#21113d 62%,#170d2b 100%);border:2px solid #6b4fa0;box-shadow:5px 7px 0 #0b0618;overflow:hidden}
 .s2-lock::before{content:"";position:absolute;inset:5px;border:1px dashed #6b4fa0}
-.s2-lock .sil{position:absolute;left:50%;top:47%;width:210%;transform:translate(-50%,-50%);image-rendering:pixelated;filter:brightness(0) invert(1);opacity:.2}
+.s2-lock .sil{position:absolute;left:50%;top:47%;width:150%;transform:translate(-50%,-50%);image-rendering:pixelated;filter:brightness(0) invert(1);opacity:.3}
 .s2-lock .glow{position:absolute;left:50%;top:46%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#5a3d96 0%,rgba(90,61,150,0) 62%)}
 .s2-lock .no{position:absolute;left:10px;top:6px;font-family:var(--dx-serif);font-weight:600;color:var(--dx-lav-200);line-height:1.1}
 .s2-lock .st{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;align-items:center;gap:6px;color:var(--dx-lav-200);font-weight:700}
