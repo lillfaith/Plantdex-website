@@ -18,8 +18,8 @@ import { getPrintedCard } from '@/lib/deck';
  * step four. Under `prefers-reduced-motion` every animation is off and each scene shows its finished state, so the static version is the whole explanation.
  */
 const EXAMPLE = 'taraxacum-officinale';
-/** The Find and Scan scenes show the same plant; the Unlock and Collect scenes show the example card. */
-const START = 'trifolium-pratense';
+/** ONE species end to end: the Find and Scan scenes show the same plant as the Unlock and Collect card (Dandelion). */
+const START = EXAMPLE;
 
 const STEPS: { label: string; hint: string }[] = [
   { label: 'Find', hint: 'a plant outdoors' },

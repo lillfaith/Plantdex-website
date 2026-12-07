@@ -6,6 +6,7 @@ import {
   ANONYMOUS_CONSENT_SCOPE,
   CONSENT_COPY,
   CONSENT_PRIVACY_HREF,
+  consentBodyFor,
   acknowledge,
   browserConsentStorage,
   hasAcknowledged,
@@ -85,7 +86,7 @@ export function ProviderConsent({
       >
         {CONSENT_COPY.heading}
       </h3>
-      <p className="text-sm leading-relaxed text-violet-200">{CONSENT_COPY.body}</p>
+      <p className="text-sm leading-relaxed text-violet-200">{consentBodyFor(process.env.NEXT_PUBLIC_IDENTIFICATION_PROVIDER)}</p>
       <p className="text-sm">
         <Link
           href={CONSENT_PRIVACY_HREF}

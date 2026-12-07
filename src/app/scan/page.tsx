@@ -47,7 +47,7 @@ export default function ScanPage() {
           aria-hidden="true"
           className="absolute top-3 left-2 h-1.5 w-28 -rotate-[28deg] rounded-full bg-gradient-to-r from-transparent via-pink-accent/70 to-cyan-accent/80"
         />
-        <ScanScout className="w-20 shrink-0" />
+        <ScanScout className="w-14 shrink-0" />
         <h1 className="scan-title font-display relative mt-2 flex items-center gap-2.5 text-3xl font-extrabold">
           <span aria-hidden="true" className="scan-pip" />
           <span className="scan-title-text">Identify a Plant</span>
@@ -70,17 +70,22 @@ export default function ScanPage() {
         caution, so the safety framing reads as a statement and not as the tail of a feature
         description. Its wording is unchanged.
       */}
-      <p className="mx-auto mt-3 max-w-sm text-center text-base leading-relaxed text-violet-100">
+      <p className="mx-auto mt-2 max-w-sm text-center text-sm leading-relaxed text-violet-100">
         Photograph something growing and see what Plantdex thinks it might be.
       </p>
-      <CollectFlow />
       <p className="mx-auto mt-1.5 max-w-sm text-center text-xs leading-relaxed font-semibold text-violet-100">
         The answer is a suggestion to check, not a verdict.
       </p>
 
-      <div className="mt-6">
+      <div className="mt-4">
         <ScanPanel />
       </div>
+
+      {/* The explainer is expandable and BELOW the camera, so the first thing on a phone is the shutter. */}
+      <details className="mx-auto mt-6 w-full max-w-md rounded-2xl border border-violet-500/40 px-3 py-2" data-scan-tutorial="true">
+        <summary className="min-h-11 cursor-pointer py-2 text-sm font-bold text-violet-100">How collecting works</summary>
+        <CollectFlow />
+      </details>
 
       <div className="mt-8 space-y-3">
         <SafetyNotice
