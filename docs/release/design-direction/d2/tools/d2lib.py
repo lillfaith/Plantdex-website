@@ -30,3 +30,8 @@ def render(items):
             pg.goto('file://'+os.path.join(D2,'src',n+'.html')); pg.wait_for_timeout(300)
             pg.screenshot(path=os.path.join(D2,'png',n+'.png'),full_page=full); pg.close()
         b.close()
+A='../assets/'
+def plate(txt,sub='',top=0,left=16,right=16,cls=''):
+    return '<div class="d2-abs d2-notch" style="left:%dpx;right:%dpx;top:%dpx;background:rgba(23,13,43,.88);padding:10px 14px;%s"><div class="d2-label">%s</div>%s</div>'%(left,right,top,cls,txt,('<div class="d2-cap" style="margin-top:2px">%s</div>'%sub) if sub else '')
+def stage_diamonds(n):
+    return ''.join('<i style="display:inline-block;width:9px;height:9px;margin-right:3px;background:%s;clip-path:polygon(50%% 0,100%% 50%%,50%% 100%%,0 50%%)"></i>'%('#ffd54a' if i<n else '#5a4a80') for i in range(3))
