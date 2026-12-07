@@ -1,0 +1,50 @@
+/* Direction D2 'Botanical Adventure' token + component layer. Self-contained so the mockups render
+   without D-A's dx.css; every custom property below is named for its ROLE so it can be mapped onto
+   dx.css tokens one-for-one (see README, "Notes for D-A"). Mockups only. */
+@font-face{font-family:Fraunces;font-style:normal;font-weight:400;src:url(assets/fonts/fraunces-normal-400.ttf)}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:600;src:url(assets/fonts/fraunces-normal-600.ttf)}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:400;src:url(assets/fonts/fraunces-italic-400.ttf)}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:600;src:url(assets/fonts/fraunces-italic-600.ttf)}
+@font-face{font-family:Outfit;font-weight:400;src:url(assets/fonts/outfit-normal-400.ttf)}
+@font-face{font-family:Outfit;font-weight:500;src:url(assets/fonts/outfit-normal-500.ttf)}
+@font-face{font-family:Outfit;font-weight:600;src:url(assets/fonts/outfit-normal-600.ttf)}
+@font-face{font-family:Outfit;font-weight:700;src:url(assets/fonts/outfit-normal-700.ttf)}
+@font-face{font-family:Outfit;font-weight:800;src:url(assets/fonts/outfit-normal-800.ttf)}
+:root{
+ --plum-950:#170d2b;--plum-900:#1d1036;--plum-800:#2a1450;--plum-700:#3d0a63;--purple-500:#7016b4;
+ --lilac-100:#ddd0ef;--lilac-300:#c9b8ee;--lilac-400:#a98fd6;--lilac-pink:#dd9ef6;
+ --gold:#f2c75c;--gold-hi:#ffd54a;--gold-lo:#b8892a;--pink:#f280b4;
+ --ivory:#f7f0e0;--ivory-2:#efe6d0;--ink:#2a1450;--ink-2:#5a4a6e;--rule:#d8c8a8;
+ --serif:Fraunces,Georgia,serif;--sans:Outfit,system-ui,sans-serif;--w:390px;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--plum-950)}
+body{font-family:var(--sans);color:#f6ebfd;-webkit-font-smoothing:antialiased;width:var(--w);font-size:15px;line-height:1.4}
+.scr{position:relative;width:var(--w);overflow:hidden;background:var(--plum-950)}
+.ab{position:absolute}.px{image-rendering:pixelated;display:block}
+.mock{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:12px;color:var(--lilac-100);opacity:.8;z-index:60;font-weight:500}
+.mock.dk{color:var(--ink-2);opacity:1}
+.h1{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.05;color:#fbf4ff}
+.lat{font-family:var(--serif);font-style:italic;font-weight:400}
+.cap{font-size:13px;color:var(--lilac-100)}
+.gold{color:var(--gold-hi)}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--ink);font-weight:800;font-size:17px;height:52px;padding:0 24px;box-shadow:inset 0 -4px 0 var(--gold-lo),inset 0 2px 0 #ffe5a0;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+.ln{color:var(--lilac-100);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.ivory{background:var(--ivory);color:var(--ink)}
+.ivory .ln{color:var(--ink)}
+.nav{position:absolute;left:0;right:0;bottom:0;height:72px;background:var(--plum-900);display:flex;z-index:40;padding-top:8px}
+.nav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--lilac-100);white-space:nowrap}
+.nav div.on{color:var(--gold-hi)}
+.nav img{width:27px;height:27px}
+.nav.n7 div{font-size:12px}
+.pip{display:inline-block;width:9px;height:9px;background:#4a3a72;margin-right:4px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.pip.f{background:var(--lilac-pink)}.pip.g{background:var(--gold-hi)}
+.shelf{height:15px;background:url(assets/scene/shelf.png) 0 0/var(--w) auto;image-rendering:pixelated}
+.tabs{display:flex;gap:18px;font-size:15px;font-weight:600;color:var(--lilac-100)}
+.tabs span.on{color:var(--gold-hi);box-shadow:0 3px 0 var(--gold-hi);padding-bottom:3px}
+.cardf{position:relative;display:block;width:100%;aspect-ratio:400/648;background:#241447}
+.cardf img.art{width:100%;height:100%;display:block;border-radius:6px}
+.silh{background:#241447;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.silh .n{position:absolute;left:10px;top:8px;font-family:var(--serif);font-weight:600;font-size:22px;color:var(--lilac-100)}
+.silh img.sp{filter:brightness(0);opacity:.85}
+.silh img.lk{position:absolute;right:10px;bottom:10px;width:21px;height:21px}
+.stepper{display:flex;align-items:flex-end;justify-content:space-between}
