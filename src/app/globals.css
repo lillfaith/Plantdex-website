@@ -4891,3 +4891,21 @@ dialog.pd-learn::backdrop { background: var(--d2-ivory); }
 .pd-pass-page { background: var(--d2-plum-950); max-width: 46rem; }
 .pd-pass-page :is(.panel, .game-panel, .science-panel, .field-panel, .panel-raised) { background: transparent; border: 0; border-radius: 0; box-shadow: none; border-top: 1px solid var(--d2-plum-700); padding-left: 0; padding-right: 0; }
 .pd-pass-page h2, .pd-pass-page .font-display { font-family: var(--d2-serif); }
+
+/* The `[data-shade]` contrast block above re-points text tokens DARK for the retired lavender ground. On the midnight ground every page that still
+   carries data-shade (Field Pass, Scan, Journal, Learn, Quests) printed dark-purple-on-midnight (1.3-2.1:1). Restore the ground's own tokens. */
+main[data-ground='midnight'][data-shade] {
+  --color-violet-400: #dd9ef6;
+  --color-gold-300: #fff0b3;
+  --color-gold-400: #ffe27a;
+}
+main[data-ground='midnight'][data-shade] .text-mystery-pink { color: var(--color-mystery-pink); }
+main[data-ground='midnight'][data-shade] .text-mystery-orchid { color: var(--color-mystery-orchid); }
+main[data-ground='midnight'][data-shade] .text-mystery-mauve { color: var(--color-mystery-mauve); }
+main[data-ground='midnight'][data-shade] .text-mystery-purple { color: #c9a8ee; }
+main[data-ground='midnight'][data-shade] .text-stat-temp { color: #ff8f7a; }
+/* Scan idle copy: lavender-era dark inks restored to midnight-ground text (AA). */
+main[data-ground='midnight'] .scan-title-text { color: var(--d2-lav-100); text-shadow: none; }
+main[data-ground='midnight'] .scan-pip { background: var(--d2-gold-500); border-color: var(--d2-gold-700); }
+main[data-ground='midnight'] .cf-label, main[data-ground='midnight'] .cf-rule { color: var(--d2-lav-100); }
+main[data-ground='midnight'] .cf-hint { color: var(--d2-lav-200); }
