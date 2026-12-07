@@ -4120,28 +4120,6 @@ html[data-welcome='pending'] .welcome-cover {
  * a token that STARTS with bg-plum-, so `hover:bg-plum-*` and `backdrop:bg-plum-*` are untouched, and an element that names its own white text (a
  * deliberate plum button) keeps its plum.
  */
-/* New pages only: a gold FILL stays gold (the flipped token is for text, and made progress segments dark brown). */
-[data-shade] [class~='bg-gold-400'] { background-color: #ffd54a; }
-[data-shade] [class~='bg-gold-300'] { background-color: #ffe27a; }
-
-/*
- * CONTRAST FIXES FROM A BROWSER-MEASURED AUDIT (every text node against its composited background, 4.5:1, or 3:1 for large text). Scoped to
- * `[data-shade]`, which only the new pages carry, so the approved Collection, card profile and Garden are not touched.
- */
-[data-shade] {
-  --color-violet-400: #52257f;
-  --color-gold-300: #4d2c04;
-  --color-gold-400: #5c3505;
-}
-[data-shade] .text-mystery-pink { color: #7a1f4a; }
-[data-shade] .text-mystery-orchid { color: #6f2a86; }
-[data-shade] .text-mystery-mauve { color: #5f2f7a; }
-[data-shade] .text-mystery-purple { color: #4f1d82; }
-[data-shade] .text-stat-temp { color: #9a2a12; }
-[data-shade] [class~='bg-violet-300'] { background-color: var(--plum-mid); color: #fff; }
-[data-shade] [class*='hover:bg-violet-200']:hover { background-color: #3d0a63; }
-/* The white "Edit profile" link sits on the pale hero plate here. */
-[data-shade] [class*='tap-44'][class*='absolute'][class~='text-white'] { color: var(--color-violet-200); }
 :root {
   --ff-cream: color-mix(in srgb, var(--color-gold-300) 26%, #fff);
   --ff-ink: var(--color-plum-900);
