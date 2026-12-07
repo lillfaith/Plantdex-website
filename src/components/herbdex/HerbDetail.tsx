@@ -14,7 +14,9 @@ import { useRevealed } from '@/lib/reveals';
 import { plantViewedEvent, track } from '@/lib/analytics';
 import { DiscoverPanel } from './DiscoverPanel';
 import { ProfileTabs } from './ProfileTabs';
-import { PageAtmosphere } from '@/components/PageAtmosphere';
+import { StickyAction } from '@/components/ui/StickyAction';
+import { growCtaLabel } from '@/lib/grow-track';
+import type { MasteryStage } from '@/lib/mastery';
 import { LockedHerb } from './LockedHerb';
 import { LockedFieldCard } from './LockedFieldCard';
 import { FIELD_CARDS_NAME, FIELD_CARD_SLOTS, unlockXpFor } from '@/lib/field-cards';
@@ -40,6 +42,22 @@ import { InvasiveBadge } from './InvasiveBadge';
 import { badgeFor } from '@/lib/invasive-status';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { SpeciesHero } from '../game/SpeciesHero';
+
+/**
+ * The one dominant action on a discovered plant's page (approved 60a/62a/63b), pinned above the navigation by the shared StickyAction.
+ * Discovered: learn the card. Learned: find it again outdoors (the camera). Mastered: meet the companion in the Garden.
+ */
+function ProfileAction({ herb, stage }: { herb: Herb; stage: MasteryStage }) {
+  const label = growCtaLabel(stage);
+  const href = stage === 'discovered' ? '#card-mastery' : stage === 'learned' ? '/scan' : '/garden';
+  return (
+    <StickyAction label={`${herb.commonName} next step`}>
+      <Link href={href} className="d2-btn d2-btn--primary">
+        {label ?? 'View companion in the Garden'}
+      </Link>
+    </StickyAction>
+  );
+}
 
 /**
  * How each measure is drawn.
@@ -202,9 +220,9 @@ export function HerbDetail({ herb }: { herb: Herb }) {
   const portraitStage: GardenStage = stage ? GARDEN_STAGE_BY_MASTERY[stage] : 'flowering';
 
   const breadcrumb = (
-    <nav aria-label="Breadcrumb" className="mb-2">
-      <Link href="/herbdex" className="-ml-2 inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-semibold text-violet-300 hover:text-gold-400">
-        ← My Collection
+    <nav aria-label="Breadcrumb" className="pd-back">
+      <Link href="/herbdex">
+        <span aria-hidden="true">&lsaquo;</span> My Collection
       </Link>
     </nav>
   );
@@ -243,7 +261,7 @@ export function HerbDetail({ herb }: { herb: Herb }) {
      * open the card, which is exactly the shape `xpUnlocked` established above.
      */
     body = (
-      <>
+      <div className="pd-pad">
         <LockedFieldCard
           herb={herb}
           ordinal={fieldCardOrdinal}
@@ -253,11 +271,11 @@ export function HerbDetail({ herb }: { herb: Herb }) {
         <div className="mt-10">
           <SafetyNotice variant="brief" />
         </div>
-      </>
+      </div>
     );
   } else if (!discovered && !revealed && !xpUnlocked) {
     body = (
-      <>
+      <div className="pd-pad">
         <LockedHerb herb={herb} onDiscovered={onDiscovered} />
         {/* Identification, lookalikes, habitat, season and the sources are open to everybody:
             discovery unlocks personal progress and rewards, never basic safety. */}
@@ -269,12 +287,12 @@ export function HerbDetail({ herb }: { herb: Herb }) {
         <div className="mt-10">
           <SafetyNotice variant="brief" />
         </div>
-      </>
+      </div>
     );
   } else {
     body = (
       <>
-
+      {!discovered && (xpUnlocked || revealed) && <div className="pd-pad">
       {/* Revealed for reading but not actually found: say so plainly, so the collection
           state is never ambiguous. */}
       {!discovered && xpUnlocked && (
@@ -299,18 +317,18 @@ export function HerbDetail({ herb }: { herb: Herb }) {
           undiscovered until you scan it with the in-app camera.
         </p>
       )}
+      </div>}
 
       <SpeciesHero
         herb={herb}
         stage={stage}
         portraitStage={portraitStage}
         discovered={discovered}
-      />
-
+      >
       {/* Warnings sit directly under the hero and above everything else, exactly as before:
           a printed warning must never be reached by scrolling past a game panel. */}
       {(herb.warning || correction || siteCaution || cardIssue) && (
-        <div className="mt-6 space-y-3">
+        <div className="space-y-3" data-testid="pd-warnings">
           {herb.warning && <CardWarning warning={herb.warning} />}
           {/*
             THE CORRECTION SITS ABOVE ITS OWN CAUTION, which is the one ordering that reads
@@ -332,6 +350,9 @@ export function HerbDetail({ herb }: { herb: Herb }) {
         </div>
       )}
 
+      </SpeciesHero>
+
+      <div className="pd-rest learn-ivory env-learn">
       {/*
         BELOW THE WARNINGS, ABOVE THE GAME. Being invasive is not a hazard to the reader, so it
         must not sit among the blocks that are — but it IS a fact about the plant in front of
@@ -359,7 +380,7 @@ export function HerbDetail({ herb }: { herb: Herb }) {
         Neither <dialog> is in this list. Both sit below, at fixed positions.
       */}
       {/* The expanded profile: four tabs, Field Identification first. See ProfileTabs. */}
-      <div className="env-learn learn-ivory mt-10" data-testid="field-guide-half">
+      <div className="mt-6" data-testid="field-guide-half">
         <ProfileTabs herb={herb} access={discovered ? 'discovered' : 'readable'} />
       </div>
 
@@ -400,13 +421,14 @@ export function HerbDetail({ herb }: { herb: Herb }) {
         <div id="safety" className="mt-10 max-w-3xl scroll-mt-20">
           <SafetyNotice context="Traditional use is not evidence, and finding a plant is not identifying it. Never eat, drink or apply one you are not certain of." />
         </div>
+      </div>
+      {discovered && stage && <ProfileAction herb={herb} stage={stage} />}
       </>
     );
   }
 
   return (
-    <main id="main" data-ground="midnight" className="mx-auto max-w-6xl px-4 py-8">
-      <PageAtmosphere theme="collection" />
+    <main id="main" data-ground="midnight" className="pd-page">
       {breadcrumb}
       {body}
       {celebrationDialog}

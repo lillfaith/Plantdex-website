@@ -44,13 +44,14 @@ export function CardFlip({ herb, size = 'default' }: { herb: Herb; size?: 'defau
   const frontAlt = `Front of Plantdex card ${herb.cardNumber}: ${herb.commonName} (${herb.scientificName})`;
   const backAlt = `Back of Plantdex card ${herb.cardNumber}: ${herb.commonName}. The same information is listed in text below.`;
 
+  const hero = size === 'hero';
   return (
-    <div>
+    <div className={hero ? 'pd-stage' : undefined}>
       <div
         className={`flip-scene mx-auto max-w-full sm:mx-0 ${
-          // The profile hero is the one place the printed card should dominate, so it gets
-          // its own width rather than the grid's.
-          size === 'hero' ? 'w-64 sm:w-72 lg:w-[21rem]' : 'w-56 sm:w-64'
+          // D2.3.1: the profile card is COMPACT (approved 60a: identity, not the card, is the page). The full-resolution
+          // art is one tap away under "Enlarge card".
+          hero ? 'pd-card w-[clamp(7.25rem,34vw,10rem)] sm:w-44' : 'w-56 sm:w-64'
         }`}
       >
         <div
@@ -96,26 +97,35 @@ export function CardFlip({ herb, size = 'default' }: { herb: Herb; size?: 'defau
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => setShowBack((current) => !current)}
-        aria-expanded={showBack}
-        aria-controls={panelId}
-        className="mx-auto mt-3 flex min-h-11 items-center justify-center gap-2 rounded-full border border-violet-500 px-4 text-sm font-semibold text-violet-200 hover:bg-plum-600 sm:mx-0"
-      >
-        <PlantdexIcon name="flip" className="text-base" />
-        {showBack ? 'Show card front' : 'Show card back'}
-      </button>
+      {hero ? (
+        /* Aligned Front/Back segmented control beside the card (approved 60a). Same state as the old single button. */
+        <div role="group" aria-label="Card face" className="pd-faces">
+          <button type="button" aria-pressed={!showBack} aria-controls={panelId} onClick={() => setShowBack(false)}>
+            Front
+          </button>
+          <button type="button" aria-pressed={showBack} aria-controls={panelId} onClick={() => setShowBack(true)}>
+            Back
+          </button>
+          <button type="button" className="pd-enlarge" onClick={() => zoomRef.current?.showModal()}>
+            Enlarge
+            <span className="sr-only"> card</span>
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setShowBack((current) => !current)}
+          aria-expanded={showBack}
+          aria-controls={panelId}
+          className="mx-auto mt-3 flex min-h-11 items-center justify-center gap-2 rounded-full border border-violet-500 px-4 text-sm font-semibold text-violet-200 hover:bg-plum-600 sm:mx-0"
+        >
+          <PlantdexIcon name="flip" className="text-base" />
+          {showBack ? 'Show card front' : 'Show card back'}
+        </button>
+      )}
 
       {size === 'hero' && (
         <>
-          <button
-            type="button"
-            onClick={() => zoomRef.current?.showModal()}
-            className="mx-auto mt-2 flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-semibold text-violet-200 underline underline-offset-2 hover:text-gold-300 sm:mx-0"
-          >
-            Enlarge card
-          </button>
           {/* Native modal dialog: focus is trapped, Escape closes, the browser handles pinch-zoom. */}
           <dialog
             ref={zoomRef}
