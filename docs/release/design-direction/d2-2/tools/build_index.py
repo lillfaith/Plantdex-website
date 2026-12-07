@@ -16,7 +16,7 @@ R=[
  (r'^d2/png/d21-system-sheet', 'SUPERSEDED','Replaced by d2-2/d22-system.css + d22-system.md.'),
  (r'^d2/png/(destination-mapping|keyboard-open)', 'REFERENCE','Approved D2.1 foundation (nav architecture / keyboard state). Keep; restyle in implementation.'),
  (r'^d2/png/contact-sheet', 'SUPERSEDED','D2.1 contact sheet.'),
- (r'^d2/screens-2/png/(01|02|03|04a|04b|04c|06)', 'SUPERSEDED','D2.1 screen in a D2.2 review area (Collection, Plant Detail, Field Pass, photo review, likely/ambiguous, Field Board); replaced by the D2.2 version in d2-2/b/ (where B delivered it; see README for any gap).'),
+ (r'^d2/screens-2/png/(01|02|03|04|06)', 'SUPERSEDED','D2.1 screen redrawn in D2.2 (Collection, Plant Detail, Field Pass, all scan outcomes, Field Board); replaced by the D2.2 version in d2-2/b/ (where B delivered it; see README for any gap).'),
  (r'^d2/screens-2/png/', 'REFERENCE','D2.1 state coverage that D2.2 did not redraw. Still the current design for this STATE; restyle with d22-system on implementation.'),
  (r'^d2/screens-2/', 'SUPERSEDED','D2.1 screens-2 comparison / contact sheet.'),
  (r'^d-hybrid/', 'SUPERSEDED','Direction D. Historical; keep for provenance.'),

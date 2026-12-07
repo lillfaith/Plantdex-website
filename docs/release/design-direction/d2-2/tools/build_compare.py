@@ -28,7 +28,18 @@ EXTRA=[
  ('explore','Explore',[('D2',C('explore.png')),('D2.1','d2/png/explore-full.png'),('D2.2 FINAL','d2-2/c/png/explore.png')]),
  ('explore-320','Explore, 320x568',[('D2.1','d2/png/explore-full-320.png'),('D2.2 FINAL','d2-2/c/png/explore-320.png')]),
 ]
-B=[]  # filled once agent B's files are known
+B=[
+ ('collection','Collection (2-column default)',[('D2',C('s2-01-collection-2col.png')),('D2.1','d2/screens-2/png/01-collection-2col.png'),('D2.2 FINAL','d2-2/b/png/10a-collection-2col.png')]),
+ ('collection-320','Collection, 320x568',[('D2',C('s2-01-collection-2col-320x568.png')),('D2.1','d2/screens-2/png/01-collection-2col-320x568.png'),('D2.2 FINAL','d2-2/b/png/10a-collection-2col-320x568.png')]),
+ ('field-pass','Field Pass',[('D2',C('s2-03a-field-pass.png')),('D2.1','d2/screens-2/png/03a-field-pass.png'),('D2.2 FINAL','d2-2/b/png/20a-field-pass.png')]),
+ ('field-pass-320','Field Pass, 320x568',[('D2',C('s2-03a-field-pass-320x568.png')),('D2.1','d2/screens-2/png/03a-field-pass-320x568.png'),('D2.2 FINAL','d2-2/b/png/20a-field-pass-320x568.png')]),
+ ('plant-detail','Plant Detail (polish)',[('D2',C('s2-02a-plant-detail-top.png')),('D2.1','d2/screens-2/png/02a-plant-detail-top.png'),('D2.2 FINAL','d2-2/b/png/30a-detail-learned.png')]),
+ ('id-photo-review','Identification: photo review (player photos only)',[('D2',C('s2-04-scan-photo-review.png')),('D2.1','d2/screens-2/png/04a-scan-photo-review.png'),('D2.2 FINAL','d2-2/b/png/40a-scan-photo-review.png')]),
+ ('id-likely','Identification: likely result',[('D2',C('s2-04-scan-likely.png')),('D2.1','d2/screens-2/png/04b-scan-likely.png'),('D2.2 FINAL','d2-2/b/png/40b-scan-likely.png')]),
+ ('id-likely-320','Identification: likely result, 320x568',[('D2',C('s2-04-scan-likely-320x568.png')),('D2.1','d2/screens-2/png/04b-scan-likely-320x568.png'),('D2.2 FINAL','d2-2/b/png/40b-scan-likely-320x568.png')]),
+ ('id-ambiguous','Identification: ambiguous result',[('D2',C('s2-04-scan-ambiguous.png')),('D2.1','d2/screens-2/png/04c-scan-ambiguous.png'),('D2.2 FINAL','d2-2/b/png/40c-scan-ambiguous.png')]),
+ ('field-board','Field Board (selective)',[('D2.1','d2/screens-2/png/06a-field-board.png'),('D2.2 FINAL','d2-2/b/png/52a-field-board-ties.png')]),
+]
 def sheet(name,title,panels,H=1266):
     ims=[];missing=[]
     for lab,p in panels:

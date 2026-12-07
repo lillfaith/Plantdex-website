@@ -10,7 +10,14 @@ AREAS=[
  ('explore','Explore: full-width habitats',['c/png/explore*.png']),
  ('mobile','Mobile investigation (MOCKUP measurements)',['mobile/png/*.png']),
 ]
-B_AREAS=[]   # filled once agent B's files are known
+B_AREAS=[
+ ('collection','Collection: 2-col, 3-col, filter sheet, grouped',['b/png/10*.png']),
+ ('field-pass','Field Pass',['b/png/20*.png']),
+ ('plant-detail','Plant Detail polish: learned, long name, mastered-incomplete',['b/png/30*.png']),
+ ('identification','Identification: review, likely, ambiguous, already found, mastery attempt, auth pending',['b/png/40*.png']),
+ ('identification-other','Identification: other outcomes (weak, rejected, library-only, expired, failed, offline, refusal)',['b/png/41*.png']),
+ ('journal-shelf-board','Journal, Seed Shelf, Field Board (selective)',['b/png/5*.png']),
+]
 def sheet(key,title,globs,H=600):
     fs=[f for g in globs for f in sorted(glob.glob(os.path.join(D,g))) if 'compare' not in os.path.basename(f) and 'contact' not in os.path.basename(f)]
     if not fs: return 0
