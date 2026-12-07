@@ -1,0 +1,736 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 6,
+ "cards": [
+  {
+   "record": {
+    "id": "scutellaria-lateriflora",
+    "cardNumber": 82,
+    "commonName": "American Skullcap",
+    "scientificName": "Scutellaria lateriflora",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "calm",
+     "tea"
+    ],
+    "stats": {
+     "water": 5,
+     "sun": 3,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Mood support",
+      "Sleep aid",
+      "Restlessness aid"
+     ],
+     "compounds": [
+      "Baicalin",
+      "Wogonoside",
+      "Scutellarin"
+     ],
+     "taste": [
+      "Bitter",
+      "Astringent",
+      "Drying"
+     ],
+     "aromatic": [
+      "Herbal",
+      "Grassy",
+      "Mild"
+     ],
+     "preparations": [
+      "Tea",
+      "Tincture",
+      "Dried Herb"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #82, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Scutellaria Lateriflora",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 5,
+     "sun": 3,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/082_scutellaria-lateriflora/front.png",
+    "back": "expansion/cards/082_scutellaria-lateriflora/back.png",
+    "pdf": "expansion/cards/082_scutellaria-lateriflora/scutellaria-lateriflora_82.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find American Skullcap?",
+      "options": [
+       "Summer",
+       "Autumn",
+       "Winter",
+       "Spring"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across American Skullcap?",
+      "options": [
+       "Common",
+       "Epic",
+       "Uncommon",
+       "Rare"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does American Skullcap's card list under Usable Parts?",
+      "options": [
+       "Sap",
+       "Bulb",
+       "Leaf",
+       "Needle"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does American Skullcap's card list?",
+      "options": [
+       "Kaempferol",
+       "Terpenes",
+       "Scutellarin",
+       "Sesquiterpene lactones"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "monardella-odoratissima",
+    "cardNumber": 83,
+    "commonName": "Mountain Monardella",
+    "scientificName": "Monardella odoratissima",
+    "rarity": "Epic",
+    "xp": 500,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "tea"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Digestive aid",
+      "Breath freshening",
+      "Carminative",
+      "Anti-inflam."
+     ],
+     "compounds": [
+      "Terpenoids",
+      "Rosmarinic acid",
+      "Flavonoids"
+     ],
+     "taste": [
+      "Minty",
+      "Herbal",
+      "Pungent"
+     ],
+     "aromatic": [
+      "Minty",
+      "Aromatic",
+      "Pungent"
+     ],
+     "preparations": [
+      "Seasoning",
+      "Tea",
+      "Garnish"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #83, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Monardella Odoratissima",
+    "encounterRate": "Epic",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/083_monardella-odoratissima/front.png",
+    "back": "expansion/cards/083_monardella-odoratissima/back.png",
+    "pdf": "expansion/cards/083_monardella-odoratissima/monardella-odoratissima_83.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Mountain Monardella?",
+      "options": [
+       "Summer",
+       "Autumn",
+       "Winter",
+       "Spring"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Mountain Monardella?",
+      "options": [
+       "Uncommon",
+       "Common",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Mountain Monardella's card list under Usable Parts?",
+      "options": [
+       "Shoot",
+       "Hip",
+       "Leaf",
+       "Cone"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Mountain Monardella's card list?",
+      "options": [
+       "Catechins",
+       "Oxalic acid",
+       "Choline",
+       "Terpenoids"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "ulmus-rubra",
+    "cardNumber": 84,
+    "commonName": "Slippery Elm",
+    "scientificName": "Ulmus rubra",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "lungs",
+     "topical"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 2,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Throat coating",
+      "Cough aid",
+      "Gut soothing",
+      "Bladder aid"
+     ],
+     "compounds": [
+      "Mucilage",
+      "Rutin",
+      "Catechins"
+     ],
+     "taste": [
+      "Mild",
+      "Bland",
+      "Neutral"
+     ],
+     "aromatic": [
+      "Woody",
+      "Mild",
+      "Earthy"
+     ],
+     "preparations": [
+      "Gruel",
+      "Lozenge",
+      "Poultice",
+      "Flour"
+     ],
+     "usableParts": [
+      "Inner Bark",
+      "Fruit"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #84, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Ulmus Rubra",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 2,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/084_ulmus-rubra/front.png",
+    "back": "expansion/cards/084_ulmus-rubra/back.png",
+    "pdf": "expansion/cards/084_ulmus-rubra/ulmus-rubra_84.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Slippery Elm?",
+      "options": [
+       "Spring",
+       "Winter",
+       "Summer",
+       "Autumn"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Slippery Elm?",
+      "options": [
+       "Rare",
+       "Epic",
+       "Uncommon",
+       "Common"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Slippery Elm's card list under Usable Parts?",
+      "options": [
+       "Twigs",
+       "Stalk",
+       "Bark",
+       "Fruit"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Slippery Elm's card list?",
+      "options": [
+       "Geraniin",
+       "Rutin",
+       "Glycosides",
+       "Rosmarinic acid"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "prunus-serotina",
+    "cardNumber": 85,
+    "commonName": "Black Cherry",
+    "scientificName": "Prunus serotina",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "lungs"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Cough aid",
+      "Throat soothing",
+      "Mild astringent",
+      "Antioxidant",
+      "Vascular support"
+     ],
+     "compounds": [
+      "Prunasin",
+      "Amygdalin",
+      "Cyanogens"
+     ],
+     "taste": [
+      "Sweet",
+      "Tart",
+      "Fruity"
+     ],
+     "aromatic": [
+      "Almond",
+      "Fruity",
+      "Sweet"
+     ],
+     "preparations": [
+      "Jam",
+      "Jelly",
+      "Syrup",
+      "Bark Extract"
+     ],
+     "usableParts": [
+      "Fruit",
+      "Inner Bark"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #85, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Prunus Serotina",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/085_prunus-serotina/front.png",
+    "back": "expansion/cards/085_prunus-serotina/back.png",
+    "pdf": "expansion/cards/085_prunus-serotina/prunus-serotina_85.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Black Cherry?",
+      "options": [
+       "Autumn",
+       "Spring",
+       "Summer",
+       "Winter"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Black Cherry?",
+      "options": [
+       "Common",
+       "Rare",
+       "Epic",
+       "Uncommon"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Black Cherry's card list under Usable Parts?",
+      "options": [
+       "Twigs",
+       "Fruit",
+       "Cone",
+       "Stalk"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Black Cherry's card list?",
+      "options": [
+       "Nepetalactone",
+       "Sulfur compounds",
+       "Omega-3",
+       "Cyanogens"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "juglans-nigra",
+    "cardNumber": 86,
+    "commonName": "Black Walnut",
+    "scientificName": "Juglans nigra",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "autumn",
+    "uses": [
+     "edible",
+     "topical"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 4,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Astringent",
+      "Nutrient-rich",
+      "Cholesterol aid",
+      "Cytotoxic",
+      "Cardiovascular aid"
+     ],
+     "compounds": [
+      "Juglone",
+      "Ellagic acid",
+      "Linolenic acid"
+     ],
+     "taste": [
+      "Rich",
+      "Nutty",
+      "Bitter"
+     ],
+     "aromatic": [
+      "Nutty",
+      "Earthy",
+      "Woody"
+     ],
+     "preparations": [
+      "Roasted Nut",
+      "Nut Oil",
+      "Dye",
+      "Syrup"
+     ],
+     "usableParts": [
+      "Nut",
+      "Fruit",
+      "Sap"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #86, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Juglans Nigra",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 4,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/086_juglans-nigra/front.png",
+    "back": "expansion/cards/086_juglans-nigra/back.png",
+    "pdf": "expansion/cards/086_juglans-nigra/juglans-nigra_86.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Black Walnut?",
+      "options": [
+       "Spring",
+       "Autumn",
+       "Winter",
+       "Summer"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Black Walnut?",
+      "options": [
+       "Common",
+       "Uncommon",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Black Walnut's card list under Usable Parts?",
+      "options": [
+       "Fruit",
+       "Berry",
+       "Petal",
+       "Twigs"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Black Walnut's card list?",
+      "options": [
+       "Juglone",
+       "Rosmarinic acid",
+       "Mucilage",
+       "Inulin"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}
