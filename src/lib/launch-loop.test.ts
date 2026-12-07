@@ -68,7 +68,7 @@ describe('the scanner is reachable from anywhere', () => {
     expect(NAV).toContain("href: '/scan'");
   });
 
-  it('keeps the bar to six, because the labels no longer fit in seven', () => {
+  it('keeps the bar to five (D2.3), because the labels no longer fit in seven', () => {
     /*
      * MEASURED, NOT CHOSEN. Seven slots divided a 390px bar into about 53px each, which held
      * only while every label was short. Renaming Herbdex to Collection put a 60px label in a
@@ -82,7 +82,7 @@ describe('the scanner is reachable from anywhere', () => {
      * unchanged.
      */
     const links = NAV.match(/href: '\/[a-z-]*'/g) ?? [];
-    expect(links.length).toBe(7); // Quests became the seventh tab (owner decision 2026-11-27); the 320px fit is measured in docs/release/v1-nav-measurement.md
+    expect(links.length).toBe(5); // D2.3 (owner-approved 2026-12-07): Home, Collection, Scan, Garden, Explore
   });
 });
 

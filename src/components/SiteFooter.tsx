@@ -16,7 +16,7 @@ import { DeckCta } from '@/components/shop/DeckCta';
  */
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-violet-800/60 px-4 pt-8 pb-24 sm:pb-10">
+    <footer className="site-footer mt-16 border-t border-violet-800/60 px-4 pt-8 pb-24 sm:pb-10">
       <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <nav aria-label="Site information">
           {/* `min-h-11` on each link, matching the 44px target every other control on the

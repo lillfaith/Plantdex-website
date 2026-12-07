@@ -375,9 +375,9 @@ body {
  * handles it unevenly). Idle icons and labels are a lavender-grey, the active one gold.
  */
 @utility nav-bar {
-  background: linear-gradient(180deg, #c49ce8 0%, #b88ad9 100%);
-  border: 1px solid #7c4fa8;
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.5);
+  /* D2.3: one solid plum bar on every page (d23-system). Selected/idle cues live in the `.nav-bar` rules in the D2.3 block at the foot of this file. */
+  background: var(--d2-plum-900);
+  border-top: 1px solid var(--d2-plum-700);
 }
 
 /* Visible, high-contrast focus for keyboard users on every interactive element. */
@@ -3158,18 +3158,6 @@ main[data-shade='home'] > section::after {
   image-rendering: pixelated;
 }
 
-/*
- * BRIGHT LAVENDER NAVIGATION (owner 2026-11-27): slightly darker and more saturated than every page ground, never near-black and never neon. Icons and labels are
- * deep plum. The selected tab is the card violet (#9C20F8) with a butter top rule and a blush foot. Structure and safe-area padding are unchanged.
- */
-.nav-bar :is(a, button) { color: #2b1650; }
-.nav-bar :is(a, button):hover:not([aria-current='page']) { background: rgb(255 255 255 / 0.3); color: #2b1650; }
-.nav-bar a[aria-current='page'] {
-  background: linear-gradient(180deg, #9556c6 0%, #8f50c0 100%);
-  color: #fff;
-  box-shadow: inset 0 2px 0 #ffe27a, inset 0 -3px 0 #f2c5de;
-}
-.nav-bar [class*='bg-brand-gold'] { background: #ffe27a; }
 
 :root {
   /* CARD-DERIVED PALETTE. Anchors verified against the 54 approved card fronts (hue-family pixel clustering): violet #9C24FC (45% of the violet family), orchid #CC6CF4,
@@ -3441,18 +3429,8 @@ body:has(#profile) main .font-botanical { font-size: max(1em, 0.9rem); }
 @media (max-width: 380px) {
   main h1:not([class*='text-center']):not([class*='mx-auto']) { padding-right: 8rem; }
 }
-/* 320px: seven tabs share 320px, so the labels tighten (and never clip) rather than the last one being cut off. */
-@media (max-width: 340px) {
-  .nav-bar ul { gap: 0; padding-inline: 0; }
-  .nav-bar li { min-width: 0; }
-  .nav-bar a { padding-inline: 0; font-size: 0.66rem; letter-spacing: -0.03em; }
-}
 
-/* A software keyboard opening must never leave the fixed bottom nav sitting over the field being typed into (Android resizes the viewport,
-   iOS shows it above the keyboard). While a text field has focus on a phone the nav steps out of the way and returns on blur. */
-@media (max-width: 639px) {
-  body:has(input:not([type='checkbox']):not([type='radio']):not([type='file']):focus, textarea:focus, select:focus) .nav-bar { display: none; }
-}
+/* Nav + sticky action bar step out of the way while a text field has focus on a phone (D2.3: shared shell), and while any modal dialog (the discovery reveal, a confirmation) is open. See the D2.3 block at the foot. */
 
 /* Challenges and Progress read as one centred column on wide screens, so the rail, the steps and the primary action line up. */
 @media (min-width: 900px) {
@@ -5123,3 +5101,156 @@ body:has(.earned-card) .refusal-host {
   main[data-shade='scan'] > div.mt-8 { order: 3; }
 }
 
+
+/* ================================================================================================
+ * D2.3 SHARED VISUAL SYSTEM (owner-approved 2026-12-07; source: docs/release/design-direction/d2-3/d23-system.md
+ * on d2-2/d22-system). Token and class names keep the mockups' `d2-` prefix on purpose so a lane can lift
+ * a rule from a mockup unchanged. Nothing here recolours an existing component; it adds a vocabulary and the shell.
+ *
+ * FOUR ENVIRONMENTS, ONE PER SCREEN, NEVER MIXED IN A FRAME:
+ *   env-play (Home, Garden, Scan, reveal) | env-collect (Collection) | env-learn (profile, learning, Research, Journal) | env-trust (auth, consent, settings, errors)
+ * Gold means a primary action or an EARNED milestone and nothing else. Pink is decorative only. Red is destructive only.
+ * ================================================================================================ */
+:root {
+  --d2-plum-950: #170d2b; --d2-plum-900: #21113d; --d2-plum-800: #2e1a52; --d2-plum-700: #42296f; --d2-plum-600: #5a3f8c;
+  --d2-lav-100: #f6ebfd; --d2-lav-200: #e6d3fa; --d2-lav-300: #c9a8ee;
+  --d2-gold-100: #ffe5a0; --d2-gold-300: #ffd54a; --d2-gold-500: #f2c75c; --d2-gold-700: #b8892a;
+  --d2-danger-600: #b3261e; --d2-danger-300: #ff8f7a; --d2-danger-100: #ffe4dd; --d2-danger-900: #7a1f17;
+  /* Contrast-safe text on ivory/lavender: ink 15:1, ink-2 8.5:1 on ivory. Replaces lavender-on-ivory (violet-300/400) wherever the ground is light. */
+  --d2-ivory: #fbf4e4; --d2-ivory-2: #f3e7cc; --d2-ink: #2a1450; --d2-ink-2: #54417a; --d2-util: #efe8f8;
+  --d2-serif: var(--font-fraunces), Fraunces, Georgia, serif;
+  --d2-sans: var(--font-outfit), Outfit, system-ui, sans-serif;
+  --d2-t-display: 34px; --d2-t-title: 26px; --d2-t-section: 20px; --d2-t-body: 16px; --d2-t-label: 15px; --d2-t-cap: 13px;
+  --d2-1: 4px; --d2-2: 8px; --d2-3: 12px; --d2-4: 16px; --d2-5: 24px; --d2-6: 32px; --d2-gutter: 16px;
+  --d2-tap: 44px; --d2-primary-h: 52px;
+  --d2-focus: #ffffff;
+  /* Card stage tokens. Gold on a card is an earned milestone ONLY; an undiscovered card never uses it. */
+  --d2-stage-undisc-bg: #241446; --d2-stage-undisc-edge: #4a3a70; --d2-stage-learned: var(--d2-lav-300); --d2-stage-mastered: var(--d2-gold-500);
+  /* Persistent bottom controls. nav-total and bar-h are MEASURED from the real elements at run time (SiteNav / StickyAction)
+     and these are only the first-paint fallbacks. Clearance is derived, never a fixed 140px:
+       clear-b = bar-h + max(scan-rise - bar-h, 0) + nav-total + 16   (nav-total already includes env(safe-area-inset-bottom)) */
+  --d2-scan-rise: 14px;
+  --d2-nav-total: calc(64px + env(safe-area-inset-bottom, 0px));
+  --d2-bar-h: 0px;
+  --d2-clear-b: calc(var(--d2-bar-h) + max(var(--d2-scan-rise) - var(--d2-bar-h), 0px) + var(--d2-nav-total) + 16px);
+}
+.env-play { background: var(--d2-plum-950); color: var(--d2-lav-100); }
+.env-collect { background: var(--d2-plum-900); color: var(--d2-lav-100); }
+.env-learn { background: var(--d2-ivory); color: var(--d2-ink); --d2-focus: var(--d2-plum-950); }
+.env-trust { background: var(--d2-util); color: var(--d2-ink); --d2-focus: var(--d2-plum-950); }
+.env-learn .d2-cap, .env-trust .d2-cap, .env-learn .d2-eyebrow, .env-trust .d2-eyebrow { color: var(--d2-ink-2); }
+
+/* ---- type scale: serif for identities and headings, Outfit for labels and body ---- */
+.d2-display { font: 600 var(--d2-t-display)/1.08 var(--d2-serif); }
+.d2-title { font: 600 var(--d2-t-title)/1.12 var(--d2-serif); }
+.d2-section { font: 600 var(--d2-t-section)/1.2 var(--d2-serif); }
+.d2-sci { font: italic 600 var(--d2-t-body)/1.2 var(--d2-serif); }
+.d2-body { font: 400 var(--d2-t-body)/1.45 var(--d2-sans); }
+.d2-label { font: 500 var(--d2-t-label)/1.25 var(--d2-sans); }
+.d2-eyebrow { font: 500 13px/1.2 var(--d2-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--d2-lav-300); }
+.d2-cap { font: 400 var(--d2-t-cap)/1.35 var(--d2-sans); color: var(--d2-lav-200); }
+
+/* ---- surface tiers: pick ONE per group ---- */
+.d2-canvas { background: none; padding: 0; }
+.d2-rule { height: 1px; background: var(--d2-plum-700); border: 0; }
+.d2-list > * + * { border-top: 1px solid var(--d2-plum-700); }
+.d2-surface { background: rgb(66 41 111 / 0.45); padding: 12px 14px; }
+.d2-surface--scrim { background: rgb(23 13 43 / 0.86); padding: 10px 14px; }
+.d2-frame { position: relative; padding: 6px; background: var(--d2-plum-900); box-shadow: 0 0 0 2px var(--d2-gold-700), 0 0 0 4px var(--d2-plum-950), 0 0 0 6px var(--d2-lav-300); }
+.d2-editorial { background: var(--d2-ivory); color: var(--d2-ink); padding: 20px var(--d2-gutter) 24px; --d2-focus: var(--d2-plum-950); }
+.d2-editorial .d2-cap, .d2-editorial .d2-eyebrow { color: var(--d2-ink-2); }
+.d2-editorial .d2-rule { background: var(--d2-ivory-2); }
+.d2-utility { background: var(--d2-util); color: var(--d2-ink); padding: 16px; border: 1px solid var(--d2-lav-300); --d2-focus: var(--d2-plum-950); }
+.d2-utility .d2-cap { color: var(--d2-ink-2); }
+
+/* ---- buttons: primary gold (700), secondary, tertiary, destructive (two-step) ---- */
+.d2-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: var(--d2-tap); padding: 0 20px; border: 0; font: 500 16px/1.15 var(--d2-sans); color: var(--d2-ink); cursor: pointer; text-decoration: none; text-align: center; }
+.d2-btn--primary { min-height: var(--d2-primary-h); font-weight: 700; font-size: 17px; background: var(--d2-gold-500); box-shadow: inset 0 -4px 0 var(--d2-gold-700), inset 0 2px 0 var(--d2-gold-100); }
+.d2-btn--secondary { background: transparent; color: var(--d2-lav-100); box-shadow: inset 0 0 0 1.5px var(--d2-lav-300); }
+.d2-btn--tertiary { width: auto; padding: 0 4px; background: none; color: var(--d2-lav-100); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.d2-editorial .d2-btn--secondary, .d2-utility .d2-btn--secondary, .env-learn .d2-btn--secondary, .env-trust .d2-btn--secondary { color: var(--d2-ink); box-shadow: inset 0 0 0 1.5px var(--d2-ink-2); }
+.d2-editorial .d2-btn--tertiary, .d2-utility .d2-btn--tertiary, .env-learn .d2-btn--tertiary, .env-trust .d2-btn--tertiary { color: var(--d2-ink); }
+/* Destructive is red, never pink: always a verb + object label ("Delete account"), always a confirmation step. quiet = first step; solid = confirm step only. */
+.d2-btn--danger-quiet { background: transparent; color: var(--d2-danger-300); box-shadow: inset 0 0 0 1.5px var(--d2-danger-300); }
+.d2-utility .d2-btn--danger-quiet, .d2-editorial .d2-btn--danger-quiet, .env-learn .d2-btn--danger-quiet, .env-trust .d2-btn--danger-quiet { color: var(--d2-danger-600); box-shadow: inset 0 0 0 1.5px var(--d2-danger-600); }
+.d2-btn--danger { background: var(--d2-danger-600); color: #fff; font-weight: 700; }
+.d2-danger-note { background: var(--d2-danger-100); color: var(--d2-danger-900); padding: 12px 14px; border-left: 4px solid var(--d2-danger-600); font: 400 15px/1.4 var(--d2-sans); }
+.d2-btn[disabled], .d2-btn--disabled { background: var(--d2-plum-700); color: #d9ccf0; box-shadow: none; cursor: not-allowed; font-weight: 500; }
+.d2-utility .d2-btn[disabled], .d2-editorial .d2-btn[disabled], .env-learn .d2-btn[disabled], .env-trust .d2-btn[disabled] { background: #ddd3ea; color: #4d3b6e; }
+.d2-btn:active { transform: translateY(2px); }
+.d2-field { display: block; width: 100%; min-height: var(--d2-tap); padding: 10px 12px; font: 400 16px var(--d2-sans); color: var(--d2-ink); background: #fff; border: 1.5px solid var(--d2-ink-2); }
+.d2-field[aria-invalid='true'] { border: 2px solid var(--d2-danger-600); }
+.d2-error { display: flex; gap: 6px; align-items: flex-start; font: 500 14px/1.35 var(--d2-sans); color: var(--d2-danger-900); margin-top: 6px; }
+.d2-error::before { content: '!'; flex: none; width: 18px; height: 18px; display: grid; place-items: center; background: var(--d2-danger-600); color: #fff; font-weight: 700; font-size: 13px; }
+
+/* ---- focus: one ring, colour from the ground (white on dark 18.6:1, plum-950 on ivory/lavender 15+:1). The offset keeps a dark gap round a gold button. ---- */
+.d2-btn:focus-visible, .d2-field:focus-visible { outline: 3px solid var(--d2-focus); outline-offset: 3px; border-radius: 0; }
+.nav-bar a:focus-visible { outline: 3px solid #ffffff; outline-offset: -3px; border-radius: 0; }
+
+/* ---- card stage tokens: never colour alone (each also carries a word) ---- */
+.stage-undiscovered { background: var(--d2-stage-undisc-bg); box-shadow: inset 0 0 0 2px var(--d2-stage-undisc-edge); }
+.stage-discovered { box-shadow: none; }
+.stage-learned { box-shadow: 0 0 0 2px var(--d2-stage-learned); }
+.stage-mastered { box-shadow: 0 0 0 2px var(--d2-stage-mastered), 0 0 0 4px var(--d2-plum-950); }
+.ins { width: 48px; height: 48px; image-rendering: pixelated; display: block; }
+.ins.sm { width: 40px; height: 40px; } .ins.lg { width: 60px; height: 60px; }
+
+/* ---- progress: gold only for an earned reward track ---- */
+.d2-bar { height: 6px; background: var(--d2-plum-700); }
+.d2-bar > i { display: block; height: 100%; background: var(--d2-lav-300); }
+.d2-bar--gold > i { background: var(--d2-gold-300); }
+.env-learn .d2-bar { background: var(--d2-ivory-2); }
+.env-learn .d2-bar > i { background: var(--d2-ink); }
+
+/* ================= SHARED SHELL: bottom navigation (five tabs) + StickyAction ================= */
+.nav-bar ul { list-style: none; margin: 0; }
+.d2-tab { position: relative; display: flex; text-decoration: none; }
+@media (max-width: 639px) {
+  .nav-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .nav-bar ul { display: flex; height: 64px; padding: 0; gap: 0; }
+  .nav-bar li { flex: 1 1 0; min-width: 0; position: relative; }
+  .d2-tab { flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; width: 100%; height: 100%; padding: 0 0 9px; font: 500 12px/1 var(--d2-sans); color: var(--d2-lav-300); text-align: center; }
+  .d2-tab > span:not(.key) { max-width: 100%; padding: 0 2px 4px; margin-bottom: -4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .d2-tab .pdx-ico { font-size: 1.5rem; line-height: 1; }
+  /* ONE active indicator for the four plain tabs: ivory top bar + tinted cell + bold underlined label (+ aria-current). Nothing else. */
+  .d2-tab[aria-current='page'] { color: var(--d2-lav-100); font-weight: 700; background: linear-gradient(var(--d2-plum-800), var(--d2-plum-800)) center 6px / calc(100% - 10px) calc(100% - 6px) no-repeat; }
+  .d2-tab[aria-current='page']::before { content: ''; position: absolute; top: -1px; left: 50%; width: 32px; margin-left: -16px; height: 4px; background: var(--d2-ivory); }
+  .d2-tab[aria-current='page'] > span:not(.key) { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+  /* Scan: RESTING = gold key, ink glyph (the verb). SELECTED = key turns ivory with a gold ring, so it reads "you are here" and is never the permanent state. */
+  .d2-tab.scan, .d2-tab.scan[aria-current='page'] { background: none; }
+  .d2-tab.scan[aria-current='page']::before { display: none; }
+  .d2-tab.scan .key { position: absolute; top: calc(-1 * var(--d2-scan-rise) - 1px); left: 50%; margin-left: -26px; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: var(--d2-gold-500); color: var(--d2-ink); font-size: 1.6rem; box-shadow: inset 0 -4px 0 var(--d2-gold-700), inset 0 2px 0 var(--d2-gold-100); }
+  .d2-tab.scan[aria-current='page'] .key { background: var(--d2-ivory); box-shadow: inset 0 -4px 0 #cdbf9c, 0 0 0 3px var(--d2-plum-900), 0 0 0 5px var(--d2-gold-500); }
+}
+/* Large text / zoom (CSS viewport under 260px): icon-only, names stay accessible. */
+@media (max-width: 260px) {
+  .d2-tab > span:not(.key) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .d2-tab { justify-content: center; padding-bottom: 0; }
+}
+/* Desktop: the bar becomes the floating pill at the top; the Scan key is an ordinary gold chip there (no raise). */
+@media (min-width: 640px) {
+  .nav-bar { border-radius: 9999px; border: 1px solid var(--d2-plum-700); }
+  .nav-bar ul { display: flex; gap: 4px; padding: 6px 12px; }
+  .d2-tab { flex-direction: row; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 9999px; font: 500 14px/1 var(--d2-sans); color: var(--d2-lav-300); }
+  .d2-tab:hover:not([aria-current='page']) { background: var(--d2-plum-800); color: var(--d2-lav-100); }
+  .d2-tab[aria-current='page'] { background: var(--d2-plum-800); color: var(--d2-lav-100); font-weight: 700; box-shadow: inset 0 -3px 0 var(--d2-ivory); }
+  .d2-tab.scan .key { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: var(--d2-gold-500); color: var(--d2-ink); font-size: 1rem; }
+  .d2-tab.scan[aria-current='page'] .key { background: var(--d2-ivory); box-shadow: 0 0 0 2px var(--d2-gold-500); }
+}
+/* The nav and the sticky bar step out of the way while a text field has focus (keyboard workflow) and while any modal dialog
+   (the discovery reveal, a confirmation) is open. They measure as 0 high then, so the clearance collapses with them. */
+body:has(input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']):focus, textarea:focus, select:focus, [contenteditable='true']:focus) :is(.nav-bar, .d2-sticky),
+body:has(dialog:modal) :is(.nav-bar, .d2-sticky),
+body:has([data-reveal-open]) :is(.nav-bar, .d2-sticky) { display: none; }
+
+/* StickyAction: sits above the nav; its bottom padding absorbs the raised Scan key so the key never covers an action.
+   Height is measured by <StickyAction> and published as --d2-bar-h; pages and the footer read --d2-clear-b. */
+.d2-sticky { position: fixed; left: 0; right: 0; bottom: var(--d2-nav-total); z-index: 45; display: flex; flex-direction: column; gap: 8px; align-items: stretch; padding: 12px var(--d2-gutter) calc(12px + var(--d2-scan-rise)); background: var(--d2-plum-900); border-top: 1px solid var(--d2-plum-700); }
+.d2-sticky--row { flex-direction: row; }
+.d2-sticky--row > * { flex: 1 1 0; }
+@media (min-width: 640px) { .d2-sticky { bottom: 0; padding-bottom: 12px; } }
+/* A short viewport (text at 200%, landscape) cannot spare a sticky bar: it joins the end of the content instead. */
+@media (max-height: 480px) { .d2-sticky { position: static; } }
+/* The footer is the last element of every page, so it carries the derived clearance on a phone. */
+@media (max-width: 639px) { .site-footer { padding-bottom: var(--d2-clear-b); } }
+@media (prefers-reduced-motion: reduce) { .d2-btn:active { transform: none; } }

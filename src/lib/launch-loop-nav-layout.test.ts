@@ -3,32 +3,46 @@ import { describe, expect, it } from 'vitest';
 
 const nav = readFileSync('src/components/SiteNav.tsx', 'utf8');
 const code = nav.replace(/\/\*[\s\S]*?\*\//g, '');
+const css = readFileSync('src/app/globals.css', 'utf8');
 
-describe('primary navigation (two layouts for the owner to choose between)', () => {
+describe('primary navigation (D2.3: five tabs)', () => {
   it('keeps the label "Collection": renaming it is the owner\'s decision', () => {
     expect(code).toMatch(/label: 'Collection'/);
     expect(code).not.toMatch(/label: 'Cards'/);
   });
 
-  it('defaults to the seven-tab layout; the six-tab layout is build-flagged', () => {
-    expect(code).toMatch(/NEXT_PUBLIC_NAV_LAYOUT === 'six'/);
-    expect(code.match(/\{ href: '\//g)?.length).toBe(7);
+  it('is exactly Home, Collection, Scan, Garden, Explore, and the Scan tab is the raised key', () => {
+    const labels = [...code.matchAll(/label: '([^']+)'/g)].map((m) => m[1]);
+    expect(labels).toEqual(['Home', 'Collection', 'Scan', 'Garden', 'Explore']);
+    expect(code).toMatch(/scan: true/);
+    expect(code).not.toMatch(/NEXT_PUBLIC_NAV_LAYOUT|MORE_HREFS/);
   });
 
-  it('the six-tab layout tucks exactly Journal and Learn under a labelled, keyboard-closable More', () => {
-    expect(code).toMatch(/MORE_HREFS = \['\/journal', '\/learn'\]/);
-    expect(code).toMatch(/aria-expanded=\{moreOpen\}/);
-    expect(code).toMatch(/e\.key === 'Escape'/);
-    expect(code).toMatch(/aria-controls="nav-more"/);
+  it('Explore stays lit for Quests and Journal, which lost their own tabs', () => {
+    expect(code).toMatch(/also: \['\/quests', '\/journal'\]/);
+    expect(readFileSync('src/app/learn/page.tsx', 'utf8')).toMatch(/href: '\/quests'[\s\S]*href: '\/journal'/);
   });
 
-  it('keeps the safe-area padding and tap targets of at least 48px on a phone', () => {
-    expect(code).toMatch(/pb-\[env\(safe-area-inset-bottom\)\]/);
-    expect(code).toMatch(/min-h-12/);
+  it('Scan has a resting state and a DISTINCT selected state', () => {
+    expect(css).toMatch(/\.d2-tab\.scan \.key \{[^}]*background: var\(--d2-gold-500\)/);
+    expect(css).toMatch(/\.d2-tab\.scan\[aria-current='page'\] \.key \{[^}]*background: var\(--d2-ivory\)/);
+  });
+
+  it('keeps the safe-area padding, publishes its measured height, and hides for keyboard, dialogs and the reveal', () => {
+    expect(css).toMatch(/\.nav-bar \{ padding-bottom: env\(safe-area-inset-bottom/);
+    expect(code).toMatch(/--d2-nav-total/);
+    expect(css).toMatch(/body:has\(dialog:modal\) :is\(\.nav-bar, \.d2-sticky\)/);
     expect(readFileSync('src/app/layout.tsx', 'utf8')).toMatch(/viewportFit: 'cover'/);
   });
 
   it('does not put the Field Board in the bar', () => {
     expect(code).not.toMatch(/leaderboard/);
+  });
+
+  it('StickyAction derives its clearance from measured controls, never a fixed number', () => {
+    const sticky = readFileSync('src/components/ui/StickyAction.tsx', 'utf8');
+    expect(sticky).toMatch(/--d2-bar-h/);
+    expect(sticky).toMatch(/offsetHeight/);
+    expect(css).toMatch(/--d2-clear-b: calc\(var\(--d2-bar-h\) \+ max\(var\(--d2-scan-rise\) - var\(--d2-bar-h\), 0px\) \+ var\(--d2-nav-total\) \+ 16px\)/);
   });
 });
