@@ -21,3 +21,6 @@ Client-only and conservative (skips a claim the server would refuse). Revert the
 
 ## Does this need the owner? (coordinator fills in)
 Approved by the owner 2026-12-07 in session. Landed via an exact-path rule in `agents/ownership.json` (precedent #84); no globs.
+
+
+Addendum (2026-12-07, owner-approved in session): src/lib/receipt-floor-ambiguity.test.ts, the 0.15 floor ambiguity tests, added as a ninth exact path.
