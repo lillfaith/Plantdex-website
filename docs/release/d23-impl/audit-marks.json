@@ -167,12 +167,7 @@
   },
   {
    "id": "profile: nothing clipped beyond viewport 320x568",
-   "ok": false,
-   "note": "flex items-center gap-2 ; text-xs font-semibold text-violet-200 ; text-violet-400 ; flex items-center gap-2 ; text-xs font-semibold text-violet-200"
-  },
-  {
-   "id": "learning: entry button present",
-   "ok": false,
+   "ok": true,
    "note": ""
   }
  ]

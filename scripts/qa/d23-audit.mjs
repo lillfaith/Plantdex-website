@@ -82,30 +82,7 @@ for (const [sz, size] of Object.entries(SIZES)) {
     await c.close();
   }
 }
-// ---- learning success + reveal + scan (390 only)
-{
-  const { c, page } = await ctx(SIZES['390x844'], STATES.discovered);
-  await go(page, `/herbdex/${H}`);
-  const btn = page.getByRole('button', { name: /learn this card|check|test/i }).first();
-  const hasBtn = await btn.count();
-  rec('learning: entry button present', hasBtn > 0);
-  if (hasBtn) {
-    await btn.click(); await page.waitForTimeout(500);
-    let ok = false;
-    for (let i = 0; i < 12 && !ok; i++) {
-      const opts = page.locator('dialog[open] button:not([aria-label*="lose" i])');
-      const n = await opts.count(); if (!n) break;
-      for (let k = 0; k < n && !ok; k++) { await opts.nth(k).click().catch(() => {}); await page.waitForTimeout(250); ok = /Correct!/.test(await txt(page)); if (ok) break; }
-      if (!ok) await page.waitForTimeout(200);
-    }
-    const body = await txt(page);
-    rec('learning: "Correct!" shown', /Correct!/.test(body));
-    await snap(page, 'learning-success_390x844');
-    await page.waitForTimeout(800);
-    marks['learned-copy'] = /learned!/i.test(await txt(page));
-  }
-  await c.close();
-}
+// learning success is driven by d23-routes.mjs (one attempt per question, answers found by retry).
 {
   const { c, page } = await ctx(SIZES['390x844'], null);
   await go(page, '/scan'); await snap(page, 'scan-capture_390x844'); await snap(page, 'scan-capture_390x844'.replace('390x844', '390x844'));

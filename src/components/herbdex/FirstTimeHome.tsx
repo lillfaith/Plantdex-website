@@ -61,7 +61,7 @@ export function FirstTimeHome({ deck }: { deck?: ReactNode }) {
           </div>
         )}
 
-        <div className="px-4 pt-4 pb-4">
+        <div className="ff-ground--stage px-4 pt-4 pb-4">
           <h1 id="first-home-heading" className="ff-title text-center">
             Find a plant. Collect its card.
           </h1>
