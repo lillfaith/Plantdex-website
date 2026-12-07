@@ -320,6 +320,10 @@ export function DiscoveryCelebration({
 
   return (
     <div className="ff-celebrate d2-reveal text-center">
+      <span aria-hidden="true" className="d2-spark" style={{ top: '16%', left: '14%' }} />
+      <span aria-hidden="true" className="d2-spark" style={{ top: '30%', right: '10%' }} />
+      <span aria-hidden="true" className="d2-spark" style={{ top: '46%', left: '8%' }} />
+      <span aria-hidden="true" className="d2-spark" style={{ top: '12%', right: '28%' }} />
       {/*
         IN THE FLOW AND RIGHT-ALIGNED, not absolutely positioned in the corner. This body is
         mounted inside a <dialog> owned by the CALLER — two of them, on two routes — and an

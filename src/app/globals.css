@@ -5265,8 +5265,17 @@ body:has([data-reveal-open]) :is(.nav-bar, .d2-sticky) { display: none; }
 
 /* D2.3 garden: scenic top from the d2-2 environment art, flat beds, selection as a lighter lawn (no box). */
 .d2-garden-bed { background: linear-gradient(var(--d2-plum-800), var(--d2-plum-900)); position: relative; }
-.d2-garden-bed::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 96px; background: url('/env/garden22-empty.png') top center / 100% auto no-repeat; image-rendering: pixelated; opacity: 0.9; pointer-events: none; }
+.d2-garden-bed::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 96px; background: var(--d2-garden-art) top center / 100% auto no-repeat; image-rendering: pixelated; opacity: 0.9; pointer-events: none; }
 .d2-garden-bed > ul { position: relative; }
 .d2-bed::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: 3.6rem; height: 10px; border-radius: 50%; background: var(--d2-plum-950); opacity: 0.55; z-index: 0; }
 .d2-bed[data-selected='true'] { background: color-mix(in srgb, var(--d2-lav-300) 14%, transparent); }
 .d2-garden-action { background: var(--d2-plum-800); border: 1px solid var(--d2-plum-700); }
+.d2-garden-list { background: var(--d2-plum-900); border: 1px solid var(--d2-plum-700); }
+.d2-garden-chip { background: var(--d2-plum-800); color: var(--d2-lav-100); border: 1px solid var(--d2-plum-700); }
+.d2-garden-chip[aria-pressed='true'] { background: color-mix(in srgb, var(--d2-lav-300) 22%, var(--d2-plum-800)); border-color: var(--d2-lav-300); }
+.d2-garden-chip:focus-visible { outline: 2px solid var(--d2-focus); outline-offset: 2px; }
+
+/* D2.3 reveal sparkles: a few static points that fade in once. No loop. */
+.d2-spark { position: absolute; width: 4px; height: 4px; background: var(--d2-gold-100); z-index: -1; pointer-events: none; animation: d2-spark-in 600ms ease-out 400ms 1 both; }
+@keyframes d2-spark-in { from { opacity: 0; } to { opacity: 0.85; } }
+@media (prefers-reduced-motion: reduce) { .d2-spark { animation: none; opacity: 0.85; } }

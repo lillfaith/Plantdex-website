@@ -29,6 +29,7 @@ const CARD_LINE: Record<ResultView['card'], string> = {
 export function ScanStageResults({
   view,
   photoUrl,
+  cardThumb = null,
   onNext,
   onNoneMatch,
   onAnotherAngle,
@@ -36,6 +37,8 @@ export function ScanStageResults({
 }: {
   view: ResultView;
   photoUrl: string | null;
+  /** The matched card's art (already resolved through assetPath), when a card is shown beside the photo. */
+  cardThumb?: string | null;
   onNext: () => void;
   onNoneMatch: () => void;
   onAnotherAngle: () => void;
@@ -45,12 +48,23 @@ export function ScanStageResults({
   const primaryIsNone = view.next === 'none-match';
   return (
     <section aria-label="Identification result" data-scan-stage="results" data-result-band={view.band} className="env-play panel space-y-4 p-4">
-      {photoUrl && (
-        <figure className="text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photoUrl} alt="Your photo" className="mx-auto max-h-56 w-auto rounded-xl object-cover" />
-          <figcaption className="mt-1 text-xs font-semibold text-violet-300">Your photo</figcaption>
-        </figure>
+      {(photoUrl || cardThumb) && (
+        <div className="flex items-end justify-center gap-4">
+          {photoUrl && (
+            <figure className="text-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photoUrl} alt="Your photo" className="mx-auto max-h-56 w-auto rounded-xl object-cover" />
+              <figcaption className="mt-1 text-xs font-semibold text-violet-300">Your photo</figcaption>
+            </figure>
+          )}
+          {cardThumb && (
+            <figure className="text-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={cardThumb} alt="The matching Plantdex card" className="mx-auto max-h-56 w-auto rounded-lg object-cover" />
+              <figcaption className="mt-1 text-xs font-semibold text-violet-300">The card</figcaption>
+            </figure>
+          )}
+        </div>
       )}
       <div className="space-y-1 text-center">
         <h2 className="font-display text-2xl font-bold text-gold-plate [overflow-wrap:anywhere]">{view.headline}</h2>

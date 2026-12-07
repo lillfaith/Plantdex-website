@@ -15,6 +15,7 @@ import { Art } from '@/components/challenges/ChallengeArt';
 import { GrowthPlaceholder } from '../GrowthLoader';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { FirstUseHint } from '../ui/FirstUseHint';
+import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
 
 /**
@@ -109,7 +110,7 @@ export function GardenView() {
       </p>
 
       {/* The bed: fuller as the collection grows. */}
-      <div data-tour="garden-bed" className="d2-garden-bed mt-4 min-h-64 overflow-hidden rounded-2xl p-4 pt-24">
+      <div data-tour="garden-bed" style={{ ['--d2-garden-art' as string]: `url(${assetPath('/env/garden22-empty.png')})` }} className="d2-garden-bed mt-4 min-h-64 overflow-hidden rounded-2xl p-4 pt-24">
         {!ready ? (
           <GrowthPlaceholder className="h-48" label="Loading your garden" />
         ) : garden.length === 0 ? (
@@ -248,6 +249,30 @@ export function GardenView() {
           </ul>
         )}
       </div>
+
+      {garden.length > 0 && (
+        <nav aria-label="Planted companions" className="d2-garden-list mt-3 rounded-2xl p-3">
+          <p className="text-xs font-bold tracking-wide text-violet-300 uppercase">Your plants</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {garden.map(({ herbId, stage }) => {
+              const herb = getPrintedCard(herbId);
+              if (!herb) return null;
+              return (
+                <li key={herbId}>
+                  <button
+                    type="button"
+                    aria-pressed={herbId === selectedId}
+                    onClick={() => setPicked(herbId)}
+                    className="d2-garden-chip tap-44 rounded-full px-3 text-xs font-semibold"
+                  >
+                    {herb.commonName} · {MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[stage]]}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
 
       {selectedHerb && selectedEntry && (
         <section aria-live="polite" aria-label="Selected plant" className="d2-garden-action mt-3 rounded-2xl p-4">

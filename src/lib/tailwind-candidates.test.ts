@@ -68,3 +68,13 @@ describe('tailwind can see every class that is written', () => {
     expect(reveal).toMatch(/className="flip-scene[^"]*\bw-\[min\(250px,64vw\)\]/);
   });
 });
+
+describe('garden asset URLs', () => {
+  it('never roots an asset URL at "/" without going through assetPath', () => {
+    const src = readFileSync('src/components/garden/GardenView.tsx', 'utf8');
+    expect(src).toContain("assetPath('/env/garden22-empty.png')");
+    expect(src).not.toMatch(/url\(['"]?\/env\//);
+    expect(src).not.toMatch(/(src|href)=["']\/(env|cards|sprites)\//);
+    expect(readFileSync('src/app/globals.css', 'utf8')).not.toMatch(/url\(['"]?\/env\//);
+  });
+});
