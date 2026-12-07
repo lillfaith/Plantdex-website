@@ -1,0 +1,261 @@
+{
+ "tileset-atlas": {
+  "tile": 16,
+  "rows": [
+   "grass 0-5",
+   "path-dirt autotile (N1 E2 S4 W8)",
+   "path-stone autotile"
+  ]
+ },
+ "bed-oval": {
+  "surface_center": [
+   27,
+   16
+  ],
+  "size": [
+   54,
+   37
+  ]
+ },
+ "bed-kidney": {
+  "surface_center": [
+   28,
+   16
+  ],
+  "size": [
+   56,
+   37
+  ]
+ },
+ "bed-long": {
+  "surface_center": [
+   36,
+   15
+  ],
+  "size": [
+   72,
+   35
+  ]
+ },
+ "bed-round": {
+  "surface_center": [
+   21,
+   16
+  ],
+  "size": [
+   42,
+   37
+  ]
+ },
+ "bed-bean": {
+  "surface_center": [
+   29,
+   16
+  ],
+  "size": [
+   58,
+   37
+  ]
+ },
+ "oak": {
+  "size": [
+   58,
+   68
+  ]
+ },
+ "pine": {
+  "size": [
+   34,
+   56
+  ]
+ },
+ "shrub-green": {
+  "size": [
+   30,
+   24
+  ]
+ },
+ "shrub-blossom": {
+  "size": [
+   30,
+   24
+  ]
+ },
+ "lavender": {
+  "size": [
+   22,
+   28
+  ]
+ },
+ "phlox-pink": {
+  "size": [
+   28,
+   22
+  ]
+ },
+ "rudbeckia": {
+  "size": [
+   26,
+   24
+  ]
+ },
+ "lamp-post": {
+  "size": [
+   18,
+   48
+  ]
+ },
+ "lamp-light-pool": {
+  "size": [
+   48,
+   22
+  ]
+ },
+ "signpost": {
+  "size": [
+   30,
+   38
+  ]
+ },
+ "rock-large": {
+  "size": [
+   28,
+   22
+  ]
+ },
+ "rock-small": {
+  "size": [
+   19,
+   16
+  ]
+ },
+ "stepping-stones": {
+  "size": [
+   40,
+   22
+  ]
+ },
+ "hedge-segment": {
+  "size": [
+   16,
+   22
+  ]
+ },
+ "fence-segment": {
+  "size": [
+   16,
+   22
+  ]
+ },
+ "sprout-generic": {
+  "size": [
+   16,
+   16
+  ]
+ },
+ "garden-scene": {
+  "size": [
+   130,
+   206
+  ],
+  "sprite_slots": [
+   {
+    "id": 0,
+    "shape": "oval",
+    "foot": [
+     29,
+     125
+    ],
+    "bed_xy": [
+     4,
+     106
+    ],
+    "size": [
+     50,
+     35
+    ]
+   },
+   {
+    "id": 1,
+    "shape": "kidney",
+    "foot": [
+     107,
+     121
+    ],
+    "bed_xy": [
+     82,
+     102
+    ],
+    "size": [
+     50,
+     35
+    ]
+   },
+   {
+    "id": 2,
+    "shape": "long",
+    "foot": [
+     27,
+     158
+    ],
+    "bed_xy": [
+     1,
+     140
+    ],
+    "size": [
+     52,
+     33
+    ]
+   },
+   {
+    "id": 3,
+    "shape": "bean",
+    "foot": [
+     108,
+     157
+    ],
+    "bed_xy": [
+     83,
+     138
+    ],
+    "size": [
+     50,
+     35
+    ]
+   },
+   {
+    "id": 4,
+    "shape": "round",
+    "foot": [
+     30,
+     193
+    ],
+    "bed_xy": [
+     8,
+     174
+    ],
+    "size": [
+     44,
+     35
+    ]
+   },
+   {
+    "id": 5,
+    "shape": "oval",
+    "foot": [
+     107,
+     191
+    ],
+    "bed_xy": [
+     82,
+     172
+    ],
+    "size": [
+     50,
+     35
+    ]
+   }
+  ],
+  "ground_top": 72
+ }
+}
