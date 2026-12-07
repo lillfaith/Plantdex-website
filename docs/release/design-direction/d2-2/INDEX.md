@@ -6,9 +6,24 @@ All images are MOCKUPS rendered from static HTML, not screenshots of the app. `@
 
 Other branches (`design/direction-a-field-guide`, `-b-pocket-dex`, `-c-dusk-meadow`, `-d-hybrid`, `-d-hybrid-2`, `design/reference-board`) are earlier explorations: SUPERSEDED, not merged here.
 
-Totals: FINAL 0, SUPERSEDED 101, REFERENCE 52
+Totals: FINAL 55, SUPERSEDED 122, REFERENCE 68
 
 ## FINAL
+
+### `d2-2/c/png/` (26)
+D2.2 authoritative (this pass). Supersedes every D, D2 and D2.1 image of the same screen.
+
+`contact-sheet-c.png`, `explore-320.png`, `explore-compare-d21.png`, `explore-full-scroll-320.png`, `explore-full-scroll.png`, `explore.png`, `garden-compare-d2-d21.png`, `garden-empty-320.png`, `garden-empty.png`, `garden-learned-320.png`, `garden-learned-mastery-sheet-320.png`, `garden-learned-mastery-sheet.png`, `garden-learned.png`, `garden-sprite-scale-comparison.png`, `garden-sprout-320.png`, `garden-sprout.png`, `reveal-320.png`, `reveal-compare-d2-d21.png`, `reveal-f1.png`, `reveal-f2.png`, `reveal-f3.png`, `reveal-f4.png`, `reveal-f5.png`, `reveal-reduced-motion.png`, `reveal-storyboard.png`, `reveal.png`
+
+### `d2-2/compare/png/` (17)
+Before/after sheets: D2 | D2.1 | D2.2. Review aids, not screens.
+
+`compare-explore-320.png`, `compare-explore.png`, `compare-garden-320.png`, `compare-garden-discovered.png`, `compare-garden-empty.png`, `compare-garden-learned.png`, `compare-home-collector.png`, `compare-home-first-find.png`, `compare-home-learning-320.png`, `compare-home-learning.png`, `compare-home-mastery-320.png`, `compare-home-mastery.png`, `compare-home-new.png`, `compare-home-research.png`, `compare-reveal-320.png`, `compare-reveal-storyboard.png`, `compare-reveal.png`
+
+### `d2-2/home/png/` (12)
+D2.2 authoritative (this pass). Supersedes every D, D2 and D2.1 image of the same screen.
+
+`home-1-new-320x568.png`, `home-1-new-390x844.png`, `home-2-first-find-320x568.png`, `home-2-first-find-390x844.png`, `home-3-learning-320x568.png`, `home-3-learning-390x844.png`, `home-4-mastery-320x568.png`, `home-4-mastery-390x844.png`, `home-5-research-320x568.png`, `home-5-research-390x844.png`, `home-6-collector-320x568.png`, `home-6-collector-390x844.png`
 
 ## SUPERSEDED
 
@@ -16,6 +31,11 @@ Totals: FINAL 0, SUPERSEDED 101, REFERENCE 52
 Direction D. Historical; keep for provenance.
 
 `01-home-new.png`, `02-home-returning.png`, `03-scan-capture-320x568.png`, `03-scan-capture.png`, `04-camera-blocked.png`, `05-photo-review.png`, `06-consent.png`, `07-identifying.png`, `08-result-likely-320x568.png`, `08-result-likely.png`, `09-result-ambiguous.png`, `10-result-weak.png`, `11-scan-expired.png`, `12a-account-gate.png`, `12b-create-account.png`, `13-reveal-320x568.png`, `13-reveal.png`, `14-garden-after-award.png`, `14b-garden-first-find.png`
+
+### `d2-2/compare/src-d2/` (21)
+D2 images restored from git history (commits 49a8e78e, 47a1b6df) only so before/after sheets can show them.
+
+`explore.png`, `garden-dandelion-320.png`, `garden-dandelion.png`, `garden-empty-320.png`, `garden-empty.png`, `home-new-320.png`, `home-new.png`, `home-returning-320.png`, `home-returning.png`, `reveal-320.png`, `reveal-storyboard.png`, `reveal.png`, `s2-01-collection-2col-320x568.png`, `s2-01-collection-2col.png`, `s2-02a-plant-detail-top.png`, `s2-03a-field-pass-320x568.png`, `s2-03a-field-pass.png`, `s2-04-scan-ambiguous.png`, `s2-04-scan-likely-320x568.png`, `s2-04-scan-likely.png`, `s2-04-scan-photo-review.png`
 
 ### `d2/environment/reveal/storyboard/` (6)
 Old D2 reveal storyboard. Replaced by the D2.2 reveal storyboard.
@@ -33,7 +53,7 @@ D2.1 contact sheet.
 `contact-sheet.png`
 
 ### `d2/png/` (32)
-D2.1 screen; replaced by the D2.2 version (Home: d2-2/home; Garden, Reveal, Explore: d2-2 branch C work).
+D2.1 screen; replaced by the D2.2 version (Home: d2-2/home/png; Garden, Reveal, Explore: d2-2/c/png).
 
 `explore-full-320.png`, `explore-full.png`, `explore-twocol-320.png`, `explore-twocol.png`, `garden-empty-320.png`, `garden-empty.png`, `garden-learned-320.png`, `garden-learned.png`, `garden-sprout-320.png`, `garden-sprout.png`, `home-collector-320.png`, `home-collector.png`, `home-first-find-320.png`, `home-first-find.png`, `home-learning-320.png`, `home-learning.png`, `home-mastery-320.png`, `home-mastery.png`, `home-new-320.png`, `home-new.png`, `home-research-320.png`, `home-research.png`, `reveal-320.png`, `reveal-f1.png`, `reveal-f2.png`, `reveal-f3.png`, `reveal-f4.png`, `reveal-f5.png`, `reveal-f6.png`, `reveal-f7.png`, `reveal-storyboard.png`, `reveal.png`
 
@@ -48,7 +68,7 @@ D2.1 screens-2 comparison / contact sheet.
 `collection-compare.png`, `contact-sheet-320.png`, `contact-sheet-390.png`
 
 ### `d2/screens-2/png/` (33)
-D2.1 screen in a D2.2 review area (Collection, Plant Detail, Field Pass, photo review, likely/ambiguous, Field Board); replaced by the D2.2 version.
+D2.1 screen in a D2.2 review area (Collection, Plant Detail, Field Pass, photo review, likely/ambiguous, Field Board); replaced by the D2.2 version in d2-2/b/ (where B delivered it; see README for any gap).
 
 `01-collection-2col-320x568.png`, `01-collection-2col.png`, `01-collection-3col-320x568.png`, `01-collection-3col.png`, `01c-collection-scrolled-45.png`, `01d-collection-empty-320x568.png`, `01d-collection-empty.png`, `01e-collection-seed-shelf-320x568.png`, `01e-collection-seed-shelf.png`, `01f-collection-journal-320x568.png`, `01f-collection-journal.png`, `02a-plant-detail-top-320x568.png`, `02a-plant-detail-top.png`, `02b-plant-detail-scrolled-320x568.png`, `02b-plant-detail-scrolled.png`, `02c-plant-detail-back.png`, `02d-plant-detail-locked-320x568.png`, `02d-plant-detail-locked.png`, `03a-field-pass-320x568.png`, `03a-field-pass.png`, `03b-frames-and-titles-320x568.png`, `03b-frames-and-titles.png`, `03c-customize-320x568.png`, `03c-customize.png`, `04a-scan-photo-review-320x568.png`, `04a-scan-photo-review.png`, `04b-scan-likely-320x568.png`, `04b-scan-likely.png`, `04c-scan-ambiguous.png`, `06a-field-board-320x568.png`, `06a-field-board.png`, `06b-field-board-join-320x568.png`, `06b-field-board-join.png`
 
@@ -58,6 +78,11 @@ D2.1 screen in a D2.2 review area (Collection, Plant Detail, Field Pass, photo r
 Direction D botanical: source of fonts, glyphs and sprites used by D2/D2.2. Screens themselves are superseded.
 
 `01-collection-2up-320.png`, `01-collection-2up.png`, `01-collection-3up.png`, `01-collection-no-results.png`, `02-detail-found-320.png`, `02-detail-found-full.png`, `02-detail-found.png`, `02-detail-locked-320.png`, `02-detail-locked.png`, `03-garden-empty.png`, `04-explore.png`, `05a-journal-empty.png`, `05b-journal-entry.png`, `06-profile.png`, `07-field-board.png`, `08-learn.png`, `09-navigation-proposal.png`, `10-coherence-sheet.png`, `11-artwork-needs.png`
+
+### `d2-2/mobile/png/` (16)
+Mobile investigation test pages (MOCKUP measurements, see mobile-verification.md). Not product screens.
+
+`clearance-320x568-safe0-bar1.png`, `clearance-320x568-safe34-bar2.png`, `clearance-390x844-safe34-bar0.png`, `clearance-390x844-safe34-bar2-FIXED140-fails.png`, `clearance-390x844-safe34-bar2.png`, `clearance-zoom200.png`, `home-1-new-zoom200.png`, `home-2-first-find-zoom200.png`, `home-3-learning-zoom200.png`, `home-4-mastery-zoom200.png`, `home-5-research-zoom200.png`, `home-6-collector-zoom200.png`, `long-labels-320x568.png`, `long-labels-390x844.png`, `states-320x568.png`, `states-390x844.png`
 
 ### `d2/environment/` (1)
 Environment art source (E). Assets, not screens. Status per ASSET-STATUS.md.

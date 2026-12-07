@@ -17,7 +17,18 @@ SETS=[
  ('home-learning-320','Home: learning available, 320x568',[('D2',C('home-returning-320.png')),('D2.1','d2/png/home-learning-320.png'),('D2.2 FINAL','d2-2/home/png/home-3-learning-320x568.png')]),
  ('home-mastery-320','Home: mastery available, 320x568',[('D2',C('home-returning-320.png')),('D2.1','d2/png/home-mastery-320.png'),('D2.2 FINAL','d2-2/home/png/home-4-mastery-320x568.png')]),
 ]
-EXTRA=[]  # appended by step 4 for B and C areas
+EXTRA=[
+ ('garden-empty','Garden: empty',[('D2',C('garden-empty.png')),('D2.1','d2/png/garden-empty.png'),('D2.2 FINAL','d2-2/c/png/garden-empty.png')]),
+ ('garden-discovered','Garden: discovered (sprout)',[('D2',C('garden-dandelion.png')),('D2.1','d2/png/garden-sprout.png'),('D2.2 FINAL','d2-2/c/png/garden-sprout.png')]),
+ ('garden-learned','Garden: learned (growing)',[('D2.1','d2/png/garden-learned.png'),('D2.2 FINAL','d2-2/c/png/garden-learned.png'),('D2.2 mastery sheet','d2-2/c/png/garden-learned-mastery-sheet.png')]),
+ ('garden-320','Garden: discovered, 320x568',[('D2',C('garden-dandelion-320.png')),('D2.1','d2/png/garden-sprout-320.png'),('D2.2 FINAL','d2-2/c/png/garden-sprout-320.png')]),
+ ('reveal','Discovery reveal: final frame',[('D2',C('reveal.png')),('D2.1','d2/png/reveal.png'),('D2.2 FINAL','d2-2/c/png/reveal.png')]),
+ ('reveal-320','Discovery reveal: 320x568',[('D2',C('reveal-320.png')),('D2.1','d2/png/reveal-320.png'),('D2.2 FINAL','d2-2/c/png/reveal-320.png')]),
+ ('reveal-storyboard','Reveal storyboard (D2 and D2.1 SUPERSEDED)',[('D2',C('reveal-storyboard.png')),('D2.1','d2/png/reveal-storyboard.png'),('D2.2 FINAL','d2-2/c/png/reveal-storyboard.png')]),
+ ('explore','Explore',[('D2',C('explore.png')),('D2.1','d2/png/explore-full.png'),('D2.2 FINAL','d2-2/c/png/explore.png')]),
+ ('explore-320','Explore, 320x568',[('D2.1','d2/png/explore-full-320.png'),('D2.2 FINAL','d2-2/c/png/explore-320.png')]),
+]
+B=[]  # filled once agent B's files are known
 def sheet(name,title,panels,H=1266):
     ims=[];missing=[]
     for lab,p in panels:
@@ -35,7 +46,7 @@ def sheet(name,title,panels,H=1266):
         d.rectangle([x,top-46,x+im.width,top-6],fill=(33,17,61));d.text((x+12,top-42),lab,font=font(30),fill=col);x+=im.width+pad
     S.save(os.path.join(OUT,'compare-'+name+'.png'),optimize=True);return missing
 if __name__=='__main__':
-    allsets=SETS+EXTRA
+    allsets=SETS+EXTRA+B
     for n,t,p in allsets:
         m=sheet(n,t,p)
         if m: print('missing',n,m)
