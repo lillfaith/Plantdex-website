@@ -27,6 +27,7 @@ export const CAPTURE_STATES = [
   'denied',
   'no-device',
   'in-use',
+  'overconstrained',
   'error',
   'capturing',
   'captured',
@@ -53,6 +54,7 @@ export const STREAMLESS_STATES: readonly CaptureState[] = [
   'denied',
   'no-device',
   'in-use',
+  'overconstrained',
   'error',
   'captured',
 ];
@@ -71,7 +73,11 @@ export type CaptureEvent =
   | { type: 'capture' }
   | { type: 'captured' }
   | { type: 'capture-failed' }
-  | { type: 'release' };
+  | { type: 'release' }
+  /** What the browser's permission query now says. Never a prompt. */
+  | { type: 'permission'; status: PermissionStatusName };
+
+export type PermissionStatusName = 'granted' | 'prompt' | 'denied';
 
 /**
  * The transition function. Total: an event that makes no sense in a state returns the same
@@ -88,8 +94,11 @@ export function transition(state: CaptureState, event: CaptureEvent): CaptureSta
       if (!event.env.hasGetUserMedia) return 'unsupported';
       return event.declinedBefore ? 'denied' : 'not-asked';
     case 'request':
-      return state === 'not-asked' || state === 'no-device' || state === 'in-use' ||
-        state === 'error' || state === 'captured'
+      // `denied` is included on purpose: it is only ever left by the player's own explicit tap (or a
+      // permission re-read), so it is never asked unprompted, but a player who changed their mind in
+      // Settings is not stranded behind a remembered "no" that no longer applies.
+      return state === 'not-asked' || state === 'no-device' || state === 'in-use' || state === 'denied' ||
+        state === 'overconstrained' || state === 'error' || state === 'captured'
         ? 'prompting'
         : state;
     case 'granted':
@@ -102,6 +111,10 @@ export function transition(state: CaptureState, event: CaptureEvent): CaptureSta
       return state === 'capturing' ? 'captured' : state;
     case 'capture-failed':
       return state === 'capturing' ? 'error' : state;
+    case 'permission':
+      if (event.status === 'denied') return state === 'not-asked' ? 'denied' : state;
+      // Allowed again (or back to "ask"): a remembered block no longer applies.
+      return state === 'denied' ? 'not-asked' : state;
     case 'release':
       // Closing a stream never un-declines and never invents a grant.
       return state === 'prompting' || state === 'granted' || state === 'capturing'
@@ -111,7 +124,7 @@ export function transition(state: CaptureState, event: CaptureEvent): CaptureSta
 }
 
 /** Map what `getUserMedia` rejected with onto a state. Unknown names are `error`. */
-export function stateForError(error: unknown): 'denied' | 'no-device' | 'in-use' | 'insecure-context' | 'error' {
+export function stateForError(error: unknown): 'denied' | 'no-device' | 'in-use' | 'overconstrained' | 'insecure-context' | 'error' {
   const name =
     error && typeof error === 'object' && 'name' in error ? String((error as { name: unknown }).name) : '';
   switch (name) {
@@ -124,10 +137,13 @@ export function stateForError(error: unknown): 'denied' | 'no-device' | 'in-use'
     case 'NotReadableError':
     case 'TrackStartError':
       return 'in-use';
+    case 'OverconstrainedError':
+    case 'ConstraintNotSatisfiedError':
+      return 'overconstrained';
     case 'SecurityError':
       return 'insecure-context';
     default:
-      // OverconstrainedError, AbortError, TypeError and anything else. Never retried.
+      // AbortError, TypeError and anything else.
       return 'error';
   }
 }
@@ -141,6 +157,7 @@ export const ANONYMOUS_CAPTURE_SCOPE = 'device';
 export interface DeclineStorage {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
+  removeItem?(key: string): void;
 }
 
 function declineKey(scope: string): string {
@@ -165,5 +182,16 @@ export function writeDeclined(storage: DeclineStorage | null, scope: string): vo
     storage.setItem(declineKey(scope), JSON.stringify({ declined: true }));
   } catch {
     /* A blocked store costs one extra ask in a later session, never a broken page. */
+  }
+}
+
+/** Forget the remembered decline: the browser now allows the camera, or a request just succeeded. */
+export function clearDeclined(storage: DeclineStorage | null, scope: string): void {
+  if (!storage) return;
+  try {
+    if (storage.removeItem) storage.removeItem(declineKey(scope));
+    else storage.setItem(declineKey(scope), JSON.stringify({ declined: false }));
+  } catch {
+    /* worst case the hint is stale until the next successful request clears it */
   }
 }

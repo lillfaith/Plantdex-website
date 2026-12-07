@@ -13,7 +13,9 @@ import { IDENTIFY_PROFILE, prepareImage, type PreparedImage, type PrepareProfile
 import {
   ANONYMOUS_CAPTURE_SCOPE,
   isCameraCaptureEnabled,
+  clearDeclined,
   readDeclined,
+  type PermissionStatusName,
   stateForError,
   transition,
   writeDeclined,
@@ -40,11 +42,18 @@ export interface FrameCanvas {
 }
 
 export interface CaptureDeps {
-  getUserMedia: (constraints: { video: { facingMode: { ideal: string } }; audio: false }) => Promise<CameraStream>;
+  getUserMedia: (constraints: { video: { facingMode: { ideal: string } } | true; audio: false }) => Promise<CameraStream>;
   environment: CaptureEnvironment;
   storage: DeclineStorage | null;
   createCanvas: (width: number, height: number) => FrameCanvas;
   prepare: (file: File, profile: PrepareProfile) => Promise<PreparedImage>;
+  /**
+   * `navigator.permissions.query({name:'camera'})`, or null where it is missing or throws (Safari
+   * before 16, some WebViews). Asks nothing and never prompts.
+   */
+  queryPermission?: () => Promise<PermissionStatusName | null>;
+  /** Subscribes to permission changes where the browser fires them. Returns the unsubscribe. */
+  watchPermission?: (onChange: (status: PermissionStatusName) => void) => () => void;
 }
 
 /** The real browser bindings, resolved only when called, never at import. */
@@ -67,6 +76,31 @@ export function browserCaptureDeps(): CaptureDeps {
       return canvas as unknown as FrameCanvas;
     },
     prepare: prepareImage,
+    queryPermission: async () => {
+      try {
+        const status = await navigator.permissions.query({ name: 'camera' as PermissionName });
+        return status.state;
+      } catch {
+        return null;
+      }
+    },
+    watchPermission: (onChange) => {
+      let off = () => {};
+      let live = true;
+      navigator.permissions
+        ?.query({ name: 'camera' as PermissionName })
+        .then((status) => {
+          if (!live) return;
+          const handler = () => onChange(status.state);
+          status.addEventListener?.('change', handler);
+          off = () => status.removeEventListener?.('change', handler);
+        })
+        .catch(() => undefined);
+      return () => {
+        live = false;
+        off();
+      };
+    },
   };
 }
 
@@ -83,8 +117,16 @@ export interface CameraCapture {
   readonly stream: CameraStream | null;
   /** Work out what this device and page can do. Asks nothing. */
   probe(): CaptureState;
-  /** Ask once. A no-op after a decline, however it is called. */
+  /** Ask. Allowed again from `denied` (the player's own tap): never called unprompted. */
   request(): Promise<CaptureState>;
+  /**
+   * Re-read the permission without prompting (page visible again, focus, a change event) and clear a
+   * stale block. Resolves to the state after. Where the browser cannot say (Safari), nothing changes
+   * and the explicit "Try again" is the way back.
+   */
+  refresh(): Promise<CaptureState>;
+  /** Subscribe to permission changes where supported; returns the unsubscribe (a no-op elsewhere). */
+  watch(onState: (state: CaptureState) => void): () => void;
   capture(video: FrameSource, channel: CaptureChannel): Promise<CapturedFrame | null>;
   release(): void;
 }
@@ -137,16 +179,24 @@ export function createCameraCapture(options: {
     async request() {
       if (!isCameraCaptureEnabled() || !deps) return state;
       const next = transition(state, { type: 'request' });
-      if (next !== 'prompting') return state; // includes denied: never asked twice
+      if (next !== 'prompting') return state;
       state = next;
       const mine = ++generation;
       try {
-        const opened = await deps.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+        let opened: CameraStream;
+        try {
+          opened = await deps.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+        } catch (first) {
+          // A device that cannot satisfy the rear-camera hint (a laptop, some tablets) still has a camera.
+          if (stateForError(first) !== 'overconstrained') throw first;
+          opened = await deps.getUserMedia({ video: true, audio: false });
+        }
         if (mine !== generation) {
           stopAll(opened);
           return state;
         }
         stream = opened;
+        clearDeclined(deps.storage, scope);
         state = transition(state, { type: 'granted' });
       } catch (error) {
         if (mine !== generation) return state;
@@ -155,6 +205,28 @@ export function createCameraCapture(options: {
         state = transition(state, { type: 'failed', to });
       }
       return state;
+    },
+    async refresh() {
+      if (!isCameraCaptureEnabled() || !deps?.queryPermission) return state;
+      let status: PermissionStatusName | null = null;
+      try {
+        status = await deps.queryPermission();
+      } catch {
+        status = null;
+      }
+      if (!status) return state;
+      if (status !== 'denied') clearDeclined(deps.storage, scope);
+      state = transition(state, { type: 'permission', status });
+      return state;
+    },
+    watch(onState) {
+      const current = deps;
+      if (!isCameraCaptureEnabled() || !current?.watchPermission) return () => {};
+      return current.watchPermission((status) => {
+        if (status !== 'denied') clearDeclined(current.storage, scope);
+        state = transition(state, { type: 'permission', status });
+        onState(state);
+      });
     },
     async capture(video, channel) {
       const current = deps;

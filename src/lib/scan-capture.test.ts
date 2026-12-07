@@ -100,7 +100,7 @@ describe('flag on', () => {
     ['NotFoundError', 'no-device'],
     ['NotReadableError', 'in-use'],
     ['SecurityError', 'insecure-context'],
-    ['OverconstrainedError', 'error'],
+    ['OverconstrainedError', 'overconstrained'],
     ['AbortError', 'error'],
     ['SomethingNew', 'error'],
   ])('%s maps to %s, and nothing is retried', async (name, want) => {
@@ -108,7 +108,8 @@ describe('flag on', () => {
     h.camera.probe();
     expect(await h.camera.request()).toBe(want);
     expect(h.camera.stream).toBeNull();
-    expect(h.deps.getUserMedia).toHaveBeenCalledTimes(1);
+    // Only an overconstrained request is re-asked, once, with the plain constraint.
+    expect(h.deps.getUserMedia).toHaveBeenCalledTimes(name === 'OverconstrainedError' ? 2 : 1);
     expect(stateForError({ name })).toBe(want);
   });
 
@@ -118,22 +119,23 @@ describe('flag on', () => {
     expect(await h.camera.request()).toBe('error');
   });
 
-  it('a decline is remembered as one boolean and never asked again', async () => {
+  it('a decline is remembered as a HINT, never unprompted, and an explicit retry asks again', async () => {
     const h = harness({ getUserMedia: vi.fn(reject('NotAllowedError')) });
     h.camera.probe();
     await h.camera.request();
     expect(h.store[`${CAMERA_DECLINE_STORAGE_KEY}:user-1`]).toBe('{"declined":true}');
-    expect(await h.camera.request()).toBe('denied');
-    expect(h.deps.getUserMedia).toHaveBeenCalledTimes(1);
+    // Deny -> Allow in Settings: the player taps Try again and the browser, now allowing, says yes.
+    (h.deps.getUserMedia as ReturnType<typeof vi.fn>).mockImplementation(async () => h.stream);
+    expect(await h.camera.request()).toBe('granted');
+    expect(h.store[`${CAMERA_DECLINE_STORAGE_KEY}:user-1`]).not.toBe('{"declined":true}');
 
-    // A later session for the same account lands straight in denied, without asking.
-    const later = harness({}, h.store);
-    expect(later.camera.probe()).toBe('denied');
-    expect(await later.camera.request()).toBe('denied');
-    expect(later.getUserMedia).not.toHaveBeenCalled();
+    // A later session lands in denied from the hint WITHOUT asking.
+    const stale = harness({}, { [`${CAMERA_DECLINE_STORAGE_KEY}:user-1`]: '{"declined":true}' });
+    expect(stale.camera.probe()).toBe('denied');
+    expect(stale.getUserMedia).not.toHaveBeenCalled();
 
     // A different account on the same device is not carrying it.
-    const other = createCameraCapture({ deps: () => later.deps, scope: 'user-2' });
+    const other = createCameraCapture({ deps: () => stale.deps, scope: 'user-2' });
     expect(other.probe()).toBe('not-asked');
   });
 
@@ -237,7 +239,7 @@ describe('flag on', () => {
 
 describe('the pure machine', () => {
   it('denied is left only by a fresh probe, and release never un-declines', () => {
-    expect(transition('denied', { type: 'request' })).toBe('denied');
+    expect(transition('denied', { type: 'request' })).toBe('prompting');
     expect(transition('denied', { type: 'release' })).toBe('denied');
     expect(transition('denied', { type: 'granted' })).toBe('denied');
   });

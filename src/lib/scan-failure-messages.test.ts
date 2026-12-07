@@ -38,13 +38,13 @@ describe('the five failures: message and action', () => {
     expect('captureSpent' in a && a.captureSpent).toBeFalsy();
   });
 
-  it('2 camera permission denied: names the browser setting and offers the library photo, no reopen', () => {
+  it('2 camera permission denied: names the setting, offers Try again and the library photo', () => {
     const c = captureStateCopy('denied');
-    expect(c.message).toBe(
-      'Camera access is blocked. To use it, change the camera permission for this site in your browser settings; Plantdex will not ask again. You can still identify from a library photo.',
-    );
-    expect(c.canOpen).toBe(false);
-    expect(c.message).not.toMatch(/try again/i);
+    // Recovery: the player may now try again after allowing it (see scan-camera-recovery.test.tsx).
+    expect(c.message).toBe('Camera access is blocked for this page. Allow it, then try again. You can still identify from a library photo.');
+    expect(c.canOpen).toBe(true);
+    expect(c.openLabel).toBe('Try again');
+    expect(c.steps?.join(' ')).toMatch(/Website Settings|site settings/);
   });
 
   it('3 session refused or expired: says retake, never blames the connection, spent so no Retry', async () => {

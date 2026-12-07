@@ -10,16 +10,43 @@ import type { CaptureState } from './scan-capture';
 
 export interface CaptureStateCopy {
   message: string;
-  /** Whether the "open the camera" button makes sense in this state. */
+  /** Whether a "open / try again" button makes sense in this state. */
   canOpen: boolean;
+  /** The label for that button. */
+  openLabel: string;
+  /** Short numbered recovery steps, when the fix is outside the page. */
+  steps?: readonly string[];
 }
 
-export function captureStateCopy(state: CaptureState, options: { native?: boolean } = {}): CaptureStateCopy {
+/** iPhone/iPad Safari (any iOS browser is WebKit). Used only to choose which recovery steps to print. */
+export function isAppleWebKit(userAgent: string | undefined): boolean {
+  return !!userAgent && /iPhone|iPad|iPod/.test(userAgent);
+}
+
+export const SAFARI_CAMERA_STEPS = [
+  'Tap the aA button in the address bar, then Website Settings.',
+  'Set Camera to Ask or Allow.',
+  'Or open Settings > Safari > Camera and choose Ask or Allow.',
+  'Come back to this page and tap Try again.',
+] as const;
+
+export const GENERIC_CAMERA_STEPS = [
+  'Open your browser’s site settings for this page (usually the lock or tune icon in the address bar).',
+  'Set Camera to Allow.',
+  'Come back to this page and tap Try again.',
+] as const;
+
+const LIBRARY = 'You can still identify from a library photo.';
+
+export function captureStateCopy(
+  state: CaptureState,
+  options: { native?: boolean; safari?: boolean } = {},
+): CaptureStateCopy {
   if (options.native && state === 'denied') {
     return {
-      message:
-        'Camera access is off for Plantdex. To use it, turn on Settings > Plantdex > Camera, then come back. You can still identify from a library photo.',
+      message: `Camera access is off for Plantdex. Turn it on in Settings > Plantdex > Camera, then come back. ${LIBRARY}`,
       canOpen: false,
+      openLabel: 'Try again',
     };
   }
   switch (state) {
@@ -28,40 +55,47 @@ export function captureStateCopy(state: CaptureState, options: { native?: boolea
         message:
           'Plantdex will ask your browser for camera access. The camera stays on this page only, nothing is saved by opening it, and no location is read.',
         canOpen: true,
+        openLabel: 'Open camera',
       };
     case 'prompting':
-      return { message: 'Waiting for your browser’s camera permission prompt…', canOpen: false };
+      return { message: 'Waiting for your browser’s camera permission prompt…', canOpen: false, openLabel: 'Open camera' };
     case 'granted':
-      return { message: 'Camera ready. Frame one plant and take the photo.', canOpen: false };
+      return { message: 'Camera ready. Frame one plant and take the photo.', canOpen: false, openLabel: 'Open camera' };
     case 'capturing':
-      return { message: 'Taking the photo…', canOpen: false };
+      return { message: 'Taking the photo…', canOpen: false, openLabel: 'Open camera' };
     case 'captured':
       return {
         message: 'Photo added. Open the camera again for another angle, or identify now.',
         canOpen: true,
+        openLabel: 'Open camera',
       };
     case 'denied':
       return {
-        message:
-          'Camera access is blocked. To use it, change the camera permission for this site in your browser settings; Plantdex will not ask again. You can still identify from a library photo.',
-        canOpen: false,
+        message: `Camera access is blocked for this page. Allow it, then try again. ${LIBRARY}`,
+        canOpen: true,
+        openLabel: 'Try again',
+        steps: options.safari ? SAFARI_CAMERA_STEPS : GENERIC_CAMERA_STEPS,
       };
     case 'no-device':
-      return { message: 'No camera was found on this device. You can still identify from a library photo.', canOpen: true };
+      return { message: `No camera was found on this device. ${LIBRARY}`, canOpen: true, openLabel: 'Try again' };
     case 'in-use':
       return {
-        message: 'The camera is being used by another app. Close it and try again, or identify from a library photo.',
+        message: `The camera is busy in another app or tab. Close it, then try again. ${LIBRARY}`,
         canOpen: true,
+        openLabel: 'Try again',
+      };
+    case 'overconstrained':
+      return {
+        message: `This camera could not start with the requested settings. Try again, or switch camera in your browser. ${LIBRARY}`,
+        canOpen: true,
+        openLabel: 'Try again',
       };
     case 'insecure-context':
-      return {
-        message: 'The camera only works on a secure (https) page. You can still identify from a library photo.',
-        canOpen: false,
-      };
+      return { message: `The camera only works on a secure (https) page. ${LIBRARY}`, canOpen: false, openLabel: 'Try again' };
     case 'unsupported':
-      return { message: 'This browser cannot open a camera from a page. You can still identify from a library photo.', canOpen: false };
+      return { message: `This browser cannot open a camera from a page. ${LIBRARY}`, canOpen: false, openLabel: 'Try again' };
     case 'error':
-      return { message: 'The camera could not be started. You can try again or identify from a library photo.', canOpen: true };
+      return { message: `The camera could not be started. Try again, or reload the page. ${LIBRARY}`, canOpen: true, openLabel: 'Try again' };
   }
 }
 

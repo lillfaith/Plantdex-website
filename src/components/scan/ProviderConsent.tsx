@@ -69,10 +69,16 @@ export function ProviderConsent({
   onAccept,
   onDecline,
   declined,
+  photoCount,
+  onBack,
 }: {
   onAccept: () => void;
   onDecline: () => void;
   declined: boolean;
+  /** When given, the notice names how many photos would be sent. */
+  photoCount?: number;
+  /** When given, a Back control returns to the review stage. */
+  onBack?: () => void;
 }) {
   return (
     <section
@@ -87,6 +93,11 @@ export function ProviderConsent({
         {CONSENT_COPY.heading}
       </h3>
       <p className="text-sm leading-relaxed text-violet-200">{consentBodyFor(process.env.NEXT_PUBLIC_IDENTIFICATION_PROVIDER)}</p>
+      {photoCount !== undefined && (
+        <p className="text-sm font-semibold text-violet-100" data-consent-count="true">
+          {photoCount} {photoCount === 1 ? 'photo' : 'photos'} will be sent.
+        </p>
+      )}
       <p className="text-sm">
         <Link
           href={CONSENT_PRIVACY_HREF}
@@ -110,6 +121,11 @@ export function ProviderConsent({
         >
           {CONSENT_COPY.decline}
         </button>
+        {onBack && (
+          <button type="button" onClick={onBack} className="min-h-11 rounded-full px-5 text-sm font-semibold text-violet-300 underline underline-offset-2">
+            Back to photos
+          </button>
+        )}
       </div>
       {/* ONLY after the player pressed "Not now". It used to be able to appear before any decision. */}
       {declined && (
