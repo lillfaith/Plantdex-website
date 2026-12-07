@@ -1,0 +1,742 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 17,
+ "cards": [
+  {
+   "record": {
+    "id": "bidens-alba",
+    "cardNumber": 137,
+    "commonName": "Spanish Needles",
+    "scientificName": "Bidens alba",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "tea"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 5
+    },
+    "back": {
+     "healingTraits": [
+      "Wound aid",
+      "Oral health",
+      "Antimicrob.",
+      "Antibacterial"
+     ],
+     "compounds": [
+      "Okanin",
+      "Luteolin",
+      "Quercetin"
+     ],
+     "taste": [
+      "Mild",
+      "Bitter",
+      "Grassy"
+     ],
+     "aromatic": [
+      "Green",
+      "Grassy",
+      "Mild"
+     ],
+     "preparations": [
+      "Salad",
+      "Cooked Greens",
+      "Flower Tea",
+      "Garnish"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Shoot",
+      "Stem",
+      "Flower"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #137, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Bidens Alba",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 5
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/137_bidens-alba/front.png",
+    "back": "expansion/cards/137_bidens-alba/back.png",
+    "pdf": "expansion/cards/137_bidens-alba/bidens-alba_137.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Spanish Needles?",
+      "options": [
+       "Winter",
+       "Summer",
+       "Spring",
+       "Autumn"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Spanish Needles?",
+      "options": [
+       "Uncommon",
+       "Rare",
+       "Epic",
+       "Common"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Spanish Needles's card list under Usable Parts?",
+      "options": [
+       "Root",
+       "Cone",
+       "Seed",
+       "Shoot"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Spanish Needles's card list?",
+      "options": [
+       "Taraxasterol",
+       "Phenolic acid",
+       "Luteolin",
+       "Sesquiterpene lactones"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "bacopa-monnieri",
+    "cardNumber": 138,
+    "commonName": "Water Hyssop (Brahmi)",
+    "scientificName": "Bacopa monnieri",
+    "rarity": "Epic",
+    "xp": 500,
+    "season": "summer",
+    "uses": [
+     "calm",
+     "tea"
+    ],
+    "stats": {
+     "water": 5,
+     "sun": 5,
+     "temperature": 5
+    },
+    "back": {
+     "healingTraits": [
+      "Memory aid",
+      "Focus support",
+      "Cognitive aid",
+      "Calming",
+      "Digestive aid"
+     ],
+     "compounds": [
+      "Bacoside A",
+      "Bacopasides",
+      "Jujubogenin"
+     ],
+     "taste": [
+      "Bitter",
+      "Sharp",
+      "Strong"
+     ],
+     "aromatic": [
+      "Green",
+      "Herbal",
+      "Faint"
+     ],
+     "preparations": [
+      "Cooked Greens",
+      "Herbal Tonic",
+      "Tincture"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #138, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Bacopa Monnieri",
+    "encounterRate": "Epic",
+    "pips": {
+     "water": 5,
+     "sun": 5,
+     "temperature": 5
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/138_bacopa-monnieri/front.png",
+    "back": "expansion/cards/138_bacopa-monnieri/back.png",
+    "pdf": "expansion/cards/138_bacopa-monnieri/bacopa-monnieri_138.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Water Hyssop (Brahmi)?",
+      "options": [
+       "Summer",
+       "Autumn",
+       "Spring",
+       "Winter"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Water Hyssop (Brahmi)?",
+      "options": [
+       "Common",
+       "Epic",
+       "Rare",
+       "Uncommon"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Water Hyssop (Brahmi)'s card list under Usable Parts?",
+      "options": [
+       "Seed",
+       "Leaf",
+       "Sap",
+       "Stalk"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Water Hyssop (Brahmi)'s card list?",
+      "options": [
+       "Chlorogenic acid",
+       "Bacopasides",
+       "Genistein",
+       "Carotenoids"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "smilax-bona-nox",
+    "cardNumber": 139,
+    "commonName": "Saw Greenbrier",
+    "scientificName": "Smilax bona-nox",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "edible",
+     "energy"
+    ],
+    "stats": {
+     "water": 4,
+     "sun": 3,
+     "temperature": 4
+    },
+    "back": {
+     "healingTraits": [
+      "Antioxidant",
+      "Urinary aid",
+      "Mineral source",
+      "Metabolic health"
+     ],
+     "compounds": [
+      "Diosgenin",
+      "Saponins",
+      "Starch"
+     ],
+     "taste": [
+      "Mild",
+      "Earthy",
+      "Grassy"
+     ],
+     "aromatic": [
+      "Green",
+      "Earthy",
+      "Subtle"
+     ],
+     "preparations": [
+      "Raw Shoot",
+      "Cooked Shoot",
+      "Root Flour",
+      "Thickener"
+     ],
+     "usableParts": [
+      "Shoot",
+      "Stem",
+      "Leaf",
+      "Rhizome"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #139, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Smilax Bona-Nox",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 4,
+     "sun": 3,
+     "temperature": 4
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/139_smilax-bona-nox/front.png",
+    "back": "expansion/cards/139_smilax-bona-nox/back.png",
+    "pdf": "expansion/cards/139_smilax-bona-nox/smilax-bona-nox_139.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Saw Greenbrier?",
+      "options": [
+       "Summer",
+       "Spring",
+       "Autumn",
+       "Winter"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Saw Greenbrier?",
+      "options": [
+       "Common",
+       "Uncommon",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Saw Greenbrier's card list under Usable Parts?",
+      "options": [
+       "Fruit",
+       "Root",
+       "Shoot",
+       "Sap"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Saw Greenbrier's card list?",
+      "options": [
+       "Diosgenin",
+       "Flavonoids",
+       "Lignans",
+       "Verbascoside"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "rhododendron-groenlandicum",
+    "cardNumber": 140,
+    "commonName": "Bog Labrador Tea",
+    "scientificName": "Rhododendron groenlandicum",
+    "rarity": "Rare",
+    "xp": 300,
+    "season": "summer",
+    "uses": [
+     "lungs",
+     "tea"
+    ],
+    "stats": {
+     "water": 5,
+     "sun": 3,
+     "temperature": 1
+    },
+    "back": {
+     "healingTraits": [
+      "Cough soothing",
+      "Antioxidant",
+      "Respiratory aid",
+      "Kidney health"
+     ],
+     "compounds": [
+      "Sabinene",
+      "Germacrene D",
+      "Ledol"
+     ],
+     "taste": [
+      "Bitter",
+      "Herbal",
+      "Resinous"
+     ],
+     "aromatic": [
+      "Resinous",
+      "Herbal",
+      "Pungent"
+     ],
+     "preparations": [
+      "Infusion",
+      "Flower Tea",
+      "Twig Tea"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower",
+      "Twig"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #140, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Rhododendron Groenlandicum",
+    "encounterRate": "Rare",
+    "pips": {
+     "water": 5,
+     "sun": 3,
+     "temperature": 1
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/140_rhododendron-groenlandicum/front.png",
+    "back": "expansion/cards/140_rhododendron-groenlandicum/back.png",
+    "pdf": "expansion/cards/140_rhododendron-groenlandicum/rhododendron-groenlandicum_140.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Bog Labrador Tea?",
+      "options": [
+       "Autumn",
+       "Winter",
+       "Summer",
+       "Spring"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Bog Labrador Tea?",
+      "options": [
+       "Rare",
+       "Epic",
+       "Uncommon",
+       "Common"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Bog Labrador Tea's card list under Usable Parts?",
+      "options": [
+       "Flower",
+       "Fruit",
+       "Needle",
+       "Stock"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Bog Labrador Tea's card list?",
+      "options": [
+       "Betalains",
+       "Thymol",
+       "Germacrene D",
+       "Potassium"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "vaccinium-vitis-idaea",
+    "cardNumber": 141,
+    "commonName": "Lingonberry",
+    "scientificName": "Vaccinium vitis-idaea",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "autumn",
+    "uses": [
+     "urinary",
+     "edible"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 1
+    },
+    "back": {
+     "healingTraits": [
+      "Oral health",
+      "Urinary aid",
+      "Antioxidant",
+      "Glucose reg.",
+      "Metabolic health",
+      "Prebiotic"
+     ],
+     "compounds": [
+      "Arbutin",
+      "Procyanidins",
+      "Cyanidin"
+     ],
+     "taste": [
+      "Tart",
+      "Bitter",
+      "Sharp"
+     ],
+     "aromatic": [
+      "Fruity",
+      "Tart",
+      "Subtle"
+     ],
+     "preparations": [
+      "Jam",
+      "Sauce",
+      "Juice",
+      "Infusion"
+     ],
+     "usableParts": [
+      "Berry",
+      "Leaf"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #141, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Vaccinium Vitis-Idaea",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 1
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/141_vaccinium-vitis-idaea/front.png",
+    "back": "expansion/cards/141_vaccinium-vitis-idaea/back.png",
+    "pdf": "expansion/cards/141_vaccinium-vitis-idaea/vaccinium-vitis-idaea_141.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Lingonberry?",
+      "options": [
+       "Autumn",
+       "Winter",
+       "Spring",
+       "Summer"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Lingonberry?",
+      "options": [
+       "Uncommon",
+       "Common",
+       "Epic",
+       "Rare"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Lingonberry's card list under Usable Parts?",
+      "options": [
+       "Stalk",
+       "Leaf",
+       "Petal",
+       "Cone"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Lingonberry's card list?",
+      "options": [
+       "Taraxasterol",
+       "Anthocyanins",
+       "Hypericin",
+       "Cyanidin"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}

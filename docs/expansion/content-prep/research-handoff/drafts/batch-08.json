@@ -1,0 +1,740 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 8,
+ "cards": [
+  {
+   "record": {
+    "id": "liquidambar-styraciflua",
+    "cardNumber": 92,
+    "commonName": "American Sweetgum",
+    "scientificName": "Liquidambar styraciflua",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "autumn",
+    "uses": [
+     "topical",
+     "wound"
+    ],
+    "stats": {
+     "water": 4,
+     "sun": 5,
+     "temperature": 4
+    },
+    "back": {
+     "healingTraits": [
+      "Antioxidant",
+      "Anti-inflam.",
+      "Antifungal",
+      "Antiviral",
+      "Antibacterial"
+     ],
+     "compounds": [
+      "Cinnamic acid",
+      "Shikimic acid",
+      "Terpenoids"
+     ],
+     "taste": [
+      "Bitter",
+      "Resinous",
+      "Pungent"
+     ],
+     "aromatic": [
+      "Resinous",
+      "Balsamic",
+      "Sweet"
+     ],
+     "preparations": [
+      "Chewing Gum",
+      "Incense",
+      "Salve",
+      "Chew Stick"
+     ],
+     "usableParts": [
+      "Resin",
+      "Sap",
+      "Twig"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #92, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Liquidambar Styraciflua",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 4,
+     "sun": 5,
+     "temperature": 4
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/092_liquidambar-styraciflua/front.png",
+    "back": "expansion/cards/092_liquidambar-styraciflua/back.png",
+    "pdf": "expansion/cards/092_liquidambar-styraciflua/liquidambar-styraciflua_92.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find American Sweetgum?",
+      "options": [
+       "Spring",
+       "Winter",
+       "Summer",
+       "Autumn"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across American Sweetgum?",
+      "options": [
+       "Uncommon",
+       "Common",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does American Sweetgum's card list under Usable Parts?",
+      "options": [
+       "Sap",
+       "Leaf",
+       "Seed",
+       "Stock"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does American Sweetgum's card list?",
+      "options": [
+       "Terpenoids",
+       "Menthol",
+       "Lignans",
+       "Lactones"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "platanus-occidentalis",
+    "cardNumber": 93,
+    "commonName": "American Sycamore",
+    "scientificName": "Platanus occidentalis",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "lungs",
+     "topical"
+    ],
+    "stats": {
+     "water": 5,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Cough soothing",
+      "Anti-rheumatic",
+      "Mild astringent"
+     ],
+     "compounds": [
+      "Tannins",
+      "Flavonoids",
+      "Phenolics"
+     ],
+     "taste": [
+      "Mild",
+      "Sweet",
+      "Woody"
+     ],
+     "aromatic": [
+      "Woody",
+      "Earthy",
+      "Faint"
+     ],
+     "preparations": [
+      "Syrup",
+      "Topical Wash",
+      "Infusion"
+     ],
+     "usableParts": [
+      "Sap",
+      "Inner Bark"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #93, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Platanus Occidentalis",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 5,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/093_platanus-occidentalis/front.png",
+    "back": "expansion/cards/093_platanus-occidentalis/back.png",
+    "pdf": "expansion/cards/093_platanus-occidentalis/platanus-occidentalis_93.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find American Sycamore?",
+      "options": [
+       "Summer",
+       "Spring",
+       "Winter",
+       "Autumn"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across American Sycamore?",
+      "options": [
+       "Rare",
+       "Epic",
+       "Common",
+       "Uncommon"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does American Sycamore's card list under Usable Parts?",
+      "options": [
+       "Resin",
+       "Inner Bark",
+       "Fruit",
+       "Stem"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does American Sycamore's card list?",
+      "options": [
+       "Flavonoids",
+       "Nepetalactone",
+       "Allicin",
+       "Terpenes"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "comptonia-peregrina",
+    "cardNumber": 94,
+    "commonName": "Sweetfern",
+    "scientificName": "Comptonia peregrina",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "tea"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Digestive tea",
+      "Headache aid",
+      "Insect repellent"
+     ],
+     "compounds": [
+      "Myricetin",
+      "Quercetin",
+      "Tannins"
+     ],
+     "taste": [
+      "Resinous",
+      "Warm",
+      "Citrusy"
+     ],
+     "aromatic": [
+      "Sweet",
+      "Resinous",
+      "Spicy"
+     ],
+     "preparations": [
+      "Tea",
+      "Seasoning",
+      "Raw Nut",
+      "Repellent"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Nut"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #94, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Comptonia Peregrina",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/094_comptonia-peregrina/front.png",
+    "back": "expansion/cards/094_comptonia-peregrina/back.png",
+    "pdf": "expansion/cards/094_comptonia-peregrina/comptonia-peregrina_94.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Sweetfern?",
+      "options": [
+       "Winter",
+       "Autumn",
+       "Spring",
+       "Summer"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Sweetfern?",
+      "options": [
+       "Epic",
+       "Uncommon",
+       "Rare",
+       "Common"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Sweetfern's card list under Usable Parts?",
+      "options": [
+       "Shoot",
+       "Stalk",
+       "Leaf",
+       "Bulb"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Sweetfern's card list?",
+      "options": [
+       "Chlorophyll",
+       "Choline",
+       "Sallicin",
+       "Myricetin"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "fagus-grandifolia",
+    "cardNumber": 95,
+    "commonName": "American Beech",
+    "scientificName": "Fagus grandifolia",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "autumn",
+    "uses": [
+     "edible",
+     "energy"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 2,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Healthy fats",
+      "Skin support",
+      "Anti-inflam.",
+      "Astringent",
+      "Plant protein"
+     ],
+     "compounds": [
+      "Oleic acid",
+      "Linoleic acid",
+      "Catechin"
+     ],
+     "taste": [
+      "Mild",
+      "Nutty",
+      "Earthy"
+     ],
+     "aromatic": [
+      "Woody",
+      "Nutty",
+      "Mild"
+     ],
+     "preparations": [
+      "Roasted Nut",
+      "Nut Flour",
+      "Nut Oil",
+      "Salad"
+     ],
+     "usableParts": [
+      "Nut",
+      "Leaf"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #95, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Fagus Grandifolia",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 2,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/095_fagus-grandifolia/front.png",
+    "back": "expansion/cards/095_fagus-grandifolia/back.png",
+    "pdf": "expansion/cards/095_fagus-grandifolia/fagus-grandifolia_95.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find American Beech?",
+      "options": [
+       "Summer",
+       "Autumn",
+       "Winter",
+       "Spring"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across American Beech?",
+      "options": [
+       "Epic",
+       "Common",
+       "Rare",
+       "Uncommon"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does American Beech's card list under Usable Parts?",
+      "options": [
+       "Sap",
+       "Nut",
+       "Flower",
+       "Berry"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does American Beech's card list?",
+      "options": [
+       "Limonene",
+       "Carvacrol",
+       "Oleic acid",
+       "Azulene"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "tilia-americana",
+    "cardNumber": 96,
+    "commonName": "American Basswood",
+    "scientificName": "Tilia americana",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "calm",
+     "tea"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Calming",
+      "Cough soothing",
+      "Burn aid",
+      "Respiratory aid",
+      "Skincare",
+      "Digestive aid"
+     ],
+     "compounds": [
+      "Mucilage",
+      "Quercetin",
+      "Rutin"
+     ],
+     "taste": [
+      "Mild",
+      "Sweet",
+      "Delicate"
+     ],
+     "aromatic": [
+      "Sweet",
+      "Floral",
+      "Honeyed"
+     ],
+     "preparations": [
+      "Salad",
+      "Tea",
+      "Cordage",
+      "Syrup"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower",
+      "Inner Bark",
+      "Sap"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #96, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Tilia Americana",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/096_tilia-americana/front.png",
+    "back": "expansion/cards/096_tilia-americana/back.png",
+    "pdf": "expansion/cards/096_tilia-americana/tilia-americana_96.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find American Basswood?",
+      "options": [
+       "Summer",
+       "Spring",
+       "Autumn",
+       "Winter"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across American Basswood?",
+      "options": [
+       "Rare",
+       "Epic",
+       "Common",
+       "Uncommon"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does American Basswood's card list under Usable Parts?",
+      "options": [
+       "Stalk",
+       "Sap",
+       "Cone",
+       "Hip"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does American Basswood's card list?",
+      "options": [
+       "Quercetin",
+       "Sinigrin",
+       "Anthocyanins",
+       "Volatile oils"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}

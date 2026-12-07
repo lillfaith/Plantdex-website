@@ -1,0 +1,732 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 10,
+ "cards": [
+  {
+   "record": {
+    "id": "eschscholzia-californica",
+    "cardNumber": 102,
+    "commonName": "California Poppy",
+    "scientificName": "Eschscholzia californica",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "calm",
+     "tea"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 4
+    },
+    "back": {
+     "healingTraits": [
+      "Calming",
+      "Sleep support",
+      "Anti-anxiety",
+      "Tension relief"
+     ],
+     "compounds": [
+      "Californidine",
+      "Protopine",
+      "Eschscholzine"
+     ],
+     "taste": [
+      "Bitter",
+      "Herbal",
+      "Latex"
+     ],
+     "aromatic": [
+      "Green",
+      "Herbal",
+      "Faint"
+     ],
+     "preparations": [
+      "Infusion",
+      "Tincture"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower",
+      "Root"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #102, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Eschscholzia Californica",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 4
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/102_eschscholzia-californica/front.png",
+    "back": "expansion/cards/102_eschscholzia-californica/back.png",
+    "pdf": "expansion/cards/102_eschscholzia-californica/eschscholzia-californica_102.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find California Poppy?",
+      "options": [
+       "Summer",
+       "Spring",
+       "Winter",
+       "Autumn"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across California Poppy?",
+      "options": [
+       "Common",
+       "Rare",
+       "Epic",
+       "Uncommon"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does California Poppy's card list under Usable Parts?",
+      "options": [
+       "Root",
+       "Seed",
+       "Bark",
+       "Fruit"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does California Poppy's card list?",
+      "options": [
+       "Californidine",
+       "Verbascoside",
+       "Lactucin",
+       "Saponins"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "eriodictyon-californicum",
+    "cardNumber": 103,
+    "commonName": "California Yerba Santa",
+    "scientificName": "Eriodictyon californicum",
+    "rarity": "Rare",
+    "xp": 300,
+    "season": "summer",
+    "uses": [
+     "lungs",
+     "tea"
+    ],
+    "stats": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 4
+    },
+    "back": {
+     "healingTraits": [
+      "Salivary aid",
+      "Expectorant",
+      "Skin soothing",
+      "Respiratory aid"
+     ],
+     "compounds": [
+      "Sterubin",
+      "Eriodictyol",
+      "Homoeriodictyol"
+     ],
+     "taste": [
+      "Bitter",
+      "Resinous",
+      "Pungent"
+     ],
+     "aromatic": [
+      "Resinous",
+      "Balsamic",
+      "Pungent"
+     ],
+     "preparations": [
+      "Tea",
+      "Chewed Leaf",
+      "Smoking Blend"
+     ],
+     "usableParts": [
+      "Leaf"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #103, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Eriodictyon Californicum",
+    "encounterRate": "Rare",
+    "pips": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 4
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/103_eriodictyon-californicum/front.png",
+    "back": "expansion/cards/103_eriodictyon-californicum/back.png",
+    "pdf": "expansion/cards/103_eriodictyon-californicum/eriodictyon-californicum_103.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find California Yerba Santa?",
+      "options": [
+       "Spring",
+       "Autumn",
+       "Winter",
+       "Summer"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across California Yerba Santa?",
+      "options": [
+       "Common",
+       "Uncommon",
+       "Epic",
+       "Rare"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does California Yerba Santa's card list under Usable Parts?",
+      "options": [
+       "Stalk",
+       "Stem",
+       "Stock",
+       "Leaf"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does California Yerba Santa's card list?",
+      "options": [
+       "Carotenoids",
+       "Calcium",
+       "Sterubin",
+       "Sinigrin"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "aralia-californica",
+    "cardNumber": 104,
+    "commonName": "California Spikenard",
+    "scientificName": "Aralia californica",
+    "rarity": "Epic",
+    "xp": 500,
+    "season": "spring",
+    "uses": [
+     "lungs",
+     "edible"
+    ],
+    "stats": {
+     "water": 4,
+     "sun": 3,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Skin soothing",
+      "Respiratory aid",
+      "Breath freshening",
+      "Metabolic",
+      "Brain health",
+      "Calming"
+     ],
+     "compounds": [
+      "Saponins",
+      "Terpenoids",
+      "Phenolics"
+     ],
+     "taste": [
+      "Ginseng",
+      "Spicy",
+      "Anise"
+     ],
+     "aromatic": [
+      "Spicy",
+      "Musky",
+      "Herbal"
+     ],
+     "preparations": [
+      "Decoction",
+      "Poultice",
+      "Cooked Shoot"
+     ],
+     "usableParts": [
+      "Root",
+      "Shoot",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #104, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Aralia Californica",
+    "encounterRate": "Epic",
+    "pips": {
+     "water": 4,
+     "sun": 3,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/104_aralia-californica/front.png",
+    "back": "expansion/cards/104_aralia-californica/back.png",
+    "pdf": "expansion/cards/104_aralia-californica/aralia-californica_104.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find California Spikenard?",
+      "options": [
+       "Summer",
+       "Spring",
+       "Autumn",
+       "Winter"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across California Spikenard?",
+      "options": [
+       "Uncommon",
+       "Rare",
+       "Epic",
+       "Common"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does California Spikenard's card list under Usable Parts?",
+      "options": [
+       "Bark",
+       "Hip",
+       "Bulb",
+       "Root"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does California Spikenard's card list?",
+      "options": [
+       "Catechins",
+       "Inulin",
+       "Citronellol",
+       "Terpenoids"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "artemisia-douglasiana",
+    "cardNumber": 105,
+    "commonName": "California Mugwort",
+    "scientificName": "Artemisia douglasiana",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "topical",
+     "wound"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 4
+    },
+    "back": {
+     "healingTraits": [
+      "Itch relief",
+      "Skin soothing",
+      "Joint health",
+      "Anticancer",
+      "Menstrual support"
+     ],
+     "compounds": [
+      "Thujone",
+      "Cineole",
+      "Camphor"
+     ],
+     "taste": [
+      "Bitter",
+      "Aromatic",
+      "Pungent"
+     ],
+     "aromatic": [
+      "Herbal",
+      "Sage",
+      "Pungent"
+     ],
+     "preparations": [
+      "Skin Wash",
+      "Poultice",
+      "Incense"
+     ],
+     "usableParts": [
+      "Leaf"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #105, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Artemisia Douglasiana",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 4
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/105_artemisia-douglasiana/front.png",
+    "back": "expansion/cards/105_artemisia-douglasiana/back.png",
+    "pdf": "expansion/cards/105_artemisia-douglasiana/artemisia-douglasiana_105.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find California Mugwort?",
+      "options": [
+       "Winter",
+       "Autumn",
+       "Spring",
+       "Summer"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across California Mugwort?",
+      "options": [
+       "Rare",
+       "Common",
+       "Epic",
+       "Uncommon"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does California Mugwort's card list under Usable Parts?",
+      "options": [
+       "Flower",
+       "Bulb",
+       "Leaf",
+       "Stalk"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does California Mugwort's card list?",
+      "options": [
+       "Choline",
+       "Camphor",
+       "Ellagic acid",
+       "Limonene"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "umbellularia-californica",
+    "cardNumber": 106,
+    "commonName": "California Bay Laurel",
+    "scientificName": "Umbellularia californica",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "spring",
+    "uses": [
+     "edible",
+     "topical"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Headache aid",
+      "Joint poultice",
+      "Pest repellent"
+     ],
+     "compounds": [
+      "Umbellulone",
+      "Cineole",
+      "Sabinene"
+     ],
+     "taste": [
+      "Pungent",
+      "Peppery",
+      "Sharp"
+     ],
+     "aromatic": [
+      "Spicy",
+      "Camphorous",
+      "Pungent"
+     ],
+     "preparations": [
+      "Seasoning",
+      "Roasted Nut",
+      "Ground Nut"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Seed"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #106, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Umbellularia Californica",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/106_umbellularia-californica/front.png",
+    "back": "expansion/cards/106_umbellularia-californica/back.png",
+    "pdf": "expansion/cards/106_umbellularia-californica/umbellularia-californica_106.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find California Bay Laurel?",
+      "options": [
+       "Summer",
+       "Spring",
+       "Winter",
+       "Autumn"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across California Bay Laurel?",
+      "options": [
+       "Rare",
+       "Common",
+       "Epic",
+       "Uncommon"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does California Bay Laurel's card list under Usable Parts?",
+      "options": [
+       "Flower",
+       "Bark",
+       "Twigs",
+       "Leaf"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does California Bay Laurel's card list?",
+      "options": [
+       "Sabinene",
+       "Sesquiterpene lactones",
+       "Iron",
+       "Polyphenols"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}

@@ -10,6 +10,10 @@ Nothing is inferred: a field the inputs do not hold is written MISSING.
 """
 import csv, glob, json, sys, os
 src, inv, out = sys.argv[1:4]
+import glob as _g
+BATCH = {}
+for _f in sorted(_g.glob(os.path.join(out, 'records', 'batch-*.json'))):
+    for _c in json.load(open(_f))['cards']: BATCH[_c['record']['cardNumber']] = _c
 rows = {int(r['card_number']): r for r in csv.DictReader(open(inv))}
 drafts = {}
 for f in glob.glob(f'{src}/expansion/cards/*/profile-draft.json'):
@@ -27,7 +31,7 @@ cols = ['card','id','common_name','scientific_name','front','back','art_status',
 lines = []
 for n in range(57, 142):
     r, h = rows[n], drafts[n]['herb']; b = h['back']; s = h['stats']
-    verified = n <= 61
+    verified = n in BATCH
     lines.append({
         'card': n, 'id': h['id'], 'common_name': h['commonName'], 'scientific_name': h['scientificName'],
         'front': r['card_front_status'], 'back': r['card_back_status'], 'art_status': art(r),
@@ -36,11 +40,11 @@ for n in range(57, 142):
         'rarity': h['rarity'], 'xp': h['xp'], 'season': h['season'], 'uses': '|'.join(h['uses']),
         'stats_w_s_t': f"{s['water']}/{s['sun']}/{s['temperature']}",
         **{f'n_{k}': len(b[v]) for k, v in [('healing','healingTraits'),('compounds','compounds'),('taste','taste'),('aromatic','aromatic'),('prep','preparations'),('parts','usableParts')]},
-        'printed_warning_on_art': 'NO (none on #57-61 art; others unchecked)' if verified else 'UNCHECKED',
+        'printed_warning_on_art': 'NO (none seen on the art)' if verified else 'UNCHECKED',
         'editorial_caution': r['safety_caution'], 'caution_generic': r['caution_is_generic'],
         'lookalikes': 'MISSING', 'identification': 'MISSING', 'habitat': 'MISSING', 'direct_citations': r['real_citations_n'],
-        'art_verified_by_me': 'yes (transcribed from PNG)' if verified else 'no (draft JSON only)',
-        'content_prep_status': 'COMPLETE-for-printed-record (batch-01)' if verified else 'UNFINISHED: transcription not yet verified against art',
+        'art_verified_by_me': 'yes (compared with PNG by eye)' if verified else 'no (draft JSON only)',
+        'content_prep_status': (BATCH[n]['contentPrepStatus'] + (' (see conflicts)' if BATCH[n]['printed']['conflicts'] else '')) if verified else 'UNFINISHED: transcription not yet verified against art',
     })
 os.makedirs(out, exist_ok=True)
 with open(f'{out}/inventory-85.csv', 'w', newline='') as f:
@@ -65,18 +69,17 @@ md = ['# Expansion #57-141: content-prep inventory', '',
  '| Rarity / XP / season / uses / stats present in draft | 85 / 85 |',
  '| Identification features, look-alikes, descriptive habitat | MISSING 85 / 85 (no such fields exist in any source) |',
  '| Direct citations located | 21 links on 7 cards; 59 cards none |',
- '| Printed-record transcription verified against the PNGs by this prep | 5 (#57-61); 80 not yet |',
- '| Content-prep status COMPLETE (printed record) | 5 (batch-01) |',
- '| Content-prep status UNFINISHED | 80 |',
+ f"| Printed-record transcription verified against the PNGs by this prep | {len(BATCH)} / 85 (batches 01-17; #57-61 transcribed blind, #62-141 draft compared with art, pip counts machine-checked) |",
+ f"| Content-prep status COMPLETE (printed record) | {sum(1 for c in BATCH.values() if c['contentPrepStatus']=='COMPLETE')} |",
+ f"| Content-prep status UNFINISHED | {sum(1 for c in BATCH.values() if c['contentPrepStatus']!='COMPLETE')} (#123, #124: taxonomy CONFLICT with GBIF; printed name transcribed as-is) |",
  '| Release status | **0 releasable**: safety review pending on all 85 |', '',
  'Distribution (draft): rarity ' + ', '.join(f'{k} {v}' for k, v in sorted(cnt('rarity').items())) + '; season ' + ', '.join(f'{k} {v}' for k, v in sorted(cnt('season').items())) + '.', '',
  'Back-list lengths (draft): healing traits ' + ', '.join(f'{k}:{v}' for k, v in sorted(cnt('n_healing').items())) + '; compounds ' + ', '.join(f'{k}:{v}' for k, v in sorted(cnt('n_compounds').items())) + ' (the printed deck has 4 compounds on 44 of 45 cards; see schema-map).', '',
  '## Per card', '', '| # | Card | Scientific | Art | Cutout | Tall | Sprite | Base | Status |', '|---|---|---|---|---|---|---|---|---|']
 for l in lines:
-    md.append(f"| {l['card']} | {l['common_name']} | {l['scientific_name']} | {l['art_status'].split()[0]} | {l['main_cutout']} | {l['tall_preview']} | {l['sprite_3_stages']} | {l['card_base']} | {'COMPLETE (printed record)' if l['card']<=61 else 'UNFINISHED'} |")
+    md.append(f"| {l['card']} | {l['common_name']} | {l['scientific_name']} | {l['art_status'].split()[0]} | {l['main_cutout']} | {l['tall_preview']} | {l['sprite_3_stages']} | {l['card_base']} | {l['content_prep_status'].split(':')[0]} |")
 md += ['', '## Missing inputs (cannot be produced from the repo)', '',
  '* `PlantDex_Usable_Parts_Guide_57-142.pdf` (cited as the primary usable-parts guide): NOT YET LOCATED on any branch.',
- '* Art for 80 cards was not read pixel-by-pixel in this pass; their records stay UNFINISHED until each is transcribed from its PNG.',
  '* Direct, human-opened citations for 78 cards; look-alike research for 80 (only #57, #60, #67, #68, #80 piloted).',
  '* Owner rulings: collection id/name for a digital expansion, safety-copy policy (see schema-map conflicts).']
 open(f'{out}/inventory.md', 'w').write('\n'.join(md) + '\n')

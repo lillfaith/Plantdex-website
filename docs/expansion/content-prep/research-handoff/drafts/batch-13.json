@@ -1,0 +1,736 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 13,
+ "cards": [
+  {
+   "record": {
+    "id": "chilopsis-linearis",
+    "cardNumber": 117,
+    "commonName": "Desert Willow",
+    "scientificName": "Chilopsis linearis",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "topical"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 5
+    },
+    "back": {
+     "healingTraits": [
+      "Skin wash",
+      "Respiratory aid",
+      "Antifungal",
+      "Cough relief"
+     ],
+     "compounds": [
+      "Flavonoids",
+      "Iridoids",
+      "Phenolics"
+     ],
+     "taste": [
+      "Bitter",
+      "Sweet",
+      "Green"
+     ],
+     "aromatic": [
+      "Floral",
+      "Delicate",
+      "Sweet"
+     ],
+     "preparations": [
+      "Garnish",
+      "Flower Tea",
+      "Skin Wash",
+      "Basketry"
+     ],
+     "usableParts": [
+      "Flower",
+      "Pod",
+      "Leaf",
+      "Branch"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #117, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Chilopsis Linearis",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 5
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/117_chilopsis-linearis/front.png",
+    "back": "expansion/cards/117_chilopsis-linearis/back.png",
+    "pdf": "expansion/cards/117_chilopsis-linearis/chilopsis-linearis_117.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Desert Willow?",
+      "options": [
+       "Winter",
+       "Summer",
+       "Autumn",
+       "Spring"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Desert Willow?",
+      "options": [
+       "Common",
+       "Rare",
+       "Epic",
+       "Uncommon"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Desert Willow's card list under Usable Parts?",
+      "options": [
+       "Cone",
+       "Leaf",
+       "Twigs",
+       "Stock"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Desert Willow's card list?",
+      "options": [
+       "Azulene",
+       "Isothiocyanates",
+       "Iridoids",
+       "Volatile oils"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "anemopsis-californica",
+    "cardNumber": 118,
+    "commonName": "Yerba Mansa",
+    "scientificName": "Anemopsis californica",
+    "rarity": "Rare",
+    "xp": 300,
+    "season": "summer",
+    "uses": [
+     "lungs",
+     "topical"
+    ],
+    "stats": {
+     "water": 5,
+     "sun": 4,
+     "temperature": 4
+    },
+    "back": {
+     "healingTraits": [
+      "Anti-catarrhal",
+      "Skin soothing",
+      "Muscle health",
+      "Expectorant",
+      "Respiratory aid"
+     ],
+     "compounds": [
+      "Methyleugenol",
+      "Elemicin",
+      "Thymol"
+     ],
+     "taste": [
+      "Peppery",
+      "Pungent",
+      "Sharp"
+     ],
+     "aromatic": [
+      "Spicy",
+      "Peppery",
+      "Strong"
+     ],
+     "preparations": [
+      "Decoction",
+      "Tincture",
+      "Foot Soak",
+      "Poultice"
+     ],
+     "usableParts": [
+      "Root",
+      "Rhizome",
+      "Leaf"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #118, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Anemopsis Californica",
+    "encounterRate": "Rare",
+    "pips": {
+     "water": 5,
+     "sun": 4,
+     "temperature": 4
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/118_anemopsis-californica/front.png",
+    "back": "expansion/cards/118_anemopsis-californica/back.png",
+    "pdf": "expansion/cards/118_anemopsis-californica/anemopsis-californica_118.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Yerba Mansa?",
+      "options": [
+       "Spring",
+       "Summer",
+       "Winter",
+       "Autumn"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Yerba Mansa?",
+      "options": [
+       "Rare",
+       "Common",
+       "Uncommon",
+       "Epic"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Yerba Mansa's card list under Usable Parts?",
+      "options": [
+       "Bulb",
+       "Twigs",
+       "Rhizome",
+       "Stalk"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Yerba Mansa's card list?",
+      "options": [
+       "Geraniin",
+       "Thymol",
+       "Hyperforin",
+       "Tremulacin"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "salvia-columbariae",
+    "cardNumber": 119,
+    "commonName": "Desert Chia",
+    "scientificName": "Salvia columbariae",
+    "rarity": "Rare",
+    "xp": 300,
+    "season": "spring",
+    "uses": [
+     "edible",
+     "energy"
+    ],
+    "stats": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 4
+    },
+    "back": {
+     "healingTraits": [
+      "Hydration",
+      "Energy source",
+      "Eye care",
+      "Wound aid",
+      "Dietary fiber"
+     ],
+     "compounds": [
+      "Linolenic acid",
+      "Mucilage",
+      "Quercetin"
+     ],
+     "taste": [
+      "Mild",
+      "Nutty",
+      "Earthy"
+     ],
+     "aromatic": [
+      "Nutty",
+      "Earthy",
+      "Faint"
+     ],
+     "preparations": [
+      "Soaked Seed",
+      "Seed Drink",
+      "Pinole Flour"
+     ],
+     "usableParts": [
+      "Seed"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #119, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Salvia Columbariae",
+    "encounterRate": "Rare",
+    "pips": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 4
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/119_salvia-columbariae/front.png",
+    "back": "expansion/cards/119_salvia-columbariae/back.png",
+    "pdf": "expansion/cards/119_salvia-columbariae/salvia-columbariae_119.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Desert Chia?",
+      "options": [
+       "Winter",
+       "Summer",
+       "Autumn",
+       "Spring"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Desert Chia?",
+      "options": [
+       "Common",
+       "Uncommon",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Desert Chia's card list under Usable Parts?",
+      "options": [
+       "Cone",
+       "Root",
+       "Stalk",
+       "Seed"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Desert Chia's card list?",
+      "options": [
+       "Potassium",
+       "Carvacrol",
+       "Quercetin",
+       "Achilleine"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "encelia-farinosa",
+    "cardNumber": 120,
+    "commonName": "Brittlebush",
+    "scientificName": "Encelia farinosa",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "spring",
+    "uses": [
+     "topical",
+     "wound"
+    ],
+    "stats": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "back": {
+     "healingTraits": [
+      "Skin soothing",
+      "Bloating aid",
+      "Joint health",
+      "Congestion aid"
+     ],
+     "compounds": [
+      "Resins",
+      "Terpenoids",
+      "Flavonoids"
+     ],
+     "taste": [
+      "Bitter",
+      "Resinous",
+      "Astringent"
+     ],
+     "aromatic": [
+      "Resinous",
+      "Balsamic",
+      "Strong"
+     ],
+     "preparations": [
+      "Chewing Resin",
+      "Incense",
+      "Adhesive",
+      "Salve"
+     ],
+     "usableParts": [
+      "Resin",
+      "Sap"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #120, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Encelia Farinosa",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/120_encelia-farinosa/front.png",
+    "back": "expansion/cards/120_encelia-farinosa/back.png",
+    "pdf": "expansion/cards/120_encelia-farinosa/encelia-farinosa_120.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Brittlebush?",
+      "options": [
+       "Spring",
+       "Winter",
+       "Autumn",
+       "Summer"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Brittlebush?",
+      "options": [
+       "Uncommon",
+       "Epic",
+       "Common",
+       "Rare"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Brittlebush's card list under Usable Parts?",
+      "options": [
+       "Leaf",
+       "Sap",
+       "Seed",
+       "Shoot"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Brittlebush's card list?",
+      "options": [
+       "Sulfur compounds",
+       "Ellagic acid",
+       "Resins",
+       "Oxalic Acid"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "ephedra-trifurca",
+    "cardNumber": 121,
+    "commonName": "Mormon Tea",
+    "scientificName": "Ephedra trifurca",
+    "rarity": "Rare",
+    "xp": 300,
+    "season": "spring",
+    "uses": [
+     "urinary",
+     "tea"
+    ],
+    "stats": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 4
+    },
+    "back": {
+     "healingTraits": [
+      "Cold support",
+      "Fever aid",
+      "Respiratory aid",
+      "Focus support"
+     ],
+     "compounds": [
+      "Tannins",
+      "Flavonoids",
+      "Alkaloids"
+     ],
+     "taste": [
+      "Bitter",
+      "Herbal",
+      "Earthy"
+     ],
+     "aromatic": [
+      "Herbal",
+      "Woody",
+      "Faint"
+     ],
+     "preparations": [
+      "Infusion"
+     ],
+     "usableParts": [
+      "Stem",
+      "Twig"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #121, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Ephedra Trifurca",
+    "encounterRate": "Rare",
+    "pips": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 4
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/121_ephedra-trifurca/front.png",
+    "back": "expansion/cards/121_ephedra-trifurca/back.png",
+    "pdf": "expansion/cards/121_ephedra-trifurca/ephedra-trifurca_121.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Mormon Tea?",
+      "options": [
+       "Summer",
+       "Spring",
+       "Autumn",
+       "Winter"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Mormon Tea?",
+      "options": [
+       "Uncommon",
+       "Epic",
+       "Rare",
+       "Common"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Mormon Tea's card list under Usable Parts?",
+      "options": [
+       "Stem",
+       "Cone",
+       "Resin",
+       "Berry"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Mormon Tea's card list?",
+      "options": [
+       "Ellagic acid",
+       "Chlorogenic acid",
+       "Achilleine",
+       "Alkaloids"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}

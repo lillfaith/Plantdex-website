@@ -6,7 +6,10 @@ REPO, SRC = sys.argv[1:3]; HO = f'{REPO}/docs/expansion/content-prep/research-ha
 rd = lambda n: {int(r['card_number']): r for r in csv.DictReader(open(f'{SRC}/{n}.csv'))}
 inv, gaps, gbif, hab = rd('inventory'), rd('gaps'), rd('gbif'), rd('hab')
 drafts = {c['herb']['cardNumber']: c for c in json.load(open(f'{HO}/drafts/draft-records-85.json'))['cards']}
-b1 = {c['record']['cardNumber']: c for c in json.load(open(f'{REPO}/docs/expansion/content-prep/records/batch-01.json'))['cards']}
+import glob
+b1 = {}
+for _f in sorted(glob.glob(f'{REPO}/docs/expansion/content-prep/records/batch-*.json')):
+    for _c in json.load(open(_f))['cards']: b1[_c['record']['cardNumber']] = _c
 deck = json.load(open(f'{REPO}/src/data/herbs.json')); src = json.load(open(f'{REPO}/src/data/sources.json'))['sources']
 gl = json.load(open(f'{REPO}/src/data/glossary.json'))['terms']
 PILOT = {57: 'eupatorium-perfoliatum', 60: 'rudbeckia-hirta', 67: 'rumex-crispus', 68: 'plantago-lanceolata', 80: 'trifolium-repens'}
@@ -105,7 +108,7 @@ Its supplemental (non-printed) profile content lives in `src/lib/card-field-note
 ```json
 ''' + json.dumps({k: b1[57][k] for k in ('record', 'printed', 'assets', 'contentPrepStatus', 'releaseBlockers')}, indent=1, ensure_ascii=False) + '''
 ```
-`printed` is what the art literally shows; `record` is what would enter the herb schema. #57-61 were transcribed by eye from the PNGs and match the draft JSON exactly. The other 80 exist only as draft JSON (`drafts/draft-records-85.json`) pending the same transcription pass; the art is in `art/`.
+`printed` is what the art literally shows; `record` is what would enter the herb schema. #57-61 were transcribed by eye from the PNGs and match the draft JSON exactly. #62-141 (batches 02-17, `drafts/batch-NN.json`) were verified by comparing the draft values against the art by eye, with pip counts machine-checked; 83 of 85 are COMPLETE, #123 and #124 are UNFINISHED because their printed scientific names conflict with the GBIF backbone (transcribed as printed). `drafts/draft-records-85.json` is the unverified draft source.
 
 ## 4. Glossary and icon definitions
 
@@ -163,7 +166,7 @@ python3 scripts/content-prep/validate_research.py research-batch-01.json
 
 ## 10. The 85 species
 
-Legend: **printed** = on the card art (healing traits, compounds, taste, aromatic, preparations, usable parts are printed; transcription verified by eye for #57-61 only). **editorial** = site/owner-supplied draft text that is NOT printed on the card and is unreviewed. Art: `art/NNN_slug_front.jpg` / `_back.jpg` (downscaled to 600px wide JPEG from the 800px PNGs).
+Legend: **printed** = on the card art (healing traits, compounds, taste, aromatic, preparations, usable parts are printed; transcription compared with the art by eye for all 85). **editorial** = site/owner-supplied draft text that is NOT printed on the card and is unreviewed. Art: `art/NNN_slug_front.jpg` / `_back.jpg` (downscaled to 600px wide JPEG from the 800px PNGs).
 ''')
 for n in range(57, 142):
     h, c, r, g, gp, hb = drafts[n]['herb'], drafts[n]['carried_from_the_record'], inv[n], gbif[n], gaps[n], hab[n]; b = h['back']
@@ -177,7 +180,7 @@ for n in range(57, 142):
     qs.append('Habitat class (one of five) with a source; native/introduced; regions (draft: %s, provisional).' % ' '.join(c.get('regions', [])))
     pil = f"; prior pilot research: `reference/prior-pilot/{PILOT[n]}.md`" if n in PILOT else ''
     A(f"""### #{n} {h['commonName']} - *{h['scientificName']}*
-* id `{h['id']}`; printed name on card: "{h['scientificName'].title()}"{'' if n in b1 else ' (inferred from draft; title case assumed, not read)'}; rarity {h['rarity']} ({h['xp']} XP); season {h['season']}; uses {', '.join(h['uses'])}; water/sun/temp {h['stats']['water']}/{h['stats']['sun']}/{h['stats']['temperature']}
+* id `{h['id']}`; printed name on card: "{h['scientificName'].title()}"{' (card art compared by eye)' if n in b1 else ''}; rarity {h['rarity']} ({h['xp']} XP); season {h['season']}; uses {', '.join(h['uses'])}; water/sun/temp {h['stats']['water']}/{h['stats']['sun']}/{h['stats']['temperature']}
 * **Printed:** healing traits: {cl(b['healingTraits'])} | compounds: {cl(b['compounds'])} | taste: {cl(b['taste'])} | aromatic: {cl(b['aromatic'])} | preparations: {cl(b['preparations'])} | usable parts: {cl(b['usableParts'])}
 * **Safety, editorial (not printed, unreviewed{', generic placeholder' if r['caution_is_generic'] == 'yes' else ''}):** card caution "{c.get('cardSafetyWarning', '')}"; guide caution "{c.get('guideCaution') or '-'}"{('; prep note "' + r['prep_safety_review'] + '"') if r['prep_safety_review'] else ''}
 * **Citations on file:** {'; '.join(links) if links else 'none'} ({r['research_links_verification']}; claim matching still needed){pil}
