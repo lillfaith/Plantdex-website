@@ -1,0 +1,32 @@
+import os,sys
+HERE=os.path.dirname(os.path.abspath(__file__)); D2=os.path.dirname(HERE)
+SC='../../d-botanical-adventure/assets/scene/'
+SPR='../../d-botanical-adventure/assets/spr/'
+MOCK='MOCKUP: design exploration, not the app'
+TABS=[('home','Home'),('cards','Collection'),('scan','Scan'),('garden','Garden'),('compass','Explore')]
+def nav(active=None,keyboard=False):
+    h='<nav class="d2-nav" aria-label="Main">'
+    for k,l in TABS:
+        on=' on' if active==k else ''
+        ic='<img src="%sg-%s-%s.png" alt="">'%(SC,k,'gold' if (active==k or k=='scan') else 'lilac')
+        if k=='scan': h+='<div class="d2-tab scan%s"><span class="key"><img src="%sg-scan-ink.png" alt=""></span><span>%s</span></div>'%(on,SC,l)
+        else: h+='<div class="d2-tab%s">%s<span>%s</span></div>'%(on,ic,l)
+    return h+'</nav>'
+def header(title='',avatar_on=False,logo=True):
+    t='<img src="../../d-hybrid/assets/plantdex-logo.png" style="height:36px;width:auto" alt="PlantDex">' if logo else '<span class="d2-section">%s</span>'%title
+    return '<header class="d2-header">%s<div class="d2-avatar%s" role="button" aria-label="Profile"><img src="%staraxacum-officinale.png" alt=""></div></header>'%(t,' on' if avatar_on else '',SPR)
+def page(body,extra='',safe=34,title='d2'):
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title>'
+     '<link rel="stylesheet" href="%s"><style>:root{--d2-safe-b:%dpx}%s</style></head><body><div class="d2-screen"><div class="d2-mock">%s</div>%s</div></body></html>')%(title,'../system/d2-system.css',safe,extra,MOCK,body)
+def write(name,html):
+    p=os.path.join(D2,'src',name+'.html'); open(p,'w').write(html); return p
+def render(items):
+    """items: list of (name,w,h,full)"""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--allow-file-access-from-files'])
+        for n,w,h,full in items:
+            pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=3)
+            pg.goto('file://'+os.path.join(D2,'src',n+'.html')); pg.wait_for_timeout(300)
+            pg.screenshot(path=os.path.join(D2,'png',n+'.png'),full_page=full); pg.close()
+        b.close()
