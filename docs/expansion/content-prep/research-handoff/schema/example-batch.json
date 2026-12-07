@@ -1,0 +1,96 @@
+{
+ "schemaVersion": 1,
+ "batch": 1,
+ "preparedBy": "format-example",
+ "preparedOn": "2026-12-07",
+ "records": [
+  {
+   "cardNumber": 57,
+   "id": "eupatorium-perfoliatum",
+   "scientificName": "Eupatorium perfoliatum",
+   "taxonomy": {
+    "status": "UNRESOLVED",
+    "acceptedName": "EXAMPLE - not researched"
+   },
+   "claims": [
+    {
+     "section": "traditionalUse",
+     "item": "Fever aid",
+     "status": "NOT_FOUND",
+     "note": "FORMAT EXAMPLE ONLY"
+    },
+    {
+     "section": "traditionalUse",
+     "item": "Sweat-inducing",
+     "status": "NOT_FOUND",
+     "note": "FORMAT EXAMPLE ONLY"
+    },
+    {
+     "section": "traditionalUse",
+     "item": "Cold support",
+     "status": "NOT_FOUND",
+     "note": "FORMAT EXAMPLE ONLY"
+    },
+    {
+     "section": "traditionalUse",
+     "item": "Digestive aid",
+     "status": "NOT_FOUND",
+     "note": "FORMAT EXAMPLE ONLY"
+    },
+    {
+     "section": "preparations",
+     "item": "Dried Herb",
+     "status": "NOT_FOUND"
+    },
+    {
+     "section": "preparations",
+     "item": "Infusion",
+     "status": "NOT_FOUND"
+    },
+    {
+     "section": "preparations",
+     "item": "Tincture",
+     "status": "NOT_FOUND"
+    },
+    {
+     "section": "traditionalUse",
+     "item": "Leaf",
+     "status": "NOT_FOUND"
+    },
+    {
+     "section": "traditionalUse",
+     "item": "Flower",
+     "status": "NOT_FOUND"
+    },
+    {
+     "section": "traditionalUse",
+     "item": "Stem",
+     "status": "NOT_FOUND"
+    }
+   ],
+   "compoundsCheck": [
+    {
+     "printed": "Sesquiterpenes",
+     "status": "NOT_FOUND"
+    },
+    {
+     "printed": "Flavonoids",
+     "status": "NOT_FOUND"
+    },
+    {
+     "printed": "Tannins",
+     "status": "NOT_FOUND"
+    }
+   ],
+   "fieldNotes": {},
+   "cautions": {
+    "status": "PROPOSED",
+    "rationale": "FORMAT EXAMPLE ONLY"
+   },
+   "openQuestions": [
+    "This file demonstrates the format; it contains no research."
+   ]
+  }
+ ],
+ "sources": []
+}
