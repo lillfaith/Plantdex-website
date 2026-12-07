@@ -62,7 +62,7 @@ describe('ScanPanel mounts the First Find components', () => {
   });
 
   it('review actions are mounted for a result with candidates, until confirmed, and never confirm or award', () => {
-    expect(panelSrc).toMatch(/result && result\.candidates\.length > 0 && !confirmed && \(\s*<ScanReviewActions/);
+    expect(panelSrc).toMatch(/result && !staleRefusal && result\.candidates\.length > 0 && !confirmed && \(\s*<ScanReviewActions/);
     const block = panelSrc.slice(panelSrc.indexOf('<ScanReviewActions'), panelSrc.indexOf('/>', panelSrc.indexOf('onRetry={canIdentify')));
     expect(block).toContain('onNoneMatch={() => setResult(null)}');
     expect(block).not.toMatch(/discover\(|confirm/i);
@@ -101,7 +101,9 @@ describe('outcome notices and single flight in ScanPanel', () => {
     expect(panelSrc).toContain('<ScanOutcomeNotice kind="pending" />');
     expect(panelSrc).toContain('<ScanOutcomeNotice kind="ambiguous" />');
     expect(panelSrc).toContain('<ScanOutcomeNotice kind="repeat" />');
-    expect(panelSrc).toMatch(/confirmKind && <ScanOutcomeNotice kind=\{confirmKind\}/);
+    // The refusal is ONE notice (no second banner): the notice component is NOT mounted beside it.
+    expect(panelSrc).not.toMatch(/confirmKind && <ScanOutcomeNotice/);
+    expect(panelSrc).toContain('data-scan-new-photo="true"');
   });
   it('uses the single-flight key and releases it only as succeeded or not', () => {
     expect(panelSrc).toContain('confirmFlight.begin(flightKey)');
@@ -131,5 +133,30 @@ describe('outcome notices and single flight in ScanPanel', () => {
     expect(confirmFlight.begin(k)).toBe(false); // after success, even across a remount
     expect(confirmFlight.begin(confirmKey('u2', 's1', 'taraxacum-officinale'))).toBe(true); // other account
     confirmFlight.end(confirmKey('u2', 's1', 'taraxacum-officinale'), false);
+  });
+});
+
+describe('expired-scan refusal', () => {
+  it('has one notice and a Take a new photo action that resets state, not the result', () => {
+    expect(panelSrc.match(/data-ui-placeholder="confirm-blocked"/g)?.length).toBe(1);
+    const fn = panelSrc.slice(panelSrc.indexOf('const takeNewPhoto'), panelSrc.indexOf('const canIdentify'));
+    expect(fn).toContain('isDiscovered(refusedHerbId)'); // durable state first
+    expect(fn).toContain('clearCaptureSessions()');
+    expect(fn).toContain('setResult(null)');
+    expect(fn).toContain('setCameraKey');
+    expect(fn).not.toMatch(/discover\(|claimDiscovery|confirmCandidate/); // never replays
+    expect(panelSrc).toContain('!staleRefusal');
+  });
+  it('keeps nothing across refresh or back: the refusal is in memory only', () => {
+    expect(panelSrc).not.toMatch(/(localStorage|sessionStorage|indexedDB)[^\n]*(confirmBlock|refused|confirmKind)/);
+  });
+});
+
+describe('review: the traits checklist shows the player\'s own in-memory photo', () => {
+  it('passes the existing object URL, adds no storage, upload or data source', () => {
+    expect(panelSrc).toContain('photoUrl={preview}');
+    const traits = readFileSync(new URL('./IdentifyTraitsPanel.tsx', import.meta.url), 'utf8');
+    expect(traits).toContain('data-traits-photo="true"');
+    expect(traits).not.toMatch(/fetch\(|localStorage|indexedDB|FormData|createObjectURL/);
   });
 });

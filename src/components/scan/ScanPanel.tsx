@@ -117,6 +117,9 @@ export function ScanPanel() {
   const [confirmBlock, setConfirmBlock] = useState<string | null>(null);
   /* Why the last confirm ended as it did (receipt decision, refusal wins), for the outcome notice. */
   const [confirmKind, setConfirmKind] = useState<ScanOutcomeKind | null>(null);
+  /* The card whose confirm was refused, and a key that remounts the camera slots for a fresh start. */
+  const [refusedHerbId, setRefusedHerbId] = useState<string | null>(null);
+  const [cameraKey, setCameraKey] = useState(0);
   /*
    * THE CAPTURE SESSION lives in `scan-session-holder` (module level, memory only, one per account),
    * not in this component: a ref here was forgotten on every navigation and every remount, and each
@@ -351,6 +354,7 @@ export function ScanPanel() {
       setReceiptNote(null);
       setConfirmBlock(null);
       setConfirmKind(null);
+      setRefusedHerbId(null);
       // The session is READ here, not taken: it is dropped only once the server has answered about
       // it (below), so a failed or unreachable request can be retried with the same one.
       const session = channel === 'collect' && user ? currentCaptureSession(user.id) : null;
@@ -466,6 +470,7 @@ export function ScanPanel() {
           claim,
         }),
       );
+      setRefusedHerbId(decision.allow ? null : herb.id);
       if (!decision.allow) return;
       succeeded = true;
       setReceiptNote(decision.line);
@@ -538,6 +543,29 @@ export function ScanPanel() {
    */
   const [photos, setPhotos] = useState<ObservationPhoto[]>([]);
   const outOfScans = allowance.left <= 0;
+  // A refused receipt cannot be replayed: the old result is hidden, not offered again.
+  const staleRefusal = Boolean(confirmBlock) && (confirmKind === 'refused' || confirmKind === 'weak');
+  const takeNewPhoto = () => {
+    // Durable state first: if the card is already held, the "refusal" was not the last word.
+    if (refusedHerbId && isDiscovered(refusedHerbId)) {
+      setConfirmBlock(null);
+      setConfirmKind('repeat');
+      setRefusedHerbId(null);
+      return;
+    }
+    if (user) clearCaptureSessions(); // the stale session is forgotten; opening the camera asks for a fresh one
+    setResult(null);
+    setScanId(null);
+    setProblem(null);
+    setConfirmBlock(null);
+    setConfirmKind(null);
+    setRefusedHerbId(null);
+    setPhotos([]);
+    setCameraKey((k) => k + 1);
+    requestAnimationFrame(() =>
+      document.querySelector('[data-slot-role=primary]')?.scrollIntoView({ block: 'center' }),
+    );
+  };
   // Consent is part of "can identify": nothing is sent until where photos go is acknowledged.
   const consentPending = consent.required && !(consent.known && consent.accepted);
   const photoMinimum = minPhotosFor(channelForPhotos(photos));
@@ -589,6 +617,7 @@ export function ScanPanel() {
       <section aria-label="Identify a plant">
         <ScanCollectGate signedIn={!!user} compact />
         <ObservationPhotos
+          key={cameraKey}
           onChange={setPhotos}
           disabled={busy || outOfScans}
           scope={user?.id ?? null}
@@ -795,7 +824,7 @@ export function ScanPanel() {
           </ScanFailure>
         )}
 
-        {result && (
+        {result && !staleRefusal && (
           <section className="panel p-5" aria-live="polite">
             {result.outcome === 'noMatch' || result.outcome === 'relatedOnly' ? (
               <>
@@ -1285,7 +1314,7 @@ export function ScanPanel() {
           </section>
         )}
 
-        {result && result.candidates.length > 0 && !confirmed && (
+        {result && !staleRefusal && result.candidates.length > 0 && !confirmed && (
           <ScanReviewActions
             onNoneMatch={() => setResult(null)}
             onAnotherAngle={() => {
@@ -1307,10 +1336,27 @@ export function ScanPanel() {
         )}
 
         {confirmBlock && !confirmed && (
-          <section ref={outcomeRef} role="status" data-ui-placeholder="confirm-blocked" className="panel p-5">
+          /* ONE notice for a refused confirm: the specific reason, the one true consequence, one action. */
+          <section
+            ref={outcomeRef}
+            role="status"
+            data-ui-placeholder="confirm-blocked"
+            data-scan-outcome={confirmKind ?? 'refused'}
+            data-earned="false"
+            className="panel p-5"
+          >
             <p className="text-sm leading-relaxed text-violet-100">{confirmBlock}</p>
             <p className="mt-1 text-xs text-violet-300">Nothing was unlocked or changed in your collection.</p>
-            {confirmKind && <ScanOutcomeNotice kind={confirmKind} />}
+            {staleRefusal && (
+              <button
+                type="button"
+                data-scan-new-photo="true"
+                onClick={takeNewPhoto}
+                className="mt-3 min-h-11 rounded-full border border-gold-500 bg-gold-500/15 px-5 text-sm font-bold text-gold-300 hover:bg-gold-500/25"
+              >
+                Take a new photo
+              </button>
+            )}
           </section>
         )}
 
@@ -1385,6 +1431,7 @@ export function ScanPanel() {
       */}
       <IdentifyTraitsPanel
         dialogRef={traitsRef}
+        photoUrl={preview}
         herb={checking?.herb ?? null}
         scientificName={checking?.candidate.scientificName ?? null}
         onConfirm={() => {

@@ -743,11 +743,22 @@ export function DiscoveryCelebration({
         beat): "See <Plant> grow" opens that exact tile in the Garden, and "Scan another" is always
         there. Where the caller's own dismiss already says "scan", it is not repeated.
       */}
+      {/*
+        STICKY, SO THE DESTINATIONS NEVER SCROLL AWAY. The dialog is taller than a phone once the
+        card, XP, level and achievements are down, which used to put "See <Plant> grow" about a
+        thousand pixels below the fold. Both destinations now sit in one row pinned to the
+        bottom of the dialog's scrollport (44px targets), so they are visible the moment the
+        reveal settles and with Skip or reduced motion identically: nothing here depends on a beat.
+      */}
+      <div
+        data-celebration-destinations="true"
+        className="sticky bottom-0 z-10 -mx-1 mt-3 flex gap-2 rounded-2xl border-t border-violet-600/60 bg-plum-900 p-2"
+      >
       {inGarden && (
         <Link
           href={gardenPlantHref(herb.id)}
           onClick={onClose}
-          className="mt-3 flex min-h-11 w-full items-center justify-center rounded-full border border-gold-500/70 px-5 text-sm font-bold text-gold-300 transition-colors hover:bg-plum-600"
+          className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-gold-500/70 px-3 text-sm font-bold text-gold-300 transition-colors hover:bg-plum-600"
         >
           See {herb.commonName} grow
         </Link>
@@ -756,11 +767,12 @@ export function DiscoveryCelebration({
         <Link
           href="/scan"
           onClick={onClose}
-          className="mt-2 flex min-h-11 w-full items-center justify-center rounded-full border border-violet-600 px-5 text-sm font-semibold text-violet-200 transition-colors hover:bg-plum-600"
+          className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-violet-600 px-3 text-sm font-semibold text-violet-200 transition-colors hover:bg-plum-600"
         >
           Scan another
         </Link>
       )}
+      </div>
 
       {/* Last on purpose: the controls above never wait for it. It mounts once the reveal has
           finished (or been skipped) so its one-shot arrival is actually seen. */}

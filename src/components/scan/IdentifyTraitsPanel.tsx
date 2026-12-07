@@ -43,6 +43,7 @@ export function IdentifyTraitsPanel({
   scientificName,
   onConfirm,
   onDismiss,
+  photoUrl = null,
 }: {
   /**
    * Owned by the caller and mounted ONCE, high in the tree. Same rule `KnowledgeCheck` and
@@ -54,6 +55,12 @@ export function IdentifyTraitsPanel({
   readonly scientificName: string | null;
   readonly onConfirm: () => void;
   readonly onDismiss: () => void;
+  /**
+   * The player's own photograph, ONLY if the scan screen already holds one in memory (an object
+   * URL). Shown beside the checklist so the traits can be compared with the picture. Nothing is
+   * stored, uploaded or fetched for it, and no reference photo or look-alike claim comes with it.
+   */
+  readonly photoUrl?: string | null;
 }) {
   /*
    * Keyed by trait label and reset whenever the subject changes, so reopening on a different
@@ -88,9 +95,18 @@ export function IdentifyTraitsPanel({
           <h2 className="font-display mt-1 text-xl font-bold break-words italic text-violet-100">
             {scientificName}
           </h2>
-          <p className="mt-1 text-sm leading-relaxed text-violet-300">
-            Compare these traits with the plant in front of you.
-          </p>
+          <div className="mt-1 flex items-start gap-3">
+            {photoUrl && (
+              <figure data-traits-photo="true" className="w-20 shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photoUrl} alt="Your photo of the plant" className="h-20 w-20 rounded-lg object-cover ring-1 ring-violet-600" />
+                <figcaption className="mt-1 text-center text-xs font-semibold text-violet-300">Your photo</figcaption>
+              </figure>
+            )}
+            <p className="text-sm leading-relaxed text-violet-300">
+              Compare these traits with the plant in front of you.
+            </p>
+          </div>
 
           {isGenusCard(herb) && (
             <p className="mt-2 text-xs leading-relaxed text-violet-400">{GENUS_CARD_NOTICE}</p>
