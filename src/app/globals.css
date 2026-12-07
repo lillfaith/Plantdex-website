@@ -4886,3 +4886,8 @@ dialog.pd-learn::backdrop { background: var(--d2-ivory); }
 .pd-compare__fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pd-compare__fig figcaption { position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; background: rgb(23 13 43 / 0.88); color: var(--d2-lav-100); font: 500 13px var(--d2-sans); }
 .pd-compare__fig:only-child { grid-column: 1 / -1; max-width: 14rem; justify-self: center; }
+
+/* ---- Field Pass page (approved 20a): midnight ground, ivory passport, quiet hairline sections instead of nested lavender cards ---- */
+.pd-pass-page { background: var(--d2-plum-950); max-width: 46rem; }
+.pd-pass-page :is(.panel, .game-panel, .science-panel, .field-panel, .panel-raised) { background: transparent; border: 0; border-radius: 0; box-shadow: none; border-top: 1px solid var(--d2-plum-700); padding-left: 0; padding-right: 0; }
+.pd-pass-page h2, .pd-pass-page .font-display { font-family: var(--d2-serif); }
