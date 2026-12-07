@@ -587,6 +587,7 @@ export function ScanPanel() {
       )}
 
       <section aria-label="Identify a plant">
+        <ScanCollectGate signedIn={!!user} compact />
         <ObservationPhotos
           onChange={setPhotos}
           disabled={busy || outOfScans}
@@ -637,16 +638,25 @@ export function ScanPanel() {
             />
           </div>
         )}
+        {/*
+          Reachable once a photo is held: the action sits in a bar that sticks just above the
+          fixed bottom nav, so it is visible and 56px tall without scrolling at 390x844.
+        */}
+        <div
+          data-scan-action-bar="true"
+          className={`mt-3 ${photos.length > 0 ? 'sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 -mx-1 rounded-3xl bg-plum-950/85 p-1' : ''}`}
+        >
         <button
           type="button"
           disabled={!canIdentify || busy}
           onClick={() => void run(photos)}
-          className="arcade-key mt-3 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full holo-fill px-6 text-base font-extrabold tracking-wide text-plum-900 transition-[filter] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-80"
+          className="arcade-key inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full holo-fill px-6 text-base font-extrabold tracking-wide text-plum-900 transition-[filter] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-80"
         >
           <PlantdexIcon name="scan" className="text-2xl" aria-hidden="true" />
           {busy ? 'Identifying…' : outOfScans ? 'Daily limit reached' : 'Get Identification'}
           {!busy && !outOfScans && <span aria-hidden="true">&rarr;</span>}
         </button>
+        </div>
         <p className="mt-2 text-center text-xs text-violet-300" aria-live="polite">
           {outOfScans
             ? 'You have used all of today\u2019s scans. They reset at midnight UTC.'
@@ -656,9 +666,6 @@ export function ScanPanel() {
               ? `Ready with ${photos.length} photo${photos.length === 1 ? '' : 's'}.${photoMinimum === 1 && photos.length < 3 ? ' Extra angles are optional.' : ''}`
               : `Add ${photoMinimum - photos.length} more photo${photoMinimum - photos.length === 1 ? '' : 's'} to identify.`}
         </p>
-        <div className="mt-4">
-          <ScanCollectGate signedIn={!!user} />
-        </div>
         <span
           aria-hidden="true"
           className="scan-forest mt-4 block"

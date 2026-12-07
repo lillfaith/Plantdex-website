@@ -49,7 +49,11 @@ describe('ScanPanel mounts the First Find components', () => {
       expect(html).toContain('returnTo=%2Fscan%2F');
       expect(html).toContain('Identify only');
     }
-    expect(panelSrc).toMatch(/<ScanCollectGate signedIn=\{!!user\} \/>/);
+    expect(panelSrc).toMatch(/<ScanCollectGate signedIn=\{!!user\} compact \/>/);
+    // BESIDE the camera control: before the photo slots, not at the foot of the section.
+    expect(panelSrc.indexOf('<ScanCollectGate')).toBeLessThan(panelSrc.indexOf('<ObservationPhotos'));
+    expect(panelSrc).toContain('data-scan-action-bar="true"');
+    expect(panelSrc).toMatch(/photos\.length > 0 \? 'sticky bottom-/);
   });
 
   it('signed in: no sign-in gate', () => {
