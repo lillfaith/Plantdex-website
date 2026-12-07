@@ -34,7 +34,7 @@ def reveal(w,h,stage=9):
     b+='</div>'
     if small: bar='<div class="d2-actions" style="flex-direction:row;%s"><a class="d2-btn d2-btn--primary d2-notch" style="padding:0 8px;font-size:15px">View in garden</a><a class="d2-btn d2-btn--secondary d2-notch" style="padding:0 8px;font-size:15px">Scan another</a></div>'%stg(8)
     else: bar='<div class="d2-actions" style="%s"><a class="d2-btn d2-btn--primary d2-notch">View in garden</a><a class="d2-btn d2-btn--secondary d2-notch">Scan another</a></div>'%stg(8)
-    b+=bar+header('',logo=False).replace('<span class="d2-section"></span>','<a class="d2-btn d2-btn--tertiary" style="min-width:64px;font-size:15px;%s">Skip</a>'%('' if stage<8 else 'opacity:0;'))
+    b+=bar+'<header class="d2-header" style="justify-content:flex-end"><a class="d2-btn d2-btn--tertiary" style="min-width:64px;font-size:16px;%s">Skip</a></header>'%('' if stage<8 else 'opacity:0;')
     return b+nav(None)
 def build():
     out=[]

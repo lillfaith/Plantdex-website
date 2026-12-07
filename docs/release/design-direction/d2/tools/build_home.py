@@ -48,12 +48,12 @@ def home(w,h,st):
     if d['p'] and not small: pl+='<p class="d2-body" style="margin-top:4px;font-size:15px">%s</p>'%d['p']
     if d['chips'] and not small: pl+=chips(d['chips'])
     if st=='research':
-        for t,s_,pc in d['rows'][:2 if small else 3]:
+        for t,s_,pc in d['rows'][:1 if small else 3]:
             pl+='<div style="margin-top:8px"><div style="display:flex;justify-content:space-between"><span class="d2-label">%s</span><span class="d2-cap">%s</span></div><div class="d2-bar" style="margin-top:4px"><i style="width:%d%%"></i></div></div>'%(t,s_,pc)
     pl+='</div>'
     f+=pl
     if st!='research':
-        rows=d['rows'][:1 if small else (2 if st in ('learning','mastery','first-find') else 4)]
+        rows=d['rows'][:1 if (small or st in ('learning','mastery','first-find')) else 4]
         f+='<div>'+''.join(rowline(t,s_,pc) for t,s_,pc in rows)+'</div>'
     f+='</div>'
     b+=f+'<div class="d2-actions"><a class="d2-btn d2-btn--primary d2-notch">%s</a></div>'%d['cta']
