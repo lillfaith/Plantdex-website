@@ -108,7 +108,12 @@ def meadow():
         col = r.choice(['pink3','gold4','ivory','lav3'])
         c.set(x,y,col); 
         if y > 22: c.set(x+1,y,col); c.set(x,y+1,'leaf5')
-    # distant fence dots / stone
+    import flora as F
+    far = [F.aster(1), F.goldenrod_l(2, 14), F.clover_l(3)]
+    for k, x in enumerate((10, 34, 58, 86, 110)): 
+        o = grade(far[k % 3]); c.paste(o, x-o.w//2, 30-o.h+6)
+    for k, (x, y) in enumerate(((20, 49), (66, 51), (100, 48))):
+        o = grade([F.coneflower_l(4, h=18), F.rudbeckia_l(5), F.qal_l(6, 20)][k]); c.paste(o, x-o.w//2, y-o.h+3)
     return c
 
 def foreground():
@@ -125,21 +130,10 @@ def foreground():
     for y in range(28, 34): c.hline(0, y, W, 'leaf6')
     # tall dark blades
     for x in (3,40,71,101): blade(x, r.randint(24,30), r.choice([-1,1]))
-    # featured plants silhouetted against dusk: dandelion, puffball, spike, phlox
-    def stalk(x, top, col='leaf5'):
-        for y in range(top, 34): c.set(x + (1 if (y-top)//7 % 2 else 0), y, col)
-    stalk(24, 9)
-    sphere(c, 24, 7, 5, 4, ['gold5','gold4','gold4','gold3'], rim=None)
-    for dx in (-3,-1,1,3): c.set(24+dx, 3, 'gold3')
-    stalk(88, 11, 'leaf4')
-    for (dx,dy) in ((0,-5),(3,-4),(-3,-4),(4,-1),(-4,-1),(0,0),(2,-2),(-2,-2),(3,1),(-3,1)): c.set(88+dx, 8+dy+1, 'ivory')
-    c.set(88,8,'cream2'); c.set(87,9,'lav3'); c.set(89,9,'lav3')
-    stalk(60, 8, 'leaf4')
-    for k in range(7):
-        y = 9+k*2; c.set(60+(k%2), y, 'plum5' if k%3 else 'lav4'); c.set(60+(k%2)+1, y, 'lav3'); c.set(59, y, 'plum5')
-    stalk(112, 17, 'leaf5')
-    for dx, dy in ((0,-1),(-2,0),(2,0),(0,1),(-1,-2),(1,-2)): c.set(112+dx, 15+dy, 'pink5' if dx or dy else 'ivory')
-    for dx in (0,): c.set(112,15,'ivory')
+    import flora as F
+    for o, x in ((F.coneflower_l(7, ('pink3','pink5','plum5'), 28), 22), (F.qal_l(8, 26), 90), (F.lavender_l(9, 26), 58), (F.goldenrod_l(3, 24), 112), (F.grass_l(4, 14), 6), (F.grass_l(5, 12), 78), (F.grass_l(6, 16), 40)):
+        g = grade(grade(o)) if False else grade(o)
+        c.paste(g, x-g.w//2, 34-g.h+4)
     # outline featured silhouettes in plum9 where they touch sky
     for y in range(34):
         for x in range(W):
