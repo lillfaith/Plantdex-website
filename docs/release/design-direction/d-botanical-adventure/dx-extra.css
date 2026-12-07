@@ -1,3 +1,4 @@
+@import url(../d-hybrid/dx.css);
 /* Direction D2 'Botanical Adventure' token + component layer. Self-contained so the mockups render
    without D-A's dx.css; every custom property below is named for its ROLE so it can be mapped onto
    dx.css tokens one-for-one (see README, "Notes for D-A"). Mockups only. */
@@ -11,10 +12,11 @@
 @font-face{font-family:Outfit;font-weight:700;src:url(assets/fonts/outfit-normal-700.ttf)}
 @font-face{font-family:Outfit;font-weight:800;src:url(assets/fonts/outfit-normal-800.ttf)}
 :root{
- --plum-950:#170d2b;--plum-900:#1d1036;--plum-800:#2a1450;--plum-700:#3d0a63;--purple-500:#7016b4;
- --lilac-100:#ddd0ef;--lilac-300:#c9b8ee;--lilac-400:#a98fd6;--lilac-pink:#dd9ef6;
- --gold:#f2c75c;--gold-hi:#ffd54a;--gold-lo:#b8892a;--pink:#f280b4;
- --ivory:#f7f0e0;--ivory-2:#efe6d0;--ink:#2a1450;--ink-2:#5a4a6e;--rule:#d8c8a8;
+ /* aliases onto D-A's dx tokens (d-hybrid/dx.css) so the two sets cannot drift */
+ --plum-950:var(--dx-plum-950);--plum-900:var(--dx-plum-900);--plum-800:var(--dx-plum-800);--plum-700:var(--dx-plum-700);--purple-500:#7016b4;
+ --lilac-100:var(--dx-lav-200);--lilac-300:var(--dx-lav-300);--lilac-400:#a98fd6;--lilac-pink:var(--dx-lav-400);
+ --gold:var(--dx-gold-500);--gold-hi:var(--dx-gold-300);--gold-lo:var(--dx-gold-700);--pink:var(--dx-pink-400);
+ --ivory:var(--dx-ivory-100);--ivory-2:var(--dx-ivory-200);--ink:var(--dx-ink);--ink-2:var(--dx-ink-soft);--rule:var(--dx-ivory-300);
  --serif:Fraunces,Georgia,serif;--sans:Outfit,system-ui,sans-serif;--w:390px;}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--plum-950)}

@@ -132,7 +132,7 @@ def garden(w=390):
     return page('<div class="ab" style="left:0;top:0;width:%dpx;height:%dpx;background:#2a1450"></div><img class="px ab" src="assets/scene/garden-tall.png" style="left:0;top:%dpx;width:%dpx" alt="">'%(w,top+6,top,w)+
      '<div class="mock">%s</div>'%MOCK+beds+sign+
      '<div class="ab" style="left:20px;right:20px;top:44px"><h1 class="h1">Garden</h1><p style="margin-top:8px;font-size:17px;color:var(--lilac-100);max-width:290px">Nothing is growing yet. Plants appear in these beds as you find, learn and master their cards.</p></div>'+
-     '<div class="ab" style="left:20px;right:20px;bottom:84px;display:flex;align-items:center;gap:18px"><a class="go" style="flex:1">%s Scan a plant</a><span class="ln" style="color:#fff;text-shadow:0 2px 0 #1d4a2d;font-size:15px">Seed shelf</span></div>'%GL('scan','ink').replace('class="px"','class="px" style="width:24px"')+nav('garden',w),w,h,'Garden')
+     '<div class="ab" style="left:20px;right:20px;bottom:84px;display:flex;align-items:center;gap:18px"><a class="go" style="flex:1">%s Scan a plant</a><span class="ln" style="color:#fff;background:var(--plum-900);padding:8px 10px;font-size:15px">Seed shelf</span></div>'%GL('scan','ink').replace('class="px"','class="px" style="width:24px"')+nav('garden',w),w,h,'Garden')
 # ---------- 04 explore ----------
 HAB=[('woodland','Woodland','2 of 9 collected'),('meadow','Meadow','5 of 14 collected'),('wetland','Wetland','0 of 6 collected'),('wayside','Wayside','4 of 11 collected'),('garden','Garden','3 of 8 collected')]
 def tile(k,x,y,sp=None):
@@ -191,7 +191,7 @@ def board():
     pod=('<img class="px ab" src="assets/scene/podium.png" style="left:0;top:96px;width:390px" alt="">'
       '<div class="ab" style="left:108px;width:174px;top:92px;text-align:center">'+sp_img('taraxacum-officinale','',h=52)+'</div>'
       '<div class="ab" style="left:12px;width:90px;top:130px;text-align:center">'+sp_img('solidago-canadensis','sprout',h=40)+'</div>')
-    names=('<div class="ab" style="left:104px;top:216px;width:86px;text-align:center;color:var(--ink);font-weight:800;font-size:17px;z-index:3">Alder</div><div class="ab" style="left:200px;top:216px;width:86px;text-align:center;color:var(--ink);font-weight:800;font-size:17px;z-index:3">Wren</div>'
+    names=('<div class="ab" style="left:104px;top:216px;width:86px;text-align:center;color:#fff;font-weight:800;font-size:17px;z-index:3">Alder</div><div class="ab" style="left:200px;top:216px;width:86px;text-align:center;color:#fff;font-weight:800;font-size:17px;z-index:3">Wren</div>'
        '<div class="ab" style="left:104px;top:241px;width:182px;text-align:center;color:#ffffff;font-size:14px;font-weight:600;z-index:3">1st, tied &middot; 640 points</div>'
        '<div class="ab" style="left:36px;top:268px;width:72px;text-align:center;font-weight:700;font-size:15px;z-index:3;color:#fff">Marigold</div><div class="ab" style="left:286px;top:274px;width:72px;text-align:center;font-weight:700;font-size:15px;z-index:3;color:#fff">Tobias</div>')
     rows=''
@@ -261,3 +261,27 @@ if __name__=='__main__':
                 pg.goto('file://'+os.path.abspath('src/%s.html'%n)); pg.wait_for_timeout(250)
                 pg.screenshot(path='png/%s.png'%n); pg.close()
             b.close()
+
+def sheets():
+    S='../png/'
+    def ph(n,t): return '<figure style="margin:0;width:260px"><img src="%s%s.png" style="width:260px;display:block;box-shadow:0 4px 0 #0b0617"><figcaption style="font-size:15px;margin-top:8px;color:#e6d3fa">%s</figcaption></figure>'%(S,n,t)
+    coh=('<!doctype html><meta charset=utf-8><link rel=stylesheet href=../dx-extra.css><style>body{width:1640px;background:#170d2b;padding:28px}</style>'
+      '<div style="font-size:14px;color:#e6d3fa">MOCKUP: design exploration, not the app. Whole-app coherence sheet: six screens, one player.</div>'
+      '<h1 class="h1" style="margin:8px 0 18px">One product, three grounds</h1><div style="display:flex;gap:28px;align-items:flex-start">'+
+      ph('01-collection-2up','Collection: night ground, cards on a shelf')+ph('02-detail-found','Plant detail: card on dusk, ivory sheet')+ph('03-garden-empty','Garden: full-bleed environment')+ph('04-explore','Explore: atlas of destinations')+ph('06-profile','Profile: field pass')+ph('05b-journal-entry','Journal: ivory notebook')+'</div>'
+      '<p style="margin-top:22px;font-size:17px;max-width:1100px;color:#e6d3fa">Read left to right as a player would. The world ground (plum, scenery) runs through Collection, Garden, Explore and Profile; ivory takes over only where the player reads (Detail, Journal, Learn). The nav and the Fraunces/Outfit pairing hold it together. Where it breaks is written up in the README.</p>')
+    open('src/10-coherence-sheet.html','w').write(coh)
+    def box(x,y,w,h,n,l): return '<i style="position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx;border:2px dashed #ffd54a;color:#ffd54a;font-style:normal;font-weight:800;font-size:15px"><b style="background:#170d2b;padding:0 5px;position:absolute;left:-2px;top:-24px">%s %s</b></i>'%(x,y,w,h,n,l)
+    def wrap(n,boxes): return '<div style="position:relative;width:260px;height:563px;flex:none"><img src="%s%s.png" style="width:260px;display:block">%s</div>'%(S,n,boxes)
+    k=260/390
+    need=('<!doctype html><meta charset=utf-8><link rel=stylesheet href=../dx-extra.css><style>body{width:1400px;background:#170d2b;padding:28px 28px 40px}</style>'
+     '<div style="font-size:14px;color:#e6d3fa">MOCKUP: design exploration, not the app. Placement of NEW artwork that would materially improve the design (dashed = placeholder; details in README).</div>'
+     '<h1 class="h1" style="margin:8px 0 34px">New artwork placement</h1><div style="display:flex;gap:30px">'+
+     wrap('03-garden-empty',box(0,int(130*k*3+ (844-708)*k),260,60,'A','')+box(20,int(520*k),220,120,'B',''))+
+     wrap('04-explore',box(5,int(552*k),120,95,'C','wide Garden'))+
+     wrap('01-collection-2up',box(int(16*k),int(222*k),int(169*k),int(274*k),'D','card shelf lighting'))+
+     wrap('06-profile',box(int(16*k),int(118*k),int(358*k),int(290*k),'E','pass art'))+
+     wrap('07-field-board',box(0,int(96*k),260,int(216*k),'F','podium scene'))+'</div>')
+    open('src/11-artwork-needs.html','w').write(need)
+if '--sheets' in sys.argv or True:
+    sheets()
