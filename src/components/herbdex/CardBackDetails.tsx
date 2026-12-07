@@ -5,6 +5,7 @@ import { BACK_SECTION_LABEL } from '@/lib/deck';
 import { ArtTile, HerbalPanel, PixelIcon, TraitList } from './HerbalVisuals';
 import { PREP_ART, artFor, illustration } from '@/lib/pixel-icons';
 import { ProvenanceChip } from '../game/Provenance';
+import { glossaryForCard, traitLabel } from '@/lib/trait-labels';
 import { evidenceFor, STANDING_LABEL } from '@/lib/trait-evidence';
 import { isFieldCard } from '@/lib/field-cards';
 import { MICRO_LABEL } from '../ui/accents';
@@ -153,13 +154,33 @@ export function HealingTraitsSection({ herb }: { herb: Herb }) {
       <div className="space-y-2 px-2 pb-2">
         {/* The one place on this page that says it, directly under the heading it qualifies. */}
         <p className="text-xs leading-snug text-violet-200 italic">
-          Traditional and historical use, as printed. Not medical advice, and not a claim that this
-          plant treats anything.
+          Traditional uses, as printed on the card. Not proof of medical effect.
         </p>
-        <TraitList traits={traits} render={(trait) => <Term>{trait}</Term>} />
+        <TraitList traits={traits} render={(trait) => <Term>{traitLabel(trait)}</Term>} />
         <TraitEvidenceNote herb={herb} />
+        <TermsOnCard herb={herb} />
       </div>
     </HerbalPanel>
+  );
+}
+
+/** Existing glossary definitions, only for words printed on this card. Short inline, long expandable. */
+function TermsOnCard({ herb }: { herb: Herb }) {
+  const terms = glossaryForCard(herb);
+  if (!terms.length) return null;
+  return (
+    <div data-testid="terms-on-card" className="space-y-1.5">
+      <p className={`${MICRO_LABEL} text-ink-2`}>Words on this card</p>
+      {terms.map((t) => (
+        <details key={t.id} className="rounded-lg border border-violet-700/60 bg-plum-800/45 px-3 py-2">
+          <summary className="cursor-pointer text-sm font-bold text-violet-50">
+            {t.term}
+            <span className="block text-xs font-normal text-violet-200">{t.short}</span>
+          </summary>
+          <p className="mt-2 text-xs leading-relaxed text-violet-200">{t.long}</p>
+        </details>
+      ))}
+    </div>
   );
 }
 
