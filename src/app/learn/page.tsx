@@ -40,7 +40,7 @@ const SECTIONS: {
 
 export default function LearnPage() {
   return (
-    <main id="main" data-ground="lavender" data-shade="learn" className="mx-auto max-w-3xl px-4 py-8">
+    <main id="main" data-ground="midnight" data-shade="learn" className="mx-auto max-w-3xl px-4 py-8">
       <PageAtmosphere theme="learn" />
       <h1 className="font-display text-3xl font-extrabold text-gold-plate">Explore</h1>
       {/*

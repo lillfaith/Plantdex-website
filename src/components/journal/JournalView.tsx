@@ -36,7 +36,7 @@ export function JournalView() {
   const { sightings } = useSightingsStore();
 
   return (
-    <main id="main" data-ground="lavender" data-shade="journal" className="mx-auto max-w-3xl px-4 py-8">
+    <main id="main" data-ground="midnight" data-shade="journal" className="mx-auto max-w-3xl px-4 py-8">
       <PageAtmosphere theme="journal" />
       <h1 className="font-display text-3xl font-extrabold text-gold-plate">Field Journal</h1>
       <p className="mt-1 text-sm text-violet-300">

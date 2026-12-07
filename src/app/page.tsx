@@ -71,7 +71,7 @@ export default function HomePage() {
   );
 
   return (
-    <main id="main" data-ground="lavender" data-shade="home" className="mx-auto max-w-5xl px-4 pt-3 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-16">
+    <main id="main" data-ground="midnight" data-shade="home" className="mx-auto max-w-5xl px-4 pt-3 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-16">
       <PageAtmosphere theme="home" />
       <noscript><style>{`.ff-gate{opacity:1!important}`}</style></noscript>
       <HomeFirstTimeGate first={<FirstTimeHome deck={<DeckCta placement="home" />} />} returning={<ReturningHome deck={<DeckCta placement="home" />} />}>

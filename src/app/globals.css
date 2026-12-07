@@ -72,9 +72,6 @@
   --color-violet-400: #dd9ef6;
   --color-violet-300: #ddd0ef;
   --color-violet-200: #ecd4fb;
-  /* Brightest body text. Previously undefined, so 32 usages of `text-violet-100` were
-     silently falling through to Tailwind's stock violet — a blue-leaning lavender that
-     is not this deck's colour at all. */
   --color-violet-100: #f6ebfd;
 
   /* Card gold — display type and frames. */
@@ -291,13 +288,7 @@ body {
    * layered OVER the washes rather than a darker page colour underneath them, because the
    * washes are what it has to bite into — `page-bg` is already almost black.
    */
-  background:
-    radial-gradient(ellipse 85% 58% at 50% 32%, color-mix(in srgb, var(--color-mystery-violet) 20%, transparent) 0%, transparent 72%),
-    radial-gradient(ellipse 120% 65% at 50% -10%, color-mix(in srgb, var(--color-violet-800) 62%, transparent) 0%, transparent 66%),
-    radial-gradient(ellipse 90% 45% at 50% 108%, color-mix(in srgb, var(--color-plum-700) 78%, transparent) 0%, transparent 60%),
-    radial-gradient(ellipse 120% 90% at 50% 45%, transparent 45%, color-mix(in srgb, var(--color-plum-950) 58%, transparent) 100%),
-    var(--page-bg);
-  background-attachment: fixed;
+  background: var(--d2-plum-950);
   color: var(--page-fg);
   font-family: var(--font-display);
   -webkit-font-smoothing: antialiased;
@@ -335,15 +326,8 @@ body {
  * on every page through --pt-purple, so the blue and green worlds are still Plantdex.
  * Nine are defined; `ACTIVE_PAGE_THEMES` lists the ones a route uses today.
  */
-[data-page-theme='home']       { --pt-a:#170d2b; --pt-b:#38205b; --pt-c:#512b86; --pt-accent:#f2a7cf; --pt-accent-2:#f2c75c; }
-[data-page-theme='scan']       { --pt-a:#14152f; --pt-b:#243d70; --pt-c:#235b69; --pt-accent:#6fd5c2; --pt-accent-2:#b9a1f2; --pt-c-a:90%; --pt-c-y:101%; }
-[data-page-theme='collection'] { --pt-a:#c9a4f8; --pt-b:#e2cffc; --pt-c:#b98cf2; --pt-accent:#9c21f8; --pt-accent-2:#f180b4; --pt-glint:#f180b4; --pt-b-a:70%; --pt-c-a:55%; --pt-vignette:10%; --pt-royal:8%; }
-[data-page-theme='garden']     { --pt-a:#171c2c; --pt-b:#426b58; --pt-c:#40305f; --pt-accent:#8cc78b; --pt-accent-2:#c5a5e9; --pt-b-a:42%; }
-[data-page-theme='journal']    { --pt-a:#24152e; --pt-b:#58304e; --pt-c:#744366; --pt-accent:#f2a7cf; --pt-accent-2:#f5d58b; }
-[data-page-theme='learn']      { --pt-a:#211b40; --pt-b:#414c83; --pt-c:#5a477e; --pt-accent:#afc3ff; --pt-accent-2:#f2d58b; }
-[data-page-theme='quests']     { --pt-a:#27152d; --pt-b:#663b57; --pt-c:#89526b; --pt-accent:#ffaa93; --pt-accent-2:#f4cd75; }
-[data-page-theme='board']      { --pt-a:#190f30; --pt-b:#43256c; --pt-c:#63418b; --pt-accent:#ffd66b; --pt-accent-2:#c6a4f5; }
-[data-page-theme='boss']       { --pt-a:#220d38; --pt-b:#572477; --pt-c:#803c84; --pt-accent:#ef8ad0; --pt-accent-2:#ffd86f; }
+[data-page-theme] { --pt-a: var(--d2-plum-950); }
+[data-page-theme='collection'] { --pt-a: var(--d2-plum-900); }
 
 /*
  * The ground itself. ONE layer, fixed to the viewport (Safari-safe, unlike
@@ -358,22 +342,9 @@ body {
   inset: 0;
   z-index: -20;
   pointer-events: none;
-  background:
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--pt-accent) 38%, transparent) 0 6px, transparent 6px 12px) top / 100% 2px no-repeat,
-    radial-gradient(ellipse 115% 85% at 50% 46%, transparent 58%, color-mix(in srgb, var(--color-brand-plum) var(--pt-vignette, 62%), transparent) 100%),
-    radial-gradient(ellipse 55% 20% at 88% 6%, color-mix(in srgb, var(--pt-glint, transparent) 11%, transparent), transparent 100%),
-    radial-gradient(ellipse 80% 26% at 50% 0%, color-mix(in srgb, var(--pt-accent) 9%, transparent), transparent 100%),
-    radial-gradient(ellipse 130% 50% at 50% 12%, color-mix(in srgb, var(--pt-b) var(--pt-b-a, 60%), transparent), transparent 100%),
-    radial-gradient(ellipse 75% 40% at 100% 96%, color-mix(in srgb, var(--color-brand-royal) var(--pt-royal, 25%), transparent), transparent 100%),
-    radial-gradient(ellipse 140% 58% at 50% var(--pt-c-y, 108%), color-mix(in srgb, var(--pt-c) var(--pt-c-a, 75%), transparent), transparent 100%),
-    var(--pt-a);
+  background: var(--pt-a);
 }
 
-/*
- * THE NAVIGATION IS ONE DARK PLUM EVERYWHERE. Solid rather than the translucent panel it was,
- * so a coloured page behind it can never tint it, and no backdrop blur (cheaper, and Safari
- * handles it unevenly). Idle icons and labels are a lavender-grey, the active one gold.
- */
 @utility nav-bar {
   /* D2.3: one solid plum bar on every page (d23-system). Selected/idle cues live in the `.nav-bar` rules in the D2.3 block at the foot of this file. */
   background: var(--d2-plum-900);
@@ -2137,8 +2108,6 @@ html[data-page-hidden] .plant-sprite {
   transform: translateY(15%);
   opacity: 0.8;
   pointer-events: none;
-  /* A pixel-art meadow in the same style as the sprites: rolling hills, tufts, lavender
-     and daisies. One tiny inline SVG (see --welcome-grass), so it costs no image file. */
   background: var(--welcome-grass) bottom / 100% 100% no-repeat;
   image-rendering: pixelated;
 }
@@ -2694,8 +2663,6 @@ html[data-page-hidden] .plant-sprite {
   margin: 6px;
   border-radius: 2px;
 }
-
-/* Herbalism profile: one continuous purple frame with lavender panels and gold pill headers. */
 @utility herbal-frame {
   padding: 10px;
   margin: 8px 5px 0;
@@ -2877,35 +2844,7 @@ html[data-page-hidden] .plant-sprite {
     animation: none;
   }
 }
-
-/*
- * ─────────────────────────────────────────────────────────────────────────────
- * LUMINOUS GLOWS, NOT MUDDY SHADOWS (owner 2026-11-27). On the lavender ground, the dark `drop-shadow-[...]` utilities that sit under sprites and
- * card art (plum/black at 45-70%) read as dirty smudges. Here they become a light halo: a 1px violet edge, a pink-white bloom, a lilac diffusion.
- * `filter: drop-shadow` only ADDS light around the alpha edge; it never blurs the sprite, so pixel edges stay crisp. It applies to collectibles and
- * featured sprites (the utilities already name them); ordinary panels and buttons are untouched. Glows already authored as 0-offset glows are kept.
- * ─────────────────────────────────────────────────────────────────────────────
- */
-[data-ground='lavender'] [class*='drop-shadow-[']:not([class*='drop-shadow-[0_0_']) {
-  filter: drop-shadow(0 0 1px rgb(156 33 248 / 0.55)) drop-shadow(0 0 7px rgb(255 214 240 / 0.95)) drop-shadow(0 0 18px rgb(222 190 255 / 0.85));
-}
-/* The green pool under the Home creatures was a grey smudge on lavender: it is soft light instead. */
-[data-ground='lavender'] [class*='bg-band-leaf/35'][class*='blur'] {
-  background-color: rgb(255 226 244 / 0.85);
-}
 /* The grounding blob under a companion sprite was a dark violet smudge; it is a pool of pink-white light. */
-[data-ground='lavender'] [class*='bg-violet-900/50'][class*='blur'] {
-  background-color: rgb(255 214 240 / 0.8);
-}
-/* Locked-card silhouettes stay shadows by design (they are the thing hidden), but their grounding drop is light on lavender. */
-[data-ground='lavender'] .plant-silhouette {
-  filter: brightness(0) saturate(0) drop-shadow(0 0 6px rgb(255 255 255 / 0.55));
-}
-@media (prefers-reduced-motion: no-preference) {
-  [data-ground='lavender'] [class*='drop-shadow-[']:not([class*='drop-shadow-[0_0_']) {
-    transition: filter 240ms ease-out;
-  }
-}
 
 /*
  * COLLECT FLOW (Scan): Find -> Scan -> Unlock -> Collect. Four 1:1 pixel scenes on one 8s loop, each lit in turn. Everything is gradients, borders and
@@ -3023,41 +2962,7 @@ html[data-page-hidden] .plant-sprite {
 @keyframes cf-drop { 0% { transform: translateY(-60%); } 14%, 80% { transform: none; } 90%, 100% { transform: translateY(-60%); } }
 @keyframes cf-pop { 0%, 100% { opacity: 0; transform: translateY(6px); } 14%, 70% { opacity: 1; transform: none; } }
 @keyframes cf-nudge { 0% { transform: translateX(0); } 50% { transform: translateX(2px); } }
-
-/*
- * CARD-VIOLET FRAMES FOR THE SQUARE BOXES (owner 2026-11-27): boxes that hold an element and a label (stat tiles, Learn tiles, the Scan flow scenes, the
- * Habitats and Garden tiles) get a 2px frame in the colour of the card background (#9C21F8, sampled from the 54 card fronts) with small pixel corner
- * studs, so they read as part of the same collectible family as the cards. Scoped to the lavender ground; larger content panels are not framed this way.
- */
-[data-ground='lavender'] :is(.sunken, .learn-tile, .cf-scene) {
-  --stud: #9c21f8;
-  border: 2px solid #9c21f8;
-  background-image:
-    linear-gradient(var(--stud) 0 0), linear-gradient(var(--stud) 0 0), linear-gradient(var(--stud) 0 0), linear-gradient(var(--stud) 0 0);
-  background-repeat: no-repeat;
-  background-size: 6px 6px, 6px 6px, 6px 6px, 6px 6px;
-  background-position: -2px -2px, calc(100% + 2px) -2px, -2px calc(100% + 2px), calc(100% + 2px) calc(100% + 2px);
-  background-origin: border-box;
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.85), 0 0 8px 1px rgb(255 214 240 / 0.8);
-}
-[data-ground='lavender'] .learn-tile {
-  background-image:
-    linear-gradient(var(--stud) 0 0), linear-gradient(var(--stud) 0 0), linear-gradient(var(--stud) 0 0), linear-gradient(var(--stud) 0 0),
-    radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
-  background-size: 6px 6px, 6px 6px, 6px 6px, 6px 6px, auto;
-  background-position: -2px -2px, calc(100% + 2px) -2px, -2px calc(100% + 2px), calc(100% + 2px) calc(100% + 2px), 0 0;
-}
-[data-ground='lavender'] :is(a, button)[class*='border-dashed'][class*='rounded-xl'],
-[data-ground='lavender'] li > button.tap-44.flex.w-full.flex-col {
-  border: 2px solid #9c21f8;
-  border-radius: 10px;
-  background-color: var(--lav-surface);
-}
 .cf-scene { border-color: #9c21f8; }
-
-/*
- * TARGETED FOLLOW-UPS (owner 2026-11-27): the Home name strip, the light-lavender Home button, and the Scan title.
- */
 .home-name-strip {
   background: #efe7fd;
   border: 1px solid #b9a3e0;
@@ -3065,7 +2970,6 @@ html[data-page-hidden] .plant-sprite {
   border-radius: 999px;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
 }
-/* The crest sits in a soft lavender-and-pink halo (light, behind the artwork, never a shadow). The logo image itself is untouched. */
 .home-logo-halo {
   background: radial-gradient(closest-side, rgb(255 226 244 / 0.95) 0%, rgb(236 214 255 / 0.8) 48%, rgb(220 196 251 / 0) 100%);
 }
@@ -3079,35 +2983,6 @@ html[data-page-hidden] .plant-sprite {
   background: #9c20f8;
   transform: rotate(45deg);
   flex: none;
-}
-/* "See the deck": the same light-lavender pill as the name strip, framed and footed in the card background violet (#9C21F8), with card-violet pixel diamonds either side of the label. */
-[data-ground='lavender'] a[href^='/shop'][class*='bg-violet-300'] {
-  position: relative;
-  background: linear-gradient(180deg, #f6f0ff 0%, #e4d6fa 100%);
-  color: #3d0a63;
-  border: 2px solid #9c21f8;
-  border-radius: 999px;
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.95), 0 4px 0 0 #9c21f8, 0 0 14px 3px rgb(255 214 240 / 0.8);
-  letter-spacing: 0.01em;
-}
-[data-ground='lavender'] a[href^='/shop'][class*='bg-violet-300']::before,
-[data-ground='lavender'] a[href^='/shop'][class*='bg-violet-300']::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  background: #9c21f8;
-  transform: translateY(-50%) rotate(45deg);
-}
-[data-ground='lavender'] a[href^='/shop'][class*='bg-violet-300']::before { left: 20px; }
-[data-ground='lavender'] a[href^='/shop'][class*='bg-violet-300']::after { right: 20px; }
-[data-ground='lavender'] a[href^='/shop'][class*='bg-violet-300']:hover {
-  background: linear-gradient(180deg, #fbf8ff 0%, #ecdffc 100%);
-}
-[data-ground='lavender'] a[href^='/shop'][class*='bg-violet-300']:active {
-  transform: translateY(3px);
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.95), 0 1px 0 0 #9c21f8;
 }
 /* Scan title: deep plum letters with one hard pink pixel shadow, flanked by two small pink pixel diamonds. Calm, so the four collecting scenes stay the focus. */
 .scan-title { justify-content: center; }
@@ -3207,46 +3082,8 @@ main[data-shade='home'] > section::after {
   --card-leaf-700: #7A814F;
   --card-leaf-900: #4F4750;
 }
-
-/*
- * CARD PALETTE IN USE (Collection and Garden first; `data-palette='card'` on the page's <main>). Lavender and near-white lilac stay the ground; the card colours arrive in
- * selected tabs, stat tiles, panel edges, the sprite glows (by growth stage) and small secondary panels. Nothing here darkens a page.
- */
-main[data-palette='card'] .herb-strip {
-  background: linear-gradient(180deg, var(--card-violet-50), var(--card-violet-100));
-  border-top: 2px solid var(--card-violet-500);
-}
-main[data-palette='card'] > section.panel-accent {
-  border-top-color: var(--card-violet-500);
-  background: linear-gradient(180deg, #fff 0%, var(--card-violet-50) 100%);
-}
 /* Stat tiles take the colour of what they count: card (violet), leaf (green), medal (sunflower). */
-main[data-palette='card'] dl.grid > div { border: 2px solid; border-radius: 10px; padding: 8px 2px; }
-main[data-palette='card'] dl.grid > div:nth-child(1) { background: var(--card-violet-50); border-color: var(--card-violet-300); }
-main[data-palette='card'] dl.grid > div:nth-child(2) { background: var(--card-leaf-50); border-color: var(--card-leaf-300); }
-main[data-palette='card'] dl.grid > div:nth-child(3) { background: var(--card-gold-50); border-color: var(--card-gold-300); }
-main[data-palette='card'] dl.grid { gap: 8px; }
-main[data-palette='card'] [data-part='board'] a { background: linear-gradient(180deg, var(--card-orchid-50), var(--card-orchid-100)); border: 2px solid var(--card-orchid-300); }
-main[data-palette='card'] [data-part='recent'] section { background: linear-gradient(180deg, var(--card-pink-50), var(--card-pink-200)); border: 2px solid var(--card-pink-500); }
-main[data-palette='card'] [data-part='research'] a { background: linear-gradient(180deg, #fff, var(--card-violet-50)); border: 2px solid var(--card-violet-200); border-left: 5px solid var(--card-turq-500); }
-main[data-palette='card'] [data-part='research'] a > span:nth-last-child(2) { background: var(--card-gold-300); color: #3d0a63; border: 1px solid var(--card-gold-700); }
-main[data-palette='card'] .lav-track.grid-cols-4 { background: var(--card-violet-50); border-color: var(--card-violet-300); }
-main[data-palette='card'] .lav-track.grid-cols-4 > button[aria-selected='true'],
-main[data-palette='card'] .lav-track.grid-cols-4 > .chip-selected-deep {
-  background: linear-gradient(180deg, var(--card-violet-300), var(--card-violet-500));
-  color: #fff;
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.35), inset 0 -3px 0 var(--card-pink-500);
-  clip-path: none;
-}
-main[data-palette='card'] .lav-input { border-color: var(--card-orchid-300); background: #fff; }
-main[data-palette='card'] button[class*='h-[1.875rem]'] { border-color: var(--card-violet-300); background: #fff; }
 /* Garden: the bed is a soft leaf-to-lilac display; tiles glow by growth stage (sprout leaf green, growing orchid, flowering sunflower); the side panels each take a card colour. */
-main[data-palette='card'] [data-glow='violet'] { --sg: rgb(196 210 141 / 0.95); --shadow-card: 0 0 0 2px var(--card-leaf-500), 0 0 12px 3px rgb(237 241 220 / 0.9), 0 0 24px 6px rgb(196 210 141 / 0.6); }
-main[data-palette='card'] [data-glow='pink'] { --sg: rgb(222 160 247 / 0.95); }
-main[data-palette='card'] [data-glow='gold'] { --sg: rgb(255 232 104 / 0.95); }
-main[data-palette='card'] [data-tour='garden-bed'] + div.panel { background: linear-gradient(180deg, #fff, var(--card-violet-50)); border: 2px solid var(--card-violet-200); border-top: 4px solid var(--card-turq-300); }
-main[data-palette='card'] > a[href^='/seed-shelf'] { background: linear-gradient(180deg, #fff, var(--card-pink-100)); border: 2px solid var(--card-pink-300); }
-main[data-palette='card'] > a[href^='/seasons'] { background: linear-gradient(180deg, #fff, var(--card-violet-50)); border: 2px solid var(--card-violet-200); border-bottom: 4px solid var(--card-gold-500); }
 
 /*
  * HOME HERO, CONNECTED: the four creatures, their names strip and the grass fringe are one lit stage (a pale lilac plate with a violet edge), so the row reads as a single object
@@ -3259,23 +3096,6 @@ main[data-shade='home'] .home-stage {
   border-radius: 24px;
 }
 main[data-shade='home'] .home-stage .home-name-strip { left: 6px; right: 6px; bottom: 6px; }
-
-/*
- * SHARED COMPONENT RULES (Palette V2), the consistency pass.
- * One vocabulary for every surface that carries information: a LIGHT lavender/orchid/pink fill, a 2px edge in a
- * DARKER tone of the same family, a solid 3px "bevel" foot in a deeper tone still, dark-plum ink, and the deep
- * card violet kept for the one thing that is selected or primary. Gold is a small accent (a foot, a badge), never a
- * panel. Dark fills are reserved for pills, selected tabs and primary buttons so they read as emphasis.
- *   .pd-panel   a content panel          .pd-tile    a small information tile (data-tone: leaf | pink | gold)
- *   .pd-badge   a pill label             .pd-btn / .pd-btn-quiet   primary and secondary actions
- * Existing herbal-* utilities are re-expressed in these terms rather than duplicated.
- */
-[data-ground='lavender'] {
-  --pd-ink: #38204f;
-  --pd-ink-soft: #5f2f94;
-  --pd-edge: var(--card-violet-300);
-  --pd-bevel: var(--card-violet-700);
-}
 .pd-panel {
   background: linear-gradient(180deg, #fff 0%, var(--card-violet-50) 100%);
   border: 2px solid var(--card-violet-300);
@@ -3338,47 +3158,8 @@ main[data-shade='home'] .home-stage .home-name-strip { left: 6px; right: 6px; bo
   color: #38204f;
   font-weight: 800;
 }
-
-/* Selected tab: deep card violet with white ink (the lavender token remap had turned the old fill pale under white text). */
-[data-ground='lavender'] button[role='tab'][aria-selected='true'] {
-  background: linear-gradient(180deg, #b04bfa 0%, var(--card-violet-500) 100%);
-  color: #fff;
-  border-bottom-color: var(--card-violet-700);
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.4), 0 3px 0 0 var(--card-violet-700);
-}
-[data-ground='lavender'] button[role='tab']:not([aria-selected='true']) { color: #38204f; }
-
-/* Herbalism: the data frame, panels and tiles become light lavender/orchid with darker edges (they were dark plum under dark ink). */
-[data-ground='lavender'] .herbal-frame {
-  background: linear-gradient(180deg, var(--card-violet-50), var(--card-orchid-50));
-  box-shadow: 0 0 0 2px var(--card-violet-300), 0 4px 0 0 var(--card-violet-700), inset 0 3px 0 #fff;
-  border-radius: 14px;
-}
-[data-ground='lavender'] .herbal-panel {
-  background: linear-gradient(180deg, #fff, var(--card-violet-50));
-  box-shadow: 0 0 0 2px var(--card-orchid-300), 0 3px 0 0 var(--card-orchid-700), inset 0 2px 0 #fff;
-  border-radius: 12px;
-}
-[data-ground='lavender'] .pixel-tile {
-  background: linear-gradient(180deg, #fff, var(--card-orchid-50));
-  box-shadow: 0 0 0 2px var(--card-orchid-300), 0 3px 0 0 var(--card-gold-700), inset 0 2px 0 #fff;
-  border-radius: 8px;
-  color: #38204f;
-}
-[data-ground='lavender'] .pixel-tile * { color: #38204f; }
-[data-ground='lavender'] .herbal-strip { background: var(--card-violet-100); box-shadow: inset 0 2px 0 #fff; color: #38204f; }
-[data-ground='lavender'] .herbal-strip * { color: #38204f; }
-[data-ground='lavender'] .herbal-frame p,
-[data-ground='lavender'] .herbal-frame li,
-[data-ground='lavender'] .herbal-frame dd,
-[data-ground='lavender'] .herbal-frame dt,
-[data-ground='lavender'] .herbal-frame summary { color: #38204f; }
-[data-ground='lavender'] .herbal-frame a:not(.pd-btn) { color: #4d1982; text-decoration: underline; }
 /* The pill header is the deep-tone emphasis on each panel; cream on deep violet is ~9:1. */
-[data-ground='lavender'] .panel-pill { background: linear-gradient(90deg, #8f3fe0, #5b2a9e); color: #fff6cf; }
 /* The botanical record photo is the card's own artwork and keeps its crop; it is just not allowed to fill the whole page. */
-[data-ground='lavender'] .herbal-frame .herbal-hero { max-width: 28rem; margin-inline: auto; }
-@media (max-width: 640px) { [data-ground='lavender'] .herbal-frame .herbal-hero { max-width: 100%; } }
 
 /* Traditional Uses: three separate botanical tiles instead of one grey strip. */
 .uses-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; overflow: visible; border-radius: 0; background: none; }
@@ -3387,9 +3168,6 @@ main[data-shade='home'] .home-stage .home-name-strip { left: 6px; right: 6px; bo
 @media (max-width: 360px) { .uses-tiles { gap: 0.35rem; } }
 
 /* Herbalism panels share one width and the paired panels one height; nothing sits as a narrow island in a wide frame. */
-[data-ground='lavender'] .herbal-frame .max-w-2xl { max-width: none; }
-[data-ground='lavender'] .herbal-frame .grid[class*='5fr_7fr'] { align-items: stretch; }
-@media (max-width: 640px) { [data-ground='lavender'] .herbal-frame .grid[class*='5fr_7fr'] { grid-template-columns: 1fr; } }
 
 /* Scan photo slots: ONE obvious camera tile (card violet, camera glyph, a plain instruction) and two quieter optional tiles. */
 .photo-slot {
@@ -3412,10 +3190,6 @@ main[data-shade='home'] .home-stage .home-name-strip { left: 6px; right: 6px; bo
 .photo-slot:active:not(:disabled) { transform: translateY(2px); }
 .photo-slot:focus-visible { outline: 3px solid var(--card-violet-700); outline-offset: 2px; }
 
-/* Small text that sits directly on the lavender ground must clear 4.5:1 there: the three that measured 4.34-4.37. */
-[data-ground='lavender'] a[href^='/shop'][class*='border'] { color: #3a1f04; }
-[data-ground='lavender'] div > a[href^='/shop'] + p { color: #3a2a55; }
-
 /* Keyboard focus and scrollIntoView must land CLEAR of the fixed bottom nav (it is 4.5rem on a phone; the desktop nav is static). */
 html { scroll-padding-top: 1rem; scroll-padding-bottom: 6.5rem; }
 @media (min-width: 640px) { html { scroll-padding-bottom: 1.5rem; } }
@@ -3433,39 +3207,9 @@ body:has(#profile) main .font-botanical { font-size: max(1em, 0.9rem); }
 /* Nav + sticky action bar step out of the way while a text field has focus on a phone (D2.3: shared shell), and while any modal dialog (the discovery reveal, a confirmation) is open. See the D2.3 block at the foot. */
 
 /* Challenges and Progress read as one centred column on wide screens, so the rail, the steps and the primary action line up. */
-@media (min-width: 900px) {
-  [data-ground='lavender'] [role='tabpanel'].pt-4 > * { max-width: 46rem; margin-inline: auto; }
-}
 
 /* Mastery: the three stages are ONE connected progression (a bevelled rail with a solid pixel path between the stages), centred and
    capped in width, instead of three islands spread across a full-width panel. */
-[data-ground='lavender'] ol[aria-label='Growth stages'] {
-  max-width: 34rem;
-  margin-inline: auto;
-  padding: 0.9rem 0.75rem 0.6rem;
-  background: linear-gradient(180deg, var(--card-orchid-50), var(--card-violet-50));
-  border: 2px solid var(--card-violet-300);
-  border-radius: 16px;
-  box-shadow: inset 0 2px 0 #fff, 0 3px 0 0 var(--card-violet-700);
-}
-[data-ground='lavender'] ol[aria-label='Growth stages'] .evo-path {
-  background: none;
-  height: 0;
-  width: 1.75rem;
-  border-top: 4px dotted var(--card-violet-500);
-  opacity: 1;
-}
-[data-ground='lavender'] ol[aria-label='Growth stages'] .evo-path-lit { border-top: 4px solid var(--card-violet-500); }
-
-/*
- * WHAT'S NEXT, EXPLORER? (ui/whats-next)
- *
- * Flat fills only: lavender surface, saturated card-violet header, a hard pixel bevel. Two
- * one-shot motions, both `steps()`, both listed in the reduced-motion block at the end of this
- * section: the tiles step in one after another (600ms in all), and the primary tile hops once.
- * The base style of every element is its END STATE, so removing the animation lands on the
- * finished panel. Opacity and transform only.
- */
 @keyframes wn-tile-in {
   from {
     transform: translateY(8px);
@@ -4336,53 +4080,7 @@ html[data-welcome='pending'] .welcome-cover {
     transition: none;
   }
 }
-
-
-/*
- * ─────────────────────────────────────────────────────────────────────────────
- * LAVENDER GROUND, v2 — SUPERVISED SAMPLE (ui/palette-sample). Not yet propagated.
- *
- * One related family instead of a dark interface on a light page:
- *   ground       #C9A4F8  lavender                (the page)
- *   surface      #EEE3FD  pale lilac              (panels, sheets, tiles, inputs)
- *   surface-2    #DDC8FA  soft lavender           (grouping, tracks)
- *   edge         #B48AEE  muted card violet       (borders, pixel drops)
- *   card violet  #9C21F8  sampled from the cards  (chips, accents, selected edge)
- *   plum-mid     #5B2E91  mid-tone plum           (headers, heading plates)
- *   deep         #3D0A63 / #211827                (selected states, nav, CTAs, strong text only)
- * Gold and pink stay as accents. Ink on every light surface is the deep violet #3D0A63
- * (7.1:1 on the ground, higher on the surfaces), so text tokens are flipped to ink inside the
- * ground and restored to light inside the plum plates.
- * ─────────────────────────────────────────────────────────────────────────────
- */
-[data-ground='lavender'] {
-  --lav-surface: #eee3fd;
-  --lav-surface-2: #ddc8fa;
-  --lav-edge: #8a5bd0;
-  --lav-drop: #b48aee;
-  --plum-mid: #5b2e91;
-  --color-violet-50: #2b0a4a;
-  --color-violet-100: #34104f;
-  --color-violet-200: #3d0a63;
-  --color-violet-300: #4f1d82;
-  --color-violet-400: #5f2f94;
-  --color-gold-300: #6b3f06;
-  --color-gold-400: #7d4d08;
-  color: var(--color-violet-200);
-}
 /* Inside a plum plate the deck's light text tokens come back. */
-[data-ground='lavender'] .plate-plum,
-[data-ground='lavender'] [data-on-plum],
-[data-ground='lavender'] .on-plum {
-  --color-violet-50: #fbf5ff;
-  --color-violet-100: #f6ebfd;
-  --color-violet-200: #ecd4fb;
-  --color-violet-300: #ddd0ef;
-  --color-violet-400: #dd9ef6;
-  --color-gold-300: #fff0b3;
-  --color-gold-400: #ffe27a;
-  color: var(--color-violet-200);
-}
 
 @utility ground-ink {
   color: var(--color-violet-200);
@@ -4411,136 +4109,10 @@ html[data-welcome='pending'] .welcome-cover {
   color: #fff;
   box-shadow: inset 0 -3px 0 0 var(--color-pink-accent);
 }
-
-/* Pale lilac surfaces: every panel family on the lavender ground. */
-[data-ground='lavender'] .panel,
-[data-ground='lavender'] .game-panel,
-[data-ground='lavender'] .field-panel,
-[data-ground='lavender'] .science-panel,
-[data-ground='lavender'] .character-panel,
-[data-ground='lavender'] .panel-raised {
-  background: var(--lav-surface);
-  border: 2px solid var(--lav-edge);
-  box-shadow: 0 3px 0 0 var(--lav-drop);
-}
-[data-ground='lavender'] .herb-strip {
-  background: var(--lav-surface);
-}
-[data-ground='lavender'] .lav-pill {
-  background: #f7f0ff;
-  color: var(--color-violet-100);
-  border-color: #c8962c;
-}
-[data-ground='lavender'] .lav-input {
-  background: #f7f0ff;
-  border: 2px solid var(--lav-edge);
-  color: var(--color-violet-200);
-}
-[data-ground='lavender'] .lav-input::placeholder {
-  color: var(--color-violet-400);
-}
-[data-ground='lavender'] .lav-track {
-  background: var(--lav-surface-2);
-  border: 2px solid var(--lav-edge);
-  box-shadow: 0 3px 0 0 var(--lav-drop);
-}
 /* Safety notices: pale warm-lilac plate, gold edge; wording and placement unchanged. */
-[data-ground='lavender'] [role='note'],
-[data-ground='lavender'] aside {
-  background-color: #f6edff;
-  border: 2px solid #c8962c;
-  box-shadow: 0 3px 0 0 var(--lav-drop);
-}
-/* The dark scenery is hidden on this page; lavender-tinted pixel scenery is a follow-up. */
-body:has([data-ground='lavender']) [data-site-decor] {
-  display: none;
-}
-/* Footer: a lighter lavender band with a card-violet rule; the nav stays the one deep plum bar. */
-body:has([data-ground='lavender']) footer {
-  background: var(--color-violet-300, #ddd0ef);
-  background: #d4b9f7;
-  border-top: 2px solid var(--color-violet-600);
-  margin-top: 4rem;
-  --color-violet-100: #34104f;
-  --color-violet-200: #3d0a63;
-  --color-violet-300: #4f1d82;
-  --color-violet-400: #4f1d82;
-  --color-gold-400: #5b2e91;
-}
-
-[data-ground='lavender'] .herb-strip .flex,
-[data-ground='lavender'] .herb-strip span.block {
-  color: var(--color-violet-300);
-  opacity: 1;
-}
-[data-ground='lavender'] .text-gold-plate {
-  background-image: none;
-  -webkit-text-fill-color: currentColor;
-  color: var(--color-violet-50);
-}
-[data-ground='lavender'] .on-plum .text-gold-plate {
-  background-image: linear-gradient(180deg, var(--color-gold-300) 0%, var(--color-gold-500) 55%, #e0a91f 100%);
-  -webkit-text-fill-color: transparent;
-}
-
-/*
- * GLOWS, NOT SHADOWS (lavender sample v3). The card and sprite shadows on this ground were dark and
- * muddy; they are replaced by restrained outer glows in the card violet (every found card), pink
- * (learned) and gold (mastered, the one earned reward). Box-shadow and gradients only, drawn OUTSIDE
- * the artwork, so the native pixel edges stay crisp and nothing is blurred or tinted. Only meaningful
- * collectibles glow; panels and containers do not.
- */
-[data-ground='lavender'] {
-  /* Locked / undiscovered cards: a faint pale rim, never a dark drop. */
-  --shadow-card: 0 0 0 1px rgb(180 138 238 / 0.55), 0 0 10px 2px rgb(255 255 255 / 0.5);
-  --shadow-card-lift: 0 0 0 1px rgb(156 33 248 / 0.6), 0 0 16px 4px rgb(255 255 255 / 0.7);
-  --glow-violet: 0 0 0 2px rgb(156 33 248 / 0.7), 0 0 10px 3px rgb(255 255 255 / 0.7), 0 0 22px 6px rgb(244 226 255 / 0.65);
-  --glow-violet-lift: 0 0 0 2px rgb(156 33 248 / 0.85), 0 0 14px 4px rgb(255 255 255 / 0.85), 0 0 30px 8px rgb(244 226 255 / 0.75);
-  --glow-pink: 0 0 0 2px rgb(242 128 179 / 0.8), 0 0 10px 3px rgb(255 238 248 / 0.8), 0 0 22px 6px rgb(255 190 224 / 0.65);
-  --glow-pink-lift: 0 0 0 2px rgb(242 128 179 / 0.95), 0 0 14px 4px rgb(255 238 248 / 0.9), 0 0 30px 8px rgb(255 190 224 / 0.75);
-  --glow-gold: 0 0 0 2px rgb(255 213 74 / 0.95), 0 0 10px 3px rgb(255 250 200 / 0.9), 0 0 24px 7px rgb(255 232 120 / 0.75);
-  --glow-gold-lift: 0 0 0 2px rgb(255 213 74 / 1), 0 0 14px 4px rgb(255 250 200 / 0.95), 0 0 32px 9px rgb(255 232 120 / 0.85);
-  /* The profile hero card: a violet glow around the printed card, not a dark drop. */
-  --hero-drop: drop-shadow(0 0 2px rgb(156 33 248 / 0.9)) drop-shadow(0 0 12px rgb(255 255 255 / 0.8)) drop-shadow(0 0 28px rgb(244 226 255 / 0.7));
-}
-[data-ground='lavender'] [data-glow='violet'] {
-  --shadow-card: var(--glow-violet);
-  --shadow-card-lift: var(--glow-violet-lift);
-  --sg: rgb(222 190 255 / 0.95);
-}
-[data-ground='lavender'] [data-glow='pink'] {
-  --shadow-card: var(--glow-pink);
-  --shadow-card-lift: var(--glow-pink-lift);
-  --sg: rgb(255 190 224 / 0.95);
-}
-[data-ground='lavender'] [data-glow='gold'] {
-  --shadow-card: var(--glow-gold);
-  --shadow-card-lift: var(--glow-gold-lift);
-  --sg: rgb(255 232 110 / 0.95);
-}
 /* A soft pool of light behind a sprite: a gradient BEHIND it, so the sprite itself is untouched. */
-[data-ground='lavender'] .sprite-glow {
-  position: relative;
-}
-[data-ground='lavender'] .sprite-glow::before {
-  content: '';
-  position: absolute;
-  inset: 4% 4% 0 4%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--sg, rgb(222 190 255 / 0.95)), transparent 80%);
-  pointer-events: none;
-}
 /* Small collectible markers use the card violet. */
-[data-ground='lavender'] [data-on-plum] {
-  background-color: var(--color-violet-700);
-}
-[data-ground='lavender'] [data-on-plum].bg-gold-500 {
-  background-color: var(--color-gold-500);
-}
 /* Panel detail: a card-violet top bar on the progress header. */
-[data-ground='lavender'] .panel-accent {
-  box-shadow: 0 3px 0 0 var(--lav-drop), inset 0 4px 0 0 rgb(156 33 248 / 0.55);
-}
 @utility pixel-diamond {
   display: inline-block;
   width: 0.5rem;
@@ -4550,194 +4122,15 @@ body:has([data-ground='lavender']) footer {
   box-shadow: 0 0 0 2px #f9c9e6;
 }
 /* Recent Field Finds (Collection only): the sprite is a character, not an icon. 48px to 72px. */
-[data-ground='lavender'] .recent-row {
-  display: grid;
-  grid-template-columns: 4.5rem 1fr;
-  column-gap: 1rem;
-  row-gap: 0.15rem;
-  align-items: center;
-  min-height: 5.75rem;
-}
-[data-ground='lavender'] .recent-row > .recent-node {
-  grid-row: 1 / span 2;
-}
-[data-ground='lavender'] .recent-row > span:nth-child(2) {
-  grid-column: 2;
-  align-self: end;
-}
-[data-ground='lavender'] .recent-row > span:nth-child(3) {
-  grid-column: 2;
-  align-self: start;
-  justify-self: start;
-}
-[data-ground='lavender'] .recent-row .truncate {
-  overflow: visible;
-  white-space: normal;
-  text-overflow: clip;
-}
-[data-ground='lavender'] .recent-node {
-  width: 4.5rem;
-  height: 4.5rem;
-  background: radial-gradient(closest-side, rgb(255 255 255 / 0.85), rgb(228 205 255 / 0.9) 70%, var(--lav-surface-2) 100%);
-  box-shadow: 0 0 0 2px rgb(156 33 248 / 0.7), 0 0 12px 3px rgb(255 255 255 / 0.8);
-}
-[data-ground='lavender'] .recent-node[data-glow='gold'] {
-  box-shadow: 0 0 0 2px rgb(255 213 74 / 1), 0 0 12px 3px rgb(255 250 200 / 0.95);
-}
-[data-ground='lavender'] .recent-node[data-glow='pink'] {
-  box-shadow: 0 0 0 2px rgb(242 128 179 / 0.9), 0 0 12px 3px rgb(255 238 248 / 0.9);
-}
-[data-ground='lavender'] .recent-row ~ .pixel-rail,
-[data-ground='lavender'] .pixel-rail {
-  left: 2.15rem;
-}
-/* Garden sample: the same lavender ground as the Collection. */
-body:has([data-ground='lavender']) [data-page-theme='garden'] {
-  --pt-a: #c9a4f8;
-  --pt-b: #e2cffc;
-  --pt-c: #b98cf2;
-  --pt-accent: #8cc78b;
-  --pt-vignette: 10%;
-  --pt-royal: 8%;
-}
 /* Selected profile tab: the card violet with white text (was dark plum with flipped, unreadable ink). */
-[data-ground='lavender'] [role='tab'][aria-selected='true'] {
-  background: var(--color-violet-600);
-  color: #fff;
-  border-bottom-color: var(--color-pink-accent);
-  box-shadow: 0 0 0 1px rgb(156 33 248 / 0.8), 0 0 10px 2px rgb(255 255 255 / 0.7);
-}
-
-/*
- * TEXT-ONLY colour fixes on the lavender ground. These are deliberately CLASS rules and not token overrides:
- * the mystery, rarity and botanical tokens also build the card-back gradient, the locked-card gradient and the
- * rarity auras, and those must stay exactly as designed.
- */
-[data-ground='lavender'] .text-mystery-lilac {
-  color: #5b3a8a;
-}
-[data-ground='lavender'] [class*='text-rarity-common'] {
-  color: #244a73;
-}
-[data-ground='lavender'] [class*='text-rarity-uncommon'] {
-  color: #8a5300;
-}
-[data-ground='lavender'] [class*='text-rarity-rare'] {
-  color: #a8326a;
-}
-[data-ground='lavender'] [class*='text-rarity-epic'] {
-  color: #0b6a96;
-}
-[data-ground='lavender'] [class*='text-botanical-200'],
-[data-ground='lavender'] [class*='text-botanical-400'] {
-  color: #1f6a35;
-}
-
-/*
- * ─────────────────────────────────────────────────────────�
- * LAVENDER V3, EXTENDED (owner decision 2026-11-27, for owner approval before merge). The approved V3 system above (the `data-ground`
- * block, glows, ink tokens, pale surfaces) is reused unchanged; each page only picks its own SHADE of the family, so Home, Scan, Quests,
- * Journal, Learn and Profile read as one world without being the same flat colour. Collection, card profile and Garden are untouched.
- *   shade        ground     feel
- *   home         #D6BDF9    pearl: the lightest, with the pink glint
- *   scan         #BEB0F6    periwinkle: cooler, for the page used outdoors
- *   quests       #D4A8F2    orchid: warmer
- *   journal      #CBAEEA    mauve: dusty
- *   learn        #B7B7F5    blue-lilac
- *   profile      #C79BF5    card violet, the richest
- * Ink stays #3D0A63 (measured >= 5.07:1 on the darkest pool of every shade). Dark plum stays on nav, CTAs and selected states; gold and pink
- * stay the accents; pixel art is untouched.
- * ─────────────────────────────────────────────────────────�
- */
-[data-ground='lavender'][data-shade='home'] { --lav-surface: #f3ebfe; --lav-surface-2: #e3d1fb; --lav-edge: #8a5bd0; --lav-drop: #bb9cf0; }
-[data-ground='lavender'][data-shade='scan'] { --lav-surface: #ece9fe; --lav-surface-2: #d3ccfa; --lav-edge: #7a62d2; --lav-drop: #a99af0; }
-[data-ground='lavender'][data-shade='quests'] { --lav-surface: #f6e8fc; --lav-surface-2: #e6cbf7; --lav-edge: #a558cb; --lav-drop: #d39be9; }
-[data-ground='lavender'][data-shade='journal'] { --lav-surface: #f1e6fa; --lav-surface-2: #dec8f3; --lav-edge: #8657b8; --lav-drop: #bd9ce0; }
-[data-ground='lavender'][data-shade='learn'] { --lav-surface: #eaeafe; --lav-surface-2: #cfd0f9; --lav-edge: #6c6ccb; --lav-drop: #a2a3ee; }
-[data-ground='lavender'][data-shade='profile'] { --lav-surface: #efe1fd; --lav-surface-2: #ddc0fa; --lav-edge: #8a45d0; --lav-drop: #b57ef0; }
-
-body:has(main[data-shade='home']) [data-page-theme='home'] { --pt-a: #d6bdf9; --pt-b: #efe4fe; --pt-c: #c8a2f5; --pt-accent: #9c21f8; --pt-accent-2: #f180b4; --pt-b-a: 70%; --pt-c-a: 55%; --pt-vignette: 10%; --pt-royal: 8%; }
-body:has(main[data-shade='profile']) [data-page-theme='home'] { --pt-a: #c79bf5; --pt-b: #e2c9fc; --pt-c: #b57ef0; --pt-accent: #9c21f8; --pt-accent-2: #f180b4; --pt-b-a: 70%; --pt-c-a: 55%; --pt-vignette: 10%; --pt-royal: 8%; }
-body:has(main[data-shade='scan']) [data-page-theme='scan'] { --pt-a: #beb0f6; --pt-b: #dcd5fd; --pt-c: #a99af0; --pt-accent: #6c4fd6; --pt-accent-2: #f180b4; --pt-b-a: 70%; --pt-c-a: 55%; --pt-vignette: 10%; --pt-royal: 8%; }
-body:has(main[data-shade='quests']) [data-page-theme='quests'] { --pt-a: #d4a8f2; --pt-b: #ebd3fb; --pt-c: #c58bec; --pt-accent: #b8329c; --pt-accent-2: #f2c75c; --pt-b-a: 70%; --pt-c-a: 55%; --pt-vignette: 10%; --pt-royal: 8%; }
-body:has(main[data-shade='journal']) [data-page-theme='journal'] { --pt-a: #cbaeea; --pt-b: #e5d3f6; --pt-c: #b994e2; --pt-accent: #9c21f8; --pt-accent-2: #f2c75c; --pt-b-a: 70%; --pt-c-a: 55%; --pt-vignette: 10%; --pt-royal: 8%; }
-body:has(main[data-shade='learn']) [data-page-theme='learn'] { --pt-a: #b7b7f5; --pt-b: #d7d8fc; --pt-c: #a2a3ee; --pt-accent: #5b5bd6; --pt-accent-2: #f2c75c; --pt-b-a: 70%; --pt-c-a: 55%; --pt-vignette: 10%; --pt-royal: 8%; }
-
-/*
- * Identify page and result surfaces on the lavender ground. The holographic edge and the pink/blue key are kept (they are the Scan
- * page's identity); only the dark plum FILL behind the text becomes the pale surface, so the flipped ink reads. Class rules, not token
- * overrides, for the same reason as the text fixes above.
- */
-[data-ground='lavender'] .holo-border {
-  background:
-    linear-gradient(var(--lav-surface), var(--lav-surface)) padding-box,
-    linear-gradient(125deg, #ff9bd8 0%, #c9a8ff 22%, #8fd6ff 46%, #ffb4e6 68%, #a9c6ff 88%, #ff9bd8 100%) border-box;
-  box-shadow: 0 3px 0 0 var(--lav-drop);
-}
-[data-ground='lavender'] .holo-fill {
-  color: #2b0a4a;
-}
 /*
  * Any dark plum FILL token (solid or translucent, e.g. bg-plum-800, bg-plum-700/30) behind flipped ink becomes the pale surface. The match is on
  * a token that STARTS with bg-plum-, so `hover:bg-plum-*` and `backdrop:bg-plum-*` are untouched, and an element that names its own white text (a
  * deliberate plum button) keeps its plum.
  */
-[data-ground='lavender'] :is([class*=' bg-plum-'], [class^='bg-plum-']):not([class*='text-white']) {
-  background-color: var(--lav-surface-2);
-}
-[data-ground='lavender'] :is([class*=' bg-plum-9'], [class^='bg-plum-9']):not([class*='text-white']):not(button):not(a) {
-  border-color: var(--lav-edge);
-}
-[data-ground='lavender'] [class~='bg-violet-600/15']:not([class*='text-white']) {
-  background-color: var(--lav-surface-2);
-  border-color: var(--lav-edge);
-}
 /* New pages only: a gold FILL stays gold (the flipped token is for text, and made progress segments dark brown). */
 [data-shade] [class~='bg-gold-400'] { background-color: #ffd54a; }
 [data-shade] [class~='bg-gold-300'] { background-color: #ffe27a; }
-[data-ground='lavender'] .learn-tile {
-  background:
-    radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
-    var(--lav-surface);
-  box-shadow: 0 3px 0 0 var(--lav-drop);
-}
-[data-ground='lavender'] .sunken {
-  background: var(--lav-surface-2);
-  border-color: var(--lav-edge);
-}
-[data-ground='lavender'] [class*='bg-plum-950'] {
-  background-color: var(--lav-surface-2);
-  border: 1px solid var(--lav-edge);
-}
-[data-ground='lavender'] .text-mystery-pink {
-  color: #a8326a;
-}
-
-/*
- * THE PAGE ITSELF IS LAVENDER, NOT ONLY THE FIXED LAYER. The atmosphere is `position: fixed`, so it covers whatever the viewport shows and
- * nothing else: in a stitched full-page capture, in overscroll bounce and behind a keyboard, the dark global ground showed through as a plum
- * band under the first screen. Painting the canvas the same shade removes that without touching the fixed layer.
- */
-html:has([data-ground='lavender']),
-body:has([data-ground='lavender']) {
-  background: #c9a4f8;
-}
-body:has(main[data-shade='home']) { background: #d6bdf9; }
-body:has(main[data-shade='profile']) { background: #c79bf5; }
-body:has(main[data-shade='scan']) { background: #beb0f6; }
-body:has(main[data-shade='quests']) { background: #d4a8f2; }
-body:has(main[data-shade='journal']) { background: #cbaeea; }
-body:has(main[data-shade='learn']) { background: #b7b7f5; }
-html:has(main[data-shade='home']) { background: #d6bdf9; }
-html:has(main[data-shade='profile']) { background: #c79bf5; }
-html:has(main[data-shade='scan']) { background: #beb0f6; }
-html:has(main[data-shade='quests']) { background: #d4a8f2; }
-html:has(main[data-shade='journal']) { background: #cbaeea; }
-html:has(main[data-shade='learn']) { background: #b7b7f5; }
-/* A hover/pressed tint that was a dark translucent plum is the pale surface on lavender (it stays after a tap on a phone). */
-[data-ground='lavender'] [class*='hover:bg-plum']:hover {
-  background-color: var(--lav-surface-2);
-}
 
 /*
  * CONTRAST FIXES FROM A BROWSER-MEASURED AUDIT (every text node against its composited background, 4.5:1, or 3:1 for large text). Scoped to
@@ -4753,26 +4146,10 @@ html:has(main[data-shade='learn']) { background: #b7b7f5; }
 [data-shade] .text-mystery-mauve { color: #5f2f7a; }
 [data-shade] .text-mystery-purple { color: #4f1d82; }
 [data-shade] .text-stat-temp { color: #9a2a12; }
-/* A pale button that used the (now ink) violet-300 as its fill: deep plum with white text, the same CTA in lavender's terms. */
 [data-shade] [class~='bg-violet-300'] { background-color: var(--plum-mid); color: #fff; }
 [data-shade] [class*='hover:bg-violet-200']:hover { background-color: #3d0a63; }
 /* The white "Edit profile" link sits on the pale hero plate here. */
 [data-shade] [class*='tap-44'][class*='absolute'][class~='text-white'] { color: var(--color-violet-200); }
-
-/* ═════════════════════════════════════════════════════════════════════════════
- * FIRST-FIND DESIGN SYSTEM (`ff-*`).
- *
- * Scope: Home (first-time state), Scan stages and results, the reveal/payoff and the Garden
- * action ONLY. Contract and usage: docs/release/first-find/design-contract.md.
- *
- * Grounding: deep plum surfaces (`ff-ground`) carry the scan stage, results and reveal;
- * cream (`ff-paper`) carries anything read at length; lavender is a selective accent
- * (`ff-lilac`); GOLD is only ever a key action or an earned moment; PINK is the accent.
- * Every colour here is a mix of existing deck tokens, so nothing is added to the palette.
- *
- * `ff-ground` and `ff-paper` reset the text tokens that `data-ground='lavender'` flips to
- * ink, so a first-find surface reads the same inside a lavender page or a plum one.
- * ═════════════════════════════════════════════════════════════════════════════ */
 :root {
   --ff-cream: color-mix(in srgb, var(--color-gold-300) 26%, #fff);
   --ff-ink: var(--color-plum-900);
@@ -4834,7 +4211,6 @@ html:has(main[data-shade='learn']) { background: #b7b7f5; }
   border: 1px solid color-mix(in srgb, var(--color-gold-500) 40%, var(--ff-cream));
   border-radius: var(--ff-r-md);
 }
-/* Selective lavender: one chip or strip, never a whole screen. */
 .ff-lilac {
   background: var(--color-violet-300);
   color: var(--ff-ink);
@@ -4946,24 +4322,6 @@ dialog:has(.ff-celebrate) {
 .ff-celebrate-bar { bottom: 0; gap: 0.375rem; padding: 0.5rem; margin-inline: -0.25rem; background: color-mix(in srgb, var(--color-plum-950) 96%, transparent); }
 .ff-celebrate-bar .ff-btn--reward { min-height: 3.25rem; }
 .ff-celebrate-bar .ff-btn--secondary, .ff-celebrate-bar .ff-btn--primary { min-height: 2.75rem; }
-
-/* ── The scan page is a PLUM page (first-find-3) ────────────────────────────────
- * The scan stage is where a player points a camera at something growing, so it is grounded in deep
- * plum rather than lavender. Everything is overridden from here (CSS only) so the scan lane's markup
- * and tests are untouched: the lavender token flip is reversed on `main`, every `.panel` becomes an
- * `ff-ground`, and the lane's own data hooks pick up the ff variants. Later in the file than the
- * lavender rules it replaces and equal in specificity, so order is what makes it win.
- */
-html:has(main[data-shade='scan']), body:has(main[data-shade='scan']) { background: var(--color-plum-900); }
-body:has(main[data-shade='scan']) [data-page-theme='scan'] { --pt-a: #17101c; --pt-b: #3d0a63; --pt-c: #2b2033; --pt-accent: #f280b3; --pt-accent-2: #ffd54a; --pt-b-a: 45%; --pt-c-a: 70%; --pt-vignette: 35%; --pt-royal: 10%; }
-main[data-shade='scan'][data-ground='lavender'] {
-  --color-violet-50: #fbf5ff; --color-violet-100: #f6ebfd; --color-violet-200: #ecd4fb;
-  --color-violet-300: #ddd0ef; --color-violet-400: #dd9ef6; --color-gold-300: #fff0b3; --color-gold-400: #ffe27a;
-  --lav-surface: var(--color-plum-800); --lav-surface-2: var(--color-plum-700);
-  --lav-edge: color-mix(in srgb, var(--color-violet-500) 45%, transparent); --lav-drop: var(--color-plum-950);
-  color: var(--color-violet-200);
-}
-body:has(main[data-shade='scan']) footer { background: var(--color-plum-950); border-top: 1px solid var(--ff-edge); --color-violet-100: #f6ebfd; --color-violet-200: #ecd4fb; --color-violet-300: #ddd0ef; --color-violet-400: #dd9ef6; --color-gold-400: #ffe27a; }
 main[data-shade='scan'] .panel,
 main[data-shade='scan'] .scanner-frame,
 main[data-shade='scan'] [data-ui-placeholder='camera-capture'] {
@@ -4988,13 +4346,6 @@ main[data-shade='scan'] aside, main[data-shade='scan'] [role='note'], main[data-
 }
 main[data-shade='scan'] [data-ui-placeholder='provider-consent'] .text-gold-plate { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ff-ink); }
 main[data-shade='scan'] .text-mystery-pink { color: var(--ff-danger); }
-
-/*
- * COLLECTION REFUSAL NOTICE. Flat lavender surface and a saturated card-violet header, the same
- * look as the earned-moment card. Pure status: no animation at all (so nothing to add to the
- * reduced-motion block), no scrim, and it only takes pointer events inside its own box, above
- * the bottom nav. White on card-violet-500 is 5.2:1; #38204f on card-violet-50 is well over 7:1.
- */
 .refusal-host {
   position: fixed;
   inset-inline: 0.75rem;
@@ -5116,7 +4467,6 @@ body:has(.earned-card) .refusal-host {
   --d2-lav-100: #f6ebfd; --d2-lav-200: #e6d3fa; --d2-lav-300: #c9a8ee;
   --d2-gold-100: #ffe5a0; --d2-gold-300: #ffd54a; --d2-gold-500: #f2c75c; --d2-gold-700: #b8892a;
   --d2-danger-600: #b3261e; --d2-danger-300: #ff8f7a; --d2-danger-100: #ffe4dd; --d2-danger-900: #7a1f17;
-  /* Contrast-safe text on ivory/lavender: ink 15:1, ink-2 8.5:1 on ivory. Replaces lavender-on-ivory (violet-300/400) wherever the ground is light. */
   --d2-ivory: #fbf4e4; --d2-ivory-2: #f3e7cc; --d2-ink: #2a1450; --d2-ink-2: #54417a; --d2-util: #efe8f8;
   --d2-serif: var(--font-fraunces), Fraunces, Georgia, serif;
   --d2-sans: var(--font-outfit), Outfit, system-ui, sans-serif;
@@ -5182,8 +4532,6 @@ body:has(.earned-card) .refusal-host {
 .d2-field[aria-invalid='true'] { border: 2px solid var(--d2-danger-600); }
 .d2-error { display: flex; gap: 6px; align-items: flex-start; font: 500 14px/1.35 var(--d2-sans); color: var(--d2-danger-900); margin-top: 6px; }
 .d2-error::before { content: '!'; flex: none; width: 18px; height: 18px; display: grid; place-items: center; background: var(--d2-danger-600); color: #fff; font-weight: 700; font-size: 13px; }
-
-/* ---- focus: one ring, colour from the ground (white on dark 18.6:1, plum-950 on ivory/lavender 15+:1). The offset keeps a dark gap round a gold button. ---- */
 .d2-btn:focus-visible, .d2-field:focus-visible { outline: 3px solid var(--d2-focus); outline-offset: 3px; border-radius: 0; }
 .nav-bar a:focus-visible { outline: 3px solid #ffffff; outline-offset: -3px; border-radius: 0; }
 

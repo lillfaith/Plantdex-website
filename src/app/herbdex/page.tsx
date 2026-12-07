@@ -34,7 +34,7 @@ export default function HerbdexPage() {
   const fieldCards = [...FIELD_CARDS].sort((a, b) => a.cardNumber - b.cardNumber);
 
   return (
-    <main id="main" data-ground="lavender" data-palette="card" className="mx-auto max-w-6xl px-4 pt-6 pb-8 sm:py-8">
+    <main id="main" data-ground="midnight" data-palette="card" className="mx-auto max-w-6xl px-4 pt-6 pb-8 sm:py-8">
       <PageAtmosphere theme="collection" />
       <TrackView event="herbdex_opened" />
       {/* Above the header, because it is about that progress, and inline in the page flow

@@ -21,7 +21,7 @@ export default function ResearchPage() {
   // The page joins the lavender ground like Collection (its parent) and Garden: same atmosphere, same token remap. A wrapper rather than an
   // attribute on <main>, because <main> lives in ResearchView (the quests lane's file).
   return (
-    <div data-ground="lavender" data-shade="collection" data-palette="card">
+    <div data-ground="midnight" data-shade="collection" data-palette="card">
       <PageAtmosphere theme="collection" />
       <TrackView event="research_viewed" />
       <ResearchView />

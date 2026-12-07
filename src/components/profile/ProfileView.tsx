@@ -76,7 +76,7 @@ export function ProfileView() {
   };
 
   return (
-    <main id="main" data-ground="lavender" data-shade="profile" className="mx-auto max-w-4xl px-4 pt-6 pb-8">
+    <main id="main" data-ground="midnight" data-shade="profile" className="mx-auto max-w-4xl px-4 pt-6 pb-8">
       <PageAtmosphere theme="home" />
       <nav aria-label="Breadcrumb" className="mb-2">
         <Link

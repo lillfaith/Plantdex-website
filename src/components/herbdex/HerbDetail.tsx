@@ -405,7 +405,7 @@ export function HerbDetail({ herb }: { herb: Herb }) {
   }
 
   return (
-    <main id="main" data-ground="lavender" className="mx-auto max-w-6xl px-4 py-8">
+    <main id="main" data-ground="midnight" className="mx-auto max-w-6xl px-4 py-8">
       <PageAtmosphere theme="collection" />
       {breadcrumb}
       {body}
