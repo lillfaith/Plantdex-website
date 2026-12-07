@@ -18,7 +18,7 @@ import { HabitatIdentity } from './HabitatIdentity';
 import { FieldCardsHeld } from './FieldCardsHeld';
 import { AchievementsSection } from './AchievementsSection';
 import { PinnedAchievements } from './PinnedAchievements';
-import { ProfileHero } from './ProfileHero';
+import { FieldPass } from './FieldPass';
 import { RecentFinds } from './RecentFinds';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 
@@ -96,16 +96,7 @@ export function ProfileView() {
         one editor and one place it lives. Small white text in the hero's corner, inset from the
         clipped edge; the page's fixed header marks sit above the hero and never over it.
       */}
-      <div className="relative">
-        <ProfileHero profile={profile} stats={stats} state={state} />
-        <button
-          type="button"
-          onClick={openEditor}
-          className="tap-44 absolute top-3 right-5 z-30 text-xs font-semibold text-white underline-offset-2 hover:underline focus-visible:underline"
-        >
-          Edit profile
-        </button>
-      </div>
+      <FieldPass profile={profile} stats={stats} state={state} onCustomize={openEditor} />
 
       {/* Clearance for the sidekick, which stands on the hero's floor and overlaps its
           bottom edge on a phone. Without it the creature would sit on the next section. */}
