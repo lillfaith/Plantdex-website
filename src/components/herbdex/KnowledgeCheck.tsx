@@ -6,6 +6,7 @@ import { buildKnowledgeCheck, MIN_QUESTIONS } from '@/lib/knowledge-check';
 import { XP_FOR_LEARNING } from '@/lib/progression';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
+import { PlantSprite } from '../PlantSprite';
 
 /**
  * The card check — the second stage of mastery.
@@ -110,7 +111,7 @@ export function KnowledgeCheck({
         className="panel m-auto max-h-[90dvh] w-[min(28rem,calc(100vw-2rem))] overflow-y-auto p-5 text-violet-100 backdrop:bg-plum-950/88 backdrop:backdrop-blur-sm"
       >
         <h2 id="check-title" className="font-display text-lg font-bold text-gold-plate">
-          {finished ? (passed ? 'Card learned' : 'Not quite yet') : `Card check — ${herb.commonName}`}
+          {finished ? (passed ? `${herb.commonName} learned!` : 'Not quite yet') : `Card check — ${herb.commonName}`}
         </h2>
 
         {!finished && question && (
@@ -156,7 +157,7 @@ export function KnowledgeCheck({
               {picked === null
                 ? ''
                 : picked === question.answerIndex
-                  ? `Correct — it's printed in ${question.where}.`
+                  ? `Correct! It's printed in ${question.where}.`
                   : `Not this time. The answer is printed in ${question.where}.`}
             </p>
 
@@ -182,6 +183,23 @@ export function KnowledgeCheck({
 
         {finished && (
           <>
+            {passed && (
+              <div
+                data-testid="learn-growth"
+                className="mt-4 flex items-end justify-center gap-3"
+                aria-label={`${herb.commonName} grew from a sprout to growing`}
+                role="group"
+              >
+                <div className="w-20 opacity-70">
+                  <PlantSprite herbId={herb.id} stage="sprout" alt="" fit frozen />
+                </div>
+                <span aria-hidden="true" className="pb-8 text-xl text-gold-300">&rarr;</span>
+                {/* Mounted once, plays once; reduced motion removes the animation and leaves this final state. */}
+                <div className="stage-grow w-28">
+                  <PlantSprite herbId={herb.id} stage="growing" alt="" fit />
+                </div>
+              </div>
+            )}
             <p className="mt-3 text-sm text-violet-200">
               {passed ? (
                 <>
@@ -221,7 +239,7 @@ export function KnowledgeCheck({
                 onClick={() => dialogRef.current?.close()}
                 className="min-h-11 rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep hover:bg-gold-400"
               >
-                {passed ? 'Continue' : 'Back to the card'}
+                Back to card
               </button>
             </div>
           </>
