@@ -74,6 +74,21 @@
       ]
     },
     {
+      "owner": "coordinator",
+      "tier": 1,
+      "why": "LAUNCH TRACK B SHARED CHANGE REQUESTS (owner-approved 2026-12-07 in session): eight EXACT paths, listed in agents/requests/coord-launch-b-scan-lane.md, and -discoveries-lane.md, that the receipt-floor (0018) and journal-zero (0019) contracts touch in other lanes. Exact paths only, no globs; each SCR holds the minimal diff and tests. Same pattern as the receipt-contract rule above (#84). Remove this rule once the change has landed on the production branch.",
+      "globs": [
+        "src/app/leaderboard/page.tsx",
+        "src/components/leaderboard/BoardScreen.tsx",
+        "src/components/scan/ScanPanel.tsx",
+        "src/lib/leaderboard.test.ts",
+        "src/lib/leaderboard.ts",
+        "src/lib/scan-edge-harness.ts",
+        "src/lib/scan-receipt.test.ts",
+        "src/lib/scan-receipt.ts"
+      ]
+    },
+    {
       "owner": "ui",
       "tier": 3,
       "why": "Human-directed design: navigation, palette, type, layout, shared components, cards, animation. Feature agents never edit these; they file a UI request. Three exact lane-b component paths (SpeciesHero, GardenView, RecentFinds) were added on 2026-11-26 so the owner-approved lavender V3 look, which restyles them, is one UI change; nothing else in those directories moves.",

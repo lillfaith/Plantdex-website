@@ -1,0 +1,114 @@
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 43eb7f87..d0847a99 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -4700,6 +4700,15 @@ html:has(main[data-shade='learn']) { background: #b7b7f5; }
+     bottom: 1.5rem;
+   }
+ }
++/* Both notices share one anchor; when an earned moment is showing, the refusal sits above it. */
++body:has(.earned-card) .refusal-host {
++  bottom: calc(5rem + env(safe-area-inset-bottom) + 11rem);
++}
++@media (min-width: 640px) {
++  body:has(.earned-card) .refusal-host {
++    bottom: 12.5rem;
++  }
++}
+ .refusal-card {
+   pointer-events: auto;
+   width: 100%;
+diff --git a/src/components/ui/CollectionRefusalNotice.tsx b/src/components/ui/CollectionRefusalNotice.tsx
+index 3e44df78..161589e9 100644
+--- a/src/components/ui/CollectionRefusalNotice.tsx
++++ b/src/components/ui/CollectionRefusalNotice.tsx
+@@ -2,14 +2,11 @@
+ 
+ import Link from 'next/link';
+ import { useHerbdex } from '@/state/HerbdexProvider';
++import { REFUSAL_COPY } from '@/lib/collection-refusal';
+ 
+ /**
+  * A calm notice for the one moment a collection write is REFUSED: the card was not saved.
+  *
+- * Contract (coordinator lane, branch `coord/discovery-rollback`): the store exposes
+- * `lastRefusal` and `dismissRefusal()`, and `src/lib/collection-refusal.ts` exports
+- * `REFUSAL_COPY`. Both are declared locally so this lane builds on its own; the integrator
+- * rewires the imports. The shapes must stay identical.
+  *
+  * It is a status message, not a modal: no scrim, no focus trap, no animation. It sits above
+  * the bottom nav like the earned-moment card and takes only the pointer events of its own
+@@ -17,47 +14,19 @@ import { useHerbdex } from '@/state/HerbdexProvider';
+  * in the app. Never "verified", never "found outdoors", and nothing about identification
+  * accuracy or safety.
+  */
+-export type RefusalKind = 'needs-capture' | 'needs-discovery' | 'other';
+-export interface CollectionRefusal {
+-  at: number;
+-  kind: RefusalKind;
+-  herbIds: string[];
+-}
+-
+-export const LOCAL_REFUSAL_COPY: Record<RefusalKind, { title: string; body: string }> = {
+-  'needs-capture': {
+-    title: 'Card not saved',
+-    body: 'A new card is unlocked by scanning the plant with the in-app camera while signed in. Photos chosen from your library can identify a plant but cannot unlock it.',
+-  },
+-  'needs-discovery': {
+-    title: 'Card not saved',
+-    body: 'This step needs the card to be collected first. Scan the plant with the in-app camera while signed in to unlock it.',
+-  },
+-  other: {
+-    title: 'Card not saved',
+-    body: 'That change was not saved, and nothing in your collection moved. A new card is unlocked by scanning the plant with the in-app camera while signed in.',
+-  },
+-};
+-
+-interface RefusalContext {
+-  lastRefusal?: CollectionRefusal | null;
+-  dismissRefusal?: () => void;
+-}
+-
+ export function CollectionRefusalNotice() {
+-  // Read through a local shape until the coordinator's fields land on the context type.
+-  const { lastRefusal, dismissRefusal } = useHerbdex() as unknown as RefusalContext;
++  const { lastRefusal, dismissRefusal } = useHerbdex();
+   if (!lastRefusal) return null;
+-  const copy = LOCAL_REFUSAL_COPY[lastRefusal.kind] ?? LOCAL_REFUSAL_COPY.other;
++  const body = REFUSAL_COPY[lastRefusal.kind] ?? REFUSAL_COPY.other;
+ 
+   return (
+     <div className="refusal-host">
+       <section role="status" aria-live="polite" className="refusal-card">
+         <div className="refusal-head">
+-          <p className="refusal-kicker">{copy.title}</p>
++          <p className="refusal-kicker">Card not saved</p>
+           <button
+             type="button"
+-            onClick={() => dismissRefusal?.()}
++            onClick={() => dismissRefusal()}
+             className="refusal-dismiss min-h-11 min-w-11"
+           >
+             Dismiss
+@@ -65,7 +34,7 @@ export function CollectionRefusalNotice() {
+           </button>
+         </div>
+         <div className="refusal-body">
+-          <p className="refusal-text">{copy.body}</p>
++          <p className="refusal-text">{body}</p>
+           <Link href="/scan" className="refusal-link min-h-11">
+             Scan it
+           </Link>
+diff --git a/src/lib/scan-route-no-manual.test.ts b/src/lib/scan-route-no-manual.test.ts
+index 6d2a851b..1d64b939 100644
+--- a/src/lib/scan-route-no-manual.test.ts
++++ b/src/lib/scan-route-no-manual.test.ts
+@@ -78,7 +78,7 @@ describe('CollectionRefusalNotice', () => {
+     expect(tsx).toContain('min-h-11 min-w-11');
+     expect(tsx).toContain('dismissRefusal');
+     expect(tsx).toContain('href="/scan"');
+-    expect(flat(tsx)).toContain('scanning the plant with the in-app camera while signed in');
++    expect(tsx).toContain('REFUSAL_COPY');
+   });
+ 
+   it('is flat lavender, not a dark panel, and never animates', () => {
