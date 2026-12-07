@@ -313,7 +313,7 @@ export function DiscoveryCelebration({
         : after.fraction * 100;
 
   return (
-    <div className="text-center">
+    <div className="ff-celebrate text-center">
       {/*
         IN THE FLOW AND RIGHT-ALIGNED, not absolutely positioned in the corner. This body is
         mounted inside a <dialog> owned by the CALLER — two of them, on two routes — and an
@@ -548,7 +548,7 @@ export function DiscoveryCelebration({
             return (
               <li
                 key={id}
-                className="animate-toast-in rounded-xl border border-gold-500/60 bg-gold-500/15 px-3 py-2 text-left"
+                className="animate-toast-in ff-notice ff-notice--earned text-left"
               >
                 <p className="text-sm font-bold text-gold-300">
                   <PlantdexIcon name={achievementIcon(achievement.id)} className="text-sm" /> Achievement unlocked —{' '}
@@ -563,15 +563,6 @@ export function DiscoveryCelebration({
 
       {/* THE QUEST THIS FIND ADVANCED, BEFORE AND AFTER, FROM THE SAME AWARD. `first-find` is in
           `newAchievementIds` exactly once per account, so this row cannot reappear on a repeat. */}
-      {firstDiscovery && (
-        <p className="mt-3 rounded-xl border border-violet-600 px-3 py-2 text-left text-xs text-violet-100">
-          <strong className="text-gold-300">Your first quest:</strong> Make your first find{' '}
-          <span className="tabular-nums">
-            {atSettle ? '1 of 1' : '0 of 1'}
-          </span>{' '}
-          {atSettle ? '(done)' : ''}
-        </p>
-      )}
 
       {/*
         THE FIELD CARD REWARD, INSIDE THIS SEQUENCE RATHER THAN ON TOP OF IT.
@@ -599,7 +590,7 @@ export function DiscoveryCelebration({
           {unlockedNow.map((slot) => (
             <li
               key={slot.ordinal}
-              className="animate-toast-in flex items-center gap-3 rounded-xl border border-gold-500/60 bg-gold-500/15 px-3 py-2 text-left"
+              className="animate-toast-in flex items-center gap-3 ff-notice ff-notice--earned text-left"
             >
               {slot.card && (
                 <span className="card-frame block w-12 shrink-0 overflow-hidden rounded-lg shadow-card">
@@ -638,7 +629,7 @@ export function DiscoveryCelebration({
         what the player sees here is what the profile will draw.
       */}
       {firstFrame && (
-        <div className="animate-toast-in mt-3 flex items-center gap-3 rounded-xl border border-gold-500/60 bg-gold-500/15 px-3 py-2 text-left">
+        <div className="animate-toast-in mt-3 flex items-center gap-3 ff-notice ff-notice--earned text-left">
           <span aria-hidden="true" className={`h-8 w-8 shrink-0 rounded-full ${firstFrame.ring}`} />
           <span className="min-w-0">
             <p className="text-sm font-bold text-gold-300">
@@ -693,14 +684,14 @@ export function DiscoveryCelebration({
           <Link
             href={next.href}
             onClick={next.onNavigate}
-            className="mt-5 flex min-h-11 w-full items-center justify-center rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep transition-transform hover:bg-gold-400 active:scale-[0.99] motion-reduce:active:scale-100"
+            className={inGarden ? 'ff-btn ff-btn--secondary ff-btn--block mt-5' : 'ff-btn ff-btn--primary ff-btn--block mt-5'}
           >
             {next.label} &rarr;
           </Link>
           <button
             type="button"
             onClick={onClose}
-            className="mt-2 min-h-11 w-full rounded-full border border-violet-600 px-5 text-sm font-semibold text-violet-200 transition-colors hover:bg-plum-600"
+            className="ff-btn ff-btn--tertiary ff-btn--block mt-1"
           >
             {next.dismissLabel}
           </button>
@@ -719,7 +710,7 @@ export function DiscoveryCelebration({
                     ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 });
               }}
-              className="mt-5 min-h-11 w-full rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep transition-transform hover:bg-gold-400 active:scale-[0.99] motion-reduce:active:scale-100"
+              className="ff-btn ff-btn--secondary ff-btn--block mt-5"
             >
               Learn this card &rarr;
             </button>
@@ -727,11 +718,7 @@ export function DiscoveryCelebration({
           <button
             type="button"
             onClick={onClose}
-            className={
-              tracksMastery(herb.id)
-                ? 'mt-2 min-h-11 w-full rounded-full border border-violet-600 px-5 text-sm font-semibold text-violet-200 transition-colors hover:bg-plum-600'
-                : 'mt-5 min-h-11 w-full rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep transition-transform hover:bg-gold-400 active:scale-[0.99] motion-reduce:active:scale-100'
-            }
+            className="ff-btn ff-btn--tertiary ff-btn--block mt-1"
           >
             Keep looking around
           </button>
@@ -750,28 +737,15 @@ export function DiscoveryCelebration({
         bottom of the dialog's scrollport (44px targets), so they are visible the moment the
         reveal settles and with Skip or reduced motion identically: nothing here depends on a beat.
       */}
-      <div
-        data-celebration-destinations="true"
-        className="sticky bottom-0 z-10 -mx-1 mt-3 flex gap-2 rounded-2xl border-t border-violet-600/60 bg-plum-900 p-2"
-      >
-      {inGarden && (
-        <Link
-          href={gardenPlantHref(herb.id)}
-          onClick={onClose}
-          className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-gold-500/70 px-3 text-sm font-bold text-gold-300 transition-colors hover:bg-plum-600"
-        >
-          See {herb.commonName} grow
-        </Link>
-      )}
-      {(
-        <Link
-          href="/scan"
-          onClick={onClose}
-          className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-violet-600 px-3 text-sm font-semibold text-violet-200 transition-colors hover:bg-plum-600"
-        >
+      <div data-celebration-destinations="true" className="ff-actionbar ff-celebrate-bar mt-3">
+        {inGarden && (
+          <Link href={gardenPlantHref(herb.id)} onClick={onClose} className="ff-btn ff-btn--reward ff-btn--block">
+            See {herb.commonName} grow
+          </Link>
+        )}
+        <Link href="/scan" onClick={onClose} className={`ff-btn ff-btn--block ${inGarden ? 'ff-btn--secondary' : 'ff-btn--primary'}`}>
           Scan another
         </Link>
-      )}
       </div>
 
       {/* Last on purpose: the controls above never wait for it. It mounts once the reveal has
