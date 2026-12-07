@@ -2,7 +2,7 @@
 
 import { useAuth } from '@/state/AuthProvider';
 import { ANONYMOUS_SCOPE } from '@/lib/unlocked-field-cards';
-import { HINT_COPY, dismissHint, useHintDismissed, type HintId } from '@/lib/first-use-hints';
+import { HINT_COPY, dismissHint, useHintDismissed, type HintId } from '@/lib/first-run-hints';
 
 /**
  * A one-time line at the first use of a page, replacing a scene of the old mandatory tour.

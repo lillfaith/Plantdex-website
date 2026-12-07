@@ -199,7 +199,7 @@ describe('how the tour is reached', () => {
   it('follows the intro: its last scene offers it, and closes the intro before starting it', () => {
     expect(scenes).toContain('Show me around');
     expect(scenes).toContain('onClick={onTour}');
-    expect(intro).toMatch(/onTour=\{\(\) => \{\s*dismiss\(\);\s*startWalkthrough\(\);/);
+    expect(intro).toMatch(/onTour=\{\(\) => \{\s*dismiss\('skip'\);\s*startWalkthrough\(\);/);
     // The intro stops offering it once it has been finished or skipped.
     expect(scenes).toContain('tourDone ?');
     expect(intro).toContain('useWalkthroughDone(scope)');

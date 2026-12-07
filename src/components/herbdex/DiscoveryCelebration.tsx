@@ -21,6 +21,9 @@ import { consumeJustUnlocked } from '@/lib/unlocked-field-cards';
 import { levelUpId } from '@/lib/earned-moments';
 import { markAnnounced } from '@/lib/earned-moments-store';
 import { WhatsNextPanel } from '../ui/WhatsNextPanel';
+import { useHerbdex } from '@/state/HerbdexProvider';
+import { PRINTED_DECK_SIZE } from '@/lib/deck';
+import { REVEAL_BEATS, gardenPlantHref, type RevealPhase } from '@/lib/card-reveal-beats';
 
 /**
  * The discovery celebration: reveal, reward, progress.
@@ -46,35 +49,6 @@ export interface CelebrationNext {
 }
 
 /**
- * How long the card is held FACE DOWN before it turns.
- *
- * ─────────────────────────────────────────────────────────────────────────────
- * THE BEAT WAS ALREADY HERE AND WAS TOO SHORT TO SEE.
- *
- * `revealed` has always started false, so the mystery back has always been the first thing
- * painted — but it flipped 60ms later, which is about four frames. The structure said "you
- * found something, then here it is"; the timing delivered both at once, and the card appeared
- * to arrive face up.
- *
- * 520ms is the pause. Long enough to register a face-down card and understand that something
- * is about to be turned over, short enough that it reads as suspense rather than as the app
- * being slow. It sits in front of the 900ms turn, so the whole reveal lands inside the ~1.5s
- * this moment has to spend.
- *
- * REDUCED MOTION GETS THE OLD FOUR FRAMES, AND THAT IS NOT A DETAIL. This hold is a
- * setTimeout, not a CSS transition — the global `prefers-reduced-motion` rule in globals.css
- * collapses the flip's DURATION and cannot touch a JS timer. Left alone, somebody who asked
- * for less motion would get MORE waiting than everybody else: half a second staring at a
- * static card back, followed by an instant snap with no turn to explain it. Suspense is
- * built out of motion, so where there is no motion there is nothing to build it from.
- *
- * Read at fire time rather than from a hook: it is one boolean consulted once per
- * celebration, and `CountUp` already reads the same query the same way.
- * ─────────────────────────────────────────────────────────────────────────────
- */
-const FACE_DOWN_HOLD_MS = 520;
-
-/**
  * THE SPRITE REVEAL, BEFORE THE CARD TURNS.
  *
  * The card in the grid is a grey silhouette; here the mystery is paid off. The face-down card
@@ -84,25 +58,9 @@ const FACE_DOWN_HOLD_MS = 520;
  * motion jump straight past it to the card, exactly as the old sequence began.
  */
 type Intro = 'card' | 'grey' | 'lit' | 'out' | 'done';
-// Unhurried, and every step has room to be seen: the card holds face down, steps aside, the
-// grey sprite is shown for a beat, lights up, circled by the star, then trades places with
-// the card, which rests face down before it turns.
-const INTRO_GREY_AT = 350;
-const INTRO_LIT_AT = 650;
-const INTRO_OUT_AT = 1950;
-const INTRO_DONE_AT = 2350;
-const AFTER_INTRO_FLIP_MS = 250;
 
 function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-function revealDelay(hasIntro: boolean): number {
-  // The original next-frame delay, which is only there so the browser paints the back
-  // before the transition starts. With the sprite reveal first, the card returns face down at
-  // INTRO_DONE_AT and turns a moment later.
-  if (hasIntro) return INTRO_DONE_AT + AFTER_INTRO_FLIP_MS;
-  return prefersReducedMotion() ? 60 : FACE_DOWN_HOLD_MS;
 }
 
 /** One half of the shooting star's orbit: `back` sits behind the sprite, `front` in front. */
@@ -145,10 +103,18 @@ export function DiscoveryCelebration({
    */
   next?: CelebrationNext;
 }) {
-  const [revealed, setRevealed] = useState(false);
-  // The sprite reveal plays only when there is a sprite to show and motion is welcome.
-  const hasIntro = hasSprite(herb.id) && !prefersReducedMotion();
-  const [intro, setIntro] = useState<Intro>(hasIntro ? 'card' : 'done');
+  /*
+   * THE REVEAL IS `card-reveal-beats.ts`'s FOUR BEATS (0-180 focus, 180-550 turn, 550-900 pop,
+   * 900-1200 settle). Reduced motion lands DIRECTLY on the end state at mount, which is the
+   * identical result a Skip produces: same card face up, same patch, same figures, same actions.
+   * This component only mounts after an authoritative award, so nothing here can play for a
+   * refusal, a held card or a library lookup. The old grey-sprite intro is retired (`hasIntro`
+   * is constant false) because it alone took 2.3s and no beat of the new rhythm has room for it.
+   */
+  const direct = prefersReducedMotion();
+  const [intro, setIntro] = useState<Intro>('done');
+  const [phase, setPhase] = useState<RevealPhase>(direct ? 'done' : 'focus');
+  const [revealed, setRevealed] = useState(direct);
 
   /**
    * SKIP: LAND THE WHOLE SEQUENCE NOW.
@@ -162,11 +128,11 @@ export function DiscoveryCelebration({
    *
    * IT IS NOT HIDDEN UNDER REDUCED MOTION, which is worth stating because it looks like it
    * should be. That preference collapses CSS durations; the bar phases here are setTimeout
-   * and are untouched by it — `FACE_DOWN_HOLD_MS` above records the same asymmetry. So a
+   * and are untouched by it — the old face-down hold recorded the same asymmetry. So a
    * reduced-motion player still waits out the 700ms and 1500ms beats, and is arguably the
    * player who most wants a way past them.
    */
-  const [skipped, setSkipped] = useState(false);
+  const [skipped, setSkipped] = useState(direct);
 
   const xpBefore = xpAfter - result.xpAwarded;
   const before = progressFromXp(xpBefore);
@@ -260,7 +226,9 @@ export function DiscoveryCelebration({
 
   // On a level-up the bar would otherwise animate *backwards* (say 92% -> 8%). Fill the
   // old level to 100% first, then swap to the new level and fill from empty.
-  const [barPhase, setBarPhase] = useState<'start' | 'filling' | 'newLevel'>('start');
+  const [barPhase, setBarPhase] = useState<'start' | 'filling' | 'newLevel'>(
+    direct ? (leveledUp ? 'newLevel' : 'filling') : 'start',
+  );
 
   useEffect(() => {
     // Skipping has already written every end state, so re-arming the timers would animate
@@ -280,31 +248,25 @@ export function DiscoveryCelebration({
        Deliberately NOT fired on skip: somebody who asked to cut the sequence short has not
        asked to be buzzed twice in the same instant as it collapses.
     */
-    const flipAt = revealDelay(hasIntro);
-    if (hasIntro) {
-      timers.push(setTimeout(() => setIntro('grey'), INTRO_GREY_AT));
-      timers.push(setTimeout(() => setIntro('lit'), INTRO_LIT_AT));
-      timers.push(setTimeout(() => setIntro('out'), INTRO_OUT_AT));
-      timers.push(setTimeout(() => setIntro('done'), INTRO_DONE_AT));
-    }
+    // One haptic per reveal, on the turn: the success pulse when the level changed, a tap otherwise.
     timers.push(
       setTimeout(() => {
+        setPhase('turn');
         setRevealed(true);
-        haptic('tap');
-      }, flipAt),
+        if (leveledUp) haptic('success');
+        else haptic('tap');
+      }, REVEAL_BEATS.turn.from),
     );
-    // The XP beats keep their old spacing from the turn.
-    timers.push(setTimeout(() => setBarPhase('filling'), flipAt + 180));
-    if (leveledUp) {
-      timers.push(
-        setTimeout(() => {
-          setBarPhase('newLevel');
-          haptic('success');
-        }, flipAt + 980),
-      );
-    }
+    timers.push(setTimeout(() => setPhase('pop'), REVEAL_BEATS.pop.from));
+    timers.push(
+      setTimeout(() => {
+        setPhase('settle');
+        setBarPhase(leveledUp ? 'newLevel' : 'filling');
+      }, REVEAL_BEATS.settle.from),
+    );
+    timers.push(setTimeout(() => setPhase('done'), REVEAL_BEATS.settle.to));
     return () => timers.forEach(clearTimeout);
-  }, [leveledUp, skipped, hasIntro]);
+  }, [leveledUp, skipped]);
 
   /*
    * The final beat, named once. `barPhase` settles on 'newLevel' only when the level
@@ -317,9 +279,15 @@ export function DiscoveryCelebration({
   function skipToEnd() {
     setSkipped(true);
     setIntro('done');
+    setPhase('done');
     setRevealed(true);
     setBarPhase(finalBarPhase);
   }
+
+  // XP figures start counting only once the settle beat is reached (or at once on skip/reduced).
+  const atSettle = phase === 'settle' || phase === 'done';
+  const { discoveredCount } = useHerbdex();
+  const inGarden = tracksMastery(herb.id);
 
   const shownLevel = leveledUp && barPhase !== 'newLevel' ? before : after;
 
@@ -487,6 +455,31 @@ export function DiscoveryCelebration({
         </div>
       </div>
 
+      {/*
+        THE MINIATURE GARDEN PATCH. The plant's own sprite (its resting 'sprout' stage, which is
+        what a discovery plants) pops toward a patch of soil at 550-900ms and the Garden counter
+        settles with the XP. Decorative: the same facts are in the one status line below. A
+        Field Card has no Garden tile, so it gets no patch.
+      */}
+      {inGarden && hasSprite(herb.id) && (
+        <div className="mt-3" aria-hidden="true">
+          <div
+            className={`find-patch ${phase === 'pop' || phase === 'settle' ? 'find-glint' : ''}`}
+            data-phase={phase}
+          >
+            <span className="find-patch-soil" />
+            {(phase === 'pop' || phase === 'settle' || phase === 'done') && (
+              <span className="find-patch-sprite">
+                <PlantSprite herbId={herb.id} stage="sprout" alt="" fit frozen={phase === 'done'} />
+              </span>
+            )}
+          </div>
+          <p className="mt-1 text-xs font-semibold text-violet-200 tabular-nums">
+            {atSettle ? discoveredCount : Math.max(0, discoveredCount - 1)} of {PRINTED_DECK_SIZE} planted
+          </p>
+        </div>
+      )}
+
       {/* One polite announcement covering the whole outcome, rather than three. */}
       <p className="sr-only" role="status">
         {herb.commonName} discovered. {result.xpAwarded} XP earned. Level {after.level},{' '}
@@ -508,7 +501,12 @@ export function DiscoveryCelebration({
       </p>
 
       <p aria-hidden="true" className="mt-4 text-2xl font-bold text-gold-400 tabular-nums">
-        <CountUp from={0} to={result.xpAwarded} prefix="+" durationMs={skipped ? 0 : 700} /> XP
+        {atSettle ? (
+          <CountUp from={0} to={result.xpAwarded} prefix="+" durationMs={skipped ? 0 : 300} />
+        ) : (
+          <span className="invisible">+{result.xpAwarded}</span>
+        )}{' '}
+        XP
       </p>
 
       {/* Updated progress */}
@@ -518,7 +516,11 @@ export function DiscoveryCelebration({
             Level {shownLevel.level} — {shownLevel.levelName}
           </p>
           <p aria-hidden="true" className="text-xs font-semibold text-violet-200 tabular-nums">
-            <CountUp from={xpBefore} to={xpAfter} durationMs={skipped ? 0 : 900} />
+            {atSettle ? (
+              <CountUp from={xpBefore} to={xpAfter} durationMs={skipped ? 0 : 300} />
+            ) : (
+              xpBefore.toLocaleString()
+            )}
             {after.nextLevelXp !== null && (
               <span className="text-violet-400"> / {after.nextLevelXp.toLocaleString()}</span>
             )}{' '}
@@ -557,6 +559,18 @@ export function DiscoveryCelebration({
             );
           })}
         </ul>
+      )}
+
+      {/* THE QUEST THIS FIND ADVANCED, BEFORE AND AFTER, FROM THE SAME AWARD. `first-find` is in
+          `newAchievementIds` exactly once per account, so this row cannot reappear on a repeat. */}
+      {firstDiscovery && (
+        <p className="mt-3 rounded-xl border border-violet-600 px-3 py-2 text-left text-xs text-violet-100">
+          <strong className="text-gold-300">Your first quest:</strong> Make your first find{' '}
+          <span className="tabular-nums">
+            {atSettle ? '1 of 1' : '0 of 1'}
+          </span>{' '}
+          {atSettle ? '(done)' : ''}
+        </p>
       )}
 
       {/*
@@ -634,6 +648,13 @@ export function DiscoveryCelebration({
             <p className="text-xs text-violet-200">
               Wear it on your profile. It changes no card&rsquo;s rarity.
             </p>
+            {/* A link, never an automatic equip: choosing a frame is the player's own act. */}
+            <Link
+              href="/profile"
+              className="tap-44 inline-flex items-center text-xs font-bold text-gold-300 underline underline-offset-2 hover:text-gold-200"
+            >
+              Wear {firstFrame.name}
+            </Link>
           </span>
         </div>
       )}
@@ -715,6 +736,30 @@ export function DiscoveryCelebration({
             Keep looking around
           </button>
         </>
+      )}
+
+      {/*
+        DESTINATION. Both are plain links, available the instant the dialog opens (never gated on a
+        beat): "See <Plant> grow" opens that exact tile in the Garden, and "Scan another" is always
+        there. Where the caller's own dismiss already says "scan", it is not repeated.
+      */}
+      {inGarden && (
+        <Link
+          href={gardenPlantHref(herb.id)}
+          onClick={onClose}
+          className="mt-3 flex min-h-11 w-full items-center justify-center rounded-full border border-gold-500/70 px-5 text-sm font-bold text-gold-300 transition-colors hover:bg-plum-600"
+        >
+          See {herb.commonName} grow
+        </Link>
+      )}
+      {!(next && /scan/i.test(next.dismissLabel)) && (
+        <Link
+          href="/scan"
+          onClick={onClose}
+          className="mt-2 flex min-h-11 w-full items-center justify-center rounded-full border border-violet-600 px-5 text-sm font-semibold text-violet-200 transition-colors hover:bg-plum-600"
+        >
+          Scan another
+        </Link>
       )}
 
       {/* Last on purpose: the controls above never wait for it. It mounts once the reveal has

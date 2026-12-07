@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 import Link from 'next/link';
 import { PRINTED_DECK_SIZE, getPrintedCard, printedCardsInDeckOrder } from '@/lib/deck';
@@ -15,7 +15,7 @@ import { Art } from '@/components/challenges/ChallengeArt';
 import { GrowthPlaceholder } from '../GrowthLoader';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { FirstUseHint } from '../ui/FirstUseHint';
-import { plantIdFromHash } from '@/lib/find-reveal';
+import { plantIdFromHash } from '@/lib/card-reveal-beats';
 
 /**
  * My Garden — every species the player has discovered, growing as they engage with it.
@@ -59,15 +59,14 @@ export function GardenView() {
    * the player actually has — an id that is not planted (or not a card) is ignored, so the link
    * cannot reveal or imply a plant that is not theirs. It reads no store beyond what is already here.
    */
-  const [spotlight, setSpotlight] = useState<string | null>(null);
   const plantedKey = garden.map((entry) => entry.herbId).join(',');
   useEffect(() => {
     if (!ready) return;
     const id = plantIdFromHash(window.location.hash);
     if (!id || !plantedKey.split(',').includes(id)) return;
-    setSpotlight(id);
     const tile = document.getElementById(`plant-${id}`);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tile?.classList.add('garden-spotlight');
     tile?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     tile?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
   }, [ready, plantedKey]);
@@ -139,11 +138,7 @@ export function GardenView() {
               const flowering = stage === 'flowering';
               const advanced = justAdvanced.includes(herbId);
               return (
-                <li
-                  key={herbId}
-                  id={`plant-${herbId}`}
-                  className={spotlight === herbId ? 'garden-spotlight' : undefined}
-                >
+                <li key={herbId} id={`plant-${herbId}`}>
                   {/*
                     THE TILE LANDS ON THE TRACK, NOT THE TOP OF THE PAGE.
 

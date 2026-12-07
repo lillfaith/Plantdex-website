@@ -14,7 +14,7 @@ import {
   dismissHint,
   hintDismissed,
   resetHintMemory,
-} from './first-use-hints';
+} from './first-run-hints';
 
 function stubStorage(initial: Record<string, string> = {}) {
   const data = new Map(Object.entries(initial));
