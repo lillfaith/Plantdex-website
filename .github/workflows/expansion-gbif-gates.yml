@@ -1,0 +1,33 @@
+name: Expansion GBIF gates
+
+# Read-only. Gate T (GBIF backbone: EXACT, SPECIES, ACCEPTED) and the Georgia occurrence rule
+# (>=5 specimens or >=100 observations) for expansion cards #57-141. One public keyless API,
+# no secret, no database write, no deploy. Output is a CSV artifact a human reads.
+# Dispatch is the owner's call; this file alone starts nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Survey at most N cards (blank = all 85)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-test (canned responses)
+        run: python3 scripts/expansion/gbif_gates.py --self-test
+      - name: Survey
+        env:
+          LIMIT: ${{ inputs.limit }}
+        run: python3 scripts/expansion/gbif_gates.py --out build/expansion-gbif-gates.csv ${LIMIT:+--limit "$LIMIT"}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expansion-gbif-gates
+          path: build/expansion-gbif-gates.csv
+          retention-days: 90
