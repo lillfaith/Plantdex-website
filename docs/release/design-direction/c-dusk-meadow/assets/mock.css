@@ -1,0 +1,26 @@
+
+@import url(assets/fonts.css);
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#170d2b}
+body{font-family:'Outfit',sans-serif;color:#f6ebfd;-webkit-font-smoothing:antialiased}
+.scr{position:relative;overflow:hidden;background:#170d2b}
+.ly{position:absolute;left:0;width:100%;height:auto;image-rendering:pixelated;display:block}
+.ab{position:absolute}
+.mock{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:10px;letter-spacing:.04em;color:#ddd0ef;opacity:.75;z-index:50;font-weight:500}
+.eb{font-family:'Fraunces',serif;font-style:italic;font-weight:600;color:#dd9ef6}
+.h1{font-weight:800;line-height:1.04;color:#f6ebfd}
+.p{font-weight:500;color:#ecd4fb;line-height:1.4}
+.gold{color:#ffd54a}
+.nt{clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
+.go{display:flex;align-items:center;justify-content:center;background:#f2c75c;color:#2a1450;font-weight:800;box-shadow:inset 0 -5px 0 #b8892a,inset 0 3px 0 #ffe5a0;letter-spacing:.01em}
+.ln{color:#ddd0ef;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.fr{background:#f2c75c;padding:3px}.fr>.fi{background:#170d2b;padding:3px}.fr img{display:block;width:100%}
+.pix{image-rendering:pixelated}
+.nav{position:absolute;left:0;right:0;display:flex;justify-content:space-around;align-items:flex-end;z-index:30}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;color:#ddd0ef}
+.nav div.on{color:#ffd54a}.nav img{image-rendering:pixelated;display:block}
+.pip{display:inline-block;width:9px;height:9px;background:#3b2f5c;margin-right:3px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.pip.f{background:#dd9ef6}.pip.g{background:#ffd54a}
+.pip.amb{background:#f280b4}.pip.no{background:#dd9ef6}
+.sil{filter:brightness(0);opacity:.55}
+.und{filter:brightness(.16) saturate(0) contrast(1.4)}
