@@ -71,7 +71,9 @@ describe('the retro layer is scenery and objects, never a redrawn plant', () => 
   });
   it('the character panel keeps the stored wording and the disclaimer', () => {
     const hero = read('src/components/game/SpeciesHero.tsx');
-    expect(hero).toContain('herb.back.healingTraits.slice(0, 3)');
+    // D2.3.1: the WHOLE printed list, full names, straight after identity (approved 60a).
+    expect(hero).toContain('traits.map((trait)');
+    expect(hero).toContain('traitLabel(trait)');
     expect(hero).toContain('Traditional use, not proven treatment.');
     expect(hero).toContain('<CardFlip herb={herb} size="hero" />');
   });

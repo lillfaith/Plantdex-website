@@ -4824,3 +4824,10 @@ li[data-reached] > .pd-dia::before { display: none; }
 .pd-rest .herbal-hero { max-width: 15rem; margin: 0 auto 12px; box-shadow: none; border-radius: 6px; overflow: hidden; }
 .pd-rest .pd-btn { background: var(--d2-gold-500); color: var(--d2-ink); box-shadow: inset 0 -4px 0 var(--d2-gold-700), inset 0 2px 0 var(--d2-gold-100); border-radius: 0; border: 0; min-height: 44px; padding: 0 16px; font-weight: 700; text-shadow: none; }
 .pd-ident, .pd-rest { display: flow-root; }
+.pd-companion { width: 72px; max-width: 72px; overflow: hidden; }
+@media (max-width: 340px) { .pd-companion { width: 48px; max-width: 48px; } .pd-h1 { font-size: 30px; } }
+
+/* ---- Nav: approved pixel glyphs ---- */
+.pdx-nav-ico { display: block; width: 27px; height: 27px; image-rendering: pixelated; flex: none; }
+.d2-tab.scan .key .pdx-nav-ico { width: 36px; height: 36px; }
+@media (min-width: 640px) { .d2-tab .pdx-nav-ico { width: 18px; height: 18px; } .d2-tab.scan .key .pdx-nav-ico { width: 18px; height: 18px; } }

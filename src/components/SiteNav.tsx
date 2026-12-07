@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
-import { PlantdexIcon, type IconName } from './icons/PlantdexIcon';
+import { assetPath } from '@/lib/asset-path';
 
 /**
  * Primary navigation: FIVE tabs (D2.3, owner-approved 2026-12-07): Home, Collection, Scan, Garden, Explore.
@@ -25,9 +25,9 @@ import { PlantdexIcon, type IconName } from './icons/PlantdexIcon';
  * Above `sm` it stops being a bar and floats as a pill at the top.
  */
 
-const LINKS: { href: string; label: string; icon: IconName; also?: string[]; scan?: boolean }[] = [
+const LINKS: { href: string; label: string; icon: string; also?: string[]; scan?: boolean }[] = [
   { href: '/', label: 'Home', icon: 'home' },
-  { href: '/herbdex', label: 'Collection', icon: 'herbdex' },
+  { href: '/herbdex', label: 'Collection', icon: 'cards' },
   { href: '/scan', label: 'Scan', icon: 'scan', scan: true },
   { href: '/garden', label: 'Garden', icon: 'garden', also: ['/seasons', '/seed-shelf'] },
   { href: '/learn', label: 'Explore', icon: 'compass', also: ['/quests', '/journal'] },
@@ -36,6 +36,12 @@ const LINKS: { href: string; label: string; icon: IconName; also?: string[]; sca
 function isActive(pathname: string, link: { href: string; also?: string[] }): boolean {
   const hit = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
   return hit(link.href) || (link.also ?? []).some(hit);
+}
+
+/** The approved 9x9 pixel glyphs (D2.3, `public/ui/nav`), drawn at an exact 3x so every pixel stays square. Decorative: the label beside it names the tab. */
+function NavGlyph({ name }: { name: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={assetPath(`/ui/nav/${name}.png`)} alt="" width={27} height={27} className="pdx-nav-ico" />;
 }
 
 export function SiteNav() {
@@ -79,10 +85,10 @@ export function SiteNav() {
             >
               {link.scan ? (
                 <span className="key" aria-hidden="true">
-                  <PlantdexIcon name={link.icon} />
+                  <NavGlyph name={link.icon} />
                 </span>
               ) : (
-                <PlantdexIcon name={link.icon} className="pdx-ico" />
+                <NavGlyph name={link.icon} />
               )}
               <span>{link.label}</span>
             </Link>
