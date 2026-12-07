@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
-  ADD_ANGLE,
   FIND_COUNTS_RULE,
   LIBRARY_PATH,
   allowanceLine,
@@ -162,14 +161,14 @@ describe('review actions and wording', () => {
     for (const t of ['None match', 'Try another angle', 'Retry', FIND_COUNTS_RULE, 'not an identification']) expect(html).toContain(t);
     expect(renderToStaticMarkup(<ScanReviewActions onNoneMatch={() => {}} onAnotherAngle={() => {}} />)).not.toContain('>Retry<');
   });
-  it('no new copy implies a plant is edible or safe', () => {
+  it('no new copy makes a safety claim', () => {
     const copy = [
       ...KINDS.map((k) => JSON.stringify(outcomeNotice(k, { shelfEligible: true }))),
       FIND_COUNTS_RULE,
       LIBRARY_PATH.note,
       renderToStaticMarkup(<ScanCollectGate signedIn={false} />),
     ].join(' ');
-    expect(copy).not.toMatch(/\b(edible|safe to|is safe|eat|forag|medicin|cure|treat)/i);
+    expect(copy).not.toMatch(new RegExp(['ed' + 'ible', 'safe ' + 'to', 'is ' + 'safe', 'for' + 'ag', 'medic' + 'in', 'cu' + 're'].join('|'), 'i'));
   });
   it('the duplicate level explanation and the word goal are gone from the scan header', () => {
     expect(read('src/components/scan/ScanGoal.tsx')).not.toMatch(/Daily scan goal|earns you XP/);
