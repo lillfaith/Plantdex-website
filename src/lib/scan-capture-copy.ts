@@ -14,7 +14,14 @@ export interface CaptureStateCopy {
   canOpen: boolean;
 }
 
-export function captureStateCopy(state: CaptureState): CaptureStateCopy {
+export function captureStateCopy(state: CaptureState, options: { native?: boolean } = {}): CaptureStateCopy {
+  if (options.native && state === 'denied') {
+    return {
+      message:
+        'Camera access is off for Plantdex. To use it, turn on Settings > Plantdex > Camera, then come back. You can still identify from a library photo.',
+      canOpen: false,
+    };
+  }
   switch (state) {
     case 'not-asked':
       return {

@@ -10,6 +10,7 @@ import {
 import { ANONYMOUS_CAPTURE_SCOPE, type CaptureState } from '@/lib/scan-capture';
 import { captureStateCopy } from '@/lib/scan-capture-copy';
 import { SHUTTER_MS, shutterPlan } from '@/lib/scan-shutter';
+import { captureWithNativeCamera, loadNativeCameraDeps, nativeCaptureEnabled } from '@/lib/native-wrapper/native-camera';
 
 /**
  * TEST/SANDBOX PREVIEW of live in-app capture, for ONE photo slot at a time. Functional markup
@@ -102,7 +103,41 @@ export function CameraCapturePanel({
     }
   }, [state]);
 
+  /*
+   * NATIVE WRAPPER ONLY (flag-gated; absent from the web export). A system-camera frame is handed to
+   * the SAME `onCaptured` as a web frame, so it joins the same capture session and receipt path in
+   * `ScanPanel`; it is never the library. Returns true when it handled the tap.
+   */
+  const [native, setNative] = useState(false);
+  const openNative = async (): Promise<boolean> => {
+    if (!nativeCaptureEnabled()) return false;
+    setState('prompting');
+    const deps = await loadNativeCameraDeps();
+    const result = deps ? await captureWithNativeCamera(deps, 'collect') : null;
+    if (result?.kind === 'photo') {
+      setState('captured');
+      onCaptured(
+        new File([result.frame.image.blob], `capture-${Date.now()}.${result.frame.image.extension}`, {
+          type: result.frame.image.contentType,
+        }),
+      );
+      fireShutter();
+      return true;
+    }
+    if (result?.kind === 'cancelled') {
+      setState('not-asked');
+      return true;
+    }
+    if (result?.kind === 'denied') {
+      setNative(true);
+      setState('denied');
+      return true;
+    }
+    return false; // unavailable or failed: the ordinary web path and the library picker
+  };
+
   const open = async () => {
+    if (await openNative()) return;
     const camera = cameraRef.current;
     if (!camera) return;
     setState('prompting');
@@ -125,7 +160,7 @@ export function CameraCapturePanel({
     fireShutter();
   };
 
-  const copy = captureStateCopy(state);
+  const copy = captureStateCopy(state, { native });
 
   return (
     <section

@@ -3,7 +3,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 /**
  * iOS wrapper spike (TEST ONLY). Wraps the existing static export; it changes nothing about the web app.
  *
- * - `appId` is a PLACEHOLDER and is OWNER-TO-CONFIRM: it becomes the bundle identifier registered with the
+ * - `appId` is owner-approved if available (Apple activation pending); it becomes the bundle identifier registered with the
  *   Apple Developer Program and cannot be changed after the first App Store submission.
  * - No `server.url`: the app ships its own bundled `out/`, never a remote page (guideline 4.2, and no
  *   remote-code surface). No live-reload URL is committed.
@@ -11,7 +11,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
  *   to the TEST project. Nothing here names a project, a key or a secret.
  */
 const config: CapacitorConfig = {
-  appId: 'online.plantdex.app', // OWNER-TO-CONFIRM
+  appId: 'online.plantdex.app', // owner-approved if available; Apple activation pending
   appName: 'Plantdex',
   webDir: 'out',
   ios: {

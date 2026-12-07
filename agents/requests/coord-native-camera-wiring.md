@@ -17,3 +17,6 @@ Flag off by default; revert the panel edit. A native frame carries the same decl
 
 ## Does this need the owner? (coordinator fills in)
 UI wording for the denied state: yes (owner supervises capture UI).
+
+## Decision
+approved 2026-12-07 in session (owner). Implemented on `agent/scan/native-camera-wiring` by the scan lane: panel wiring, denied-state wording ("Settings > Plantdex > Camera"), library photos stay identify-only (tests in `native-claim-boundary.test.ts`). Owner also approved light-impact haptics (`@capacitor/haptics` 8.0.2, published 2026-03-27) and bundle id `online.plantdex.app` (owner-approved if available; Apple activation pending).
