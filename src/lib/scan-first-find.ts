@@ -195,3 +195,35 @@ export function configuredProviderName(env: string | undefined): string | null {
   if (env === 'plantnet') return 'Pl@ntNet';
   return null;
 }
+
+/**
+ * Which outcome a confirm attempt ended in, from the SAME inputs `decideConfirm` read. Refusal
+ * wins (`resolveOutcome`): a blocked decision is never reported as a success, and a claim that
+ * is not ok is never reported as an award. `null` means a fresh authoritative award, which the
+ * celebration and `ScanOutcome` already tell.
+ */
+export function confirmOutcomeKind(input: {
+  allow: boolean;
+  channel: 'collect' | 'lookup' | 'unspecified';
+  signedIn: boolean;
+  wasHeld: boolean;
+  lowScore: boolean;
+  claim: ClaimResult | null;
+}): ScanOutcomeKind | null {
+  let refusal: ScanOutcomeKind | null = null;
+  if (!input.allow) {
+    if (input.channel !== 'collect') refusal = 'library';
+    else if (!input.signedIn) refusal = 'signed-out';
+    else if (input.lowScore) refusal = 'weak';
+    else refusal = outcomeFromClaim(input.claim);
+    if (refusal === 'confirmed-new' || refusal === 'repeat') refusal = 'refused';
+  }
+  return resolveOutcome({ refusal, success: input.allow && input.wasHeld ? 'repeat' : null });
+}
+
+/** Module-level so a remount (back, refresh of the route, resume) keeps the memory of a confirm. */
+export const confirmFlight = createSingleFlight();
+
+export function confirmKey(userId: string | null, scanId: string | null | undefined, herbId: string): string {
+  return `${userId ?? 'anon'}:${scanId ?? 'noscan'}:${herbId}`;
+}

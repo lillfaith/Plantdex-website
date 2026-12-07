@@ -89,3 +89,43 @@ describe('ScanPanel mounts the First Find components', () => {
     expect(panelSrc).toMatch(/decideConfirm\(/);
   });
 });
+
+import { confirmFlight, confirmKey, confirmOutcomeKind } from '@/lib/scan-first-find';
+
+describe('outcome notices and single flight in ScanPanel', () => {
+  it('mounts ScanOutcomeNotice for pending, ambiguous, repeat and refusal kinds', () => {
+    expect(panelSrc).toContain('<ScanOutcomeNotice kind="pending" />');
+    expect(panelSrc).toContain('<ScanOutcomeNotice kind="ambiguous" />');
+    expect(panelSrc).toContain('<ScanOutcomeNotice kind="repeat" />');
+    expect(panelSrc).toMatch(/confirmKind && <ScanOutcomeNotice kind=\{confirmKind\}/);
+  });
+  it('uses the single-flight key and releases it only as succeeded or not', () => {
+    expect(panelSrc).toContain('confirmFlight.begin(flightKey)');
+    expect(panelSrc).toContain('confirmFlight.end(flightKey, succeeded)');
+    expect(panelSrc).not.toContain('confirmingRef');
+  });
+  it('maps every decision to the right outcome, refusal winning', () => {
+    const b = { allow: false, channel: 'collect', signedIn: true, wasHeld: false, lowScore: false, claim: null } as const;
+    expect(confirmOutcomeKind({ ...b, channel: 'lookup' })).toBe('library');
+    expect(confirmOutcomeKind({ ...b, signedIn: false })).toBe('signed-out');
+    expect(confirmOutcomeKind({ ...b, lowScore: true })).toBe('weak');
+    expect(confirmOutcomeKind({ ...b })).toBe('refused');
+    expect(confirmOutcomeKind({ ...b, claim: { ok: false, code: 'network' } as never })).toBe('offline');
+    expect(confirmOutcomeKind({ ...b, claim: { ok: false, code: 'receipt_ineligible' } as never })).toBe('weak');
+    // a refusal is never reported as success, even if the claim row says ok
+    expect(confirmOutcomeKind({ ...b, wasHeld: true, claim: { ok: true, status: 'claimed' } as never })).toBe('refused');
+    expect(confirmOutcomeKind({ ...b, allow: true, wasHeld: true })).toBe('repeat');
+    expect(confirmOutcomeKind({ ...b, allow: true })).toBeNull();
+  });
+  it('a second tap, a remount or a resume cannot double-confirm; a failed attempt may retry', () => {
+    const k = confirmKey('u1', 's1', 'taraxacum-officinale');
+    expect(confirmFlight.begin(k)).toBe(true);
+    expect(confirmFlight.begin(k)).toBe(false); // second tap while running
+    confirmFlight.end(k, false);
+    expect(confirmFlight.begin(k)).toBe(true); // retry after a refusal
+    confirmFlight.end(k, true);
+    expect(confirmFlight.begin(k)).toBe(false); // after success, even across a remount
+    expect(confirmFlight.begin(confirmKey('u2', 's1', 'taraxacum-officinale'))).toBe(true); // other account
+    confirmFlight.end(confirmKey('u2', 's1', 'taraxacum-officinale'), false);
+  });
+});

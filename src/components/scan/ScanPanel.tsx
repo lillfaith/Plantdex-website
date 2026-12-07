@@ -32,8 +32,9 @@ import { IdentifyTraitsPanel } from './IdentifyTraitsPanel';
 import { ScanCaution } from './ScanCaution';
 import { ScanOutcome } from './ScanOutcome';
 import { ScanCollectGate } from './ScanCollectGate';
-import { ScanReviewActions } from './ScanReviewActions';
-import { withReturnTo } from '@/lib/scan-first-find';
+import { ScanOutcomeNotice, ScanReviewActions } from './ScanReviewActions';
+import { confirmFlight, confirmKey, confirmOutcomeKind, withReturnTo, type ScanOutcomeKind } from '@/lib/scan-first-find';
+import { meetsReceiptFloor } from '@/lib/observation-capture-receipt';
 import { SaveToSeedShelf } from '../seedshelf/SaveToSeedShelf';
 import { ProviderConsent, useProviderConsent } from './ProviderConsent';
 import {
@@ -114,7 +115,8 @@ export function ScanPanel() {
   const [receiptNote, setReceiptNote] = useState<string | null>(null);
   /* Why a confirm was refused (safe failure state), or null. Nothing is unlocked when set. */
   const [confirmBlock, setConfirmBlock] = useState<string | null>(null);
-  const confirmingRef = useRef(false);
+  /* Why the last confirm ended as it did (receipt decision, refusal wins), for the outcome notice. */
+  const [confirmKind, setConfirmKind] = useState<ScanOutcomeKind | null>(null);
   /*
    * THE CAPTURE SESSION lives in `scan-session-holder` (module level, memory only, one per account),
    * not in this component: a ref here was forgotten on every navigation and every remount, and each
@@ -348,6 +350,7 @@ export function ScanPanel() {
       setSentChannel(channel);
       setReceiptNote(null);
       setConfirmBlock(null);
+      setConfirmKind(null);
       // The session is READ here, not taken: it is dropped only once the server has answered about
       // it (below), so a failed or unreachable request can be retried with the same one.
       const session = channel === 'collect' && user ? currentCaptureSession(user.id) : null;
@@ -431,8 +434,11 @@ export function ScanPanel() {
    */
   const confirmCandidate = useCallback(
     async (herb: NonNullable<ReturnType<typeof getCatalogueEntry>>, candidate: ScanCandidate) => {
-      if (confirmingRef.current) return;
-      confirmingRef.current = true;
+      // Single flight per account + scan + card: a second tap, a back/forward or a resumed tab
+      // cannot confirm twice. A card already held is also answered by `wasHeld` below.
+      const flightKey = confirmKey(user?.id ?? null, scanId, herb.id);
+      if (!confirmFlight.begin(flightKey)) return;
+      let succeeded = false;
       try {
       /*
        * THE COLLECT RULE, UNDER THE CAMERA PILOT, coded to the discovery receipt contract
@@ -450,7 +456,18 @@ export function ScanPanel() {
       const claim = shouldClaim(gate) ? await claimDiscovery(receipt!.id) : null;
       const decision = decideConfirm({ ...gate, claim });
       setConfirmBlock(decision.allow ? null : decision.line);
+      setConfirmKind(
+        confirmOutcomeKind({
+          allow: decision.allow,
+          channel: sentChannel,
+          signedIn: Boolean(user),
+          wasHeld,
+          lowScore: floorScore !== undefined && !meetsReceiptFloor(floorScore),
+          claim,
+        }),
+      );
       if (!decision.allow) return;
+      succeeded = true;
       setReceiptNote(decision.line);
       // The player's decision, and the only thing that awards anything. `discover` is the same
       // call the plant page makes, so a repeat awards nothing — idempotency is the reducer's.
@@ -508,7 +525,7 @@ export function ScanPanel() {
         celebrateRef.current?.showModal();
       }
       } finally {
-        confirmingRef.current = false;
+        confirmFlight.end(flightKey, succeeded);
       }
     },
     [addSighting, discover, isDiscovered, result, scanId, sentChannel, user],
@@ -1274,10 +1291,19 @@ export function ScanPanel() {
           />
         )}
 
+        {busy && <ScanOutcomeNotice kind="pending" />}
+        {result && result.candidates.length > 1 && !confirmed && !confirmBlock && (
+          <ScanOutcomeNotice kind="ambiguous" />
+        )}
+        {confirmed && !confirmed.celebrated && !confirmBlock && confirmKind === 'repeat' && (
+          <ScanOutcomeNotice kind="repeat" />
+        )}
+
         {confirmBlock && !confirmed && (
           <section ref={outcomeRef} role="status" data-ui-placeholder="confirm-blocked" className="panel p-5">
             <p className="text-sm leading-relaxed text-violet-100">{confirmBlock}</p>
             <p className="mt-1 text-xs text-violet-300">Nothing was unlocked or changed in your collection.</p>
+            {confirmKind && <ScanOutcomeNotice kind={confirmKind} />}
           </section>
         )}
 
