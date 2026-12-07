@@ -1,0 +1,23 @@
+{
+ "card_safe_zone_art_px": [
+  34,
+  20,
+  96,
+  120
+ ],
+ "css_px": [
+  102,
+  60,
+  288,
+  360
+ ],
+ "stack_order": [
+  "reveal-bg",
+  "reveal-rays",
+  "reveal-halo",
+  "(REAL CARD, DOM)",
+  "reveal-sparkles-*",
+  "reveal-confetti-*"
+ ],
+ "note": "every layer is transparent PNG 130x170 art px; nothing is drawn inside the card zone except the placeholder stub"
+}

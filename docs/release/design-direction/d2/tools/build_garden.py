@@ -1,13 +1,13 @@
 from d2lib import *
 from PIL import Image
-TOPC='#%02x%02x%02x'%Image.open(os.path.join(D2,'assets/e-garden-base.png')).convert('RGB').getpixel((2,0))
-SLOT0=dict(foot=(29,125),bed=(4,106),size=(50,35)); SLOT1=dict(bed=(82,102),size=(50,35))
+TOPC='#%02x%02x%02x'%Image.open(os.path.join(D2,'assets/e-garden-scurve-base.png')).convert('RGB').getpixel((2,0))
+SLOT0=dict(foot=(29,125),bed=(4,106),size=(50,35)); SLOT1=dict(bed=(84,100),size=(46,35))
 CAPT={'empty':None,'sprout':('Dandelion','Found','1','Learn Dandelion','Read its card and answer a short check to grow it.','taraxacum-officinale-sprout'),
       'learned':('Dandelion','Learned','2','Master Dandelion','Open its card to see what mastery needs. Mastered plants flower.','taraxacum-officinale-growing')}
 def garden(w,h,k):
     small=w==320; top=96 if not small else -70; c=CAPT[k]
     b='<div class="d2-abs" style="left:0;right:0;top:0;height:%dpx;background:%s"></div>'%(top+4,TOPC)
-    b+='<img class="d2-px d2-abs" src="%se-garden-base.png" style="left:50%%;margin-left:-195px;top:%dpx;width:390px" alt="">'%(A,top)
+    b+='<img class="d2-px d2-abs" src="%se-garden-scurve-base.png" style="left:50%%;margin-left:-195px;top:%dpx;width:390px" alt="">'%(A,top)
     ox=w//2-195
     fx=SLOT0['foot'][0]*3+ox; fy=SLOT0['foot'][1]*3+top; bx=SLOT0['bed'][0]*3+ox; by=SLOT0['bed'][1]*3+top
     # future hook (not built): one quiet planting mark on the next bed, 5px plus, plum-on-soil
