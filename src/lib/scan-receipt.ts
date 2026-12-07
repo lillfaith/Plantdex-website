@@ -13,6 +13,7 @@
  * Words: a card unlocked this way was "captured in the app". Never verified, never found outdoors.
  */
 import type { ObservationChannel } from './scan-flow';
+import { meetsReceiptFloor } from './observation-capture-receipt';
 import type { CandidateReceipt, ClaimResult } from './scan-capture-session';
 
 export type ConfirmKind = 'claimed' | 'held' | 'blocked';
@@ -32,6 +33,8 @@ export interface ConfirmInput {
   receipt: CandidateReceipt | undefined;
   /** Result of `claim_discovery`, or null when no claim was attempted. */
   claim: ClaimResult | null;
+  /** The chosen candidate's provider score. When given and below the receipt floor, no claim is attempted. */
+  score?: number;
 }
 
 export const LINE_LOOKUP =
@@ -43,17 +46,21 @@ export const LINE_SIGNED_OUT =
 export const LINE_NO_RECEIPT =
   'This scan was not recorded for collecting, so it cannot unlock a new card. Take new photos with the camera and try again.';
 
+export const LINE_LOW_CONFIDENCE =
+  'The identifier was not confident enough about this plant to unlock a card. Take a clearer photo, or a second angle, with the camera and try again.';
+
 const CLAIM_BLOCK: Record<string, string> = {
   receipt_unknown: 'That scan could not be matched to a receipt, so it cannot unlock a new card. Take new photos with the camera.',
   receipt_expired: 'That scan\u2019s receipt has expired, so it cannot unlock a new card. Take new photos with the camera.',
-  receipt_ineligible: 'That scan is not eligible to unlock this card.',
+  receipt_ineligible: 'That scan is not eligible to unlock this card. If the identifier was unsure, take a clearer photo with the camera.',
   not_signed_in: 'Sign in to unlock a new card from a scan.',
   'not-deployed': LINE_NO_RECEIPT,
   network: 'Could not reach the server to record this scan. Nothing was unlocked; try again.',
 };
 
 /** True when a claim is worth attempting at all. */
-export function shouldClaim(input: Pick<ConfirmInput, 'channel' | 'signedIn' | 'wasHeld' | 'receipt'>): boolean {
+export function shouldClaim(input: Pick<ConfirmInput, 'channel' | 'signedIn' | 'wasHeld' | 'receipt' | 'score'>): boolean {
+  if (input.score !== undefined && !meetsReceiptFloor(input.score)) return false;
   return input.channel === 'collect' && input.signedIn && !input.wasHeld && !!input.receipt;
 }
 
@@ -68,6 +75,7 @@ export function decideConfirm(input: ConfirmInput): ConfirmDecision {
   if (input.channel === 'unspecified') return blocked(LINE_CAMERA_OFF);
   if (!input.signedIn) return blocked(LINE_SIGNED_OUT);
   if (!input.receipt) return blocked(LINE_NO_RECEIPT);
+  if (input.score !== undefined && !meetsReceiptFloor(input.score)) return blocked(LINE_LOW_CONFIDENCE);
   const claim = input.claim;
   if (claim?.ok) return { allow: true, kind: 'claimed', line: 'Captured in the app. Your scan receipt was recorded.' };
   const code = claim && !claim.ok ? claim.code : 'network';

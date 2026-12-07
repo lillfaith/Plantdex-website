@@ -4,7 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 const rpc = vi.hoisted(() => vi.fn());
 vi.mock('./supabase-client', () => ({ supabase: { rpc } }));
 
-import { decideConfirm, shouldClaim, type ConfirmInput } from './scan-receipt';
+import { decideConfirm, shouldClaim, LINE_LOW_CONFIDENCE, type ConfirmInput } from './scan-receipt';
+import { RECEIPT_MIN_SCORE } from './observation-capture-receipt';
 import { claimDiscovery, fetchDiscoveryRules, openCaptureSession } from './scan-capture-session';
 
 afterEach(() => {
@@ -146,5 +147,19 @@ describe('the RPC adapters (coded to the contract)', () => {
   it('the session nonce is never stored or logged', () => {
     const src = readFileSync('src/lib/scan-capture-session.ts', 'utf8');
     expect(src).not.toMatch(/localStorage|sessionStorage|indexedDB|console\./);
+  });
+});
+
+describe('receipt confidence floor (0018)', () => {
+  it('a candidate below the floor is blocked with the retake line and no claim is attempted', () => {
+    const low = { ...base, score: 0.01 };
+    expect(shouldClaim(low)).toBe(false);
+    expect(decideConfirm(low)).toMatchObject({ allow: false, kind: 'blocked', line: LINE_LOW_CONFIDENCE });
+    expect(decideConfirm({ ...low, claim: { ok: true, status: 'claimed' } }).allow).toBe(false);
+  });
+  it('at the floor it claims as before; a held card is never affected', () => {
+    expect(shouldClaim({ ...base, score: RECEIPT_MIN_SCORE })).toBe(true);
+    expect(decideConfirm({ ...base, score: RECEIPT_MIN_SCORE, claim: { ok: true, status: 'claimed' } }).allow).toBe(true);
+    expect(decideConfirm({ ...base, score: 0.01, wasHeld: true }).allow).toBe(true);
   });
 });

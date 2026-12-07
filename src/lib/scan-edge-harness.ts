@@ -198,6 +198,7 @@ export interface ReceiptItemShape {
   eligibility: string;
   rank_position: RankPosition;
   species_confidence: SpeciesConfidence;
+  score?: number;
 }
 export interface CaptureAskShape {
   sessionId: string;
@@ -228,6 +229,6 @@ export interface CaptureModule {
     candidates: ReadonlyArray<{ scientificName: string; score: number } & Record<string, unknown>>,
     now?: () => number,
   ): Promise<OutcomeShape>;
-  receiptItemsFor(candidates: ReadonlyArray<{ match: PlantMatch; rankPosition: RankPosition; speciesConfidence: SpeciesConfidence }>): ReceiptItemShape[];
+  receiptItemsFor(candidates: ReadonlyArray<{ match: PlantMatch; rankPosition: RankPosition; speciesConfidence: SpeciesConfidence; score?: number }>): ReceiptItemShape[];
   supabasePort(admin: unknown): PortShape;
 }
