@@ -1,9 +1,9 @@
 """Shared palette for the D2 environment asset system (32 colours + one shadow alpha)."""
 P = {
  # plum / night
- 'ink':'1a1030','plum9':'2a1a45','plum8':'3d2760','plum7':'563a68','outline':'4a305c','plum5':'7a5a96',
+ 'ink':'1a1030','plum9':'2a1a45','plum8':'3d2760','outline':'4a305c','plum5':'7a5a96',
  # dusk lavender
- 'lav4':'a58bc8','lav3':'c9b3e0','lav2':'e6d4f0',
+ 'lav4':'a58bc8','lav3':'c9b3e0',
  # restrained pink
  'pink5':'d9709a','pink3':'f0a8b4','pink1':'ffd6dc',
  # warm yellow / ivory
@@ -15,16 +15,17 @@ P = {
  'earth1':'d8b078','earth2':'b88454','earth3':'8a5a3c','earth4':'5e3a3a','earth5':'3b2438',
  # stone
  'stone2':'a89fb0','stone4':'7a6f86',
+ 'sky3':'6fa6d8','sky2':'b4d8ea',
 }
 ROLE = {
  'ink':'deepest night / lamp-post & outline of darkest objects','plum9':'sky zenith, deep shadow','plum8':'sky upper, shade',
- 'plum7':'far silhouettes','outline':'THE sprite outline colour (4a305c, measured from taraxacum still)','plum5':'haze, distant ridges',
- 'lav4':'horizon haze, cool light','lav3':'cloud lit edge','lav2':'star / highlight cool',
+ 'outline':'THE sprite outline colour (4a305c, measured from taraxacum still)','plum5':'haze, distant ridges',
+ 'lav4':'horizon haze, cool light','lav3':'cloud lit edge',
  'pink5':'restrained accent, cloud underlight, blossom shade','pink3':'blossom, cloud','pink1':'blossom highlight',
  'gold5':'lamp-light shade, bark warm','gold4':'dandelion/sun mid (sprite dea651)','gold3':'sprite e6c67b highlight','cream2':'sprite faeabf','ivory':'sprite fff7e0, paper, signs',
  'leaf1':'sprite cce164 highlight','leaf2':'sprite a0ba48 light','leaf3':'sprite 718935 mid','leaf4':'shade','leaf5':'deep shade','leaf6':'night foliage',
  'teal3':'water / blue-green foliage','teal5':'deep water','earth1':'path sand highlight','earth2':'path / wood light','earth3':'soil / wood mid','earth4':'soil dark','earth5':'soil deepest',
- 'stone2':'stone light','stone4':'stone shade'}
+ 'stone2':'stone light','stone4':'stone shade','sky3':'daylight sky top (habitats only)','sky2':'daylight sky low (habitats only)'}
 def rgb(n): h=P[n]; return (int(h[0:2],16),int(h[2:4],16),int(h[4:6],16),255)
 SHADOW=(42,26,69,120)  # plum9 @ ~47% -- the only alpha colour; used for grounded shadows
 if __name__=='__main__':
