@@ -17,7 +17,7 @@ def header(title='',avatar_on=False,logo=True):
     return '<header class="d2-header">%s<div class="d2-avatar%s" role="button" aria-label="Profile"><img src="%staraxacum-officinale.png" alt=""></div></header>'%(t,' on' if avatar_on else '',SPR)
 def page(body,extra='',safe=34,title='d2'):
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title>'
-     '<link rel="stylesheet" href="%s"><style>:root{--d2-safe-b:%dpx}%s</style></head><body><div class="d2-screen"><div class="d2-mock">%s</div>%s</div></body></html>')%(title,'../system/d2-system.css',safe,extra,MOCK,body)
+     '<link rel="stylesheet" href="%s"><style>:root{--d2-safe-b:%dpx}%s</style></head><body><div class="d2-screen"><div class="d2-mock">%s</div>%s</div></body></html>')%(title,'../system/d21-system.css',safe,extra,MOCK,body)
 def write(name,html):
     p=os.path.join(D2,'src',name+'.html'); open(p,'w').write(html); return p
 def render(items):
