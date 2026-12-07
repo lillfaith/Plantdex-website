@@ -1,4 +1,4 @@
-import { insigniaSrc } from '@/lib/insignia';
+import { insigniaSrc } from '@/lib/profile-insignia';
 
 /** Pixel-art achievement insignia (decorative; the name is always printed beside it). */
 export function Insignia({

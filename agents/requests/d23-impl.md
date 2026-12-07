@@ -1,2 +1,7 @@
 src/app/learn/page.tsx | foundation | Explore tab lands on /learn; Quests and Journal lost their tabs and are linked here | owner-approved D2.3 implementation 2026-12-07
 src/components/SiteFooter.tsx | foundation | adds .site-footer hook so the footer carries the derived bottom clearance | owner-approved D2.3 implementation 2026-12-07
+src/components/ui/Insignia.tsx | home | achievement insignia component used by profile, herbdex shelf and Home | owner-approved D2.3 implementation 2026-12-07
+src/components/herbdex/ReturningHome.tsx | home | adaptive Home states | owner-approved D2.3 implementation 2026-12-07
+src/components/herbdex/FirstTimeHome.tsx | home | gate gains a returning slot | owner-approved D2.3 implementation 2026-12-07
+src/app/page.tsx | home | Home mounts ReturningHome | owner-approved D2.3 implementation 2026-12-07
+public/insignia/ | home | D2.3 insignia PNGs (32) | owner-approved D2.3 implementation 2026-12-07
