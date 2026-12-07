@@ -121,11 +121,11 @@ describe('who sees the welcome', () => {
 describe('which routes the welcome may open on', () => {
   it('opens on the homepage and the collection', () => {
     expect(isWelcomeRoute('/')).toBe(true);
-    expect(isWelcomeRoute('/herbdex')).toBe(true);
+    expect(isWelcomeRoute('/herbdex')).toBe(false);
   });
 
   it('tolerates the export\'s trailing slashes', () => {
-    expect(isWelcomeRoute('/herbdex/')).toBe(true);
+    expect(isWelcomeRoute('/herbdex/')).toBe(false);
     expect(isWelcomeRoute('/')).toBe(true);
   });
 
@@ -175,13 +175,13 @@ describe('which routes the welcome may open on', () => {
 
   it('gates a genuinely new player by route', () => {
     const player = { ready: true, discoveredCount: 0, seen: false };
-    expect(shouldShowWelcome({ ...player, pathname: '/herbdex' })).toBe(true);
+    expect(shouldShowWelcome({ ...player, pathname: '/herbdex' })).toBe(false);
     expect(shouldShowWelcome({ ...player, pathname: '/herbdex/plantago-major' })).toBe(false);
     expect(shouldShowWelcome({ ...player, pathname: '/safety' })).toBe(false);
   });
 
   it('keeps the allow-list small and deliberate', () => {
-    expect([...WELCOME_ROUTES]).toEqual(['/', '/herbdex']);
+    expect([...WELCOME_ROUTES]).toEqual(['/']);
   });
 });
 

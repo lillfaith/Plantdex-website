@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { useHerbdex } from '@/state/HerbdexProvider';
+import { useAuth } from '@/state/AuthProvider';
+import { COLLECT_REQUIREMENTS, EARN_LINE, REWARD_LINE, firstQuestActions } from '@/lib/first-quest-copy';
 import { getAchievement } from '@/lib/achievements';
 import { FIELD_FRAMES } from '@/lib/field-frames';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
@@ -25,8 +27,10 @@ import { ProfileAvatar } from '../profile/ProfileAvatar';
  */
 export function FirstQuestCard({ cta = true, browse = false }: { cta?: boolean; browse?: boolean }) {
   const { ready, discoveredCount } = useHerbdex();
+  const { user, configured } = useAuth();
   if (!ready || discoveredCount > 0) return null;
 
+  const actions = firstQuestActions({ signedIn: !!user, accountsConfigured: configured });
   const badge = getAchievement('first-find');
   const amberRing = FIELD_FRAMES.find((entry) => entry.id === 'amber-ring');
 
@@ -41,11 +45,8 @@ export function FirstQuestCard({ cta = true, browse = false }: { cta?: boolean; 
       <h2 id="first-quest-heading" className="font-display text-2xl font-bold text-gold-plate">
         Make your first find
       </h2>
-      <p className="mt-1 text-sm leading-relaxed text-violet-100">
-        Scan a plant that has a Plantdex card with the in-app camera while signed in.
-        It counts once you confirm the scan. A photo from your library only identifies.{' '}
-        {!cta && 'Use the scanner just below.'}
-      </p>
+      <p className="mt-1 text-sm leading-relaxed text-violet-100">{EARN_LINE}</p>
+      <p className="mt-1 text-sm leading-relaxed text-violet-100">{REWARD_LINE}</p>
       {badge && amberRing && (
         <ul className="mt-3 flex items-center gap-4 text-xs font-bold text-gold-300">
           <li className="flex items-center gap-2">
@@ -58,13 +59,25 @@ export function FirstQuestCard({ cta = true, browse = false }: { cta?: boolean; 
           </li>
         </ul>
       )}
+      <p className="mt-3 text-xs leading-relaxed text-violet-100">
+        To collect it you need {COLLECT_REQUIREMENTS.join(', ')}. A photo from your library only
+        identifies. It counts once you confirm the scan. {!cta && 'Use the scanner just below.'}
+      </p>
+      {actions.note && <p className="mt-1 text-xs text-violet-200">{actions.note}</p>}
       {cta && (
         <Link
-          href="/scan"
+          href={actions.primary.href}
           className="arcade-key mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold-400 px-6 text-sm font-bold tracking-wide text-plum-900 uppercase transition-colors hover:bg-gold-300"
         >
-          Find my first plant
+          {actions.primary.label}
         </Link>
+      )}
+      {cta && actions.secondary && (
+        <p className="mt-2 text-center text-xs font-semibold">
+          <Link href={actions.secondary.href} className="tap-44 inline-flex items-center text-violet-100 underline decoration-gold-500/70 underline-offset-4 hover:text-white">
+            {actions.secondary.label}
+          </Link>
+        </p>
       )}
       {cta && browse && (
         <p className="mt-2 text-center text-xs font-semibold">

@@ -177,7 +177,7 @@ describe('what the welcome says', () => {
   it('is skippable by button and by Escape, and both record the dismissal', () => {
     expect(WELCOME).toMatch(/>\s*Skip/);
     expect(WELCOME).toContain('onCancel');
-    expect(code(WELCOME).match(/dismiss\(\)/g)?.length ?? 0).toBeGreaterThanOrEqual(2);
+    expect(code(WELCOME).match(/dismiss\('/g)?.length ?? 0).toBeGreaterThanOrEqual(2);
     expect(WELCOME).toContain('markWelcomeSeen');
   });
 

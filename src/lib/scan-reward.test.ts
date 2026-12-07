@@ -251,7 +251,7 @@ describe('the reveal holds the card face down first', () => {
 
   it('starts face down, which is what there is to hold', () => {
     // `revealed` false is the mystery back; the flip class is only applied once it turns.
-    expect(CELEBRATION_SRC).toContain('useState(false)');
+    expect(CELEBRATION_SRC).toContain('useState(direct)');
     expect(CELEBRATION_SRC).toMatch(/revealed \? 'flip-card-revealed' : ''/);
   });
 
@@ -264,9 +264,9 @@ describe('the reveal holds the card face down first', () => {
      * timer. Without the branch, somebody who asked for LESS motion would get MORE waiting:
      * half a second on a static back, then an instant snap with no turn to explain it.
      */
-    expect(CELEBRATION_SRC).toContain('const FACE_DOWN_HOLD_MS = 520');
+    expect(CELEBRATION_SRC).toContain('REVEAL_BEATS.turn.from');
     expect(CELEBRATION_SRC).toContain("window.matchMedia('(prefers-reduced-motion: reduce)')");
-    expect(CELEBRATION_SRC).toMatch(/prefersReducedMotion\(\) \? 60 : FACE_DOWN_HOLD_MS/);
+    expect(CELEBRATION_SRC).toContain('const direct = prefersReducedMotion()');
   });
 
   it('gives the hold something to watch, without moving the composition', () => {

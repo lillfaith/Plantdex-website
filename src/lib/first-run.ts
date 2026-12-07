@@ -128,10 +128,11 @@ export function useWelcomeSeen(scope: string = ANONYMOUS_SCOPE): boolean {
  * and somebody arriving from a search result for `/safety` is exactly the person who should
  * not have to dismiss a dialog first.
  *
- * TWO ROUTES, both of which mean "I am here to collect":
+ * ONE ROUTE, which means "I am here to find out what this is":
  *
  *   `/`         the homepage, where somebody lands to find out what this is.
- *   `/herbdex`  the collection itself, deliberately opened.
+ *   `/herbdex`  is NOT one: it is the collection, deliberately opened, and the welcome's own
+ *               "Explore the deck" lands there.
  *
  * WHAT IS DELIBERATELY EXCLUDED, and why each one is a decision rather than an oversight:
  *
@@ -150,7 +151,13 @@ export function useWelcomeSeen(scope: string = ANONYMOUS_SCOPE): boolean {
  * prefix test would quietly re-admit every one of the 54 card pages.
  * ─────────────────────────────────────────────────────────────────────────────
  */
-export const WELCOME_ROUTES: readonly string[] = ['/', '/herbdex'];
+export const WELCOME_ROUTES: readonly string[] = ['/'];
+
+/*
+ * `/herbdex` WAS A SECOND DOOR AND IS NOT ANY MORE. Reloading or deep-linking the collection
+ * opened a modal over the page the player had deliberately asked for, and "Explore the deck"
+ * lands exactly there. The welcome is offered once, on Home, and nowhere else.
+ */
 
 /**
  * Is this a route the welcome may open on?
@@ -224,4 +231,50 @@ export function clearWelcomeState(): void {
     /* Nothing to clear if the store is unreachable. */
   }
   for (const listener of listeners) listener();
+}
+
+/**
+ * WHERE EACH WAY OUT OF THE WELCOME LANDS, AS DATA.
+ *
+ * Every route out writes the flag (so the welcome is never shown twice) and only the two
+ * explicit actions navigate. Skip and Escape stay where the player is.
+ */
+export const WELCOME_ACTIONS = {
+  find: '/scan',
+  explore: '/herbdex',
+} as const;
+
+export type WelcomeExit = 'find' | 'explore' | 'skip' | 'escape';
+
+export interface WelcomeLanding {
+  /** Where to go, or null to stay on the current page. */
+  readonly href: string | null;
+  /** Always true: no exit leaves the welcome re-showable. */
+  readonly markSeen: true;
+}
+
+export function welcomeLanding(exit: WelcomeExit): WelcomeLanding {
+  if (exit === 'find') return { href: WELCOME_ACTIONS.find, markSeen: true };
+  if (exit === 'explore') return { href: WELCOME_ACTIONS.explore, markSeen: true };
+  return { href: null, markSeen: true };
+}
+
+/**
+ * THE FIRST-FRAME BRIDGE, AS A STRING FOR THE DOCUMENT HEAD.
+ *
+ * The welcome decision needs hydration (account scope, collection), which resolves after the
+ * first paint, so Home used to show for ~200ms and then a dark dialog replaced it. This script
+ * answers the one question that can be answered synchronously: "is this Home on a device that
+ * has never dismissed a welcome?". If so it sets `data-welcome="pending"` on <html>, and CSS
+ * paints a violet-dusk cover until the client resolves the real decision (and always removes
+ * it). It never decides to SHOW the welcome and it writes nothing to storage.
+ */
+export function welcomeHeadScript(basePath: string = ''): string {
+  return (
+    '(function(){try{var d=document.documentElement;var p=location.pathname.replace(/\\/+$/,"");' +
+    `var b=${JSON.stringify(basePath.replace(/\/+$/, ''))};var home=(p===b);var seen=false;` +
+    'for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);' +
+    `if(k&&(k.indexOf(${JSON.stringify(WELCOME_STORAGE_KEY)})===0||k===${JSON.stringify('plantdex.herbdex.v1')})){seen=true;break}}` +
+    'd.setAttribute("data-welcome",home&&!seen?"pending":"seen")}catch(e){}})();'
+  );
 }
