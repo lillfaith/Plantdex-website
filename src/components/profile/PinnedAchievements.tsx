@@ -2,8 +2,7 @@ import { getAchievement } from '@/lib/achievements';
 import { achievementShade } from '@/lib/achievement-shade';
 import { MAX_PINNED } from '@/lib/player-profile';
 import { ACCENTS, EYEBROW } from '../ui/accents';
-import { PlantdexIcon } from '../icons/PlantdexIcon';
-import { achievementIcon } from '../icons/achievement-icons';
+import { Insignia } from '../ui/Insignia';
 
 /**
  * Up to three earned achievements, as trophies.
@@ -49,11 +48,7 @@ export function PinnedAchievements({ ids }: { ids: string[] }) {
                 <span
                   className={`trophy-medal group lift relative mx-auto flex h-[4.5rem] w-[4.5rem] items-center justify-center overflow-hidden rounded-full sm:h-24 sm:w-24 ${tone.wash}`}
                 >
-                  <PlantdexIcon
-                    name={achievementIcon(id)}
-                    aria-hidden="true"
-                    className={`text-3xl sm:text-4xl ${tone.icon}`}
-                  />
+                  <Insignia id={id} earned size="lg" />
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 opacity-0 group-hover:animate-sheen group-hover:opacity-100 motion-reduce:group-hover:animate-none"

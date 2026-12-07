@@ -11,7 +11,7 @@ import { assetPath } from '@/lib/asset-path';
 import { MysteryCard } from './MysteryCard';
 import { PlantSprite } from '../PlantSprite';
 import { hasSprite } from '@/lib/plant-sprites';
-import { achievementIcon } from '../icons/achievement-icons';
+import { Insignia } from "../ui/Insignia";
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { CountUp } from './CountUp';
 import { haptic } from '@/lib/haptics';
@@ -551,7 +551,7 @@ export function DiscoveryCelebration({
                 className="animate-toast-in ff-notice ff-notice--earned text-left"
               >
                 <p className="text-sm font-bold text-gold-300">
-                  <PlantdexIcon name={achievementIcon(achievement.id)} className="text-sm" /> Achievement unlocked —{' '}
+                  <Insignia id={achievement.id} earned size="sm" /> Achievement unlocked —{' '}
                   {achievement.name}
                 </p>
                 <p className="text-xs text-violet-200">{achievement.description}</p>

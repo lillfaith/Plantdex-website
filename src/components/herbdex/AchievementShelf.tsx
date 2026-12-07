@@ -3,8 +3,7 @@
 import { ACHIEVEMENTS } from '@/lib/achievements';
 import { achievementShade } from '@/lib/achievement-shade';
 import { ACCENTS } from '@/components/ui/accents';
-import { PlantdexIcon } from '../icons/PlantdexIcon';
-import { achievementIcon } from '../icons/achievement-icons';
+import { Insignia } from '../ui/Insignia';
 
 /**
  * Sixteen achievements, folded.
@@ -57,10 +56,9 @@ export function AchievementShelf({
           earned ? 'text-gold-300' : 'text-violet-400'
         }`}
       >
-        <PlantdexIcon
-          name={achievementIcon(achievement.id)}
-          className={`text-sm ${tone.icon} ${earned ? '' : 'opacity-40'}`}
-        />
+        <span className="shrink-0 [&_.ins]:h-5 [&_.ins]:w-5">
+          <Insignia id={achievement.id} earned={earned} size="sm" />
+        </span>
         {achievement.name}
       </span>
     );
