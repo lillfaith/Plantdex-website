@@ -13,9 +13,7 @@ import { BEDS, BEDS_PER_SCENE, FILL_ORDER, SCENE_H, SCENE_W, sceneFor } from '@/
 import { hasStageArt, spriteFor } from '@/lib/plant-sprites';
 import { useAuth } from '@/state/AuthProvider';
 import { useBossForms } from '@/lib/boss-forms';
-import { Art } from '@/components/challenges/ChallengeArt';
 import { GrowthPlaceholder } from '../GrowthLoader';
-import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { FirstUseHint } from '../ui/FirstUseHint';
 import { StickyAction } from '../ui/StickyAction';
 import { assetPath } from '@/lib/asset-path';

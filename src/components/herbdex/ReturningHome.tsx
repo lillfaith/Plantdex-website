@@ -1,37 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { PRINTED_DECK_SIZE } from '@/lib/deck';
-import { assetPath } from '@/lib/asset-path';
 import { ACHIEVEMENTS } from '@/lib/achievements';
 import { progressForTask } from '@/lib/research';
 import { fieldCardProgress } from '@/lib/field-cards';
 import { homeCandidates, homeStateFor, homeWaiting, type HomeStateId } from '@/lib/profile-home-state';
 import { nextStepFor } from '@/lib/mastery';
-import { PlantSprite } from '../PlantSprite';
+import { DuskScene } from './FirstTimeHome';
 import { Insignia } from '../ui/Insignia';
-import type { Herb } from '@/lib/types';
 
 /**
  * Home for a player who has found at least one plant. The centerpiece is chosen by
  * `homeStateFor` (D2.2 priority rule) from records the app already holds; nothing here writes
  * progress, starts a timer or invents a task. The first-time state is `FirstTimeHome`.
  */
-function CardArt({ herb, label }: { herb: Herb; label: string }) {
-  return (
-    <Image
-      src={assetPath(herb.thumb)}
-      alt={label}
-      width={400}
-      height={560}
-      className="card-frame mx-auto block h-auto w-full overflow-hidden rounded-xl shadow-card"
-    />
-  );
-}
-
 const WAITING_LABEL: Record<HomeStateId, string> = {
   new: '',
   firstDiscovery: '',
@@ -73,29 +58,11 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
   if (which === 'firstDiscovery' || which === 'learning') {
     const herb = toLearn[0]!;
     primary = { href: `/herbdex/${herb.id}`, label: 'Learn its card' };
-    centre = (
-      <div className="flex items-end gap-3">
-        <div className="w-[46%] shrink-0">
-          <PlantSprite herbId={herb.id} stage="sprout" fit alt="" className="w-full" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <CardArt herb={herb} label={`The ${herb.commonName} card`} />
-        </div>
-      </div>
-    );
+    centre = <DuskScene herb={herb} stage="sprout" tag={which === 'firstDiscovery' ? 'First find' : 'Ready to learn'} />;
   } else if (which === 'mastery') {
     const herb = toMaster[0]!;
     primary = { href: '/scan', label: 'Find it again' };
-    centre = (
-      <div className="flex items-end gap-3">
-        <div className="w-[46%] shrink-0">
-          <PlantSprite herbId={herb.id} stage="growing" fit alt="" className="w-full" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <CardArt herb={herb} label={`The ${herb.commonName} card`} />
-        </div>
-      </div>
-    );
+    centre = <DuskScene herb={herb} stage="growing" tag="Ready to master" />;
   } else if (which === 'research' && activeTask) {
     primary = { href: '/herbdex/research', label: 'Open Field Research' };
   } else {
@@ -106,7 +73,8 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
   const compound = which === 'firstDiscovery' ? toLearn[0]?.back.compounds[0] : undefined;
 
   return (
-    <section aria-labelledby="home-heading" data-returning-home={which} className="env-play mx-auto max-w-md px-1 pt-6 pb-4 text-left">
+    <section aria-labelledby="home-heading" data-returning-home={which} className="env-play mx-auto max-w-md px-1 pt-3 pb-4 text-left">
+      {centre && <div className="-mx-5 mb-4 sm:mx-0">{centre}</div>}
       <p className="d2-eyebrow">{discoveredCount} of {PRINTED_DECK_SIZE} cards found</p>
 
       {which === 'firstDiscovery' && lead && (
@@ -165,8 +133,6 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
           )}
         </>
       )}
-
-      {centre && <div className="mt-4">{centre}</div>}
 
       {primary ? (
         <Link href={primary.href} className="d2-btn d2-btn--primary mt-4">
