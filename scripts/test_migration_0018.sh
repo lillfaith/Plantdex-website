@@ -18,6 +18,7 @@ P=(psql -h /tmp -p "$PORT" -U postgres -q -v ON_ERROR_STOP=1)
 for f in supabase/migrations/*.sql; do "${P[@]}" -f "$f" >/dev/null 2>&1 || { echo "migration FAILED: $f"; exit 1; }; done
 "${P[@]}" -f supabase/migrations/0018_receipt_confidence_floor.sql >/dev/null 2>&1 || { echo "0018 second application FAILED"; exit 1; }
 "${P[@]}" -f supabase/tests/0018_receipt_confidence_floor.test.sql 2>&1 | sed -e 's/^psql.*NOTICE:  //'
+"${P[@]}" -f supabase/tests/0018_receipt_floor_ambiguous.test.sql 2>&1 | sed -e 's/^psql.*NOTICE:  //'
 "${P[@]}" -f supabase/migrations/0019_leaderboard_journal_zero.sql >/dev/null 2>&1 || { echo "0019 second application FAILED"; exit 1; }
 "${P[@]}" -f supabase/tests/0019_leaderboard_journal_zero.test.sql 2>&1 | sed -e 's/^psql.*NOTICE:  //'
 echo "0018 + 0019 local tests passed."
