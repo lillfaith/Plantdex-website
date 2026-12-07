@@ -1,0 +1,738 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 3,
+ "cards": [
+  {
+   "record": {
+    "id": "rumex-crispus",
+    "cardNumber": 67,
+    "commonName": "Curly Dock",
+    "scientificName": "Rumex crispus",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "digestive",
+     "edible"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Anti-parasitic",
+      "Digestive aid",
+      "Iron source",
+      "Laxative",
+      "Antimicrob."
+     ],
+     "compounds": [
+      "Emodin",
+      "Chrysophanol",
+      "Physcion"
+     ],
+     "taste": [
+      "Sour",
+      "Tart",
+      "Bitter"
+     ],
+     "aromatic": [
+      "Earthy",
+      "Grassy",
+      "Mild"
+     ],
+     "preparations": [
+      "Cooked Greens",
+      "Flour",
+      "Dye",
+      "Roasted Seed"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Seed",
+      "Root",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #67, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Rumex Crispus",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/067_rumex-crispus/front.png",
+    "back": "expansion/cards/067_rumex-crispus/back.png",
+    "pdf": "expansion/cards/067_rumex-crispus/rumex-crispus_67.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Curly Dock?",
+      "options": [
+       "Summer",
+       "Spring",
+       "Winter",
+       "Autumn"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Curly Dock?",
+      "options": [
+       "Epic",
+       "Common",
+       "Uncommon",
+       "Rare"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Curly Dock's card list under Usable Parts?",
+      "options": [
+       "Bulb",
+       "Seed",
+       "Flower",
+       "Stalk"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Curly Dock's card list?",
+      "options": [
+       "Anthocyanins",
+       "Emodin",
+       "Inulin",
+       "Thymol"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "plantago-lanceolata",
+    "cardNumber": 68,
+    "commonName": "Narrowleaf Plantain",
+    "scientificName": "Plantago lanceolata",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "wound",
+     "edible"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Wound support",
+      "Bite soothing",
+      "Respiratory aid",
+      "Anti-inflam."
+     ],
+     "compounds": [
+      "Aucubin",
+      "Acteoside",
+      "Mucilage"
+     ],
+     "taste": [
+      "Mild",
+      "Grassy",
+      "Bitter"
+     ],
+     "aromatic": [
+      "Green",
+      "Grassy",
+      "Faint"
+     ],
+     "preparations": [
+      "Salad",
+      "Cooked Greens",
+      "Poultice",
+      "Seed Fiber"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower",
+      "Seed"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #68, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Plantago Lanceolata",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/068_plantago-lanceolata/front.png",
+    "back": "expansion/cards/068_plantago-lanceolata/back.png",
+    "pdf": "expansion/cards/068_plantago-lanceolata/plantago-lanceolata_68.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Narrowleaf Plantain?",
+      "options": [
+       "Summer",
+       "Winter",
+       "Spring",
+       "Autumn"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Narrowleaf Plantain?",
+      "options": [
+       "Uncommon",
+       "Epic",
+       "Common",
+       "Rare"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Narrowleaf Plantain's card list under Usable Parts?",
+      "options": [
+       "Stem",
+       "Cone",
+       "Seed",
+       "Fruit"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Narrowleaf Plantain's card list?",
+      "options": [
+       "Vitexin",
+       "Azulene",
+       "Aucubin",
+       "Carotenoids"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "artemisia-vulgaris",
+    "cardNumber": 69,
+    "commonName": "Common Mugwort",
+    "scientificName": "Artemisia vulgaris",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "digestive",
+     "tea"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Bitter tonic",
+      "Appetite aid",
+      "Antioxidant",
+      "Menstrual aid"
+     ],
+     "compounds": [
+      "Thujone",
+      "Camphor",
+      "Rutin"
+     ],
+     "taste": [
+      "Bitter",
+      "Pungent",
+      "Sharp"
+     ],
+     "aromatic": [
+      "Herbal",
+      "Camphorous",
+      "Strong"
+     ],
+     "preparations": [
+      "Seasoning",
+      "Tea",
+      "Incense"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #69, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Artemisia Vulgaris",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/069_artemisia-vulgaris/front.png",
+    "back": "expansion/cards/069_artemisia-vulgaris/back.png",
+    "pdf": "expansion/cards/069_artemisia-vulgaris/artemisia-vulgaris_69.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Common Mugwort?",
+      "options": [
+       "Spring",
+       "Summer",
+       "Autumn",
+       "Winter"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Common Mugwort?",
+      "options": [
+       "Uncommon",
+       "Epic",
+       "Common",
+       "Rare"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Common Mugwort's card list under Usable Parts?",
+      "options": [
+       "Fruit",
+       "Flower",
+       "Shoot",
+       "Hip"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Common Mugwort's card list?",
+      "options": [
+       "Histamine",
+       "Thujone",
+       "Phenolic acid",
+       "Catechins"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "leonurus-cardiaca",
+    "cardNumber": 70,
+    "commonName": "Motherwort",
+    "scientificName": "Leonurus cardiaca",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "calm",
+     "heart"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Calming",
+      "Tension relief",
+      "Heart health",
+      "Menstrual support"
+     ],
+     "compounds": [
+      "Stachydrine",
+      "Verbascoside",
+      "Rutin"
+     ],
+     "taste": [
+      "Bitter",
+      "Sharp",
+      "Persistent"
+     ],
+     "aromatic": [
+      "Herbal",
+      "Earthy",
+      "Pungent"
+     ],
+     "preparations": [
+      "Infusion",
+      "Tincture"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #70, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Leonurus Cardiaca",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/070_leonurus-cardiaca/front.png",
+    "back": "expansion/cards/070_leonurus-cardiaca/back.png",
+    "pdf": "expansion/cards/070_leonurus-cardiaca/leonurus-cardiaca_70.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Motherwort?",
+      "options": [
+       "Autumn",
+       "Summer",
+       "Winter",
+       "Spring"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Motherwort?",
+      "options": [
+       "Uncommon",
+       "Common",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Motherwort's card list under Usable Parts?",
+      "options": [
+       "Resin",
+       "Petal",
+       "Stalk",
+       "Leaf"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Motherwort's card list?",
+      "options": [
+       "Thymol",
+       "Tyramine",
+       "Stachydrine",
+       "Menthone"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "vernonia-noveboracensis",
+    "cardNumber": 71,
+    "commonName": "New York Ironweed",
+    "scientificName": "Vernonia noveboracensis",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "digestive",
+     "topical"
+    ],
+    "stats": {
+     "water": 4,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Stomach aid",
+      "Hormone support",
+      "Menstrual health"
+     ],
+     "compounds": [
+      "Flavonoids",
+      "Terpenoids",
+      "Tannins"
+     ],
+     "taste": [
+      "Bitter",
+      "Sharp",
+      "Strong"
+     ],
+     "aromatic": [
+      "Green",
+      "Herbal",
+      "Faint"
+     ],
+     "preparations": [
+      "Decoction",
+      "Wash",
+      "Dye"
+     ],
+     "usableParts": [
+      "Root",
+      "Leaf",
+      "Flower"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #71, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Vernonia Noveboracensis",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 4,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/071_vernonia-noveboracensis/front.png",
+    "back": "expansion/cards/071_vernonia-noveboracensis/back.png",
+    "pdf": "expansion/cards/071_vernonia-noveboracensis/vernonia-noveboracensis_71.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find New York Ironweed?",
+      "options": [
+       "Winter",
+       "Summer",
+       "Autumn",
+       "Spring"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across New York Ironweed?",
+      "options": [
+       "Uncommon",
+       "Rare",
+       "Common",
+       "Epic"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does New York Ironweed's card list under Usable Parts?",
+      "options": [
+       "Needle",
+       "Stalk",
+       "Cone",
+       "Flower"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does New York Ironweed's card list?",
+      "options": [
+       "Oxalic acid",
+       "Magnesium",
+       "Tannins",
+       "Allicin"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}
