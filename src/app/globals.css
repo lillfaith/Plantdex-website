@@ -4892,3 +4892,175 @@ body:has(.earned-card) .refusal-host {
   main[data-shade='scan'] > section[aria-label='How collecting works'] + p { order: 2; }
   main[data-shade='scan'] > div.mt-8 { order: 3; }
 }
+
+/* ═════════════════════════════════════════════════════════════════════════════
+ * FIRST-FIND DESIGN SYSTEM (`ff-*`).
+ *
+ * Scope: Home (first-time state), Scan stages and results, the reveal/payoff and the Garden
+ * action ONLY. Contract and usage: docs/release/first-find/design-contract.md.
+ *
+ * Grounding: deep plum surfaces (`ff-ground`) carry the scan stage, results and reveal;
+ * cream (`ff-paper`) carries anything read at length; lavender is a selective accent
+ * (`ff-lilac`); GOLD is only ever a key action or an earned moment; PINK is the accent.
+ * Every colour here is a mix of existing deck tokens, so nothing is added to the palette.
+ *
+ * `ff-ground` and `ff-paper` reset the text tokens that `data-ground='lavender'` flips to
+ * ink, so a first-find surface reads the same inside a lavender page or a plum one.
+ * ═════════════════════════════════════════════════════════════════════════════ */
+:root {
+  --ff-cream: color-mix(in srgb, var(--color-gold-300) 26%, #fff);
+  --ff-ink: var(--color-plum-900);
+  --ff-ink-soft: color-mix(in srgb, var(--color-plum-900) 78%, var(--ff-cream));
+  --ff-r-sm: 0.75rem;
+  --ff-r-md: 1rem;
+  --ff-r-lg: 1.5rem;
+  --ff-edge: color-mix(in srgb, var(--color-violet-500) 34%, transparent);
+  --ff-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.7);
+  --ff-glow: 0 0 0 1px color-mix(in srgb, var(--color-gold-500) 70%, transparent),
+    0 0 28px -4px color-mix(in srgb, var(--color-gold-500) 55%, transparent);
+  --ff-danger: color-mix(in srgb, var(--color-pink-accent) 62%, white);
+  --ff-danger-ink: color-mix(in srgb, var(--color-pink-accent) 40%, var(--color-plum-950));
+  --ff-nav-clear: calc(5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* ── Surfaces ───────────────────────────────────────────────────────────────── */
+.ff-ground,
+.ff-ground--stage,
+.ff-reveal {
+  --color-violet-50: #fbf5ff;
+  --color-violet-100: #f6ebfd;
+  --color-violet-200: #ecd4fb;
+  --color-violet-300: #ddd0ef;
+  --color-violet-400: #dd9ef6;
+  --color-gold-300: #fff0b3;
+  --color-gold-400: #ffe27a;
+  color: var(--color-violet-100);
+  border: 1px solid var(--ff-edge);
+  border-radius: var(--ff-r-lg);
+  background: linear-gradient(180deg, var(--color-plum-800), var(--color-plum-900));
+  box-shadow: var(--ff-shadow);
+}
+/* The scan stage and the plant's introduction: deepest ground, one dusk of deck violet at the top. */
+.ff-ground--stage {
+  background:
+    radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--color-violet-800) 55%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--color-plum-900), var(--color-plum-950));
+}
+/* Earned moments only: gilt edge and a single glow. Nothing else may use `--ff-glow`. */
+.ff-reveal {
+  background:
+    radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--color-gold-500) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--color-plum-800), var(--color-plum-950));
+  border-color: color-mix(in srgb, var(--color-gold-500) 70%, transparent);
+  box-shadow: var(--ff-glow), var(--ff-shadow);
+}
+/* Warm off-white for text that is READ: requirements, explanations, the result's detail. */
+.ff-paper {
+  --color-violet-50: var(--ff-ink);
+  --color-violet-100: var(--ff-ink);
+  --color-violet-200: var(--ff-ink);
+  --color-violet-300: var(--ff-ink-soft);
+  --color-violet-400: var(--ff-ink-soft);
+  --color-gold-300: #6b3f06;
+  --color-gold-400: #7d4d08;
+  background: var(--ff-cream);
+  color: var(--ff-ink);
+  border: 1px solid color-mix(in srgb, var(--color-gold-500) 40%, var(--ff-cream));
+  border-radius: var(--ff-r-md);
+}
+/* Selective lavender: one chip or strip, never a whole screen. */
+.ff-lilac {
+  background: var(--color-violet-300);
+  color: var(--ff-ink);
+  border-radius: var(--ff-r-sm);
+}
+
+/* ── Type scale (phone first; nothing below 0.8125rem) ──────────────────────── */
+.ff-title { font-family: var(--font-display, inherit); font-size: 1.875rem; line-height: 1.12; font-weight: 800; color: var(--color-gold-400); }
+.ff-h2 { font-family: var(--font-display, inherit); font-size: 1.25rem; line-height: 1.2; font-weight: 700; }
+.ff-cardname { font-family: var(--font-display, inherit); font-size: 1.375rem; line-height: 1.15; font-weight: 800; }
+.ff-label { font-size: 0.9375rem; line-height: 1.3; font-weight: 700; }
+.ff-body { font-size: 1rem; line-height: 1.55; }
+.ff-meta { font-size: 0.8125rem; line-height: 1.45; color: var(--color-violet-300); }
+/* Uppercase is for a plant's own moment (e.g. "NEW CARD"), not for labelling things. */
+.ff-eyebrow { font-size: 0.8125rem; line-height: 1.2; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-gold-300); }
+/* A safety-critical sentence: heavier, full contrast, set apart by a pink rule. */
+.ff-critical { font-size: 0.9375rem; line-height: 1.5; font-weight: 700; color: var(--color-violet-100); border-left: 3px solid var(--color-pink-accent); padding-left: 0.75rem; }
+
+/* ── Buttons: one base, six variants ─────────────────────────────────────────── */
+.ff-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 3rem; padding: 0 1.5rem; border-radius: 9999px; border: 2px solid transparent;
+  font-size: 1rem; line-height: 1.2; font-weight: 800; text-align: center; text-decoration: none;
+  cursor: pointer; transition: background-color 0.15s, transform 0.1s, box-shadow 0.1s;
+}
+.ff-btn:focus-visible, .ff-link:focus-visible { outline: 3px solid var(--color-cyan-accent); outline-offset: 3px; }
+/* PRIMARY: the one gold key on a screen. */
+.ff-btn--primary { background: var(--color-gold-400); color: var(--color-plum-900); box-shadow: 0 4px 0 0 color-mix(in srgb, var(--color-gold-500) 45%, var(--color-plum-950)); }
+.ff-btn--primary:hover { background: var(--color-gold-300); }
+.ff-btn--primary:active { transform: translateY(3px); box-shadow: 0 1px 0 0 color-mix(in srgb, var(--color-gold-500) 45%, var(--color-plum-950)); }
+/* SECONDARY: outlined, on ground (gold line) or on paper (ink line). */
+.ff-btn--secondary { background: transparent; color: var(--color-gold-300); border-color: color-mix(in srgb, var(--color-gold-500) 75%, transparent); }
+.ff-btn--secondary:hover { background: color-mix(in srgb, var(--color-gold-500) 14%, transparent); }
+.ff-paper .ff-btn--secondary { color: var(--ff-ink); border-color: var(--ff-ink); }
+/* TERTIARY: a text link that is still a 44px target. */
+.ff-btn--tertiary { min-height: 2.75rem; padding: 0 0.75rem; background: transparent; color: var(--color-violet-100); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--color-gold-500) 70%, transparent); font-weight: 700; }
+.ff-btn--tertiary:hover { color: #fff; }
+/* DESTRUCTIVE: only for removing something the player made. Never gold. */
+.ff-btn--destructive { background: transparent; color: var(--ff-danger); border-color: var(--ff-danger); }
+.ff-btn--destructive:hover { background: color-mix(in srgb, var(--color-pink-accent) 18%, transparent); }
+.ff-paper .ff-btn--destructive { color: var(--ff-danger-ink); border-color: var(--ff-danger-ink); }
+/* REWARD: the Garden action after a verified award. The largest, only with `ff-reveal`. */
+.ff-btn--reward { min-height: 3.5rem; background: linear-gradient(180deg, var(--color-gold-300), var(--color-gold-500)); color: var(--color-plum-900); border-color: color-mix(in srgb, var(--color-gold-300) 80%, white); box-shadow: var(--ff-glow); font-size: 1.0625rem; }
+.ff-btn--reward:hover { filter: brightness(1.06); }
+.ff-btn--reward:active { transform: translateY(2px); }
+/* DISABLED / LOCKED: stays readable (>= 4.5:1 on ground), says why in adjacent text, not a tooltip. */
+.ff-btn[disabled], .ff-btn[aria-disabled='true'], .ff-btn.is-locked { background: var(--color-plum-700); color: var(--color-violet-300); border: 2px dashed color-mix(in srgb, var(--color-violet-500) 55%, transparent); box-shadow: none; transform: none; cursor: not-allowed; filter: none; }
+.ff-btn--block { display: flex; width: 100%; }
+.ff-link { color: var(--color-gold-400); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+
+/* ── Notices: one base, five tones. Border colour + a word in the title carry meaning, never colour alone ── */
+.ff-notice {
+  --ff-tone: var(--color-cyan-accent);
+  border-radius: var(--ff-r-md); padding: 0.875rem 1rem; border: 1px solid color-mix(in srgb, var(--ff-tone) 55%, transparent);
+  border-left-width: 4px; background: color-mix(in srgb, var(--ff-tone) 12%, var(--color-plum-800));
+  color: var(--color-violet-100); font-size: 0.9375rem; line-height: 1.5;
+}
+.ff-notice__title { font-weight: 800; font-size: 1rem; line-height: 1.25; margin: 0 0 0.25rem; color: #fff; }
+.ff-notice--info { --ff-tone: var(--color-cyan-accent); }
+.ff-notice--warn { --ff-tone: var(--color-gold-500); }
+.ff-notice--error { --ff-tone: var(--color-pink-accent); }
+.ff-notice--earned { --ff-tone: var(--color-gold-500); background: linear-gradient(180deg, color-mix(in srgb, var(--color-gold-500) 20%, var(--color-plum-800)), var(--color-plum-800)); }
+.ff-notice--quiet { --ff-tone: var(--color-violet-500); }
+
+/* ── Layout helpers ─────────────────────────────────────────────────────────── */
+/* A bottom bar that never sits under the fixed nav; safe-area aware. */
+.ff-actionbar {
+  position: sticky; bottom: var(--ff-nav-clear); z-index: 20; display: grid; gap: 0.5rem;
+  padding: 0.75rem 1rem; margin-inline: -0.25rem; border-radius: var(--ff-r-md);
+  background: color-mix(in srgb, var(--color-plum-900) 94%, transparent); border: 1px solid var(--ff-edge);
+}
+.ff-actionbar--row { grid-template-columns: 1fr 1fr; }
+/* Plant character plinth: the sprite stands on a lit patch, like the Home creatures. */
+.ff-plinth { position: relative; display: grid; place-items: end center; }
+.ff-plinth::after { content: ''; position: absolute; inset: auto 12% -0.25rem; height: 1.25rem; border-radius: 50%; background: color-mix(in srgb, var(--color-botanical-400) 30%, transparent); filter: none; z-index: 0; }
+.ff-plinth > * { position: relative; z-index: 1; }
+/* Photo + name row for a result. */
+.ff-photo { border-radius: var(--ff-r-md); border: 2px solid var(--ff-edge); background: var(--color-plum-950); object-fit: cover; }
+/* Stepper dot row (capture / review / identify). Decorative; the text says the step. */
+.ff-steps { display: flex; gap: 0.375rem; justify-content: center; }
+.ff-steps > i { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: color-mix(in srgb, var(--color-violet-500) 45%, transparent); }
+.ff-steps > i[aria-current='step'], .ff-steps > i.is-done { background: var(--color-gold-400); }
+/* Determinate bar for "identifying": moves only when something real happened. */
+.ff-progress { height: 0.5rem; border-radius: 9999px; background: color-mix(in srgb, var(--color-violet-500) 28%, transparent); overflow: hidden; }
+.ff-progress > i { display: block; height: 100%; width: var(--ff-fill, 0%); background: var(--color-gold-400); transition: width 0.8s ease-out; }
+.ff-rise { animation: ff-rise 0.45s ease-out both; }
+@keyframes ff-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ff-btn, .ff-progress > i { transition: none; }
+  .ff-rise { animation: none; }
+}
+/* Pre-hydration gate: the Home first-time swap must not flash the returning layout. */
+.ff-gate[data-ready='false'] { opacity: 0; }
+.ff-gate[data-ready='true'] { animation: ff-rise 0.3s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .ff-gate[data-ready='true'] { animation: none; } }
