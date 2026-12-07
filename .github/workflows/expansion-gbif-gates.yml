@@ -5,6 +5,12 @@ name: Expansion GBIF gates
 # no secret, no database write, no deploy. Output is a CSV artifact a human reads.
 # Dispatch is the owner's call; this file alone starts nothing.
 on:
+  push:
+    branches: [coord/expansion-gates]
+    paths:
+      - scripts/expansion/gbif_gates.py
+      - scripts/expansion/test_gbif_gates.py
+      - .github/workflows/expansion-gbif-gates.yml
   workflow_dispatch:
     inputs:
       limit:
