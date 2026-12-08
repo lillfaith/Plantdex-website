@@ -14,3 +14,9 @@ Verification: `npx vitest run` full suite 3160 passed; tsc, eslint, `npm run che
 
 ## REAL-DEVICE checklist (all NOT run)
 1. iPhone: Scan landing shows camera without scrolling; one sign-in choice. 2. Take photo opens the system camera at once; cancel returns cleanly; permission denied path. 3. Library identify stays identify-only. 4. Processing screen with real provider latency. 5. Celebration at Larger Text accessibility sizes. 6. Keyboard on the sign-in form. 7. After redeploying herbdex-action: a future-dated sighting does not master a card.
+
+## Coordinator review of 0021 and the one-day allowance (owner request)
+- **Same rule in both places.** Server/client: `latestCountableDate(now)` = UTC calendar date of now + 24h, i.e. UTC today + 1. Migration 0021: `date <= (now() at time zone 'utc')::date + 1`. Identical bound. A row accepted at insert time t (date <= UTC(t)+1) also counts at any later reconcile time t2 >= t, so the database never stores a row the function later refuses, and vice versa.
+- **The allowance cannot buy premature mastery.** Mastery is count-based (`qualifiesForMastery` reads the number of countable sightings, `SIGHTINGS_FOR_MASTERY`), and `reconcileMastery` stamps `mastered_at` with the reconcile time, never the sighting's date. A sighting dated tomorrow therefore achieves exactly what the same sighting dated today achieves: nothing earlier, nothing extra. Dates further ahead are refused by the function now and by the table once 0021 is applied.
+- **Existing data.** `not valid` means existing rows are not checked, so applying 0021 cannot fail on old data; existing future-dated rows stay in the journal and simply do not count until their date arrives. No mastery already recorded is revoked.
+- Status: 0021 written, NOT applied; `herbdex-action` redeploy on TEST needed for the server rule to take effect there. Both await owner approval.
