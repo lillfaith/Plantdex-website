@@ -9,8 +9,8 @@
  */
 import { nativeLightImpact, preloadNativeHaptics } from './native-wrapper/native-haptics';
 
-/** Kept so call sites need no change; both kinds are the same light impact. */
-export type HapticKind = 'tap' | 'success';
+/** Kept so call sites need no change; every kind is the same light impact. */
+export type HapticKind = 'tap' | 'success' | 'capture' | 'match';
 
 export type HapticChannel = 'native' | 'none';
 

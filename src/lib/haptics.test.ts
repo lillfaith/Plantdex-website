@@ -39,7 +39,9 @@ describe('haptics: native only, light impact, no-op on the web', () => {
       expect(readFileSync(f, 'utf8')).toContain("from '@/lib/haptics'");
     }
     for (const f of ['src/components/scan/ScanPanel.tsx', 'src/components/scan/CameraCapturePanel.tsx']) {
-      expect(readFileSync(f, 'utf8')).not.toContain('haptic');
+      // V1.1: the scan screens may fire only the two earned scan moments, never on a refusal.
+      const calls = [...readFileSync(f, 'utf8').matchAll(/haptic\('(\w+)'\)/g)].map((m) => m[1]);
+      for (const kind of calls) expect(['capture', 'match']).toContain(kind);
     }
   });
 });

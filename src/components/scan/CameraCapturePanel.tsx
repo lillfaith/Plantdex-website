@@ -9,6 +9,7 @@ import {
 } from '@/lib/scan-capture-camera';
 import { ANONYMOUS_CAPTURE_SCOPE, type CaptureState } from '@/lib/scan-capture';
 import { captureStateCopy, isAppleWebKit } from '@/lib/scan-capture-copy';
+import { haptic } from '@/lib/haptics';
 import { SHUTTER_MS, shutterPlan } from '@/lib/scan-shutter';
 import { captureWithNativeCamera, loadNativeCameraDeps, nativeCaptureEnabled } from '@/lib/native-wrapper/native-camera';
 
@@ -54,6 +55,7 @@ export function CameraCapturePanel({
   const [shutter, setShutter] = useState<{ flash: boolean; brackets: boolean } | null>(null);
   const shutterTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const shutterActive = useRef(false);
+  const nativeRef = useRef(false);
   useEffect(
     () => () => {
       if (shutterTimer.current) clearTimeout(shutterTimer.current);
@@ -69,6 +71,7 @@ export function CameraCapturePanel({
   const fireShutter = () => {
     if (shutterActive.current) return;
     shutterActive.current = true;
+    haptic('capture');
     setShutter(shutterPlan(typeof window === 'undefined' ? null : window.matchMedia?.bind(window)));
     shutterTimer.current = setTimeout(() => {
       shutterActive.current = false;
@@ -91,7 +94,7 @@ export function CameraCapturePanel({
      * browser fires one. Safari fires neither reliably, which is why "Try again" always re-asks.
      */
     const reread = () => {
-      if (document.visibilityState === 'hidden') return;
+      if (nativeRef.current || document.visibilityState === 'hidden') return;
       void camera.refresh().then(() => setState(camera.state));
     };
     document.addEventListener('visibilitychange', hide);
@@ -127,7 +130,29 @@ export function CameraCapturePanel({
    * the SAME `onCaptured` as a web frame, so it joins the same capture session and receipt path in
    * `ScanPanel`; it is never the library. Returns true when it handled the tap.
    */
-  const [native, setNative] = useState(false);
+  const [native, setNativeState] = useState(false);
+  const setNative = (value: boolean) => {
+    nativeRef.current = value;
+    setNativeState(value);
+  };
+  useEffect(() => {
+    if (!native || state !== 'denied') return;
+    const recheck = () => {
+      if (document.visibilityState === 'hidden') return;
+      void loadNativeCameraDeps().then(async (deps) => {
+        if (deps && (await deps.checkPermission()) !== 'denied') {
+          setNative(false);
+          setState('not-asked');
+        }
+      });
+    };
+    document.addEventListener('visibilitychange', recheck);
+    window.addEventListener('focus', recheck);
+    return () => {
+      document.removeEventListener('visibilitychange', recheck);
+      window.removeEventListener('focus', recheck);
+    };
+  }, [native, state]);
   const openNative = async (): Promise<boolean> => {
     if (!nativeCaptureEnabled()) return false;
     setState('prompting');
@@ -152,7 +177,13 @@ export function CameraCapturePanel({
       setState('denied');
       return true;
     }
-    return false; // unavailable or failed: the ordinary web path and the library picker
+    if (result?.kind === 'failed') {
+      // On a device the system camera is the only camera; the web path would show a wrong, empty preview.
+      setNative(true);
+      setState('error');
+      return true;
+    }
+    return false; // unavailable: the ordinary web path and the library picker
   };
 
   const open = async () => {

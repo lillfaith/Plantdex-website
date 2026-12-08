@@ -49,6 +49,13 @@ export function captureStateCopy(
       openLabel: 'Try again',
     };
   }
+  if (options.native && state === 'error') {
+    return {
+      message: `The camera could not take a photo. Try again. ${LIBRARY}`,
+      canOpen: true,
+      openLabel: 'Try again',
+    };
+  }
   switch (state) {
     case 'not-asked':
       return {
