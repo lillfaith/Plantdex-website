@@ -151,7 +151,7 @@ export function HerbCard({
             />
           ) : (
             <>
-              <MysteryCard herb={herb} anonymous />
+              <MysteryCard herb={herb} />
               {/*
                 THE CAPTION NAMES WHAT ACTUALLY OPENS THE CARD. "Not discovered" is right
                 for a printed card and wrong for a locked Field Card, where going outdoors

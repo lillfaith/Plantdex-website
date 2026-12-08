@@ -1,12 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { getCatalogueEntry } from '@/lib/catalogue';
-import { assetPath } from '@/lib/asset-path';
 import { GROWTH_STAGE_LABEL } from '@/lib/sightings';
 import { useSightingsStore } from '@/lib/sightings-store';
 import { SightingPhoto } from './SightingPhoto';
+import { SightingSprite } from './SightingSprite';
 import { NextActionButton } from '@/components/ui/NextActionButton';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 
@@ -80,14 +79,7 @@ export function JournalView() {
                 <div className="flex items-start gap-3">
                   {herb && (
                     <Link href={`/herbdex/${herb.id}`} className="shrink-0">
-                      <Image
-                        src={assetPath(herb.sprite)}
-                        alt=""
-                        aria-hidden="true"
-                        width={276}
-                        height={276}
-                        className="h-14 w-14 rounded-lg bg-plum-700/70 object-contain"
-                      />
+                      <SightingSprite herbId={herb.id} name={herb.commonName} />
                     </Link>
                   )}
                   <div className="min-w-0 flex-1">

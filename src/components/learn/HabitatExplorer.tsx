@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useMemo, useRef, useState } from 'react';
 import { assetPath } from '@/lib/asset-path';
 import { PlantSprite } from '@/components/PlantSprite';
+import { hasSprite } from '@/lib/plant-sprites';
 import { PlantdexIcon } from '@/components/icons/PlantdexIcon';
 import { HABITAT_VIEW_COPY, habitatsViewModel, type HabitatTile } from '@/lib/habitat-view-model';
 import { EMPTY_PREFERENCE } from '@/lib/region-preference';
@@ -44,7 +45,13 @@ function Tile({ tile, onOpen }: { tile: HabitatTile; onOpen: (t: HabitatTile) =>
             <PlantSprite herbId={tile.herbId} alt="" stage="flowering" fit frozen />
           </span>
         ) : (
-          <PlantdexIcon name="locked" className="mb-3 text-3xl text-plum-950/40" aria-hidden="true" />
+          hasSprite(tile.herbId) ? (
+            <span className="block w-14">
+              <PlantSprite herbId={tile.herbId} alt="" stage="flowering" fit frozen className="plant-silhouette" />
+            </span>
+          ) : (
+            <PlantdexIcon name="locked" className="mb-3 text-3xl text-plum-950/40" aria-hidden="true" />
+          )
         )}
       </span>
       <span className="mt-1 text-[0.8rem] leading-tight font-bold">{got ? tile.commonName : `No. ${num}`}</span>

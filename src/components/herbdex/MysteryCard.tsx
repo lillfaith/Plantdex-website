@@ -70,7 +70,7 @@ export function MysteryCard({
   playOnce?: boolean;
   onPlayEnd?: () => void;
   className?: string;
-  /** Grid tiles: never draw the species' own silhouette, so a face-down card says nothing about which plant it is. */
+  /** Opt out of the shape-only silhouette (owner-authorised for Collection and Explore tiles; the default). */
   anonymous?: boolean;
 }) {
   const number = `#${String(herb.cardNumber).padStart(2, '0')}`;
