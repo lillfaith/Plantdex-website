@@ -75,9 +75,9 @@
   --color-violet-100: #f6ebfd;
 
   /* Card gold — display type and frames. */
-  --color-gold-500: #ffd54a;
-  --color-gold-400: #ffe27a;
-  --color-gold-300: #fff0b3;
+  --color-gold-500: #e3bd62;
+  --color-gold-400: #ecd079;
+  --color-gold-300: #f3e1a6;
 
   /*
    * THE GILT EDGE ROUND EVERY CARD PREVIEW — see `@utility card-frame`.
@@ -4071,8 +4071,8 @@ html[data-welcome='pending'] .welcome-cover {
   --color-violet-200: #ecd4fb;
   --color-violet-300: #ddd0ef;
   --color-violet-400: #dd9ef6;
-  --color-gold-300: #fff0b3;
-  --color-gold-400: #ffe27a;
+  --color-gold-300: #f3e1a6;
+  --color-gold-400: #ecd079;
   color: var(--color-violet-100);
   /* D2.3.1: a flat plum surface, one hairline, square corners. No gradient, no drop shadow, no rounded website card. */
   border: 1px solid var(--d2-plum-700);
@@ -4820,8 +4820,8 @@ dialog.pd-learn[open] { display: flex; flex-direction: column; }
    carries data-shade (Field Pass, Scan, Journal, Learn, Quests) printed dark-purple-on-midnight (1.3-2.1:1). Restore the ground's own tokens. */
 main[data-ground='midnight'][data-shade] {
   --color-violet-400: #dd9ef6;
-  --color-gold-300: #fff0b3;
-  --color-gold-400: #ffe27a;
+  --color-gold-300: #f3e1a6;
+  --color-gold-400: #ecd079;
 }
 main[data-ground='midnight'][data-shade] .text-mystery-pink { color: var(--color-mystery-pink); }
 main[data-ground='midnight'][data-shade] .text-mystery-orchid { color: var(--color-mystery-orchid); }
@@ -4992,3 +4992,5 @@ dialog.pd-learn { background: var(--d2-plum-950); color: var(--d2-lav-100); --d2
 .pd-card::after { right: -12px; bottom: -12px; transform: rotate(180deg); }
 .pd-eyebrow::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--d2-gold-300); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); vertical-align: 0; }
 .d2-btn, .pd-btn { image-rendering: pixelated; }
+.eh-reading .arcade-key { background: var(--d2-gold-500); color: var(--d2-ink); box-shadow: inset 0 1px 0 var(--d2-gold-100), 0 2px 0 var(--d2-gold-700); }
+.eh-reading :is(h1, h2, h3, h4, p, li, summary) { overflow-wrap: anywhere; }
