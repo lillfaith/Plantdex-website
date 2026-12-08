@@ -29,3 +29,19 @@ Other axes: printed completeness COMPLETE 81, COMPLETE with conflicts 2, UNFINIS
 
 ## Decisions that are the owner's, not made here
 Model A/B/C; collection id; scanner behaviour for the five synonym cases; whether research cautions replace or accompany any printed wording; XP/ladder treatment; release order.
+
+## Revision 2026-12-08: modified Option B, card track separate from companion track
+Owner decisions: modified Option B (real-world, camera-discoverable collectibles with full progression and normal XP; digital collection independent of physical printing; Field Cards unchanged) and **companion sprites never block a card**. Optional profile content no longer blocks release; safety, identification, accuracy and human-review gates still do. Full plan: `EXPANSION-INTEGRATION-PLAN.md`. The readiness classes above are kept for continuity; the two tracks below supersede them for release planning (`expansion-readiness-85.csv` columns `card_track`, `card_gates_open`, `card_optional_followups`, `companion_track`, `companion_fallback`, `companion_blocks_card`).
+
+| Card track | Cards | Open gates |
+|---|---|---|
+| CARD-REVIEW-READY | 77 | universal only: qualified review sign-off, owner activation, automated web assets, shared architecture; 54 of them also need owner art approval (23 have approved art: proposed wave 1) |
+| CARD-NEEDS-REQUIRED-CONTENT | 3 | #62, #135: species-specific caution for a P1 hazard; #100: fewer than 3 identification features |
+| CARD-HOLD-TAXONOMY | 5 | #107, #116, #123, #124, #126 |
+
+| Companion track | Cards | At card launch |
+|---|---|---|
+| COMPANION-NOT-STARTED | 80 | shared planted-seed placeholder "Companion coming soon"; earned stage kept and shown in words; real sprite appears automatically at the earned stage when approved |
+| COMPANION-CONFLICT | 5 (#57-61) | same placeholder until the approval ruling and audit |
+
+Reviewer flags carried on the card track: 24 Priority-1 cards have no sourced look-alike; the reviewer decides per card whether one is required before release. All 85 remain release-blocked pending qualified human review; nothing is activated or assigned a collection id.

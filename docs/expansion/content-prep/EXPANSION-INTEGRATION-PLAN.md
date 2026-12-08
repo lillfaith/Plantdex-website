@@ -1,17 +1,121 @@
-# Expansion integration plan, cards #57-141 (assessment and proposed sequence; nothing built)
+# Expansion integration plan, cards #57-141 (plan only; nothing built, activated or assigned)
 
-Read-only assessment of `src/` at `845a35ec`. No app code, gameplay, XP or progression was changed. All 85 cards remain release-blocked pending qualified human botanical and medicinal-safety review.
+Revised 2026-12-08 for two owner decisions: (1) **modified Option B** is the long-term architecture; (2) **card releases are decoupled from Garden companion sprite completion**. Planning documents only: no app code, collection id, activation, sprite, deployment or production change. The original 45-card App Store launch remains the priority; nothing here is scheduled ahead of it, and every app change below ships behind a flag that is off.
 
-## 0. The decision everything else hangs on (owner, category E)
-The app has exactly two seams for cards beyond the printed 45, and they behave very differently.
-| Model | How cards arrive | Deck-wide effect | Notes |
-|---|---|---|---|
-| **A. Digital-only catalogue entries** (the Field Card seam, `DIGITAL_ONLY_ENTRIES` in `catalogue.ts`) | typed `Herb` entries beside `FIELD_CARDS`; `CATALOGUE` grows, `PRINTED_CARDS` does not | none on XP, level ladder, research, knowledge check, garden, `masteryTotals`, "whole deck" achievement | Cards would be readable and discoverable but structurally unable to be learned, mastered, or pay XP (`tracksMastery` = printed only). `collection.ts` needs a declared collection id or `collectionOf()` silently files them in Collection 01. Seed Shelf eligibility and scanner matching DO change (below) |
-| **B. Printed-deck expansion** (`herbs.json` via `build_deck.py`) | 85 more rows in `DECK`/`BACKS` | everything that reads `PRINTED_CARDS` changes (table in section 2) | Contradicts the standing rule that `COLLECTIONS`/`PRINTED_COLLECTIONS` holds one entry until a second deck is really printed. Needs owner ruling on what the 85 are |
-| C. Limited profile mode (`limited-profile-eligibility.md`) | a render gate | none | Shows taxonomy, art, habitat, range only. Healing traits, compounds, preparations, parts, taste disabled |
-Nothing below is scheduled until the owner picks. Estimates are per model where they differ.
+Unchanged and binding: every printed statement (traits, compounds, parts, preparations, names, taste/aroma, encounter, stats, icons, art) is preserved; every evidence classification and safety flag in `profiles/` and `research/` is preserved and never upgraded; nothing is human-verified; **all 85 remain release-blocked until a qualified human botanical and medicinal-safety review signs each one off.**
 
-## 1. Integration assessment, by surface
+## 0. Owner decisions recorded
+| Decision | Status |
+|---|---|
+| Architecture: modified Option B (real-world discoverable collectibles with full discovered -> learned -> mastered progression, normal XP, knowledge check, companion growth) | DECIDED |
+| Digital collection membership independent of physical deck availability | DECIDED |
+| XP-unlocked Field Cards (#48-56) stay a separate category, unchanged | DECIDED |
+| Companion sprites are NOT an activation prerequisite; placeholder "Companion coming soon" | DECIDED |
+| Optional profile content does not block release; safety, identification, accuracy and human-review gates do | DECIDED |
+| Collection id / name for #57-141 | OPEN (not assigned; written below as `<COLLECTION_02>`) |
+| XP ladder extension values, collection-level achievements | OPEN (owner) |
+| Taxonomy rulings #107, #116, #123, #124, #126; sprite-approval conflict #57-61; art approval for 54 cards | OPEN (owner) |
+
+## 1. Target architecture (modified B)
+
+### 1.1 Two orthogonal facts per card: KIND and PHYSICAL AVAILABILITY
+Today one fact does two jobs: `PRINTED_CARDS` means both "progression-bearing collectible" and "exists in a printed deck", and `tracksMastery()` is `getPrintedCard()`. The plan splits them.
+- **`kind`**: `collectible` (camera-discoverable; discovered -> learned -> mastered; pays XP; in knowledge-check pool, research supply, Garden) or `fieldCard` (XP-unlocked, the existing #48-56 behaviour, untouched: pays 0 XP, no learning/mastery, own locked state).
+- **Collection**: each card declares one collection; `COLLECTIONS` gains `<COLLECTION_02>` as a *digital collectible collection*. Collection 01 and Field Cards keep their ids.
+- **Physical availability** lives on the collection, not the card: `physical: { status: 'in-print' | 'not-printed' }` (no dates, prices, scarcity or preorder fields; CLAUDE.md commerce rules). Collection 01 = `in-print`; `<COLLECTION_02>` = `not-printed` until manufactured. Only `in-print` collections may show `DeckCta`/shop copy or "physical card" wording; a not-printed card page never claims a buyer holds the card.
+- `tracksMastery(id)` becomes `kind === 'collectible' && isActive(id)`; every consumer of `PRINTED_CARDS` that means "progression" (XP, `masteryTotals`, `KNOWLEDGE_CHECK_POOL`, `RESEARCH_POOL`, garden, achievements) reads `COLLECTIBLE_CARDS`; anything that means "the physical deck" (shop, `/start` deck copy, `KNOWN_CARD_ISSUES` "your card is wrong" notes) reads the physical flag.
+- CLAUDE.md rule "nothing may claim a second collection exists" is re-scoped at implementation to "nothing may claim a second **printed** deck exists"; `collection.test.ts` keeps `PRINTED_COLLECTIONS` at one and adds a test that a not-printed collection never renders shop/physical copy. (Rule edit requires the owner's sign-off in that PR.)
+
+### 1.2 Data source
+`build_deck.py` remains the only writer of card data. It gains a collection dimension (`DECK` rows carry `collection`), and the 85 rows are **generated from the staged records** (`records/batch-*.json`, already verified against the art) by a new pipeline step rather than hand-typed. `herbs.json` stays generated, never hand-edited. Supplemental layers (`FIELD_NOTES`, `SITE_CAUTIONS`, `CARD_SOURCES`, `TRAIT_EVIDENCE`, habitat assignments) are emitted only for content a reviewer has approved; unverified sources are never cited.
+
+### 1.3 Incremental activation of individually approved species
+- `src/data/active-expansion.json` (generated from a reviewed, owner-signed list) names activated ids. A card not on it is **absent from the built catalogue**: no route, not in totals, not in the matcher, not in Seed Shelf eligibility, not in research supply. So an unapproved card cannot leak partially.
+- Activation is additive and per card (waves). A whole-feature flag (`NEXT_PUBLIC_EXPANSION`, default off) gates the lot; TEST first.
+- Server: `npm run sync:edge-shared` carries the same list to `herbdex-action`; the function must be redeployed with each wave or server mastery/research recompute against the old set (`edge-shared.test.ts` catches drift, not a stale deploy).
+- **SQL allow-lists:** `0013_leaderboard_integrity.sql` hard-codes card ids in `array[...]` predicates (lines ~26, 86, 110). An activated expansion species would be rejected or unscored there. Each wave therefore needs a TEST migration (and, after owner approval, production) that reads the active list or extends the arrays. Audit 0014/0016-0019 for the same pattern at implementation.
+
+### 1.4 Camera-required discovery
+Expansion collectibles are discoverable **only** through the capture-gated scan path (camera capture -> identify -> receipt -> `confirm_scan` -> discovery; 0016 enforcement). No `DiscoverPanel` two-tap path, no library-photo path (library stays identify-only), no reveal-to-discover. Reveal may still open reading only after review approves it, never discovery. Learning (printed facts only) and mastery (`SIGHTINGS_FOR_MASTERY`) are the same rules as Collection 01.
+
+### 1.5 Progress: per collection and overall
+- `profile-stats`/`ProgressHeader` gain per-collection completion and an overall figure; existing surfaces that show "collection %" keep meaning **Collection 01** by default so a returning player at 45/45 does not see their completion drop to 35% on activation day.
+- XP: normal card XP (face value from the card, as Collection 01). The level ladder is **extended upward only**; existing thresholds and Field Card thresholds (600-14,000) are untouched (`progression.test.ts`). Field Cards will unlock earlier in a player's journey once more XP exists; documented, accepted unless the owner says otherwise.
+- Achievements: existing predicates (e.g. "whole deck", `achievements.ts:109`) are pinned explicitly to Collection 01 so they mean the same thing tomorrow; collection-level achievements for `<COLLECTION_02>` are an owner decision, not invented here.
+
+### 1.6 Backward compatibility with existing player data
+Additive only. Stored state keys herb ids (scientific-name ids, distinct from all 54 existing ids); no field is renamed, so `STORAGE_VERSION` does not change. Recorded achievements, mastery and research completions are never revoked (they are recorded, not recomputed). Seed Shelf rows stay write-once; a shelved species that becomes an active card shows as "grown" once discovered by camera (existing derived rule; no migration). Server tables are keyed `(user_id, herb_id text)` with no deck foreign key; only the SQL allow-lists in 1.3 need changing. Account export/deletion unchanged.
+
+### 1.7 Companion decoupling (owner, 2026-12-08)
+- **Stage is already independent of art.** `stageForState()` derives the growth stage from mastery; nothing stores a sprite. So the player's earned stage exists whether or not a sprite does.
+- **Fallback:** `PlantSprite` currently `return null`s with no sprite (`PlantSprite.tsx:89`). Add `companionAvailable(id)` = manifest entry exists in `sprites.json`. When false, Garden beds, `GrowthSprite`, `GardenPreview`, `RecentFinds`, `CardShowcase`/`SpeciesHero` render ONE shared, hand-authored pixel **planted-seed** placeholder (a marked mound in the existing sprite style), captioned "Companion coming soon", with the earned stage still printed in words (e.g. "Learned - companion coming soon"). A seed **packet** is deliberately not used: packets mean "Seed Shelf, no card" and the code keeps the two unconfusable.
+- **Automatic swap:** when an approved sprite is built, its manifest entry appears and the same components render the real sprite at `stageForState()`; no rediscovery, no XP, no re-learning, no stored flag, no migration.
+- Avatar/sidekick pickers list only species with sprites (`resolveProfile` falls back as today), so no badge ever shows a placeholder.
+- `plant-sprites.test.ts` coverage assertion changes from "every card has a sprite" to "every card has a sprite OR is declared placeholder-pending", and Collection 01 stays fully covered.
+- Placeholder: 1 small pixel asset, hand-authored through `build_sprites.py`, audited by `audit_sprites.py`; not generative.
+
+## 2. Release gates: CARD track vs COMPANION track
+**Card activation requires (per card):** (1) printed transcription verified against art [done for 83; #123/#124 unfinished under taxonomy hold]; (2) owner art approval + licence record [23 done, 54 pending among review-ready cards]; (3) taxonomy settled for scanner identity [5 on hold]; (4) >= 3 sourced identification features [84/85]; (5) for Priority-1 hazard cards, a reviewer-approved species-specific caution [2 P1 cards lack any proposed caution]; (6) qualified botanical + medicinal-safety review sign-off, including whether a P1 card needs a look-alike entry [24 P1 cards have none: reviewer decides]; (7) web derivatives built by existing scripts; (8) owner per-card activation.
+**Does NOT block a card:** companion sprites, habitat prose (4 cards; ship unassigned in habitat filters until added), look-alikes on non-P1 cards, regional range sign-off (no regional claim shown until signed off), NOT_FOUND claim follow-up, unverified supplemental sources (stay uncited, supplemental text withheld until verified), glossary extensions, main cutouts, tall previews, card bases, pixel icons, decorative previews.
+**Companion track (independent):** sprite module authored to the standards in section 5 -> built -> audited -> owner approval -> manifest entry -> auto-appears.
+
+Current counts (from `expansion-readiness-85.csv`, columns `card_track`, `card_gates_open`, `companion_track`):
+| Card track | Cards |
+|---|---|
+| CARD-REVIEW-READY (only universal gates open: review, owner approval, automated assets, architecture; 54 also need art approval) | 77 |
+| CARD-NEEDS-REQUIRED-CONTENT (#62 and #135: P1 caution; #100: identification features) | 3 |
+| CARD-HOLD-TAXONOMY (#107, #116, #123, #124, #126) | 5 |
+| Companion track | |
+| COMPANION-NOT-STARTED (placeholder at launch) | 80 |
+| COMPANION-CONFLICT (#57-61 approval ruling) | 5 |
+
+## 3. Revised sequence, effort and critical path
+Categories: A automated; B Claude implementation; C asset creation; D research; E human approval. Working days, one lane, excluding review queue time. All B work starts **after the 45-card launch is stable** (or strictly behind an off flag on an isolated branch) and is TEST-only.
+
+| Step | Work | Cat | Effort | On card critical path? |
+|---|---|---|---|---|
+| 1 | Owner: collection id/name, ladder-extension values, collection achievements yes/no | E | 0.5 d | yes |
+| 2 | Qualified review, wave 1 first (the 23 review-ready cards with approved art), then the rest | E | reviewer-dependent, weeks | **yes (longest)** |
+| 3 | Owner art approval + licence records for 54 cards; #57-61 sprite ruling | E | 1 d | yes for those cards |
+| 4 | Taxonomy rulings, 5 cards | E | 0.5 d + reviewer | only those 5 |
+| 5 | Required research: P1 cautions #62, #135; identification #100 | D | 0.5-1 d (+ reviewer) | only those 3 |
+| 6 | Architecture: kind/collection/physical split, `COLLECTIBLE_CARDS`, `tracksMastery` | B | 3-4 d | yes (parallel with 2) |
+| 7 | Activation list + flag + build-time filtering + edge sync | B | 1.5-2 d | yes (parallel with 2) |
+| 8 | Camera-only discovery for collectibles + SQL allow-list migration on TEST | B | 1.5-2 d | yes (parallel with 2) |
+| 9 | Per-collection/overall progress, ladder extension, Collection-01-pinned achievements | B | 2-3 d | yes (parallel with 2) |
+| 10 | Companion placeholder + auto-swap + test change | B (+C 0.5 d placeholder) | 1-1.5 d | yes (parallel with 2) |
+| 11 | Reusable pipeline: records -> `DECK` rows generator, `--collection`, readiness/inventory scripts parameterised | B | 2 d | yes (parallel with 2) |
+| 12 | Count-pinned tests/copy, matcher coverage (4 shared-genus cases), shelf-flip test | B | 2-3 d | yes (parallel with 2) |
+| 13 | Per wave: `build_deck.py --only`, `build_chips.py`, emit approved layers | A | 0.5 d per wave | yes |
+| 14 | Per wave: flagged TEST rollout, browser/contrast/perf re-measure, edge redeploy + SQL on TEST, owner sign-off; production only with explicit approval | B + E | 1-2 d per wave | yes |
+| 15 | Optional content: look-alikes (41), habitat prose (4), regional sign-off, source verification (372), NOT_FOUND follow-up | D/E | 3-5 d + verification, incremental | **no** |
+| 16 | Companion sprites: 80 new + 5 conflict, in batches of ~10 to the section-5 standard | C then A | 15-25 d authoring | **no** |
+| 17 | Decorative assets: 6 cutouts, 75 tall previews, 10 card bases, pixel icon approvals | C/E | 2-4 d | **no** |
+
+**Critical path to wave 1:** max(step 2 for wave-1 cards, steps 6-12 = **13-17.5 d of B**) + steps 13-14 (~1.5-2.5 d) + step 1. Previously the Garden-complete path included 15-25 d of sprite authoring; that is now entirely off the path (step 16 runs in parallel and lands card by card). Realistically the qualified review, not engineering, sets the date.
+**Totals by category (revised):** A ~0.5 d per wave (~1.5-2 d for all); B 13-17.5 d once + 1-2 d per wave; C 0.5 d placeholder on path, 17-29 d off path; D 0.5-1 d required, 3-5 d optional; E owner ~2.5 d + reviewer weeks.
+
+## 4. Reusable import and asset-processing pipeline (for future collections)
+Stages already exist as scripts in `scripts/content-prep/`; implementation parameterises them by `--collection` and card range rather than #57-141 literals:
+1. `validate.py` (transcription records) -> 2. `validate_research.py` (research return) -> 3. import (unmodified copies under `research/`) -> 4. `build_profiles.py` (seven-layer profiles; no status upgrades) -> 5. `build_asset_inventory.py` -> 6. `build_readiness.py` (card track + companion track) -> 7. NEW records -> `DECK` rows generator -> 8. `build_deck.py --only` -> 9. `build_chips.py` -> 10. approved-layer emitter -> 11. activation list. Steps 1-6 never touch the app; 7-11 run only for owner-approved cards. Every stage is deterministic and re-runnable; no stage generates artwork.
+
+## 5. Companion sprite production standard (reusable)
+Each species: one `scripts/sprite_sources/<id>.py`, three stages (sprout, growing, flowering) plus idle sheet, built by `build_sprites.py`, passing `audit_sprites.py` with no arguments. Checklist, from CLAUDE.md "Animated plant portraits":
+- A named trademark gesture from the plant's own botany; no two species share one; nothing implies a medicinal effect.
+- Frame 0 is a complete, dignified resting pose and ONE connected piece (flood-fill audit).
+- Face placement measured from the assembled art (`_face.py`), never inferred; blush at `mouth_dy - 1`; mouth at 4 on a 7-row face.
+- `_flowerhead.py` for round organs only; disc-in-ring species stack two heads with `face_dy` offset; where an organ cannot carry a face, the face goes immediately below it.
+- Shared `FACE_PALETTE` untouched; each species owns a hue (leaves >= 34 deg from own flower; midtone saturation capped); spread against the existing 54.
+- Frame counts in `SUPPORTED_FRAME_COUNTS`; manifest records the frame-0 ink box; `FRAME_FILL` re-measured if any sprite is wider.
+- No potted or cultivated framing for wild species; no detached parts at rest.
+- Never run the audit beside the test suite; always run the plain build before committing (not `--preview`).
+- Batch of ~10 species per review; owner approves each batch before its manifest entries ship. Draft sprites for #57-61 must be moved into this layout and pass the audit before approval.
+
+## 6. Decisions still the owner's
+Collection id and display name; ladder-extension thresholds; collection achievements; taxonomy rulings (5); art approval (54) and the #57-61 sprite ruling; wave composition and order; whether reviewer-approved supplemental cautions accompany printed wording on each card; production migrations for the SQL allow-lists.
+
+## Appendix A. Surface-by-surface assessment (from the read-only audit at `845a35ec`)
+Column "A: digital-only" is SUPERSEDED (owner chose modified B, 2026-12-08); kept because it records how the Field Card seam behaves, which stays unchanged.
 Legend: AUTO = follows from data with no code change; EXPLICIT = needs a named change; DECISION = owner/product.
 
 | Surface | A: digital-only | B: printed | Evidence / note |
@@ -35,26 +139,3 @@ Legend: AUTO = follows from data with no code change; EXPLICIT = needs a named c
 | Performance / images / storage | `public/cards`: 10 MB, 54 entries; 85 more adds about 14-15 MB; `herbs.json` 64 KB -> about 185 KB and `sprites.json` 84 KB -> about 215 KB, both statically imported into client JS | same | Prefer chips for strips (existing rule); grid uses 400px thumbs; no lazy-loading change needed; re-measure with the existing method, do not assume |
 | Collection structure | EXPLICIT: declare a digital collection like `FIELD_CARDS_COLLECTION`; copy may not claim a second printed deck | DECISION | `COLLECTIONS` rule in CLAUDE.md; `collection.test.ts` |
 
-## 2. What auto-supports vs what needs an explicit change (summary)
-AUTO (data-driven once a card exists): static routes, matcher indexing, shelf-eligibility flip, knowledge-check pool (B), research pools (B), filters (given habitat rows), XP derivation (B).
-EXPLICIT: card rows (`build_deck.py` for B; typed entries for A), `HABITAT_ASSIGNMENTS`, profile layer files (`FIELD_NOTES`, `SITE_CAUTIONS`, `CARD_SOURCES`, evidence), sprites and `sprites.json`, derivative images, collection declaration, copy that says 45/54, tests that pin counts, edge sync + redeploy (B), source registry entries with `verified:true`.
-DECISION: model A/B/C; collection id; ladder extension; achievements; scanner enablement for the 5 synonym cases; whether `Healing Traits` go live on any card before review.
-
-## 3. Proposed sequence
-Categories: A = automated (script run, no judgement); B = Claude implementation (code, tests); C = asset creation (human or generative); D = research gaps; E = human approval. Estimates are working days for one lane, excluding review queue time.
-
-| Step | Work | Cat | Effort |
-|---|---|---|---|
-| 1 | Owner picks model A, B or C and a collection declaration | E | 0.5 d (decision) |
-| 2 | Qualified botanical + medicinal-safety review of the 85 (P1 hazards first: 57 cards; then P2, P3) | E | reviewer-dependent; weeks |
-| 3 | Taxonomy rulings: 5 synonym cases, 14 unchecked-POWO names; decide scanner stance | E | 0.5 d + reviewer |
-| 4 | Fill research gaps: 25 missing cautions, 41 missing look-alikes, 4 habitats, 1 identification, 82 cards with NOT_FOUND items, Usable Parts Guide PDF, unverified sources | D | 3-5 d research + human verification of 372 sources |
-| 5 | Approve art: 62 cards' approval not recorded; licence records; ruling on #57-61 sprite approval conflict | E | 1 d owner |
-| 6 | Create missing art: 6 main cutouts, 10 card bases and 75 tall previews if wanted (not read by app) | C | 2-4 d |
-| 7 | Author 85 sprite modules (80 new + 5 reviewed), each 3 stages with named gesture, then `build_sprites.py`, `audit_sprites.py` | C then A | 15-25 d authoring; 0.5 d build |
-| 8 | `build_deck.py` rows (B) or typed entries (A), run `--source`/`--only`, `build_chips.py` | B then A | 2 d (B) / 1 d (A) |
-| 9 | Habitat assignments, region lists, source registry, `FIELD_NOTES`/`SITE_CAUTIONS`/`TRAIT_EVIDENCE` from `profiles/` (only the reviewer-approved subset) | B | 3-4 d |
-| 10 | Update count-pinned tests/copy; matcher/coverage tests for the 4 shared-genus cases; shelf-flip test | B | 2-3 d |
-| 11 | (Model B only) ladder extension, achievements, research sizing, edge sync + redeploy | B + E | 3-4 d + owner |
-| 12 | Feature-flagged rollout: old and new rules coexist, flag off until owner sign-off; browser/contrast/perf re-measure | B | 2 d |
-Critical path: steps 1 -> 2 -> 4/5 -> 9. Step 7 is the longest and independent of review. Shipping a subset (per-card flag) is possible: the review queue is per card.

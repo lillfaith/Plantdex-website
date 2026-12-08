@@ -31,3 +31,7 @@ Generated from `assets-inventory-85.csv` (`scripts/content-prep/build_asset_inve
 - 112 chip: `build_chips.py`, automatic from the 800 fronts.
 - Sprite sheets and `sprites.json`: `build_sprites.py` only AFTER a species module is authored. Authoring 80 modules is asset creation, not a script run.
 - Estimated runtime image weight if added: about 14 to 15 MB across the five WebP sets and sprite sheets (current 54 entries: `public/cards` 10 MB).
+
+## Revision 2026-12-08: what actually gates a card
+Companion sprites (all 80 MISSING and 5 CONFLICT rows above) **no longer gate card activation**; a card without an approved sprite shows the shared "Companion coming soon" placeholder (one hand-authored pixel asset, built and audited by the existing sprite scripts) and swaps to its real sprite automatically when one ships. Main cutouts, tall previews, card bases and pixel icons are not read by the app and are optional follow-ups.
+Card-gating assets are only: owner-approved front/back art with a licence record (23 approved, 62 pending) and the automatically derived 800 front, 800 back, 400 thumb, 112 chip and sprite crop (`build_deck.py --only`, `build_chips.py`; no generative work). Sprite production follows the standard in `EXPANSION-INTEGRATION-PLAN.md` section 5, in batches of about 10, off the card critical path.
