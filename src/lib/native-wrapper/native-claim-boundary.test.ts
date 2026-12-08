@@ -30,14 +30,20 @@ describe('a library photo can identify but never reaches claim', () => {
     expect(native).toContain('onCaptured(');
     expect(native).not.toMatch(/onUseLibrary|'import'|claimDiscovery|discover\(/);
   });
-  it('the bridge never selects the photo library and neither it nor the panel claims or discovers', () => {
+  it('the bridge selects the library only in its identify-only picker, never Prompt, and never claims or discovers', () => {
     const bridge = strip(readFileSync('src/lib/native-wrapper/native-camera.ts', 'utf8'));
     expect(bridge).toContain('CameraSource.Camera');
-    expect(bridge).not.toMatch(/CameraSource\.(Photos|Prompt)|pickImages|claimDiscovery|discover\(/);
+    expect(bridge).not.toMatch(/CameraSource\.Prompt|pickImages|claimDiscovery|discover\(/);
+    // Photos appears exactly once, inside pickLibraryPhoto, which has no camera-permission call and returns no `live-camera` frame.
+    expect(bridge.match(/CameraSource\.Photos/g)).toHaveLength(1);
+    const picker = bridge.slice(bridge.indexOf('export async function pickLibraryWithNativePicker'), bridge.indexOf('export async function loadNativeCameraDeps'));
+    expect(picker).not.toMatch(/live-camera|checkPermission|requestPermission/);
   });
-  it('the library picker in ObservationPhotos tags files import, with no native path', () => {
+  it('the library picker in ObservationPhotos tags every library file import, native or not', () => {
     const src = strip(readFileSync('src/components/scan/ObservationPhotos.tsx', 'utf8'));
     expect(src).toContain("source: 'camera' | 'import' = 'import'");
-    expect(src).not.toMatch(/native-camera|loadNativeCameraDeps/);
+    expect(src).not.toMatch(/captureWithNativeCamera|live-camera/);
+    expect(src).toMatch(/pickLibraryWithNativePicker/);
+    expect(src).toMatch(/\), 'import'\);/);
   });
 });

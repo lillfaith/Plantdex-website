@@ -30,6 +30,8 @@ export interface NativeCameraDeps {
   requestPermission(): Promise<NativePermission>;
   /** One system-camera photograph as a readable URL. Throws on cancel or refusal. */
   takePhoto(): Promise<{ url: string }>;
+  /** One photograph chosen from the photo library (CameraSource.Photos). Throws on cancel or refusal. Identify-only. */
+  pickLibraryPhoto?(): Promise<{ url: string }>;
   fetchBlob(url: string): Promise<Blob>;
   prepare(file: File, profile: PrepareProfile): Promise<PreparedImage>;
 }
@@ -77,6 +79,40 @@ export async function captureWithNativeCamera(
   }
 }
 
+export type NativeLibraryResult =
+  | { kind: 'photo'; image: PreparedImage }
+  | { kind: 'cancelled' }
+  | { kind: 'denied' }
+  | { kind: 'unavailable' }
+  | { kind: 'failed' };
+
+/**
+ * ONE LIBRARY PHOTO, IDENTIFY-ONLY. It returns the prepared image and NOTHING that says "live camera":
+ * the caller tags it `import`, which `channelForPhotos` reads as a lookup, so a set holding it can never collect.
+ * It never touches the camera permission and never prompts: the source is fixed to Photos.
+ */
+export async function pickLibraryWithNativePicker(
+  deps: NativeCameraDeps,
+  profile: PrepareProfile = IDENTIFY_PROFILE,
+): Promise<NativeLibraryResult> {
+  if (!nativeCaptureEnabled() || !deps.isNative() || !deps.pickLibraryPhoto) return { kind: 'unavailable' };
+  try {
+    let photo: { url: string };
+    try {
+      photo = await deps.pickLibraryPhoto();
+    } catch (error) {
+      if (isCancel(error)) return { kind: 'cancelled' };
+      if (isDenied(error)) return { kind: 'denied' };
+      return { kind: 'failed' };
+    }
+    const blob = await deps.fetchBlob(photo.url);
+    const image = await deps.prepare(new File([blob], 'native-library.jpg', { type: blob.type || 'image/jpeg' }), profile);
+    return { kind: 'photo', image };
+  } catch {
+    return { kind: 'failed' };
+  }
+}
+
 /**
  * The real Capacitor bindings, resolved lazily. The `if` is a build-time literal: with the flag off the
  * whole body, and both package imports, are removed from the static export.
@@ -101,6 +137,17 @@ export async function loadNativeCameraDeps(): Promise<NativeCameraDeps | null> {
         allowEditing: false,
         correctOrientation: true,
         saveToGallery: false,
+      });
+      if (!photo.webPath) throw new Error('no photo');
+      return { url: photo.webPath };
+    },
+    pickLibraryPhoto: async () => {
+      const photo = await Camera.getPhoto({
+        source: CameraSource.Photos, // never Prompt: the two actions are two buttons
+        resultType: CameraResultType.Uri,
+        quality: 90,
+        allowEditing: false,
+        correctOrientation: true,
       });
       if (!photo.webPath) throw new Error('no photo');
       return { url: photo.webPath };

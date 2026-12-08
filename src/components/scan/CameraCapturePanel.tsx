@@ -169,7 +169,9 @@ export function CameraCapturePanel({
       return true;
     }
     if (result?.kind === 'cancelled') {
+      // Cancel returns cleanly to the photo stage: no second panel, no second tap.
       setState('not-asked');
+      onCancel();
       return true;
     }
     if (result?.kind === 'denied') {
@@ -185,6 +187,19 @@ export function CameraCapturePanel({
     }
     return false; // unavailable: the ordinary web path and the library picker
   };
+
+  /*
+   * "Take photo" OPENS THE NATIVE CAMERA DIRECTLY. This panel mounts only after that tap, so in the wrapper
+   * the system camera is opened on mount instead of asking for a second "Open camera" tap. Permission,
+   * shutter and confirm are the system camera's own and are unchanged. The web path keeps its button.
+   */
+  const autoOpened = useRef(false);
+  useEffect(() => {
+    if (autoOpened.current || !nativeCaptureEnabled()) return;
+    autoOpened.current = true;
+    void openNative();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const open = async () => {
     if (await openNative()) return;

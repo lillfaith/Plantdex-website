@@ -8,6 +8,7 @@ import { CameraCapturePanel } from './CameraCapturePanel';
 import { IDENTIFY_ONLY_LABEL, captureCounter, captureInstruction, isIdentifyOnly, modeFor, rulesFor, slotRequired } from '@/lib/scan-stage';
 import { ADD_ANGLE, LIBRARY_PATH } from '@/lib/scan-first-find';
 import { type ObservationPhoto } from '@/lib/scans';
+import { loadNativeCameraDeps, nativeCaptureEnabled, pickLibraryWithNativePicker } from '@/lib/native-wrapper/native-camera';
 
 /**
  * TWO TO THREE PHOTOGRAPHS OF ONE INDIVIDUAL PLANT.
@@ -327,7 +328,17 @@ export function ObservationPhotos({
             disabled={disabled}
             onClick={() => {
               setCapturingSlot(null); // switching to the library clears any camera panel and its notice
-              inputs.current[(firstEmpty ?? SLOTS[0]!).key]?.click();
+              const target = firstEmpty ?? SLOTS[0]!;
+              const fallback = () => inputs.current[target.key]?.click();
+              if (!nativeCaptureEnabled()) return fallback();
+              // Native: CameraSource.Photos, tagged `import` so the set can never collect.
+              void (async () => {
+                const deps = await loadNativeCameraDeps();
+                const picked = deps ? await pickLibraryWithNativePicker(deps) : ({ kind: 'unavailable' } as const);
+                if (picked.kind === 'photo') {
+                  put(target, new File([picked.image.blob], `library-${Date.now()}.${picked.image.extension}`, { type: picked.image.contentType }), 'import');
+                } else if (picked.kind === 'unavailable') fallback();
+              })();
             }}
             data-scan-library="true"
             className="min-h-11 text-sm font-semibold text-gold-400 underline underline-offset-2 hover:text-gold-300 disabled:opacity-60"

@@ -119,7 +119,7 @@ describe('the wrapper stays out of the static export', () => {
     expect(guard).toBeGreaterThan(-1);
     for (const m of src.matchAll(/import\('@capacitor\/[a-z-]+'\)/g)) expect(m.index!).toBeGreaterThan(guard);
     expect(src).not.toMatch(/^import .* from '@capacitor/m); // no static import
-    expect(src).not.toMatch(/saveToGallery:\s*true|Geolocation|CameraSource\.(Photos|Prompt)/);
+    expect(src).not.toMatch(/saveToGallery:\s*true|Geolocation|CameraSource\.Prompt/);
   });
 
   it('ships no location permission string and no remote server URL', () => {
