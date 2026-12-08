@@ -91,16 +91,13 @@ export function BoardScreen(props: BoardScreenProps) {
   const ownReady = own.ready || shownOwn.source === 'board';
 
   return (
-    <main id="main" data-ground="midnight" data-palette="card" className="mx-auto max-w-xl px-4 py-6 max-sm:pt-16">
+    <main id="main" data-restore="v1" className="mx-auto max-w-xl px-4 py-6 max-sm:pt-16 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
       {/* ── Header: the trophy sits ON the title plate, not beside an empty page ── */}
-      <header className="pd-panel flex items-center gap-3 px-3 py-3">
-        <span className="pd-tile flex h-14 w-14 shrink-0 items-center justify-center !rounded-2xl" data-tone="gold">
-          <PixelIcon uri={illustration('trophy')} size={40} />
-        </span>
-        <div className="min-w-0">
-          <h1 className="font-display text-3xl leading-none font-extrabold text-gold-plate">Field Board</h1>
-          <p className="mt-1 text-[0.8125rem] leading-snug text-violet-300">Opt-in standings built from field work.</p>
-        </div>
+      <header className="flex items-center gap-3">
+        <PixelIcon uri={illustration('trophy')} size={40} />
+        <h1 className="font-display text-3xl leading-none font-extrabold text-gold-plate">
+          Field Board
+        </h1>
       </header>
 
       {/*
@@ -108,78 +105,78 @@ export function BoardScreen(props: BoardScreenProps) {
         here is self-reported. The live-site check looks for this exact heading in the built page,
         so it is in the first render in every state, not behind a tap.
       */}
-      <p className="pd-tile mt-3 px-3 py-2 text-[0.8125rem] leading-snug text-violet-100" data-tone="gold">
-        <strong className="font-extrabold">These scores are provisional.</strong> Plantdex
+      <p className="mt-2 text-xs leading-snug text-violet-200">
+        <strong className="font-bold text-gold-300">These scores are provisional.</strong> Plantdex
         does not verify that anybody went outside, so they are self-reported.
       </p>
 
-      {/* ── The scoreboard: one total, three counted things, each with what it is worth ── */}
-      <section aria-labelledby="own-heading" className="pd-panel mt-3 p-3">
-        <div className="relative flex items-center justify-between gap-3 rounded-xl border-2 border-[var(--card-violet-900)] bg-[var(--card-violet-900)] px-3 py-2.5 shadow-[inset_0_0_0_2px_var(--card-violet-700),0_3px_0_0_var(--card-violet-700)]">
-          <h2 id="own-heading" className="flex items-center gap-1.5 text-[0.8125rem] font-extrabold tracking-[0.12em] whitespace-nowrap text-[var(--card-gold-300)] uppercase max-[359px]:tracking-[0.04em]">
-            <span className="max-[359px]:hidden"><PixelIcon uri={traitBadge('star')} size={18} /></span>
-            Your points
+      {/* ── Your points, on one line ─────────────────────────────── */}
+      <section aria-labelledby="own-heading" className="mt-3">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <h2 id="own-heading" className="text-sm font-bold text-violet-50">
+            Your points{' '}
+            <span className="font-display text-xl font-extrabold text-gold-plate tabular-nums">
+              {own.ready || shownOwn.source === 'board'
+                ? shownOwn.score.points.toLocaleString()
+                : '\u2014'}
+            </span>
           </h2>
-          <p className="font-display text-4xl leading-none font-extrabold tabular-nums" aria-label={`${ownReady ? shownOwn.score.points.toLocaleString() : 'not counted yet'} points`}>
-            {ownReady ? (
-              <>
-                {/* The leading zeros are the counter's ghost digits: smaller and dimmer than the score, set apart by a gap, so only the real number reads as the number. */}
-                <span aria-hidden="true" className="mr-1.5 align-baseline text-xl tracking-wider text-[var(--card-violet-300)] opacity-50">{String(shownOwn.score.points).padStart(5, '0').slice(0, Math.max(0, 5 - String(shownOwn.score.points).length))}</span>
-                <span aria-hidden="true" className="text-[var(--card-gold-500)]">{shownOwn.score.points}</span>
-              </>
-            ) : (
-              <span aria-hidden="true" className="text-[var(--card-gold-500)]">{'\u2014'}</span>
-            )}
-          </p>
+          <dl className="flex items-center gap-3 text-xs text-violet-200">
+            <MiniStat
+              icon={<PixelIcon uri={illustration('leaf')} size={20} />}
+              label="species"
+              value={ownReady ? shownOwn.score.discoveries : null}
+            />
+            <MiniStat
+              icon={<PixelIcon uri={pixelObject('book')} size={20} />}
+              label="entries"
+              value={ownReady ? shownOwn.score.journalEntries : null}
+            />
+            <MiniStat
+              icon={<PixelIcon uri={traitBadge('star')} size={20} />}
+              label="challenges"
+              value={ownReady ? shownOwn.score.challenges : null}
+            />
+          </dl>
         </div>
-        <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
-          <ScoreTile
-            tone="leaf"
-            icon={<PixelIcon uri={illustration('leaf')} size={26} />}
-            label="species"
-            value={ownReady ? shownOwn.score.discoveries : null}
-            worth={SCORING_RULES[0]?.points}
-          />
-          <ScoreTile
-            tone="pink"
-            icon={<PixelIcon uri={pixelObject('book')} size={26} />}
-            label="entries"
-            value={ownReady ? shownOwn.score.journalEntries : null}
-            worth={SCORING_RULES[1]?.points || undefined}
-          />
-          <ScoreTile
-            tone="gold"
-            icon={<PixelIcon uri={traitBadge('star')} size={26} />}
-            label="challenges"
-            value={ownReady ? shownOwn.score.challenges : null}
-            worth={SCORING_RULES[2]?.points}
-          />
-        </dl>
-        <p className="mt-2 text-[0.8125rem] leading-snug text-violet-300">
+        <p className="mt-1 text-xs leading-snug text-violet-300">
           {shownOwn.source === 'board'
             ? shownOwn.difference === null
               ? 'Counted by the board from your synced records.'
               : `The board counts ${Math.abs(shownOwn.difference).toLocaleString()} ${shownOwn.difference > 0 ? 'fewer' : 'more'} points than this device. It counts only records synced to your account.`
             : 'Counted on this device. Join the board to be ranked by the same rule.'}
         </p>
-        {/* The rules are the SAME three lines as before, kept one tap away. */}
-        <details className="group mt-2 border-t-2 border-[var(--card-violet-100)]">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-extrabold text-violet-100">
-            <span aria-hidden="true" className="text-lg leading-none text-violet-300 transition-transform group-open:rotate-90 motion-reduce:transition-none">
-              &rsaquo;
-            </span>
-            How rankings work
-          </summary>
-          <ul className="space-y-2 pb-1">
-            {SCORING_RULES.map((rule) => (
-              <li key={rule.what} className="flex items-baseline gap-3 text-sm font-bold">
-                <span className="w-12 shrink-0 text-right text-violet-300 tabular-nums">+{rule.points}</span>
-                <span className="min-w-0 text-violet-100">{rule.what}</span>
-              </li>
-            ))}
-          </ul>
-        </details>
       </section>
+
+      {/* ── How rankings work ──────────────────────────────────────── */}
+      <details className="group mt-2 border-y border-violet-500/25">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-bold text-violet-100">
+          <span
+            aria-hidden="true"
+            className="text-lg leading-none text-violet-300 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+          >
+            &rsaquo;
+          </span>
+          How rankings work
+        </summary>
+        {/*
+          THREE LINES, ONE SHAPE. Points in a fixed-width column that ends on the same edge, so
+          "+50", "+15" and "+100" line up whatever their length, then the rule in the same size and
+          weight beside them, on the same baseline. The long explanations that used to sit under
+          each rule and in a closing paragraph are gone; the provisional note above the score
+          stays, and the rules themselves are in `docs/leaderboard.md`.
+        */}
+        <ul className="space-y-2 pb-3">
+          {SCORING_RULES.map((rule) => (
+            <li key={rule.what} className="flex items-baseline gap-3 text-sm font-bold">
+              <span className="w-12 shrink-0 text-right text-gold-400 tabular-nums">
+                +{rule.points}
+              </span>
+              <span className="min-w-0 text-violet-100">{rule.what}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
 
       {access !== 'member' ? (
         <SignedOut access={access} />
@@ -247,32 +244,22 @@ export function BoardScreen(props: BoardScreenProps) {
   );
 }
 
-function ScoreTile({
-  tone,
+function MiniStat({
   icon,
   label,
   value,
-  worth,
 }: {
-  tone: 'leaf' | 'pink' | 'gold';
   icon: React.ReactNode;
   label: string;
   value: number | null;
-  worth?: number;
 }) {
   return (
-    <div className="pd-tile flex flex-col items-center gap-0.5 px-1 py-2" data-tone={tone}>
+    <div className="flex items-center gap-1">
       {icon}
-      <dd className="font-display text-xl leading-none font-extrabold text-violet-100 tabular-nums">
+      <dd className="font-bold text-violet-50 tabular-nums">
         {value === null ? '\u2014' : value.toLocaleString()}
       </dd>
-      <dt className="text-xs font-extrabold tracking-[0.1em] text-violet-100 uppercase max-[359px]:tracking-normal">{label}</dt>
-      {worth !== undefined && (
-        <span className="pd-badge !min-h-0 !border-[1.5px] !px-1.5 !py-0 !text-xs whitespace-nowrap">
-          +{worth}
-          <span className="max-[359px]:sr-only"> each</span>
-        </span>
-      )}
+      <dt className="text-violet-300">{label}</dt>
     </div>
   );
 }
@@ -293,8 +280,8 @@ function Scope({
       aria-pressed={active}
       className={`min-h-11 flex-1 rounded-full px-3 text-sm font-bold whitespace-nowrap transition-colors ${
         active
-          ? 'bg-[var(--card-violet-500)] text-white shadow-[0_3px_0_0_var(--card-violet-900)]'
-          : 'text-violet-100 hover:bg-[var(--card-violet-100)]'
+          ? 'bg-gradient-to-b from-pink-accent to-violet-400 text-violet-deep'
+          : 'text-violet-200 hover:text-violet-50'
       }`}
     >
       {children}
@@ -579,7 +566,7 @@ function Standings({
               className={`flex items-center gap-3 py-2 ${
                 row.isSelf
                   ? 'pd-tile my-1 !rounded-xl px-2'
-                  : 'border-t-2 border-[var(--card-violet-100)] first:border-t-0'
+                  : 'border-t border-violet-500/20 first:border-t-0'
               }`}
             >
               <span className="pd-tile font-display flex h-9 w-9 shrink-0 items-center justify-center !rounded-lg text-lg font-extrabold text-violet-100 tabular-nums" data-tone={row.isSelf ? 'gold' : undefined}>

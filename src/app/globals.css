@@ -5207,3 +5207,25 @@ main[data-restore]:has([data-returning-home]) .home-hero-comp { margin-top: 0.5r
 .home-hero-name { white-space: normal; overflow-wrap: anywhere; }
 .rc-chip { display: inline-flex; min-height: 2.75rem; align-items: center; border-radius: 9999px; border: 1px solid color-mix(in srgb, var(--color-gold-500) 55%, transparent); background: color-mix(in srgb, var(--color-plum-800) 60%, transparent); padding: 0 0.6rem; font-size: 0.8rem; font-weight: 700; color: var(--color-gold-300); text-decoration: none; white-space: nowrap; }
 .rc-chip:hover { background: color-mix(in srgb, var(--color-plum-700) 80%, transparent); }
+
+/* -- Shared restore primitives (lane 1): the original holographic edge and fill, and the d2 `pd-*` vocabulary mapped back to the original panels.
+      Scoped to `[data-restore]`, so a screen opts in by carrying the attribute. -- */
+[data-restore] .holo-border {
+  border: 2px solid transparent; border-radius: 1rem;
+  background: linear-gradient(rgb(50 24 90 / 0.96), rgb(50 24 90 / 0.96)) padding-box, linear-gradient(125deg, #ff9bd8 0%, #c9a8ff 22%, #8fd6ff 46%, #ffb4e6 68%, #a9c6ff 88%, #ff9bd8 100%) border-box;
+  box-shadow: 0 0 14px rgb(255 155 216 / 0.22), 0 0 18px rgb(143 214 255 / 0.18);
+}
+[data-restore] .holo-fill {
+  border-radius: 9999px; color: var(--color-plum-900);
+  background: radial-gradient(120% 140% at 12% 0%, rgb(255 255 255 / 0.55), transparent 42%), radial-gradient(90% 120% at 100% 100%, rgb(150 220 255 / 0.65), transparent 55%), linear-gradient(100deg, #ff86c9 0%, #f79ae6 28%, #d3a4ff 52%, #a9c0ff 76%, #86d6ff 100%);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.6), inset 0 -3px 0 rgb(120 90 200 / 0.25), 0 0 18px rgb(255 134 201 / 0.45), 0 0 24px rgb(134 214 255 / 0.35);
+}
+[data-restore] .pd-panel { background: color-mix(in srgb, color-mix(in srgb, var(--color-plum-700) 91%, white) 74%, transparent); border: 1px solid color-mix(in srgb, var(--color-violet-500) 34%, transparent); border-radius: var(--radius-card); box-shadow: none; color: var(--color-violet-100); }
+[data-restore] .pd-tile { background: color-mix(in srgb, var(--color-plum-800) 80%, transparent); border: 1px solid color-mix(in srgb, var(--color-violet-500) 45%, transparent); border-radius: 0.75rem; box-shadow: none; color: var(--color-violet-100); }
+[data-restore] .pd-tile[data-tone='gold'] { border-color: color-mix(in srgb, var(--color-gold-500) 65%, transparent); }
+[data-restore] .pd-tile[data-tone='leaf'] { border-color: #5aa66a; }
+[data-restore] .pd-tile[data-tone='pink'] { border-color: #c77aa6; }
+[data-restore] .pd-badge { border-radius: 9999px; border: 1px solid color-mix(in srgb, var(--color-gold-500) 70%, transparent); background: color-mix(in srgb, var(--color-gold-500) 18%, transparent); color: var(--color-gold-300); }
+[data-restore] .pd-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; border-radius: 9999px; border: 0; padding: 0 1.5rem; background-image: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)); color: var(--color-violet-deep); font-weight: 800; box-shadow: var(--shadow-card, 0 6px 18px rgb(0 0 0 / 0.35)); text-decoration: none; }
+[data-restore] .pd-btn-quiet { display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid color-mix(in srgb, var(--color-violet-400) 70%, transparent); background: transparent; color: var(--color-violet-100); font-weight: 700; }
+[data-restore] .pd-btn-quiet:hover { background: var(--color-plum-700); }
