@@ -42,12 +42,15 @@ import { confirmFlight, confirmKey, confirmOutcomeKind, withReturnTo, type ScanO
 import { meetsReceiptFloor } from '@/lib/observation-capture-receipt';
 import { haptic } from '@/lib/haptics';
 import { SaveToSeedShelf } from '../seedshelf/SaveToSeedShelf';
+import { integrityVerdict } from '@/lib/screen-signal';
 import { useProviderConsent } from './ProviderConsent';
 import { useFirstScanAgreement } from './useFirstScanAgreement';
 import { FirstScanAgreement } from './FirstScanAgreement';
 import {
   CAMERA_OFF_NOTICE,
   LOOKUP_NOTICE,
+  SUSPECT_ASK_NOTICE,
+  SUSPECT_LOOKUP_NOTICE,
   SIGNED_OUT_NOTICE,
   captureChannelNote,
   channelForPhotos,
@@ -579,15 +582,18 @@ export function ScanPanel() {
   // Consent is part of "can identify": nothing is sent until where photos go is acknowledged.
   const agreementPending = !(agreement.known && agreement.accepted);
   const consentPending = (consent.required && !(consent.known && consent.accepted)) || agreementPending;
+  // A lone suspicious in-app photo asks for one more angle; two suspicious ones are identification-only.
+  const integrity = integrityVerdict(photos);
   const photoMinimum = minPhotosFor(channelForPhotos(photos));
-  const canIdentify = photos.length >= photoMinimum && !outOfScans && !consentPending;
+  const requiredPhotos = Math.max(photoMinimum, integrity === 'ask-another' ? 2 : 0);
+  const canIdentify = photos.length >= photoMinimum && photos.length >= requiredPhotos && !outOfScans && !consentPending;
   // ONE STAGE AT A TIME (scan lane's `stageFor`). `scanStage` because `stage` above is the
   // busy sub-state. Capture stays MOUNTED (only hidden) so held photographs survive the
   // consent and results stages.
   const [consentRequested, setConsentRequested] = useState(false);
   const scanStage = stageFor({
     photoCount: photos.length,
-    minimum: photoMinimum,
+    minimum: requiredPhotos,
     consentNeeded: consentPending,
     consentRequested,
     busy,
@@ -622,6 +628,11 @@ export function ScanPanel() {
 
       <section aria-label="Identify a plant">
         {scanStage !== 'consent' && scanStage !== 'review' && <ScanCollectGate signedIn={!!user} compact />}
+        {integrity === 'ask-another' && (
+          <p role="status" data-integrity-ask="true" className="rounded-2xl border border-violet-500/60 bg-plum-900 p-3 text-sm text-violet-100">
+            <span className="font-semibold text-violet-50">{SUSPECT_ASK_NOTICE.heading}.</span> {SUSPECT_ASK_NOTICE.body}
+          </p>
+        )}
         <div hidden={!showCapture}>
           <ScanStageCapture
             key={cameraKey}
@@ -1280,7 +1291,9 @@ export function ScanPanel() {
                             {(() => {
                               const notice =
                                 sentChannel === 'lookup'
-                                  ? { heading: `${LOOKUP_NOTICE.heading}.`, body: LOOKUP_NOTICE.body }
+                                  ? integrity === 'identification-only'
+                                    ? { heading: `${SUSPECT_LOOKUP_NOTICE.heading}.`, body: SUSPECT_LOOKUP_NOTICE.body }
+                                    : { heading: `${LOOKUP_NOTICE.heading}.`, body: LOOKUP_NOTICE.body }
                                   : sentChannel === 'unspecified'
                                     ? { heading: `${CAMERA_OFF_NOTICE.heading}.`, body: CAMERA_OFF_NOTICE.body }
                                     : { heading: `${SIGNED_OUT_NOTICE.heading}.`, body: SIGNED_OUT_NOTICE.body };
