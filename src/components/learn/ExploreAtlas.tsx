@@ -45,7 +45,19 @@ export function ExploreAtlas({ bands, recordedTotal, deckSize }: { bands: AtlasB
       <ul className="d2-atlas__list">
         {bands.map((band) => (
           <li key={band.habitat}>
-            <Link href="/herbdex" className="d2-band" aria-labelledby={`atlas-${band.habitat}`}>
+            <Link
+              href="/herbdex"
+              className="d2-band"
+              aria-labelledby={`atlas-${band.habitat}`}
+              onClick={() => {
+                // Open the Collection already filtered to this habitat (same session key the grid restores from).
+                try {
+                  sessionStorage.setItem('plantdex.collection.view', JSON.stringify({ habitat: band.habitat }));
+                } catch {
+                  /* storage unavailable: the Collection simply opens unfiltered */
+                }
+              }}
+            >
               <span className="d2-band__art" style={{ ['--crop' as string]: band.crop }} aria-hidden="true">
                 {/* eslint-disable-next-line @next/next/no-img-element -- static export, pixel art, sized by CSS */}
                 <img className="d2-band__pano" src={assetPath(`/env/habitats/habitat-${band.habitat}.png`)} alt="" />
@@ -66,6 +78,7 @@ export function ExploreAtlas({ bands, recordedTotal, deckSize }: { bands: AtlasB
                     <span className="d2-band__mine"> You have collected {mine(band.recordedIds)} of them</span>
                   )}
                 </span>
+                <span className="d2-band__mine mt-1 block font-bold">See {band.label} cards in your Collection &rsaquo;</span>
               </span>
             </Link>
           </li>

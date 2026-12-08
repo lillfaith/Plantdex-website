@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { assetPath } from '@/lib/asset-path';
-import { getAchievement } from '@/lib/achievements';
+import { ACHIEVEMENTS, getAchievement } from '@/lib/achievements';
 import { getCollectibleCard } from '@/lib/deck';
 import { stageForState } from '@/lib/garden';
 import { HABITAT_LABEL } from '@/lib/habitat';
@@ -36,6 +36,7 @@ export function FieldPass({
   const habitatName = stats.topHabitat ? HABITAT_LABEL[stats.topHabitat.habitat] : undefined;
   const title = profile.title ? titleLabel(profile.title, state, habitatName) : null;
   const featuredStage = featured ? stageFor(state, featured.id) : null;
+  const nextBadge = ACHIEVEMENTS.find((a) => !state.achievements[a.id]);
   const pct = Math.round(progress.fraction * 100);
 
   return (
@@ -127,6 +128,17 @@ export function FieldPass({
               {stats.discovered} discovered &middot; {stats.learned} learned &middot; {stats.mastered} mastered of {stats.deckSize}
             </p>
           </div>
+
+          {nextBadge && (
+            <div className="mt-4 flex items-center gap-3 border-t border-plum-950/20 pt-3" data-pass-next-insignia="true">
+              <Insignia id={nextBadge.id} earned={false} size="lg" />
+              <div className="min-w-0">
+                <p className="d2-eyebrow">Next insignia</p>
+                <p className="d2-label break-words">{nextBadge.name}</p>
+                <p className="d2-cap">{nextBadge.description}</p>
+              </div>
+            </div>
+          )}
 
           {profile.pinnedAchievementIds.length > 0 && (
             <ul className="mt-4 flex flex-wrap gap-4" aria-label="Pinned achievements">
