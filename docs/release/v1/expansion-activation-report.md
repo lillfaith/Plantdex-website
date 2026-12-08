@@ -22,7 +22,8 @@ Status: **private TEST build only. Nothing is publicly activated. All content-sa
 | Taxonomy hold, shared genus x4, placeholder, picker exclusion, camera-only, learning rules | AUTOMATED | pass |
 | 0020 content + seed vs catalogue; no other hard-coded list | AUTOMATED | pass |
 | 0020 applied twice + SQL test | LOCAL-POSTGRES | pass |
-| Default bundle contains no draft prose; test export builds and renders the banner | see final section | |
+| Full `npm run verify` (lint, typecheck, deno check, 3,138 tests, default build); default export has 0 files containing draft strings, 0 draft art | AUTOMATED + build | pass |
+| `NEXT_PUBLIC_EXPANSION=test` static export builds (146 herbdex routes); card page prerenders the draft banner | build (not browser-tested) | pass |
 | Real TEST backend, mocked-browser, real device | - | not run |
 
 ## What blocks public activation (unchanged, all gates closed)
