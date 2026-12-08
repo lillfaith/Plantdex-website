@@ -29,9 +29,19 @@ on:
           - vgjehmwcpavflbfhbbrp # test — run here first, always
           - vygiamigomwlvnwkryyl # production — real players
       migration:
-        description: File name under supabase/migrations/ (e.g. 0002_scans.sql)
+        description: File name under supabase/migrations/ (e.g. 0002_scans.sql), or under supabase/seeds/ when directory=seeds
         required: true
         type: string
+      directory:
+        description: >-
+          migrations (default) or seeds. `seeds` holds TEST-ONLY SQL (expansion eligibility seeds, rollbacks and
+          read-only `check-*.sql` probes) and is REFUSED for any project but TEST, in the first step below.
+        required: false
+        default: migrations
+        type: choice
+        options:
+          - migrations
+          - seeds
 
 permissions:
   contents: read
@@ -41,6 +51,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Refuse seeds on any project but TEST
+        # `supabase/seeds/` is TEST-only by definition (the expansion eligibility seed must never reach production). The
+        # guard is a literal comparison against the TEST ref, so no input can widen it.
+        env:
+          PROJECT_REF: ${{ inputs.project_ref }}
+          DIRECTORY: ${{ inputs.directory }}
+        run: |
+          set -euo pipefail
+          if [ "${DIRECTORY:-migrations}" != "migrations" ] && [ "$PROJECT_REF" != "vgjehmwcpavflbfhbbrp" ]; then
+            echo "::error::supabase/$DIRECTORY/ is TEST-only (vgjehmwcpavflbfhbbrp). Refusing $PROJECT_REF."
+            exit 1
+          fi
+          echo "Directory: ${DIRECTORY:-migrations}; project: $PROJECT_REF"
 
       - name: Fail early if the token is missing
         env:
@@ -119,18 +143,20 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           PROJECT_REF: ${{ inputs.project_ref }}
           MIGRATION: ${{ inputs.migration }}
+          DIRECTORY: ${{ inputs.directory }}
         run: |
           set -euo pipefail
+          DIRECTORY="${DIRECTORY:-migrations}"
 
           # A file name, not a path: no directory traversal, and nothing outside the
           # migrations directory can be reached.
           case "$MIGRATION" in
             */*|..*) echo "::error::Give a file name, not a path."; exit 1 ;;
           esac
-          FILE="supabase/migrations/$MIGRATION"
+          FILE="supabase/$DIRECTORY/$MIGRATION"
           if [ ! -f "$FILE" ]; then
             echo "::error::$FILE is not in this repository. Available:"
-            ls supabase/migrations/
+            ls "supabase/$DIRECTORY/"
             exit 1
           fi
 
@@ -158,6 +184,11 @@ jobs:
             exit 1
           fi
           echo "Migration applied."
+          # READ-ONLY PROBES (supabase/seeds/check-*.sql, TEST only) return aggregate counts and function definitions - no
+          # personal data - and are only useful if the result is shown.
+          case "$MIGRATION" in
+            check-*) echo "Probe result:"; head -c 12000 /tmp/response.json; echo ;;
+          esac
 
       - name: Confirm the objects exist
         # Proof rather than assumption: a 200 from the query endpoint means the statement ran,
@@ -177,8 +208,10 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           PROJECT_REF: ${{ inputs.project_ref }}
           MIGRATION: ${{ inputs.migration }}
+          DIRECTORY: ${{ inputs.directory }}
         run: |
           set -euo pipefail
+          DIRECTORY="${DIRECTORY:-migrations}"
           query() {
             python3 -c "import json,sys;print(json.dumps({'query':sys.argv[1]}))" "$1" > /tmp/q.json
             curl -sS --fail-with-body -X POST \
@@ -194,7 +227,7 @@ jobs:
           # Every `public.<table>` the migration names, de-duplicated, in file order. One
           # line deliberately: an indented heredoc inside a YAML block feeds Python its own
           # indentation and dies on it, which is a trap this repository has already hit.
-          TABLES=$(python3 -c "import re,sys;seen=[];[seen.append(n) for n in re.findall(r'public\.([a-z_]+)', open(sys.argv[1]).read()) if n not in seen];print(','.join(seen))" "supabase/migrations/$MIGRATION")
+          TABLES=$(python3 -c "import re,sys;seen=[];[seen.append(n) for n in re.findall(r'public\.([a-z_]+)', open(sys.argv[1]).read()) if n not in seen];print(','.join(seen))" "supabase/$DIRECTORY/$MIGRATION")
           echo "Tables this migration names: $TABLES"
 
           for t in $(echo "$TABLES" | tr ',' ' '); do
