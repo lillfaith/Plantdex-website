@@ -15,6 +15,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: mkdir -p build && python3 scripts/regions/collect_state_evidence_85.py > build/state-evidence-85.json
+      - name: Print result (so it can be read from the job log)
+        run: |
+          echo "BEGIN-EVIDENCE"
+          python3 -c "import json;print(json.dumps(json.load(open('build/state-evidence-85.json')),separators=(',',':'),sort_keys=True))"
+          echo "END-EVIDENCE"
       - uses: actions/upload-artifact@v4
         with:
           name: state-evidence-85
