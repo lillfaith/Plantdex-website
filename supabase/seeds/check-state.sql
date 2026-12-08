@@ -29,12 +29,12 @@ select jsonb_build_object(
     'exec_anon', has_function_privilege('anon', 'public.is_catalogue_herb(text)', 'execute'),
     'exec_service_role', has_function_privilege('service_role', 'public.is_catalogue_herb(text)', 'execute')
   ),
-  'eligible_cards', case when to_regclass('public.eligible_cards') is not null
-    then (select jsonb_build_object(
-            'count', (select count(*) from public.eligible_cards),
-            'by_collection', (select coalesce(jsonb_object_agg(collection_id, c), '{}'::jsonb) from (select collection_id, count(*) c from public.eligible_cards group by 1) x),
-            'collection_02_ids', (select coalesce(jsonb_agg(card_id order by card_id), '[]'::jsonb) from public.eligible_cards where collection_id = 'collection-02-draft')))
-    end,
+  'eligible_cards', case when to_regclass('public.eligible_cards') is not null then jsonb_build_object(
+    'count', ((xpath('/row/c/text()', query_to_xml('select count(*) as c from public.eligible_cards', false, true, '')))[1])::text::bigint,
+    'collection_02_count', ((xpath('/row/c/text()', query_to_xml('select count(*) as c from public.eligible_cards where collection_id = ''collection-02-draft''', false, true, '')))[1])::text::bigint,
+    'collection_01_count', ((xpath('/row/c/text()', query_to_xml('select count(*) as c from public.eligible_cards where collection_id = ''collection-01''', false, true, '')))[1])::text::bigint,
+    'field_cards_count', ((xpath('/row/c/text()', query_to_xml('select count(*) as c from public.eligible_cards where collection_id = ''field-cards''', false, true, '')))[1])::text::bigint
+  ) end,
   'probe_is_catalogue_herb', jsonb_build_object(
     'taraxacum-officinale', public.is_catalogue_herb('taraxacum-officinale'),
     'cornus-florida', public.is_catalogue_herb('cornus-florida'),
