@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -87,7 +88,6 @@ describe('the draft art and data cannot reach a public build', () => {
     expect(cfg).toContain("NEXT_PUBLIC_EXPANSION: process.env.NEXT_PUBLIC_EXPANSION === 'test' ? 'test' : 'off'");
   });
   it('is imported by nothing but expansion.ts', () => {
-    const { execSync } = require('node:child_process') as typeof import('node:child_process');
     const out = execSync(`grep -rln "herbs-expansion" src --include=*.ts --include=*.tsx || true`, { cwd: root, encoding: 'utf8' });
     expect(out.split('\n').filter(Boolean).filter((f) => !f.includes('.test.') && f !== 'src/lib/expansion.ts')).toEqual([]);
   });

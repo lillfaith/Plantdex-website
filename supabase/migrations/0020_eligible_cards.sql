@@ -87,5 +87,7 @@ create or replace function public.is_catalogue_herb(p text)
 returns boolean language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.eligible_cards e where e.card_id = p)
 $$;
-revoke all on function public.is_catalogue_herb(text) from public;
-grant execute on function public.is_catalogue_herb(text) to anon, authenticated, service_role;
+-- A definer function must not be callable by anon (a Supabase default grant). Signed-in callers keep the
+-- execute they already have (the CHECK constraints run as the inserting role), and service_role likewise;
+-- `create or replace` preserves the existing ACL, so they are not re-granted here.
+revoke all on function public.is_catalogue_herb(text) from public, anon;
