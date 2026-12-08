@@ -969,11 +969,19 @@ export function ScanPanel() {
                   result supports and no higher — and it NEVER reads card eligibility to
                   decide what is true. See `scan-summary.ts`.
                 */}
-                <h3 className="font-display text-lg font-bold text-gold-plate">
+                <h3 data-result-headline="true" className="font-display text-2xl leading-tight font-extrabold text-gold-plate [overflow-wrap:anywhere]">
+                  {/* A question until the player confirms: the identifier suggests, the player decides. */}
                   {summary.headline}
+                  {summary.level !== 'none' ? '?' : ''}
                 </h3>
                 <div aria-hidden="true" className="pixel-rule mt-2 w-16" />
                 <p className="mt-2 text-sm font-semibold text-violet-200">{summary.qualifier}</p>
+                {summary.level !== 'none' && result.candidates[0] && (
+                  <p data-match-pct="true" className="mt-1 text-xs font-bold text-violet-100">
+                    Match {Math.round(result.candidates[0].score * 100)}%
+                    <span className="font-semibold text-violet-300"> &middot; a suggestion until you say yes</span>
+                  </p>
+                )}
                 <p className="mt-1 text-sm leading-relaxed text-violet-300">{summary.detail}</p>
                 {/*
                   WHAT A FIND IS, SAID WHERE THE FIND IS MADE — and the case this closes is

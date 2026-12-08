@@ -36,8 +36,20 @@ for (const [w, h] of [[390, 844], [320, 568]]) {
   console.log(w, 'identify button', JSON.stringify(m), 'intro hidden', await p.evaluate(() => document.querySelector('[data-scan-intro]')?.hidden));
   await p.getByRole('button', { name: /continue with|identify$/i }).first().click({ timeout: 4000 }).catch(() => {}); await p.waitForTimeout(700);
   await shot('3-consent');
+  // Library path (identify-only) for the processing/result stages: two files through the hidden inputs.
+  await p.goto('http://127.0.0.1:8821/scan/'); await p.waitForTimeout(700);
+  const inputs = p.locator('input[type=file]');
+  const files = [join(OUT, 'reference/dandelion/dandelion-flower-head.webp'), join(OUT, 'cards/thumb/taraxacum-officinale.webp')];
+  for (let i = 0; i < 2; i++) await inputs.nth(i).setInputFiles(files[i]);
+  await p.waitForTimeout(600);
+  await p.getByRole('button', { name: /continue with|identify$/i }).first().click({ timeout: 4000 }).catch(() => {}); await p.waitForTimeout(500);
+  await shot('3b-consent-library');
   await p.getByRole('button', { name: /^send photo/i }).first().click({ timeout: 4000 }).catch((e) => console.log('nosend', String(e).slice(0, 60)));
-  await p.waitForTimeout(2500); await shot('5-result');
+  await p.waitForTimeout(150); await shot('4-processing');
+  await p.waitForTimeout(2500);
+  await p.locator('[data-result-headline]').first().scrollIntoViewIfNeeded().catch(() => {});
+  await shot('5-result');
+  await p.evaluate(() => window.scrollBy(0, 500)); await shot('5b-result-lower');
   await c.close();
 }
 await b.close(); process.exit(0);

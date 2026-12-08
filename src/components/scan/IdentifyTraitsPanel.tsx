@@ -253,7 +253,7 @@ export function IdentifyTraitsPanel({
               onClick={onConfirm}
               className="arcade-key min-h-12 w-full rounded-full bg-gold-400 px-4 text-sm font-bold tracking-wide text-plum-900 uppercase transition-colors hover:bg-gold-300"
             >
-              This matches my plant
+              Yes, that&rsquo;s it
             </button>
             {/*
               NOT A CANCEL. "I'm not sure yet" is the honest answer to a comparison somebody

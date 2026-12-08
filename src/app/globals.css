@@ -4223,11 +4223,7 @@ main[data-shade='scan'] [data-ui-placeholder='camera-capture'] {
   background: linear-gradient(180deg, var(--color-plum-800), var(--color-plum-900));
   border: 1px solid var(--ff-edge); border-radius: var(--ff-r-lg); box-shadow: var(--ff-shadow);
 }
-main[data-shade='scan'] [data-ui-placeholder='provider-consent'] {
-  --color-violet-100: var(--ff-ink); --color-violet-200: var(--ff-ink); --color-violet-300: var(--ff-ink-soft);
-  --color-violet-400: var(--ff-ink-soft); --color-gold-300: #6b3f06; --color-gold-400: #7d4d08;
-  background: var(--ff-cream); color: var(--ff-ink); border: 1px solid color-mix(in srgb, var(--color-gold-500) 40%, var(--ff-cream)); border-radius: var(--ff-r-md);
-}
+/* V12: the consent is a compact dark amethyst sheet (ProviderConsent carries its own classes); the old ivory override is gone. */
 /* Outcome notices from the scan lane, mapped onto the ff tones by their own `data-scan-outcome`. */
 [data-scan-outcome] { border-left: 4px solid var(--ff-tone, var(--color-cyan-accent)); border-radius: var(--ff-r-md); }
 [data-scan-outcome='weak'], [data-scan-outcome='ambiguous'] { --ff-tone: var(--color-gold-500); }
@@ -4239,7 +4235,6 @@ main[data-shade='scan'] aside, main[data-shade='scan'] [role='note'], main[data-
   border-color: color-mix(in srgb, var(--color-gold-500) 45%, transparent);
   border-width: 1px; border-left-width: 4px; border-radius: var(--ff-r-md); box-shadow: none;
 }
-main[data-shade='scan'] [data-ui-placeholder='provider-consent'] .text-gold-plate { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ff-ink); }
 main[data-shade='scan'] .text-mystery-pink { color: var(--ff-danger); }
 .refusal-host {
   position: fixed;
