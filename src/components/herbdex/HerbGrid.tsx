@@ -14,15 +14,20 @@ import { PlantdexIcon } from '../icons/PlantdexIcon';
 
 const VIEW_KEY = 'plantdex.collection.view';
 
-type StatusFilter = 'all' | 'discovered' | 'learned' | 'undiscovered' | 'mastered';
+type StatusFilter = 'all' | 'discovered' | 'notlearned' | 'learned' | 'ready' | 'mastered' | 'undiscovered';
 
 const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
   { value: 'all', label: 'All' },
   { value: 'discovered', label: 'Found' },
+  { value: 'notlearned', label: 'Not learned yet' },
   { value: 'learned', label: 'Learned' },
+  { value: 'ready', label: 'Ready to master' },
   { value: 'mastered', label: 'Mastered' },
   { value: 'undiscovered', label: 'Not found' },
 ];
+
+/** The four inline pills, as on the original collection. The other stages live in the filter sheet. */
+const PILLS: StatusFilter[] = ['all', 'discovered', 'learned', 'mastered'];
 
 function Chip({
   active,
@@ -54,7 +59,7 @@ function Chip({
 
 function SearchIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" className="d2-search__icon" shapeRendering="crispEdges" fill="currentColor">
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="rc-search__icon" shapeRendering="crispEdges" fill="currentColor">
       <path d="M3 2h5v1h1v5H8v1H3V8H2V3h1zM4 3v1H3v3h1v1h3V7h1V4H7V3zM9 9h1v1h1v1h1v1h1v1h-2v-1h-1v-1H9z" />
     </svg>
   );
@@ -152,6 +157,8 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
       if (status === 'discovered' && !discovered) return false;
       if (status === 'undiscovered' && discovered) return false;
       if (status === 'learned' && !(ready && state.learned[herb.id])) return false;
+      if (status === 'notlearned' && !(discovered && !state.learned[herb.id])) return false;
+      if (status === 'ready' && !(ready && state.learned[herb.id] && !isMastered(herb.id))) return false;
       if (status === 'mastered' && !(ready && isMastered(herb.id))) return false;
       if (rarity !== 'all' && herb.rarity !== rarity) return false;
       if (season !== 'all' && herb.season !== season) return false;
@@ -201,6 +208,8 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
       if (status === 'discovered' && !discovered) return false;
       if (status === 'undiscovered' && discovered) return false;
       if (status === 'learned' && !(ready && state.learned[herb.id])) return false;
+      if (status === 'notlearned' && !(discovered && !state.learned[herb.id])) return false;
+      if (status === 'ready' && !(ready && state.learned[herb.id] && !isMastered(herb.id))) return false;
       if (status === 'mastered' && !(ready && isMastered(herb.id))) return false;
       if (rarity !== 'all' && herb.rarity !== rarity) return false;
       if (season !== 'all' && herb.season !== season) return false;
@@ -257,6 +266,8 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
       if (value === 'discovered') return d;
       if (value === 'undiscovered') return !d;
       if (value === 'learned') return ready && Boolean(state.learned[h.id]);
+      if (value === 'notlearned') return d && !state.learned[h.id];
+      if (value === 'ready') return ready && Boolean(state.learned[h.id]) && !isMastered(h.id);
       return ready && isMastered(h.id);
     }).length;
   const rarityCount = (r: Rarity) => herbs.filter((h) => h.rarity === r).length;
@@ -273,55 +284,54 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
   );
 
   return (
-    <div className="env-collect -mx-1 px-1">
-      <nav aria-label="Collection sections" className="d2-label flex gap-5">
-        <span aria-current="page" className="inline-flex min-h-11 items-center d2-subtab-cur font-bold text-violet-50">
-          Cards
-        </span>
-        <Link href="/seed-shelf" className="inline-flex min-h-11 items-center text-violet-200 underline-offset-4 hover:underline">
-          Seed Shelf
-        </Link>
-        <Link href="/journal" className="inline-flex min-h-11 items-center text-violet-200 underline-offset-4 hover:underline">
-          Journal
-        </Link>
+    <div className="-mx-1 px-1">
+      {/* Sub-tabs: the cards are the collection; the Seed Shelf and the Field Journal sit beside them. */}
+      <nav aria-label="Collection sections" className="rc-tabs">
+        <span aria-current="page" className="rc-tab rc-tab--cur">Cards</span>
+        <Link href="/seed-shelf" className="rc-tab">Seed Shelf</Link>
+        <Link href="/journal" className="rc-tab">Journal</Link>
       </nav>
-      <p className="d2-body mt-1 text-violet-100" data-collection-progress="true">
-        {ready ? (
-          <>
-            <b className="d2-section tabular-nums">{discoveredCount}</b> of {herbs.length} discovered
-            <span aria-hidden="true"> {'\u00b7'} </span>
-            <span className="sr-only">, </span>
-            {learnedCount} learned
-            <span aria-hidden="true"> {'\u00b7'} </span>
-            <span className="sr-only">, </span>
-            {masteredCount} mastered
-          </>
-        ) : (
-          `${herbs.length} printed cards`
-        )}
+      <p className="sr-only" data-collection-progress="true">
+        {ready
+          ? `${discoveredCount} of ${herbs.length} discovered, ${learnedCount} learned, ${masteredCount} mastered`
+          : `${herbs.length} printed cards`}
       </p>
-      <div aria-hidden="true" className="d2-segbar mt-2">
-        <i data-seg="mastered" style={{ width: `${ready ? (masteredCount / herbs.length) * 100 : 0}%` }} />
-        <i data-seg="learned" style={{ width: `${ready ? (Math.max(learnedCount - masteredCount, 0) / herbs.length) * 100 : 0}%` }} />
-        <i data-seg="found" style={{ width: `${ready ? (Math.max(discoveredCount - learnedCount, 0) / herbs.length) * 100 : 0}%` }} />
+
+      {/* Status pills: the original gradient segmented control, with the counts. */}
+      <div role="group" aria-label="Show cards by status" className="mt-3 grid grid-cols-4 rounded-full border-2 border-violet-500/70 bg-plum-900/60 p-0.5">
+        {PILLS.map((value) => {
+          const label = STATUS_OPTIONS.find((o) => o.value === value)?.label ?? value;
+          return (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={status === value}
+              onClick={() => setStatus(value)}
+              className={`min-h-11 rounded-full px-1 text-[0.78rem] font-bold whitespace-nowrap transition-colors ${
+                status === value ? 'bg-gradient-to-b from-pink-accent to-violet-400 text-violet-deep' : 'text-violet-200 hover:text-violet-50'
+              }`}
+            >
+              {label} ({stageCount(value)})
+            </button>
+          );
+        })}
       </div>
 
-      <div className="mt-4 flex items-stretch gap-2">
-        <label className="d2-search min-w-0 flex-1">
+      <div className="mt-3 flex items-stretch gap-2">
+        <label className="rc-search min-w-0 flex-1">
           <span className="sr-only">Search your discovered herbs by name or card number</span>
           <SearchIcon />
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search"
-            className="d2-field"
+            placeholder="Search cards"
           />
         </label>
         <button
           type="button"
           onClick={() => sheetRef.current?.showModal()}
-          className="d2-btn d2-btn--secondary d2-tool !w-auto shrink-0"
+          className="rc-tool shrink-0"
           aria-haspopup="dialog"
           aria-label={activeFilters.length > 0 ? `Filter, ${activeFilters.length} active` : 'Filter'}
         >
@@ -331,21 +341,26 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
         <button
           type="button"
           onClick={() => setDensity(density === 2 ? 3 : 2)}
-          className="d2-btn d2-btn--secondary d2-tool d2-tool--icon !w-11 shrink-0 !px-0"
+          className="rc-tool rc-tool--icon shrink-0"
           aria-label={`Cards per row: ${density}. Switch to ${density === 2 ? 3 : 2}`}
           data-density={density}
         >
           <GridIcon cols={density === 2 ? 3 : 2} />
         </button>
       </div>
-      {activeFilters.length > 0 && (
-        <p className="d2-cap mt-1">Showing: {activeFilters.join(' \u00b7 ')}</p>
+      {(activeFilters.length > 0 || query.trim() !== '') && (
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-violet-200" data-active-filters="true">
+          <span>Showing: {[...activeFilters, query.trim() ? `\u201c${query.trim()}\u201d` : null].filter(Boolean).join(' \u00b7 ')}</span>
+          <button type="button" onClick={resetAll} className="tap-44 inline-flex items-center rounded-full border border-gold-500/60 px-3 text-[0.78rem] font-bold text-gold-300">
+            Reset filters
+          </button>
+        </p>
       )}
 
       <dialog ref={sheetRef} aria-labelledby="filter-sheet-title" className="filter-sheet m-0 mt-auto w-full max-w-none rounded-t-2xl bg-plum-900 p-4 text-violet-100 backdrop:bg-black/60">
         <div className="flex items-center justify-between">
           <h2 id="filter-sheet-title" className="d2-section">Filter cards</h2>
-          <button type="button" className="d2-btn d2-btn--tertiary" onClick={() => sheetRef.current?.close()}>
+          <button type="button" className="rc-tool" onClick={() => sheetRef.current?.close()}>
             Done
           </button>
         </div>
@@ -385,10 +400,10 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
           </>,
         )}
         <div className="mt-5 flex items-center justify-between gap-3">
-          <button type="button" className="d2-btn d2-btn--secondary !w-auto" onClick={resetAll}>
+          <button type="button" className="rh-btn rh-btn--ghost !w-auto !min-h-11 !text-base" onClick={resetAll}>
             Reset filters
           </button>
-          <button type="button" className="d2-btn d2-btn--primary !w-auto" onClick={() => sheetRef.current?.close()}>
+          <button type="button" className="rh-btn !w-auto !min-h-11 !text-base" onClick={() => sheetRef.current?.close()}>
             Show {visible.length} {visible.length === 1 ? 'card' : 'cards'}
           </button>
         </div>
@@ -420,7 +435,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
       {visible.length === 0 ? (
         <div className="panel mt-3 p-6 text-center text-sm text-violet-300">
           <p>No cards match these filters.</p>
-          <button type="button" className="d2-btn d2-btn--secondary mt-3" onClick={resetAll}>
+          <button type="button" className="rh-btn rh-btn--ghost mt-3 !w-auto !min-h-11 mx-auto !text-base" onClick={resetAll}>
             Reset filters
           </button>
         </div>

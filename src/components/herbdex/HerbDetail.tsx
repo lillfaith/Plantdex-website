@@ -14,9 +14,6 @@ import { useRevealed } from '@/lib/reveals';
 import { plantViewedEvent, track } from '@/lib/analytics';
 import { DiscoverPanel } from './DiscoverPanel';
 import { ProfileTabs } from './ProfileTabs';
-import { StickyAction } from '@/components/ui/StickyAction';
-import { growCtaLabel } from '@/lib/grow-track';
-import type { MasteryStage } from '@/lib/mastery';
 import { LockedHerb } from './LockedHerb';
 import { LockedFieldCard } from './LockedFieldCard';
 import { FIELD_CARDS_NAME, FIELD_CARD_SLOTS, unlockXpFor } from '@/lib/field-cards';
@@ -42,22 +39,6 @@ import { InvasiveBadge } from './InvasiveBadge';
 import { badgeFor } from '@/lib/invasive-status';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { SpeciesHero } from '../game/SpeciesHero';
-
-/**
- * The one dominant action on a discovered plant's page (approved 60a/62a/63b), pinned above the navigation by the shared StickyAction.
- * Discovered: learn the card. Learned: find it again outdoors (the camera). Mastered: meet the companion in the Garden.
- */
-function ProfileAction({ herb, stage }: { herb: Herb; stage: MasteryStage }) {
-  const label = growCtaLabel(stage);
-  const href = stage === 'discovered' ? '#card-mastery' : stage === 'learned' ? '/scan' : '/garden';
-  return (
-    <StickyAction label={`${herb.commonName} next step`}>
-      <Link href={href} className="d2-btn d2-btn--primary">
-        {label ?? 'View companion in the Garden'}
-      </Link>
-    </StickyAction>
-  );
-}
 
 /**
  * How each measure is drawn.
@@ -422,13 +403,12 @@ export function HerbDetail({ herb }: { herb: Herb }) {
           <SafetyNotice context="Traditional use is not evidence, and finding a plant is not identifying it. Never eat, drink or apply one you are not certain of." />
         </div>
       </div>
-      {discovered && stage && <ProfileAction herb={herb} stage={stage} />}
       </>
     );
   }
 
   return (
-    <main id="main" data-ground="midnight" className="pd-page">
+    <main id="main" data-restore="v1" className="pd-page-restore pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
       {breadcrumb}
       {body}
       {celebrationDialog}

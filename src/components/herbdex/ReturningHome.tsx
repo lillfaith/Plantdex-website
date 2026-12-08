@@ -9,7 +9,10 @@ import { progressForTask } from '@/lib/research';
 import { fieldCardProgress } from '@/lib/field-cards';
 import { homeCandidates, homeStateFor, homeWaiting, type HomeStateId } from '@/lib/profile-home-state';
 import { nextStepFor } from '@/lib/mastery';
-import { DuskScene } from './FirstTimeHome';
+import Image from 'next/image';
+import { assetPath } from '@/lib/asset-path';
+import { PixelIsland } from '../game/PixelIsland';
+import { stageForState } from '@/lib/garden';
 import { Insignia } from '../ui/Insignia';
 import { PlantSprite } from '../PlantSprite';
 import { recentFinds } from '@/lib/profile-stats';
@@ -57,111 +60,125 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
     .sort((a, b) => (state.achievements[b.id] ?? '').localeCompare(state.achievements[a.id] ?? ''))
     .slice(0, 6);
 
-  let centre: ReactNode = null;
   let primary: { href: string; label: string } | null = null;
-
-  if (which === 'firstDiscovery' || which === 'learning') {
-    const herb = toLearn[0]!;
-    primary = { href: `/herbdex/${herb.id}`, label: 'Learn its card' };
-    centre = <DuskScene herb={herb} stage="sprout" tag={which === 'firstDiscovery' ? 'First find' : 'Ready to learn'} />;
-  } else if (which === 'mastery') {
-    const herb = toMaster[0]!;
-    primary = { href: '/scan', label: 'Find it again' };
-    centre = <DuskScene herb={herb} stage="growing" tag="Ready to master" />;
-  } else if (which === 'research' && activeTask) {
-    primary = { href: '/herbdex/research', label: 'Open Field Research' };
-  } else {
-    primary = null;
-  }
+  if (which === 'firstDiscovery' || which === 'learning') primary = { href: `/herbdex/${toLearn[0]!.id}`, label: 'Learn its card' };
+  else if (which === 'mastery') primary = { href: '/scan', label: 'Find it again' };
+  else if (which === 'research' && activeTask) primary = { href: '/herbdex/research', label: 'Open Field Research' };
+  else primary = { href: '/scan', label: 'Scan a plant' };
 
   // The plant the headline names must be the plant the artwork shows: in the mastery state that is the card
   // ready to master, which is not necessarily the newest card still to learn.
-  const lead = which === 'mastery' ? toMaster[0] : toLearn[0] ?? toMaster[0];
+  const lead = which === 'mastery' ? toMaster[0] : which === 'research' || which === 'collector' ? undefined : toLearn[0] ?? toMaster[0];
   const compound = which === 'firstDiscovery' ? lead?.back.compounds[0] : undefined;
+  const tag = which === 'firstDiscovery' ? 'First find' : which === 'mastery' ? 'Ready to master' : which === 'learning' ? 'Ready to learn' : which === 'research' ? 'Field Research' : 'Your collection';
+  const pct = Math.round(progress.fraction * 100);
 
   return (
-    <section aria-labelledby="home-heading" data-returning-home={which} className="env-play mx-auto max-w-md px-1 pt-3 pb-4 text-left">
-      {centre && <div className="-mx-5 mb-4 sm:mx-0">{centre}</div>}
-      <p className="d2-eyebrow">{discoveredCount} of {PRINTED_DECK_SIZE} cards found</p>
+    <section aria-labelledby="home-heading" data-returning-home={which} className="mx-auto mt-6 max-w-md text-left">
+      {/* Level + one compact gradient bar (the original look); every figure from `progress`. */}
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-display text-lg font-extrabold text-violet-50">{progress.levelName}</p>
+          <span className="rh-lv tabular-nums">Lv. {progress.level}</span>
+        </div>
+        <div className="rh-xp mt-2" role="progressbar" aria-label="Progress through this level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+          <i style={{ width: `${pct}%` }} />
+        </div>
+        <p className="mt-1 text-sm text-violet-200">
+          {progress.nextLevelXp !== null ? `${progress.xp.toLocaleString()} / ${progress.nextLevelXp.toLocaleString()} XP` : `${progress.xp.toLocaleString()} XP`}
+          {' \u00b7 '}{discoveredCount} of {PRINTED_DECK_SIZE} cards found
+        </p>
+      </div>
 
-      {which === 'firstDiscovery' && lead && (
-        <>
-          <h1 id="home-heading" className="d2-display mt-1">You found {lead.commonName}</h1>
-          <p className="d2-body mt-2">
-            {compound
-              ? `Its card names ${compound} among its signature compounds. Read the card and pass its check to learn it.`
-              : 'Read the card and pass its check to learn it.'}
-          </p>
-        </>
-      )}
-      {which === 'learning' && lead && (
-        <>
-          <h1 id="home-heading" className="d2-display mt-1">Learn {lead.commonName}</h1>
-          <p className="d2-body mt-2">{nextStepFor('discovered')}</p>
-        </>
-      )}
-      {which === 'mastery' && lead && (
-        <>
-          <h1 id="home-heading" className="d2-display mt-1">Master {lead.commonName}</h1>
-          <p className="d2-body mt-2">{nextStepFor('learned')} Mastery needs a sighting you log yourself.</p>
-        </>
-      )}
-      {which === 'research' && activeTask && (
-        <>
-          <h1 id="home-heading" className="d2-display mt-1">{activeTask.task.title}</h1>
-          <p className="d2-body mt-2">{activeTask.task.description}</p>
-          <ul className="d2-list mt-3">
-            {activeTask.steps.map((s) => (
-              <li key={s.step.id} className="d2-label flex justify-between py-2">
-                <span>{s.step.label}</span>
-                <span>{s.current} / {s.target}</span>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      {which === 'collector' && (
-        <>
-          <h1 id="home-heading" className="d2-display mt-1">Your collection</h1>
-          <p className="d2-body mt-2">
-            Nothing is waiting on a card right now. Head outside and photograph something growing to add to it.
-          </p>
-          {latestEarned.length > 0 ? (
-            <ul className="mt-3 flex flex-wrap gap-3" aria-label="Achievements you have earned">
-              {latestEarned.map((a) => (
-                <li key={a.id} className="flex w-16 flex-col items-center text-center">
-                  <Insignia id={a.id} earned size="lg" />
-                  <span className="d2-cap mt-1">{a.name}</span>
+      {/* ONE contextual next objective, with its card and its companion. */}
+      <div className="rh-card mt-4">
+        <p className="rh-tag">{tag}</p>
+        {lead ? (
+          <div className="mt-2 grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-center gap-3">
+            <Image src={assetPath(lead.thumb)} alt={`The ${lead.commonName} card`} width={400} height={560} className="card-frame h-auto w-full -rotate-2 overflow-hidden rounded-[var(--radius-card)] shadow-card-lift" />
+            <div className="relative min-w-0">
+              <span aria-hidden="true" className="pointer-events-none absolute -inset-x-3 -top-3 bottom-4 bg-[radial-gradient(closest-side,rgba(255,226,140,0.45),rgba(255,159,207,0.14)_62%,transparent_76%)]" />
+              <div className="relative z-10 -mb-[20%] w-[120%] -translate-x-[8%] drop-shadow-[0_6px_10px_rgba(0,0,0,0.45)]">
+                <PlantSprite herbId={lead.id} stage={GARDEN_STAGE_BY_MASTERY[which === 'mastery' ? 'learned' : 'discovered']} fit alt={`Pixel-art portrait of ${lead.commonName}`} />
+              </div>
+              <PixelIsland className="relative z-0" />
+            </div>
+          </div>
+        ) : null}
+
+        {which === 'firstDiscovery' && lead && (
+          <>
+            <h2 id="home-heading" className="font-display mt-3 text-2xl leading-tight font-extrabold text-violet-50">You found {lead.commonName}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-violet-200">
+              {compound
+                ? `Its card names ${compound} among its signature compounds. Read the card and pass its check to learn it.`
+                : 'Read the card and pass its check to learn it.'}
+            </p>
+          </>
+        )}
+        {which === 'learning' && lead && (
+          <>
+            <h2 id="home-heading" className="font-display mt-3 text-2xl leading-tight font-extrabold text-violet-50">Learn {lead.commonName}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('discovered')}</p>
+          </>
+        )}
+        {which === 'mastery' && lead && (
+          <>
+            <h2 id="home-heading" className="font-display mt-3 text-2xl leading-tight font-extrabold text-violet-50">Master {lead.commonName}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('learned')} Mastery needs a sighting you log yourself.</p>
+          </>
+        )}
+        {which === 'research' && activeTask && (
+          <>
+            <h2 id="home-heading" className="font-display mt-2 text-2xl leading-tight font-extrabold text-violet-50">{activeTask.task.title}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-violet-200">{activeTask.task.description}</p>
+            <ul className="mt-2 divide-y divide-violet-700/50 text-sm text-violet-100">
+              {activeTask.steps.map((s) => (
+                <li key={s.step.id} className="flex justify-between py-2">
+                  <span>{s.step.label}</span>
+                  <span className="tabular-nums">{s.current} / {s.target}</span>
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="d2-cap mt-3">No achievements earned yet.</p>
-          )}
-        </>
-      )}
+          </>
+        )}
+        {which === 'collector' && (
+          <>
+            <h2 id="home-heading" className="font-display mt-2 text-2xl leading-tight font-extrabold text-violet-50">Your collection</h2>
+            <p className="mt-1 text-sm leading-relaxed text-violet-200">
+              Nothing is waiting on a card right now. Head outside and photograph something growing to add to it.
+            </p>
+            {latestEarned.length > 0 ? (
+              <ul className="mt-3 flex flex-wrap gap-3" aria-label="Achievements you have earned">
+                {latestEarned.map((a) => (
+                  <li key={a.id} className="flex w-16 flex-col items-center text-center">
+                    <Insignia id={a.id} earned size="lg" />
+                    <span className="mt-1 text-[0.72rem] text-violet-200">{a.name}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-sm text-violet-300">No achievements earned yet.</p>
+            )}
+          </>
+        )}
 
-      {primary ? (
-        <Link href={primary.href} className="d2-btn d2-btn--primary mt-4">
+        <Link href={primary.href} className="rh-btn mt-4">
           {primary.label}
         </Link>
-      ) : (
-        <Link href="/scan" className="d2-btn d2-btn--primary mt-4">
-          Scan a plant
-        </Link>
-      )}
+      </div>
 
       {recent.length > 0 && (
         <div className="mt-5" data-home-companions="true">
-          <h2 className="d2-eyebrow">Your companions</h2>
+          <h2 className="rh-tag">Your companions</h2>
           <ul className="mt-2 flex items-end gap-2" aria-label="Your most recent finds">
             {recent.map((f) => {
               const h = getCollectibleCard(f.herbId);
               return h ? (
                 <li key={f.herbId} className="min-w-0 flex-1 text-center">
                   <Link href={`/herbdex/${h.id}`} className="block">
-                    <PlantSprite herbId={h.id} stage={GARDEN_STAGE_BY_MASTERY[f.stage]} fit alt="" className="w-full" />
-                    <span className="d2-cap block truncate">{h.commonName}</span>
+                    <PlantSprite herbId={h.id} stage={stageForState(state, h.id) ?? undefined} fit alt="" className="w-full" />
+                    <span className="block truncate text-[0.8rem] font-semibold text-violet-200">{h.commonName}</span>
                   </Link>
                 </li>
               ) : null;
@@ -170,33 +187,33 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
         </div>
       )}
 
-      {waiting.length > 0 && (
-        <div className="mt-5">
-          <h2 className="d2-eyebrow">Also waiting</h2>
-          <ul className="d2-list mt-1">
-            {waiting.map((w) => (
-              <li key={w}>
-                <Link href={WAITING_HREF[w]} className="d2-label flex min-h-11 items-center justify-between">
-                  <span>{WAITING_LABEL[w]}</span>
-                  <span aria-hidden="true">&rsaquo;</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {/* ONE upcoming milestone, from the same ladder the Field Card panel reads. */}
+      {fc.next && (
+        <p className="mt-4 text-center text-sm text-violet-200" data-home-milestone="true">
+          <span aria-hidden="true" className="text-gold-400">&#9670;</span> {fc.remaining.toLocaleString()} XP to your next Field Card
+        </p>
       )}
 
-      <div className="mt-5">
-        <h2 className="d2-eyebrow">Progress</h2>
-        <p className="d2-label mt-1">Level {progress.level} &middot; {progress.levelName}</p>
-        <div className="d2-bar mt-1" role="progressbar" aria-label="Progress through this level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress.fraction * 100)}>
-          <i style={{ width: `${Math.round(progress.fraction * 100)}%` }} />
-        </div>
-        <p className="d2-cap mt-1">
-          {progress.nextLevelXp !== null ? `${progress.xp} of ${progress.nextLevelXp} XP to the next level` : `${progress.xp} XP`}
-          {fc.next ? ` · ${fc.remaining} XP to the next Field Card` : ''}
-        </p>
-      </div>
+      {(waiting.length > 0 || (which !== 'research' && !waiting.includes('research'))) && (
+        <ul className="panel mt-4 divide-y divide-violet-700/40 px-4">
+          {waiting.map((w) => (
+            <li key={w}>
+              <Link href={WAITING_HREF[w]} className="flex min-h-11 items-center justify-between text-sm font-semibold text-violet-100">
+                <span>{WAITING_LABEL[w]}</span>
+                <span aria-hidden="true">&rsaquo;</span>
+              </Link>
+            </li>
+          ))}
+          {which !== 'research' && !waiting.includes('research') && (
+            <li>
+              <Link href="/herbdex/research" className="flex min-h-11 items-center justify-between text-sm font-semibold text-violet-100">
+                <span>Field Research</span>
+                <span aria-hidden="true">&rsaquo;</span>
+              </Link>
+            </li>
+          )}
+        </ul>
+      )}
 
       {deck && <div className="mt-6">{deck}</div>}
     </section>

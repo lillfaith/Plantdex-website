@@ -36,7 +36,7 @@ export function CollectionHeader() {
   const collectionComplete = ready && deckSize > 0 && discoveredCount >= deckSize;
 
   return (
-    <section aria-labelledby="progress-heading" className="panel panel-accent space-y-4 p-4">
+    <section aria-labelledby="progress-heading" className="space-y-4">
       <h2 id="progress-heading" className="sr-only">
         Your progress
       </h2>
@@ -65,7 +65,7 @@ export function CollectionHeader() {
                 <span className="truncate">{title}</span>
               </p>
             </div>
-            <span className="lav-pill rounded-full border-2 border-gold-500/80 bg-plum-900/70 px-3 py-1 text-sm font-extrabold text-gold-200 tabular-nums">
+            <span className="rounded-full border-2 border-gold-500/80 bg-plum-900/70 px-3 py-1 text-sm font-extrabold text-gold-200 tabular-nums">
               Lv. {progress.level}
             </span>
           </div>
@@ -75,7 +75,7 @@ export function CollectionHeader() {
       <div>
         <div className="relative">
           <div
-            className="lav-track relative h-6 overflow-hidden rounded-full bg-plum-950/80 ring-2 ring-violet-400/60"
+            className="relative h-6 overflow-hidden rounded-full bg-plum-950/80 ring-2 ring-violet-400/60"
             role="progressbar"
             aria-valuenow={pct}
             aria-valuemin={0}
@@ -102,7 +102,7 @@ export function CollectionHeader() {
         </div>
         <p className="mt-1.5 text-[0.9rem] leading-snug text-violet-200">{progressionSubtext(progress)}</p>
         {ready && progress.xp === 0 && (
-          <p className="mt-1 hidden text-xs text-violet-400 sm:block">
+          <p className="mt-1 text-xs text-violet-300">
             Earn XP by exploring and completing Field Research. Higher levels unlock digital Field
             Cards.
           </p>
@@ -127,7 +127,7 @@ export function CollectionHeader() {
           label="Cards mastered"
         />
       </dl>
-      <p className="-mt-2 hidden text-center text-xs text-violet-400 sm:block">
+      <p className="-mt-2 text-center text-xs text-violet-300">
         Found &rarr; learned &rarr; found again &rarr; mastered.
       </p>
 

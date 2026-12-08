@@ -6,14 +6,11 @@ import { ACTIVE_PAGE_THEMES, PAGE_THEMES } from './page-themes';
 const css = readFileSync('src/app/globals.css', 'utf8');
 const strip = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, '');
 
-/** D2.3.1: every theme is the flat midnight ground (collection one step lighter). No lights, accents or vignettes: the approved screens carry none. */
-const GROUND: Record<string, string> = Object.fromEntries(PAGE_THEMES.map((t) => [t, t === 'collection' ? 'plum-900' : 'plum-950']));
+/** RESTORE/V1 (owner verdict 2026-12-08): the original live atmosphere is the approved baseline. Every theme defines its own ground (--pt-a) and the two lights (--pt-b, --pt-c). */
 
 describe('page themes', () => {
-  it('every theme resolves to a flat d2 ground token', () => {
-    expect(Object.keys(GROUND).sort()).toEqual([...PAGE_THEMES].sort());
-    expect(css).toMatch(/\[data-page-theme\]\s*\{\s*--pt-a:\s*var\(--d2-plum-950\)/);
-    expect(css).toMatch(/\[data-page-theme='collection'\]\s*\{\s*--pt-a:\s*var\(--d2-plum-900\)/);
+  it('every theme defines the original ground and lights', () => {
+    for (const t of PAGE_THEMES) expect(css, t).toMatch(new RegExp(`\\[data-page-theme='${t}'\\]\\s*\\{[^}]*--pt-a:\\s*#[0-9a-f]{6}[^}]*--pt-b:[^}]*--pt-c:`));
     // The retired lavender regime must not come back: no light page ground, no remapped ink.
     expect(css).not.toMatch(/data-ground=['"]lavender['"]/);
   });
@@ -35,11 +32,11 @@ describe('page themes', () => {
     expect(component).toContain('aria-hidden="true"');
   });
 
-  it('the navigation is one solid dark plum (D2.3) with idle and selected labels that clear AA on it', () => {
+  it('the navigation is the original solid dark plum with idle and selected labels that clear AA on it', () => {
     const at = css.indexOf('@utility nav-bar');
     const block = strip(css.slice(at, css.indexOf('\n}', at)));
     expect(block).not.toMatch(/backdrop|transparent|color-mix/);
-    expect(block).toMatch(/background:\s*var\(--d2-plum-900\)/);
+    expect(block).toMatch(/background:\s*var\(--color-brand-nav\)/);
     const tok = (n: string) => css.match(new RegExp(`--d2-${n}:\\s*#([0-9a-f]{6})`))![1]!;
     const lum = (hex: string) => {
       const c = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
@@ -55,15 +52,17 @@ describe('page themes', () => {
 });
 
 describe('page theme refinement', () => {
-  it('the atmosphere is one flat fill: no gradient, so no full-page wash can return', () => {
+  it('the atmosphere is the original lit ground: static gradients over --pt-a', () => {
     const at = css.indexOf('@utility page-atmosphere');
-    expect(strip(css.slice(at, css.indexOf('\n}', at)))).toMatch(/background:\s*var\(--pt-a\)/);
-    expect(strip(css.slice(at, css.indexOf('\n}', at)))).not.toMatch(/gradient/);
+    const block = strip(css.slice(at, css.indexOf('\n}', at)));
+    expect(block).toMatch(/var\(--pt-a\)/);
+    expect(block).toMatch(/gradient/);
+    expect(block).not.toMatch(/animation|filter|blur/);
   });
-  it('the body ground is flat plum, not a stack of washes', () => {
+  it('the body ground is the original plum wash over --page-bg', () => {
     const at = css.indexOf('\nbody {\n  /*');
     const block = strip(css.slice(at, css.indexOf('\n}', at)));
-    expect(block).toMatch(/background:\s*var\(--d2-plum-950\)/);
-    expect(block).not.toMatch(/gradient/);
+    expect(block).toMatch(/var\(--page-bg\)/);
+    expect(block).toMatch(/radial-gradient/);
   });
 });

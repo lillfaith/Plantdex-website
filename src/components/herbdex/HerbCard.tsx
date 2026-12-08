@@ -2,12 +2,27 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { RarityAura } from '../game/RarityAura';
 import { CardFoil } from '../game/CardFoil';
 import type { Herb } from '@/lib/types';
 import { assetPath } from '@/lib/asset-path';
 import { MASTERY_STAGE_LABEL, type MasteryStage } from '@/lib/mastery';
 import { RarityBadge } from './RarityBadge';
-import { UndiscoveredBack } from './UndiscoveredBack';
+import { MysteryCard } from './MysteryCard';
+import { PlantdexIcon, type IconName } from '../icons/PlantdexIcon';
+
+/**
+ * The marker in the corner of a discovered card, one per mastery stage.
+ *
+ * Found → a ticked leaf. Learned → a seed opened up. Mastered → a flower in bloom. The
+ * progression is botanical rather than a tick/diamond/star ladder borrowed from a game,
+ * and each still carries its stage name in the accessible label.
+ */
+const STAGE_MARK: Record<MasteryStage, IconName> = {
+  discovered: 'discovered',
+  learned: 'learned',
+  mastered: 'mastered',
+};
 
 /**
  * A single slot in the Herbdex grid.
@@ -42,12 +57,6 @@ export type FieldCardUnlock =
   /** Past the threshold. The card is readable and owned — but still not FOUND. */
   | { kind: 'earned' };
 
-function stageClassFor(showFace: boolean, discovered: boolean, stage: MasteryStage | null): string {
-  if (!showFace) return 'stage-undiscovered';
-  if (!discovered) return 'stage-discovered';
-  return stage === 'mastered' ? 'stage-mastered' : stage === 'learned' ? 'stage-learned' : 'stage-discovered';
-}
-
 export function HerbCard({
   herb,
   discovered,
@@ -75,79 +84,142 @@ export function HerbCard({
   const earned = unlock?.kind === 'earned';
   const showFace = discovered || earned;
   const locked = unlock?.kind === 'locked' ? unlock : null;
-
+  const mastered = discovered && stage === 'mastered';
   const stageIndex = stage === 'mastered' ? 3 : stage === 'learned' ? 2 : 1;
-  const treatment = stageClassFor(showFace, discovered, stage);
-  const label = locked
-    ? `Card ${number}. Field Card, locked. ${locked.xp.toLocaleString()} XP to unlock.`
-    : earned
-      ? `${herb.commonName}, card ${number}, ${herb.rarity}. Field Card, earned with XP. Not yet found.`
-      : discovered
-        ? `${herb.commonName}, card ${number}, ${herb.rarity}. ${stageLabel}.`
-        : `Card ${number}. Not discovered.`;
-  const plainNumber = String(herb.cardNumber).padStart(2, '0');
 
   return (
     /*
-      D2.3.1 TILE. The approved collection draws the card art ALONE inside its stage treatment
-      (nothing under it but plain text), so the stage ring, the gold tabs and the dark numbered
-      back belong to `.d2-tile`, and the caption sits below on the page ground with no panel.
-      The stage is still a word AND a row of pips, never a colour alone. No aura: rarity is
-      printed on the card art and in the caption line.
+      The wrapper exists for the aura and nothing else. The <Link> below clips to a rounded
+      card, so a glow placed inside it is drawn entirely in the part that gets clipped away
+      — it has to sit around the card, not in it.
+
+      THE GILT FRAME GOES THE OTHER WAY, ON THE LINK ITSELF. `card-frame` (globals.css) is a
+      `::after` at `inset: 0`, so the clip is exactly where it wants to be: on the card's own
+      edge. It is a pseudo-element rather than a border or a ring because the link already
+      owns `box-shadow` through `shadow-card`, and the div inside already owns `outline` for
+      the hover neon — this file has paid for both of those collisions once already.
+
+      A SILHOUETTE IS FRAMED TOO. An undiscovered card is still one of the deck's own, and
+      gilding only the found ones would make the frame a second discovery signal on a tile
+      that already carries two.
     */
-    <div className="d2-card" data-stage-treatment={treatment}>
-      <Link href={`/herbdex/${herb.id}`} aria-label={label} className="group block" data-glow={showFace ? (stage === 'mastered' ? 'gold' : stage === 'learned' ? 'pink' : 'violet') : undefined}>
-        <div className={`d2-tile relative ${treatment}`}>
-          <div
-            className={`relative aspect-[356/576] overflow-hidden ${showFace ? 'bg-plum-800' : ''}`}
-          >
-            {showFace ? (
-              <Image
-                src={assetPath(herb.thumb)}
-                alt={`Plantdex card ${number}: ${herb.commonName} (${herb.scientificName})`}
-                fill
-                sizes="(min-width: 1280px) 16vw, (min-width: 1024px) 20vw, (min-width: 640px) 30vw, 45vw"
-                priority={priority}
-                loading={priority ? undefined : 'lazy'}
-                className="object-cover"
-              />
-            ) : (
-              <UndiscoveredBack numeral={plainNumber} />
-            )}
-            {showFace && <CardFoil rarity={herb.rarity} />}
-          </div>
+    <div className="relative">
+      <RarityAura rarity={herb.rarity} concealed={!showFace} />
+      <Link
+        href={`/herbdex/${herb.id}`}
+        aria-label={
+          locked
+            ? `Card ${number}. Field Card, locked. ${locked.xp.toLocaleString()} XP to unlock.`
+            : earned
+              ? `${herb.commonName}, card ${number}, ${herb.rarity}. Field Card, earned with XP. Not yet found.`
+              : discovered
+                ? `${herb.commonName}, card ${number}, ${herb.rarity}. ${stageLabel}.`
+                : `Card ${number}. Not discovered.`
+        }
+        className="group card-frame relative z-10 block overflow-hidden rounded-[var(--radius-card)] shadow-card transition-transform duration-200 hover:-translate-y-1 hover:shadow-card-lift focus-visible:-translate-y-1 motion-reduce:hover:translate-y-0"
+      >
+        {/*
+          THE NEON IS A REWARD, SO ONLY A FOUND CARD LIGHTS UP. `violet-600` is the deck's
+          bright purple and it stays rare: a silhouette you have not earned stays a silhouette,
+          and the lit edge is what tells the two apart at a glance.
+
+          AN OUTLINE, after two things that looked right and painted nothing. `ring-*` on the
+          link composes into `box-shadow`, the property `shadow-card` already owns there; an
+          arbitrary inset `shadow-[...]` on this frame did not resolve either. Both left the
+          classes sitting in the DOM with a fully transparent shadow computed — visible only
+          by reading the computed style, never by reading the markup.
+
+          `outline` takes part in no composition at all. A negative offset tucks it inside the
+          clipped corners, and it costs no layout, so nothing shifts on hover.
+        */}
+        <div
+          className={`relative aspect-[356/576] bg-plum-800 ${
+            showFace
+              ? 'group-hover:[outline:2px_solid_var(--color-violet-600)] group-hover:[outline-offset:-2px] group-focus-visible:[outline:2px_solid_var(--color-violet-600)] group-focus-visible:[outline-offset:-2px]'
+              : ''
+          }`}
+        >
+          {showFace ? (
+            <Image
+              src={assetPath(herb.thumb)}
+              alt={`Plantdex card ${number}: ${herb.commonName} (${herb.scientificName})`}
+              fill
+              sizes="(min-width: 1280px) 16vw, (min-width: 1024px) 20vw, (min-width: 640px) 30vw, 45vw"
+              priority={priority}
+              loading={priority ? undefined : 'lazy'}
+              className="object-cover"
+            />
+          ) : (
+            <>
+              <MysteryCard herb={herb} anonymous />
+              {/*
+                THE CAPTION NAMES WHAT ACTUALLY OPENS THE CARD. "Not discovered" is right
+                for a printed card and wrong for a locked Field Card, where going outdoors
+                does nothing at all until the XP is earned.
+              */}
+              <div className="absolute inset-x-0 bottom-0 flex justify-center pb-8">
+                <span className="text-[0.72rem] leading-tight font-bold tracking-[0.14em] text-plum-950/75 uppercase">
+                  {locked ? `${locked.xp.toLocaleString()} XP to unlock` : 'Not discovered'}
+                </span>
+              </div>
+            </>
+          )}
+
+          {/*
+            FOIL ON A FOUND CARD ONLY, and inside the art box so it clips with the artwork.
+            A silhouette is deliberately excluded: the gilt frame is universal because every
+            card is one of the deck's own, but the foil is what a card looks like once it is
+            YOURS. An earned-not-found Field Card gets it too — it is owned and readable.
+
+            z-[2] sits above the image and below the number chip and stage marker, so the
+            reflection passes over the art and never over the text on top of it.
+          */}
+          {showFace && <CardFoil rarity={herb.rarity} />}
+
         </div>
 
-        <div className="d2-card__cap">
-          {showFace ? (
-            <p className="d2-card__name">
-              <span className="d2-card__num">{plainNumber}</span> {herb.commonName}
-            </p>
-          ) : (
-            <p className="d2-card__name d2-card__name--quiet">No. {plainNumber}</p>
-          )}
-          {discovered ? (
-            <p className="d2-card__stage" data-stage={stage ?? 'discovered'}>
-              <span aria-hidden="true" className="d2-pips">
-                {[1, 2, 3].map((i) => (
-                  <i key={i} data-on={i <= stageIndex ? 'true' : 'false'} />
-                ))}
+        <div className={`space-y-0.5 px-2 pt-1.5 pb-2 ${mastered ? 'bg-[linear-gradient(180deg,#3a2a14,#2a1d35)]' : 'bg-plum-800/90'}`} data-stage-footer={stage ?? (discovered ? 'discovered' : 'none')}>
+          <p className="flex items-center justify-between gap-1">
+            <span className={`truncate text-xs font-bold ${showFace ? 'text-violet-100' : 'text-violet-300'}`}>
+              {showFace ? (
+                <>
+                  <span className="mr-1 text-gold-400 tabular-nums">{number}</span>
+                  {herb.commonName}
+                </>
+              ) : (
+                <span className="tabular-nums">{number}</span>
+              )}
+            </span>
+            {discovered && (
+              <span
+                className={`inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[0.72rem] font-bold ${
+                  mastered ? 'bg-gold-500 text-violet-deep' : 'bg-plum-950/70 text-gold-400'
+                }`}
+              >
+                <PlantdexIcon name={STAGE_MARK[stage ?? 'discovered']} className="block text-[0.8rem]" />
+                <span className="sr-only">{stageLabel}</span>
               </span>
-              {stageLabel}
+            )}
+          </p>
+          {discovered ? (
+            <p className="flex flex-wrap items-center justify-between gap-x-1 gap-y-1 text-[0.72rem] leading-none font-medium">
+              <RarityBadge rarity={herb.rarity} tone="quiet" />
+              <span aria-hidden="true" className="inline-flex items-center gap-0.5" data-stage-pips={stageIndex}>
+                {[1, 2, 3].map((n) => (
+                  <i key={n} className={`block h-2 w-2 rotate-45 ${n <= stageIndex ? (mastered ? 'bg-gold-400' : 'bg-pink-accent') : 'bg-violet-700'}`} />
+                ))}
+                <span className={`ml-1 ${mastered ? 'text-gold-300' : 'text-violet-200'}`}>{stageLabel}</span>
+              </span>
             </p>
           ) : earned ? (
-            /* Earned, not found — and it says so, because those are different records. */
-            <p className="d2-card__stage">Earned &middot; not yet found</p>
+            <span className="block text-[0.72rem] leading-none font-medium text-gold-400">Earned &middot; not yet found</span>
           ) : (
-            <p className="d2-card__stage">
-              {locked ? `Earned with XP \u00b7 ${locked.xp.toLocaleString()} XP` : 'Undiscovered'}
-            </p>
+            <span className="block text-[0.72rem] leading-none font-medium text-violet-300">
+              {locked ? `Earned with XP \u00b7 ${locked.xp.toLocaleString()} XP` : 'Find it to reveal'}
+            </span>
           )}
-          {discovered && <RarityBadge rarity={herb.rarity} tone="quiet" />}
         </div>
       </Link>
     </div>
   );
 }
-
-/** A card lying face down: dark, patterned and numbered. No silhouette, no name, nothing to peek at. */

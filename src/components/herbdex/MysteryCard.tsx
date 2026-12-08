@@ -62,6 +62,7 @@ export function MysteryCard({
   /** Fired when a `playOnce` pass ends, so the caller can clear its own state. */
   onPlayEnd,
   className = '',
+  anonymous = false,
 }: {
   herb: Herb;
   size?: 'grid' | 'detail';
@@ -69,6 +70,8 @@ export function MysteryCard({
   playOnce?: boolean;
   onPlayEnd?: () => void;
   className?: string;
+  /** Grid tiles: never draw the species' own silhouette, so a face-down card says nothing about which plant it is. */
+  anonymous?: boolean;
 }) {
   const number = `#${String(herb.cardNumber).padStart(2, '0')}`;
   const detail = size === 'detail';
@@ -108,7 +111,7 @@ export function MysteryCard({
           Sized as a fraction of the CARD, not in sprite pixels: a locked thumbnail on a
           phone and the same card at full size then hold the same composition.
         */}
-        {hasSprite(herb.id) ? (
+        {!anonymous && hasSprite(herb.id) ? (
           <span className="block w-[74%]">
             <PlantSprite
               herbId={herb.id}
@@ -123,7 +126,7 @@ export function MysteryCard({
         ) : (
           <PlantdexIcon
             name="locked"
-            className={`text-plum-950/25 ${detail ? 'text-7xl' : 'text-4xl'}`}
+            className={`text-plum-950/30 ${detail ? 'text-7xl' : 'text-5xl'}`}
           />
         )}
       </span>

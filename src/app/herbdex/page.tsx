@@ -35,7 +35,7 @@ export default function HerbdexPage() {
   const fieldCards = [...FIELD_CARDS].sort((a, b) => a.cardNumber - b.cardNumber);
 
   return (
-    <main id="main" data-ground="midnight" data-palette="card" className="mx-auto max-w-6xl px-4 pt-6 pb-8 sm:py-8">
+    <main id="main" data-restore="v1" className="mx-auto max-w-6xl px-4 pt-6 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-8">
       <PageAtmosphere theme="collection" />
       <TrackView event="herbdex_opened" />
       {/* Above the header, because it is about that progress, and inline in the page flow
@@ -43,7 +43,9 @@ export default function HerbdexPage() {
           signed-out player has enough collection to be worth protecting. */}
       <LocalProgressNotice />
       <h1 className="sr-only">My Collection</h1>
-      <p className="d2-cap mt-1">
+      {/* The player header from the original collection: avatar, level, gradient XP bar and the three counts. */}
+      <CollectionHeader />
+      <p className="mt-3 text-sm text-violet-200">
         Spotted something growing?{' '}
         <Link href="/scan" className="font-bold text-violet-50 underline underline-offset-4">
           Identify a plant
@@ -59,7 +61,7 @@ export default function HerbdexPage() {
           the Collection in words a person would look for (`plant-id-safety.test.ts`), and the
           Seed Shelf is a kept thing that is effectively lost if nothing here points at it
           (`launch-loop.test.ts`). Text, not rectangles: the primary nav carries Scan too. */}
-      <nav aria-label="More ways to explore" className="d2-body mt-6 space-y-1 text-center text-violet-100">
+      <nav aria-label="More ways to explore" className="mt-6 space-y-1 text-center text-sm text-violet-200">
         <p>
           Found a plant with no card?{' '}
           <Link
@@ -71,27 +73,15 @@ export default function HerbdexPage() {
         </p>
       </nav>
 
-      <p className="d2-cap mt-6 text-center tracking-wide uppercase">
+      <p className="mt-6 text-center text-xs tracking-wide text-violet-300 uppercase">
         {CURRENT_COLLECTION.size} cards · {CURRENT_COLLECTION.shortName}
       </p>
-      <p className="d2-cap mt-1 hidden text-center sm:block">
+      <p className="mt-1 hidden text-center text-xs text-violet-300 sm:block">
         {CURRENT_COLLECTION.shortName} is the {CURRENT_COLLECTION.size}-card physical Plantdex
         deck. Found a plant in the wild? Open its card and log it.
       </p>
 
-      {/* The full Field Naturalist panel folds away on every width: the cards are the page. Collapsed by default, a
-          native <details> so it is keyboard-operable with no script; the panel inside is unchanged and stays mounted. */}
-      <details className="panel group mt-6 px-3" data-part="progress">
-        <summary className="tap-44 flex cursor-pointer list-none items-center justify-between gap-2 text-[0.8rem] font-extrabold tracking-[0.08em] uppercase ">
-          <span>Your progress</span>
-          <span aria-hidden="true" className="text-violet-400 transition-transform group-open:rotate-90">&rsaquo;</span>
-        </summary>
-        <div className="pb-3">
-          <CollectionHeader />
-        </div>
-      </details>
-
-      {/* The Field Board's door, directly beneath your progress. */}
+      {/* The Field Board's door, after the cards. */}
       <div className="mt-8" data-part="board">
         <FieldBoardCard />
       </div>

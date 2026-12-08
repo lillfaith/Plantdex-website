@@ -75,9 +75,9 @@
   --color-violet-100: #f6ebfd;
 
   /* Card gold — display type and frames. */
-  --color-gold-500: #e3bd62;
-  --color-gold-400: #ecd079;
-  --color-gold-300: #f3e1a6;
+  --color-gold-500: #ffd54a;
+  --color-gold-400: #ffe27a;
+  --color-gold-300: #fff0b3;
 
   /*
    * THE GILT EDGE ROUND EVERY CARD PREVIEW — see `@utility card-frame`.
@@ -288,7 +288,13 @@ body {
    * layered OVER the washes rather than a darker page colour underneath them, because the
    * washes are what it has to bite into — `page-bg` is already almost black.
    */
-  background: var(--d2-plum-950);
+  background:
+    radial-gradient(ellipse 85% 58% at 50% 32%, color-mix(in srgb, var(--color-mystery-violet) 20%, transparent) 0%, transparent 72%),
+    radial-gradient(ellipse 120% 65% at 50% -10%, color-mix(in srgb, var(--color-violet-800) 62%, transparent) 0%, transparent 66%),
+    radial-gradient(ellipse 90% 45% at 50% 108%, color-mix(in srgb, var(--color-plum-700) 78%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 120% 90% at 50% 45%, transparent 45%, color-mix(in srgb, var(--color-plum-950) 58%, transparent) 100%),
+    var(--page-bg);
+  background-attachment: fixed;
   color: var(--page-fg);
   font-family: var(--font-display);
   -webkit-font-smoothing: antialiased;
@@ -326,8 +332,15 @@ body {
  * on every page through --pt-purple, so the blue and green worlds are still Plantdex.
  * Nine are defined; `ACTIVE_PAGE_THEMES` lists the ones a route uses today.
  */
-[data-page-theme] { --pt-a: var(--d2-plum-950); }
-[data-page-theme='collection'] { --pt-a: var(--d2-plum-900); }
+[data-page-theme='home']       { --pt-a:#170d2b; --pt-b:#38205b; --pt-c:#512b86; --pt-accent:#f2a7cf; --pt-accent-2:#f2c75c; }
+[data-page-theme='scan']       { --pt-a:#14152f; --pt-b:#243d70; --pt-c:#235b69; --pt-accent:#6fd5c2; --pt-accent-2:#b9a1f2; --pt-c-a:90%; --pt-c-y:101%; }
+[data-page-theme='collection'] { --pt-a:#170d2b; --pt-b:#34205f; --pt-c:#59308c; --pt-accent:#f2c75c; --pt-accent-2:#b786f1; --pt-glint:#f2a7cf; --pt-b-a:72%; --pt-c-a:84%; }
+[data-page-theme='garden']     { --pt-a:#171c2c; --pt-b:#426b58; --pt-c:#40305f; --pt-accent:#8cc78b; --pt-accent-2:#c5a5e9; --pt-b-a:42%; }
+[data-page-theme='journal']    { --pt-a:#24152e; --pt-b:#58304e; --pt-c:#744366; --pt-accent:#f2a7cf; --pt-accent-2:#f5d58b; }
+[data-page-theme='learn']      { --pt-a:#211b40; --pt-b:#414c83; --pt-c:#5a477e; --pt-accent:#afc3ff; --pt-accent-2:#f2d58b; }
+[data-page-theme='quests']     { --pt-a:#27152d; --pt-b:#663b57; --pt-c:#89526b; --pt-accent:#ffaa93; --pt-accent-2:#f4cd75; }
+[data-page-theme='board']      { --pt-a:#190f30; --pt-b:#43256c; --pt-c:#63418b; --pt-accent:#ffd66b; --pt-accent-2:#c6a4f5; }
+[data-page-theme='boss']       { --pt-a:#220d38; --pt-b:#572477; --pt-c:#803c84; --pt-accent:#ef8ad0; --pt-accent-2:#ffd86f; }
 
 /*
  * The ground itself. ONE layer, fixed to the viewport (Safari-safe, unlike
@@ -342,13 +355,25 @@ body {
   inset: 0;
   z-index: -20;
   pointer-events: none;
-  background: var(--pt-a);
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--pt-accent) 38%, transparent) 0 6px, transparent 6px 12px) top / 100% 2px no-repeat,
+    radial-gradient(ellipse 115% 85% at 50% 46%, transparent 58%, color-mix(in srgb, var(--color-brand-plum) 62%, transparent) 100%),
+    radial-gradient(ellipse 55% 20% at 88% 6%, color-mix(in srgb, var(--pt-glint, transparent) 11%, transparent), transparent 100%),
+    radial-gradient(ellipse 80% 26% at 50% 0%, color-mix(in srgb, var(--pt-accent) 9%, transparent), transparent 100%),
+    radial-gradient(ellipse 130% 50% at 50% 12%, color-mix(in srgb, var(--pt-b) var(--pt-b-a, 60%), transparent), transparent 100%),
+    radial-gradient(ellipse 75% 40% at 100% 96%, color-mix(in srgb, var(--color-brand-royal) 25%, transparent), transparent 100%),
+    radial-gradient(ellipse 140% 58% at 50% var(--pt-c-y, 108%), color-mix(in srgb, var(--pt-c) var(--pt-c-a, 75%), transparent), transparent 100%),
+    var(--pt-a);
 }
 
+/*
+ * THE NAVIGATION IS ONE DARK PLUM EVERYWHERE. Solid rather than the translucent panel it was,
+ * so a coloured page behind it can never tint it, and no backdrop blur (cheaper, and Safari
+ * handles it unevenly). Idle icons and labels are a lavender-grey, the active one gold.
+ */
 @utility nav-bar {
-  /* D2.3: one solid plum bar on every page (d23-system). Selected/idle cues live in the `.nav-bar` rules in the D2.3 block at the foot of this file. */
-  background: var(--d2-plum-900);
-  border-top: 1px solid var(--d2-plum-700);
+  background: var(--color-brand-nav);
+  border: 1px solid var(--color-brand-nav-line);
 }
 
 /* Visible, high-contrast focus for keyboard users on every interactive element. */
@@ -3072,10 +3097,6 @@ main[data-shade='home'] .home-stage .home-name-strip { left: 6px; right: 6px; bo
 /* The botanical record photo is the card's own artwork and keeps its crop; it is just not allowed to fill the whole page. */
 
 /* Traditional Uses: three separate botanical tiles instead of one grey strip. */
-.uses-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; overflow: visible; border-radius: 0; background: none; }
-.uses-tiles > li { min-height: 4.25rem; justify-content: center; }
-.uses-tiles > li span { color: #38204f; }
-@media (max-width: 360px) { .uses-tiles { gap: 0.35rem; } }
 
 /* Herbalism panels share one width and the paired panels one height; nothing sits as a narrow island in a wide frame. */
 
@@ -5097,3 +5118,77 @@ dialog.pd-learn { background: var(--d2-plum-950); color: var(--d2-lav-100); --d2
 .pd-cel-level { background: var(--eh-panel); border: 1px solid var(--eh-line); border-radius: var(--eh-radius); padding: 0.625rem 0.75rem; }
 .pd-cel-patch { box-shadow: inset 0 4px 0 var(--eh-leaf), inset 0 -4px 0 #256a3b; }
 .pd-cel-dots li[data-done='true'] { background: var(--d2-gold-500); border-color: var(--d2-gold-500); }
+
+/* ======================================================================================
+   RESTORE/V1 GATE 1 - the ORIGINAL live presentation (e3a5d4ed) restored over the modern logic.
+   Everything below is deliberately a late block: it re-establishes the approved look for the
+   navigation, Home, Collection and Plant Profile without touching the other screens.
+   ====================================================================================== */
+
+/* -- Navigation: the original bar and thin line icons, five destinations, a distinct central Scan -- */
+.nav-bar.rn-nav { border: 0; border-top: 1px solid var(--color-brand-nav-line); background: var(--color-brand-nav); }
+.nav-bar.rn-nav .rn-list { display: flex; align-items: stretch; justify-content: space-between; gap: 2px; height: auto; padding: 4px 4px; }
+.nav-bar.rn-nav .rn-li { flex: 1 1 0; min-width: 0; position: relative; }
+.rn-tab { position: relative; display: flex; min-height: 3.25rem; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 0.5rem; padding: 0 2px; font-size: 0.72rem; font-weight: 600; color: var(--color-brand-nav-idle); text-decoration: none; transition: color 0.15s, background-color 0.15s; }
+.rn-tab:hover { background: var(--color-brand-purple); color: var(--color-brand-text); }
+.rn-tab .rn-ico { font-size: 1.35rem; line-height: 1; }
+.rn-tab[aria-current='page'] { background: var(--color-brand-purple); color: var(--color-brand-gold); }
+.rn-tab[aria-current='page']::before { content: ''; position: absolute; inset-inline: 0.75rem; top: 0; height: 2px; border-radius: 9999px; background: var(--color-brand-gold); }
+.rn-tab .rn-label { white-space: nowrap; }
+/* Scan: a raised round key, the one action about where you are standing. */
+.rn-tab--scan { background: none !important; color: var(--color-brand-gold); }
+.rn-tab--scan[aria-current='page']::before { display: none; }
+.rn-key { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; margin-top: -1.15rem; border-radius: 9999px; font-size: 1.7rem; line-height: 1; color: var(--color-gold-500); background: radial-gradient(circle at 50% 30%, #5b3a8f, #2a1752 78%); box-shadow: 0 0 0 2px var(--color-gold-500), 0 6px 14px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.18); }
+.rn-tab--scan .rn-label { margin-top: -2px; font-weight: 700; }
+.rn-tab--scan[aria-current='page'] .rn-key { background: var(--color-gold-500); color: #2a1752; }
+.rn-tab:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+@media (min-width: 640px) {
+  .nav-bar.rn-nav { border: 1px solid var(--color-brand-nav-line); }
+  .nav-bar.rn-nav .rn-list { justify-content: center; }
+  .rn-tab { flex-direction: row; min-height: 2.5rem; padding: 0 0.75rem; gap: 0.4rem; font-size: 0.875rem; border-radius: 9999px; }
+  .rn-key { width: 2rem; height: 2rem; margin-top: 0; font-size: 1.1rem; box-shadow: 0 0 0 1.5px var(--color-gold-500); }
+  .rn-tab--scan .rn-label { margin-top: 0; }
+}
+
+/* -- Scoped restoration: the original gold-to-pink primary key and gradient fills on the three restored screens only. -- */
+[data-restore] [class*='bg-gradient-to-r'][class*='from-gold-500'][class*='to-pink-accent'][class*='min-h-'] { background-image: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)); background-color: transparent; color: var(--color-violet-deep); border-radius: 9999px; box-shadow: var(--shadow-card, 0 6px 18px rgb(0 0 0 / 0.35)); }
+[data-restore] [class*='bg-gradient-to-r'][class*='from-gold-500'][class*='to-pink-accent'][class*='h-full'] { background-image: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)); background-color: transparent; border-radius: 9999px; }
+.rh-btn { display: flex; min-height: 3.5rem; width: 100%; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 9999px; padding: 0 1.5rem; background-image: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)); color: var(--color-violet-deep); font-weight: 800; font-size: 1.05rem; text-align: center; text-decoration: none; box-shadow: 0 8px 22px -6px rgb(242 128 179 / 0.45), 0 2px 0 rgb(0 0 0 / 0.25); transition: transform 0.15s; }
+.rh-btn:hover { transform: scale(1.02); }
+.rh-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.rh-btn--ghost { background-image: none; background: color-mix(in srgb, var(--color-plum-800) 60%, transparent); color: var(--color-gold-300); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold-500) 70%, transparent); }
+.rh-xp { position: relative; height: 0.9rem; overflow: hidden; border-radius: 9999px; background: color-mix(in srgb, var(--color-plum-950) 80%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-violet-400) 55%, transparent); }
+.rh-xp > i { display: block; height: 100%; border-radius: 9999px; background-image: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)); transition: width 800ms ease-out; }
+.rh-lv { border-radius: 9999px; border: 2px solid color-mix(in srgb, var(--color-gold-500) 80%, transparent); background: color-mix(in srgb, var(--color-plum-900) 70%, transparent); padding: 0.1rem 0.75rem; font-size: 0.9rem; font-weight: 800; color: var(--color-gold-300); }
+.rh-card { position: relative; border-radius: 1.75rem; padding: 1rem; border: 1px solid color-mix(in srgb, var(--color-violet-500) 55%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--color-violet-800) 80%, var(--color-plum-900)), color-mix(in srgb, var(--color-plum-800) 88%, black)); box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.7); }
+.rh-tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-violet-200); }
+.rh-grow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem; align-items: end; text-align: center; }
+
+/* -- Collection: sub-tabs, search and tools in the original voice (violet rims, round pills) -- */
+.rc-tabs { display: flex; gap: 0.25rem; margin-top: 0.75rem; }
+.rc-tab { display: inline-flex; min-height: 2.75rem; align-items: center; padding: 0 0.9rem; border-radius: 9999px; font-size: 0.9rem; font-weight: 700; color: var(--color-violet-200); text-decoration: none; }
+a.rc-tab:hover { color: var(--color-violet-50); background: color-mix(in srgb, var(--color-plum-700) 70%, transparent); }
+.rc-tab--cur { color: var(--color-gold-300); background: color-mix(in srgb, var(--color-gold-500) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold-500) 60%, transparent); }
+.rc-search { position: relative; display: block; }
+.rc-search__icon { position: absolute; left: 0.9rem; top: 50%; width: 1.1rem; height: 1.1rem; transform: translateY(-50%); color: var(--color-violet-300); pointer-events: none; }
+.rc-search input { min-height: 2.75rem; width: 100%; border-radius: 9999px; border: 1px solid var(--color-violet-700); background: color-mix(in srgb, var(--color-plum-700) 70%, transparent); padding: 0 1rem 0 2.5rem; font-size: 0.9rem; color: var(--color-violet-100); }
+.rc-search input::placeholder { color: var(--color-violet-300); }
+.rc-tool { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.4rem; border-radius: 9999px; border: 1px solid var(--color-violet-600); background: color-mix(in srgb, var(--color-plum-800) 60%, transparent); padding: 0 0.9rem; font-size: 0.9rem; font-weight: 700; color: var(--color-violet-100); }
+.rc-tool--icon { width: 2.75rem; padding: 0; }
+.rc-tool:hover { border-color: var(--color-gold-500); }
+.rc-tool:focus-visible, .rc-search input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* -- Plant Profile: the card sits on the page's own plum gradient (no flat band, no gold rule); the controls are small and never shrink the card -- */
+.pd-page-restore { min-height: 100dvh; }
+.pd-page-restore .pd-top { background: none; padding: 4px var(--d2-gutter, 16px) 6px; }
+.pd-page-restore .pd-top::after { display: none; }
+.pd-page-restore .pd-stage { flex-direction: column; align-items: center; gap: 10px; }
+.pd-page-restore .pd-faces { flex-direction: row; align-items: center; gap: 0; min-width: 0; margin: 0; }
+.pd-page-restore .pd-faces button { min-height: 44px; padding: 0 16px; font-size: 0.9rem; }
+.pd-page-restore .pd-faces button:first-child { border-radius: 9999px 0 0 9999px; }
+.pd-page-restore .pd-faces button:nth-child(2) { border-radius: 0 9999px 9999px 0; box-shadow: inset 0 0 0 1.5px #8f74c4; margin-left: -1.5px; }
+.pd-page-restore .pd-faces button[aria-pressed='true'] { background: color-mix(in srgb, var(--color-violet-600) 45%, transparent); color: var(--color-violet-50); box-shadow: inset 0 0 0 1.5px var(--color-violet-400); }
+.pd-page-restore .pd-faces .pd-enlarge { margin: 0 0 0 10px; box-shadow: none; border-radius: 0; background: none; color: var(--color-gold-300); }
+.pd-page-restore .pd-stage .flip-card { box-shadow: 0 18px 44px rgb(23 16 28 / 0.7); }
+.pd-page-restore .pd-card { width: clamp(11rem, 74vw, 18rem); }
+.pd-page-restore .pd-back a { color: var(--color-violet-300); }

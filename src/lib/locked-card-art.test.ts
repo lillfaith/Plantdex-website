@@ -115,7 +115,7 @@ describe('the grid tile is left alone, and stays the route into discovery', () =
   });
 
   it('still draws its silhouette at rest', () => {
-    expect(CARD).toContain('<UndiscoveredBack numeral={plainNumber} />');
+    expect(CARD).toContain('<MysteryCard herb={herb} anonymous />');
   });
 });
 

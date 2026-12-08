@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-/** The collection page leads with its cards: the progress panel is folded (closed by default) above the grid and nothing but the notice and the plant-id links precede the grid heading. */
+/** RESTORE/V1: the collection leads with the ORIGINAL player header (avatar, level, gradient XP bar, three counts), unfolded, and then its cards. */
 const src = readFileSync('src/app/herbdex/page.tsx', 'utf8');
 const at = (needle: string) => {
   const i = src.indexOf(needle);
@@ -10,11 +10,9 @@ const at = (needle: string) => {
 };
 
 describe('collection first paint', () => {
-  it('folds the Field Naturalist panel in a details element that is not open by default', () => {
-    const open = src.slice(at('<details className'), at('</summary>'));
-    expect(open).not.toMatch(/\sopen[\s>=]/);
-    expect(at('<CollectionHeader />')).toBeGreaterThan(at('<details'));
-    expect(at('<CollectionHeader />')).toBeLessThan(at('</details>'));
+  it('shows the player header first and unfolded, ahead of the cards', () => {
+    expect(at('<CollectionHeader />')).toBeLessThan(at('<HerbGrid'));
+    expect(src).not.toMatch(/<details[^>]*data-part="progress"/);
   });
   it('puts heading and grid before the board, first-quest, recent and research blocks', () => {
     const grid = at('<HerbGrid');

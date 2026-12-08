@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
-import { assetPath } from '@/lib/asset-path';
+import { PlantdexIcon, type IconName } from './icons/PlantdexIcon';
 
 /**
- * Primary navigation: FIVE tabs (D2.3, owner-approved 2026-12-07): Home, Collection, Scan, Garden, Explore.
+ * Primary navigation: FIVE tabs (restore/v1 gate 1: the ORIGINAL live line icons and bar, five destinations, distinct central Scan): Home, Collection, Scan, Garden, Explore.
  *
  * THE SCAN TAB IS THE VERB, AND ITS SELECTED STATE MUST DIFFER FROM ITS RESTING STATE. Resting it is a raised gold key; selected
  * (`aria-current`) the key turns ivory with a gold ring, so it reads "you are here" rather than looking permanently selected.
@@ -25,9 +25,9 @@ import { assetPath } from '@/lib/asset-path';
  * Above `sm` it stops being a bar and floats as a pill at the top.
  */
 
-const LINKS: { href: string; label: string; icon: string; also?: string[]; scan?: boolean }[] = [
+const LINKS: { href: string; label: string; icon: IconName; also?: string[]; scan?: boolean }[] = [
   { href: '/', label: 'Home', icon: 'home' },
-  { href: '/herbdex', label: 'Collection', icon: 'cards' },
+  { href: '/herbdex', label: 'Collection', icon: 'herbdex' },
   { href: '/scan', label: 'Scan', icon: 'scan', scan: true },
   { href: '/garden', label: 'Garden', icon: 'garden', also: ['/seasons', '/seed-shelf'] },
   { href: '/learn', label: 'Explore', icon: 'compass', also: ['/quests', '/journal'] },
@@ -36,12 +36,6 @@ const LINKS: { href: string; label: string; icon: string; also?: string[]; scan?
 function isActive(pathname: string, link: { href: string; also?: string[] }): boolean {
   const hit = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
   return hit(link.href) || (link.also ?? []).some(hit);
-}
-
-/** The approved 9x9 pixel glyphs (D2.3, `public/ui/nav`), drawn at an exact 3x so every pixel stays square. Decorative: the label beside it names the tab. */
-function NavGlyph({ name }: { name: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={assetPath(`/ui/nav/${name}.png`)} alt="" width={27} height={27} className="pdx-nav-ico" />;
 }
 
 export function SiteNav() {
@@ -73,27 +67,30 @@ export function SiteNav() {
     <nav
       ref={ref}
       aria-label="Primary"
-      className="nav-bar fixed inset-x-0 bottom-0 z-50 sm:static sm:mx-auto sm:mt-3 sm:w-[min(48rem,calc(100%-2rem))]"
+      className="nav-bar rn-nav fixed inset-x-0 bottom-0 z-50 pb-[env(safe-area-inset-bottom)] sm:static sm:mx-auto sm:mt-3 sm:w-[min(48rem,calc(100%-2rem))] sm:rounded-full sm:shadow-card"
     >
-      <ul className="mx-auto max-w-4xl">
-        {LINKS.map((link) => (
-          <li key={link.href}>
-            <Link
-              href={link.href}
-              aria-current={isActive(pathname, link) ? 'page' : undefined}
-              className={link.scan ? 'd2-tab scan' : 'd2-tab'}
-            >
-              {link.scan ? (
-                <span className="key" aria-hidden="true">
-                  <NavGlyph name={link.icon} />
-                </span>
-              ) : (
-                <NavGlyph name={link.icon} />
-              )}
-              <span>{link.label}</span>
-            </Link>
-          </li>
-        ))}
+      <ul className="rn-list mx-auto max-w-4xl">
+        {LINKS.map((link) => {
+          const active = isActive(pathname, link);
+          return (
+            <li key={link.href} className={link.scan ? 'rn-li rn-li--scan' : 'rn-li'}>
+              <Link
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                className={link.scan ? 'rn-tab rn-tab--scan' : 'rn-tab'}
+              >
+                {link.scan ? (
+                  <span className="rn-key" aria-hidden="true">
+                    <PlantdexIcon name={link.icon} />
+                  </span>
+                ) : (
+                  <PlantdexIcon name={link.icon} className="rn-ico" />
+                )}
+                <span className="rn-label">{link.label}</span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
