@@ -307,7 +307,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
               type="button"
               aria-pressed={status === value}
               onClick={() => setStatus(value)}
-              className={`min-h-11 rounded-full px-1 text-[0.78rem] font-bold whitespace-nowrap transition-colors ${
+              className={`min-h-11 rounded-full px-0.5 text-[0.72rem] min-[360px]:px-1 min-[360px]:text-[0.78rem] font-bold whitespace-nowrap transition-colors ${
                 status === value ? 'bg-gradient-to-b from-pink-accent to-violet-400 text-violet-deep' : 'text-violet-200 hover:text-violet-50'
               }`}
             >
@@ -325,7 +325,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search cards"
+            placeholder="Search"
           />
         </label>
         <button

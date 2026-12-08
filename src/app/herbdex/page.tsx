@@ -35,7 +35,7 @@ export default function HerbdexPage() {
   const fieldCards = [...FIELD_CARDS].sort((a, b) => a.cardNumber - b.cardNumber);
 
   return (
-    <main id="main" data-restore="v1" className="mx-auto max-w-6xl px-4 pt-6 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-8">
+    <main id="main" data-restore="v1" className="mx-auto max-w-6xl px-4 pt-[3.25rem] pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-8">
       <PageAtmosphere theme="collection" />
       <TrackView event="herbdex_opened" />
       {/* Above the header, because it is about that progress, and inline in the page flow
@@ -45,7 +45,7 @@ export default function HerbdexPage() {
       <h1 className="sr-only">My Collection</h1>
       {/* The player header from the original collection: avatar, level, gradient XP bar and the three counts. */}
       <CollectionHeader />
-      <p className="mt-3 text-sm text-violet-200">
+      <p className="mt-2 text-sm text-violet-200">
         Spotted something growing?{' '}
         <Link href="/scan" className="font-bold text-violet-50 underline underline-offset-4">
           Identify a plant

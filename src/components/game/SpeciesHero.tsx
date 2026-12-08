@@ -74,15 +74,29 @@ export function SpeciesHero({
         <CardFlip herb={herb} size="hero" />
       </div>
 
-      <section aria-label={`${herb.commonName} overview`} className="character-panel relative mx-4 mt-5 min-w-0 rounded-[1.75rem] p-4 pt-5 sm:mx-auto sm:max-w-xl">
+      <section aria-label={`${herb.commonName} overview`} className="character-panel relative mx-4 mt-7 min-w-0 rounded-[1.75rem] p-4 pt-6 sm:mx-auto sm:max-w-xl">
         {/* Pink pixel confetti on the corners: decoration only. */}
         <span aria-hidden="true" className="pixel-confetti pixel-confetti-left" />
         <span aria-hidden="true" className="pixel-confetti pixel-confetti-right" />
 
-        <div className="grid grid-cols-[1.12fr_1fr] items-center gap-1.5">
+        {/* Mastery is the ONE prominent mark, worn on the panel's top edge so it is in the first view. A plant not yet mastered gets a quiet tag. */}
+        {mastered ? (
+          <p className="mastery-ribbon absolute -top-4 left-1/2 z-30 flex w-max -translate-x-1/2 items-center gap-1 rounded-full px-3 py-1 text-xs font-extrabold tracking-[0.1em] uppercase">
+            <Laurel />
+            {MASTERY_STAGE_LABEL.mastered}
+            <Laurel flip />
+          </p>
+        ) : (
+          <p className="absolute -top-4 left-1/2 z-30 flex w-max -translate-x-1/2 items-center gap-1 rounded-full border border-botanical-400/50 bg-plum-900 px-3 py-1 text-xs font-extrabold tracking-[0.1em] text-botanical-200 uppercase">
+            <PlantdexIcon name={discovered ? 'check' : 'locked'} className="text-sm" />
+            {discovered && stage ? MASTERY_STAGE_LABEL[stage] : 'Undiscovered'}
+          </p>
+        )}
+
+        <div className="grid grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] items-center gap-1.5">
           <div className="min-w-0">
             <p className="text-[0.72rem] font-bold tracking-[0.1em] text-violet-300 uppercase tabular-nums">{cardLabel(herb)}</p>
-            <h1 className="font-display text-gold-plate mt-1 text-3xl leading-[1.05] font-extrabold break-words">{herb.commonName}</h1>
+            <h1 className="font-display text-gold-plate mt-1 text-[1.55rem] leading-[1.05] font-extrabold min-[360px]:text-3xl">{herb.commonName}</h1>
             <p className="font-botanical mt-0.5 text-base text-violet-200 italic">{herb.scientificName}</p>
 
             {/* Rarity as colour, then the growth state in words. */}
@@ -122,19 +136,6 @@ export function SpeciesHero({
               </div>
               <PixelIsland className="relative z-0" />
             </div>
-            {/* Mastery is the ONE prominent mark. A plant not yet mastered gets a quiet tag. */}
-            {mastered ? (
-              <p className="mastery-ribbon relative z-20 mx-auto -mt-2 flex w-max items-center gap-1 rounded-full px-3 py-1 text-xs font-extrabold tracking-[0.1em] uppercase">
-                <Laurel />
-                {MASTERY_STAGE_LABEL.mastered}
-                <Laurel flip />
-              </p>
-            ) : (
-              <p className="relative z-20 mx-auto -mt-2 flex w-max items-center gap-1 rounded-full border border-botanical-400/50 bg-botanical-400/15 px-3 py-1 text-xs font-extrabold tracking-[0.1em] text-botanical-200 uppercase">
-                <PlantdexIcon name={discovered ? 'check' : 'locked'} className="text-sm" />
-                {discovered && stage ? MASTERY_STAGE_LABEL[stage] : 'Undiscovered'}
-              </p>
-            )}
           </div>
         </div>
 

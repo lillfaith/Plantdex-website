@@ -36,7 +36,7 @@ export function CollectionHeader() {
   const collectionComplete = ready && deckSize > 0 && discoveredCount >= deckSize;
 
   return (
-    <section aria-labelledby="progress-heading" className="space-y-4">
+    <section aria-labelledby="progress-heading" className="space-y-2.5">
       <h2 id="progress-heading" className="sr-only">
         Your progress
       </h2>
@@ -51,21 +51,21 @@ export function CollectionHeader() {
             stage={
               (profile.avatarHerbId && stageForState(state, profile.avatarHerbId)) || 'flowering'
             }
-            size="lg"
+            size="sm"
           />
         </Link>
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="font-display text-xl leading-tight font-extrabold text-violet-50">
+              <p className="font-display text-lg leading-tight font-extrabold text-violet-50">
                 {profile.displayName ?? 'Field Naturalist'}
               </p>
-              <p className="mt-1 flex items-center gap-1 text-sm font-semibold text-gold-300">
+              <p className="mt-0.5 flex items-center gap-1 text-sm font-semibold text-gold-300">
                 <PlantdexIcon name="laurel" className="text-sm" aria-hidden="true" />
                 <span className="truncate">{title}</span>
               </p>
             </div>
-            <span className="rounded-full border-2 border-gold-500/80 bg-plum-900/70 px-3 py-1 text-sm font-extrabold text-gold-200 tabular-nums">
+            <span className="rounded-full border-2 border-gold-500/80 bg-plum-900/70 px-2.5 py-0.5 text-sm font-extrabold text-gold-200 tabular-nums">
               Lv. {progress.level}
             </span>
           </div>
@@ -75,7 +75,7 @@ export function CollectionHeader() {
       <div>
         <div className="relative">
           <div
-            className="relative h-6 overflow-hidden rounded-full bg-plum-950/80 ring-2 ring-violet-400/60"
+            className="relative h-5 overflow-hidden rounded-full bg-plum-950/80 ring-2 ring-violet-400/60"
             role="progressbar"
             aria-valuenow={pct}
             aria-valuemin={0}
@@ -100,9 +100,9 @@ export function CollectionHeader() {
           </div>
           <XpMilestones progress={progress} />
         </div>
-        <p className="mt-1.5 text-[0.9rem] leading-snug text-violet-200">{progressionSubtext(progress)}</p>
+        <p className="sr-only">{progressionSubtext(progress)}</p>
         {ready && progress.xp === 0 && (
-          <p className="mt-1 text-xs text-violet-300">
+          <p className="sr-only">
             Earn XP by exploring and completing Field Research. Higher levels unlock digital Field
             Cards.
           </p>
@@ -110,24 +110,24 @@ export function CollectionHeader() {
       </div>
 
       {/* ── What you hold ───────────────────────────────────────────── */}
-      <dl className="grid grid-cols-3 divide-x divide-violet-500/40 text-center">
+      <dl className="grid grid-cols-3 divide-x divide-violet-500/40">
         <Stat
-          icon={<PixelIcon uri={illustration('cards')} size={34} />}
+          icon={<PixelIcon uri={illustration('cards')} size={24} />}
           value={`${discoveredCount} / ${deckSize}`}
-          label="Cards collected"
+          label="Collected"
         />
         <Stat
-          icon={<PixelIcon uri={illustration('leaf')} size={34} />}
+          icon={<PixelIcon uri={illustration('leaf')} size={24} />}
           value={String(learnedCount)}
-          label="Cards learned"
+          label="Learned"
         />
         <Stat
-          icon={<PixelIcon uri={traitBadge('star')} size={34} />}
+          icon={<PixelIcon uri={traitBadge('star')} size={24} />}
           value={`${masteredCount} / ${deckSize}`}
-          label="Cards mastered"
+          label="Mastered"
         />
       </dl>
-      <p className="-mt-2 text-center text-xs text-violet-300">
+      <p className="sr-only">
         Found &rarr; learned &rarr; found again &rarr; mastered.
       </p>
 
@@ -151,10 +151,12 @@ export function CollectionHeader() {
 
 function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {
   return (
-    <div className="flex flex-col items-center gap-0.5 px-1">
+    <div className="flex items-center justify-center gap-1.5 px-1">
       {icon}
-      <dd className="text-xl leading-none font-extrabold text-violet-50 tabular-nums">{value}</dd>
-      <dt className="text-xs leading-tight text-violet-300">{label}</dt>
+      <div className="min-w-0">
+        <dd className="text-base leading-none font-extrabold text-violet-50 tabular-nums">{value}</dd>
+        <dt className="mt-0.5 text-[0.72rem] leading-tight text-violet-200">{label}</dt>
+      </div>
     </div>
   );
 }
