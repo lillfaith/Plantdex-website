@@ -170,3 +170,34 @@ describe("placeholder companion in a 'test' build", () => {
     expect(r.featuredHerbId).toBe('cornus-florida'); // a card may be featured; it needs no sprite
   });
 });
+
+describe('discovery and learning rules for expansion collectibles', () => {
+  it('has no two-tap or reveal route to a discovery: the card page only points at the scanner', () => {
+    for (const f of ['components/herbdex/DiscoverPanel.tsx', 'components/herbdex/LockedHerb.tsx']) {
+      const src = readFileSync(join(root, 'src', f), 'utf8');
+      expect(src, f).not.toMatch(/\bdiscover\(|applyDiscovery|useHerbdex\(\)\s*\.discover|recordDiscovery/);
+    }
+    const reveals = readFileSync(join(root, 'src', 'lib', 'reveals.ts'), 'utf8');
+    expect(reveals).not.toMatch(/herbdex-reducer|applyDiscovery/);
+  });
+  it('learning and mastery follow the same rules: tracked only while the card is active', async () => {
+    const off = await load('off');
+    void off;
+    const m0 = await import('./mastery');
+    expect(m0.tracksMastery('cornus-florida')).toBe(false);
+    await load('test');
+    const m1 = await import('./mastery');
+    expect(m1.tracksMastery('cornus-florida')).toBe(true);
+    expect(m1.tracksMastery('echinacea-purpurea')).toBe(false); // a Field Card is a different kind
+  });
+  it('discovery is recorded for an expansion card by the same idempotent reducer, paying its card XP once', async () => {
+    await load('test');
+    const { applyDiscovery } = await import('./herbdex-reducer');
+    const { emptyState } = await import('./herbdex-state');
+    const first = applyDiscovery(emptyState(), 'cornus-florida');
+    expect(first.result.awarded).toBe(true);
+    const again = applyDiscovery(first.state, 'cornus-florida');
+    expect(again.state).toBe(first.state);
+    expect(again.result.awarded).toBe(false);
+  });
+});
