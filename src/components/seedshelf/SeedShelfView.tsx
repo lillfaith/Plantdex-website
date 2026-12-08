@@ -351,7 +351,14 @@ function Packet({
         which is what makes a waiting shelf compact.
       */}
       {status === 'sprouted' && herb && (
-        <div className="mt-1.5 flex w-full items-center justify-center">
+        <div className="mt-1.5 flex w-full flex-col items-center justify-center gap-1">
+          {/*
+           * The contextual prompt. The packet never grants the card - it only records that the species was
+           * identified once - so the one thing to do is find the plant again, with the camera.
+           */}
+          <p className="text-center text-[0.72rem] leading-tight text-gold-300" data-testid="shelf-sprouted-prompt">
+            This plant now has a card. Find it again with the camera to collect it.
+          </p>
           {/*
            * The packet is captioned with the species directly above the link, so the visible
            * label does not repeat it. A screen reader gets no such adjacency, which is why the
