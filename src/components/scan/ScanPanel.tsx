@@ -1,6 +1,6 @@
 'use client';
 
-import '@/app/restore-lane2.css';
+import '@/components/scan/restore-lane2.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/state/AuthProvider';

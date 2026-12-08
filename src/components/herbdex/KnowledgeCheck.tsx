@@ -1,6 +1,6 @@
 'use client';
 
-import '@/app/restore-lane2.css';
+import '@/components/scan/restore-lane2.css';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { Herb } from '@/lib/types';
 import { buildKnowledgeCheck, MIN_QUESTIONS } from '@/lib/knowledge-check';

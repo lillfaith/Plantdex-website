@@ -3,7 +3,7 @@
 import type { EarnedMoment } from '@/lib/earned-moments';
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { CountUp } from '@/components/herbdex/CountUp';
-import '@/app/restore-lane2.css';
+import '@/components/scan/restore-lane2.css';
 import Link from 'next/link';
 import { PlantSprite } from '@/components/PlantSprite';
 import { PixelIsland } from '@/components/game/PixelIsland';
