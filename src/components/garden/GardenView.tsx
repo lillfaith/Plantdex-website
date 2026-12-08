@@ -113,8 +113,8 @@ export function GardenView() {
     ? selectedEntry.stage === 'sprout'
       ? { href: `/herbdex/${selectedHerb.id}#card-mastery`, label: `Learn ${selectedHerb.commonName}` }
       : selectedEntry.stage === 'growing'
-        ? { href: `/herbdex/${selectedHerb.id}#card-mastery`, label: `Master ${selectedHerb.commonName}` }
-        : { href: '/scan', label: 'Scan a plant' }
+        ? { href: '/scan', label: `Find ${selectedHerb.commonName} again` }
+        : { href: '/learn', label: 'Explore habitats' }
     : { href: '/scan', label: 'Scan a plant' };
   const stageIdx = selectedEntry ? (selectedEntry.stage === 'sprout' ? 0 : selectedEntry.stage === 'growing' ? 1 : 2) : -1;
 
@@ -258,6 +258,7 @@ export function GardenView() {
                     <span className="d2-gsheet__num"> #{String(selectedHerb.cardNumber).padStart(2, '0')}</span>
                   </h2>
                 </div>
+                <p className="font-botanical text-xs text-violet-200 italic">{selectedHerb.scientificName}</p>
                 <p className="d2-gsel__stage" data-stage={selectedEntry.stage}>
                   {bossForms.has(selectedHerb.id) ? 'Boss Form' : MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[selectedEntry.stage]]}
                   {!companionAvailable(selectedHerb.id) && <span> · Companion coming soon</span>}
@@ -277,7 +278,7 @@ export function GardenView() {
             </ol>
             <p className="d2-body d2-gsheet__next">
               {bossForms.has(selectedHerb.id) ? 'Boss Form earned. ' : ''}
-              {nextStageHint(selectedEntry.stage) ?? 'Mastered. Scan another plant to keep exploring.'}
+              {nextStageHint(selectedEntry.stage) ?? 'Mastered. Explore the habitats to find where your next plant grows.'}
             </p>
           </>
         )}
@@ -289,7 +290,7 @@ export function GardenView() {
             <p className="d2-gstrip" data-garden-strip="true">
               <strong>{selectedHerb.commonName}</strong>
               <span> · {bossForms.has(selectedHerb.id) ? 'Boss Form' : MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[selectedEntry.stage]]}</span>
-              <span className="d2-gstrip__next"> · {nextStageHint(selectedEntry.stage) ?? 'Fully grown'}</span>
+              <span className="d2-gstrip__next"> · {nextStageHint(selectedEntry.stage) ?? 'Time to explore'}</span>
             </p>
           )}
           <Link href={primary.href} className="d2-btn d2-btn--primary">
