@@ -431,7 +431,7 @@ export function ObservationPhotos({
         </p>
       )}
 
-      <p className="text-center text-xs font-semibold text-violet-300" aria-live="polite">
+      <p className="text-center text-xs font-semibold text-violet-300" aria-live="polite" data-scan-counter="true">
         {captureCounter(mode, count)}
       </p>
     </div>

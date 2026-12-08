@@ -615,7 +615,7 @@ export function ScanPanel() {
       */}
 
       <section aria-label="Identify a plant">
-        {scanStage !== 'consent' && <ScanCollectGate signedIn={!!user} compact />}
+        {scanStage !== 'consent' && scanStage !== 'review' && <ScanCollectGate signedIn={!!user} compact />}
         <div hidden={!showCapture}>
           <ScanStageCapture
             key={cameraKey}
@@ -667,7 +667,7 @@ export function ScanPanel() {
             onBack={() => setConsentRequested(false)}
           />
         )}
-        <p hidden={scanStage === 'consent' || scanStage === 'review'} className="mt-2 text-center text-xs text-violet-300" aria-live="polite">
+        <p hidden={scanStage === 'consent' || scanStage === 'review'} className="mt-2 text-center text-xs text-violet-300" aria-live="polite" data-scan-status="true">
           {outOfScans
             ? 'You have used all of today\u2019s scans. They reset at midnight UTC.'
             : consentPending

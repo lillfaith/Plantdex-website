@@ -212,3 +212,16 @@ a.welcome-key.arcade-key, button.welcome-key.arcade-key {
 .pd-cel-head { flex-wrap: nowrap; }
 .pd-cel-head button { min-height: min(2.75rem, 8vh); }
 .pd-cel-head .pd-cel-dots { flex-wrap: nowrap; gap: 0.4rem; }
+
+/* ---- Scan, focused: the camera is the one obvious action; repeated helper text steps back (kept for screen readers) ---- */
+[data-l2='scan'] [data-capture-mode], [data-l2='scan'] [data-scan-counter], [data-l2='scan'] [data-scan-status], [data-l2='scan'] [data-scan-stage='capture'] + [data-ui-placeholder='capture-channel'] {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; white-space: nowrap;
+}
+/* Camera (collects) and library (identifies only) are two different kinds of control: a filled primary tile above, an outlined secondary key below. */
+[data-l2='scan'] [data-scan-library] {
+  display: flex; align-items: center; justify-content: center; width: 100%; max-width: 22rem; min-height: 3rem; padding: 0 1rem; border-radius: 9999px; text-decoration: none;
+  border: 1.5px solid var(--color-violet-400); background: color-mix(in srgb, var(--color-violet-600) 18%, transparent); color: var(--color-violet-50); font-weight: 700; font-size: 0.9rem;
+}
+[data-l2='scan'] [data-scan-add-angle] { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; min-height: 2.75rem; }
+/* Once a photo is held the set is being REVIEWED: the continue key dominates, so the capture alternatives step aside. */
+[data-l2='scan'] [data-scan-stage='review'] [data-scan-library], [data-l2='scan'] [data-scan-stage='review'] [data-scan-add-angle] { display: none; }
