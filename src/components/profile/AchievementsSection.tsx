@@ -33,10 +33,10 @@ export function AchievementsSection() {
   return (
     <section aria-labelledby="achievements-heading" className="panel p-4">
       <div>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-x-2">
           <h2
             id="achievements-heading"
-            className="flex items-center gap-2 font-display text-lg font-bold text-violet-100"
+            className="flex flex-wrap items-center gap-2 font-display text-lg font-bold text-violet-100"
           >
             <PixelIcon uri={illustration('trophy')} size={30} />
             Achievements
@@ -46,7 +46,7 @@ export function AchievementsSection() {
             <span className="sr-only"> achievements earned</span>
           </p>
         </div>
-        <ul className="mt-1 grid grid-cols-4 gap-2 text-center">
+        <ul className="mt-1 grid grid-cols-[repeat(auto-fill,minmax(min(100%,4.25rem),1fr))] gap-2 text-center">
           {shown.map((achievement) => {
             const isEarned = Boolean(ready && state.achievements[achievement.id]);
             return (

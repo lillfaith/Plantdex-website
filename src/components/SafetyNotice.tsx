@@ -81,7 +81,7 @@ function SafetyLink() {
     // the full safety information, and it is reached one-handed, outdoors, on a phone.
     <Link
       href="/safety"
-      className="inline-flex min-h-11 items-center rounded-lg text-xs font-semibold whitespace-nowrap text-gold-400 underline underline-offset-2 hover:text-gold-300"
+      className="inline-flex min-h-11 items-center rounded-lg text-xs font-semibold text-gold-400 underline underline-offset-2 hover:text-gold-300"
     >
       Read full safety information →
     </Link>

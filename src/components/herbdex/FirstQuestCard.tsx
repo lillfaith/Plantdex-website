@@ -48,7 +48,7 @@ export function FirstQuestCard({ cta = true, browse = false }: { cta?: boolean; 
       <p className="mt-1 text-sm leading-relaxed text-violet-100">{EARN_LINE}</p>
       <p className="mt-1 text-sm leading-relaxed text-violet-100">{REWARD_LINE}</p>
       {badge && amberRing && (
-        <ul className="mt-3 flex items-center gap-4 text-xs font-bold text-gold-300">
+        <ul className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold text-gold-300">
           <li className="flex items-center gap-2">
             <PlantdexIcon name="sprout" className="text-2xl text-gold-400" />
             <span>{badge.name} badge</span>

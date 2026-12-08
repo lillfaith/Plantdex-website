@@ -87,7 +87,7 @@ export function HabitatIdentity({ stats }: { stats: ProfileStats }) {
           const pct = total > 0 ? Math.round((standing.count / total) * 100) : 0;
           const leading = top?.habitat === standing.habitat;
           return (
-            <li key={standing.habitat} className="flex items-center gap-2.5">
+            <li key={standing.habitat} className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <PlantdexIcon
                 name={HABITAT_ICON[standing.habitat]}
                 className={`shrink-0 text-sm ${leading ? 'text-violet-100' : 'text-violet-400'}`}
@@ -101,7 +101,7 @@ export function HabitatIdentity({ stats }: { stats: ProfileStats }) {
                 {HABITAT_LABEL[standing.habitat]}
               </span>
               <span
-                className="h-2.5 flex-1 overflow-hidden rounded-full bg-plum-950"
+                className="h-2.5 min-w-[4rem] flex-1 overflow-hidden rounded-full bg-plum-950"
                 role="progressbar"
                 aria-valuenow={pct}
                 aria-valuemin={0}
@@ -114,7 +114,7 @@ export function HabitatIdentity({ stats }: { stats: ProfileStats }) {
                 />
               </span>
               <span
-                className={`w-11 shrink-0 text-right text-xs tabular-nums ${
+                className={`min-w-11 shrink-0 text-right text-xs tabular-nums ${
                   leading ? 'font-extrabold text-violet-100' : 'font-semibold text-violet-300'
                 }`}
               >

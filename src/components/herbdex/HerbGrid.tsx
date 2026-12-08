@@ -274,7 +274,8 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
   const seasonCount = (x: Season) => herbs.filter((h) => h.season === x).length;
   const habitatCount = (x: HabitatClass) => herbs.filter((h) => matchesHabitatFilter(h.id, x)).length;
 
-  const gridCols = density === 3 ? 'grid-cols-3 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3';
+  // Auto-fit columns: 2 (or 3) across at normal text, fewer when text is enlarged, so a tile never overflows or clips.
+  const gridCols = density === 3 ? 'grid-cols-[repeat(auto-fill,minmax(min(100%,5.5rem),1fr))]' : 'grid-cols-[repeat(auto-fill,minmax(min(100%,8.5rem),1fr))] sm:grid-cols-3';
 
   const section = (label: string, children: React.ReactNode) => (
     <fieldset className="mt-4 border-0 p-0">
@@ -298,7 +299,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
       </p>
 
       {/* Status pills: the original gradient segmented control, with the counts. */}
-      <div role="group" aria-label="Show cards by status" className="mt-3 grid grid-cols-4 rounded-full border-2 border-violet-500/70 bg-plum-900/60 p-0.5">
+      <div role="group" aria-label="Show cards by status" className="mt-3 flex flex-wrap rounded-3xl border-2 border-violet-500/70 bg-plum-900/60 p-0.5">
         {PILLS.map((value) => {
           const label = STATUS_OPTIONS.find((o) => o.value === value)?.label ?? value;
           return (
@@ -307,7 +308,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
               type="button"
               aria-pressed={status === value}
               onClick={() => setStatus(value)}
-              className={`min-h-11 rounded-full px-0.5 text-[0.72rem] min-[360px]:px-1 min-[360px]:text-[0.78rem] font-bold whitespace-nowrap transition-colors ${
+              className={`min-h-11 flex-1 rounded-full px-0.5 text-[0.72rem] min-[360px]:px-1 min-[360px]:text-[0.78rem] font-bold whitespace-nowrap transition-colors ${
                 status === value ? 'bg-gradient-to-b from-pink-accent to-violet-400 text-violet-deep' : 'text-violet-200 hover:text-violet-50'
               }`}
             >
@@ -317,8 +318,8 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
         })}
       </div>
 
-      <div className="mt-3 flex items-stretch gap-2">
-        <label className="rc-search min-w-0 flex-1">
+      <div className="mt-3 flex flex-wrap items-stretch gap-2">
+        <label className="rc-search min-w-[9rem] flex-1">
           <span className="sr-only">Search your discovered herbs by name or card number</span>
           <SearchIcon />
           <input

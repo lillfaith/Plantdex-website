@@ -84,19 +84,25 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
         <div className="rh-xp mt-2" role="progressbar" aria-label="Progress through this level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
           <i className="path-fill" style={{ '--fill': `${pct}%` } as React.CSSProperties} />
         </div>
-        <p className="mt-1 text-sm text-violet-200">
+        <p className="rh-xptext mt-1 text-sm text-violet-200">
           {progress.nextLevelXp !== null ? `${progress.xp.toLocaleString()} / ${progress.nextLevelXp.toLocaleString()} XP` : `${progress.xp.toLocaleString()} XP`}
           {' \u00b7 '}{discoveredCount} of {PRINTED_DECK_SIZE} cards found
         </p>
       </div>
 
       {/* ONE contextual next objective, with its card and its companion. */}
-      <div className="rh-card rh-rise mt-4">
+      <div className="rh-card rh-rise mt-3">
         <p className="rh-tag">{tag}</p>
         {lead ? (
-          <div className="mt-2 grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-center gap-3">
-            <Image src={assetPath(lead.thumb)} alt={`The ${lead.commonName} card`} width={400} height={560} className="card-frame h-auto w-full -rotate-2 overflow-hidden rounded-[var(--radius-card)] shadow-card-lift" />
-            <div className="relative min-w-0">
+          <div className="rh-thumbrow mt-2 grid items-center gap-3">
+{which === 'firstDiscovery' || which === 'learning' ? (
+              <Link href={`/herbdex/${lead.id}`} aria-label={`Open ${lead.commonName} card`} className="block rounded-[var(--radius-card)]">
+                            <Image src={assetPath(lead.thumb)} alt={`The ${lead.commonName} card`} width={400} height={560} className="card-frame h-auto w-full -rotate-2 overflow-hidden rounded-[var(--radius-card)] shadow-card-lift" />
+              </Link>
+            ) : (
+                          <Image src={assetPath(lead.thumb)} alt={`The ${lead.commonName} card`} width={400} height={560} className="card-frame h-auto w-full -rotate-2 overflow-hidden rounded-[var(--radius-card)] shadow-card-lift" />
+            )}
+            <div className="rh-art relative min-w-0">
               <span aria-hidden="true" className="pointer-events-none absolute -inset-x-3 -top-3 bottom-4 bg-[radial-gradient(closest-side,rgba(255,226,140,0.45),rgba(255,159,207,0.14)_62%,transparent_76%)]" />
               <div className="relative z-10 -mb-[20%] w-[120%] -translate-x-[8%] drop-shadow-[0_6px_10px_rgba(0,0,0,0.45)]">
                 <PlantSprite herbId={lead.id} stage={GARDEN_STAGE_BY_MASTERY[which === 'mastery' ? 'learned' : 'discovered']} fit alt={`Pixel-art portrait of ${lead.commonName}`} />
@@ -108,8 +114,8 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
 
         {which === 'firstDiscovery' && lead && (
           <>
-            <h2 id="home-heading" className="font-display mt-3 text-2xl leading-tight font-extrabold text-violet-50">You found {lead.commonName}</h2>
-            <p className="mt-1 text-sm leading-relaxed text-violet-200">
+            <h2 id="home-heading" className="font-display mt-2 text-xl leading-tight font-extrabold text-violet-50">You found {lead.commonName}</h2>
+            <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">
               {compound
                 ? `Its card names ${compound} among its signature compounds. Read the card and pass its check to learn it.`
                 : 'Read the card and pass its check to learn it.'}
@@ -118,20 +124,20 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
         )}
         {which === 'learning' && lead && (
           <>
-            <h2 id="home-heading" className="font-display mt-3 text-2xl leading-tight font-extrabold text-violet-50">Learn {lead.commonName}</h2>
-            <p className="mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('discovered')}</p>
+            <h2 id="home-heading" className="font-display mt-2 text-xl leading-tight font-extrabold text-violet-50">Learn {lead.commonName}</h2>
+            <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('discovered')}</p>
           </>
         )}
         {which === 'mastery' && lead && (
           <>
-            <h2 id="home-heading" className="font-display mt-3 text-2xl leading-tight font-extrabold text-violet-50">Master {lead.commonName}</h2>
-            <p className="mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('learned')} Mastery needs a sighting you log yourself.</p>
+            <h2 id="home-heading" className="font-display mt-2 text-xl leading-tight font-extrabold text-violet-50">Master {lead.commonName}</h2>
+            <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('learned')} Mastery needs a sighting you log yourself.</p>
           </>
         )}
         {which === 'research' && activeTask && (
           <>
             <h2 id="home-heading" className="font-display mt-2 text-2xl leading-tight font-extrabold text-violet-50">{activeTask.task.title}</h2>
-            <p className="mt-1 text-sm leading-relaxed text-violet-200">{activeTask.task.description}</p>
+            <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">{activeTask.task.description}</p>
             <ul className="mt-2 divide-y divide-violet-700/50 text-sm text-violet-100">
               {activeTask.steps.map((s) => (
                 <li key={s.step.id} className="flex justify-between py-2">
@@ -145,11 +151,11 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
         {which === 'collector' && (
           <>
             <h2 id="home-heading" className="font-display mt-2 text-2xl leading-tight font-extrabold text-violet-50">Your collection</h2>
-            <p className="mt-1 text-sm leading-relaxed text-violet-200">
+            <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">
               Nothing is waiting on a card right now. Head outside and photograph something growing to add to it.
             </p>
             {latestEarned.length > 0 ? (
-              <ul className="mt-3 flex flex-wrap gap-3" aria-label="Achievements you have earned">
+              <ul className="rh-ach mt-3 flex flex-wrap gap-3" aria-label="Achievements you have earned">
                 {latestEarned.map((a) => (
                   <li key={a.id} className="flex w-16 flex-col items-center text-center">
                     <Insignia id={a.id} earned size="lg" />
@@ -158,12 +164,12 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-sm text-violet-300">No achievements earned yet.</p>
+              <p className="rh-ach mt-2 text-sm text-violet-300">No achievements earned yet.</p>
             )}
           </>
         )}
 
-        <Link href={primary.href} className="rh-btn mt-4">
+        <Link href={primary.href} className="rh-btn mt-3 !min-h-12">
           {primary.label}
         </Link>
       </div>

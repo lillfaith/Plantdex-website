@@ -54,7 +54,7 @@ export default function SeasonsPage() {
           const inSeason = herbs.filter((herb) => herb.season === season);
           return (
             <section key={season} aria-labelledby={`season-${season}`}>
-              <div className="flex items-baseline gap-2">
+              <div className="flex flex-wrap items-baseline gap-x-2">
                 <h2
                   id={`season-${season}`}
                   className="font-display flex items-center gap-2.5 text-2xl font-bold text-gold-plate"
@@ -77,7 +77,7 @@ export default function SeasonsPage() {
                     <li key={herb.id}>
                       <Link
                         href={`/herbdex/${herb.id}`}
-                        className="panel flex items-center gap-3 p-2.5 transition-colors hover:bg-plum-600/50"
+                        className="panel flex flex-wrap items-center gap-3 p-2.5 transition-colors hover:bg-plum-600/50"
                       >
                         <Image
                           src={assetPath(herb.sprite)}

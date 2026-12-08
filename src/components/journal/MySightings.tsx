@@ -17,6 +17,7 @@ import { useAuth } from '@/state/AuthProvider';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { SightingPhoto } from './SightingPhoto';
 import { PhotoField } from './PhotoField';
+import { SightingSprite } from './SightingSprite';
 
 /**
  * "My Sightings" — a running field record for one species.
@@ -287,7 +288,10 @@ export function MySightings({ herb }: { herb: Herb }) {
                   Delete
                 </button>
               </div>
-              {sighting.region && <p className="text-xs text-violet-300">{sighting.region}</p>}
+              <div className="mt-1 flex items-center gap-2">
+                <SightingSprite herbId={herb.id} name={herb.commonName} size="h-12 w-12" />
+                {sighting.region && <p className="text-xs text-violet-300">{sighting.region}</p>}
+              </div>
               {sighting.growthStage && (
                 <p className="mt-1 inline-block rounded-full border border-violet-600 px-2 py-0.5 text-[0.72rem] font-semibold text-violet-200">
                   {GROWTH_STAGE_LABEL[sighting.growthStage]}

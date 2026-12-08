@@ -93,9 +93,9 @@ export function BoardScreen(props: BoardScreenProps) {
   return (
     <main id="main" data-restore="v1" className="mx-auto max-w-xl px-4 py-6 max-sm:pt-16 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
       {/* ── Header: the trophy sits ON the title plate, not beside an empty page ── */}
-      <header className="flex items-center gap-3">
+      <header className="flex flex-wrap items-center gap-3">
         <PixelIcon uri={illustration('trophy')} size={40} />
-        <h1 className="font-display text-3xl leading-none font-extrabold text-gold-plate">
+        <h1 className="font-display max-w-full text-3xl leading-none font-extrabold break-words text-gold-plate">
           Field Board
         </h1>
       </header>
@@ -121,7 +121,7 @@ export function BoardScreen(props: BoardScreenProps) {
                 : '\u2014'}
             </span>
           </h2>
-          <dl className="flex items-center gap-3 text-xs text-violet-200">
+          <dl className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-violet-200">
             <MiniStat
               icon={<PixelIcon uri={illustration('leaf')} size={20} />}
               label="species"

@@ -92,15 +92,15 @@ export function FieldRecord({ stats }: { stats: ProfileStats }) {
         Field record
       </h2>
 
-      <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+      <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(min(100%,9rem),1fr))] gap-2 sm:grid-cols-3 sm:gap-3">
         {tiles.map((tile, index) => {
           const pct = tile.total ? Math.round((tile.value / tile.total) * 100) : 0;
           // Five tiles into a two-column grid leaves an odd one out; the last spans the row
           // rather than sitting beside a hole.
-          const span = index === tiles.length - 1 ? 'col-span-2 sm:col-span-1' : '';
+          const span = index === tiles.length - 1 ? 'sm:col-span-1' : '';
           return (
             <li key={tile.label} className={`sunken p-3 ${span}`}>
-              <p className={`${MICRO_LABEL} flex items-center gap-1.5 text-violet-300`}>
+              <p className={`${MICRO_LABEL} flex flex-wrap items-center gap-1.5 text-violet-300`}>
                 <PlantdexIcon name={tile.icon} className={`text-sm ${tile.tint}`} aria-hidden="true" />
                 {tile.label}
               </p>
