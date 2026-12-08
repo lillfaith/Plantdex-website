@@ -43,6 +43,8 @@ import { meetsReceiptFloor } from '@/lib/observation-capture-receipt';
 import { haptic } from '@/lib/haptics';
 import { SaveToSeedShelf } from '../seedshelf/SaveToSeedShelf';
 import { useProviderConsent } from './ProviderConsent';
+import { useFirstScanAgreement } from './useFirstScanAgreement';
+import { FirstScanAgreement } from './FirstScanAgreement';
 import {
   CAMERA_OFF_NOTICE,
   LOOKUP_NOTICE,
@@ -109,6 +111,7 @@ export function ScanPanel() {
    * provider set changes.
    */
   const consent = useProviderConsent(user?.id ?? null);
+  const agreement = useFirstScanAgreement(user?.id ?? null, consent.required);
   /*
    * WHAT KIND OF OBSERVATION THE RESULT ON SCREEN CAME FROM, captured as it was sent. Under the
    * camera pilot only an all-camera set is `collect`; anything with an imported photo is a
@@ -574,7 +577,8 @@ export function ScanPanel() {
     );
   };
   // Consent is part of "can identify": nothing is sent until where photos go is acknowledged.
-  const consentPending = consent.required && !(consent.known && consent.accepted);
+  const agreementPending = !(agreement.known && agreement.accepted);
+  const consentPending = (consent.required && !(consent.known && consent.accepted)) || agreementPending;
   const photoMinimum = minPhotosFor(channelForPhotos(photos));
   const canIdentify = photos.length >= photoMinimum && !outOfScans && !consentPending;
   // ONE STAGE AT A TIME (scan lane's `stageFor`). `scanStage` because `stage` above is the
@@ -656,7 +660,22 @@ export function ScanPanel() {
         </p>
 
         </div>
-        {scanStage === 'consent' && (
+        {scanStage === 'consent' && agreementPending && (
+          <div data-scan-stage="agreement" className="space-y-3">
+            <FirstScanAgreement
+              declined={agreement.declined}
+              onDecline={agreement.decline}
+              onAccept={() => {
+                agreement.accept();
+                if (!consent.required || consent.accepted) {
+                  setConsentRequested(false);
+                  void run(photos);
+                }
+              }}
+            />
+          </div>
+        )}
+        {scanStage === 'consent' && !agreementPending && (
           <ScanStageConsent
             photoCount={photos.length}
             declined={consent.declined}
