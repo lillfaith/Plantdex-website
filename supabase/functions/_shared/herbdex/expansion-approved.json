@@ -107,5 +107,23 @@
       "herbId": "hibiscus-moscheutos",
       "source": "Kew POWO/WCVP: Muenchhusia moscheutos is the accepted-name synonym of the printed Hibiscus moscheutos; GBIF and FNA accept the printed name. Documented in TAXONOMY-NOTES.md (card #126). Species scope only."
     }
-  }
+  },
+  "levels": [
+    {
+      "level": 12,
+      "name": "Meadow Warden",
+      "minXp": 20000
+    },
+    {
+      "level": 13,
+      "name": "Forest Sage",
+      "minXp": 26000
+    },
+    {
+      "level": 14,
+      "name": "Plantdex Luminary",
+      "minXp": 33000
+    }
+  ],
+  "levelsNote": "PROPOSED values for the owner (not a ruling). Appended above the existing top level (15,000); only in builds where expansion cards exist."
 }

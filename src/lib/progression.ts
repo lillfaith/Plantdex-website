@@ -1,6 +1,6 @@
 import type { Herb, HerbdexState, Rarity } from './types';
 import { COLLECTIBLE_CARDS, getCollectibleCard } from './deck';
-import { EXPANSION_CARDS } from './expansion';
+import { EXPANSION_CARDS, EXPANSION_LEVEL_EXTENSION } from './expansion';
 
 /**
  * THE SINGLE SOURCE OF TRUTH FOR XP AND LEVELS.
@@ -95,15 +95,12 @@ const BASE_LEVELS: readonly LevelDefinition[] = [
  * cards still unfound. These levels sit above every existing threshold; nothing existing is
  * re-tuned, so no player is demoted and every Field Card threshold (600-14,000) stays where it is.
  *
- * They exist ONLY while expansion cards are in the catalogue. A default (public) build keeps the
+ * The values live in the gated approval data file (`levels`), so a default bundle does not
+ * contain them. They exist ONLY while expansion cards are in the catalogue. A default (public) build keeps the
  * 11-level ladder exactly, so a player there at 15,500+ XP (Field Research has no ceiling) does
  * not change level on activation day of anything.
  */
-export const EXPANSION_LEVELS: readonly LevelDefinition[] = [
-  { level: 12, name: 'Meadow Warden', minXp: 20_000 },
-  { level: 13, name: 'Forest Sage', minXp: 26_000 },
-  { level: 14, name: 'Plantdex Luminary', minXp: 33_000 },
-] as const;
+export const EXPANSION_LEVELS: readonly LevelDefinition[] = EXPANSION_LEVEL_EXTENSION;
 
 export const LEVELS: readonly LevelDefinition[] =
   EXPANSION_CARDS.length > 0 ? [...BASE_LEVELS, ...EXPANSION_LEVELS] : BASE_LEVELS;

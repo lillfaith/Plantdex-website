@@ -46,6 +46,7 @@ interface ApprovalFile {
   held?: Record<string, string>;
   matcherHold?: string[];
   synonyms?: Record<string, { herbId: string; source: string }>;
+  levels?: { level: number; name: string; minXp: number }[];
 }
 
 function readMode(): ExpansionMode {
@@ -103,6 +104,12 @@ export const TAXONOMY_HOLD_IDS: readonly string[] = APPROVAL.matcherHold ?? [];
 export const EXPANSION_SYNONYMS: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(APPROVAL.synonyms ?? {}).map(([name, v]) => [name, v.herbId]),
 );
+
+/**
+ * Level-ladder levels appended above the existing top while expansion cards exist (PROPOSED values, owner to confirm).
+ * Empty in a default build, so the public bundle carries neither the numbers nor the names.
+ */
+export const EXPANSION_LEVEL_EXTENSION: readonly { level: number; name: string; minXp: number }[] = APPROVAL.levels ?? [];
 
 /** Every ACTIVE expansion card, in card-number order. Empty when the gate is closed. */
 export const EXPANSION_CARDS: readonly Herb[] = (
