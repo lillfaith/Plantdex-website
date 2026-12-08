@@ -1,0 +1,1301 @@
+card,id,region,status,confidence,owner_provisional,agreement,anchor_coverage,strong_coverage,checked_coverage,reason
+1,taraxacum-officinale,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+1,taraxacum-officinale,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+1,taraxacum-officinale,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+1,taraxacum-officinale,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+1,taraxacum-officinale,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+1,taraxacum-officinale,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+1,taraxacum-officinale,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+1,taraxacum-officinale,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+1,taraxacum-officinale,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+1,taraxacum-officinale,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+2,rumex-obtusifolius,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+2,rumex-obtusifolius,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.999,1.0,strong records in states that lie mostly inside this region
+2,rumex-obtusifolius,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.948,1.0,strong records in states that lie mostly inside this region
+2,rumex-obtusifolius,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.466,0.765,1.0,strong records in states that lie mostly inside this region
+2,rumex-obtusifolius,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.279,0.776,1.0,strong records in states that lie mostly inside this region
+2,rumex-obtusifolius,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.464,0.829,1.0,strong records in states that lie mostly inside this region
+2,rumex-obtusifolius,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.607,0.742,1.0,strong records in states that lie mostly inside this region
+2,rumex-obtusifolius,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.377,0.668,1.0,strong records in states that lie mostly inside this region
+2,rumex-obtusifolius,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.956,1.0,strong records in states that lie mostly inside this region
+2,rumex-obtusifolius,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+3,solidago-canadensis,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+3,solidago-canadensis,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+3,solidago-canadensis,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.951,1.0,strong records in states that lie mostly inside this region
+3,solidago-canadensis,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.526,0.887,1.0,strong records in states that lie mostly inside this region
+3,solidago-canadensis,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,0.996,1.0,strong records in states that lie mostly inside this region
+3,solidago-canadensis,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+3,solidago-canadensis,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+3,solidago-canadensis,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.518,0.816,1.0,strong records in states that lie mostly inside this region
+3,solidago-canadensis,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.956,1.0,strong records in states that lie mostly inside this region
+3,solidago-canadensis,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+4,ambrosia-artemisiifolia,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+4,ambrosia-artemisiifolia,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+4,ambrosia-artemisiifolia,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+4,ambrosia-artemisiifolia,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+4,ambrosia-artemisiifolia,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+4,ambrosia-artemisiifolia,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+4,ambrosia-artemisiifolia,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+4,ambrosia-artemisiifolia,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+4,ambrosia-artemisiifolia,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+4,ambrosia-artemisiifolia,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+5,chenopodium-album,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+5,chenopodium-album,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+5,chenopodium-album,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+5,chenopodium-album,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+5,chenopodium-album,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+5,chenopodium-album,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+5,chenopodium-album,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+5,chenopodium-album,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+5,chenopodium-album,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+5,chenopodium-album,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+6,portulaca-oleracea,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+6,portulaca-oleracea,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.248,0.983,1.0,strong records in states that lie mostly inside this region
+6,portulaca-oleracea,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+6,portulaca-oleracea,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+6,portulaca-oleracea,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.425,0.989,1.0,strong records in states that lie mostly inside this region
+6,portulaca-oleracea,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+6,portulaca-oleracea,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.714,0.849,1.0,strong records in states that lie mostly inside this region
+6,portulaca-oleracea,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.561,0.859,1.0,strong records in states that lie mostly inside this region
+6,portulaca-oleracea,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+6,portulaca-oleracea,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+7,alliaria-petiolata,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+7,alliaria-petiolata,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+7,alliaria-petiolata,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.924,1.0,strong records in states that lie mostly inside this region
+7,alliaria-petiolata,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.23,0.372,1.0,strong records in states that lie mostly inside this region
+7,alliaria-petiolata,GC,OCCASIONAL,low,yes,provisional-and-evidence,0.011,0.264,1.0,"records only in part of this region, or only weak records"
+7,alliaria-petiolata,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+7,alliaria-petiolata,GP,ESTABLISHED,medium,no,evidence-only,0.357,0.44,1.0,strong records in states that lie mostly inside this region
+7,alliaria-petiolata,RM,ESTABLISHED,medium,no,evidence-only,0.207,0.366,1.0,strong records in states that lie mostly inside this region
+7,alliaria-petiolata,SW,OCCASIONAL,low,no,evidence-only,0.0,0.164,1.0,"records only in part of this region, or only weak records"
+7,alliaria-petiolata,PC,ESTABLISHED,medium,no,evidence-only,0.204,0.436,1.0,strong records in states that lie mostly inside this region
+8,urtica-dioica,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.263,0.735,1.0,strong records in states that lie mostly inside this region
+8,urtica-dioica,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.96,1.0,strong records in states that lie mostly inside this region
+8,urtica-dioica,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.648,1.0,strong records in states that lie mostly inside this region
+8,urtica-dioica,SE,OCCASIONAL,low,yes,provisional-and-evidence,0.083,0.157,1.0,"records only in part of this region, or only weak records"
+8,urtica-dioica,GC,OCCASIONAL,low,no,evidence-only,0.0,0.158,1.0,"records only in part of this region, or only weak records"
+8,urtica-dioica,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.544,0.841,1.0,strong records in states that lie mostly inside this region
+8,urtica-dioica,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.465,0.638,1.0,strong records in states that lie mostly inside this region
+8,urtica-dioica,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+8,urtica-dioica,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.896,1.0,strong records in states that lie mostly inside this region
+8,urtica-dioica,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+9,oxalis-stricta,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+9,oxalis-stricta,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+9,oxalis-stricta,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+9,oxalis-stricta,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+9,oxalis-stricta,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+9,oxalis-stricta,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+9,oxalis-stricta,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.675,0.81,1.0,strong records in states that lie mostly inside this region
+9,oxalis-stricta,RM,ESTABLISHED,medium,no,evidence-only,0.17,0.347,1.0,strong records in states that lie mostly inside this region
+9,oxalis-stricta,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.726,1.0,strong records in states that lie mostly inside this region
+9,oxalis-stricta,PC,ESTABLISHED,medium,no,evidence-only,0.204,0.204,1.0,strong records in states that lie mostly inside this region
+10,trifolium-pratense,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+10,trifolium-pratense,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+10,trifolium-pratense,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+10,trifolium-pratense,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+10,trifolium-pratense,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+10,trifolium-pratense,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+10,trifolium-pratense,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+10,trifolium-pratense,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+10,trifolium-pratense,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+10,trifolium-pratense,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+11,lamium-purpureum,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.451,1.0,strong records in states that lie mostly inside this region
+11,lamium-purpureum,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.932,1.0,strong records in states that lie mostly inside this region
+11,lamium-purpureum,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+11,lamium-purpureum,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.976,1.0,strong records in states that lie mostly inside this region
+11,lamium-purpureum,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.157,0.721,1.0,strong records in states that lie mostly inside this region
+11,lamium-purpureum,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.464,0.675,1.0,strong records in states that lie mostly inside this region
+11,lamium-purpureum,GP,ESTABLISHED,medium,no,evidence-only,0.362,0.422,1.0,strong records in states that lie mostly inside this region
+11,lamium-purpureum,RM,ESTABLISHED,medium,no,evidence-only,0.377,0.541,1.0,strong records in states that lie mostly inside this region
+11,lamium-purpureum,SW,OCCASIONAL,low,no,evidence-only,0.0,0.39,1.0,"records only in part of this region, or only weak records"
+11,lamium-purpureum,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+12,viola-sororia,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+12,viola-sororia,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+12,viola-sororia,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+12,viola-sororia,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+12,viola-sororia,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+12,viola-sororia,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+12,viola-sororia,GP,ESTABLISHED,medium,no,evidence-only,0.561,0.644,1.0,strong records in states that lie mostly inside this region
+12,viola-sororia,RM,OCCASIONAL,low,no,evidence-only,0.0,0.159,1.0,"records only in part of this region, or only weak records"
+12,viola-sororia,SW,OCCASIONAL,low,no,evidence-only,0.0,0.16,1.0,"records only in part of this region, or only weak records"
+12,viola-sororia,PC,ESTABLISHED,medium,no,evidence-only,0.204,0.204,1.0,strong records in states that lie mostly inside this region
+13,stellaria-media,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+13,stellaria-media,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+13,stellaria-media,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+13,stellaria-media,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+13,stellaria-media,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+13,stellaria-media,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+13,stellaria-media,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.714,0.849,1.0,strong records in states that lie mostly inside this region
+13,stellaria-media,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.561,0.859,1.0,strong records in states that lie mostly inside this region
+13,stellaria-media,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+13,stellaria-media,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+14,plantago-major,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+14,plantago-major,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+14,plantago-major,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.795,1.0,strong records in states that lie mostly inside this region
+14,plantago-major,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.526,0.837,1.0,strong records in states that lie mostly inside this region
+14,plantago-major,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,0.906,1.0,strong records in states that lie mostly inside this region
+14,plantago-major,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.986,1.0,strong records in states that lie mostly inside this region
+14,plantago-major,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.761,0.934,1.0,strong records in states that lie mostly inside this region
+14,plantago-major,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+14,plantago-major,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+14,plantago-major,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+15,galium-aparine,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+15,galium-aparine,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+15,galium-aparine,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+15,galium-aparine,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+15,galium-aparine,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+15,galium-aparine,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+15,galium-aparine,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+15,galium-aparine,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+15,galium-aparine,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+15,galium-aparine,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+16,glechoma-hederacea,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+16,glechoma-hederacea,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+16,glechoma-hederacea,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+16,glechoma-hederacea,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.806,1.0,strong records in states that lie mostly inside this region
+16,glechoma-hederacea,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.29,0.725,1.0,strong records in states that lie mostly inside this region
+16,glechoma-hederacea,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+16,glechoma-hederacea,GP,ESTABLISHED,medium,no,evidence-only,0.51,0.592,1.0,strong records in states that lie mostly inside this region
+16,glechoma-hederacea,RM,ESTABLISHED,medium,no,evidence-only,0.281,0.56,1.0,strong records in states that lie mostly inside this region
+16,glechoma-hederacea,SW,OCCASIONAL,low,no,evidence-only,0.0,0.178,1.0,"records only in part of this region, or only weak records"
+16,glechoma-hederacea,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+17,acer-spp,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+17,acer-spp,NE,ESTABLISHED,medium,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+17,acer-spp,AP,ESTABLISHED,medium,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+17,acer-spp,SE,ESTABLISHED,medium,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+17,acer-spp,GC,ESTABLISHED,medium,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+17,acer-spp,MW,ESTABLISHED,medium,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+17,acer-spp,GP,ESTABLISHED,medium,no,evidence-only,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+17,acer-spp,RM,ESTABLISHED,medium,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+17,acer-spp,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+17,acer-spp,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+18,rubus-spp,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+18,rubus-spp,NE,ESTABLISHED,medium,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+18,rubus-spp,AP,ESTABLISHED,medium,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+18,rubus-spp,SE,ESTABLISHED,medium,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+18,rubus-spp,GC,ESTABLISHED,medium,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+18,rubus-spp,MW,ESTABLISHED,medium,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+18,rubus-spp,GP,ESTABLISHED,medium,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+18,rubus-spp,RM,ESTABLISHED,medium,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+18,rubus-spp,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+18,rubus-spp,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+19,rumex-acetosella,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+19,rumex-acetosella,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+19,rumex-acetosella,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+19,rumex-acetosella,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+19,rumex-acetosella,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+19,rumex-acetosella,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+19,rumex-acetosella,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.714,0.887,1.0,strong records in states that lie mostly inside this region
+19,rumex-acetosella,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+19,rumex-acetosella,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+19,rumex-acetosella,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+20,rhus-spp,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+20,rhus-spp,NE,ESTABLISHED,medium,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+20,rhus-spp,AP,ESTABLISHED,medium,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+20,rhus-spp,SE,ESTABLISHED,medium,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+20,rhus-spp,GC,ESTABLISHED,medium,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+20,rhus-spp,MW,ESTABLISHED,medium,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+20,rhus-spp,GP,ESTABLISHED,medium,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+20,rhus-spp,RM,ESTABLISHED,medium,no,evidence-only,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+20,rhus-spp,SW,ESTABLISHED,medium,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+20,rhus-spp,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+21,cichorium-intybus,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+21,cichorium-intybus,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+21,cichorium-intybus,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.9,1.0,strong records in states that lie mostly inside this region
+21,cichorium-intybus,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.526,0.853,1.0,strong records in states that lie mostly inside this region
+21,cichorium-intybus,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.157,0.717,1.0,strong records in states that lie mostly inside this region
+21,cichorium-intybus,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.986,1.0,strong records in states that lie mostly inside this region
+21,cichorium-intybus,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.648,0.783,1.0,strong records in states that lie mostly inside this region
+21,cichorium-intybus,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.561,0.859,1.0,strong records in states that lie mostly inside this region
+21,cichorium-intybus,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+21,cichorium-intybus,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+22,arctium-lappa,NF,ESTABLISHED,medium,no,evidence-only,0.527,0.995,1.0,strong records in states that lie mostly inside this region
+22,arctium-lappa,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.173,0.821,1.0,strong records in states that lie mostly inside this region
+22,arctium-lappa,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.169,0.298,1.0,strong records in states that lie mostly inside this region
+22,arctium-lappa,SE,OCCASIONAL,low,yes,provisional-and-evidence,0.0,0.006,1.0,"records only in part of this region, or only weak records"
+22,arctium-lappa,GC,OCCASIONAL,low,yes,provisional-and-evidence,0.0,0.001,1.0,"records only in part of this region, or only weak records"
+22,arctium-lappa,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.278,0.534,1.0,strong records in states that lie mostly inside this region
+22,arctium-lappa,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.259,0.342,1.0,strong records in states that lie mostly inside this region
+22,arctium-lappa,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.184,0.464,1.0,strong records in states that lie mostly inside this region
+22,arctium-lappa,SW,OCCASIONAL,low,no,evidence-only,0.0,0.222,1.0,"records only in part of this region, or only weak records"
+22,arctium-lappa,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,0.767,1.0,strong records in states that lie mostly inside this region
+23,mentha-canadensis,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+23,mentha-canadensis,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.248,0.983,1.0,strong records in states that lie mostly inside this region
+23,mentha-canadensis,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.614,1.0,strong records in states that lie mostly inside this region
+23,mentha-canadensis,SE,OCCASIONAL,low,yes,provisional-and-evidence,0.0,0.093,1.0,"records only in part of this region, or only weak records"
+23,mentha-canadensis,GC,OCCASIONAL,low,yes,provisional-and-evidence,0.0,0.074,1.0,"records only in part of this region, or only weak records"
+23,mentha-canadensis,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.971,1.0,strong records in states that lie mostly inside this region
+23,mentha-canadensis,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.557,0.73,1.0,strong records in states that lie mostly inside this region
+23,mentha-canadensis,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+23,mentha-canadensis,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.896,1.0,strong records in states that lie mostly inside this region
+23,mentha-canadensis,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+24,nepeta-cataria,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+24,nepeta-cataria,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.248,0.983,1.0,strong records in states that lie mostly inside this region
+24,nepeta-cataria,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.716,1.0,strong records in states that lie mostly inside this region
+24,nepeta-cataria,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.159,0.384,1.0,strong records in states that lie mostly inside this region
+24,nepeta-cataria,GC,OCCASIONAL,low,yes,provisional-and-evidence,0.0,0.292,1.0,"records only in part of this region, or only weak records"
+24,nepeta-cataria,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.971,1.0,strong records in states that lie mostly inside this region
+24,nepeta-cataria,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.761,0.934,1.0,strong records in states that lie mostly inside this region
+24,nepeta-cataria,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+24,nepeta-cataria,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+24,nepeta-cataria,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+25,capsella-bursa-pastoris,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+25,capsella-bursa-pastoris,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+25,capsella-bursa-pastoris,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+25,capsella-bursa-pastoris,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+25,capsella-bursa-pastoris,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+25,capsella-bursa-pastoris,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+25,capsella-bursa-pastoris,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+25,capsella-bursa-pastoris,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+25,capsella-bursa-pastoris,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+25,capsella-bursa-pastoris,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+26,prunella-vulgaris,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+26,prunella-vulgaris,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+26,prunella-vulgaris,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+26,prunella-vulgaris,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+26,prunella-vulgaris,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+26,prunella-vulgaris,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+26,prunella-vulgaris,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+26,prunella-vulgaris,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+26,prunella-vulgaris,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+26,prunella-vulgaris,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+27,verbascum-thapsus,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+27,verbascum-thapsus,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+27,verbascum-thapsus,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+27,verbascum-thapsus,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+27,verbascum-thapsus,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+27,verbascum-thapsus,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+27,verbascum-thapsus,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.714,0.887,1.0,strong records in states that lie mostly inside this region
+27,verbascum-thapsus,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+27,verbascum-thapsus,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+27,verbascum-thapsus,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+28,equisetum-arvense,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+28,equisetum-arvense,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+28,equisetum-arvense,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.948,1.0,strong records in states that lie mostly inside this region
+28,equisetum-arvense,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.466,0.741,1.0,strong records in states that lie mostly inside this region
+28,equisetum-arvense,GC,OCCASIONAL,low,no,evidence-only,0.011,0.508,1.0,"records only in part of this region, or only weak records"
+28,equisetum-arvense,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+28,equisetum-arvense,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+28,equisetum-arvense,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+28,equisetum-arvense,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+28,equisetum-arvense,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+29,allium-vineale,NF,ESTABLISHED,medium,no,evidence-only,0.269,0.387,1.0,strong records in states that lie mostly inside this region
+29,allium-vineale,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.248,0.936,1.0,strong records in states that lie mostly inside this region
+29,allium-vineale,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+29,allium-vineale,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.913,1.0,strong records in states that lie mostly inside this region
+29,allium-vineale,GC,OCCASIONAL,low,yes,provisional-and-evidence,0.0,0.565,1.0,"records only in part of this region, or only weak records"
+29,allium-vineale,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.346,0.557,1.0,strong records in states that lie mostly inside this region
+29,allium-vineale,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.362,0.362,1.0,strong records in states that lie mostly inside this region
+29,allium-vineale,RM,ESTABLISHED,medium,no,evidence-only,0.207,0.29,1.0,strong records in states that lie mostly inside this region
+29,allium-vineale,SW,OCCASIONAL,low,no,evidence-only,0.0,0.335,1.0,"records only in part of this region, or only weak records"
+29,allium-vineale,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+30,fragaria-virginiana,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+30,fragaria-virginiana,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.999,1.0,strong records in states that lie mostly inside this region
+30,fragaria-virginiana,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+30,fragaria-virginiana,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.913,1.0,strong records in states that lie mostly inside this region
+30,fragaria-virginiana,GC,OCCASIONAL,low,yes,provisional-and-evidence,0.0,0.565,1.0,"records only in part of this region, or only weak records"
+30,fragaria-virginiana,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+30,fragaria-virginiana,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+30,fragaria-virginiana,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+30,fragaria-virginiana,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+30,fragaria-virginiana,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+31,sambucus-spp,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+31,sambucus-spp,NE,ESTABLISHED,medium,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+31,sambucus-spp,AP,ESTABLISHED,medium,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+31,sambucus-spp,SE,ESTABLISHED,medium,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+31,sambucus-spp,GC,ESTABLISHED,medium,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+31,sambucus-spp,MW,ESTABLISHED,medium,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+31,sambucus-spp,GP,ESTABLISHED,medium,no,evidence-only,0.714,0.887,1.0,strong records in states that lie mostly inside this region
+31,sambucus-spp,RM,ESTABLISHED,medium,no,evidence-only,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+31,sambucus-spp,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+31,sambucus-spp,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+32,hypericum-perforatum,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+32,hypericum-perforatum,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.999,1.0,strong records in states that lie mostly inside this region
+32,hypericum-perforatum,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+32,hypericum-perforatum,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.913,1.0,strong records in states that lie mostly inside this region
+32,hypericum-perforatum,GC,OCCASIONAL,low,yes,provisional-and-evidence,0.0,0.565,1.0,"records only in part of this region, or only weak records"
+32,hypericum-perforatum,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+32,hypericum-perforatum,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.714,0.796,1.0,strong records in states that lie mostly inside this region
+32,hypericum-perforatum,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.561,0.841,1.0,strong records in states that lie mostly inside this region
+32,hypericum-perforatum,SW,OCCASIONAL,low,no,evidence-only,0.0,0.434,1.0,"records only in part of this region, or only weak records"
+32,hypericum-perforatum,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+33,achillea-millefolium,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+33,achillea-millefolium,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+33,achillea-millefolium,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+33,achillea-millefolium,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+33,achillea-millefolium,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+33,achillea-millefolium,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+33,achillea-millefolium,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+33,achillea-millefolium,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+33,achillea-millefolium,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+33,achillea-millefolium,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+34,impatiens-capensis,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+34,impatiens-capensis,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+34,impatiens-capensis,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+34,impatiens-capensis,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.976,1.0,strong records in states that lie mostly inside this region
+34,impatiens-capensis,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.157,0.721,1.0,strong records in states that lie mostly inside this region
+34,impatiens-capensis,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+34,impatiens-capensis,GP,ESTABLISHED,medium,no,evidence-only,0.675,0.757,1.0,strong records in states that lie mostly inside this region
+34,impatiens-capensis,RM,ESTABLISHED,medium,no,evidence-only,0.281,0.439,1.0,strong records in states that lie mostly inside this region
+34,impatiens-capensis,SW,OCCASIONAL,low,no,evidence-only,0.0,0.16,1.0,"records only in part of this region, or only weak records"
+34,impatiens-capensis,PC,ESTABLISHED,medium,no,evidence-only,0.204,0.436,1.0,strong records in states that lie mostly inside this region
+35,melissa-officinalis,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.331,1.0,strong records in states that lie mostly inside this region
+35,melissa-officinalis,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.248,0.915,1.0,strong records in states that lie mostly inside this region
+35,melissa-officinalis,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.845,1.0,strong records in states that lie mostly inside this region
+35,melissa-officinalis,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.283,0.416,1.0,strong records in states that lie mostly inside this region
+35,melissa-officinalis,GC,OCCASIONAL,low,yes,provisional-and-evidence,0.0,0.314,1.0,"records only in part of this region, or only weak records"
+35,melissa-officinalis,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.346,0.485,1.0,strong records in states that lie mostly inside this region
+35,melissa-officinalis,GP,OCCASIONAL,low,yes,provisional-and-evidence,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+35,melissa-officinalis,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.377,0.46,1.0,strong records in states that lie mostly inside this region
+35,melissa-officinalis,SW,OCCASIONAL,low,no,evidence-only,0.0,0.23,1.0,"records only in part of this region, or only weak records"
+35,melissa-officinalis,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+36,monarda-fistulosa,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+36,monarda-fistulosa,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.999,1.0,strong records in states that lie mostly inside this region
+36,monarda-fistulosa,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.998,1.0,strong records in states that lie mostly inside this region
+36,monarda-fistulosa,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.58,0.916,1.0,strong records in states that lie mostly inside this region
+36,monarda-fistulosa,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.146,0.647,1.0,strong records in states that lie mostly inside this region
+36,monarda-fistulosa,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+36,monarda-fistulosa,GP,ESTABLISHED,medium,no,evidence-only,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+36,monarda-fistulosa,RM,ESTABLISHED,medium,no,evidence-only,0.407,0.622,1.0,strong records in states that lie mostly inside this region
+36,monarda-fistulosa,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.833,1.0,strong records in states that lie mostly inside this region
+36,monarda-fistulosa,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+37,rosa-spp,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+37,rosa-spp,NE,ESTABLISHED,medium,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+37,rosa-spp,AP,ESTABLISHED,medium,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+37,rosa-spp,SE,ESTABLISHED,medium,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+37,rosa-spp,GC,ESTABLISHED,medium,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+37,rosa-spp,MW,ESTABLISHED,medium,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+37,rosa-spp,GP,ESTABLISHED,medium,no,evidence-only,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+37,rosa-spp,RM,ESTABLISHED,medium,no,evidence-only,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+37,rosa-spp,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+37,rosa-spp,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+38,salix-spp,NF,ESTABLISHED,medium,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+38,salix-spp,NE,ESTABLISHED,medium,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+38,salix-spp,AP,ESTABLISHED,medium,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+38,salix-spp,SE,ESTABLISHED,medium,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+38,salix-spp,GC,ESTABLISHED,medium,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+38,salix-spp,MW,ESTABLISHED,medium,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+38,salix-spp,GP,ESTABLISHED,medium,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+38,salix-spp,RM,ESTABLISHED,medium,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+38,salix-spp,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+38,salix-spp,PC,ESTABLISHED,medium,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+39,geranium-maculatum,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+39,geranium-maculatum,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+39,geranium-maculatum,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+39,geranium-maculatum,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.782,1.0,strong records in states that lie mostly inside this region
+39,geranium-maculatum,GC,OCCASIONAL,low,no,evidence-only,0.011,0.446,1.0,"records only in part of this region, or only weak records"
+39,geranium-maculatum,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.955,1.0,strong records in states that lie mostly inside this region
+39,geranium-maculatum,GP,ESTABLISHED,medium,no,evidence-only,0.158,0.18,1.0,strong records in states that lie mostly inside this region
+39,geranium-maculatum,RM,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+39,geranium-maculatum,SW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+39,geranium-maculatum,PC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+40,lonicera-japonica,NF,ESTABLISHED,medium,no,evidence-only,0.263,0.38,1.0,strong records in states that lie mostly inside this region
+40,lonicera-japonica,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.961,1.0,strong records in states that lie mostly inside this region
+40,lonicera-japonica,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+40,lonicera-japonica,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+40,lonicera-japonica,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+40,lonicera-japonica,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.346,0.597,1.0,strong records in states that lie mostly inside this region
+40,lonicera-japonica,GP,ESTABLISHED,medium,no,evidence-only,0.454,0.515,1.0,strong records in states that lie mostly inside this region
+40,lonicera-japonica,RM,ESTABLISHED,medium,no,evidence-only,0.111,0.275,1.0,strong records in states that lie mostly inside this region
+40,lonicera-japonica,SW,ESTABLISHED,medium,no,evidence-only,0.351,0.634,1.0,strong records in states that lie mostly inside this region
+40,lonicera-japonica,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+41,pinus-spp,NF,ESTABLISHED,medium,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+41,pinus-spp,NE,ESTABLISHED,medium,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+41,pinus-spp,AP,ESTABLISHED,medium,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+41,pinus-spp,SE,ESTABLISHED,medium,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+41,pinus-spp,GC,ESTABLISHED,medium,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+41,pinus-spp,MW,ESTABLISHED,medium,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+41,pinus-spp,GP,ESTABLISHED,medium,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+41,pinus-spp,RM,ESTABLISHED,medium,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+41,pinus-spp,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+41,pinus-spp,PC,ESTABLISHED,medium,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+42,morus-spp,NF,ESTABLISHED,medium,no,evidence-only,0.318,0.791,1.0,strong records in states that lie mostly inside this region
+42,morus-spp,NE,ESTABLISHED,medium,yes,provisional-and-evidence,0.265,0.981,1.0,strong records in states that lie mostly inside this region
+42,morus-spp,AP,ESTABLISHED,medium,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+42,morus-spp,SE,ESTABLISHED,medium,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+42,morus-spp,GC,ESTABLISHED,medium,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+42,morus-spp,MW,ESTABLISHED,medium,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+42,morus-spp,GP,ESTABLISHED,medium,yes,provisional-and-evidence,0.561,0.697,1.0,strong records in states that lie mostly inside this region
+42,morus-spp,RM,ESTABLISHED,medium,no,evidence-only,0.377,0.566,1.0,strong records in states that lie mostly inside this region
+42,morus-spp,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.956,1.0,strong records in states that lie mostly inside this region
+42,morus-spp,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+43,passiflora-incarnata,NF,INSUFFICIENT,none,no,neither,0.0,0.002,1.0,states covering this region hold no sufficient record
+43,passiflora-incarnata,NE,OCCASIONAL,low,no,evidence-only,0.001,0.349,1.0,"records only in part of this region, or only weak records"
+43,passiflora-incarnata,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.169,0.817,1.0,strong records in states that lie mostly inside this region
+43,passiflora-incarnata,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+43,passiflora-incarnata,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.425,0.986,1.0,strong records in states that lie mostly inside this region
+43,passiflora-incarnata,MW,ESTABLISHED,medium,no,evidence-only,0.346,0.477,1.0,strong records in states that lie mostly inside this region
+43,passiflora-incarnata,GP,ESTABLISHED,medium,no,evidence-only,0.362,0.362,1.0,strong records in states that lie mostly inside this region
+43,passiflora-incarnata,RM,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+43,passiflora-incarnata,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+43,passiflora-incarnata,PC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+44,lactuca-serriola,NF,ESTABLISHED,medium,no,evidence-only,0.318,0.791,1.0,strong records in states that lie mostly inside this region
+44,lactuca-serriola,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.248,0.965,1.0,strong records in states that lie mostly inside this region
+44,lactuca-serriola,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+44,lactuca-serriola,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.938,1.0,strong records in states that lie mostly inside this region
+44,lactuca-serriola,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.279,0.843,1.0,strong records in states that lie mostly inside this region
+44,lactuca-serriola,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+44,lactuca-serriola,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+44,lactuca-serriola,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+44,lactuca-serriola,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+44,lactuca-serriola,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+45,quercus-spp,NF,ESTABLISHED,medium,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+45,quercus-spp,NE,ESTABLISHED,medium,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+45,quercus-spp,AP,ESTABLISHED,medium,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+45,quercus-spp,SE,ESTABLISHED,medium,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+45,quercus-spp,GC,ESTABLISHED,medium,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+45,quercus-spp,MW,ESTABLISHED,medium,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+45,quercus-spp,GP,ESTABLISHED,medium,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+45,quercus-spp,RM,ESTABLISHED,medium,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+45,quercus-spp,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+45,quercus-spp,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+57,eupatorium-perfoliatum,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+57,eupatorium-perfoliatum,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+57,eupatorium-perfoliatum,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+57,eupatorium-perfoliatum,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+57,eupatorium-perfoliatum,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+57,eupatorium-perfoliatum,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.996,1.0,strong records in states that lie mostly inside this region
+57,eupatorium-perfoliatum,GP,ESTABLISHED,medium,no,evidence-only,0.454,0.476,1.0,strong records in states that lie mostly inside this region
+57,eupatorium-perfoliatum,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+57,eupatorium-perfoliatum,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+57,eupatorium-perfoliatum,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+58,eutrochium-fistulosum,NF,OCCASIONAL,low,no,evidence-only,0.049,0.167,1.0,"records only in part of this region, or only weak records"
+58,eutrochium-fistulosum,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.248,0.944,1.0,strong records in states that lie mostly inside this region
+58,eutrochium-fistulosum,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.947,1.0,strong records in states that lie mostly inside this region
+58,eutrochium-fistulosum,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.58,0.932,1.0,strong records in states that lie mostly inside this region
+58,eutrochium-fistulosum,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.425,0.926,1.0,strong records in states that lie mostly inside this region
+58,eutrochium-fistulosum,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.346,0.42,1.0,strong records in states that lie mostly inside this region
+58,eutrochium-fistulosum,GP,ESTABLISHED,medium,no,evidence-only,0.204,0.204,1.0,strong records in states that lie mostly inside this region
+58,eutrochium-fistulosum,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+58,eutrochium-fistulosum,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+58,eutrochium-fistulosum,PC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+59,ceanothus-americanus,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+59,ceanothus-americanus,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.999,1.0,strong records in states that lie mostly inside this region
+59,ceanothus-americanus,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+59,ceanothus-americanus,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+59,ceanothus-americanus,GC,ESTABLISHED,medium,no,evidence-only,0.425,0.989,1.0,strong records in states that lie mostly inside this region
+59,ceanothus-americanus,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.996,1.0,strong records in states that lie mostly inside this region
+59,ceanothus-americanus,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.454,0.476,1.0,strong records in states that lie mostly inside this region
+59,ceanothus-americanus,RM,OCCASIONAL,low,no,evidence-only,0.0,0.012,1.0,"records only in part of this region, or only weak records"
+59,ceanothus-americanus,SW,OCCASIONAL,low,no,evidence-only,0.0,0.227,1.0,"records only in part of this region, or only weak records"
+59,ceanothus-americanus,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.561,1.0,strong records in states that lie mostly inside this region
+60,rudbeckia-hirta,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+60,rudbeckia-hirta,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+60,rudbeckia-hirta,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+60,rudbeckia-hirta,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+60,rudbeckia-hirta,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+60,rudbeckia-hirta,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+60,rudbeckia-hirta,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+60,rudbeckia-hirta,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.311,0.608,1.0,strong records in states that lie mostly inside this region
+60,rudbeckia-hirta,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.848,1.0,strong records in states that lie mostly inside this region
+60,rudbeckia-hirta,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.765,1.0,strong records in states that lie mostly inside this region
+61,pycnanthemum-tenuifolium,NF,ESTABLISHED,medium,no,evidence-only,0.527,0.765,1.0,strong records in states that lie mostly inside this region
+61,pycnanthemum-tenuifolium,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.248,0.984,1.0,strong records in states that lie mostly inside this region
+61,pycnanthemum-tenuifolium,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+61,pycnanthemum-tenuifolium,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.976,1.0,strong records in states that lie mostly inside this region
+61,pycnanthemum-tenuifolium,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.157,0.721,1.0,strong records in states that lie mostly inside this region
+61,pycnanthemum-tenuifolium,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.881,1.0,strong records in states that lie mostly inside this region
+61,pycnanthemum-tenuifolium,GP,ESTABLISHED,medium,no,evidence-only,0.454,0.454,1.0,strong records in states that lie mostly inside this region
+61,pycnanthemum-tenuifolium,RM,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+61,pycnanthemum-tenuifolium,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+61,pycnanthemum-tenuifolium,PC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+62,eriogonum-fasciculatum,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+62,eriogonum-fasciculatum,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+62,eriogonum-fasciculatum,AP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+62,eriogonum-fasciculatum,SE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+62,eriogonum-fasciculatum,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+62,eriogonum-fasciculatum,MW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+62,eriogonum-fasciculatum,GP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+62,eriogonum-fasciculatum,RM,ESTABLISHED,medium,no,evidence-only,0.281,0.292,1.0,strong records in states that lie mostly inside this region
+62,eriogonum-fasciculatum,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.351,0.626,1.0,strong records in states that lie mostly inside this region
+62,eriogonum-fasciculatum,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.561,0.564,1.0,strong records in states that lie mostly inside this region
+63,parthenium-integrifolium,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.659,1.0,strong records in states that lie mostly inside this region
+63,parthenium-integrifolium,NE,OCCASIONAL,low,yes,provisional-and-evidence,0.0,0.365,1.0,"records only in part of this region, or only weak records"
+63,parthenium-integrifolium,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.106,0.767,1.0,strong records in states that lie mostly inside this region
+63,parthenium-integrifolium,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.772,1.0,strong records in states that lie mostly inside this region
+63,parthenium-integrifolium,GC,OCCASIONAL,low,no,evidence-only,0.0,0.406,1.0,"records only in part of this region, or only weak records"
+63,parthenium-integrifolium,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.897,1.0,strong records in states that lie mostly inside this region
+63,parthenium-integrifolium,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.158,0.18,1.0,strong records in states that lie mostly inside this region
+63,parthenium-integrifolium,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+63,parthenium-integrifolium,SW,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+63,parthenium-integrifolium,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+64,pseudognaphalium-obtusifolium,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+64,pseudognaphalium-obtusifolium,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+64,pseudognaphalium-obtusifolium,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+64,pseudognaphalium-obtusifolium,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+64,pseudognaphalium-obtusifolium,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+64,pseudognaphalium-obtusifolium,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.996,1.0,strong records in states that lie mostly inside this region
+64,pseudognaphalium-obtusifolium,GP,ESTABLISHED,medium,no,evidence-only,0.454,0.476,1.0,strong records in states that lie mostly inside this region
+64,pseudognaphalium-obtusifolium,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+64,pseudognaphalium-obtusifolium,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+64,pseudognaphalium-obtusifolium,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+65,nelumbo-lutea,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.59,1.0,strong records in states that lie mostly inside this region
+65,nelumbo-lutea,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.157,0.506,1.0,strong records in states that lie mostly inside this region
+65,nelumbo-lutea,AP,ESTABLISHED,medium,no,evidence-only,0.169,0.817,1.0,strong records in states that lie mostly inside this region
+65,nelumbo-lutea,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+65,nelumbo-lutea,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.425,0.986,1.0,strong records in states that lie mostly inside this region
+65,nelumbo-lutea,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.955,1.0,strong records in states that lie mostly inside this region
+65,nelumbo-lutea,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.362,0.384,1.0,strong records in states that lie mostly inside this region
+65,nelumbo-lutea,RM,OCCASIONAL,low,no,evidence-only,0.0,0.012,1.0,"records only in part of this region, or only weak records"
+65,nelumbo-lutea,SW,OCCASIONAL,low,no,evidence-only,0.0,0.227,1.0,"records only in part of this region, or only weak records"
+65,nelumbo-lutea,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.561,1.0,strong records in states that lie mostly inside this region
+66,erigeron-annuus,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+66,erigeron-annuus,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+66,erigeron-annuus,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+66,erigeron-annuus,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+66,erigeron-annuus,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+66,erigeron-annuus,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+66,erigeron-annuus,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.714,0.736,1.0,strong records in states that lie mostly inside this region
+66,erigeron-annuus,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.377,0.576,1.0,strong records in states that lie mostly inside this region
+66,erigeron-annuus,SW,OCCASIONAL,low,no,evidence-only,0.0,0.335,1.0,"records only in part of this region, or only weak records"
+66,erigeron-annuus,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+67,rumex-crispus,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+67,rumex-crispus,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+67,rumex-crispus,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+67,rumex-crispus,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+67,rumex-crispus,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+67,rumex-crispus,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+67,rumex-crispus,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+67,rumex-crispus,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+67,rumex-crispus,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+67,rumex-crispus,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+68,plantago-lanceolata,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+68,plantago-lanceolata,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+68,plantago-lanceolata,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+68,plantago-lanceolata,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+68,plantago-lanceolata,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+68,plantago-lanceolata,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+68,plantago-lanceolata,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.714,0.887,1.0,strong records in states that lie mostly inside this region
+68,plantago-lanceolata,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+68,plantago-lanceolata,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+68,plantago-lanceolata,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+69,artemisia-vulgaris,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+69,artemisia-vulgaris,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+69,artemisia-vulgaris,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.77,1.0,strong records in states that lie mostly inside this region
+69,artemisia-vulgaris,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.289,0.382,1.0,strong records in states that lie mostly inside this region
+69,artemisia-vulgaris,GC,OCCASIONAL,low,no,evidence-only,0.011,0.238,1.0,"records only in part of this region, or only weak records"
+69,artemisia-vulgaris,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.464,0.732,1.0,strong records in states that lie mostly inside this region
+69,artemisia-vulgaris,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.152,0.174,1.0,strong records in states that lie mostly inside this region
+69,artemisia-vulgaris,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.281,0.473,1.0,strong records in states that lie mostly inside this region
+69,artemisia-vulgaris,SW,OCCASIONAL,low,no,evidence-only,0.0,0.123,1.0,"records only in part of this region, or only weak records"
+69,artemisia-vulgaris,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+70,leonurus-cardiaca,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+70,leonurus-cardiaca,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.264,0.999,1.0,strong records in states that lie mostly inside this region
+70,leonurus-cardiaca,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.806,1.0,strong records in states that lie mostly inside this region
+70,leonurus-cardiaca,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.266,0.4,1.0,strong records in states that lie mostly inside this region
+70,leonurus-cardiaca,GC,OCCASIONAL,low,no,evidence-only,0.0,0.301,1.0,"records only in part of this region, or only weak records"
+70,leonurus-cardiaca,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.986,1.0,strong records in states that lie mostly inside this region
+70,leonurus-cardiaca,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.557,0.692,1.0,strong records in states that lie mostly inside this region
+70,leonurus-cardiaca,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.377,0.663,1.0,strong records in states that lie mostly inside this region
+70,leonurus-cardiaca,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.729,1.0,strong records in states that lie mostly inside this region
+70,leonurus-cardiaca,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.204,0.436,1.0,strong records in states that lie mostly inside this region
+71,vernonia-noveboracensis,NF,OCCASIONAL,low,no,evidence-only,0.0,0.118,1.0,"records only in part of this region, or only weak records"
+71,vernonia-noveboracensis,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.796,1.0,strong records in states that lie mostly inside this region
+71,vernonia-noveboracensis,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.688,1.0,strong records in states that lie mostly inside this region
+71,vernonia-noveboracensis,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.342,0.434,1.0,strong records in states that lie mostly inside this region
+71,vernonia-noveboracensis,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.279,0.566,1.0,strong records in states that lie mostly inside this region
+71,vernonia-noveboracensis,MW,OCCASIONAL,low,yes,provisional-and-evidence,0.1,0.1,1.0,"records only in part of this region, or only weak records"
+71,vernonia-noveboracensis,GP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+71,vernonia-noveboracensis,RM,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+71,vernonia-noveboracensis,SW,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+71,vernonia-noveboracensis,PC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+72,agastache-foeniculum,NF,OCCASIONAL,low,yes,provisional-and-evidence,0.0,0.473,1.0,"records only in part of this region, or only weak records"
+72,agastache-foeniculum,NE,ESTABLISHED,medium,no,evidence-only,0.264,0.844,1.0,strong records in states that lie mostly inside this region
+72,agastache-foeniculum,AP,ESTABLISHED,medium,no,evidence-only,0.169,0.3,1.0,strong records in states that lie mostly inside this region
+72,agastache-foeniculum,SE,OCCASIONAL,low,no,evidence-only,0.0,0.006,1.0,"records only in part of this region, or only weak records"
+72,agastache-foeniculum,GC,OCCASIONAL,low,no,evidence-only,0.0,0.005,1.0,"records only in part of this region, or only weak records"
+72,agastache-foeniculum,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.278,0.495,1.0,strong records in states that lie mostly inside this region
+72,agastache-foeniculum,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.465,0.585,1.0,strong records in states that lie mostly inside this region
+72,agastache-foeniculum,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.141,0.337,1.0,strong records in states that lie mostly inside this region
+72,agastache-foeniculum,SW,OCCASIONAL,low,no,evidence-only,0.0,0.056,1.0,"records only in part of this region, or only weak records"
+72,agastache-foeniculum,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+73,claytonia-virginica,NF,ESTABLISHED,medium,no,evidence-only,0.269,0.726,1.0,strong records in states that lie mostly inside this region
+73,claytonia-virginica,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.156,0.845,1.0,strong records in states that lie mostly inside this region
+73,claytonia-virginica,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+73,claytonia-virginica,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.976,1.0,strong records in states that lie mostly inside this region
+73,claytonia-virginica,GC,ESTABLISHED,medium,no,evidence-only,0.157,0.721,1.0,strong records in states that lie mostly inside this region
+73,claytonia-virginica,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.955,1.0,strong records in states that lie mostly inside this region
+73,claytonia-virginica,GP,ESTABLISHED,medium,no,evidence-only,0.362,0.384,1.0,strong records in states that lie mostly inside this region
+73,claytonia-virginica,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+73,claytonia-virginica,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+73,claytonia-virginica,PC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+74,polygonatum-biflorum,NF,ESTABLISHED,medium,no,evidence-only,0.472,0.944,1.0,strong records in states that lie mostly inside this region
+74,polygonatum-biflorum,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.248,0.963,1.0,strong records in states that lie mostly inside this region
+74,polygonatum-biflorum,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+74,polygonatum-biflorum,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+74,polygonatum-biflorum,GC,ESTABLISHED,medium,no,evidence-only,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+74,polygonatum-biflorum,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+74,polygonatum-biflorum,GP,ESTABLISHED,medium,no,evidence-only,0.561,0.674,1.0,strong records in states that lie mostly inside this region
+74,polygonatum-biflorum,RM,ESTABLISHED,medium,no,evidence-only,0.141,0.166,1.0,strong records in states that lie mostly inside this region
+74,polygonatum-biflorum,SW,ESTABLISHED,medium,no,evidence-only,0.214,0.318,1.0,strong records in states that lie mostly inside this region
+74,polygonatum-biflorum,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+75,mitchella-repens,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+75,mitchella-repens,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+75,mitchella-repens,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+75,mitchella-repens,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+75,mitchella-repens,GC,ESTABLISHED,medium,no,evidence-only,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+75,mitchella-repens,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.464,0.746,1.0,strong records in states that lie mostly inside this region
+75,mitchella-repens,GP,ESTABLISHED,medium,no,evidence-only,0.27,0.292,1.0,strong records in states that lie mostly inside this region
+75,mitchella-repens,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+75,mitchella-repens,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+75,mitchella-repens,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+76,apios-americana,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+76,apios-americana,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+76,apios-americana,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+76,apios-americana,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+76,apios-americana,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+76,apios-americana,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.996,1.0,strong records in states that lie mostly inside this region
+76,apios-americana,GP,ESTABLISHED,medium,no,evidence-only,0.454,0.476,1.0,strong records in states that lie mostly inside this region
+76,apios-americana,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+76,apios-americana,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+76,apios-americana,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+77,dioscorea-villosa,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.67,1.0,strong records in states that lie mostly inside this region
+77,dioscorea-villosa,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.156,0.824,1.0,strong records in states that lie mostly inside this region
+77,dioscorea-villosa,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+77,dioscorea-villosa,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+77,dioscorea-villosa,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+77,dioscorea-villosa,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.955,1.0,strong records in states that lie mostly inside this region
+77,dioscorea-villosa,GP,ESTABLISHED,medium,no,evidence-only,0.362,0.384,1.0,strong records in states that lie mostly inside this region
+77,dioscorea-villosa,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+77,dioscorea-villosa,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+77,dioscorea-villosa,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+78,lepidium-virginicum,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+78,lepidium-virginicum,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+78,lepidium-virginicum,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+78,lepidium-virginicum,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+78,lepidium-virginicum,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+78,lepidium-virginicum,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.96,1.0,strong records in states that lie mostly inside this region
+78,lepidium-virginicum,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.621,0.795,1.0,strong records in states that lie mostly inside this region
+78,lepidium-virginicum,RM,ESTABLISHED,medium,no,evidence-only,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+78,lepidium-virginicum,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+78,lepidium-virginicum,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+79,potentilla-simplex,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+79,potentilla-simplex,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.999,1.0,strong records in states that lie mostly inside this region
+79,potentilla-simplex,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+79,potentilla-simplex,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.975,1.0,strong records in states that lie mostly inside this region
+79,potentilla-simplex,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.146,0.71,1.0,strong records in states that lie mostly inside this region
+79,potentilla-simplex,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.955,1.0,strong records in states that lie mostly inside this region
+79,potentilla-simplex,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.362,0.384,1.0,strong records in states that lie mostly inside this region
+79,potentilla-simplex,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+79,potentilla-simplex,SW,OCCASIONAL,low,yes,provisional-and-evidence,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+79,potentilla-simplex,PC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+80,trifolium-repens,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+80,trifolium-repens,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+80,trifolium-repens,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+80,trifolium-repens,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+80,trifolium-repens,GC,ESTABLISHED,medium,no,evidence-only,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+80,trifolium-repens,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+80,trifolium-repens,GP,ESTABLISHED,medium,no,evidence-only,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+80,trifolium-repens,RM,ESTABLISHED,medium,no,evidence-only,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+80,trifolium-repens,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+80,trifolium-repens,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+81,daucus-carota,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+81,daucus-carota,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+81,daucus-carota,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+81,daucus-carota,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.938,1.0,strong records in states that lie mostly inside this region
+81,daucus-carota,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.29,0.854,1.0,strong records in states that lie mostly inside this region
+81,daucus-carota,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+81,daucus-carota,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.714,0.887,1.0,strong records in states that lie mostly inside this region
+81,daucus-carota,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+81,daucus-carota,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+81,daucus-carota,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+82,scutellaria-lateriflora,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+82,scutellaria-lateriflora,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+82,scutellaria-lateriflora,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+82,scutellaria-lateriflora,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+82,scutellaria-lateriflora,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+82,scutellaria-lateriflora,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+82,scutellaria-lateriflora,GP,ESTABLISHED,medium,no,evidence-only,0.675,0.757,1.0,strong records in states that lie mostly inside this region
+82,scutellaria-lateriflora,RM,ESTABLISHED,medium,no,evidence-only,0.281,0.451,1.0,strong records in states that lie mostly inside this region
+82,scutellaria-lateriflora,SW,ESTABLISHED,medium,no,evidence-only,0.351,0.634,1.0,strong records in states that lie mostly inside this region
+82,scutellaria-lateriflora,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+83,monardella-odoratissima,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+83,monardella-odoratissima,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+83,monardella-odoratissima,AP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+83,monardella-odoratissima,SE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+83,monardella-odoratissima,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+83,monardella-odoratissima,MW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+83,monardella-odoratissima,GP,OCCASIONAL,low,no,evidence-only,0.0,0.113,1.0,"records only in part of this region, or only weak records"
+83,monardella-odoratissima,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.561,0.744,1.0,strong records in states that lie mostly inside this region
+83,monardella-odoratissima,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.896,1.0,strong records in states that lie mostly inside this region
+83,monardella-odoratissima,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+84,ulmus-rubra,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+84,ulmus-rubra,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.248,0.984,1.0,strong records in states that lie mostly inside this region
+84,ulmus-rubra,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+84,ulmus-rubra,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+84,ulmus-rubra,GC,ESTABLISHED,medium,no,evidence-only,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+84,ulmus-rubra,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+84,ulmus-rubra,GP,ESTABLISHED,medium,no,evidence-only,0.561,0.644,1.0,strong records in states that lie mostly inside this region
+84,ulmus-rubra,RM,OCCASIONAL,low,no,evidence-only,0.0,0.087,1.0,"records only in part of this region, or only weak records"
+84,ulmus-rubra,SW,OCCASIONAL,low,no,evidence-only,0.0,0.16,1.0,"records only in part of this region, or only weak records"
+84,ulmus-rubra,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+85,prunus-serotina,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+85,prunus-serotina,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+85,prunus-serotina,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+85,prunus-serotina,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+85,prunus-serotina,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+85,prunus-serotina,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.996,1.0,strong records in states that lie mostly inside this region
+85,prunus-serotina,GP,ESTABLISHED,medium,no,evidence-only,0.454,0.529,1.0,strong records in states that lie mostly inside this region
+85,prunus-serotina,RM,ESTABLISHED,medium,no,evidence-only,0.111,0.212,1.0,strong records in states that lie mostly inside this region
+85,prunus-serotina,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.792,1.0,strong records in states that lie mostly inside this region
+85,prunus-serotina,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+86,juglans-nigra,NF,ESTABLISHED,medium,no,evidence-only,0.318,0.791,1.0,strong records in states that lie mostly inside this region
+86,juglans-nigra,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.248,0.965,1.0,strong records in states that lie mostly inside this region
+86,juglans-nigra,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+86,juglans-nigra,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+86,juglans-nigra,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+86,juglans-nigra,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.996,1.0,strong records in states that lie mostly inside this region
+86,juglans-nigra,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.454,0.537,1.0,strong records in states that lie mostly inside this region
+86,juglans-nigra,RM,ESTABLISHED,medium,no,evidence-only,0.377,0.541,1.0,strong records in states that lie mostly inside this region
+86,juglans-nigra,SW,OCCASIONAL,low,no,evidence-only,0.0,0.39,1.0,"records only in part of this region, or only weak records"
+86,juglans-nigra,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+87,juniperus-virginiana,NF,ESTABLISHED,medium,no,evidence-only,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+87,juniperus-virginiana,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+87,juniperus-virginiana,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+87,juniperus-virginiana,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+87,juniperus-virginiana,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+87,juniperus-virginiana,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+87,juniperus-virginiana,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.561,0.644,1.0,strong records in states that lie mostly inside this region
+87,juniperus-virginiana,RM,ESTABLISHED,medium,no,evidence-only,0.111,0.21,1.0,strong records in states that lie mostly inside this region
+87,juniperus-virginiana,SW,OCCASIONAL,low,no,evidence-only,0.0,0.282,1.0,"records only in part of this region, or only weak records"
+87,juniperus-virginiana,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.794,1.0,strong records in states that lie mostly inside this region
+88,asimina-triloba,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.311,1.0,strong records in states that lie mostly inside this region
+88,asimina-triloba,NE,OCCASIONAL,low,yes,provisional-and-evidence,0.091,0.759,1.0,"records only in part of this region, or only weak records"
+88,asimina-triloba,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+88,asimina-triloba,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+88,asimina-triloba,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+88,asimina-triloba,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.513,0.763,1.0,strong records in states that lie mostly inside this region
+88,asimina-triloba,GP,ESTABLISHED,medium,no,evidence-only,0.607,0.607,1.0,strong records in states that lie mostly inside this region
+88,asimina-triloba,RM,OCCASIONAL,low,no,evidence-only,0.0,0.121,1.0,"records only in part of this region, or only weak records"
+88,asimina-triloba,SW,OCCASIONAL,low,no,evidence-only,0.0,0.227,1.0,"records only in part of this region, or only weak records"
+88,asimina-triloba,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.561,1.0,strong records in states that lie mostly inside this region
+89,diospyros-virginiana,NF,OCCASIONAL,low,no,evidence-only,0.0,0.113,1.0,"records only in part of this region, or only weak records"
+89,diospyros-virginiana,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.183,0.851,1.0,strong records in states that lie mostly inside this region
+89,diospyros-virginiana,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+89,diospyros-virginiana,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+89,diospyros-virginiana,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+89,diospyros-virginiana,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.513,0.684,1.0,strong records in states that lie mostly inside this region
+89,diospyros-virginiana,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.454,0.454,1.0,strong records in states that lie mostly inside this region
+89,diospyros-virginiana,RM,OCCASIONAL,low,no,evidence-only,0.0,0.012,1.0,"records only in part of this region, or only weak records"
+89,diospyros-virginiana,SW,ESTABLISHED,medium,no,evidence-only,0.351,0.578,1.0,strong records in states that lie mostly inside this region
+89,diospyros-virginiana,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.561,1.0,strong records in states that lie mostly inside this region
+90,cornus-florida,NF,ESTABLISHED,medium,no,evidence-only,0.318,0.436,1.0,strong records in states that lie mostly inside this region
+90,cornus-florida,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.981,1.0,strong records in states that lie mostly inside this region
+90,cornus-florida,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+90,cornus-florida,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+90,cornus-florida,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+90,cornus-florida,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.346,0.557,1.0,strong records in states that lie mostly inside this region
+90,cornus-florida,GP,ESTABLISHED,medium,no,evidence-only,0.362,0.362,1.0,strong records in states that lie mostly inside this region
+90,cornus-florida,RM,OCCASIONAL,low,no,evidence-only,0.0,0.083,1.0,"records only in part of this region, or only weak records"
+90,cornus-florida,SW,OCCASIONAL,low,no,evidence-only,0.0,0.227,1.0,"records only in part of this region, or only weak records"
+90,cornus-florida,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.765,1.0,strong records in states that lie mostly inside this region
+91,cercis-canadensis,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.686,1.0,strong records in states that lie mostly inside this region
+91,cercis-canadensis,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.932,1.0,strong records in states that lie mostly inside this region
+91,cercis-canadensis,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+91,cercis-canadensis,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+91,cercis-canadensis,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+91,cercis-canadensis,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.996,1.0,strong records in states that lie mostly inside this region
+91,cercis-canadensis,GP,ESTABLISHED,medium,no,evidence-only,0.454,0.537,1.0,strong records in states that lie mostly inside this region
+91,cercis-canadensis,RM,OCCASIONAL,low,no,evidence-only,0.0,0.093,1.0,"records only in part of this region, or only weak records"
+91,cercis-canadensis,SW,ESTABLISHED,medium,no,evidence-only,0.351,0.634,1.0,strong records in states that lie mostly inside this region
+91,cercis-canadensis,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.561,1.0,strong records in states that lie mostly inside this region
+92,liquidambar-styraciflua,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.331,1.0,strong records in states that lie mostly inside this region
+92,liquidambar-styraciflua,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.248,0.916,1.0,strong records in states that lie mostly inside this region
+92,liquidambar-styraciflua,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+92,liquidambar-styraciflua,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+92,liquidambar-styraciflua,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+92,liquidambar-styraciflua,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.346,0.597,1.0,strong records in states that lie mostly inside this region
+92,liquidambar-styraciflua,GP,ESTABLISHED,medium,no,evidence-only,0.454,0.454,1.0,strong records in states that lie mostly inside this region
+92,liquidambar-styraciflua,RM,OCCASIONAL,low,no,evidence-only,0.0,0.083,1.0,"records only in part of this region, or only weak records"
+92,liquidambar-styraciflua,SW,OCCASIONAL,low,no,evidence-only,0.0,0.227,1.0,"records only in part of this region, or only weak records"
+92,liquidambar-styraciflua,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.765,1.0,strong records in states that lie mostly inside this region
+93,platanus-occidentalis,NF,ESTABLISHED,medium,no,evidence-only,0.318,0.555,1.0,strong records in states that lie mostly inside this region
+93,platanus-occidentalis,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.981,1.0,strong records in states that lie mostly inside this region
+93,platanus-occidentalis,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+93,platanus-occidentalis,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+93,platanus-occidentalis,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+93,platanus-occidentalis,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,0.881,1.0,strong records in states that lie mostly inside this region
+93,platanus-occidentalis,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.454,0.454,1.0,strong records in states that lie mostly inside this region
+93,platanus-occidentalis,RM,ESTABLISHED,medium,no,evidence-only,0.17,0.253,1.0,strong records in states that lie mostly inside this region
+93,platanus-occidentalis,SW,OCCASIONAL,low,no,evidence-only,0.0,0.227,1.0,"records only in part of this region, or only weak records"
+93,platanus-occidentalis,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.765,1.0,strong records in states that lie mostly inside this region
+94,comptonia-peregrina,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+94,comptonia-peregrina,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.264,0.999,1.0,strong records in states that lie mostly inside this region
+94,comptonia-peregrina,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.515,1.0,strong records in states that lie mostly inside this region
+94,comptonia-peregrina,SE,OCCASIONAL,low,no,evidence-only,0.083,0.175,1.0,"records only in part of this region, or only weak records"
+94,comptonia-peregrina,GC,OCCASIONAL,low,no,evidence-only,0.0,0.135,1.0,"records only in part of this region, or only weak records"
+94,comptonia-peregrina,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.365,0.617,1.0,strong records in states that lie mostly inside this region
+94,comptonia-peregrina,GP,INSUFFICIENT,none,no,neither,0.0,0.022,1.0,states covering this region hold no sufficient record
+94,comptonia-peregrina,RM,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+94,comptonia-peregrina,SW,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+94,comptonia-peregrina,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+95,fagus-grandifolia,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,0.765,1.0,strong records in states that lie mostly inside this region
+95,fagus-grandifolia,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,1.0,1.0,strong records in states that lie mostly inside this region
+95,fagus-grandifolia,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+95,fagus-grandifolia,SE,ESTABLISHED,medium,no,evidence-only,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+95,fagus-grandifolia,GC,ESTABLISHED,medium,no,evidence-only,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+95,fagus-grandifolia,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.464,0.632,1.0,strong records in states that lie mostly inside this region
+95,fagus-grandifolia,GP,ESTABLISHED,medium,no,evidence-only,0.27,0.27,1.0,strong records in states that lie mostly inside this region
+95,fagus-grandifolia,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+95,fagus-grandifolia,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+95,fagus-grandifolia,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+96,tilia-americana,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+96,tilia-americana,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.999,1.0,strong records in states that lie mostly inside this region
+96,tilia-americana,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+96,tilia-americana,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+96,tilia-americana,GC,ESTABLISHED,medium,no,evidence-only,0.425,0.989,1.0,strong records in states that lie mostly inside this region
+96,tilia-americana,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.631,1.0,1.0,strong records in states that lie mostly inside this region
+96,tilia-americana,GP,ESTABLISHED,medium,no,evidence-only,0.675,0.757,1.0,strong records in states that lie mostly inside this region
+96,tilia-americana,RM,ESTABLISHED,medium,no,evidence-only,0.266,0.437,1.0,strong records in states that lie mostly inside this region
+96,tilia-americana,SW,OCCASIONAL,low,no,evidence-only,0.0,0.39,1.0,"records only in part of this region, or only weak records"
+96,tilia-americana,PC,ESTABLISHED,medium,no,evidence-only,0.765,0.765,1.0,strong records in states that lie mostly inside this region
+97,ilex-vomitoria,NF,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+97,ilex-vomitoria,NE,OCCASIONAL,low,no,evidence-only,0.001,0.047,1.0,"records only in part of this region, or only weak records"
+97,ilex-vomitoria,AP,OCCASIONAL,low,no,evidence-only,0.0,0.333,1.0,"records only in part of this region, or only weak records"
+97,ilex-vomitoria,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.493,0.82,1.0,strong records in states that lie mostly inside this region
+97,ilex-vomitoria,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.425,0.931,1.0,strong records in states that lie mostly inside this region
+97,ilex-vomitoria,MW,OCCASIONAL,low,no,evidence-only,0.0,0.014,1.0,"records only in part of this region, or only weak records"
+97,ilex-vomitoria,GP,ESTABLISHED,medium,no,evidence-only,0.27,0.27,1.0,strong records in states that lie mostly inside this region
+97,ilex-vomitoria,RM,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+97,ilex-vomitoria,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+97,ilex-vomitoria,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+98,morella-cerifera,NF,OCCASIONAL,low,no,evidence-only,0.0,0.1,1.0,"records only in part of this region, or only weak records"
+98,morella-cerifera,NE,ESTABLISHED,medium,no,evidence-only,0.155,0.561,1.0,strong records in states that lie mostly inside this region
+98,morella-cerifera,AP,OCCASIONAL,low,no,evidence-only,0.0,0.417,1.0,"records only in part of this region, or only weak records"
+98,morella-cerifera,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.493,0.827,1.0,strong records in states that lie mostly inside this region
+98,morella-cerifera,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,0.97,1.0,strong records in states that lie mostly inside this region
+98,morella-cerifera,MW,OCCASIONAL,low,no,evidence-only,0.0,0.014,1.0,"records only in part of this region, or only weak records"
+98,morella-cerifera,GP,ESTABLISHED,medium,no,evidence-only,0.27,0.27,1.0,strong records in states that lie mostly inside this region
+98,morella-cerifera,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+98,morella-cerifera,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+98,morella-cerifera,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+99,aralia-spinosa,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.331,1.0,strong records in states that lie mostly inside this region
+99,aralia-spinosa,NE,ESTABLISHED,medium,no,evidence-only,0.248,0.916,1.0,strong records in states that lie mostly inside this region
+99,aralia-spinosa,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,0.949,1.0,strong records in states that lie mostly inside this region
+99,aralia-spinosa,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.991,1.0,strong records in states that lie mostly inside this region
+99,aralia-spinosa,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+99,aralia-spinosa,MW,ESTABLISHED,medium,no,evidence-only,0.346,0.5,1.0,strong records in states that lie mostly inside this region
+99,aralia-spinosa,GP,ESTABLISHED,medium,no,evidence-only,0.204,0.204,1.0,strong records in states that lie mostly inside this region
+99,aralia-spinosa,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+99,aralia-spinosa,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+99,aralia-spinosa,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+100,amelanchier-canadensis,NF,ESTABLISHED,medium,no,evidence-only,0.527,0.765,1.0,strong records in states that lie mostly inside this region
+100,amelanchier-canadensis,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.864,1.0,strong records in states that lie mostly inside this region
+100,amelanchier-canadensis,AP,ESTABLISHED,medium,no,evidence-only,0.276,0.79,1.0,strong records in states that lie mostly inside this region
+100,amelanchier-canadensis,SE,ESTABLISHED,medium,no,evidence-only,0.526,0.598,1.0,strong records in states that lie mostly inside this region
+100,amelanchier-canadensis,GC,OCCASIONAL,low,yes,provisional-and-evidence,0.011,0.304,1.0,"records only in part of this region, or only weak records"
+100,amelanchier-canadensis,MW,ESTABLISHED,medium,no,evidence-only,0.544,0.681,1.0,strong records in states that lie mostly inside this region
+100,amelanchier-canadensis,GP,OCCASIONAL,low,no,evidence-only,0.092,0.092,1.0,"records only in part of this region, or only weak records"
+100,amelanchier-canadensis,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+100,amelanchier-canadensis,SW,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+100,amelanchier-canadensis,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+101,vitis-rotundifolia,NF,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+101,vitis-rotundifolia,NE,OCCASIONAL,low,no,evidence-only,0.0,0.087,1.0,"records only in part of this region, or only weak records"
+101,vitis-rotundifolia,AP,OCCASIONAL,low,no,evidence-only,0.0,0.407,1.0,"records only in part of this region, or only weak records"
+101,vitis-rotundifolia,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.569,0.903,1.0,strong records in states that lie mostly inside this region
+101,vitis-rotundifolia,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.425,0.961,1.0,strong records in states that lie mostly inside this region
+101,vitis-rotundifolia,MW,OCCASIONAL,low,no,evidence-only,0.0,0.014,1.0,"records only in part of this region, or only weak records"
+101,vitis-rotundifolia,GP,ESTABLISHED,medium,no,evidence-only,0.27,0.27,1.0,strong records in states that lie mostly inside this region
+101,vitis-rotundifolia,RM,INSUFFICIENT,none,no,neither,0.0,0.012,1.0,states covering this region hold no sufficient record
+101,vitis-rotundifolia,SW,OCCASIONAL,low,no,evidence-only,0.0,0.227,1.0,"records only in part of this region, or only weak records"
+101,vitis-rotundifolia,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.561,1.0,strong records in states that lie mostly inside this region
+102,eschscholzia-californica,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.31,1.0,strong records in states that lie mostly inside this region
+102,eschscholzia-californica,NE,OCCASIONAL,low,no,evidence-only,0.066,0.51,1.0,"records only in part of this region, or only weak records"
+102,eschscholzia-californica,AP,ESTABLISHED,medium,no,evidence-only,0.169,0.244,1.0,strong records in states that lie mostly inside this region
+102,eschscholzia-californica,SE,OCCASIONAL,low,no,evidence-only,0.0,0.132,1.0,"records only in part of this region, or only weak records"
+102,eschscholzia-californica,GC,OCCASIONAL,low,no,evidence-only,0.0,0.13,1.0,"records only in part of this region, or only weak records"
+102,eschscholzia-californica,MW,OCCASIONAL,low,no,evidence-only,0.0,0.12,1.0,"records only in part of this region, or only weak records"
+102,eschscholzia-californica,GP,ESTABLISHED,medium,no,evidence-only,0.296,0.41,1.0,strong records in states that lie mostly inside this region
+102,eschscholzia-californica,RM,ESTABLISHED,medium,no,evidence-only,0.561,0.744,1.0,strong records in states that lie mostly inside this region
+102,eschscholzia-californica,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+102,eschscholzia-californica,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+103,eriodictyon-californicum,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+103,eriodictyon-californicum,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+103,eriodictyon-californicum,AP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+103,eriodictyon-californicum,SE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+103,eriodictyon-californicum,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+103,eriodictyon-californicum,MW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+103,eriodictyon-californicum,GP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+103,eriodictyon-californicum,RM,ESTABLISHED,medium,no,evidence-only,0.111,0.123,1.0,strong records in states that lie mostly inside this region
+103,eriodictyon-californicum,SW,OCCASIONAL,low,no,evidence-only,0.0,0.123,1.0,"records only in part of this region, or only weak records"
+103,eriodictyon-californicum,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.561,0.794,1.0,strong records in states that lie mostly inside this region
+104,aralia-californica,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+104,aralia-californica,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+104,aralia-californica,AP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+104,aralia-californica,SE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+104,aralia-californica,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+104,aralia-californica,MW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+104,aralia-californica,GP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+104,aralia-californica,RM,ESTABLISHED,medium,no,evidence-only,0.111,0.123,1.0,strong records in states that lie mostly inside this region
+104,aralia-californica,SW,OCCASIONAL,low,no,evidence-only,0.0,0.123,1.0,"records only in part of this region, or only weak records"
+104,aralia-californica,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.561,0.794,1.0,strong records in states that lie mostly inside this region
+105,artemisia-douglasiana,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+105,artemisia-douglasiana,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+105,artemisia-douglasiana,AP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+105,artemisia-douglasiana,SE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+105,artemisia-douglasiana,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+105,artemisia-douglasiana,MW,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+105,artemisia-douglasiana,GP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+105,artemisia-douglasiana,RM,ESTABLISHED,medium,no,evidence-only,0.465,0.548,1.0,strong records in states that lie mostly inside this region
+105,artemisia-douglasiana,SW,OCCASIONAL,low,no,evidence-only,0.0,0.167,1.0,"records only in part of this region, or only weak records"
+105,artemisia-douglasiana,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+106,umbellularia-californica,NF,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+106,umbellularia-californica,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+106,umbellularia-californica,AP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+106,umbellularia-californica,SE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+106,umbellularia-californica,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+106,umbellularia-californica,MW,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+106,umbellularia-californica,GP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+106,umbellularia-californica,RM,ESTABLISHED,medium,no,evidence-only,0.111,0.194,1.0,strong records in states that lie mostly inside this region
+106,umbellularia-californica,SW,OCCASIONAL,low,no,evidence-only,0.0,0.123,1.0,"records only in part of this region, or only weak records"
+106,umbellularia-californica,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+107,mahonia-aquifolium,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.229,1.0,strong records in states that lie mostly inside this region
+107,mahonia-aquifolium,NE,OCCASIONAL,low,no,evidence-only,0.092,0.092,1.0,"records only in part of this region, or only weak records"
+107,mahonia-aquifolium,AP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+107,mahonia-aquifolium,SE,OCCASIONAL,low,no,evidence-only,0.0,0.136,1.0,"records only in part of this region, or only weak records"
+107,mahonia-aquifolium,GC,OCCASIONAL,low,no,evidence-only,0.0,0.13,1.0,"records only in part of this region, or only weak records"
+107,mahonia-aquifolium,MW,ESTABLISHED,medium,no,evidence-only,0.16,0.239,1.0,strong records in states that lie mostly inside this region
+107,mahonia-aquifolium,GP,ESTABLISHED,medium,no,evidence-only,0.356,0.47,1.0,strong records in states that lie mostly inside this region
+107,mahonia-aquifolium,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.377,0.668,1.0,strong records in states that lie mostly inside this region
+107,mahonia-aquifolium,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.956,1.0,strong records in states that lie mostly inside this region
+107,mahonia-aquifolium,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+108,frangula-purshiana,NF,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+108,frangula-purshiana,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+108,frangula-purshiana,AP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+108,frangula-purshiana,SE,OCCASIONAL,low,no,evidence-only,0.0,0.132,1.0,"records only in part of this region, or only weak records"
+108,frangula-purshiana,GC,OCCASIONAL,low,no,evidence-only,0.0,0.13,1.0,"records only in part of this region, or only weak records"
+108,frangula-purshiana,MW,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+108,frangula-purshiana,GP,ESTABLISHED,medium,no,evidence-only,0.356,0.356,1.0,strong records in states that lie mostly inside this region
+108,frangula-purshiana,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.281,0.473,1.0,strong records in states that lie mostly inside this region
+108,frangula-purshiana,SW,OCCASIONAL,low,no,evidence-only,0.0,0.227,1.0,"records only in part of this region, or only weak records"
+108,frangula-purshiana,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+109,gaultheria-shallon,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+109,gaultheria-shallon,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+109,gaultheria-shallon,AP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+109,gaultheria-shallon,SE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+109,gaultheria-shallon,GC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+109,gaultheria-shallon,MW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+109,gaultheria-shallon,GP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+109,gaultheria-shallon,RM,ESTABLISHED,medium,no,evidence-only,0.111,0.194,1.0,strong records in states that lie mostly inside this region
+109,gaultheria-shallon,SW,OCCASIONAL,low,no,evidence-only,0.0,0.123,1.0,"records only in part of this region, or only weak records"
+109,gaultheria-shallon,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+110,scrophularia-californica,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+110,scrophularia-californica,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+110,scrophularia-californica,AP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+110,scrophularia-californica,SE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+110,scrophularia-californica,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+110,scrophularia-californica,MW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+110,scrophularia-californica,GP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+110,scrophularia-californica,RM,ESTABLISHED,medium,no,evidence-only,0.111,0.194,1.0,strong records in states that lie mostly inside this region
+110,scrophularia-californica,SW,ESTABLISHED,medium,no,evidence-only,0.351,0.474,1.0,strong records in states that lie mostly inside this region
+110,scrophularia-californica,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+111,ribes-sanguineum,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+111,ribes-sanguineum,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+111,ribes-sanguineum,AP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+111,ribes-sanguineum,SE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+111,ribes-sanguineum,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+111,ribes-sanguineum,MW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+111,ribes-sanguineum,GP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+111,ribes-sanguineum,RM,ESTABLISHED,medium,no,evidence-only,0.281,0.364,1.0,strong records in states that lie mostly inside this region
+111,ribes-sanguineum,SW,OCCASIONAL,low,no,evidence-only,0.0,0.123,1.0,"records only in part of this region, or only weak records"
+111,ribes-sanguineum,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,0.998,1.0,strong records in states that lie mostly inside this region
+112,condea-emoryi,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+112,condea-emoryi,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+112,condea-emoryi,AP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+112,condea-emoryi,SE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+112,condea-emoryi,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+112,condea-emoryi,MW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+112,condea-emoryi,GP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+112,condea-emoryi,RM,ESTABLISHED,medium,no,evidence-only,0.184,0.196,1.0,strong records in states that lie mostly inside this region
+112,condea-emoryi,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.351,0.518,1.0,strong records in states that lie mostly inside this region
+112,condea-emoryi,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.564,1.0,strong records in states that lie mostly inside this region
+113,sphaeralcea-ambigua,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+113,sphaeralcea-ambigua,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+113,sphaeralcea-ambigua,AP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+113,sphaeralcea-ambigua,SE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+113,sphaeralcea-ambigua,GC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+113,sphaeralcea-ambigua,MW,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+113,sphaeralcea-ambigua,GP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+113,sphaeralcea-ambigua,RM,ESTABLISHED,medium,no,evidence-only,0.281,0.292,1.0,strong records in states that lie mostly inside this region
+113,sphaeralcea-ambigua,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.351,0.626,1.0,strong records in states that lie mostly inside this region
+113,sphaeralcea-ambigua,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.564,1.0,strong records in states that lie mostly inside this region
+114,simmondsia-chinensis,NF,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+114,simmondsia-chinensis,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+114,simmondsia-chinensis,AP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+114,simmondsia-chinensis,SE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+114,simmondsia-chinensis,GC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+114,simmondsia-chinensis,MW,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+114,simmondsia-chinensis,GP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+114,simmondsia-chinensis,RM,INSUFFICIENT,none,no,neither,0.0,0.012,1.0,states covering this region hold no sufficient record
+114,simmondsia-chinensis,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.351,0.474,1.0,strong records in states that lie mostly inside this region
+114,simmondsia-chinensis,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.561,1.0,strong records in states that lie mostly inside this region
+115,opuntia-engelmannii,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+115,opuntia-engelmannii,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+115,opuntia-engelmannii,AP,OCCASIONAL,low,no,evidence-only,0.0,0.239,1.0,"records only in part of this region, or only weak records"
+115,opuntia-engelmannii,SE,ESTABLISHED,medium,no,evidence-only,0.113,0.349,1.0,strong records in states that lie mostly inside this region
+115,opuntia-engelmannii,GC,ESTABLISHED,medium,no,evidence-only,0.146,0.44,1.0,strong records in states that lie mostly inside this region
+115,opuntia-engelmannii,MW,OCCASIONAL,low,no,evidence-only,0.1,0.1,1.0,"records only in part of this region, or only weak records"
+115,opuntia-engelmannii,GP,ESTABLISHED,medium,no,evidence-only,0.204,0.257,1.0,strong records in states that lie mostly inside this region
+115,opuntia-engelmannii,RM,ESTABLISHED,medium,no,evidence-only,0.281,0.311,1.0,strong records in states that lie mostly inside this region
+115,opuntia-engelmannii,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,0.944,1.0,strong records in states that lie mostly inside this region
+115,opuntia-engelmannii,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.564,1.0,strong records in states that lie mostly inside this region
+116,prosopis-glandulosa,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+116,prosopis-glandulosa,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+116,prosopis-glandulosa,AP,OCCASIONAL,low,no,evidence-only,0.0,0.051,1.0,"records only in part of this region, or only weak records"
+116,prosopis-glandulosa,SE,OCCASIONAL,low,no,evidence-only,0.0,0.203,1.0,"records only in part of this region, or only weak records"
+116,prosopis-glandulosa,GC,ESTABLISHED,medium,no,evidence-only,0.146,0.275,1.0,strong records in states that lie mostly inside this region
+116,prosopis-glandulosa,MW,OCCASIONAL,low,no,evidence-only,0.0,0.057,1.0,"records only in part of this region, or only weak records"
+116,prosopis-glandulosa,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.362,0.475,1.0,strong records in states that lie mostly inside this region
+116,prosopis-glandulosa,RM,ESTABLISHED,medium,no,evidence-only,0.281,0.392,1.0,strong records in states that lie mostly inside this region
+116,prosopis-glandulosa,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+116,prosopis-glandulosa,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.564,1.0,strong records in states that lie mostly inside this region
+117,chilopsis-linearis,NF,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+117,chilopsis-linearis,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+117,chilopsis-linearis,AP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+117,chilopsis-linearis,SE,OCCASIONAL,low,no,evidence-only,0.0,0.132,1.0,"records only in part of this region, or only weak records"
+117,chilopsis-linearis,GC,OCCASIONAL,low,no,evidence-only,0.0,0.13,1.0,"records only in part of this region, or only weak records"
+117,chilopsis-linearis,MW,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+117,chilopsis-linearis,GP,ESTABLISHED,medium,no,evidence-only,0.204,0.317,1.0,strong records in states that lie mostly inside this region
+117,chilopsis-linearis,RM,ESTABLISHED,medium,no,evidence-only,0.281,0.392,1.0,strong records in states that lie mostly inside this region
+117,chilopsis-linearis,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+117,chilopsis-linearis,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.564,1.0,strong records in states that lie mostly inside this region
+118,anemopsis-californica,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+118,anemopsis-californica,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+118,anemopsis-californica,AP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+118,anemopsis-californica,SE,OCCASIONAL,low,no,evidence-only,0.0,0.132,1.0,"records only in part of this region, or only weak records"
+118,anemopsis-californica,GC,OCCASIONAL,low,no,evidence-only,0.0,0.13,1.0,"records only in part of this region, or only weak records"
+118,anemopsis-californica,MW,OCCASIONAL,low,no,evidence-only,0.0,0.043,1.0,"records only in part of this region, or only weak records"
+118,anemopsis-californica,GP,ESTABLISHED,medium,no,evidence-only,0.296,0.409,1.0,strong records in states that lie mostly inside this region
+118,anemopsis-californica,RM,ESTABLISHED,medium,no,evidence-only,0.392,0.503,1.0,strong records in states that lie mostly inside this region
+118,anemopsis-californica,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+118,anemopsis-californica,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.561,0.796,1.0,strong records in states that lie mostly inside this region
+119,salvia-columbariae,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+119,salvia-columbariae,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+119,salvia-columbariae,AP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+119,salvia-columbariae,SE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+119,salvia-columbariae,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+119,salvia-columbariae,MW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+119,salvia-columbariae,GP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+119,salvia-columbariae,RM,ESTABLISHED,medium,no,evidence-only,0.281,0.292,1.0,strong records in states that lie mostly inside this region
+119,salvia-columbariae,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.351,0.626,1.0,strong records in states that lie mostly inside this region
+119,salvia-columbariae,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.561,0.564,1.0,strong records in states that lie mostly inside this region
+120,encelia-farinosa,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+120,encelia-farinosa,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+120,encelia-farinosa,AP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+120,encelia-farinosa,SE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+120,encelia-farinosa,GC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+120,encelia-farinosa,MW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+120,encelia-farinosa,GP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+120,encelia-farinosa,RM,ESTABLISHED,medium,no,evidence-only,0.184,0.196,1.0,strong records in states that lie mostly inside this region
+120,encelia-farinosa,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.351,0.518,1.0,strong records in states that lie mostly inside this region
+120,encelia-farinosa,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.564,1.0,strong records in states that lie mostly inside this region
+121,ephedra-trifurca,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+121,ephedra-trifurca,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+121,ephedra-trifurca,AP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+121,ephedra-trifurca,SE,OCCASIONAL,low,no,evidence-only,0.0,0.132,1.0,"records only in part of this region, or only weak records"
+121,ephedra-trifurca,GC,OCCASIONAL,low,no,evidence-only,0.0,0.13,1.0,"records only in part of this region, or only weak records"
+121,ephedra-trifurca,MW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+121,ephedra-trifurca,GP,ESTABLISHED,medium,no,evidence-only,0.204,0.257,1.0,strong records in states that lie mostly inside this region
+121,ephedra-trifurca,RM,OCCASIONAL,low,no,evidence-only,0.0,0.03,1.0,"records only in part of this region, or only weak records"
+121,ephedra-trifurca,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,0.792,1.0,strong records in states that lie mostly inside this region
+121,ephedra-trifurca,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.561,1.0,strong records in states that lie mostly inside this region
+122,cleomella-serrulata,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.449,1.0,strong records in states that lie mostly inside this region
+122,cleomella-serrulata,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+122,cleomella-serrulata,AP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+122,cleomella-serrulata,SE,OCCASIONAL,low,no,evidence-only,0.0,0.132,1.0,"records only in part of this region, or only weak records"
+122,cleomella-serrulata,GC,OCCASIONAL,low,no,evidence-only,0.0,0.13,1.0,"records only in part of this region, or only weak records"
+122,cleomella-serrulata,MW,OCCASIONAL,low,no,evidence-only,0.0,0.281,1.0,"records only in part of this region, or only weak records"
+122,cleomella-serrulata,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.761,0.934,1.0,strong records in states that lie mostly inside this region
+122,cleomella-serrulata,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+122,cleomella-serrulata,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+122,cleomella-serrulata,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+123,balsamorhiza-sagittata,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+123,balsamorhiza-sagittata,NE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+123,balsamorhiza-sagittata,AP,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+123,balsamorhiza-sagittata,SE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+123,balsamorhiza-sagittata,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+123,balsamorhiza-sagittata,MW,INSUFFICIENT,none,no,neither,0.0,0.004,1.0,states covering this region hold no sufficient record
+123,balsamorhiza-sagittata,GP,ESTABLISHED,medium,yes,provisional-and-evidence,0.259,0.358,1.0,strong records in states that lie mostly inside this region
+123,balsamorhiza-sagittata,RM,ESTABLISHED,medium,yes,provisional-and-evidence,0.702,0.982,1.0,strong records in states that lie mostly inside this region
+123,balsamorhiza-sagittata,SW,OCCASIONAL,low,no,evidence-only,0.0,0.33,1.0,"records only in part of this region, or only weak records"
+123,balsamorhiza-sagittata,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+124,chamerion-angustifolium,NF,ESTABLISHED,medium,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+124,chamerion-angustifolium,NE,ESTABLISHED,medium,no,evidence-only,0.264,0.999,1.0,strong records in states that lie mostly inside this region
+124,chamerion-angustifolium,AP,ESTABLISHED,medium,no,evidence-only,0.276,0.515,1.0,strong records in states that lie mostly inside this region
+124,chamerion-angustifolium,SE,OCCASIONAL,low,no,evidence-only,0.083,0.175,1.0,"records only in part of this region, or only weak records"
+124,chamerion-angustifolium,GC,OCCASIONAL,low,no,evidence-only,0.0,0.135,1.0,"records only in part of this region, or only weak records"
+124,chamerion-angustifolium,MW,ESTABLISHED,medium,yes,provisional-and-evidence,0.365,0.662,1.0,strong records in states that lie mostly inside this region
+124,chamerion-angustifolium,GP,ESTABLISHED,medium,no,evidence-only,0.465,0.638,1.0,strong records in states that lie mostly inside this region
+124,chamerion-angustifolium,RM,ESTABLISHED,medium,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+124,chamerion-angustifolium,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.896,1.0,strong records in states that lie mostly inside this region
+124,chamerion-angustifolium,PC,ESTABLISHED,medium,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+125,arctostaphylos-uva-ursi,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,0.998,1.0,strong records in states that lie mostly inside this region
+125,arctostaphylos-uva-ursi,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.264,0.65,1.0,strong records in states that lie mostly inside this region
+125,arctostaphylos-uva-ursi,AP,OCCASIONAL,low,no,evidence-only,0.0,0.077,1.0,"records only in part of this region, or only weak records"
+125,arctostaphylos-uva-ursi,SE,OCCASIONAL,low,no,evidence-only,0.0,0.023,1.0,"records only in part of this region, or only weak records"
+125,arctostaphylos-uva-ursi,GC,OCCASIONAL,low,no,evidence-only,0.0,0.004,1.0,"records only in part of this region, or only weak records"
+125,arctostaphylos-uva-ursi,MW,ESTABLISHED,medium,no,evidence-only,0.365,0.563,1.0,strong records in states that lie mostly inside this region
+125,arctostaphylos-uva-ursi,GP,ESTABLISHED,medium,no,evidence-only,0.373,0.546,1.0,strong records in states that lie mostly inside this region
+125,arctostaphylos-uva-ursi,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+125,arctostaphylos-uva-ursi,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.896,1.0,strong records in states that lie mostly inside this region
+125,arctostaphylos-uva-ursi,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+126,hibiscus-moscheutos,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.331,1.0,strong records in states that lie mostly inside this region
+126,hibiscus-moscheutos,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.265,0.932,1.0,strong records in states that lie mostly inside this region
+126,hibiscus-moscheutos,AP,ESTABLISHED,high,yes,provisional-and-evidence,0.276,1.0,1.0,strong records in states that lie mostly inside this region
+126,hibiscus-moscheutos,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,1.0,1.0,strong records in states that lie mostly inside this region
+126,hibiscus-moscheutos,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.435,1.0,1.0,strong records in states that lie mostly inside this region
+126,hibiscus-moscheutos,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.346,0.557,1.0,strong records in states that lie mostly inside this region
+126,hibiscus-moscheutos,GP,ESTABLISHED,medium,no,evidence-only,0.362,0.362,1.0,strong records in states that lie mostly inside this region
+126,hibiscus-moscheutos,RM,OCCASIONAL,low,no,evidence-only,0.0,0.012,1.0,"records only in part of this region, or only weak records"
+126,hibiscus-moscheutos,SW,OCCASIONAL,low,no,evidence-only,0.0,0.227,1.0,"records only in part of this region, or only weak records"
+126,hibiscus-moscheutos,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.561,1.0,strong records in states that lie mostly inside this region
+127,populus-tremuloides,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,1.0,1.0,strong records in states that lie mostly inside this region
+127,populus-tremuloides,NE,ESTABLISHED,medium,no,evidence-only,0.264,0.999,1.0,strong records in states that lie mostly inside this region
+127,populus-tremuloides,AP,ESTABLISHED,medium,no,evidence-only,0.276,0.515,1.0,strong records in states that lie mostly inside this region
+127,populus-tremuloides,SE,OCCASIONAL,low,no,evidence-only,0.083,0.307,1.0,"records only in part of this region, or only weak records"
+127,populus-tremuloides,GC,OCCASIONAL,low,no,evidence-only,0.0,0.265,1.0,"records only in part of this region, or only weak records"
+127,populus-tremuloides,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.531,0.828,1.0,strong records in states that lie mostly inside this region
+127,populus-tremuloides,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.669,0.842,1.0,strong records in states that lie mostly inside this region
+127,populus-tremuloides,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+127,populus-tremuloides,SW,ESTABLISHED,medium,no,evidence-only,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+127,populus-tremuloides,PC,ESTABLISHED,high,yes,provisional-and-evidence,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+128,artemisia-tridentata,NF,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+128,artemisia-tridentata,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+128,artemisia-tridentata,AP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+128,artemisia-tridentata,SE,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+128,artemisia-tridentata,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+128,artemisia-tridentata,MW,INSUFFICIENT,none,no,neither,0.0,0.045,1.0,states covering this region hold no sufficient record
+128,artemisia-tridentata,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.352,0.503,1.0,strong records in states that lie mostly inside this region
+128,artemisia-tridentata,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+128,artemisia-tridentata,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,0.896,1.0,strong records in states that lie mostly inside this region
+128,artemisia-tridentata,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+129,shepherdia-canadensis,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.269,0.479,1.0,strong records in states that lie mostly inside this region
+129,shepherdia-canadensis,NE,OCCASIONAL,low,no,evidence-only,0.0,0.339,1.0,"records only in part of this region, or only weak records"
+129,shepherdia-canadensis,AP,OCCASIONAL,low,no,evidence-only,0.0,0.074,1.0,"records only in part of this region, or only weak records"
+129,shepherdia-canadensis,SE,INSUFFICIENT,none,no,neither,0.0,0.004,1.0,states covering this region hold no sufficient record
+129,shepherdia-canadensis,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+129,shepherdia-canadensis,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.278,0.361,1.0,strong records in states that lie mostly inside this region
+129,shepherdia-canadensis,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.373,0.524,1.0,strong records in states that lie mostly inside this region
+129,shepherdia-canadensis,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+129,shepherdia-canadensis,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.896,1.0,strong records in states that lie mostly inside this region
+129,shepherdia-canadensis,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+130,glycyrrhiza-lepidota,NF,OCCASIONAL,low,no,evidence-only,0.0,0.447,1.0,"records only in part of this region, or only weak records"
+130,glycyrrhiza-lepidota,NE,OCCASIONAL,low,no,evidence-only,0.0,0.444,1.0,"records only in part of this region, or only weak records"
+130,glycyrrhiza-lepidota,AP,ESTABLISHED,medium,no,evidence-only,0.169,0.295,1.0,strong records in states that lie mostly inside this region
+130,glycyrrhiza-lepidota,SE,OCCASIONAL,low,no,evidence-only,0.0,0.145,1.0,"records only in part of this region, or only weak records"
+130,glycyrrhiza-lepidota,GC,OCCASIONAL,low,no,evidence-only,0.0,0.131,1.0,"records only in part of this region, or only weak records"
+130,glycyrrhiza-lepidota,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.444,0.66,1.0,strong records in states that lie mostly inside this region
+130,glycyrrhiza-lepidota,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+130,glycyrrhiza-lepidota,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+130,glycyrrhiza-lepidota,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+130,glycyrrhiza-lepidota,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+131,grindelia-squarrosa,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.666,1.0,strong records in states that lie mostly inside this region
+131,grindelia-squarrosa,NE,ESTABLISHED,medium,no,evidence-only,0.107,0.551,1.0,strong records in states that lie mostly inside this region
+131,grindelia-squarrosa,AP,ESTABLISHED,medium,no,evidence-only,0.169,0.431,1.0,strong records in states that lie mostly inside this region
+131,grindelia-squarrosa,SE,OCCASIONAL,low,no,evidence-only,0.0,0.165,1.0,"records only in part of this region, or only weak records"
+131,grindelia-squarrosa,GC,OCCASIONAL,low,no,evidence-only,0.0,0.157,1.0,"records only in part of this region, or only weak records"
+131,grindelia-squarrosa,MW,ESTABLISHED,medium,no,evidence-only,0.631,0.926,1.0,strong records in states that lie mostly inside this region
+131,grindelia-squarrosa,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+131,grindelia-squarrosa,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.702,1.0,1.0,strong records in states that lie mostly inside this region
+131,grindelia-squarrosa,SW,ESTABLISHED,high,yes,provisional-and-evidence,0.566,1.0,1.0,strong records in states that lie mostly inside this region
+131,grindelia-squarrosa,PC,ESTABLISHED,medium,no,evidence-only,0.765,1.0,1.0,strong records in states that lie mostly inside this region
+132,amorpha-canescens,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.568,1.0,strong records in states that lie mostly inside this region
+132,amorpha-canescens,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+132,amorpha-canescens,AP,OCCASIONAL,low,no,evidence-only,0.0,0.29,1.0,"records only in part of this region, or only weak records"
+132,amorpha-canescens,SE,OCCASIONAL,low,no,evidence-only,0.0,0.206,1.0,"records only in part of this region, or only weak records"
+132,amorpha-canescens,GC,OCCASIONAL,low,no,evidence-only,0.0,0.242,1.0,"records only in part of this region, or only weak records"
+132,amorpha-canescens,MW,ESTABLISHED,medium,no,evidence-only,0.631,0.926,1.0,strong records in states that lie mostly inside this region
+132,amorpha-canescens,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+132,amorpha-canescens,RM,ESTABLISHED,medium,no,evidence-only,0.141,0.355,1.0,strong records in states that lie mostly inside this region
+132,amorpha-canescens,SW,ESTABLISHED,medium,no,evidence-only,0.214,0.374,1.0,strong records in states that lie mostly inside this region
+132,amorpha-canescens,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+133,dalea-purpurea,NF,ESTABLISHED,medium,no,evidence-only,0.213,0.568,1.0,strong records in states that lie mostly inside this region
+133,dalea-purpurea,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+133,dalea-purpurea,AP,OCCASIONAL,low,no,evidence-only,0.0,0.339,1.0,"records only in part of this region, or only weak records"
+133,dalea-purpurea,SE,ESTABLISHED,medium,no,evidence-only,0.227,0.494,1.0,strong records in states that lie mostly inside this region
+133,dalea-purpurea,GC,ESTABLISHED,medium,no,evidence-only,0.146,0.444,1.0,strong records in states that lie mostly inside this region
+133,dalea-purpurea,MW,ESTABLISHED,medium,no,evidence-only,0.631,0.926,1.0,strong records in states that lie mostly inside this region
+133,dalea-purpurea,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,1.0,1.0,strong records in states that lie mostly inside this region
+133,dalea-purpurea,RM,ESTABLISHED,medium,no,evidence-only,0.141,0.355,1.0,strong records in states that lie mostly inside this region
+133,dalea-purpurea,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.726,1.0,strong records in states that lie mostly inside this region
+133,dalea-purpurea,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+134,echinacea-angustifolia,NF,OCCASIONAL,low,no,evidence-only,0.0,0.235,1.0,"records only in part of this region, or only weak records"
+134,echinacea-angustifolia,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+134,echinacea-angustifolia,AP,OCCASIONAL,low,no,evidence-only,0.0,0.324,1.0,"records only in part of this region, or only weak records"
+134,echinacea-angustifolia,SE,OCCASIONAL,low,no,evidence-only,0.083,0.27,1.0,"records only in part of this region, or only weak records"
+134,echinacea-angustifolia,GC,OCCASIONAL,low,no,evidence-only,0.0,0.326,1.0,"records only in part of this region, or only weak records"
+134,echinacea-angustifolia,MW,ESTABLISHED,medium,no,evidence-only,0.426,0.642,1.0,strong records in states that lie mostly inside this region
+134,echinacea-angustifolia,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.827,0.947,1.0,strong records in states that lie mostly inside this region
+134,echinacea-angustifolia,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.141,0.337,1.0,strong records in states that lie mostly inside this region
+134,echinacea-angustifolia,SW,OCCASIONAL,low,no,evidence-only,0.0,0.16,1.0,"records only in part of this region, or only weak records"
+134,echinacea-angustifolia,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+135,artemisia-frigida,NF,OCCASIONAL,low,no,evidence-only,0.0,0.355,1.0,"records only in part of this region, or only weak records"
+135,artemisia-frigida,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+135,artemisia-frigida,AP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+135,artemisia-frigida,SE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+135,artemisia-frigida,GC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+135,artemisia-frigida,MW,ESTABLISHED,medium,no,evidence-only,0.118,0.32,1.0,strong records in states that lie mostly inside this region
+135,artemisia-frigida,GP,ESTABLISHED,high,yes,provisional-and-evidence,0.557,0.73,1.0,strong records in states that lie mostly inside this region
+135,artemisia-frigida,RM,ESTABLISHED,high,yes,provisional-and-evidence,0.592,0.806,1.0,strong records in states that lie mostly inside this region
+135,artemisia-frigida,SW,ESTABLISHED,medium,no,evidence-only,0.566,0.773,1.0,strong records in states that lie mostly inside this region
+135,artemisia-frigida,PC,OCCASIONAL,low,no,evidence-only,0.0,0.002,1.0,"records only in part of this region, or only weak records"
+136,serenoa-repens,NF,OCCASIONAL,low,no,evidence-only,0.0,0.235,1.0,"records only in part of this region, or only weak records"
+136,serenoa-repens,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+136,serenoa-repens,AP,OCCASIONAL,low,no,evidence-only,0.0,0.076,1.0,"records only in part of this region, or only weak records"
+136,serenoa-repens,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.409,0.496,1.0,strong records in states that lie mostly inside this region
+136,serenoa-repens,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.425,0.606,1.0,strong records in states that lie mostly inside this region
+136,serenoa-repens,MW,OCCASIONAL,low,no,evidence-only,0.0,0.114,1.0,"records only in part of this region, or only weak records"
+136,serenoa-repens,GP,OCCASIONAL,low,no,evidence-only,0.0,0.022,1.0,"records only in part of this region, or only weak records"
+136,serenoa-repens,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+136,serenoa-repens,SW,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+136,serenoa-repens,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+137,bidens-alba,NF,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+137,bidens-alba,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+137,bidens-alba,AP,OCCASIONAL,low,no,evidence-only,0.0,0.076,1.0,"records only in part of this region, or only weak records"
+137,bidens-alba,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.409,0.628,1.0,strong records in states that lie mostly inside this region
+137,bidens-alba,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.425,0.736,1.0,strong records in states that lie mostly inside this region
+137,bidens-alba,MW,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+137,bidens-alba,GP,ESTABLISHED,medium,no,evidence-only,0.204,0.204,1.0,strong records in states that lie mostly inside this region
+137,bidens-alba,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+137,bidens-alba,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+137,bidens-alba,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+138,bacopa-monnieri,NF,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+138,bacopa-monnieri,NE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+138,bacopa-monnieri,AP,OCCASIONAL,low,no,evidence-only,0.0,0.111,1.0,"records only in part of this region, or only weak records"
+138,bacopa-monnieri,SE,ESTABLISHED,medium,no,evidence-only,0.493,0.711,1.0,strong records in states that lie mostly inside this region
+138,bacopa-monnieri,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.425,0.819,1.0,strong records in states that lie mostly inside this region
+138,bacopa-monnieri,MW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+138,bacopa-monnieri,GP,ESTABLISHED,medium,no,evidence-only,0.204,0.204,1.0,strong records in states that lie mostly inside this region
+138,bacopa-monnieri,RM,INSUFFICIENT,none,no,neither,0.0,0.012,1.0,states covering this region hold no sufficient record
+138,bacopa-monnieri,SW,ESTABLISHED,medium,no,evidence-only,0.351,0.578,1.0,strong records in states that lie mostly inside this region
+138,bacopa-monnieri,PC,ESTABLISHED,medium,no,evidence-only,0.561,0.561,1.0,strong records in states that lie mostly inside this region
+139,smilax-bona-nox,NF,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+139,smilax-bona-nox,NE,OCCASIONAL,low,no,evidence-only,0.0,0.087,1.0,"records only in part of this region, or only weak records"
+139,smilax-bona-nox,AP,OCCASIONAL,low,no,evidence-only,0.0,0.593,1.0,"records only in part of this region, or only weak records"
+139,smilax-bona-nox,SE,ESTABLISHED,high,yes,provisional-and-evidence,0.639,0.998,1.0,strong records in states that lie mostly inside this region
+139,smilax-bona-nox,GC,ESTABLISHED,high,yes,provisional-and-evidence,0.425,0.985,1.0,strong records in states that lie mostly inside this region
+139,smilax-bona-nox,MW,ESTABLISHED,medium,no,evidence-only,0.346,0.419,1.0,strong records in states that lie mostly inside this region
+139,smilax-bona-nox,GP,ESTABLISHED,medium,no,evidence-only,0.362,0.362,1.0,strong records in states that lie mostly inside this region
+139,smilax-bona-nox,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+139,smilax-bona-nox,SW,OCCASIONAL,low,no,evidence-only,0.0,0.104,1.0,"records only in part of this region, or only weak records"
+139,smilax-bona-nox,PC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+140,rhododendron-groenlandicum,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.527,0.995,1.0,strong records in states that lie mostly inside this region
+140,rhododendron-groenlandicum,NE,ESTABLISHED,high,yes,provisional-and-evidence,0.157,0.669,1.0,strong records in states that lie mostly inside this region
+140,rhododendron-groenlandicum,AP,ESTABLISHED,medium,no,evidence-only,0.169,0.244,1.0,strong records in states that lie mostly inside this region
+140,rhododendron-groenlandicum,SE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+140,rhododendron-groenlandicum,GC,OCCASIONAL,low,no,evidence-only,0.0,0.001,1.0,"records only in part of this region, or only weak records"
+140,rhododendron-groenlandicum,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.118,0.312,1.0,strong records in states that lie mostly inside this region
+140,rhododendron-groenlandicum,GP,INSUFFICIENT,none,no,neither,0.0,0.022,1.0,states covering this region hold no sufficient record
+140,rhododendron-groenlandicum,RM,ESTABLISHED,medium,no,evidence-only,0.281,0.352,1.0,strong records in states that lie mostly inside this region
+140,rhododendron-groenlandicum,SW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+140,rhododendron-groenlandicum,PC,ESTABLISHED,medium,no,evidence-only,0.204,0.436,1.0,strong records in states that lie mostly inside this region
+141,vaccinium-vitis-idaea,NF,ESTABLISHED,high,yes,provisional-and-evidence,0.314,0.685,1.0,strong records in states that lie mostly inside this region
+141,vaccinium-vitis-idaea,NE,OCCASIONAL,low,yes,provisional-and-evidence,0.092,0.16,1.0,"records only in part of this region, or only weak records"
+141,vaccinium-vitis-idaea,AP,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+141,vaccinium-vitis-idaea,SE,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+141,vaccinium-vitis-idaea,GC,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+141,vaccinium-vitis-idaea,MW,ESTABLISHED,high,yes,provisional-and-evidence,0.118,0.232,1.0,strong records in states that lie mostly inside this region
+141,vaccinium-vitis-idaea,GP,INSUFFICIENT,none,no,neither,0.0,0.022,1.0,states covering this region hold no sufficient record
+141,vaccinium-vitis-idaea,RM,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"
+141,vaccinium-vitis-idaea,SW,INSUFFICIENT,none,no,neither,0.0,0.0,1.0,states covering this region hold no sufficient record
+141,vaccinium-vitis-idaea,PC,OCCASIONAL,low,no,evidence-only,0.0,0.0,1.0,"records only in part of this region, or only weak records"

@@ -6,20 +6,30 @@ import { assetPath } from '@/lib/asset-path';
 import { PlantSprite } from '@/components/PlantSprite';
 import { hasSprite } from '@/lib/plant-sprites';
 import { PlantdexIcon } from '@/components/icons/PlantdexIcon';
-import { HABITAT_VIEW_COPY, habitatsViewModel, type HabitatTile } from '@/lib/habitat-view-model';
-import { EMPTY_PREFERENCE } from '@/lib/region-preference';
+import { HABITAT_VIEW_COPY, type HabitatTile } from '@/lib/habitat-view-model';
+import { exploreHabitats } from '@/lib/region-explore';
 import { RECORDED_COPY } from '@/lib/regional-nearby';
+import { useRegionScope } from '@/lib/region-scope';
+import { selectionPhrase } from '@/lib/region-selection';
+import { useRegionSelection } from '@/lib/region-selection-store';
+import { RegionSelectorSheet } from './RegionSelectorSheet';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import type { AtlasBand } from './ExploreAtlas';
 
 /**
  * EXPLORE HABITATS (restore/v1 lane 1): the approved habitat-explorer structure in the restored plum language.
  *
- * Reuses the real `habitatsViewModel` (the same data the habitats pages read) and the existing habitat art; adds no regional data. A compact selector chooses the
- * habitat, the band shows collected out of the Georgia-recorded total with a completion mark, then a three-column grid: a plant you have collected shows its companion;
+ * Reuses the real `habitatsViewModel` through `exploreHabitats`, fed by the player's region selection (any of the ten regions, an optional state, or Everywhere) and the
+ * existing habitat art. A compact selector chooses the habitat, the band shows collected out of the recorded total with a completion mark, then a three-column grid: a plant you have collected shows its companion;
  * one you have not is a MYSTERY card (a generic keyhole and its card number, never its name or silhouette). ONE next action per habitat. A bottom sheet explains
  * statewide records, regions, typical habitats and your own sightings. Reads discoveries only; writes nothing, awards nothing.
  */
+
+/** What the regional lists are, in words. The full method, sources and gaps are in docs/release/expansion/regional-sources.md. */
+const REGION_DATA_NOTE =
+  'Source: GBIF occurrence records and WCVP state lists, checked against the ten regions. Recorded often means strong records in states that lie mostly inside the region; ' +
+  'recorded only occasionally means records in part of it. Where the records have not been gathered yet a plant is simply not listed for that region. ' +
+  'Records show a plant has been recorded somewhere in a region, not where you are, and this list is not an identification guide.';
 
 function Check() {
   return (
@@ -67,10 +77,10 @@ function Tile({ tile, onOpen }: { tile: HabitatTile; onOpen: (t: HabitatTile) =>
 
 export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
   const { state, ready } = useHerbdex();
-  const vm = useMemo(
-    () => habitatsViewModel({ discoveries: state.discoveries, enabled: false, preference: EMPTY_PREFERENCE, membership: {}, stateId: null, legacyRegionId: 'us-ga' }),
-    [state.discoveries],
-  );
+  const { selection } = useRegionSelection(useRegionScope());
+  const view = useMemo(() => exploreHabitats(state.discoveries, selection), [state.discoveries, selection]);
+  const { vm, objective } = view;
+  const scoped = vm.scope.mode !== 'all' || selection.state !== null;
   const [idx, setIdx] = useState(0);
   const [sheet, setSheet] = useState<HabitatTile | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -91,17 +101,32 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
   const pct = total ? Math.round((done / total) * 100) : 0;
   const regular = sec.tiles.filter((t) => !t.recordedOccasionally);
   const occasional = sec.tiles.filter((t) => t.recordedOccasionally);
-  const note = RECORDED_COPY.sourceNote('us-ga');
+  const note = REGION_DATA_NOTE;
+  const inBands = new Set(sections.flatMap((x) => x.tiles.map((t) => t.herbId))).size;
+  const unclassified = vm.total.total - inBands;
 
   return (
     <section id="atlas" aria-labelledby="atlas-heading" className="px-4 pt-5" data-habitat-explorer>
       <h2 id="atlas-heading" className="font-display text-xl leading-tight font-extrabold text-violet-50">Explore habitats</h2>
       <p className="mt-1 text-sm leading-relaxed text-violet-200">
-        Plants recorded across Georgia, by where they usually grow.{' '}
+        {scoped ? `Plants recorded in ${selectionPhrase(selection)}, by where they usually grow.` : 'Every plant in the collection, by where it usually grows.'}{' '}
         <button type="button" onClick={() => open(null, true)} className="tap-44 inline-flex items-center font-bold text-gold-300 underline underline-offset-2">
           About this data
         </button>
       </p>
+
+      <RegionSelectorSheet />
+
+      {objective.steps > 0 && (
+        <p className="mt-3 text-sm leading-snug font-bold text-violet-100" data-region-objective>
+          {objective.started} of {objective.steps} habitats started{scoped ? ' in this selection' : ''}.{' '}
+          {objective.next && <span className="font-semibold text-violet-200">{objective.next}</span>}
+        </p>
+      )}
+
+      {vm.message && vm.state !== 'ready' && (
+        <p role="status" className="mt-3 rounded-xl border border-violet-500/40 bg-plum-950/40 px-3 py-2 text-sm text-violet-100">{vm.message}</p>
+      )}
 
       {/* Compact habitat selection: five chips, each with its own collected / total. */}
       <div role="tablist" aria-label="Habitats" className="mt-3 grid grid-cols-5 gap-1.5">
@@ -157,6 +182,11 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
             <i className="path-fill" style={{ ['--fill' as string]: `${pct}%` }} />
           </div>
           <p className="mt-1 text-xs text-violet-300">{sec.count.scopeLabel}</p>
+          {unclassified > 0 && (
+            <p className="mt-1 text-xs text-violet-300">
+              {unclassified} {unclassified === 1 ? 'plant has' : 'plants have'} no habitat class yet and {unclassified === 1 ? 'is' : 'are'} counted in the total only.
+            </p>
+          )}
         </div>
       </div>
 
@@ -167,7 +197,7 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
       </ul>
       {occasional.length > 0 && (
         <>
-          <h3 className="mt-4 text-[0.72rem] font-extrabold tracking-[0.12em] text-violet-100 uppercase">{RECORDED_COPY.occasionalLabel('Georgia')}</h3>
+          <h3 className="mt-4 text-[0.72rem] font-extrabold tracking-[0.12em] text-violet-100 uppercase">{RECORDED_COPY.occasionalLabel(selectionPhrase(selection) || 'this selection')}</h3>
           <ul className="mt-2 grid grid-cols-3 gap-2">
             {occasional.map((t) => (
               <li key={t.herbId}><Tile tile={t} onOpen={(x) => open(x)} /></li>
@@ -248,8 +278,8 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
                   <span key={h.id} className="rounded-full border border-violet-500/50 bg-plum-950/40 px-3 py-1 text-sm font-bold">{h.label}</span>
                 ))}
               </div>
-              <p className="mt-3 font-bold">{sheet.recordedOccasionally ? HABITAT_VIEW_COPY.recordedOccasionally : HABITAT_VIEW_COPY.recorded}</p>
-              {note && (
+              {sheet.recorded && <p className="mt-3 font-bold">{sheet.recordedOccasionally ? HABITAT_VIEW_COPY.recordedOccasionally : HABITAT_VIEW_COPY.recorded}</p>}
+              {note && sheet.recorded && (
                 <p className="mt-2 rounded-xl border border-violet-500/40 bg-plum-950/40 px-3 py-2 text-xs leading-snug">
                   {RECORDED_COPY.sheetNotice}{' '}
                   <button type="button" onClick={() => setSheet(null)} className="tap-44 font-bold underline">About this data</button>
@@ -265,12 +295,12 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
             <>
               <h3 className="font-display text-2xl font-extrabold text-violet-50">About this data</h3>
               <dl className="mt-3 space-y-2 text-sm leading-snug">
-                <div><dt className="font-extrabold text-gold-300">Statewide records</dt><dd>Plants recorded somewhere in Georgia. A record is not a promise a plant grows where you stand.</dd></div>
-                <div><dt className="font-extrabold text-gold-300">Regions</dt><dd>Regional lists are still being built, so Georgia is shown meanwhile.</dd></div>
+                <div><dt className="font-extrabold text-gold-300">Regional records</dt><dd>Plants recorded somewhere in a region or state. A record is not a promise a plant grows where you stand, and no record is not proof a plant is absent.</dd></div>
+                <div><dt className="font-extrabold text-gold-300">Regions</dt><dd>Ten ecological regions, any number at once. A plant recorded in two of your regions is listed and counted once. Choosing regions only changes what is listed: it never blocks a find, and it never changes a card you hold.</dd></div>
                 <div><dt className="font-extrabold text-gold-300">Typical habitats</dt><dd>Where a plant usually grows, from Plantdex&apos;s habitat classes for the deck. A plant can fit more than one.</dd></div>
                 <div><dt className="font-extrabold text-gold-300">Your sightings</dt><dd>Collected means you found that card yourself. It is the only part of this screen that comes from you.</dd></div>
               </dl>
-              {note && <p className="mt-3 rounded-xl border border-violet-500/40 bg-plum-950/40 px-3 py-2 text-xs leading-snug">{note}</p>}
+              <p className="mt-3 rounded-xl border border-violet-500/40 bg-plum-950/40 px-3 py-2 text-xs leading-snug">{note}</p>
               <button type="button" onClick={() => open(null)} className="rh-btn rh-btn--ghost mt-4">Got it</button>
             </>
           )}

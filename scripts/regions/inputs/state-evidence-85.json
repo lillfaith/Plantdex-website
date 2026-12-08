@@ -1,0 +1,10729 @@
+{
+ "agastache-foeniculum": {
+  "key": 2926406,
+  "matched": "Agastache foeniculum (Pursh) Kuntze",
+  "states": {
+   "Alabama": [
+    0,
+    4
+   ],
+   "Arkansas": [
+    0,
+    6
+   ],
+   "California": [
+    0,
+    5
+   ],
+   "Colorado": [
+    22,
+    24
+   ],
+   "Connecticut": [
+    10,
+    66
+   ],
+   "Delaware": [
+    1,
+    11
+   ],
+   "District of Columbia": [
+    3,
+    3
+   ],
+   "Georgia": [
+    0,
+    15
+   ],
+   "Illinois": [
+    3,
+    238
+   ],
+   "Indiana": [
+    1,
+    24
+   ],
+   "Iowa": [
+    4,
+    71
+   ],
+   "Kansas": [
+    4,
+    6
+   ],
+   "Kentucky": [
+    0,
+    3
+   ],
+   "Louisiana": [
+    0,
+    1
+   ],
+   "Maine": [
+    0,
+    23
+   ],
+   "Maryland": [
+    0,
+    31
+   ],
+   "Massachusetts": [
+    0,
+    164
+   ],
+   "Michigan": [
+    2,
+    77
+   ],
+   "Minnesota": [
+    240,
+    1587
+   ],
+   "Missouri": [
+    0,
+    22
+   ],
+   "Montana": [
+    14,
+    0
+   ],
+   "Nebraska": [
+    22,
+    28
+   ],
+   "New Hampshire": [
+    3,
+    36
+   ],
+   "New Jersey": [
+    0,
+    142
+   ],
+   "New Mexico": [
+    0,
+    1
+   ],
+   "New York": [
+    10,
+    317
+   ],
+   "North Carolina": [
+    0,
+    6
+   ],
+   "North Dakota": [
+    50,
+    46
+   ],
+   "Ohio": [
+    0,
+    162
+   ],
+   "Oklahoma": [
+    0,
+    2
+   ],
+   "Oregon": [
+    1,
+    0
+   ],
+   "Pennsylvania": [
+    3,
+    174
+   ],
+   "Rhode Island": [
+    5,
+    26
+   ],
+   "South Carolina": [
+    0,
+    6
+   ],
+   "South Dakota": [
+    89,
+    80
+   ],
+   "Tennessee": [
+    0,
+    8
+   ],
+   "Texas": [
+    0,
+    8
+   ],
+   "Utah": [
+    1,
+    0
+   ],
+   "Vermont": [
+    0,
+    16
+   ],
+   "Virginia": [
+    0,
+    47
+   ],
+   "Washington": [
+    0,
+    8
+   ],
+   "West Virginia": [
+    0,
+    2
+   ],
+   "Wisconsin": [
+    73,
+    522
+   ],
+   "Wyoming": [
+    8,
+    3
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "amelanchier-canadensis": {
+  "key": 3023833,
+  "matched": "Amelanchier canadensis (L.) Medik.",
+  "states": {
+   "Alabama": [
+    10,
+    1
+   ],
+   "Arkansas": [
+    2,
+    0
+   ],
+   "California": [
+    1,
+    0
+   ],
+   "Colorado": [
+    4,
+    0
+   ],
+   "Connecticut": [
+    248,
+    11
+   ],
+   "Delaware": [
+    15,
+    1
+   ],
+   "District of Columbia": [
+    7,
+    0
+   ],
+   "Georgia": [
+    14,
+    1
+   ],
+   "Illinois": [
+    13,
+    15
+   ],
+   "Indiana": [
+    4,
+    1
+   ],
+   "Iowa": [
+    8,
+    0
+   ],
+   "Kansas": [
+    6,
+    0
+   ],
+   "Kentucky": [
+    8,
+    0
+   ],
+   "Louisiana": [
+    1,
+    0
+   ],
+   "Maine": [
+    56,
+    4
+   ],
+   "Maryland": [
+    154,
+    8
+   ],
+   "Massachusetts": [
+    143,
+    29
+   ],
+   "Michigan": [
+    11,
+    1
+   ],
+   "Minnesota": [
+    3,
+    0
+   ],
+   "Mississippi": [
+    2,
+    0
+   ],
+   "Missouri": [
+    10,
+    0
+   ],
+   "Nebraska": [
+    1,
+    0
+   ],
+   "New Hampshire": [
+    74,
+    3
+   ],
+   "New Jersey": [
+    129,
+    38
+   ],
+   "New York": [
+    100,
+    47
+   ],
+   "North Carolina": [
+    77,
+    15
+   ],
+   "Ohio": [
+    2,
+    1
+   ],
+   "Oklahoma": [
+    3,
+    0
+   ],
+   "Pennsylvania": [
+    26,
+    12
+   ],
+   "Rhode Island": [
+    29,
+    11
+   ],
+   "South Carolina": [
+    8,
+    0
+   ],
+   "Tennessee": [
+    27,
+    7
+   ],
+   "Utah": [
+    1,
+    0
+   ],
+   "Vermont": [
+    5,
+    2
+   ],
+   "Virginia": [
+    65,
+    21
+   ],
+   "Washington": [
+    1,
+    0
+   ],
+   "West Virginia": [
+    6,
+    0
+   ],
+   "Wisconsin": [
+    8,
+    0
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "amorpha-canescens": {
+  "key": 5357388,
+  "matched": "Amorpha canescens Pursh",
+  "states": {
+   "Alabama": [
+    1,
+    0
+   ],
+   "Arkansas": [
+    20,
+    20
+   ],
+   "California": [
+    1,
+    0
+   ],
+   "Colorado": [
+    47,
+    90
+   ],
+   "Connecticut": [
+    2,
+    0
+   ],
+   "District of Columbia": [
+    1,
+    0
+   ],
+   "Florida": [
+    1,
+    0
+   ],
+   "Idaho": [
+    0,
+    1
+   ],
+   "Illinois": [
+    103,
+    2056
+   ],
+   "Indiana": [
+    49,
+    145
+   ],
+   "Iowa": [
+    46,
+    575
+   ],
+   "Kansas": [
+    398,
+    731
+   ],
+   "Maryland": [
+    1,
+    0
+   ],
+   "Massachusetts": [
+    0,
+    5
+   ],
+   "Michigan": [
+    28,
+    148
+   ],
+   "Minnesota": [
+    268,
+    2574
+   ],
+   "Missouri": [
+    170,
+    738
+   ],
+   "Montana": [
+    5,
+    3
+   ],
+   "Nebraska": [
+    187,
+    349
+   ],
+   "New Mexico": [
+    51,
+    42
+   ],
+   "New York": [
+    0,
+    2
+   ],
+   "North Dakota": [
+    35,
+    192
+   ],
+   "Ohio": [
+    0,
+    13
+   ],
+   "Oklahoma": [
+    71,
+    257
+   ],
+   "South Carolina": [
+    1,
+    2
+   ],
+   "South Dakota": [
+    193,
+    681
+   ],
+   "Texas": [
+    38,
+    47
+   ],
+   "Vermont": [
+    0,
+    8
+   ],
+   "Virginia": [
+    0,
+    6
+   ],
+   "Washington": [
+    0,
+    1
+   ],
+   "West Virginia": [
+    1,
+    0
+   ],
+   "Wisconsin": [
+    428,
+    2448
+   ],
+   "Wyoming": [
+    10,
+    5
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "anemopsis-californica": {
+  "key": 3086504,
+  "matched": "Anemopsis californica (Nutt.) Hook. & Arn.",
+  "states": {
+   "Arizona": [
+    108,
+    754
+   ],
+   "California": [
+    875,
+    5630
+   ],
+   "Colorado": [
+    34,
+    22
+   ],
+   "Florida": [
+    2,
+    0
+   ],
+   "Kansas": [
+    6,
+    0
+   ],
+   "Nebraska": [
+    4,
+    0
+   ],
+   "Nevada": [
+    106,
+    757
+   ],
+   "New Mexico": [
+    126,
+    609
+   ],
+   "Oregon": [
+    8,
+    1
+   ],
+   "Texas": [
+    16,
+    13
+   ],
+   "Utah": [
+    55,
+    49
+   ],
+   "Washington": [
+    0,
+    1
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "apios-americana": {
+  "key": 2966796,
+  "matched": "Apios americana Medik.",
+  "states": {
+   "Alabama": [
+    38,
+    264
+   ],
+   "Arkansas": [
+    47,
+    210
+   ],
+   "Colorado": [
+    3,
+    9
+   ],
+   "Connecticut": [
+    102,
+    425
+   ],
+   "Delaware": [
+    12,
+    59
+   ],
+   "District of Columbia": [
+    4,
+    140
+   ],
+   "Florida": [
+    110,
+    566
+   ],
+   "Georgia": [
+    48,
+    780
+   ],
+   "Illinois": [
+    37,
+    486
+   ],
+   "Indiana": [
+    65,
+    197
+   ],
+   "Iowa": [
+    24,
+    88
+   ],
+   "Kansas": [
+    65,
+    41
+   ],
+   "Kentucky": [
+    15,
+    173
+   ],
+   "Louisiana": [
+    14,
+    108
+   ],
+   "Maine": [
+    31,
+    448
+   ],
+   "Maryland": [
+    72,
+    627
+   ],
+   "Massachusetts": [
+    67,
+    1023
+   ],
+   "Michigan": [
+    93,
+    750
+   ],
+   "Minnesota": [
+    90,
+    277
+   ],
+   "Mississippi": [
+    98,
+    153
+   ],
+   "Missouri": [
+    81,
+    142
+   ],
+   "Nebraska": [
+    32,
+    23
+   ],
+   "New Hampshire": [
+    61,
+    368
+   ],
+   "New Jersey": [
+    175,
+    567
+   ],
+   "New York": [
+    83,
+    1119
+   ],
+   "North Carolina": [
+    128,
+    765
+   ],
+   "Ohio": [
+    12,
+    769
+   ],
+   "Oklahoma": [
+    17,
+    53
+   ],
+   "Pennsylvania": [
+    304,
+    506
+   ],
+   "Rhode Island": [
+    17,
+    171
+   ],
+   "South Carolina": [
+    42,
+    271
+   ],
+   "South Dakota": [
+    1,
+    13
+   ],
+   "Tennessee": [
+    36,
+    288
+   ],
+   "Texas": [
+    63,
+    110
+   ],
+   "Vermont": [
+    44,
+    475
+   ],
+   "Virginia": [
+    112,
+    832
+   ],
+   "Washington": [
+    0,
+    1
+   ],
+   "West Virginia": [
+    24,
+    103
+   ],
+   "Wisconsin": [
+    145,
+    375
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "aralia-californica": {
+  "key": 3037060,
+  "matched": "Aralia californica S.Watson",
+  "states": {
+   "California": [
+    431,
+    3835
+   ],
+   "Oregon": [
+    115,
+    294
+   ],
+   "Washington": [
+    1,
+    0
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "aralia-spinosa": {
+  "key": 3036972,
+  "matched": "Aralia spinosa L.",
+  "states": {
+   "Alabama": [
+    40,
+    636
+   ],
+   "Arizona": [
+    1,
+    0
+   ],
+   "Arkansas": [
+    64,
+    492
+   ],
+   "California": [
+    1,
+    0
+   ],
+   "Colorado": [
+    2,
+    0
+   ],
+   "Connecticut": [
+    34,
+    1
+   ],
+   "Delaware": [
+    12,
+    104
+   ],
+   "District of Columbia": [
+    15,
+    17
+   ],
+   "Florida": [
+    61,
+    597
+   ],
+   "Georgia": [
+    50,
+    763
+   ],
+   "Idaho": [
+    1,
+    0
+   ],
+   "Illinois": [
+    16,
+    257
+   ],
+   "Indiana": [
+    39,
+    116
+   ],
+   "Iowa": [
+    1,
+    0
+   ],
+   "Kentucky": [
+    10,
+    325
+   ],
+   "Louisiana": [
+    21,
+    315
+   ],
+   "Maine": [
+    4,
+    0
+   ],
+   "Maryland": [
+    94,
+    887
+   ],
+   "Massachusetts": [
+    6,
+    2
+   ],
+   "Michigan": [
+    6,
+    0
+   ],
+   "Minnesota": [
+    1,
+    0
+   ],
+   "Mississippi": [
+    48,
+    330
+   ],
+   "Missouri": [
+    26,
+    63
+   ],
+   "Nebraska": [
+    1,
+    0
+   ],
+   "Nevada": [
+    1,
+    0
+   ],
+   "New Hampshire": [
+    2,
+    0
+   ],
+   "New Jersey": [
+    11,
+    5
+   ],
+   "New York": [
+    27,
+    16
+   ],
+   "North Carolina": [
+    170,
+    792
+   ],
+   "Ohio": [
+    8,
+    104
+   ],
+   "Oklahoma": [
+    0,
+    3
+   ],
+   "Pennsylvania": [
+    259,
+    315
+   ],
+   "Rhode Island": [
+    2,
+    0
+   ],
+   "South Carolina": [
+    49,
+    302
+   ],
+   "South Dakota": [
+    1,
+    0
+   ],
+   "Tennessee": [
+    34,
+    788
+   ],
+   "Texas": [
+    32,
+    384
+   ],
+   "Virginia": [
+    85,
+    1104
+   ],
+   "West Virginia": [
+    22,
+    126
+   ],
+   "Wisconsin": [
+    2,
+    1
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "arctostaphylos-uva-ursi": {
+  "key": 2882580,
+  "matched": "Arctostaphylos uva-ursi (L.) Spreng.",
+  "states": {
+   "Alaska": [
+    229,
+    429
+   ],
+   "Arizona": [
+    10,
+    1
+   ],
+   "California": [
+    284,
+    550
+   ],
+   "Colorado": [
+    419,
+    3001
+   ],
+   "Connecticut": [
+    78,
+    22
+   ],
+   "Delaware": [
+    0,
+    1
+   ],
+   "District of Columbia": [
+    2,
+    0
+   ],
+   "Idaho": [
+    209,
+    303
+   ],
+   "Illinois": [
+    13,
+    203
+   ],
+   "Indiana": [
+    6,
+    109
+   ],
+   "Iowa": [
+    2,
+    1
+   ],
+   "Maine": [
+    58,
+    500
+   ],
+   "Maryland": [
+    0,
+    5
+   ],
+   "Massachusetts": [
+    86,
+    1502
+   ],
+   "Michigan": [
+    193,
+    1891
+   ],
+   "Minnesota": [
+    249,
+    517
+   ],
+   "Missouri": [
+    1,
+    0
+   ],
+   "Montana": [
+    244,
+    987
+   ],
+   "Nebraska": [
+    4,
+    0
+   ],
+   "Nevada": [
+    12,
+    4
+   ],
+   "New Hampshire": [
+    46,
+    55
+   ],
+   "New Jersey": [
+    140,
+    247
+   ],
+   "New Mexico": [
+    99,
+    240
+   ],
+   "New York": [
+    65,
+    371
+   ],
+   "North Dakota": [
+    13,
+    5
+   ],
+   "Ohio": [
+    1,
+    0
+   ],
+   "Oregon": [
+    172,
+    645
+   ],
+   "Pennsylvania": [
+    1,
+    1
+   ],
+   "Rhode Island": [
+    16,
+    52
+   ],
+   "South Carolina": [
+    1,
+    0
+   ],
+   "South Dakota": [
+    167,
+    233
+   ],
+   "Utah": [
+    52,
+    73
+   ],
+   "Vermont": [
+    34,
+    15
+   ],
+   "Virginia": [
+    3,
+    1
+   ],
+   "Washington": [
+    409,
+    1769
+   ],
+   "West Virginia": [
+    1,
+    0
+   ],
+   "Wisconsin": [
+    219,
+    484
+   ],
+   "Wyoming": [
+    90,
+    326
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "artemisia-douglasiana": {
+  "key": 3121695,
+  "matched": "Artemisia douglasiana Besser",
+  "states": {
+   "California": [
+    1660,
+    11667
+   ],
+   "Idaho": [
+    24,
+    0
+   ],
+   "Illinois": [
+    1,
+    0
+   ],
+   "Montana": [
+    1,
+    0
+   ],
+   "Nevada": [
+    40,
+    72
+   ],
+   "Oregon": [
+    136,
+    117
+   ],
+   "Washington": [
+    61,
+    10
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "artemisia-frigida": {
+  "key": 3121436,
+  "matched": "Artemisia frigida Willd.",
+  "states": {
+   "Alabama": [
+    1,
+    0
+   ],
+   "Alaska": [
+    129,
+    30
+   ],
+   "Arizona": [
+    126,
+    18
+   ],
+   "California": [
+    2,
+    0
+   ],
+   "Colorado": [
+    624,
+    4031
+   ],
+   "Connecticut": [
+    1,
+    0
+   ],
+   "Idaho": [
+    64,
+    27
+   ],
+   "Indiana": [
+    0,
+    2
+   ],
+   "Iowa": [
+    0,
+    1
+   ],
+   "Kansas": [
+    6,
+    0
+   ],
+   "Maine": [
+    1,
+    0
+   ],
+   "Michigan": [
+    0,
+    1
+   ],
+   "Minnesota": [
+    110,
+    102
+   ],
+   "Missouri": [
+    4,
+    0
+   ],
+   "Montana": [
+    198,
+    480
+   ],
+   "Nebraska": [
+    157,
+    197
+   ],
+   "Nevada": [
+    29,
+    17
+   ],
+   "New Mexico": [
+    223,
+    292
+   ],
+   "New York": [
+    3,
+    0
+   ],
+   "North Dakota": [
+    68,
+    184
+   ],
+   "South Carolina": [
+    2,
+    0
+   ],
+   "South Dakota": [
+    187,
+    261
+   ],
+   "Texas": [
+    3,
+    2
+   ],
+   "Utah": [
+    142,
+    82
+   ],
+   "Washington": [
+    4,
+    5
+   ],
+   "West Virginia": [
+    1,
+    0
+   ],
+   "Wisconsin": [
+    19,
+    11
+   ],
+   "Wyoming": [
+    159,
+    363
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "artemisia-tridentata": {
+  "key": 9396703,
+  "matched": "Artemisia tridentata (Nutt.) W.A.Weber",
+  "states": {
+   "Arizona": [
+    68,
+    109
+   ],
+   "California": [
+    1238,
+    3373
+   ],
+   "Colorado": [
+    264,
+    911
+   ],
+   "Idaho": [
+    739,
+    2281
+   ],
+   "Montana": [
+    328,
+    540
+   ],
+   "Nebraska": [
+    21,
+    22
+   ],
+   "Nevada": [
+    338,
+    1526
+   ],
+   "New Mexico": [
+    27,
+    410
+   ],
+   "New York": [
+    1,
+    0
+   ],
+   "North Dakota": [
+    3,
+    36
+   ],
+   "Oregon": [
+    320,
+    1550
+   ],
+   "South Dakota": [
+    5,
+    11
+   ],
+   "Utah": [
+    675,
+    2520
+   ],
+   "Washington": [
+    152,
+    1246
+   ],
+   "Wyoming": [
+    332,
+    1141
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "artemisia-vulgaris": {
+  "key": 3120946,
+  "matched": "Artemisia vulgaris L.",
+  "states": {
+   "Alabama": [
+    4,
+    37
+   ],
+   "Alaska": [
+    1,
+    1
+   ],
+   "Arkansas": [
+    1,
+    2
+   ],
+   "California": [
+    24,
+    11
+   ],
+   "Colorado": [
+    3,
+    2
+   ],
+   "Connecticut": [
+    55,
+    2454
+   ],
+   "Delaware": [
+    2,
+    300
+   ],
+   "District of Columbia": [
+    5,
+    532
+   ],
+   "Florida": [
+    4,
+    8
+   ],
+   "Georgia": [
+    4,
+    60
+   ],
+   "Hawaii": [
+    16,
+    3
+   ],
+   "Idaho": [
+    13,
+    1
+   ],
+   "Illinois": [
+    8,
+    613
+   ],
+   "Indiana": [
+    10,
+    139
+   ],
+   "Iowa": [
+    1,
+    14
+   ],
+   "Kansas": [
+    4,
+    2
+   ],
+   "Kentucky": [
+    1,
+    105
+   ],
+   "Louisiana": [
+    0,
+    1
+   ],
+   "Maine": [
+    16,
+    740
+   ],
+   "Maryland": [
+    37,
+    1522
+   ],
+   "Massachusetts": [
+    28,
+    5612
+   ],
+   "Michigan": [
+    36,
+    456
+   ],
+   "Minnesota": [
+    5,
+    96
+   ],
+   "Mississippi": [
+    0,
+    4
+   ],
+   "Missouri": [
+    7,
+    18
+   ],
+   "Montana": [
+    6,
+    1
+   ],
+   "Nebraska": [
+    0,
+    4
+   ],
+   "Nevada": [
+    0,
+    1
+   ],
+   "New Hampshire": [
+    29,
+    717
+   ],
+   "New Jersey": [
+    72,
+    7553
+   ],
+   "New Mexico": [
+    1,
+    3
+   ],
+   "New York": [
+    80,
+    20011
+   ],
+   "North Carolina": [
+    51,
+    513
+   ],
+   "Ohio": [
+    13,
+    930
+   ],
+   "Oklahoma": [
+    1,
+    1
+   ],
+   "Oregon": [
+    32,
+    15
+   ],
+   "Pennsylvania": [
+    223,
+    6078
+   ],
+   "Rhode Island": [
+    5,
+    915
+   ],
+   "South Carolina": [
+    7,
+    40
+   ],
+   "Tennessee": [
+    5,
+    48
+   ],
+   "Texas": [
+    0,
+    18
+   ],
+   "Utah": [
+    2,
+    2
+   ],
+   "Vermont": [
+    22,
+    796
+   ],
+   "Virginia": [
+    42,
+    1079
+   ],
+   "Washington": [
+    36,
+    28
+   ],
+   "West Virginia": [
+    17,
+    111
+   ],
+   "Wisconsin": [
+    32,
+    175
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "asimina-triloba": {
+  "key": 3158040,
+  "matched": "Asimina triloba (L.) Dunal",
+  "states": {
+   "Alabama": [
+    33,
+    581
+   ],
+   "Arkansas": [
+    96,
+    857
+   ],
+   "California": [
+    7,
+    0
+   ],
+   "Colorado": [
+    2,
+    0
+   ],
+   "Connecticut": [
+    4,
+    4
+   ],
+   "Delaware": [
+    13,
+    123
+   ],
+   "District of Columbia": [
+    22,
+    823
+   ],
+   "Florida": [
+    25,
+    5
+   ],
+   "Georgia": [
+    32,
+    669
+   ],
+   "Illinois": [
+    68,
+    1826
+   ],
+   "Indiana": [
+    121,
+    3091
+   ],
+   "Iowa": [
+    7,
+    87
+   ],
+   "Kansas": [
+    122,
+    521
+   ],
+   "Kentucky": [
+    20,
+    1934
+   ],
+   "Louisiana": [
+    15,
+    218
+   ],
+   "Maryland": [
+    104,
+    4944
+   ],
+   "Massachusetts": [
+    1,
+    76
+   ],
+   "Michigan": [
+    83,
+    1015
+   ],
+   "Mississippi": [
+    82,
+    313
+   ],
+   "Missouri": [
+    131,
+    1965
+   ],
+   "Montana": [
+    6,
+    0
+   ],
+   "Nebraska": [
+    10,
+    55
+   ],
+   "New Hampshire": [
+    2,
+    1
+   ],
+   "New Jersey": [
+    4,
+    157
+   ],
+   "New York": [
+    4,
+    200
+   ],
+   "North Carolina": [
+    157,
+    2514
+   ],
+   "Ohio": [
+    71,
+    5431
+   ],
+   "Oklahoma": [
+    19,
+    94
+   ],
+   "Pennsylvania": [
+    252,
+    1936
+   ],
+   "Rhode Island": [
+    0,
+    1
+   ],
+   "South Carolina": [
+    57,
+    662
+   ],
+   "Tennessee": [
+    62,
+    2299
+   ],
+   "Texas": [
+    17,
+    120
+   ],
+   "Utah": [
+    1,
+    0
+   ],
+   "Virginia": [
+    115,
+    6184
+   ],
+   "West Virginia": [
+    30,
+    1000
+   ],
+   "Wisconsin": [
+    0,
+    9
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "bacopa-monnieri": {
+  "key": 3171169,
+  "matched": "Bacopa monnieri (L.) Pennell",
+  "states": {
+   "Alabama": [
+    14,
+    75
+   ],
+   "Arizona": [
+    17,
+    59
+   ],
+   "Arkansas": [
+    2,
+    1
+   ],
+   "California": [
+    62,
+    398
+   ],
+   "Florida": [
+    194,
+    2266
+   ],
+   "Georgia": [
+    16,
+    25
+   ],
+   "Hawaii": [
+    36,
+    311
+   ],
+   "Louisiana": [
+    31,
+    146
+   ],
+   "Maryland": [
+    0,
+    10
+   ],
+   "Mississippi": [
+    35,
+    99
+   ],
+   "New Hampshire": [
+    1,
+    0
+   ],
+   "New Jersey": [
+    1,
+    0
+   ],
+   "North Carolina": [
+    31,
+    133
+   ],
+   "Oklahoma": [
+    3,
+    7
+   ],
+   "South Carolina": [
+    24,
+    60
+   ],
+   "Texas": [
+    181,
+    2217
+   ],
+   "Virginia": [
+    2,
+    30
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "balsamorhiza-sagittata": {
+  "key": 10818007,
+  "matched": "Balsamorhiza sagittata (Pursh) Nutt.",
+  "states": {
+   "Arizona": [
+    4,
+    5
+   ],
+   "California": [
+    215,
+    803
+   ],
+   "Colorado": [
+    227,
+    621
+   ],
+   "Idaho": [
+    520,
+    1632
+   ],
+   "Montana": [
+    163,
+    1264
+   ],
+   "Nevada": [
+    199,
+    546
+   ],
+   "New Mexico": [
+    1,
+    0
+   ],
+   "Oregon": [
+    228,
+    336
+   ],
+   "South Dakota": [
+    21,
+    10
+   ],
+   "Utah": [
+    260,
+    1608
+   ],
+   "Washington": [
+    309,
+    2015
+   ],
+   "Wyoming": [
+    125,
+    1377
+   ]
+  },
+  "status": "SYNONYM"
+ },
+ "bidens-alba": {
+  "key": 5391861,
+  "matched": "Bidens alba (L.) DC.",
+  "states": {
+   "Alabama": [
+    7,
+    732
+   ],
+   "Arizona": [
+    0,
+    11
+   ],
+   "Arkansas": [
+    1,
+    0
+   ],
+   "California": [
+    1,
+    16
+   ],
+   "Colorado": [
+    0,
+    1
+   ],
+   "Delaware": [
+    0,
+    2
+   ],
+   "District of Columbia": [
+    0,
+    1
+   ],
+   "Florida": [
+    338,
+    29658
+   ],
+   "Georgia": [
+    10,
+    997
+   ],
+   "Hawaii": [
+    8,
+    729
+   ],
+   "Indiana": [
+    0,
+    66
+   ],
+   "Louisiana": [
+    8,
+    1194
+   ],
+   "Maryland": [
+    1,
+    3
+   ],
+   "Michigan": [
+    0,
+    1
+   ],
+   "Minnesota": [
+    1,
+    0
+   ],
+   "Mississippi": [
+    4,
+    296
+   ],
+   "Missouri": [
+    1,
+    0
+   ],
+   "Nebraska": [
+    0,
+    1
+   ],
+   "New Jersey": [
+    0,
+    4
+   ],
+   "New Mexico": [
+    2,
+    17
+   ],
+   "New York": [
+    0,
+    4
+   ],
+   "North Carolina": [
+    2,
+    29
+   ],
+   "Ohio": [
+    0,
+    8
+   ],
+   "Oklahoma": [
+    0,
+    1
+   ],
+   "Pennsylvania": [
+    0,
+    2
+   ],
+   "South Carolina": [
+    6,
+    354
+   ],
+   "South Dakota": [
+    0,
+    1
+   ],
+   "Tennessee": [
+    0,
+    17
+   ],
+   "Texas": [
+    0,
+    1368
+   ],
+   "Virginia": [
+    1,
+    5
+   ],
+   "Wisconsin": [
+    0,
+    1
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "ceanothus-americanus": {
+  "key": 3039318,
+  "matched": "Ceanothus americanus L.",
+  "states": {
+   "Alabama": [
+    65,
+    122
+   ],
+   "Arkansas": [
+    92,
+    211
+   ],
+   "California": [
+    8,
+    0
+   ],
+   "Colorado": [
+    1,
+    0
+   ],
+   "Connecticut": [
+    72,
+    73
+   ],
+   "Delaware": [
+    1,
+    3
+   ],
+   "District of Columbia": [
+    19,
+    1
+   ],
+   "Florida": [
+    69,
+    54
+   ],
+   "Georgia": [
+    77,
+    178
+   ],
+   "Illinois": [
+    76,
+    686
+   ],
+   "Indiana": [
+    69,
+    132
+   ],
+   "Iowa": [
+    37,
+    56
+   ],
+   "Kansas": [
+    139,
+    36
+   ],
+   "Kentucky": [
+    16,
+    53
+   ],
+   "Louisiana": [
+    31,
+    23
+   ],
+   "Maine": [
+    9,
+    5
+   ],
+   "Maryland": [
+    53,
+    49
+   ],
+   "Massachusetts": [
+    82,
+    1599
+   ],
+   "Michigan": [
+    128,
+    153
+   ],
+   "Minnesota": [
+    133,
+    239
+   ],
+   "Mississippi": [
+    88,
+    104
+   ],
+   "Missouri": [
+    128,
+    229
+   ],
+   "Nebraska": [
+    13,
+    12
+   ],
+   "New Hampshire": [
+    41,
+    67
+   ],
+   "New Jersey": [
+    79,
+    21
+   ],
+   "New York": [
+    47,
+    371
+   ],
+   "North Carolina": [
+    195,
+    380
+   ],
+   "Ohio": [
+    14,
+    139
+   ],
+   "Oklahoma": [
+    37,
+    10
+   ],
+   "Oregon": [
+    1,
+    0
+   ],
+   "Pennsylvania": [
+    506,
+    294
+   ],
+   "Rhode Island": [
+    12,
+    8
+   ],
+   "South Carolina": [
+    27,
+    61
+   ],
+   "South Dakota": [
+    1,
+    0
+   ],
+   "Tennessee": [
+    28,
+    245
+   ],
+   "Texas": [
+    73,
+    97
+   ],
+   "Vermont": [
+    55,
+    57
+   ],
+   "Virginia": [
+    89,
+    211
+   ],
+   "Washington": [
+    3,
+    0
+   ],
+   "West Virginia": [
+    28,
+    17
+   ],
+   "Wisconsin": [
+    295,
+    431
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "cercis-canadensis": {
+  "key": 5353583,
+  "matched": "Cercis canadensis L.",
+  "states": {
+   "Alabama": [
+    81,
+    1550
+   ],
+   "Arizona": [
+    8,
+    0
+   ],
+   "Arkansas": [
+    76,
+    1334
+   ],
+   "California": [
+    12,
+    8
+   ],
+   "Colorado": [
+    7,
+    4
+   ],
+   "Connecticut": [
+    5,
+    45
+   ],
+   "Delaware": [
+    7,
+    186
+   ],
+   "District of Columbia": [
+    31,
+    380
+   ],
+   "Florida": [
+    92,
+    613
+   ],
+   "Georgia": [
+    68,
+    2208
+   ],
+   "Idaho": [
+    2,
+    2
+   ],
+   "Illinois": [
+    107,
+    2219
+   ],
+   "Indiana": [
+    167,
+    2037
+   ],
+   "Iowa": [
+    32,
+    228
+   ],
+   "Kansas": [
+    265,
+    768
+   ],
+   "Kentucky": [
+    27,
+    1638
+   ],
+   "Louisiana": [
+    34,
+    247
+   ],
+   "Maine": [
+    0,
+    1
+   ],
+   "Maryland": [
+    140,
+    2545
+   ],
+   "Massachusetts": [
+    12,
+    224
+   ],
+   "Michigan": [
+    75,
+    1766
+   ],
+   "Minnesota": [
+    0,
+    208
+   ],
+   "Mississippi": [
+    75,
+    336
+   ],
+   "Missouri": [
+    195,
+    2134
+   ],
+   "Nebraska": [
+    9,
+    142
+   ],
+   "Nevada": [
+    3,
+    0
+   ],
+   "New Hampshire": [
+    0,
+    9
+   ],
+   "New Jersey": [
+    6,
+    504
+   ],
+   "New Mexico": [
+    3,
+    0
+   ],
+   "New York": [
+    16,
+    6949
+   ],
+   "North Carolina": [
+    169,
+    4096
+   ],
+   "Ohio": [
+    45,
+    3095
+   ],
+   "Oklahoma": [
+    78,
+    1666
+   ],
+   "Oregon": [
+    0,
+    7
+   ],
+   "Pennsylvania": [
+    349,
+    2973
+   ],
+   "Rhode Island": [
+    5,
+    15
+   ],
+   "South Carolina": [
+    72,
+    722
+   ],
+   "South Dakota": [
+    0,
+    2
+   ],
+   "Tennessee": [
+    65,
+    3382
+   ],
+   "Texas": [
+    509,
+    11857
+   ],
+   "Utah": [
+    3,
+    2
+   ],
+   "Vermont": [
+    0,
+    1
+   ],
+   "Virginia": [
+    184,
+    4180
+   ],
+   "West Virginia": [
+    64,
+    572
+   ],
+   "Wisconsin": [
+    23,
+    270
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "chamerion-angustifolium": {
+  "key": 6428353,
+  "matched": "Chamerion angustifolium (L.) Holub",
+  "states": {
+   "Alaska": [
+    286,
+    4928
+   ],
+   "Arizona": [
+    88,
+    155
+   ],
+   "California": [
+    699,
+    4961
+   ],
+   "Colorado": [
+    529,
+    5811
+   ],
+   "Connecticut": [
+    62,
+    2
+   ],
+   "Georgia": [
+    2,
+    0
+   ],
+   "Idaho": [
+    370,
+    1211
+   ],
+   "Illinois": [
+    15,
+    8
+   ],
+   "Indiana": [
+    11,
+    1
+   ],
+   "Iowa": [
+    2,
+    0
+   ],
+   "Kansas": [
+    2,
+    0
+   ],
+   "Maine": [
+    58,
+    909
+   ],
+   "Maryland": [
+    8,
+    3
+   ],
+   "Massachusetts": [
+    37,
+    110
+   ],
+   "Michigan": [
+    128,
+    857
+   ],
+   "Minnesota": [
+    191,
+    1593
+   ],
+   "Montana": [
+    177,
+    1761
+   ],
+   "Nebraska": [
+    19,
+    1
+   ],
+   "Nevada": [
+    82,
+    299
+   ],
+   "New Hampshire": [
+    77,
+    370
+   ],
+   "New Jersey": [
+    12,
+    0
+   ],
+   "New Mexico": [
+    66,
+    639
+   ],
+   "New York": [
+    72,
+    430
+   ],
+   "North Carolina": [
+    2,
+    113
+   ],
+   "North Dakota": [
+    15,
+    14
+   ],
+   "Ohio": [
+    5,
+    2
+   ],
+   "Oregon": [
+    285,
+    3869
+   ],
+   "Pennsylvania": [
+    125,
+    28
+   ],
+   "Rhode Island": [
+    5,
+    1
+   ],
+   "South Dakota": [
+    58,
+    379
+   ],
+   "Tennessee": [
+    1,
+    22
+   ],
+   "Utah": [
+    101,
+    1178
+   ],
+   "Vermont": [
+    49,
+    431
+   ],
+   "Virginia": [
+    5,
+    77
+   ],
+   "Washington": [
+    284,
+    6113
+   ],
+   "West Virginia": [
+    11,
+    286
+   ],
+   "Wisconsin": [
+    296,
+    486
+   ],
+   "Wyoming": [
+    124,
+    1801
+   ]
+  },
+  "status": "SYNONYM"
+ },
+ "chilopsis-linearis": {
+  "key": 5415072,
+  "matched": "Chilopsis linearis (Cav.) Sweet",
+  "states": {
+   "Arizona": [
+    412,
+    1600
+   ],
+   "California": [
+    691,
+    2689
+   ],
+   "Colorado": [
+    6,
+    2
+   ],
+   "District of Columbia": [
+    1,
+    0
+   ],
+   "Kansas": [
+    4,
+    1
+   ],
+   "Louisiana": [
+    1,
+    2
+   ],
+   "Minnesota": [
+    1,
+    0
+   ],
+   "Missouri": [
+    3,
+    0
+   ],
+   "Nevada": [
+    87,
+    806
+   ],
+   "New Mexico": [
+    158,
+    912
+   ],
+   "New York": [
+    1,
+    0
+   ],
+   "North Carolina": [
+    1,
+    0
+   ],
+   "Oklahoma": [
+    1,
+    10
+   ],
+   "South Carolina": [
+    1,
+    0
+   ],
+   "Texas": [
+    215,
+    1877
+   ],
+   "Utah": [
+    59,
+    210
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "claytonia-virginica": {
+  "key": 3084745,
+  "matched": "Claytonia virginica L.",
+  "states": {
+   "Alabama": [
+    43,
+    724
+   ],
+   "Arkansas": [
+    87,
+    1683
+   ],
+   "Connecticut": [
+    82,
+    310
+   ],
+   "Delaware": [
+    11,
+    509
+   ],
+   "District of Columbia": [
+    17,
+    631
+   ],
+   "Florida": [
+    1,
+    0
+   ],
+   "Georgia": [
+    30,
+    213
+   ],
+   "Illinois": [
+    131,
+    6184
+   ],
+   "Indiana": [
+    186,
+    3721
+   ],
+   "Iowa": [
+    38,
+    757
+   ],
+   "Kansas": [
+    162,
+    177
+   ],
+   "Kentucky": [
+    41,
+    2263
+   ],
+   "Louisiana": [
+    16,
+    149
+   ],
+   "Maine": [
+    1,
+    3
+   ],
+   "Maryland": [
+    204,
+    5073
+   ],
+   "Massachusetts": [
+    2,
+    92
+   ],
+   "Michigan": [
+    186,
+    3082
+   ],
+   "Minnesota": [
+    129,
+    724
+   ],
+   "Mississippi": [
+    47,
+    390
+   ],
+   "Missouri": [
+    164,
+    2350
+   ],
+   "Montana": [
+    2,
+    0
+   ],
+   "Nebraska": [
+    0,
+    29
+   ],
+   "New Hampshire": [
+    1,
+    2
+   ],
+   "New Jersey": [
+    101,
+    3454
+   ],
+   "New York": [
+    49,
+    1385
+   ],
+   "North Carolina": [
+    77,
+    2437
+   ],
+   "Ohio": [
+    37,
+    8218
+   ],
+   "Oklahoma": [
+    56,
+    946
+   ],
+   "Pennsylvania": [
+    580,
+    5857
+   ],
+   "Rhode Island": [
+    2,
+    3
+   ],
+   "South Carolina": [
+    21,
+    116
+   ],
+   "Tennessee": [
+    72,
+    2116
+   ],
+   "Texas": [
+    179,
+    1547
+   ],
+   "Vermont": [
+    18,
+    55
+   ],
+   "Virginia": [
+    127,
+    5389
+   ],
+   "West Virginia": [
+    37,
+    634
+   ],
+   "Wisconsin": [
+    462,
+    1820
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "cleomella-serrulata": {
+  "key": 8145885,
+  "matched": "Cleomella serrulata (Pursh) Roalson & J.C.Hall",
+  "states": {
+   "Arizona": [
+    198,
+    326
+   ],
+   "Arkansas": [
+    1,
+    0
+   ],
+   "California": [
+    16,
+    46
+   ],
+   "Colorado": [
+    429,
+    2581
+   ],
+   "Idaho": [
+    85,
+    195
+   ],
+   "Illinois": [
+    2,
+    0
+   ],
+   "Indiana": [
+    1,
+    0
+   ],
+   "Iowa": [
+    0,
+    4
+   ],
+   "Kansas": [
+    78,
+    5
+   ],
+   "Michigan": [
+    6,
+    0
+   ],
+   "Minnesota": [
+    8,
+    9
+   ],
+   "Missouri": [
+    3,
+    0
+   ],
+   "Montana": [
+    134,
+    199
+   ],
+   "Nebraska": [
+    158,
+    154
+   ],
+   "Nevada": [
+    126,
+    227
+   ],
+   "New Hampshire": [
+    1,
+    0
+   ],
+   "New Mexico": [
+    201,
+    607
+   ],
+   "North Dakota": [
+    34,
+    57
+   ],
+   "Oklahoma": [
+    4,
+    10
+   ],
+   "Oregon": [
+    32,
+    25
+   ],
+   "South Dakota": [
+    46,
+    55
+   ],
+   "Texas": [
+    19,
+    6
+   ],
+   "Utah": [
+    247,
+    795
+   ],
+   "Washington": [
+    32,
+    17
+   ],
+   "Wyoming": [
+    97,
+    266
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "comptonia-peregrina": {
+  "key": 5414197,
+  "matched": "Comptonia peregrina (L.) J.M.Coult.",
+  "states": {
+   "California": [
+    1,
+    0
+   ],
+   "Connecticut": [
+    162,
+    623
+   ],
+   "Delaware": [
+    1,
+    9
+   ],
+   "District of Columbia": [
+    4,
+    7
+   ],
+   "Georgia": [
+    4,
+    0
+   ],
+   "Illinois": [
+    14,
+    32
+   ],
+   "Indiana": [
+    11,
+    63
+   ],
+   "Kentucky": [
+    0,
+    4
+   ],
+   "Maine": [
+    69,
+    2417
+   ],
+   "Maryland": [
+    29,
+    87
+   ],
+   "Massachusetts": [
+    60,
+    4205
+   ],
+   "Michigan": [
+    136,
+    1275
+   ],
+   "Minnesota": [
+    111,
+    336
+   ],
+   "New Hampshire": [
+    98,
+    1470
+   ],
+   "New Jersey": [
+    137,
+    735
+   ],
+   "New York": [
+    90,
+    1806
+   ],
+   "North Carolina": [
+    80,
+    81
+   ],
+   "Ohio": [
+    0,
+    103
+   ],
+   "Pennsylvania": [
+    367,
+    1218
+   ],
+   "Rhode Island": [
+    36,
+    353
+   ],
+   "Tennessee": [
+    2,
+    5
+   ],
+   "Vermont": [
+    38,
+    351
+   ],
+   "Virginia": [
+    66,
+    237
+   ],
+   "West Virginia": [
+    14,
+    12
+   ],
+   "Wisconsin": [
+    351,
+    1290
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "condea-emoryi": {
+  "key": 7542255,
+  "matched": "Condea emoryi (Torr.) Harley & J.F.B.Pastore",
+  "states": {
+   "Arizona": [
+    465,
+    1353
+   ],
+   "California": [
+    1038,
+    4922
+   ],
+   "Nevada": [
+    28,
+    42
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "cornus-florida": {
+  "key": 3082240,
+  "matched": "Cornus florida L.",
+  "states": {
+   "Alabama": [
+    95,
+    1136
+   ],
+   "Arkansas": [
+    191,
+    1146
+   ],
+   "California": [
+    11,
+    0
+   ],
+   "Connecticut": [
+    108,
+    376
+   ],
+   "Delaware": [
+    25,
+    172
+   ],
+   "District of Columbia": [
+    37,
+    186
+   ],
+   "Florida": [
+    115,
+    354
+   ],
+   "Georgia": [
+    104,
+    1592
+   ],
+   "Idaho": [
+    2,
+    0
+   ],
+   "Illinois": [
+    42,
+    483
+   ],
+   "Indiana": [
+    166,
+    877
+   ],
+   "Iowa": [
+    1,
+    5
+   ],
+   "Kansas": [
+    63,
+    12
+   ],
+   "Kentucky": [
+    29,
+    957
+   ],
+   "Louisiana": [
+    66,
+    173
+   ],
+   "Maine": [
+    4,
+    3
+   ],
+   "Maryland": [
+    249,
+    2736
+   ],
+   "Massachusetts": [
+    72,
+    612
+   ],
+   "Michigan": [
+    117,
+    892
+   ],
+   "Minnesota": [
+    2,
+    0
+   ],
+   "Mississippi": [
+    135,
+    318
+   ],
+   "Missouri": [
+    230,
+    1243
+   ],
+   "Nebraska": [
+    4,
+    0
+   ],
+   "Nevada": [
+    1,
+    0
+   ],
+   "New Hampshire": [
+    73,
+    29
+   ],
+   "New Jersey": [
+    232,
+    1493
+   ],
+   "New York": [
+    111,
+    5485
+   ],
+   "North Carolina": [
+    275,
+    4202
+   ],
+   "Ohio": [
+    46,
+    2453
+   ],
+   "Oklahoma": [
+    95,
+    387
+   ],
+   "Oregon": [
+    1,
+    0
+   ],
+   "Pennsylvania": [
+    867,
+    2536
+   ],
+   "Rhode Island": [
+    25,
+    57
+   ],
+   "South Carolina": [
+    88,
+    875
+   ],
+   "Tennessee": [
+    142,
+    1943
+   ],
+   "Texas": [
+    222,
+    992
+   ],
+   "Vermont": [
+    14,
+    4
+   ],
+   "Virginia": [
+    209,
+    3923
+   ],
+   "Washington": [
+    5,
+    0
+   ],
+   "West Virginia": [
+    41,
+    534
+   ],
+   "Wisconsin": [
+    0,
+    2
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "dalea-purpurea": {
+  "key": 5353342,
+  "matched": "Dalea purpurea Vent.",
+  "states": {
+   "Alabama": [
+    34,
+    41
+   ],
+   "Arizona": [
+    7,
+    4
+   ],
+   "Arkansas": [
+    62,
+    166
+   ],
+   "California": [
+    1,
+    0
+   ],
+   "Colorado": [
+    230,
+    770
+   ],
+   "District of Columbia": [
+    1,
+    0
+   ],
+   "Georgia": [
+    1,
+    0
+   ],
+   "Idaho": [
+    1,
+    1
+   ],
+   "Illinois": [
+    80,
+    1769
+   ],
+   "Indiana": [
+    25,
+    116
+   ],
+   "Iowa": [
+    51,
+    362
+   ],
+   "Kansas": [
+    429,
+    416
+   ],
+   "Kentucky": [
+    1,
+    31
+   ],
+   "Louisiana": [
+    15,
+    4
+   ],
+   "Massachusetts": [
+    0,
+    1
+   ],
+   "Michigan": [
+    4,
+    109
+   ],
+   "Minnesota": [
+    286,
+    1994
+   ],
+   "Mississippi": [
+    52,
+    85
+   ],
+   "Missouri": [
+    158,
+    374
+   ],
+   "Montana": [
+    132,
+    167
+   ],
+   "Nebraska": [
+    264,
+    239
+   ],
+   "Nevada": [
+    1,
+    0
+   ],
+   "New Mexico": [
+    183,
+    132
+   ],
+   "New York": [
+    1,
+    1
+   ],
+   "North Dakota": [
+    62,
+    237
+   ],
+   "Ohio": [
+    0,
+    98
+   ],
+   "Oklahoma": [
+    77,
+    292
+   ],
+   "Rhode Island": [
+    1,
+    0
+   ],
+   "South Dakota": [
+    176,
+    247
+   ],
+   "Tennessee": [
+    3,
+    3
+   ],
+   "Texas": [
+    86,
+    101
+   ],
+   "Utah": [
+    0,
+    1
+   ],
+   "Washington": [
+    0,
+    1
+   ],
+   "West Virginia": [
+    1,
+    0
+   ],
+   "Wisconsin": [
+    282,
+    1275
+   ],
+   "Wyoming": [
+    43,
+    32
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "daucus-carota": {
+  "key": 3034742,
+  "matched": "Daucus carota L.",
+  "states": {
+   "Alabama": [
+    26,
+    443
+   ],
+   "Alaska": [
+    2,
+    0
+   ],
+   "Arizona": [
+    16,
+    22
+   ],
+   "Arkansas": [
+    51,
+    536
+   ],
+   "California": [
+    254,
+    2151
+   ],
+   "Colorado": [
+    31,
+    349
+   ],
+   "Connecticut": [
+    126,
+    1100
+   ],
+   "Delaware": [
+    12,
+    232
+   ],
+   "District of Columbia": [
+    15,
+    91
+   ],
+   "Florida": [
+    15,
+    4
+   ],
+   "Georgia": [
+    24,
+    423
+   ],
+   "Hawaii": [
+    2,
+    0
+   ],
+   "Idaho": [
+    34,
+    56
+   ],
+   "Illinois": [
+    69,
+    3739
+   ],
+   "Indiana": [
+    123,
+    1546
+   ],
+   "Iowa": [
+    29,
+    1013
+   ],
+   "Kansas": [
+    118,
+    320
+   ],
+   "Kentucky": [
+    14,
+    960
+   ],
+   "Louisiana": [
+    4,
+    25
+   ],
+   "Maine": [
+    23,
+    1406
+   ],
+   "Maryland": [
+    140,
+    1786
+   ],
+   "Massachusetts": [
+    68,
+    4251
+   ],
+   "Michigan": [
+    166,
+    4014
+   ],
+   "Minnesota": [
+    28,
+    954
+   ],
+   "Mississippi": [
+    39,
+    118
+   ],
+   "Missouri": [
+    135,
+    1109
+   ],
+   "Montana": [
+    9,
+    8
+   ],
+   "Nebraska": [
+    16,
+    60
+   ],
+   "Nevada": [
+    9,
+    5
+   ],
+   "New Hampshire": [
+    45,
+    840
+   ],
+   "New Jersey": [
+    100,
+    2639
+   ],
+   "New Mexico": [
+    19,
+    37
+   ],
+   "New York": [
+    106,
+    7078
+   ],
+   "North Carolina": [
+    153,
+    1547
+   ],
+   "North Dakota": [
+    1,
+    1
+   ],
+   "Ohio": [
+    35,
+    5055
+   ],
+   "Oklahoma": [
+    15,
+    149
+   ],
+   "Oregon": [
+    114,
+    3528
+   ],
+   "Pennsylvania": [
+    714,
+    4306
+   ],
+   "Rhode Island": [
+    12,
+    451
+   ],
+   "South Carolina": [
+    19,
+    186
+   ],
+   "South Dakota": [
+    114,
+    50
+   ],
+   "Tennessee": [
+    34,
+    1353
+   ],
+   "Texas": [
+    62,
+    2946
+   ],
+   "Utah": [
+    19,
+    64
+   ],
+   "Vermont": [
+    47,
+    2089
+   ],
+   "Virginia": [
+    121,
+    2051
+   ],
+   "Washington": [
+    97,
+    1894
+   ],
+   "West Virginia": [
+    32,
+    644
+   ],
+   "Wisconsin": [
+    280,
+    3900
+   ],
+   "Wyoming": [
+    6,
+    6
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "dioscorea-villosa": {
+  "key": 2754553,
+  "matched": "Dioscorea villosa L.",
+  "states": {
+   "Alabama": [
+    64,
+    526
+   ],
+   "Arkansas": [
+    75,
+    376
+   ],
+   "Connecticut": [
+    67,
+    129
+   ],
+   "Delaware": [
+    10,
+    29
+   ],
+   "District of Columbia": [
+    36,
+    142
+   ],
+   "Florida": [
+    37,
+    39
+   ],
+   "Georgia": [
+    42,
+    666
+   ],
+   "Illinois": [
+    69,
+    751
+   ],
+   "Indiana": [
+    158,
+    257
+   ],
+   "Iowa": [
+    56,
+    49
+   ],
+   "Kansas": [
+    29,
+    9
+   ],
+   "Kentucky": [
+    12,
+    666
+   ],
+   "Louisiana": [
+    11,
+    63
+   ],
+   "Maryland": [
+    95,
+    1428
+   ],
+   "Massachusetts": [
+    0,
+    11
+   ],
+   "Michigan": [
+    84,
+    650
+   ],
+   "Minnesota": [
+    69,
+    218
+   ],
+   "Mississippi": [
+    144,
+    167
+   ],
+   "Missouri": [
+    112,
+    208
+   ],
+   "Nebraska": [
+    1,
+    1
+   ],
+   "New Jersey": [
+    88,
+    428
+   ],
+   "New York": [
+    27,
+    266
+   ],
+   "North Carolina": [
+    164,
+    1187
+   ],
+   "Ohio": [
+    20,
+    471
+   ],
+   "Oklahoma": [
+    15,
+    35
+   ],
+   "Pennsylvania": [
+    418,
+    1229
+   ],
+   "Rhode Island": [
+    4,
+    28
+   ],
+   "South Carolina": [
+    24,
+    151
+   ],
+   "Tennessee": [
+    47,
+    985
+   ],
+   "Texas": [
+    36,
+    77
+   ],
+   "Virginia": [
+    199,
+    2395
+   ],
+   "Washington": [
+    2,
+    0
+   ],
+   "West Virginia": [
+    15,
+    378
+   ],
+   "Wisconsin": [
+    261,
+    428
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "diospyros-virginiana": {
+  "key": 3032986,
+  "matched": "Diospyros virginiana L.",
+  "states": {
+   "Alabama": [
+    97,
+    1456
+   ],
+   "Arizona": [
+    10,
+    0
+   ],
+   "Arkansas": [
+    177,
+    1223
+   ],
+   "California": [
+    61,
+    8
+   ],
+   "Connecticut": [
+    4,
+    2
+   ],
+   "Delaware": [
+    37,
+    301
+   ],
+   "District of Columbia": [
+    25,
+    89
+   ],
+   "Florida": [
+    238,
+    2768
+   ],
+   "Georgia": [
+    105,
+    2041
+   ],
+   "Illinois": [
+    63,
+    591
+   ],
+   "Indiana": [
+    52,
+    476
+   ],
+   "Iowa": [
+    7,
+    8
+   ],
+   "Kansas": [
+    121,
+    152
+   ],
+   "Kentucky": [
+    21,
+    629
+   ],
+   "Louisiana": [
+    96,
+    706
+   ],
+   "Maryland": [
+    110,
+    2066
+   ],
+   "Massachusetts": [
+    8,
+    5
+   ],
+   "Michigan": [
+    1,
+    2
+   ],
+   "Mississippi": [
+    195,
+    694
+   ],
+   "Missouri": [
+    247,
+    1362
+   ],
+   "Nebraska": [
+    5,
+    2
+   ],
+   "New Jersey": [
+    113,
+    724
+   ],
+   "New Mexico": [
+    0,
+    1
+   ],
+   "New York": [
+    17,
+    129
+   ],
+   "North Carolina": [
+    159,
+    3231
+   ],
+   "Ohio": [
+    15,
+    570
+   ],
+   "Oklahoma": [
+    49,
+    882
+   ],
+   "Oregon": [
+    1,
+    0
+   ],
+   "Pennsylvania": [
+    199,
+    362
+   ],
+   "Rhode Island": [
+    1,
+    1
+   ],
+   "South Carolina": [
+    66,
+    911
+   ],
+   "Tennessee": [
+    54,
+    1381
+   ],
+   "Texas": [
+    180,
+    4855
+   ],
+   "Utah": [
+    4,
+    0
+   ],
+   "Virginia": [
+    150,
+    2987
+   ],
+   "Washington": [
+    2,
+    1
+   ],
+   "West Virginia": [
+    16,
+    118
+   ],
+   "Wisconsin": [
+    1,
+    1
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "echinacea-angustifolia": {
+  "key": 3150933,
+  "matched": "Echinacea angustifolia DC.",
+  "states": {
+   "Arizona": [
+    3,
+    0
+   ],
+   "Arkansas": [
+    6,
+    0
+   ],
+   "Colorado": [
+    27,
+    9
+   ],
+   "Connecticut": [
+    1,
+    0
+   ],
+   "Illinois": [
+    9,
+    0
+   ],
+   "Iowa": [
+    41,
+    39
+   ],
+   "Kansas": [
+    383,
+    216
+   ],
+   "Kentucky": [
+    1,
+    0
+   ],
+   "Minnesota": [
+    7,
+    267
+   ],
+   "Missouri": [
+    19,
+    5
+   ],
+   "Montana": [
+    61,
+    113
+   ],
+   "Nebraska": [
+    190,
+    87
+   ],
+   "New Mexico": [
+    4,
+    0
+   ],
+   "North Carolina": [
+    6,
+    0
+   ],
+   "North Dakota": [
+    65,
+    308
+   ],
+   "Ohio": [
+    2,
+    1
+   ],
+   "Oklahoma": [
+    110,
+    92
+   ],
+   "South Dakota": [
+    251,
+    390
+   ],
+   "Texas": [
+    209,
+    836
+   ],
+   "Washington": [
+    2,
+    0
+   ],
+   "Wyoming": [
+    21,
+    36
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "encelia-farinosa": {
+  "key": 3118746,
+  "matched": "Encelia farinosa A.Gray ex Torr.",
+  "states": {
+   "Arizona": [
+    649,
+    10387
+   ],
+   "California": [
+    1444,
+    18798
+   ],
+   "Colorado": [
+    2,
+    0
+   ],
+   "Hawaii": [
+    4,
+    0
+   ],
+   "Nevada": [
+    81,
+    1222
+   ],
+   "Texas": [
+    0,
+    2
+   ],
+   "Utah": [
+    0,
+    3
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "ephedra-trifurca": {
+  "key": 2653248,
+  "matched": "Ephedra trifurca Torr. ex S.Watson",
+  "states": {
+   "Arizona": [
+    238,
+    888
+   ],
+   "California": [
+    230,
+    166
+   ],
+   "Colorado": [
+    0,
+    1
+   ],
+   "Nevada": [
+    1,
+    0
+   ],
+   "New Mexico": [
+    221,
+    609
+   ],
+   "Oregon": [
+    0,
+    3
+   ],
+   "Texas": [
+    169,
+    170
+   ],
+   "Utah": [
+    2,
+    0
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "erigeron-annuus": {
+  "key": 3117449,
+  "matched": "Erigeron annuus (L.) Pers.",
+  "states": {
+   "Alabama": [
+    23,
+    34
+   ],
+   "Arkansas": [
+    75,
+    33
+   ],
+   "California": [
+    34,
+    7
+   ],
+   "Colorado": [
+    3,
+    0
+   ],
+   "Connecticut": [
+    106,
+    177
+   ],
+   "Delaware": [
+    5,
+    8
+   ],
+   "District of Columbia": [
+    25,
+    35
+   ],
+   "Florida": [
+    14,
+    3
+   ],
+   "Georgia": [
+    32,
+    76
+   ],
+   "Idaho": [
+    50,
+    1
+   ],
+   "Illinois": [
+    85,
+    519
+   ],
+   "Indiana": [
+    152,
+    154
+   ],
+   "Iowa": [
+    36,
+    48
+   ],
+   "Kansas": [
+    297,
+    36
+   ],
+   "Kentucky": [
+    11,
+    60
+   ],
+   "Louisiana": [
+    6,
+    3
+   ],
+   "Maine": [
+    14,
+    110
+   ],
+   "Maryland": [
+    90,
+    308
+   ],
+   "Massachusetts": [
+    28,
+    374
+   ],
+   "Michigan": [
+    160,
+    293
+   ],
+   "Minnesota": [
+    133,
+    175
+   ],
+   "Mississippi": [
+    126,
+    15
+   ],
+   "Missouri": [
+    150,
+    82
+   ],
+   "Montana": [
+    8,
+    1
+   ],
+   "Nebraska": [
+    29,
+    19
+   ],
+   "New Hampshire": [
+    61,
+    91
+   ],
+   "New Jersey": [
+    93,
+    289
+   ],
+   "New York": [
+    106,
+    1175
+   ],
+   "North Carolina": [
+    88,
+    427
+   ],
+   "North Dakota": [
+    2,
+    0
+   ],
+   "Ohio": [
+    21,
+    235
+   ],
+   "Oklahoma": [
+    26,
+    25
+   ],
+   "Oregon": [
+    48,
+    129
+   ],
+   "Pennsylvania": [
+    569,
+    362
+   ],
+   "Rhode Island": [
+    10,
+    54
+   ],
+   "South Carolina": [
+    24,
+    21
+   ],
+   "South Dakota": [
+    19,
+    6
+   ],
+   "Tennessee": [
+    48,
+    152
+   ],
+   "Texas": [
+    36,
+    33
+   ],
+   "Utah": [
+    5,
+    2
+   ],
+   "Vermont": [
+    54,
+    202
+   ],
+   "Virginia": [
+    146,
+    247
+   ],
+   "Washington": [
+    45,
+    70
+   ],
+   "West Virginia": [
+    38,
+    36
+   ],
+   "Wisconsin": [
+    505,
+    528
+   ],
+   "Wyoming": [
+    2,
+    0
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "eriodictyon-californicum": {
+  "key": 7629056,
+  "matched": "Eriodictyon californicum (Hook. & Arn.) Greene",
+  "states": {
+   "Arizona": [
+    1,
+    0
+   ],
+   "California": [
+    702,
+    9129
+   ],
+   "Kansas": [
+    1,
+    0
+   ],
+   "Oregon": [
+    11,
+    238
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "eriogonum-fasciculatum": {
+  "key": 2889433,
+  "matched": "Eriogonum fasciculatum Benth.",
+  "states": {
+   "Arizona": [
+    603,
+    1128
+   ],
+   "California": [
+    4109,
+    40915
+   ],
+   "Colorado": [
+    0,
+    2
+   ],
+   "Idaho": [
+    1,
+    0
+   ],
+   "Nevada": [
+    177,
+    772
+   ],
+   "New Mexico": [
+    4,
+    0
+   ],
+   "Oregon": [
+    1,
+    0
+   ],
+   "Utah": [
+    89,
+    178
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "eschscholzia-californica": {
+  "key": 2888380,
+  "matched": "Eschscholzia californica Cham.",
+  "states": {
+   "Alabama": [
+    1,
+    13
+   ],
+   "Alaska": [
+    1,
+    18
+   ],
+   "Arizona": [
+    635,
+    4587
+   ],
+   "Arkansas": [
+    0,
+    6
+   ],
+   "California": [
+    2968,
+    45963
+   ],
+   "Colorado": [
+    12,
+    372
+   ],
+   "Connecticut": [
+    7,
+    15
+   ],
+   "Delaware": [
+    0,
+    9
+   ],
+   "District of Columbia": [
+    5,
+    3
+   ],
+   "Florida": [
+    0,
+    16
+   ],
+   "Georgia": [
+    1,
+    31
+   ],
+   "Hawaii": [
+    2,
+    5
+   ],
+   "Idaho": [
+    16,
+    87
+   ],
+   "Illinois": [
+    0,
+    56
+   ],
+   "Indiana": [
+    0,
+    15
+   ],
+   "Iowa": [
+    0,
+    6
+   ],
+   "Kansas": [
+    1,
+    2
+   ],
+   "Kentucky": [
+    0,
+    12
+   ],
+   "Louisiana": [
+    1,
+    0
+   ],
+   "Maine": [
+    0,
+    13
+   ],
+   "Maryland": [
+    1,
+    30
+   ],
+   "Massachusetts": [
+    0,
+    64
+   ],
+   "Michigan": [
+    6,
+    18
+   ],
+   "Minnesota": [
+    1,
+    7
+   ],
+   "Missouri": [
+    0,
+    15
+   ],
+   "Montana": [
+    0,
+    17
+   ],
+   "Nebraska": [
+    16,
+    7
+   ],
+   "Nevada": [
+    65,
+    103
+   ],
+   "New Hampshire": [
+    2,
+    8
+   ],
+   "New Jersey": [
+    4,
+    28
+   ],
+   "New Mexico": [
+    107,
+    464
+   ],
+   "New York": [
+    5,
+    93
+   ],
+   "North Carolina": [
+    0,
+    66
+   ],
+   "Ohio": [
+    0,
+    23
+   ],
+   "Oklahoma": [
+    0,
+    5
+   ],
+   "Oregon": [
+    146,
+    2859
+   ],
+   "Pennsylvania": [
+    20,
+    61
+   ],
+   "Rhode Island": [
+    0,
+    10
+   ],
+   "South Carolina": [
+    3,
+    24
+   ],
+   "South Dakota": [
+    0,
+    1
+   ],
+   "Tennessee": [
+    1,
+    24
+   ],
+   "Texas": [
+    44,
+    233
+   ],
+   "Utah": [
+    25,
+    137
+   ],
+   "Vermont": [
+    0,
+    11
+   ],
+   "Virginia": [
+    0,
+    58
+   ],
+   "Washington": [
+    121,
+    2153
+   ],
+   "West Virginia": [
+    0,
+    3
+   ],
+   "Wisconsin": [
+    0,
+    33
+   ],
+   "Wyoming": [
+    0,
+    6
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "eupatorium-perfoliatum": {
+  "key": 5402874,
+  "matched": "Eupatorium perfoliatum L.",
+  "states": {
+   "Alabama": [
+    26,
+    203
+   ],
+   "Arkansas": [
+    96,
+    272
+   ],
+   "Colorado": [
+    1,
+    2
+   ],
+   "Connecticut": [
+    135,
+    599
+   ],
+   "Delaware": [
+    9,
+    41
+   ],
+   "District of Columbia": [
+    14,
+    9
+   ],
+   "Florida": [
+    97,
+    78
+   ],
+   "Georgia": [
+    32,
+    92
+   ],
+   "Illinois": [
+    50,
+    1040
+   ],
+   "Indiana": [
+    153,
+    956
+   ],
+   "Iowa": [
+    25,
+    108
+   ],
+   "Kansas": [
+    91,
+    14
+   ],
+   "Kentucky": [
+    13,
+    249
+   ],
+   "Louisiana": [
+    26,
+    171
+   ],
+   "Maine": [
+    29,
+    478
+   ],
+   "Maryland": [
+    96,
+    556
+   ],
+   "Massachusetts": [
+    44,
+    1810
+   ],
+   "Michigan": [
+    159,
+    2375
+   ],
+   "Minnesota": [
+    230,
+    1184
+   ],
+   "Mississippi": [
+    172,
+    139
+   ],
+   "Missouri": [
+    86,
+    160
+   ],
+   "Nebraska": [
+    44,
+    30
+   ],
+   "New Hampshire": [
+    62,
+    785
+   ],
+   "New Jersey": [
+    142,
+    400
+   ],
+   "New York": [
+    116,
+    2114
+   ],
+   "North Carolina": [
+    124,
+    427
+   ],
+   "North Dakota": [
+    1,
+    0
+   ],
+   "Ohio": [
+    34,
+    1955
+   ],
+   "Oklahoma": [
+    15,
+    47
+   ],
+   "Pennsylvania": [
+    742,
+    1636
+   ],
+   "Rhode Island": [
+    8,
+    193
+   ],
+   "South Carolina": [
+    22,
+    53
+   ],
+   "South Dakota": [
+    1,
+    33
+   ],
+   "Tennessee": [
+    28,
+    282
+   ],
+   "Texas": [
+    32,
+    120
+   ],
+   "Vermont": [
+    49,
+    1234
+   ],
+   "Virginia": [
+    79,
+    632
+   ],
+   "Washington": [
+    2,
+    0
+   ],
+   "West Virginia": [
+    40,
+    156
+   ],
+   "Wisconsin": [
+    516,
+    1550
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "eutrochium-fistulosum": {
+  "key": 3138201,
+  "matched": "Eutrochium fistulosum (Barratt) E.E.Lamont",
+  "states": {
+   "Alabama": [
+    22,
+    104
+   ],
+   "Arkansas": [
+    12,
+    64
+   ],
+   "Colorado": [
+    1,
+    0
+   ],
+   "Connecticut": [
+    46,
+    26
+   ],
+   "Delaware": [
+    3,
+    21
+   ],
+   "District of Columbia": [
+    24,
+    9
+   ],
+   "Florida": [
+    40,
+    15
+   ],
+   "Georgia": [
+    13,
+    231
+   ],
+   "Illinois": [
+    7,
+    77
+   ],
+   "Indiana": [
+    55,
+    67
+   ],
+   "Kentucky": [
+    8,
+    133
+   ],
+   "Louisiana": [
+    5,
+    28
+   ],
+   "Maine": [
+    1,
+    10
+   ],
+   "Maryland": [
+    102,
+    341
+   ],
+   "Massachusetts": [
+    17,
+    104
+   ],
+   "Michigan": [
+    0,
+    20
+   ],
+   "Minnesota": [
+    1,
+    0
+   ],
+   "Mississippi": [
+    135,
+    71
+   ],
+   "Missouri": [
+    8,
+    6
+   ],
+   "New Hampshire": [
+    14,
+    7
+   ],
+   "New Jersey": [
+    63,
+    91
+   ],
+   "New York": [
+    44,
+    151
+   ],
+   "North Carolina": [
+    116,
+    425
+   ],
+   "Ohio": [
+    18,
+    315
+   ],
+   "Pennsylvania": [
+    783,
+    778
+   ],
+   "Rhode Island": [
+    1,
+    3
+   ],
+   "South Carolina": [
+    1,
+    48
+   ],
+   "Tennessee": [
+    28,
+    251
+   ],
+   "Texas": [
+    3,
+    113
+   ],
+   "Vermont": [
+    3,
+    5
+   ],
+   "Virginia": [
+    89,
+    446
+   ],
+   "West Virginia": [
+    55,
+    164
+   ],
+   "Wisconsin": [
+    1,
+    3
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "fagus-grandifolia": {
+  "key": 2882274,
+  "matched": "Fagus grandifolia Ehrh.",
+  "states": {
+   "Alabama": [
+    56,
+    1221
+   ],
+   "Arkansas": [
+    64,
+    344
+   ],
+   "Connecticut": [
+    117,
+    1405
+   ],
+   "Delaware": [
+    19,
+    392
+   ],
+   "District of Columbia": [
+    31,
+    1197
+   ],
+   "Florida": [
+    74,
+    224
+   ],
+   "Georgia": [
+    82,
+    2347
+   ],
+   "Idaho": [
+    3,
+    0
+   ],
+   "Illinois": [
+    29,
+    418
+   ],
+   "Indiana": [
+    131,
+    1479
+   ],
+   "Iowa": [
+    1,
+    1
+   ],
+   "Kentucky": [
+    21,
+    1239
+   ],
+   "Louisiana": [
+    52,
+    344
+   ],
+   "Maine": [
+    45,
+    1910
+   ],
+   "Maryland": [
+    129,
+    4064
+   ],
+   "Massachusetts": [
+    44,
+    5683
+   ],
+   "Michigan": [
+    183,
+    4325
+   ],
+   "Mississippi": [
+    188,
+    326
+   ],
+   "Missouri": [
+    32,
+    77
+   ],
+   "Nebraska": [
+    1,
+    0
+   ],
+   "New Hampshire": [
+    141,
+    7215
+   ],
+   "New Jersey": [
+    102,
+    4254
+   ],
+   "New York": [
+    157,
+    6735
+   ],
+   "North Carolina": [
+    176,
+    5105
+   ],
+   "Ohio": [
+    29,
+    4535
+   ],
+   "Oklahoma": [
+    10,
+    9
+   ],
+   "Pennsylvania": [
+    602,
+    7052
+   ],
+   "Rhode Island": [
+    24,
+    383
+   ],
+   "South Carolina": [
+    38,
+    1021
+   ],
+   "Tennessee": [
+    74,
+    1905
+   ],
+   "Texas": [
+    51,
+    298
+   ],
+   "Utah": [
+    2,
+    0
+   ],
+   "Vermont": [
+    69,
+    4328
+   ],
+   "Virginia": [
+    133,
+    4706
+   ],
+   "Washington": [
+    1,
+    0
+   ],
+   "West Virginia": [
+    55,
+    878
+   ],
+   "Wisconsin": [
+    253,
+    820
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "frangula-purshiana": {
+  "key": 8286637,
+  "matched": "Frangula purshiana (DC.) J.G.Cooper",
+  "states": {
+   "California": [
+    498,
+    576
+   ],
+   "District of Columbia": [
+    1,
+    0
+   ],
+   "Idaho": [
+    188,
+    56
+   ],
+   "Iowa": [
+    1,
+    0
+   ],
+   "Michigan": [
+    2,
+    0
+   ],
+   "Montana": [
+    21,
+    5
+   ],
+   "New Mexico": [
+    3,
+    0
+   ],
+   "Oregon": [
+    282,
+    1988
+   ],
+   "Pennsylvania": [
+    1,
+    0
+   ],
+   "Texas": [
+    11,
+    0
+   ],
+   "Washington": [
+    226,
+    1407
+   ],
+   "Wisconsin": [
+    1,
+    0
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "gaultheria-shallon": {
+  "key": 2882758,
+  "matched": "Gaultheria shallon Pursh",
+  "states": {
+   "Alaska": [
+    24,
+    201
+   ],
+   "California": [
+    472,
+    3671
+   ],
+   "Florida": [
+    1,
+    0
+   ],
+   "New Jersey": [
+    1,
+    0
+   ],
+   "North Carolina": [
+    2,
+    0
+   ],
+   "Oregon": [
+    310,
+    7505
+   ],
+   "Washington": [
+    313,
+    12690
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "glycyrrhiza-lepidota": {
+  "key": 2965778,
+  "matched": "Glycyrrhiza lepidota Pursh",
+  "states": {
+   "Arizona": [
+    65,
+    9
+   ],
+   "California": [
+    391,
+    539
+   ],
+   "Colorado": [
+    310,
+    1593
+   ],
+   "Connecticut": [
+    1,
+    0
+   ],
+   "Idaho": [
+    135,
+    202
+   ],
+   "Illinois": [
+    10,
+    2
+   ],
+   "Indiana": [
+    3,
+    0
+   ],
+   "Iowa": [
+    16,
+    23
+   ],
+   "Kansas": [
+    188,
+    93
+   ],
+   "Minnesota": [
+    153,
+    368
+   ],
+   "Missouri": [
+    4,
+    0
+   ],
+   "Montana": [
+    153,
+    423
+   ],
+   "Nebraska": [
+    226,
+    207
+   ],
+   "Nevada": [
+    49,
+    28
+   ],
+   "New Mexico": [
+    165,
+    283
+   ],
+   "New York": [
+    6,
+    0
+   ],
+   "North Dakota": [
+    51,
+    302
+   ],
+   "Oklahoma": [
+    26,
+    48
+   ],
+   "Oregon": [
+    71,
+    143
+   ],
+   "Pennsylvania": [
+    8,
+    0
+   ],
+   "Rhode Island": [
+    1,
+    0
+   ],
+   "South Dakota": [
+    156,
+    403
+   ],
+   "Texas": [
+    72,
+    76
+   ],
+   "Utah": [
+    121,
+    246
+   ],
+   "Washington": [
+    66,
+    39
+   ],
+   "Wisconsin": [
+    22,
+    7
+   ],
+   "Wyoming": [
+    73,
+    237
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "grindelia-squarrosa": {
+  "key": 3146219,
+  "matched": "Grindelia squarrosa (Pursh) Dunal",
+  "states": {
+   "Arizona": [
+    95,
+    29
+   ],
+   "Arkansas": [
+    3,
+    0
+   ],
+   "California": [
+    81,
+    122
+   ],
+   "Colorado": [
+    427,
+    967
+   ],
+   "Connecticut": [
+    3,
+    0
+   ],
+   "Idaho": [
+    127,
+    730
+   ],
+   "Illinois": [
+    14,
+    19
+   ],
+   "Indiana": [
+    12,
+    1
+   ],
+   "Iowa": [
+    6,
+    3
+   ],
+   "Kansas": [
+    164,
+    132
+   ],
+   "Maryland": [
+    3,
+    1
+   ],
+   "Michigan": [
+    39,
+    31
+   ],
+   "Minnesota": [
+    79,
+    376
+   ],
+   "Missouri": [
+    14,
+    0
+   ],
+   "Montana": [
+    98,
+    418
+   ],
+   "Nebraska": [
+    107,
+    226
+   ],
+   "Nevada": [
+    97,
+    211
+   ],
+   "New Jersey": [
+    7,
+    0
+   ],
+   "New Mexico": [
+    116,
+    19
+   ],
+   "New York": [
+    7,
+    0
+   ],
+   "North Carolina": [
+    2,
+    0
+   ],
+   "North Dakota": [
+    23,
+    234
+   ],
+   "Oklahoma": [
+    29,
+    4
+   ],
+   "Oregon": [
+    39,
+    117
+   ],
+   "Pennsylvania": [
+    14,
+    0
+   ],
+   "Rhode Island": [
+    6,
+    0
+   ],
+   "South Dakota": [
+    166,
+    468
+   ],
+   "Tennessee": [
+    1,
+    0
+   ],
+   "Texas": [
+    92,
+    37
+   ],
+   "Utah": [
+    183,
+    1646
+   ],
+   "Vermont": [
+    3,
+    0
+   ],
+   "Virginia": [
+    3,
+    0
+   ],
+   "Washington": [
+    40,
+    110
+   ],
+   "West Virginia": [
+    1,
+    0
+   ],
+   "Wisconsin": [
+    144,
+    38
+   ],
+   "Wyoming": [
+    89,
+    322
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "hibiscus-moscheutos": {
+  "key": 3152596,
+  "matched": "Hibiscus moscheutos L.",
+  "states": {
+   "Alabama": [
+    38,
+    102
+   ],
+   "Arizona": [
+    3,
+    0
+   ],
+   "Arkansas": [
+    101,
+    424
+   ],
+   "California": [
+    65,
+    194
+   ],
+   "Connecticut": [
+    66,
+    160
+   ],
+   "Delaware": [
+    20,
+    302
+   ],
+   "District of Columbia": [
+    10,
+    212
+   ],
+   "Florida": [
+    116,
+    119
+   ],
+   "Georgia": [
+    30,
+    259
+   ],
+   "Illinois": [
+    17,
+    1241
+   ],
+   "Indiana": [
+    41,
+    1040
+   ],
+   "Iowa": [
+    0,
+    27
+   ],
+   "Kansas": [
+    46,
+    17
+   ],
+   "Kentucky": [
+    11,
+    316
+   ],
+   "Louisiana": [
+    43,
+    221
+   ],
+   "Maryland": [
+    77,
+    1277
+   ],
+   "Massachusetts": [
+    20,
+    565
+   ],
+   "Michigan": [
+    27,
+    331
+   ],
+   "Minnesota": [
+    1,
+    18
+   ],
+   "Mississippi": [
+    63,
+    85
+   ],
+   "Missouri": [
+    53,
+    306
+   ],
+   "Nebraska": [
+    0,
+    2
+   ],
+   "New Hampshire": [
+    4,
+    12
+   ],
+   "New Jersey": [
+    115,
+    1583
+   ],
+   "New Mexico": [
+    4,
+    0
+   ],
+   "New York": [
+    89,
+    1376
+   ],
+   "North Carolina": [
+    149,
+    856
+   ],
+   "Ohio": [
+    24,
+    2098
+   ],
+   "Oklahoma": [
+    12,
+    68
+   ],
+   "Oregon": [
+    1,
+    0
+   ],
+   "Pennsylvania": [
+    82,
+    880
+   ],
+   "Rhode Island": [
+    4,
+    105
+   ],
+   "South Carolina": [
+    36,
+    203
+   ],
+   "Tennessee": [
+    18,
+    343
+   ],
+   "Texas": [
+    112,
+    707
+   ],
+   "Utah": [
+    2,
+    0
+   ],
+   "Vermont": [
+    0,
+    7
+   ],
+   "Virginia": [
+    87,
+    1377
+   ],
+   "Washington": [
+    1,
+    0
+   ],
+   "West Virginia": [
+    7,
+    109
+   ],
+   "Wisconsin": [
+    3,
+    74
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "ilex-vomitoria": {
+  "key": 5414250,
+  "matched": "Ilex vomitoria Aiton",
+  "states": {
+   "Alabama": [
+    50,
+    1374
+   ],
+   "Arizona": [
+    3,
+    0
+   ],
+   "Arkansas": [
+    24,
+    234
+   ],
+   "California": [
+    4,
+    0
+   ],
+   "District of Columbia": [
+    5,
+    0
+   ],
+   "Florida": [
+    210,
+    3217
+   ],
+   "Georgia": [
+    51,
+    936
+   ],
+   "Hawaii": [
+    2,
+    0
+   ],
+   "Kansas": [
+    2,
+    0
+   ],
+   "Louisiana": [
+    61,
+    1064
+   ],
+   "Mississippi": [
+    112,
+    795
+   ],
+   "Missouri": [
+    1,
+    0
+   ],
+   "New York": [
+    2,
+    0
+   ],
+   "North Carolina": [
+    92,
+    1502
+   ],
+   "Oklahoma": [
+    8,
+    142
+   ],
+   "South Carolina": [
+    49,
+    1345
+   ],
+   "Tennessee": [
+    3,
+    55
+   ],
+   "Texas": [
+    322,
+    13975
+   ],
+   "Virginia": [
+    15,
+    217
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "juglans-nigra": {
+  "key": 3054357,
+  "matched": "Juglans nigra L.",
+  "states": {
+   "Alabama": [
+    26,
+    333
+   ],
+   "Arizona": [
+    1,
+    0
+   ],
+   "Arkansas": [
+    38,
+    380
+   ],
+   "California": [
+    75,
+    9
+   ],
+   "Colorado": [
+    6,
+    39
+   ],
+   "Connecticut": [
+    27,
+    230
+   ],
+   "Delaware": [
+    7,
+    133
+   ],
+   "District of Columbia": [
+    15,
+    141
+   ],
+   "Florida": [
+    15,
+    15
+   ],
+   "Georgia": [
+    19,
+    480
+   ],
+   "Idaho": [
+    17,
+    10
+   ],
+   "Illinois": [
+    102,
+    1467
+   ],
+   "Indiana": [
+    100,
+    844
+   ],
+   "Iowa": [
+    28,
+    281
+   ],
+   "Kansas": [
+    290,
+    250
+   ],
+   "Kentucky": [
+    17,
+    714
+   ],
+   "Louisiana": [
+    8,
+    12
+   ],
+   "Maine": [
+    2,
+    44
+   ],
+   "Maryland": [
+    56,
+    1587
+   ],
+   "Massachusetts": [
+    7,
+    604
+   ],
+   "Michigan": [
+    77,
+    1157
+   ],
+   "Minnesota": [
+    75,
+    937
+   ],
+   "Mississippi": [
+    53,
+    46
+   ],
+   "Missouri": [
+    120,
+    644
+   ],
+   "Nebraska": [
+    41,
+    135
+   ],
+   "New Hampshire": [
+    8,
+    61
+   ],
+   "New Jersey": [
+    41,
+    1518
+   ],
+   "New Mexico": [
+    4,
+    1
+   ],
+   "New York": [
+    47,
+    2649
+   ],
+   "North Carolina": [
+    70,
+    1180
+   ],
+   "North Dakota": [
+    1,
+    5
+   ],
+   "Ohio": [
+    20,
+    2145
+   ],
+   "Oklahoma": [
+    26,
+    169
+   ],
+   "Oregon": [
+    13,
+    75
+   ],
+   "Pennsylvania": [
+    283,
+    2553
+   ],
+   "Rhode Island": [
+    3,
+    96
+   ],
+   "South Carolina": [
+    23,
+    155
+   ],
+   "South Dakota": [
+    4,
+    41
+   ],
+   "Tennessee": [
+    46,
+    840
+   ],
+   "Texas": [
+    142,
+    1070
+   ],
+   "Utah": [
+    5,
+    5
+   ],
+   "Vermont": [
+    3,
+    185
+   ],
+   "Virginia": [
+    98,
+    1773
+   ],
+   "Washington": [
+    40,
+    42
+   ],
+   "West Virginia": [
+    22,
+    301
+   ],
+   "Wisconsin": [
+    182,
+    1004
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "juniperus-virginiana": {
+  "key": 2684391,
+  "matched": "Juniperus virginiana L.",
+  "states": {
+   "Alabama": [
+    278,
+    1718
+   ],
+   "Arizona": [
+    4,
+    0
+   ],
+   "Arkansas": [
+    129,
+    1461
+   ],
+   "California": [
+    11,
+    1
+   ],
+   "Colorado": [
+    31,
+    17
+   ],
+   "Connecticut": [
+    132,
+    1186
+   ],
+   "Delaware": [
+    25,
+    364
+   ],
+   "District of Columbia": [
+    17,
+    40
+   ],
+   "Florida": [
+    306,
+    2221
+   ],
+   "Georgia": [
+    107,
+    1205
+   ],
+   "Hawaii": [
+    2,
+    0
+   ],
+   "Idaho": [
+    1,
+    0
+   ],
+   "Illinois": [
+    274,
+    2133
+   ],
+   "Indiana": [
+    118,
+    1415
+   ],
+   "Iowa": [
+    41,
+    336
+   ],
+   "Kansas": [
+    290,
+    1006
+   ],
+   "Kentucky": [
+    43,
+    1171
+   ],
+   "Louisiana": [
+    71,
+    507
+   ],
+   "Maine": [
+    22,
+    82
+   ],
+   "Maryland": [
+    165,
+    1192
+   ],
+   "Massachusetts": [
+    159,
+    3876
+   ],
+   "Michigan": [
+    88,
+    1423
+   ],
+   "Minnesota": [
+    182,
+    1746
+   ],
+   "Mississippi": [
+    170,
+    540
+   ],
+   "Missouri": [
+    410,
+    1143
+   ],
+   "Montana": [
+    2,
+    0
+   ],
+   "Nebraska": [
+    108,
+    394
+   ],
+   "Nevada": [
+    2,
+    0
+   ],
+   "New Hampshire": [
+    73,
+    271
+   ],
+   "New Jersey": [
+    126,
+    4381
+   ],
+   "New Mexico": [
+    2,
+    0
+   ],
+   "New York": [
+    160,
+    5217
+   ],
+   "North Carolina": [
+    335,
+    2895
+   ],
+   "North Dakota": [
+    1,
+    2
+   ],
+   "Ohio": [
+    74,
+    2119
+   ],
+   "Oklahoma": [
+    311,
+    2475
+   ],
+   "Oregon": [
+    17,
+    2
+   ],
+   "Pennsylvania": [
+    365,
+    1819
+   ],
+   "Rhode Island": [
+    11,
+    434
+   ],
+   "South Carolina": [
+    123,
+    1042
+   ],
+   "South Dakota": [
+    71,
+    201
+   ],
+   "Tennessee": [
+    475,
+    2794
+   ],
+   "Texas": [
+    521,
+    8351
+   ],
+   "Utah": [
+    3,
+    1
+   ],
+   "Vermont": [
+    36,
+    507
+   ],
+   "Virginia": [
+    182,
+    2538
+   ],
+   "Washington": [
+    4,
+    0
+   ],
+   "West Virginia": [
+    34,
+    217
+   ],
+   "Wisconsin": [
+    354,
+    2364
+   ],
+   "Wyoming": [
+    2,
+    0
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "leonurus-cardiaca": {
+  "key": 5341389,
+  "matched": "Leonurus cardiaca L.",
+  "states": {
+   "Alabama": [
+    0,
+    1
+   ],
+   "Arizona": [
+    47,
+    10
+   ],
+   "Arkansas": [
+    16,
+    11
+   ],
+   "California": [
+    1,
+    2
+   ],
+   "Colorado": [
+    54,
+    411
+   ],
+   "Connecticut": [
+    77,
+    196
+   ],
+   "Delaware": [
+    2,
+    7
+   ],
+   "District of Columbia": [
+    2,
+    0
+   ],
+   "Florida": [
+    1,
+    0
+   ],
+   "Georgia": [
+    1,
+    8
+   ],
+   "Idaho": [
+    13,
+    55
+   ],
+   "Illinois": [
+    84,
+    2497
+   ],
+   "Indiana": [
+    72,
+    764
+   ],
+   "Iowa": [
+    35,
+    715
+   ],
+   "Kansas": [
+    48,
+    42
+   ],
+   "Kentucky": [
+    10,
+    25
+   ],
+   "Louisiana": [
+    1,
+    1
+   ],
+   "Maine": [
+    10,
+    136
+   ],
+   "Maryland": [
+    25,
+    228
+   ],
+   "Massachusetts": [
+    25,
+    1054
+   ],
+   "Michigan": [
+    115,
+    5812
+   ],
+   "Minnesota": [
+    136,
+    4770
+   ],
+   "Mississippi": [
+    7,
+    2
+   ],
+   "Missouri": [
+    39,
+    104
+   ],
+   "Montana": [
+    24,
+    71
+   ],
+   "Nebraska": [
+    49,
+    417
+   ],
+   "Nevada": [
+    1,
+    0
+   ],
+   "New Hampshire": [
+    32,
+    163
+   ],
+   "New Jersey": [
+    55,
+    418
+   ],
+   "New Mexico": [
+    22,
+    31
+   ],
+   "New York": [
+    75,
+    2705
+   ],
+   "North Carolina": [
+    15,
+    40
+   ],
+   "North Dakota": [
+    17,
+    183
+   ],
+   "Ohio": [
+    21,
+    867
+   ],
+   "Oregon": [
+    7,
+    26
+   ],
+   "Pennsylvania": [
+    369,
+    1038
+   ],
+   "Rhode Island": [
+    7,
+    102
+   ],
+   "South Carolina": [
+    0,
+    2
+   ],
+   "South Dakota": [
+    33,
+    301
+   ],
+   "Tennessee": [
+    3,
+    10
+   ],
+   "Texas": [
+    2,
+    3
+   ],
+   "Utah": [
+    38,
+    121
+   ],
+   "Vermont": [
+    30,
+    630
+   ],
+   "Virginia": [
+    42,
+    506
+   ],
+   "Washington": [
+    7,
+    48
+   ],
+   "West Virginia": [
+    9,
+    156
+   ],
+   "Wisconsin": [
+    284,
+    5041
+   ],
+   "Wyoming": [
+    2,
+    9
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "lepidium-virginicum": {
+  "key": 5376648,
+  "matched": "Lepidium virginicum L.",
+  "states": {
+   "Alabama": [
+    35,
+    149
+   ],
+   "Alaska": [
+    1,
+    1
+   ],
+   "Arizona": [
+    367,
+    90
+   ],
+   "Arkansas": [
+    98,
+    190
+   ],
+   "California": [
+    1376,
+    94
+   ],
+   "Colorado": [
+    66,
+    5
+   ],
+   "Connecticut": [
+    109,
+    82
+   ],
+   "Delaware": [
+    12,
+    12
+   ],
+   "District of Columbia": [
+    19,
+    60
+   ],
+   "Florida": [
+    307,
+    2896
+   ],
+   "Georgia": [
+    49,
+    264
+   ],
+   "Hawaii": [
+    18,
+    268
+   ],
+   "Idaho": [
+    140,
+    3
+   ],
+   "Illinois": [
+    94,
+    150
+   ],
+   "Indiana": [
+    115,
+    182
+   ],
+   "Iowa": [
+    18,
+    10
+   ],
+   "Kansas": [
+    143,
+    34
+   ],
+   "Kentucky": [
+    11,
+    135
+   ],
+   "Louisiana": [
+    31,
+    306
+   ],
+   "Maine": [
+    22,
+    22
+   ],
+   "Maryland": [
+    63,
+    214
+   ],
+   "Massachusetts": [
+    81,
+    295
+   ],
+   "Michigan": [
+    78,
+    76
+   ],
+   "Minnesota": [
+    17,
+    29
+   ],
+   "Mississippi": [
+    62,
+    66
+   ],
+   "Missouri": [
+    174,
+    97
+   ],
+   "Montana": [
+    18,
+    0
+   ],
+   "Nebraska": [
+    1,
+    4
+   ],
+   "Nevada": [
+    88,
+    6
+   ],
+   "New Hampshire": [
+    32,
+    31
+   ],
+   "New Jersey": [
+    130,
+    401
+   ],
+   "New Mexico": [
+    143,
+    12
+   ],
+   "New York": [
+    106,
+    710
+   ],
+   "North Carolina": [
+    95,
+    249
+   ],
+   "North Dakota": [
+    0,
+    1
+   ],
+   "Ohio": [
+    24,
+    98
+   ],
+   "Oklahoma": [
+    53,
+    60
+   ],
+   "Oregon": [
+    71,
+    5
+   ],
+   "Pennsylvania": [
+    410,
+    203
+   ],
+   "Rhode Island": [
+    20,
+    45
+   ],
+   "South Carolina": [
+    77,
+    80
+   ],
+   "South Dakota": [
+    8,
+    1
+   ],
+   "Tennessee": [
+    27,
+    158
+   ],
+   "Texas": [
+    581,
+    1774
+   ],
+   "Utah": [
+    64,
+    3
+   ],
+   "Vermont": [
+    19,
+    19
+   ],
+   "Virginia": [
+    135,
+    276
+   ],
+   "Washington": [
+    174,
+    57
+   ],
+   "West Virginia": [
+    18,
+    22
+   ],
+   "Wisconsin": [
+    135,
+    83
+   ],
+   "Wyoming": [
+    19,
+    1
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "liquidambar-styraciflua": {
+  "key": 3152824,
+  "matched": "Liquidambar styraciflua L.",
+  "states": {
+   "Alabama": [
+    128,
+    3736
+   ],
+   "Arizona": [
+    1,
+    1
+   ],
+   "Arkansas": [
+    108,
+    1783
+   ],
+   "California": [
+    55,
+    219
+   ],
+   "Connecticut": [
+    27,
+    36
+   ],
+   "Delaware": [
+    39,
+    811
+   ],
+   "District of Columbia": [
+    15,
+    255
+   ],
+   "Florida": [
+    176,
+    5256
+   ],
+   "Georgia": [
+    82,
+    4962
+   ],
+   "Idaho": [
+    2,
+    0
+   ],
+   "Illinois": [
+    32,
+    693
+   ],
+   "Indiana": [
+    57,
+    599
+   ],
+   "Iowa": [
+    2,
+    6
+   ],
+   "Kansas": [
+    20,
+    16
+   ],
+   "Kentucky": [
+    15,
+    1122
+   ],
+   "Louisiana": [
+    53,
+    1611
+   ],
+   "Maine": [
+    0,
+    1
+   ],
+   "Maryland": [
+    150,
+    4713
+   ],
+   "Massachusetts": [
+    5,
+    6
+   ],
+   "Michigan": [
+    21,
+    9
+   ],
+   "Mississippi": [
+    98,
+    997
+   ],
+   "Missouri": [
+    51,
+    670
+   ],
+   "Nebraska": [
+    6,
+    0
+   ],
+   "New Hampshire": [
+    0,
+    1
+   ],
+   "New Jersey": [
+    168,
+    4169
+   ],
+   "New York": [
+    61,
+    27860
+   ],
+   "North Carolina": [
+    173,
+    8197
+   ],
+   "Ohio": [
+    17,
+    1964
+   ],
+   "Oklahoma": [
+    20,
+    198
+   ],
+   "Oregon": [
+    1,
+    96
+   ],
+   "Pennsylvania": [
+    113,
+    1998
+   ],
+   "Rhode Island": [
+    3,
+    3
+   ],
+   "South Carolina": [
+    67,
+    3174
+   ],
+   "Tennessee": [
+    60,
+    2856
+   ],
+   "Texas": [
+    132,
+    4811
+   ],
+   "Utah": [
+    3,
+    0
+   ],
+   "Virginia": [
+    84,
+    4904
+   ],
+   "Washington": [
+    9,
+    12
+   ],
+   "West Virginia": [
+    14,
+    242
+   ],
+   "Wisconsin": [
+    2,
+    1
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "mahonia-aquifolium": {
+  "key": 3033865,
+  "matched": "Mahonia aquifolium (Pursh) Nutt.",
+  "states": {
+   "Arizona": [
+    5,
+    30
+   ],
+   "California": [
+    261,
+    460
+   ],
+   "Colorado": [
+    16,
+    283
+   ],
+   "Connecticut": [
+    1,
+    2
+   ],
+   "District of Columbia": [
+    2,
+    3
+   ],
+   "Florida": [
+    1,
+    0
+   ],
+   "Idaho": [
+    74,
+    442
+   ],
+   "Illinois": [
+    8,
+    6
+   ],
+   "Indiana": [
+    2,
+    80
+   ],
+   "Kansas": [
+    1,
+    1
+   ],
+   "Kentucky": [
+    0,
+    1
+   ],
+   "Maine": [
+    3,
+    0
+   ],
+   "Maryland": [
+    4,
+    6
+   ],
+   "Massachusetts": [
+    6,
+    6
+   ],
+   "Michigan": [
+    20,
+    323
+   ],
+   "Mississippi": [
+    1,
+    0
+   ],
+   "Missouri": [
+    3,
+    0
+   ],
+   "Montana": [
+    9,
+    61
+   ],
+   "Nebraska": [
+    2,
+    1
+   ],
+   "Nevada": [
+    2,
+    58
+   ],
+   "New Jersey": [
+    1,
+    5
+   ],
+   "New Mexico": [
+    5,
+    50
+   ],
+   "New York": [
+    3,
+    93
+   ],
+   "North Carolina": [
+    3,
+    2
+   ],
+   "Ohio": [
+    1,
+    99
+   ],
+   "Oklahoma": [
+    2,
+    0
+   ],
+   "Oregon": [
+    225,
+    5332
+   ],
+   "Pennsylvania": [
+    4,
+    76
+   ],
+   "Rhode Island": [
+    1,
+    0
+   ],
+   "South Carolina": [
+    0,
+    1
+   ],
+   "Texas": [
+    7,
+    0
+   ],
+   "Utah": [
+    6,
+    276
+   ],
+   "Vermont": [
+    1,
+    0
+   ],
+   "Virginia": [
+    2,
+    13
+   ],
+   "Washington": [
+    294,
+    5418
+   ],
+   "West Virginia": [
+    0,
+    1
+   ],
+   "Wisconsin": [
+    0,
+    1
+   ],
+   "Wyoming": [
+    3,
+    1
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "mitchella-repens": {
+  "key": 5338762,
+  "matched": "Mitchella repens L.",
+  "states": {
+   "Alabama": [
+    49,
+    1449
+   ],
+   "Arkansas": [
+    36,
+    419
+   ],
+   "Connecticut": [
+    132,
+    1738
+   ],
+   "Delaware": [
+    13,
+    229
+   ],
+   "District of Columbia": [
+    8,
+    206
+   ],
+   "Florida": [
+    126,
+    1354
+   ],
+   "Georgia": [
+    44,
+    1279
+   ],
+   "Illinois": [
+    5,
+    188
+   ],
+   "Indiana": [
+    47,
+    395
+   ],
+   "Kentucky": [
+    14,
+    768
+   ],
+   "Louisiana": [
+    30,
+    332
+   ],
+   "Maine": [
+    30,
+    1866
+   ],
+   "Maryland": [
+    119,
+    2973
+   ],
+   "Massachusetts": [
+    78,
+    5736
+   ],
+   "Michigan": [
+    128,
+    2282
+   ],
+   "Minnesota": [
+    69,
+    127
+   ],
+   "Mississippi": [
+    71,
+    355
+   ],
+   "Missouri": [
+    13,
+    79
+   ],
+   "New Hampshire": [
+    101,
+    3927
+   ],
+   "New Jersey": [
+    170,
+    4773
+   ],
+   "New York": [
+    97,
+    4412
+   ],
+   "North Carolina": [
+    125,
+    3878
+   ],
+   "North Dakota": [
+    0,
+    2
+   ],
+   "Ohio": [
+    6,
+    1620
+   ],
+   "Oklahoma": [
+    8,
+    24
+   ],
+   "Pennsylvania": [
+    704,
+    3959
+   ],
+   "Rhode Island": [
+    12,
+    407
+   ],
+   "South Carolina": [
+    42,
+    1583
+   ],
+   "Tennessee": [
+    34,
+    2310
+   ],
+   "Texas": [
+    50,
+    573
+   ],
+   "Vermont": [
+    46,
+    2388
+   ],
+   "Virginia": [
+    131,
+    3745
+   ],
+   "Washington": [
+    2,
+    0
+   ],
+   "West Virginia": [
+    29,
+    857
+   ],
+   "Wisconsin": [
+    307,
+    1427
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "monardella-odoratissima": {
+  "key": 2926546,
+  "matched": "Monardella odoratissima Benth.",
+  "states": {
+   "Arizona": [
+    127,
+    45
+   ],
+   "California": [
+    2658,
+    6215
+   ],
+   "Colorado": [
+    51,
+    64
+   ],
+   "Idaho": [
+    92,
+    21
+   ],
+   "Nevada": [
+    290,
+    206
+   ],
+   "New Mexico": [
+    30,
+    11
+   ],
+   "Oklahoma": [
+    1,
+    0
+   ],
+   "Oregon": [
+    371,
+    318
+   ],
+   "Utah": [
+    315,
+    433
+   ],
+   "Washington": [
+    149,
+    202
+   ],
+   "Wyoming": [
+    2,
+    1
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "morella-cerifera": {
+  "key": 3168995,
+  "matched": "Morella cerifera (L.) Small",
+  "states": {
+   "Alabama": [
+    95,
+    755
+   ],
+   "Arkansas": [
+    43,
+    99
+   ],
+   "California": [
+    1,
+    0
+   ],
+   "Connecticut": [
+    5,
+    0
+   ],
+   "Delaware": [
+    45,
+    87
+   ],
+   "District of Columbia": [
+    3,
+    3
+   ],
+   "Florida": [
+    417,
+    5460
+   ],
+   "Georgia": [
+    128,
+    793
+   ],
+   "Hawaii": [
+    2,
+    397
+   ],
+   "Illinois": [
+    0,
+    2
+   ],
+   "Louisiana": [
+    93,
+    591
+   ],
+   "Maryland": [
+    107,
+    349
+   ],
+   "Massachusetts": [
+    3,
+    4
+   ],
+   "Mississippi": [
+    165,
+    443
+   ],
+   "Missouri": [
+    1,
+    0
+   ],
+   "New Jersey": [
+    30,
+    105
+   ],
+   "New York": [
+    12,
+    9
+   ],
+   "North Carolina": [
+    230,
+    1945
+   ],
+   "Oklahoma": [
+    12,
+    10
+   ],
+   "Pennsylvania": [
+    1,
+    0
+   ],
+   "Rhode Island": [
+    1,
+    1
+   ],
+   "South Carolina": [
+    67,
+    1025
+   ],
+   "Tennessee": [
+    0,
+    2
+   ],
+   "Texas": [
+    224,
+    1940
+   ],
+   "Virginia": [
+    120,
+    808
+   ],
+   "Washington": [
+    1,
+    0
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "nelumbo-lutea": {
+  "key": 7503234,
+  "matched": "Nelumbo lutea (Willd.) Pers.",
+  "states": {
+   "Alabama": [
+    27,
+    130
+   ],
+   "Arkansas": [
+    35,
+    190
+   ],
+   "California": [
+    8,
+    6
+   ],
+   "Connecticut": [
+    22,
+    0
+   ],
+   "Delaware": [
+    2,
+    8
+   ],
+   "District of Columbia": [
+    1,
+    1
+   ],
+   "Florida": [
+    34,
+    789
+   ],
+   "Georgia": [
+    1,
+    154
+   ],
+   "Illinois": [
+    15,
+    455
+   ],
+   "Indiana": [
+    23,
+    131
+   ],
+   "Iowa": [
+    14,
+    110
+   ],
+   "Kansas": [
+    69,
+    163
+   ],
+   "Kentucky": [
+    1,
+    145
+   ],
+   "Louisiana": [
+    16,
+    225
+   ],
+   "Maine": [
+    2,
+    0
+   ],
+   "Maryland": [
+    1,
+    117
+   ],
+   "Massachusetts": [
+    3,
+    236
+   ],
+   "Michigan": [
+    20,
+    154
+   ],
+   "Minnesota": [
+    4,
+    259
+   ],
+   "Mississippi": [
+    8,
+    113
+   ],
+   "Missouri": [
+    56,
+    226
+   ],
+   "Nebraska": [
+    4,
+    52
+   ],
+   "Nevada": [
+    0,
+    1
+   ],
+   "New Hampshire": [
+    0,
+    4
+   ],
+   "New Jersey": [
+    2,
+    36
+   ],
+   "New York": [
+    4,
+    35
+   ],
+   "North Carolina": [
+    22,
+    81
+   ],
+   "Ohio": [
+    16,
+    793
+   ],
+   "Oklahoma": [
+    16,
+    185
+   ],
+   "Pennsylvania": [
+    22,
+    174
+   ],
+   "Rhode Island": [
+    0,
+    2
+   ],
+   "South Carolina": [
+    10,
+    89
+   ],
+   "Tennessee": [
+    2,
+    177
+   ],
+   "Texas": [
+    98,
+    2166
+   ],
+   "Vermont": [
+    0,
+    76
+   ],
+   "Virginia": [
+    8,
+    181
+   ],
+   "West Virginia": [
+    0,
+    38
+   ],
+   "Wisconsin": [
+    45,
+    308
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "opuntia-engelmannii": {
+  "key": 8014872,
+  "matched": "Opuntia engelmannii Salm-Dyck ex Engelm.",
+  "states": {
+   "Alabama": [
+    0,
+    2
+   ],
+   "Arizona": [
+    845,
+    3531
+   ],
+   "Arkansas": [
+    7,
+    0
+   ],
+   "California": [
+    86,
+    126
+   ],
+   "Colorado": [
+    3,
+    0
+   ],
+   "District of Columbia": [
+    1,
+    0
+   ],
+   "Louisiana": [
+    6,
+    2
+   ],
+   "Massachusetts": [
+    1,
+    0
+   ],
+   "Mississippi": [
+    9,
+    1
+   ],
+   "Missouri": [
+    5,
+    0
+   ],
+   "Nevada": [
+    9,
+    28
+   ],
+   "New Mexico": [
+    150,
+    480
+   ],
+   "North Carolina": [
+    0,
+    5
+   ],
+   "Oklahoma": [
+    3,
+    3
+   ],
+   "Oregon": [
+    0,
+    1
+   ],
+   "Pennsylvania": [
+    1,
+    0
+   ],
+   "South Carolina": [
+    4,
+    1
+   ],
+   "Texas": [
+    293,
+    3886
+   ],
+   "Utah": [
+    14,
+    427
+   ],
+   "Virginia": [
+    1,
+    0
+   ],
+   "Washington": [
+    1,
+    1
+   ],
+   "West Virginia": [
+    1,
+    2
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "parthenium-integrifolium": {
+  "key": 3086802,
+  "matched": "Parthenium integrifolium L.",
+  "states": {
+   "Alabama": [
+    15,
+    62
+   ],
+   "Arkansas": [
+    48,
+    181
+   ],
+   "California": [
+    1,
+    0
+   ],
+   "Connecticut": [
+    0,
+    11
+   ],
+   "District of Columbia": [
+    3,
+    2
+   ],
+   "Florida": [
+    1,
+    0
+   ],
+   "Georgia": [
+    24,
+    129
+   ],
+   "Illinois": [
+    70,
+    2068
+   ],
+   "Indiana": [
+    38,
+    229
+   ],
+   "Iowa": [
+    18,
+    167
+   ],
+   "Kansas": [
+    16,
+    18
+   ],
+   "Kentucky": [
+    7,
+    169
+   ],
+   "Louisiana": [
+    4,
+    5
+   ],
+   "Maryland": [
+    1,
+    7
+   ],
+   "Massachusetts": [
+    1,
+    6
+   ],
+   "Michigan": [
+    10,
+    93
+   ],
+   "Minnesota": [
+    1,
+    221
+   ],
+   "Mississippi": [
+    8,
+    6
+   ],
+   "Missouri": [
+    149,
+    511
+   ],
+   "Montana": [
+    2,
+    0
+   ],
+   "Nebraska": [
+    0,
+    5
+   ],
+   "New Hampshire": [
+    0,
+    1
+   ],
+   "New Jersey": [
+    0,
+    3
+   ],
+   "New York": [
+    5,
+    54
+   ],
+   "North Carolina": [
+    135,
+    829
+   ],
+   "Ohio": [
+    1,
+    98
+   ],
+   "Oklahoma": [
+    5,
+    13
+   ],
+   "Pennsylvania": [
+    0,
+    23
+   ],
+   "Rhode Island": [
+    0,
+    2
+   ],
+   "South Carolina": [
+    35,
+    80
+   ],
+   "Tennessee": [
+    17,
+    469
+   ],
+   "Texas": [
+    1,
+    4
+   ],
+   "Virginia": [
+    66,
+    208
+   ],
+   "West Virginia": [
+    9,
+    7
+   ],
+   "Wisconsin": [
+    25,
+    1119
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "plantago-lanceolata": {
+  "key": 8208358,
+  "matched": "Plantago lanceolata L.",
+  "states": {
+   "Alabama": [
+    38,
+    780
+   ],
+   "Alaska": [
+    2,
+    2
+   ],
+   "Arizona": [
+    77,
+    102
+   ],
+   "Arkansas": [
+    30,
+    530
+   ],
+   "California": [
+    1185,
+    12692
+   ],
+   "Colorado": [
+    143,
+    438
+   ],
+   "Connecticut": [
+    124,
+    671
+   ],
+   "Delaware": [
+    11,
+    177
+   ],
+   "District of Columbia": [
+    20,
+    439
+   ],
+   "Florida": [
+    57,
+    207
+   ],
+   "Georgia": [
+    49,
+    728
+   ],
+   "Hawaii": [
+    27,
+    545
+   ],
+   "Idaho": [
+    116,
+    247
+   ],
+   "Illinois": [
+    59,
+    1486
+   ],
+   "Indiana": [
+    98,
+    813
+   ],
+   "Iowa": [
+    15,
+    228
+   ],
+   "Kansas": [
+    133,
+    284
+   ],
+   "Kentucky": [
+    11,
+    622
+   ],
+   "Louisiana": [
+    6,
+    111
+   ],
+   "Maine": [
+    12,
+    131
+   ],
+   "Maryland": [
+    116,
+    1608
+   ],
+   "Massachusetts": [
+    37,
+    2429
+   ],
+   "Michigan": [
+    171,
+    2021
+   ],
+   "Minnesota": [
+    37,
+    65
+   ],
+   "Mississippi": [
+    48,
+    230
+   ],
+   "Missouri": [
+    103,
+    796
+   ],
+   "Montana": [
+    48,
+    53
+   ],
+   "Nebraska": [
+    23,
+    104
+   ],
+   "Nevada": [
+    28,
+    47
+   ],
+   "New Hampshire": [
+    36,
+    290
+   ],
+   "New Jersey": [
+    134,
+    2891
+   ],
+   "New Mexico": [
+    75,
+    235
+   ],
+   "New York": [
+    64,
+    4466
+   ],
+   "North Carolina": [
+    78,
+    1532
+   ],
+   "North Dakota": [
+    1,
+    0
+   ],
+   "Ohio": [
+    15,
+    1556
+   ],
+   "Oklahoma": [
+    11,
+    457
+   ],
+   "Oregon": [
+    156,
+    2226
+   ],
+   "Pennsylvania": [
+    558,
+    2276
+   ],
+   "Rhode Island": [
+    17,
+    225
+   ],
+   "South Carolina": [
+    25,
+    330
+   ],
+   "South Dakota": [
+    9,
+    13
+   ],
+   "Tennessee": [
+    33,
+    1158
+   ],
+   "Texas": [
+    41,
+    2112
+   ],
+   "Utah": [
+    60,
+    182
+   ],
+   "Vermont": [
+    40,
+    502
+   ],
+   "Virginia": [
+    115,
+    1680
+   ],
+   "Washington": [
+    215,
+    2606
+   ],
+   "West Virginia": [
+    26,
+    282
+   ],
+   "Wisconsin": [
+    114,
+    723
+   ],
+   "Wyoming": [
+    5,
+    48
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "platanus-occidentalis": {
+  "key": 3152820,
+  "matched": "Platanus occidentalis L.",
+  "states": {
+   "Alabama": [
+    45,
+    1363
+   ],
+   "Arizona": [
+    2,
+    0
+   ],
+   "Arkansas": [
+    57,
+    1183
+   ],
+   "California": [
+    9,
+    42
+   ],
+   "Colorado": [
+    2,
+    8
+   ],
+   "Connecticut": [
+    53,
+    477
+   ],
+   "Delaware": [
+    7,
+    183
+   ],
+   "District of Columbia": [
+    15,
+    425
+   ],
+   "Florida": [
+    43,
+    639
+   ],
+   "Georgia": [
+    41,
+    1296
+   ],
+   "Idaho": [
+    6,
+    12
+   ],
+   "Illinois": [
+    63,
+    1392
+   ],
+   "Indiana": [
+    111,
+    1922
+   ],
+   "Iowa": [
+    30,
+    195
+   ],
+   "Kansas": [
+    162,
+    457
+   ],
+   "Kentucky": [
+    18,
+    1345
+   ],
+   "Louisiana": [
+    28,
+    626
+   ],
+   "Maine": [
+    0,
+    1
+   ],
+   "Maryland": [
+    93,
+    3280
+   ],
+   "Massachusetts": [
+    18,
+    902
+   ],
+   "Michigan": [
+    53,
+    981
+   ],
+   "Minnesota": [
+    1,
+    39
+   ],
+   "Mississippi": [
+    55,
+    345
+   ],
+   "Missouri": [
+    109,
+    1465
+   ],
+   "Nebraska": [
+    12,
+    121
+   ],
+   "Nevada": [
+    1,
+    1
+   ],
+   "New Hampshire": [
+    19,
+    133
+   ],
+   "New Jersey": [
+    59,
+    1537
+   ],
+   "New Mexico": [
+    0,
+    10
+   ],
+   "New York": [
+    64,
+    1974
+   ],
+   "North Carolina": [
+    84,
+    2777
+   ],
+   "Ohio": [
+    21,
+    4752
+   ],
+   "Oklahoma": [
+    31,
+    668
+   ],
+   "Oregon": [
+    3,
+    18
+   ],
+   "Pennsylvania": [
+    377,
+    3557
+   ],
+   "Rhode Island": [
+    5,
+    60
+   ],
+   "South Carolina": [
+    14,
+    698
+   ],
+   "Tennessee": [
+    27,
+    2136
+   ],
+   "Texas": [
+    207,
+    5992
+   ],
+   "Utah": [
+    2,
+    25
+   ],
+   "Vermont": [
+    27,
+    302
+   ],
+   "Virginia": [
+    113,
+    3907
+   ],
+   "Washington": [
+    15,
+    30
+   ],
+   "West Virginia": [
+    22,
+    1168
+   ],
+   "Wisconsin": [
+    33,
+    97
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "polygonatum-biflorum": {
+  "key": 2770039,
+  "matched": "Polygonatum biflorum (Walter) Elliott",
+  "states": {
+   "Alabama": [
+    44,
+    270
+   ],
+   "Arizona": [
+    2,
+    1
+   ],
+   "Arkansas": [
+    34,
+    221
+   ],
+   "Connecticut": [
+    71,
+    31
+   ],
+   "Delaware": [
+    7,
+    16
+   ],
+   "District of Columbia": [
+    17,
+    24
+   ],
+   "Florida": [
+    50,
+    74
+   ],
+   "Georgia": [
+    37,
+    559
+   ],
+   "Illinois": [
+    86,
+    1453
+   ],
+   "Indiana": [
+    228,
+    485
+   ],
+   "Iowa": [
+    124,
+    196
+   ],
+   "Kansas": [
+    110,
+    135
+   ],
+   "Kentucky": [
+    18,
+    450
+   ],
+   "Louisiana": [
+    11,
+    14
+   ],
+   "Maine": [
+    9,
+    1
+   ],
+   "Maryland": [
+    122,
+    484
+   ],
+   "Massachusetts": [
+    27,
+    31
+   ],
+   "Michigan": [
+    86,
+    124
+   ],
+   "Minnesota": [
+    189,
+    519
+   ],
+   "Mississippi": [
+    85,
+    70
+   ],
+   "Missouri": [
+    96,
+    290
+   ],
+   "Montana": [
+    1,
+    0
+   ],
+   "Nebraska": [
+    57,
+    77
+   ],
+   "New Hampshire": [
+    21,
+    1
+   ],
+   "New Jersey": [
+    121,
+    105
+   ],
+   "New Mexico": [
+    25,
+    22
+   ],
+   "New York": [
+    54,
+    197
+   ],
+   "North Carolina": [
+    198,
+    986
+   ],
+   "North Dakota": [
+    1,
+    4
+   ],
+   "Ohio": [
+    18,
+    584
+   ],
+   "Oklahoma": [
+    19,
+    69
+   ],
+   "Pennsylvania": [
+    538,
+    690
+   ],
+   "Rhode Island": [
+    2,
+    1
+   ],
+   "South Carolina": [
+    26,
+    133
+   ],
+   "South Dakota": [
+    25,
+    65
+   ],
+   "Tennessee": [
+    102,
+    695
+   ],
+   "Texas": [
+    27,
+    49
+   ],
+   "Utah": [
+    1,
+    0
+   ],
+   "Vermont": [
+    3,
+    1
+   ],
+   "Virginia": [
+    165,
+    1157
+   ],
+   "Washington": [
+    3,
+    0
+   ],
+   "West Virginia": [
+    31,
+    60
+   ],
+   "Wisconsin": [
+    420,
+    1140
+   ],
+   "Wyoming": [
+    6,
+    0
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "populus-tremuloides": {
+  "key": 3040215,
+  "matched": "Populus tremuloides Michx.",
+  "states": {
+   "Alaska": [
+    151,
+    507
+   ],
+   "Arizona": [
+    122,
+    1641
+   ],
+   "California": [
+    322,
+    2721
+   ],
+   "Colorado": [
+    369,
+    5871
+   ],
+   "Connecticut": [
+    72,
+    138
+   ],
+   "Delaware": [
+    4,
+    0
+   ],
+   "District of Columbia": [
+    1,
+    1
+   ],
+   "Idaho": [
+    286,
+    1335
+   ],
+   "Illinois": [
+    46,
+    285
+   ],
+   "Indiana": [
+    50,
+    76
+   ],
+   "Iowa": [
+    32,
+    32
+   ],
+   "Kansas": [
+    2,
+    1
+   ],
+   "Maine": [
+    37,
+    781
+   ],
+   "Maryland": [
+    10,
+    31
+   ],
+   "Massachusetts": [
+    108,
+    927
+   ],
+   "Michigan": [
+    277,
+    1506
+   ],
+   "Minnesota": [
+    316,
+    1955
+   ],
+   "Mississippi": [
+    1,
+    0
+   ],
+   "Missouri": [
+    4,
+    2
+   ],
+   "Montana": [
+    103,
+    815
+   ],
+   "Nebraska": [
+    55,
+    19
+   ],
+   "Nevada": [
+    103,
+    1061
+   ],
+   "New Hampshire": [
+    112,
+    926
+   ],
+   "New Jersey": [
+    65,
+    73
+   ],
+   "New Mexico": [
+    193,
+    2354
+   ],
+   "New York": [
+    96,
+    1400
+   ],
+   "North Carolina": [
+    5,
+    1
+   ],
+   "North Dakota": [
+    36,
+    57
+   ],
+   "Ohio": [
+    12,
+    342
+   ],
+   "Oregon": [
+    129,
+    784
+   ],
+   "Pennsylvania": [
+    461,
+    565
+   ],
+   "Rhode Island": [
+    15,
+    43
+   ],
+   "South Dakota": [
+    82,
+    201
+   ],
+   "Tennessee": [
+    2,
+    0
+   ],
+   "Texas": [
+    18,
+    41
+   ],
+   "Utah": [
+    388,
+    2300
+   ],
+   "Vermont": [
+    54,
+    1107
+   ],
+   "Virginia": [
+    11,
+    7
+   ],
+   "Washington": [
+    200,
+    1010
+   ],
+   "West Virginia": [
+    8,
+    103
+   ],
+   "Wisconsin": [
+    621,
+    1661
+   ],
+   "Wyoming": [
+    100,
+    1121
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "potentilla-simplex": {
+  "key": 5368059,
+  "matched": "Potentilla simplex Michx.",
+  "states": {
+   "Alabama": [
+    34,
+    96
+   ],
+   "Arkansas": [
+    83,
+    273
+   ],
+   "Connecticut": [
+    116,
+    170
+   ],
+   "Delaware": [
+    2,
+    7
+   ],
+   "District of Columbia": [
+    19,
+    5
+   ],
+   "Florida": [
+    3,
+    0
+   ],
+   "Georgia": [
+    27,
+    127
+   ],
+   "Illinois": [
+    123,
+    728
+   ],
+   "Indiana": [
+    147,
+    106
+   ],
+   "Iowa": [
+    19,
+    25
+   ],
+   "Kansas": [
+    99,
+    19
+   ],
+   "Kentucky": [
+    5,
+    113
+   ],
+   "Louisiana": [
+    14,
+    5
+   ],
+   "Maine": [
+    41,
+    207
+   ],
+   "Maryland": [
+    87,
+    207
+   ],
+   "Massachusetts": [
+    98,
+    299
+   ],
+   "Michigan": [
+    143,
+    284
+   ],
+   "Minnesota": [
+    121,
+    68
+   ],
+   "Mississippi": [
+    48,
+    58
+   ],
+   "Missouri": [
+    156,
+    224
+   ],
+   "Nebraska": [
+    2,
+    0
+   ],
+   "New Hampshire": [
+    92,
+    166
+   ],
+   "New Jersey": [
+    123,
+    257
+   ],
+   "New Mexico": [
+    2,
+    0
+   ],
+   "New York": [
+    104,
+    573
+   ],
+   "North Carolina": [
+    62,
+    276
+   ],
+   "Ohio": [
+    17,
+    358
+   ],
+   "Oklahoma": [
+    41,
+    29
+   ],
+   "Pennsylvania": [
+    625,
+    359
+   ],
+   "Rhode Island": [
+    14,
+    79
+   ],
+   "South Carolina": [
+    13,
+    19
+   ],
+   "Tennessee": [
+    25,
+    169
+   ],
+   "Texas": [
+    25,
+    13
+   ],
+   "Vermont": [
+    75,
+    177
+   ],
+   "Virginia": [
+    95,
+    284
+   ],
+   "West Virginia": [
+    46,
+    33
+   ],
+   "Wisconsin": [
+    514,
+    581
+   ],
+   "Wyoming": [
+    1,
+    0
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "prosopis-glandulosa": {
+  "key": 5358457,
+  "matched": "Prosopis glandulosa Torr.",
+  "states": {
+   "Arizona": [
+    219,
+    242
+   ],
+   "Arkansas": [
+    3,
+    0
+   ],
+   "California": [
+    526,
+    214
+   ],
+   "Colorado": [
+    5,
+    6
+   ],
+   "Florida": [
+    2,
+    0
+   ],
+   "Kansas": [
+    24,
+    5
+   ],
+   "Louisiana": [
+    9,
+    0
+   ],
+   "Missouri": [
+    1,
+    0
+   ],
+   "Nevada": [
+    58,
+    44
+   ],
+   "New Mexico": [
+    350,
+    1809
+   ],
+   "Oklahoma": [
+    40,
+    115
+   ],
+   "Texas": [
+    787,
+    23975
+   ],
+   "Utah": [
+    27,
+    11
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "prunus-serotina": {
+  "key": 3021850,
+  "matched": "Prunus serotina Ehrh.",
+  "states": {
+   "Alabama": [
+    114,
+    778
+   ],
+   "Arizona": [
+    262,
+    68
+   ],
+   "Arkansas": [
+    122,
+    709
+   ],
+   "California": [
+    18,
+    3
+   ],
+   "Colorado": [
+    2,
+    2
+   ],
+   "Connecticut": [
+    153,
+    1232
+   ],
+   "Delaware": [
+    20,
+    183
+   ],
+   "District of Columbia": [
+    23,
+    118
+   ],
+   "Florida": [
+    202,
+    676
+   ],
+   "Georgia": [
+    95,
+    1656
+   ],
+   "Idaho": [
+    0,
+    1
+   ],
+   "Illinois": [
+    184,
+    1108
+   ],
+   "Indiana": [
+    159,
+    678
+   ],
+   "Iowa": [
+    41,
+    147
+   ],
+   "Kansas": [
+    161,
+    101
+   ],
+   "Kentucky": [
+    23,
+    625
+   ],
+   "Louisiana": [
+    96,
+    441
+   ],
+   "Maine": [
+    21,
+    786
+   ],
+   "Maryland": [
+    217,
+    1657
+   ],
+   "Massachusetts": [
+    107,
+    5284
+   ],
+   "Michigan": [
+    177,
+    2457
+   ],
+   "Minnesota": [
+    169,
+    823
+   ],
+   "Mississippi": [
+    120,
+    447
+   ],
+   "Missouri": [
+    164,
+    466
+   ],
+   "Montana": [
+    2,
+    0
+   ],
+   "Nebraska": [
+    17,
+    23
+   ],
+   "New Hampshire": [
+    107,
+    1135
+   ],
+   "New Jersey": [
+    199,
+    2240
+   ],
+   "New Mexico": [
+    161,
+    12
+   ],
+   "New York": [
+    139,
+    7585
+   ],
+   "North Carolina": [
+    273,
+    1731
+   ],
+   "North Dakota": [
+    1,
+    0
+   ],
+   "Ohio": [
+    30,
+    1646
+   ],
+   "Oklahoma": [
+    36,
+    174
+   ],
+   "Oregon": [
+    15,
+    2
+   ],
+   "Pennsylvania": [
+    759,
+    6824
+   ],
+   "Rhode Island": [
+    35,
+    473
+   ],
+   "South Carolina": [
+    113,
+    491
+   ],
+   "South Dakota": [
+    0,
+    2
+   ],
+   "Tennessee": [
+    79,
+    777
+   ],
+   "Texas": [
+    239,
+    1682
+   ],
+   "Vermont": [
+    22,
+    1736
+   ],
+   "Virginia": [
+    204,
+    2601
+   ],
+   "Washington": [
+    10,
+    7
+   ],
+   "West Virginia": [
+    39,
+    331
+   ],
+   "Wisconsin": [
+    536,
+    1357
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "pseudognaphalium-obtusifolium": {
+  "key": 3101060,
+  "matched": "Pseudognaphalium obtusifolium (L.) Hilliard & B.L.Burtt",
+  "states": {
+   "Alabama": [
+    25,
+    370
+   ],
+   "Arkansas": [
+    60,
+    206
+   ],
+   "California": [
+    1,
+    0
+   ],
+   "Connecticut": [
+    97,
+    181
+   ],
+   "Delaware": [
+    18,
+    39
+   ],
+   "District of Columbia": [
+    19,
+    0
+   ],
+   "Florida": [
+    137,
+    476
+   ],
+   "Georgia": [
+    73,
+    374
+   ],
+   "Illinois": [
+    31,
+    293
+   ],
+   "Indiana": [
+    113,
+    152
+   ],
+   "Iowa": [
+    18,
+    18
+   ],
+   "Kansas": [
+    189,
+    68
+   ],
+   "Kentucky": [
+    14,
+    83
+   ],
+   "Louisiana": [
+    18,
+    12
+   ],
+   "Maine": [
+    13,
+    127
+   ],
+   "Maryland": [
+    101,
+    294
+   ],
+   "Massachusetts": [
+    43,
+    923
+   ],
+   "Michigan": [
+    96,
+    214
+   ],
+   "Minnesota": [
+    95,
+    291
+   ],
+   "Mississippi": [
+    87,
+    69
+   ],
+   "Missouri": [
+    109,
+    163
+   ],
+   "Montana": [
+    3,
+    0
+   ],
+   "Nebraska": [
+    51,
+    29
+   ],
+   "New Hampshire": [
+    52,
+    150
+   ],
+   "New Jersey": [
+    169,
+    302
+   ],
+   "New York": [
+    76,
+    365
+   ],
+   "North Carolina": [
+    149,
+    596
+   ],
+   "Ohio": [
+    14,
+    180
+   ],
+   "Oklahoma": [
+    33,
+    56
+   ],
+   "Pennsylvania": [
+    492,
+    294
+   ],
+   "Rhode Island": [
+    15,
+    161
+   ],
+   "South Carolina": [
+    70,
+    145
+   ],
+   "Tennessee": [
+    27,
+    190
+   ],
+   "Texas": [
+    128,
+    843
+   ],
+   "Vermont": [
+    29,
+    49
+   ],
+   "Virginia": [
+    134,
+    549
+   ],
+   "Washington": [
+    1,
+    0
+   ],
+   "West Virginia": [
+    33,
+    42
+   ],
+   "Wisconsin": [
+    436,
+    430
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "pycnanthemum-tenuifolium": {
+  "key": 2927347,
+  "matched": "Pycnanthemum tenuifolium Schrad.",
+  "states": {
+   "Alabama": [
+    28,
+    77
+   ],
+   "Arkansas": [
+    143,
+    613
+   ],
+   "Connecticut": [
+    100,
+    91
+   ],
+   "Delaware": [
+    5,
+    12
+   ],
+   "District of Columbia": [
+    16,
+    31
+   ],
+   "Florida": [
+    1,
+    1
+   ],
+   "Georgia": [
+    20,
+    74
+   ],
+   "Illinois": [
+    113,
+    556
+   ],
+   "Indiana": [
+    91,
+    115
+   ],
+   "Iowa": [
+    6,
+    74
+   ],
+   "Kansas": [
+    199,
+    119
+   ],
+   "Kentucky": [
+    15,
+    378
+   ],
+   "Louisiana": [
+    41,
+    119
+   ],
+   "Maine": [
+    13,
+    18
+   ],
+   "Maryland": [
+    75,
+    379
+   ],
+   "Massachusetts": [
+    25,
+    120
+   ],
+   "Michigan": [
+    15,
+    84
+   ],
+   "Minnesota": [
+    0,
+    14
+   ],
+   "Mississippi": [
+    94,
+    183
+   ],
+   "Missouri": [
+    244,
+    468
+   ],
+   "Nebraska": [
+    9,
+    11
+   ],
+   "New Hampshire": [
+    26,
+    25
+   ],
+   "New Jersey": [
+    79,
+    230
+   ],
+   "New York": [
+    45,
+    308
+   ],
+   "North Carolina": [
+    86,
+    618
+   ],
+   "Ohio": [
+    10,
+    215
+   ],
+   "Oklahoma": [
+    46,
+    118
+   ],
+   "Pennsylvania": [
+    345,
+    428
+   ],
+   "Rhode Island": [
+    4,
+    21
+   ],
+   "South Carolina": [
+    11,
+    14
+   ],
+   "Tennessee": [
+    23,
+    512
+   ],
+   "Texas": [
+    66,
+    264
+   ],
+   "Vermont": [
+    32,
+    12
+   ],
+   "Virginia": [
+    128,
+    1038
+   ],
+   "West Virginia": [
+    23,
+    80
+   ],
+   "Wisconsin": [
+    19,
+    55
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "rhododendron-groenlandicum": {
+  "key": 2882984,
+  "matched": "Rhododendron groenlandicum (Oeder) Kron & Judd",
+  "states": {
+   "Alaska": [
+    225,
+    807
+   ],
+   "Connecticut": [
+    18,
+    4
+   ],
+   "Idaho": [
+    6,
+    0
+   ],
+   "Illinois": [
+    2,
+    0
+   ],
+   "Iowa": [
+    1,
+    0
+   ],
+   "Maine": [
+    93,
+    1328
+   ],
+   "Maryland": [
+    1,
+    0
+   ],
+   "Massachusetts": [
+    9,
+    167
+   ],
+   "Michigan": [
+    163,
+    943
+   ],
+   "Minnesota": [
+    276,
+    1485
+   ],
+   "Mississippi": [
+    1,
+    0
+   ],
+   "New Hampshire": [
+    151,
+    1710
+   ],
+   "New York": [
+    105,
+    524
+   ],
+   "Ohio": [
+    1,
+    0
+   ],
+   "Oregon": [
+    5,
+    0
+   ],
+   "Pennsylvania": [
+    111,
+    30
+   ],
+   "Vermont": [
+    68,
+    712
+   ],
+   "Washington": [
+    181,
+    421
+   ],
+   "Wisconsin": [
+    440,
+    849
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "ribes-sanguineum": {
+  "key": 2986130,
+  "matched": "Ribes sanguineum Pursh",
+  "states": {
+   "Alaska": [
+    0,
+    1
+   ],
+   "California": [
+    647,
+    3199
+   ],
+   "Colorado": [
+    1,
+    0
+   ],
+   "Idaho": [
+    25,
+    2
+   ],
+   "Massachusetts": [
+    1,
+    0
+   ],
+   "Nevada": [
+    0,
+    1
+   ],
+   "Oregon": [
+    304,
+    3647
+   ],
+   "Washington": [
+    279,
+    4320
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "rudbeckia-hirta": {
+  "key": 3114225,
+  "matched": "Rudbeckia hirta L.",
+  "states": {
+   "Alabama": [
+    89,
+    851
+   ],
+   "Arizona": [
+    8,
+    15
+   ],
+   "Arkansas": [
+    174,
+    1118
+   ],
+   "California": [
+    31,
+    61
+   ],
+   "Colorado": [
+    267,
+    957
+   ],
+   "Connecticut": [
+    122,
+    479
+   ],
+   "Delaware": [
+    4,
+    162
+   ],
+   "District of Columbia": [
+    6,
+    48
+   ],
+   "Florida": [
+    268,
+    1288
+   ],
+   "Georgia": [
+    95,
+    690
+   ],
+   "Idaho": [
+    19,
+    13
+   ],
+   "Illinois": [
+    112,
+    2444
+   ],
+   "Indiana": [
+    163,
+    623
+   ],
+   "Iowa": [
+    44,
+    778
+   ],
+   "Kansas": [
+    358,
+    479
+   ],
+   "Kentucky": [
+    14,
+    301
+   ],
+   "Louisiana": [
+    71,
+    452
+   ],
+   "Maine": [
+    19,
+    752
+   ],
+   "Maryland": [
+    90,
+    801
+   ],
+   "Massachusetts": [
+    25,
+    1336
+   ],
+   "Michigan": [
+    216,
+    2088
+   ],
+   "Minnesota": [
+    280,
+    3214
+   ],
+   "Mississippi": [
+    163,
+    652
+   ],
+   "Missouri": [
+    249,
+    1403
+   ],
+   "Montana": [
+    7,
+    18
+   ],
+   "Nebraska": [
+    102,
+    264
+   ],
+   "Nevada": [
+    0,
+    8
+   ],
+   "New Hampshire": [
+    37,
+    684
+   ],
+   "New Jersey": [
+    135,
+    933
+   ],
+   "New Mexico": [
+    116,
+    211
+   ],
+   "New York": [
+    130,
+    2414
+   ],
+   "North Carolina": [
+    172,
+    1062
+   ],
+   "North Dakota": [
+    36,
+    166
+   ],
+   "Ohio": [
+    32,
+    3117
+   ],
+   "Oklahoma": [
+    88,
+    933
+   ],
+   "Oregon": [
+    3,
+    40
+   ],
+   "Pennsylvania": [
+    583,
+    1525
+   ],
+   "Rhode Island": [
+    5,
+    179
+   ],
+   "South Carolina": [
+    57,
+    238
+   ],
+   "South Dakota": [
+    166,
+    418
+   ],
+   "Tennessee": [
+    59,
+    1033
+   ],
+   "Texas": [
+    597,
+    10854
+   ],
+   "Utah": [
+    1,
+    19
+   ],
+   "Vermont": [
+    59,
+    1039
+   ],
+   "Virginia": [
+    170,
+    1975
+   ],
+   "Washington": [
+    9,
+    40
+   ],
+   "West Virginia": [
+    48,
+    190
+   ],
+   "Wisconsin": [
+    566,
+    3002
+   ],
+   "Wyoming": [
+    40,
+    27
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "rumex-crispus": {
+  "key": 8195144,
+  "matched": "Rumex crispus L.",
+  "states": {
+   "Alabama": [
+    23,
+    124
+   ],
+   "Alaska": [
+    16,
+    83
+   ],
+   "Arizona": [
+    343,
+    110
+   ],
+   "Arkansas": [
+    51,
+    211
+   ],
+   "California": [
+    1282,
+    2241
+   ],
+   "Colorado": [
+    234,
+    1274
+   ],
+   "Connecticut": [
+    58,
+    178
+   ],
+   "Delaware": [
+    10,
+    43
+   ],
+   "District of Columbia": [
+    20,
+    60
+   ],
+   "Florida": [
+    33,
+    19
+   ],
+   "Georgia": [
+    29,
+    166
+   ],
+   "Hawaii": [
+    5,
+    4
+   ],
+   "Idaho": [
+    155,
+    194
+   ],
+   "Illinois": [
+    106,
+    742
+   ],
+   "Indiana": [
+    106,
+    162
+   ],
+   "Iowa": [
+    36,
+    110
+   ],
+   "Kansas": [
+    287,
+    161
+   ],
+   "Kentucky": [
+    14,
+    224
+   ],
+   "Louisiana": [
+    35,
+    237
+   ],
+   "Maine": [
+    18,
+    119
+   ],
+   "Maryland": [
+    69,
+    421
+   ],
+   "Massachusetts": [
+    68,
+    533
+   ],
+   "Michigan": [
+    119,
+    412
+   ],
+   "Minnesota": [
+    135,
+    378
+   ],
+   "Mississippi": [
+    169,
+    78
+   ],
+   "Missouri": [
+    114,
+    151
+   ],
+   "Montana": [
+    116,
+    72
+   ],
+   "Nebraska": [
+    105,
+    113
+   ],
+   "Nevada": [
+    137,
+    106
+   ],
+   "New Hampshire": [
+    41,
+    82
+   ],
+   "New Jersey": [
+    108,
+    637
+   ],
+   "New Mexico": [
+    198,
+    112
+   ],
+   "New York": [
+    74,
+    1151
+   ],
+   "North Carolina": [
+    67,
+    349
+   ],
+   "North Dakota": [
+    21,
+    31
+   ],
+   "Ohio": [
+    143,
+    404
+   ],
+   "Oklahoma": [
+    36,
+    277
+   ],
+   "Oregon": [
+    145,
+    461
+   ],
+   "Pennsylvania": [
+    343,
+    551
+   ],
+   "Rhode Island": [
+    9,
+    44
+   ],
+   "South Carolina": [
+    22,
+    57
+   ],
+   "South Dakota": [
+    99,
+    82
+   ],
+   "Tennessee": [
+    18,
+    227
+   ],
+   "Texas": [
+    254,
+    3454
+   ],
+   "Utah": [
+    94,
+    204
+   ],
+   "Vermont": [
+    32,
+    223
+   ],
+   "Virginia": [
+    107,
+    455
+   ],
+   "Washington": [
+    123,
+    446
+   ],
+   "West Virginia": [
+    25,
+    69
+   ],
+   "Wisconsin": [
+    339,
+    450
+   ],
+   "Wyoming": [
+    57,
+    33
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "salvia-columbariae": {
+  "key": 2927060,
+  "matched": "Salvia columbariae Benth.",
+  "states": {
+   "Arizona": [
+    444,
+    1083
+   ],
+   "California": [
+    2687,
+    13050
+   ],
+   "Nevada": [
+    142,
+    250
+   ],
+   "New Mexico": [
+    1,
+    0
+   ],
+   "Oregon": [
+    2,
+    0
+   ],
+   "Utah": [
+    61,
+    43
+   ],
+   "Washington": [
+    2,
+    0
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "scrophularia-californica": {
+  "key": 3170868,
+  "matched": "Scrophularia californica Cham. & Schltdl.",
+  "states": {
+   "Arizona": [
+    17,
+    0
+   ],
+   "California": [
+    1614,
+    13503
+   ],
+   "Idaho": [
+    3,
+    0
+   ],
+   "Montana": [
+    1,
+    0
+   ],
+   "Nevada": [
+    2,
+    1
+   ],
+   "New Mexico": [
+    1,
+    0
+   ],
+   "Oregon": [
+    105,
+    137
+   ],
+   "Washington": [
+    36,
+    23
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "scutellaria-lateriflora": {
+  "key": 5341325,
+  "matched": "Scutellaria lateriflora L.",
+  "states": {
+   "Alabama": [
+    10,
+    4
+   ],
+   "Arizona": [
+    19,
+    2
+   ],
+   "Arkansas": [
+    32,
+    34
+   ],
+   "California": [
+    8,
+    1
+   ],
+   "Colorado": [
+    6,
+    0
+   ],
+   "Connecticut": [
+    144,
+    141
+   ],
+   "Delaware": [
+    9,
+    7
+   ],
+   "District of Columbia": [
+    7,
+    5
+   ],
+   "Florida": [
+    5,
+    0
+   ],
+   "Georgia": [
+    9,
+    16
+   ],
+   "Idaho": [
+    18,
+    2
+   ],
+   "Illinois": [
+    73,
+    521
+   ],
+   "Indiana": [
+    116,
+    198
+   ],
+   "Iowa": [
+    33,
+    36
+   ],
+   "Kansas": [
+    129,
+    9
+   ],
+   "Kentucky": [
+    6,
+    48
+   ],
+   "Louisiana": [
+    7,
+    1
+   ],
+   "Maine": [
+    43,
+    104
+   ],
+   "Maryland": [
+    62,
+    106
+   ],
+   "Massachusetts": [
+    27,
+    226
+   ],
+   "Michigan": [
+    183,
+    396
+   ],
+   "Minnesota": [
+    307,
+    444
+   ],
+   "Mississippi": [
+    12,
+    4
+   ],
+   "Missouri": [
+    113,
+    45
+   ],
+   "Nebraska": [
+    69,
+    4
+   ],
+   "New Hampshire": [
+    90,
+    120
+   ],
+   "New Jersey": [
+    113,
+    83
+   ],
+   "New Mexico": [
+    1,
+    0
+   ],
+   "New York": [
+    101,
+    312
+   ],
+   "North Carolina": [
+    36,
+    25
+   ],
+   "North Dakota": [
+    13,
+    3
+   ],
+   "Ohio": [
+    27,
+    305
+   ],
+   "Oklahoma": [
+    6,
+    4
+   ],
+   "Oregon": [
+    68,
+    100
+   ],
+   "Pennsylvania": [
+    573,
+    196
+   ],
+   "Rhode Island": [
+    11,
+    26
+   ],
+   "South Carolina": [
+    13,
+    8
+   ],
+   "South Dakota": [
+    17,
+    13
+   ],
+   "Tennessee": [
+    19,
+    41
+   ],
+   "Texas": [
+    12,
+    0
+   ],
+   "Vermont": [
+    43,
+    182
+   ],
+   "Virginia": [
+    75,
+    103
+   ],
+   "Washington": [
+    57,
+    101
+   ],
+   "West Virginia": [
+    27,
+    30
+   ],
+   "Wisconsin": [
+    362,
+    306
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "serenoa-repens": {
+  "key": 2735055,
+  "matched": "Serenoa repens (W.Bartram) Small",
+  "states": {
+   "Alabama": [
+    11,
+    491
+   ],
+   "Arkansas": [
+    3,
+    0
+   ],
+   "District of Columbia": [
+    2,
+    0
+   ],
+   "Florida": [
+    523,
+    10912
+   ],
+   "Georgia": [
+    51,
+    410
+   ],
+   "Louisiana": [
+    8,
+    1
+   ],
+   "Minnesota": [
+    6,
+    0
+   ],
+   "Mississippi": [
+    37,
+    270
+   ],
+   "New York": [
+    1,
+    0
+   ],
+   "South Carolina": [
+    25,
+    170
+   ],
+   "Texas": [
+    1,
+    0
+   ],
+   "Washington": [
+    1,
+    0
+   ],
+   "West Virginia": [
+    1,
+    0
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "shepherdia-canadensis": {
+  "key": 5372427,
+  "matched": "Shepherdia canadensis (L.) Nutt.",
+  "states": {
+   "Alaska": [
+    179,
+    847
+   ],
+   "Arizona": [
+    16,
+    6
+   ],
+   "California": [
+    10,
+    11
+   ],
+   "Colorado": [
+    242,
+    850
+   ],
+   "Idaho": [
+    210,
+    158
+   ],
+   "Illinois": [
+    5,
+    16
+   ],
+   "Indiana": [
+    2,
+    0
+   ],
+   "Maine": [
+    2,
+    2
+   ],
+   "Michigan": [
+    153,
+    682
+   ],
+   "Minnesota": [
+    3,
+    30
+   ],
+   "Montana": [
+    163,
+    613
+   ],
+   "Nebraska": [
+    1,
+    1
+   ],
+   "Nevada": [
+    18,
+    21
+   ],
+   "New Mexico": [
+    34,
+    46
+   ],
+   "New York": [
+    35,
+    86
+   ],
+   "North Dakota": [
+    7,
+    5
+   ],
+   "Ohio": [
+    1,
+    41
+   ],
+   "Oregon": [
+    77,
+    54
+   ],
+   "Pennsylvania": [
+    1,
+    9
+   ],
+   "South Dakota": [
+    84,
+    83
+   ],
+   "Utah": [
+    69,
+    119
+   ],
+   "Vermont": [
+    44,
+    8
+   ],
+   "Washington": [
+    149,
+    360
+   ],
+   "Wisconsin": [
+    118,
+    236
+   ],
+   "Wyoming": [
+    70,
+    362
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "simmondsia-chinensis": {
+  "key": 5361949,
+  "matched": "Simmondsia chinensis (Link) C.K.Schneid.",
+  "states": {
+   "Arizona": [
+    514,
+    4541
+   ],
+   "California": [
+    573,
+    4584
+   ],
+   "Minnesota": [
+    1,
+    0
+   ],
+   "Missouri": [
+    1,
+    0
+   ],
+   "North Carolina": [
+    3,
+    0
+   ],
+   "Pennsylvania": [
+    1,
+    0
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "smilax-bona-nox": {
+  "key": 5295574,
+  "matched": "Smilax bona-nox L.",
+  "states": {
+   "Alabama": [
+    44,
+    1563
+   ],
+   "Arkansas": [
+    78,
+    725
+   ],
+   "Delaware": [
+    0,
+    5
+   ],
+   "Florida": [
+    174,
+    3692
+   ],
+   "Georgia": [
+    89,
+    1102
+   ],
+   "Illinois": [
+    3,
+    161
+   ],
+   "Indiana": [
+    126,
+    9
+   ],
+   "Kansas": [
+    35,
+    9
+   ],
+   "Kentucky": [
+    6,
+    278
+   ],
+   "Louisiana": [
+    23,
+    566
+   ],
+   "Maryland": [
+    9,
+    56
+   ],
+   "Massachusetts": [
+    0,
+    1
+   ],
+   "Mississippi": [
+    98,
+    827
+   ],
+   "Missouri": [
+    35,
+    154
+   ],
+   "Nevada": [
+    0,
+    2
+   ],
+   "North Carolina": [
+    91,
+    2075
+   ],
+   "Oklahoma": [
+    53,
+    1074
+   ],
+   "South Carolina": [
+    57,
+    1442
+   ],
+   "Tennessee": [
+    21,
+    683
+   ],
+   "Texas": [
+    525,
+    19659
+   ],
+   "Virginia": [
+    61,
+    568
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "sphaeralcea-ambigua": {
+  "key": 3152473,
+  "matched": "Sphaeralcea ambigua A.Gray",
+  "states": {
+   "Arizona": [
+    549,
+    986
+   ],
+   "California": [
+    1802,
+    7535
+   ],
+   "Colorado": [
+    1,
+    3
+   ],
+   "Idaho": [
+    1,
+    2
+   ],
+   "Missouri": [
+    3,
+    0
+   ],
+   "Nevada": [
+    531,
+    1693
+   ],
+   "New Mexico": [
+    4,
+    1
+   ],
+   "Texas": [
+    4,
+    31
+   ],
+   "Utah": [
+    24,
+    129
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "tilia-americana": {
+  "key": 3152042,
+  "matched": "Tilia americana L.",
+  "states": {
+   "Alabama": [
+    114,
+    102
+   ],
+   "Arkansas": [
+    145,
+    78
+   ],
+   "California": [
+    21,
+    4
+   ],
+   "Colorado": [
+    22,
+    16
+   ],
+   "Connecticut": [
+    136,
+    267
+   ],
+   "Delaware": [
+    3,
+    17
+   ],
+   "District of Columbia": [
+    39,
+    59
+   ],
+   "Florida": [
+    208,
+    114
+   ],
+   "Georgia": [
+    177,
+    167
+   ],
+   "Idaho": [
+    11,
+    0
+   ],
+   "Illinois": [
+    204,
+    987
+   ],
+   "Indiana": [
+    236,
+    364
+   ],
+   "Iowa": [
+    62,
+    161
+   ],
+   "Kansas": [
+    92,
+    38
+   ],
+   "Kentucky": [
+    34,
+    183
+   ],
+   "Louisiana": [
+    40,
+    26
+   ],
+   "Maine": [
+    27,
+    274
+   ],
+   "Maryland": [
+    71,
+    201
+   ],
+   "Massachusetts": [
+    67,
+    969
+   ],
+   "Michigan": [
+    216,
+    1752
+   ],
+   "Minnesota": [
+    328,
+    1422
+   ],
+   "Mississippi": [
+    68,
+    18
+   ],
+   "Missouri": [
+    141,
+    124
+   ],
+   "Montana": [
+    4,
+    0
+   ],
+   "Nebraska": [
+    91,
+    57
+   ],
+   "Nevada": [
+    3,
+    0
+   ],
+   "New Hampshire": [
+    83,
+    585
+   ],
+   "New Jersey": [
+    73,
+    499
+   ],
+   "New Mexico": [
+    2,
+    0
+   ],
+   "New York": [
+    180,
+    22935
+   ],
+   "North Carolina": [
+    191,
+    235
+   ],
+   "North Dakota": [
+    14,
+    37
+   ],
+   "Ohio": [
+    56,
+    1092
+   ],
+   "Oklahoma": [
+    23,
+    14
+   ],
+   "Oregon": [
+    3,
+    0
+   ],
+   "Pennsylvania": [
+    791,
+    1552
+   ],
+   "Rhode Island": [
+    23,
+    35
+   ],
+   "South Carolina": [
+    79,
+    37
+   ],
+   "South Dakota": [
+    23,
+    52
+   ],
+   "Tennessee": [
+    76,
+    219
+   ],
+   "Texas": [
+    166,
+    203
+   ],
+   "Utah": [
+    5,
+    1
+   ],
+   "Vermont": [
+    50,
+    1333
+   ],
+   "Virginia": [
+    106,
+    303
+   ],
+   "Washington": [
+    16,
+    0
+   ],
+   "West Virginia": [
+    74,
+    133
+   ],
+   "Wisconsin": [
+    568,
+    1785
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "trifolium-repens": {
+  "key": 5358748,
+  "matched": "Trifolium repens L.",
+  "states": {
+   "Alabama": [
+    43,
+    2253
+   ],
+   "Alaska": [
+    61,
+    604
+   ],
+   "Arizona": [
+    81,
+    133
+   ],
+   "Arkansas": [
+    46,
+    1206
+   ],
+   "California": [
+    407,
+    7322
+   ],
+   "Colorado": [
+    254,
+    817
+   ],
+   "Connecticut": [
+    57,
+    923
+   ],
+   "Delaware": [
+    18,
+    343
+   ],
+   "District of Columbia": [
+    12,
+    835
+   ],
+   "Florida": [
+    116,
+    1768
+   ],
+   "Georgia": [
+    37,
+    2133
+   ],
+   "Hawaii": [
+    8,
+    131
+   ],
+   "Idaho": [
+    180,
+    482
+   ],
+   "Illinois": [
+    43,
+    2605
+   ],
+   "Indiana": [
+    78,
+    1546
+   ],
+   "Iowa": [
+    27,
+    730
+   ],
+   "Kansas": [
+    164,
+    518
+   ],
+   "Kentucky": [
+    17,
+    1285
+   ],
+   "Louisiana": [
+    28,
+    2098
+   ],
+   "Maine": [
+    36,
+    806
+   ],
+   "Maryland": [
+    141,
+    3686
+   ],
+   "Massachusetts": [
+    26,
+    3087
+   ],
+   "Michigan": [
+    113,
+    2299
+   ],
+   "Minnesota": [
+    171,
+    1284
+   ],
+   "Mississippi": [
+    63,
+    562
+   ],
+   "Missouri": [
+    76,
+    1638
+   ],
+   "Montana": [
+    70,
+    237
+   ],
+   "Nebraska": [
+    61,
+    375
+   ],
+   "Nevada": [
+    72,
+    98
+   ],
+   "New Hampshire": [
+    47,
+    937
+   ],
+   "New Jersey": [
+    118,
+    4020
+   ],
+   "New Mexico": [
+    162,
+    401
+   ],
+   "New York": [
+    74,
+    5562
+   ],
+   "North Carolina": [
+    152,
+    6109
+   ],
+   "North Dakota": [
+    8,
+    75
+   ],
+   "Ohio": [
+    27,
+    3266
+   ],
+   "Oklahoma": [
+    20,
+    1423
+   ],
+   "Oregon": [
+    148,
+    2263
+   ],
+   "Pennsylvania": [
+    419,
+    3855
+   ],
+   "Rhode Island": [
+    8,
+    381
+   ],
+   "South Carolina": [
+    52,
+    968
+   ],
+   "South Dakota": [
+    44,
+    189
+   ],
+   "Tennessee": [
+    29,
+    2922
+   ],
+   "Texas": [
+    135,
+    6403
+   ],
+   "Utah": [
+    63,
+    258
+   ],
+   "Vermont": [
+    34,
+    893
+   ],
+   "Virginia": [
+    101,
+    4077
+   ],
+   "Washington": [
+    154,
+    2319
+   ],
+   "West Virginia": [
+    23,
+    632
+   ],
+   "Wisconsin": [
+    231,
+    1896
+   ],
+   "Wyoming": [
+    49,
+    177
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "ulmus-rubra": {
+  "key": 5361867,
+  "matched": "Ulmus rubra Muhl.",
+  "states": {
+   "Alabama": [
+    53,
+    53
+   ],
+   "Arkansas": [
+    61,
+    78
+   ],
+   "California": [
+    2,
+    0
+   ],
+   "Colorado": [
+    7,
+    0
+   ],
+   "Connecticut": [
+    90,
+    6
+   ],
+   "Delaware": [
+    6,
+    2
+   ],
+   "District of Columbia": [
+    24,
+    2
+   ],
+   "Florida": [
+    13,
+    0
+   ],
+   "Georgia": [
+    48,
+    29
+   ],
+   "Idaho": [
+    1,
+    0
+   ],
+   "Illinois": [
+    123,
+    212
+   ],
+   "Indiana": [
+    138,
+    66
+   ],
+   "Iowa": [
+    27,
+    14
+   ],
+   "Kansas": [
+    165,
+    18
+   ],
+   "Kentucky": [
+    18,
+    140
+   ],
+   "Louisiana": [
+    15,
+    7
+   ],
+   "Maine": [
+    9,
+    0
+   ],
+   "Maryland": [
+    64,
+    77
+   ],
+   "Massachusetts": [
+    25,
+    22
+   ],
+   "Michigan": [
+    64,
+    97
+   ],
+   "Minnesota": [
+    135,
+    123
+   ],
+   "Mississippi": [
+    85,
+    19
+   ],
+   "Missouri": [
+    121,
+    61
+   ],
+   "Montana": [
+    2,
+    0
+   ],
+   "Nebraska": [
+    37,
+    11
+   ],
+   "New Hampshire": [
+    25,
+    1
+   ],
+   "New Jersey": [
+    60,
+    77
+   ],
+   "New York": [
+    54,
+    378
+   ],
+   "North Carolina": [
+    102,
+    66
+   ],
+   "Ohio": [
+    22,
+    212
+   ],
+   "Oklahoma": [
+    26,
+    44
+   ],
+   "Pennsylvania": [
+    368,
+    303
+   ],
+   "Rhode Island": [
+    3,
+    7
+   ],
+   "South Carolina": [
+    43,
+    9
+   ],
+   "South Dakota": [
+    12,
+    31
+   ],
+   "Tennessee": [
+    31,
+    97
+   ],
+   "Texas": [
+    60,
+    392
+   ],
+   "Vermont": [
+    44,
+    61
+   ],
+   "Virginia": [
+    130,
+    86
+   ],
+   "Washington": [
+    2,
+    0
+   ],
+   "West Virginia": [
+    41,
+    51
+   ],
+   "Wisconsin": [
+    248,
+    320
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "umbellularia-californica": {
+  "key": 5371727,
+  "matched": "Umbellularia californica (Hook. & Arn.) Nutt.",
+  "states": {
+   "California": [
+    1521,
+    18378
+   ],
+   "Missouri": [
+    1,
+    0
+   ],
+   "New York": [
+    1,
+    0
+   ],
+   "Oregon": [
+    190,
+    586
+   ],
+   "Pennsylvania": [
+    1,
+    0
+   ],
+   "Washington": [
+    3,
+    121
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "vaccinium-vitis-idaea": {
+  "key": 2882835,
+  "matched": "Vaccinium vitis-idaea L.",
+  "states": {
+   "Alaska": [
+    575,
+    2173
+   ],
+   "Kentucky": [
+    1,
+    0
+   ],
+   "Maine": [
+    70,
+    1410
+   ],
+   "Massachusetts": [
+    6,
+    6
+   ],
+   "Michigan": [
+    1,
+    0
+   ],
+   "Minnesota": [
+    135,
+    144
+   ],
+   "New Hampshire": [
+    108,
+    1745
+   ],
+   "New York": [
+    1,
+    0
+   ],
+   "Oregon": [
+    1,
+    0
+   ],
+   "Vermont": [
+    44,
+    124
+   ],
+   "Washington": [
+    1,
+    0
+   ],
+   "Wisconsin": [
+    9,
+    3
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "vernonia-noveboracensis": {
+  "key": 8271565,
+  "matched": "Vernonia noveboracensis (L.) Willd.",
+  "states": {
+   "Alabama": [
+    3,
+    4
+   ],
+   "Connecticut": [
+    85,
+    222
+   ],
+   "Delaware": [
+    4,
+    60
+   ],
+   "District of Columbia": [
+    18,
+    99
+   ],
+   "Florida": [
+    42,
+    11
+   ],
+   "Georgia": [
+    30,
+    67
+   ],
+   "Illinois": [
+    1,
+    0
+   ],
+   "Kentucky": [
+    1,
+    2
+   ],
+   "Maine": [
+    0,
+    8
+   ],
+   "Maryland": [
+    81,
+    685
+   ],
+   "Massachusetts": [
+    15,
+    160
+   ],
+   "Michigan": [
+    1,
+    1
+   ],
+   "Missouri": [
+    5,
+    0
+   ],
+   "New Hampshire": [
+    1,
+    2
+   ],
+   "New Jersey": [
+    164,
+    465
+   ],
+   "New York": [
+    52,
+    291
+   ],
+   "North Carolina": [
+    118,
+    307
+   ],
+   "Ohio": [
+    1,
+    2
+   ],
+   "Oklahoma": [
+    1,
+    0
+   ],
+   "Pennsylvania": [
+    426,
+    801
+   ],
+   "Rhode Island": [
+    5,
+    38
+   ],
+   "South Carolina": [
+    41,
+    22
+   ],
+   "Tennessee": [
+    8,
+    40
+   ],
+   "Texas": [
+    1,
+    0
+   ],
+   "Vermont": [
+    0,
+    5
+   ],
+   "Virginia": [
+    117,
+    861
+   ],
+   "West Virginia": [
+    24,
+    63
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "vitis-rotundifolia": {
+  "key": 5372394,
+  "matched": "Vitis rotundifolia Michx.",
+  "states": {
+   "Alabama": [
+    84,
+    2190
+   ],
+   "Arkansas": [
+    89,
+    796
+   ],
+   "California": [
+    37,
+    1
+   ],
+   "Delaware": [
+    3,
+    32
+   ],
+   "District of Columbia": [
+    0,
+    12
+   ],
+   "Florida": [
+    502,
+    11763
+   ],
+   "Georgia": [
+    111,
+    4307
+   ],
+   "Illinois": [
+    2,
+    1
+   ],
+   "Indiana": [
+    0,
+    4
+   ],
+   "Kansas": [
+    1,
+    1
+   ],
+   "Kentucky": [
+    4,
+    70
+   ],
+   "Louisiana": [
+    65,
+    770
+   ],
+   "Maryland": [
+    22,
+    251
+   ],
+   "Mississippi": [
+    86,
+    653
+   ],
+   "Missouri": [
+    4,
+    32
+   ],
+   "New Jersey": [
+    2,
+    2
+   ],
+   "New York": [
+    0,
+    1
+   ],
+   "North Carolina": [
+    173,
+    5213
+   ],
+   "Ohio": [
+    1,
+    7
+   ],
+   "Oklahoma": [
+    18,
+    78
+   ],
+   "Pennsylvania": [
+    0,
+    8
+   ],
+   "South Carolina": [
+    89,
+    2095
+   ],
+   "Tennessee": [
+    32,
+    606
+   ],
+   "Texas": [
+    158,
+    1696
+   ],
+   "Virginia": [
+    82,
+    990
+   ],
+   "West Virginia": [
+    3,
+    11
+   ],
+   "Wisconsin": [
+    2,
+    0
+   ]
+  },
+  "status": "ACCEPTED"
+ }
+}

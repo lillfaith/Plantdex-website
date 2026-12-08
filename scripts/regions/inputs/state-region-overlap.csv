@@ -1,0 +1,127 @@
+state,region,cells,state_cells,share
+Alabama,AP,300,1289,0.2327
+Alabama,SE,973,1289,0.7548
+Alabama,GC,16,1289,0.0124
+Arizona,SW,2919,2919,1.0000
+Arkansas,AP,639,1363,0.4688
+Arkansas,SE,346,1363,0.2539
+Arkansas,GC,378,1363,0.2773
+California,RM,170,4158,0.0409
+California,SW,1018,4158,0.2448
+California,PC,2970,4158,0.7143
+Colorado,GP,1177,2800,0.4204
+Colorado,RM,1160,2800,0.4143
+Colorado,SW,463,2800,0.1654
+Connecticut,NF,19,131,0.1450
+Connecticut,NE,112,131,0.8550
+Delaware,NE,1,48,0.0208
+Delaware,SE,1,48,0.0208
+Delaware,GC,46,48,0.9583
+District of Columbia,NE,1,2,0.5000
+District of Columbia,SE,1,2,0.5000
+Florida,SE,210,1383,0.1518
+Florida,GC,1173,1383,0.8482
+Georgia,AP,149,1471,0.1013
+Georgia,SE,1061,1471,0.7213
+Georgia,GC,261,1471,0.1774
+Idaho,RM,2441,2441,1.0000
+Illinois,SE,37,1554,0.0238
+Illinois,GC,2,1554,0.0013
+Illinois,MW,1515,1554,0.9749
+Indiana,SE,164,989,0.1658
+Indiana,MW,825,989,0.8342
+Iowa,MW,1577,1577,1.0000
+Kansas,AP,1,2198,0.0005
+Kansas,MW,407,2198,0.1852
+Kansas,GP,1790,2198,0.8144
+Kentucky,AP,317,1069,0.2965
+Kentucky,SE,603,1069,0.5641
+Kentucky,GC,5,1069,0.0047
+Kentucky,MW,144,1069,0.1347
+Louisiana,SE,533,1146,0.4651
+Louisiana,GC,613,1146,0.5349
+Maine,NF,930,962,0.9667
+Maine,NE,32,962,0.0333
+Maryland,NE,70,278,0.2518
+Maryland,AP,43,278,0.1547
+Maryland,SE,61,278,0.2194
+Maryland,GC,104,278,0.3741
+Massachusetts,NF,70,229,0.3057
+Massachusetts,NE,159,229,0.6943
+Michigan,NF,949,1702,0.5576
+Michigan,MW,753,1702,0.4424
+Minnesota,NF,1047,2561,0.4088
+Minnesota,MW,1083,2561,0.4229
+Minnesota,GP,431,2561,0.1683
+Mississippi,SE,970,1191,0.8144
+Mississippi,GC,221,1191,0.1856
+Missouri,AP,812,1862,0.4361
+Missouri,SE,10,1862,0.0054
+Missouri,GC,95,1862,0.0510
+Missouri,MW,945,1862,0.5075
+Montana,GP,2964,4526,0.6549
+Montana,RM,1562,4526,0.3451
+Nebraska,MW,382,2178,0.1754
+Nebraska,GP,1796,2178,0.8246
+Nevada,RM,2648,3025,0.8754
+Nevada,SW,365,3025,0.1207
+Nevada,PC,12,3025,0.0040
+New Hampshire,NF,219,268,0.8172
+New Hampshire,NE,49,268,0.1828
+New Jersey,NF,24,210,0.1143
+New Jersey,NE,156,210,0.7429
+New Jersey,AP,16,210,0.0762
+New Jersey,GC,14,210,0.0667
+New Mexico,GP,1026,3070,0.3342
+New Mexico,RM,264,3070,0.0860
+New Mexico,SW,1780,3070,0.5798
+New York,NF,402,1402,0.2867
+New York,NE,549,1402,0.3916
+New York,AP,451,1402,0.3217
+North Carolina,AP,211,1276,0.1654
+North Carolina,SE,713,1276,0.5588
+North Carolina,GC,352,1276,0.2759
+North Dakota,GP,2201,2201,1.0000
+Ohio,NE,234,1136,0.2060
+Ohio,AP,328,1136,0.2887
+Ohio,SE,17,1136,0.0150
+Ohio,MW,557,1136,0.4903
+Oklahoma,AP,308,1802,0.1709
+Oklahoma,SE,77,1802,0.0427
+Oklahoma,MW,135,1802,0.0749
+Oklahoma,GP,1282,1802,0.7114
+Oregon,RM,1593,2824,0.5641
+Oregon,PC,1231,2824,0.4359
+Pennsylvania,NF,8,1258,0.0064
+Pennsylvania,NE,217,1258,0.1725
+Pennsylvania,AP,1030,1258,0.8188
+Pennsylvania,GC,3,1258,0.0024
+Rhode Island,NE,28,28,1.0000
+South Carolina,AP,13,787,0.0165
+South Carolina,SE,508,787,0.6455
+South Carolina,GC,266,787,0.3380
+South Dakota,MW,42,2222,0.0189
+South Dakota,GP,2085,2222,0.9383
+South Dakota,RM,95,2222,0.0428
+Tennessee,AP,411,1083,0.3795
+Tennessee,SE,652,1083,0.6020
+Tennessee,GC,20,1083,0.0185
+Texas,SE,1131,6515,0.1736
+Texas,GC,545,6515,0.0837
+Texas,GP,3974,6515,0.6100
+Texas,SW,865,6515,0.1328
+Utah,RM,1383,2279,0.6068
+Utah,SW,896,2279,0.3932
+Vermont,NF,247,283,0.8728
+Vermont,NE,36,283,0.1272
+Virginia,NE,80,1085,0.0737
+Virginia,AP,402,1085,0.3705
+Virginia,SE,510,1085,0.4700
+Virginia,GC,93,1085,0.0857
+Washington,RM,1023,2100,0.4871
+Washington,PC,1077,2100,0.5129
+West Virginia,AP,646,646,1.0000
+Wisconsin,NF,532,1650,0.3224
+Wisconsin,MW,1118,1650,0.6776
+Wyoming,GP,737,2762,0.2668
+Wyoming,RM,2025,2762,0.7332

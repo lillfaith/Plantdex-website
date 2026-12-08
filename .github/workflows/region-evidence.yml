@@ -1,0 +1,27 @@
+name: Region evidence (GBIF by state, read-only)
+# Read-only: queries public api.gbif.org only; no secret, no Supabase, nothing production. Runs on push to this research
+# branch (a workflow_dispatch file must be on the default branch, which deploys the site) and uploads one JSON artifact.
+on:
+  push:
+    branches: [expansion/b]
+    paths:
+      - scripts/regions/collect_state_evidence_85.py
+      - .github/workflows/region-evidence.yml
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p build && python3 scripts/regions/collect_state_evidence_85.py > build/state-evidence-85.json
+      - name: Print result (so it can be read from the job log)
+        run: |
+          echo "BEGIN-EVIDENCE"
+          python3 -c "import json;print(json.dumps(json.load(open('build/state-evidence-85.json')),separators=(',',':'),sort_keys=True))"
+          echo "END-EVIDENCE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: state-evidence-85
+          path: build/state-evidence-85.json
+          retention-days: 30
