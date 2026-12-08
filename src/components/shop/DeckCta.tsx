@@ -143,9 +143,11 @@ export function DeckCta({
   // 256 is exactly four fifths of 320 rather than a number that looked right. A proportion
   // that can be stated is the difference between a deliberate relationship and an arbitrary
   // one, and 188 was arbitrary — it was whatever the text happened to measure.
+  // V1.1: the lavender pill was off-identity on a real device (owner recording); Home's buy link is now the same
+  // quiet gold outline as the others, so the scan key is the one filled action on that page.
   const button =
     placement === 'home'
-      ? 'min-h-14 w-full max-w-[16rem] px-8 text-base bg-violet-300 text-violet-deep shadow-card hover:bg-violet-200 focus-visible:ring-violet-200'
+      ? 'min-h-12 px-8 text-sm border border-gold-400/70 text-gold-300 hover:bg-gold-400 hover:text-plum-900 focus-visible:ring-gold-300'
       : 'min-h-12 px-6 text-sm border border-gold-400/70 text-gold-300 hover:bg-gold-400 hover:text-plum-900 focus-visible:ring-gold-300';
 
   const shared = `inline-flex items-center justify-center rounded-full font-bold transition focus-visible:ring-2 focus-visible:outline-none ${button}`;

@@ -11,6 +11,10 @@ import { homeCandidates, homeStateFor, homeWaiting, type HomeStateId } from '@/l
 import { nextStepFor } from '@/lib/mastery';
 import { DuskScene } from './FirstTimeHome';
 import { Insignia } from '../ui/Insignia';
+import { PlantSprite } from '../PlantSprite';
+import { recentFinds } from '@/lib/profile-stats';
+import { getCollectibleCard } from '@/lib/deck';
+import { GARDEN_STAGE_BY_MASTERY } from '@/lib/garden';
 
 /**
  * Home for a player who has found at least one plant. The centerpiece is chosen by
@@ -46,6 +50,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
   const waiting = homeWaiting(input).filter((w) => w !== which).slice(0, 2);
   const { toLearn, toMaster } = homeCandidates(state);
   const fc = fieldCardProgress(progress.xp);
+  const recent = recentFinds(state, 4);
 
   const earned = ACHIEVEMENTS.filter((a) => state.achievements[a.id]);
   const latestEarned = [...earned]
@@ -144,6 +149,25 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
         <Link href="/scan" className="d2-btn d2-btn--primary mt-4">
           Scan a plant
         </Link>
+      )}
+
+      {recent.length > 0 && (
+        <div className="mt-5" data-home-companions="true">
+          <h2 className="d2-eyebrow">Your companions</h2>
+          <ul className="mt-2 flex items-end gap-2" aria-label="Your most recent finds">
+            {recent.map((f) => {
+              const h = getCollectibleCard(f.herbId);
+              return h ? (
+                <li key={f.herbId} className="min-w-0 flex-1 text-center">
+                  <Link href={`/herbdex/${h.id}`} className="block">
+                    <PlantSprite herbId={h.id} stage={GARDEN_STAGE_BY_MASTERY[f.stage]} fit alt="" className="w-full" />
+                    <span className="d2-cap block truncate">{h.commonName}</span>
+                  </Link>
+                </li>
+              ) : null;
+            })}
+          </ul>
+        </div>
       )}
 
       {waiting.length > 0 && (
