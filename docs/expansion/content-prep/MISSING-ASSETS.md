@@ -9,7 +9,7 @@ Generated from `assets-inventory-85.csv` (`scripts/content-prep/build_asset_inve
 | Asset | READY | NEEDS APPROVAL | NEEDS PROCESSING | MISSING | CONFLICT |
 |---|---|---|---|---|---|
 | Front + back PNG, print PDF (sources) | 23 | 62 | - | 0 | 0 |
-| Main cutout | 5 | 46+ (see csv: 79 present, 18 approved) | - | 6 | 0 |
+| Main cutout | 18 | 61 | - | 6 | 0 |
 | Pixel icon (24x24) | 5 | 80 | - | 0 | 0 |
 | Tall preview | 5 | 5 | - | 75 | 0 |
 | Art-less card base | 75 | 0 | - | 10 | 0 |
@@ -17,14 +17,12 @@ Generated from `assets-inventory-85.csv` (`scripts/content-prep/build_asset_inve
 | Idle sheet, sprout, growing, flowering still, authored module | 0 | 0 | - | 80 each | 5 each (#57-61) |
 | `sprites.json` manifest entry | 0 | - | - | 85 | - |
 
-(Main cutout exact split in the CSV: READY 18 per `inventory-85.csv` approval, `assets-inventory-85.csv` reports READY 18, EXISTS-NEEDS APPROVAL 61, MISSING 6; the table row above is a summary, the CSV is authoritative.)
-
 ## Specific gaps
 - **Main cutout MISSING:** #97, #98, #99, #100, #101, #129 (fronts exist; the cutout cannot be reused). 25 cutouts are generated or AI-reconstructed; no photograph or generation licence record exists for any card.
 - **Tall preview MISSING:** 75 (baked into the back art only). Not read by the app.
 - **Art-less card base MISSING:** #57-61, #67-71. Not read by the app.
 - **Garden sprites, 3 stages:** 80 cards have no authored `scripts/sprite_sources/<id>.py`, so none of idle/sprout/growing/flowering can be built. #57-61 have draft sprites in the draft branch but their `sprite-brief.json` still reads "BRIEF ONLY" while a commit records approval: CONFLICT until the owner rules. Draft sprites use an `expansion/sprites/src` layout, not `scripts/sprite_sources`, and have never been run through `build_sprites.py` or `audit_sprites.py`.
-- **Approval not recorded:** 62 cards (all of #62-141 except the 18 on approved packages: see `inventory-85.csv` `art_status`).
+- **Approval not recorded:** 62 cards (`inventory-85.csv` `art_status`: 23 cards sit on packages whose commit records approval).
 - **`PlantDex_Usable_Parts_Guide_57-142.pdf` was not supplied** (also unavailable to the research return).
 - **Print PDFs** exist for 85, but their page count (two pages: front, back) was not verified here; `build_deck.py` fails on a PDF it cannot render.
 
