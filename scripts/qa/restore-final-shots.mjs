@@ -8,14 +8,16 @@ import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFile, stat, mkdir } from 'node:fs/promises';
 import { join, extname, normalize } from 'node:path';
+import { createHash } from 'node:crypto';
 const { chromium } = createRequire(import.meta.url)(join(process.env.NODE_PATH || '/opt/node22/lib/node_modules', 'playwright'));
 const [OUT, SHOTS, PORT = '8911'] = process.argv.slice(2);
 await mkdir(SHOTS, { recursive: true });
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.txt': 'text/plain', '.svg': 'image/svg+xml' };
 createServer(async (req, res) => { let f = join(OUT, normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname))); try { if ((await stat(f)).isDirectory()) f = join(f, 'index.html'); res.writeHead(200, { 'content-type': MIME[extname(f)] ?? 'application/octet-stream' }); res.end(await readFile(f)); } catch { res.writeHead(404); res.end('nf'); } }).listen(Number(PORT));
 const b = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const seen = new Map();
 const T = '2026-11-01T10:00:00.000Z';
-const mk = (d, l, m) => ({ version: 1, discoveries: Object.fromEntries(d.map((k) => [k, T])), learned: Object.fromEntries(l.map((k) => [k, T])), mastered: Object.fromEntries(m.map((k) => [k, T])), research: {}, achievements: {} });
+const mk = (d, l, m) => ({ version: 3, discoveries: Object.fromEntries(d.map((k) => [k, T])), learned: Object.fromEntries(l.map((k) => [k, T])), mastered: Object.fromEntries(m.map((k) => [k, T])), research: {}, achievements: {} });
 const DAN = 'taraxacum-officinale';
 const STATES = {
   zero: null,
@@ -43,8 +45,17 @@ for (const [w, h] of [[390, 844], [320, 568]]) for (const [name, path, state, t2
   const p = await c.newPage();
   await p.goto(`http://127.0.0.1:${PORT}${path}`); await p.waitForTimeout(1400);
   if (zoom === 2) await p.addStyleTag({ content: 'html{font-size:200% !important}' });
+  // A plant profile's states differ in the character panel (stage ribbon, growth word, next action), which sits below the card; at 320x568 the top of the
+  // page is the same card in every state, which is how three different states once produced byte-identical files. Frame the panel instead.
+  if (name.startsWith('profile-')) { await p.addStyleTag({ content: '.earned-card{display:none!important}' }); await p.evaluate(() => document.querySelector('section[aria-label$="overview"]')?.scrollIntoView({ block: 'start' })); await p.waitForTimeout(300); }
+  let barShown = true;
+  if (name === 'collections-bar') { barShown = await p.evaluate(() => { const el = document.querySelector('[data-testid="expansion-section"]'); el?.scrollIntoView({ block: 'start' }); return !!el; }); await p.waitForTimeout(300); }
   const tag = `${name}_${w}${zoom === 2 ? '-200' : ''}`;
-  await p.screenshot({ path: join(SHOTS, `${tag}.png`) });
+  const buf = await p.screenshot({ path: join(SHOTS, `${tag}.png`) });
+  const hash = createHash('sha1').update(buf).digest('hex'); const key = `${w}/${zoom}/${hash}`;
+  if (name === 'collections-bar' && !barShown) console.log(`NOTE ${tag}: the Collections bar is not rendered in this build (expansion draft gating is off), so this state equals collection-populated by design`);
+  else if (seen.has(key)) console.log(`DUP  ${tag} is byte-identical to ${seen.get(key)} (a state was not seeded or not framed)`);
+  seen.set(key, tag);
   if (['home-new', 'home-returning', 'collection-populated', 'profile-mastered', 'player-profile', 'garden-populated', 'explore', 'collections-bar'].includes(name) && zoom === 1) await p.screenshot({ path: join(SHOTS, `${tag}-full.png`), fullPage: true });
   const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   console.log(`${over > 1 ? 'OVER' : 'ok  '} ${tag} overflow=${over}`);
