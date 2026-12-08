@@ -462,6 +462,7 @@
         "capacitor.config.ts",
         "ios/**",
         "src/lib/native-wrapper/**",
+        "src/lib/native-layout*",
         "scripts/ios-*"
       ]
     },
