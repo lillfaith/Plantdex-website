@@ -54,9 +54,9 @@ on:
           - redeem-deck-code
       expansion_mode:
         description: >-
-          `active` also sets the PLANTDEX_EXPANSION project secret to `active` BEFORE deploying, so the deployed
+          `active` bakes mode=active into the deployed bundle (runner checkout only, nothing committed), so the deployed
           functions recompute against the owner-approved expansion cards. TEST ONLY (refused for any other project).
-          `off` (default) touches no secret.
+          `off` (default) deploys the committed mode, which is off.
         required: false
         default: 'off'
         type: choice
@@ -224,13 +224,14 @@ jobs:
           echo "Functions: $FUNCTIONS"
           echo "FUNCTIONS=$FUNCTIONS" >> "$GITHUB_ENV"
 
-      - name: Set the expansion mode secret (TEST only)
-        # PLANTDEX_EXPANSION is not a credential: its value is the literal word `active`. It is read by the edge runtime
-        # (src/lib/expansion.ts as synced to _shared) and unset means the expansion is off. A literal TEST-ref comparison
-        # refuses any other project, so no input can switch a production function onto unapproved-for-production cards.
+      - name: Bake the expansion mode into the deployed bundle (TEST only)
+        # THE PROJECT'S ACCESS TOKEN CANNOT WRITE FUNCTION SECRETS (HTTP 403, missing edge_functions_secrets_write), so the
+        # mode cannot be set as PLANTDEX_EXPANSION. The functions read that secret first and otherwise fall back to
+        # `_shared/herbdex/expansion-mode.json`, which sync-edge-shared always writes as "off" and which this step - AFTER the
+        # copy-drift check above - rewrites to "active" in the runner's checkout only. Nothing is committed. A literal TEST-ref
+        # comparison refuses any other project, so no input can bake the expansion into a production function.
         if: ${{ inputs.expansion_mode == 'active' }}
         env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           PROJECT_REF: ${{ inputs.project_ref }}
         run: |
           set -euo pipefail
@@ -238,12 +239,9 @@ jobs:
             echo "::error::expansion_mode=active is TEST-only (vgjehmwcpavflbfhbbrp). Refusing $PROJECT_REF."
             exit 1
           fi
-          code=$(curl -sS -o /tmp/secret-response.json -w '%{http_code}' -X POST \
-            "https://api.supabase.com/v1/projects/$PROJECT_REF/secrets" \
-            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
-            --data '[{"name":"PLANTDEX_EXPANSION","value":"active"}]')
-          echo "Set PLANTDEX_EXPANSION=active on $PROJECT_REF: HTTP $code"
-          if [ "$code" != "200" ] && [ "$code" != "201" ]; then head -c 500 /tmp/secret-response.json; exit 1; fi
+          printf '{\n  "mode": "active"\n}\n' > supabase/functions/_shared/herbdex/expansion-mode.json
+          cat supabase/functions/_shared/herbdex/expansion-mode.json
+          echo "Baked mode=active for $PROJECT_REF (runner checkout only; not committed)."
 
       - name: Deploy
         env:

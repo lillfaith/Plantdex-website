@@ -1,12 +1,15 @@
 import activeJson from './active-expansion.json' with { type: 'json' };
 import draftJson from './herbs-expansion.json' with { type: 'json' };
 import approvalJson from './expansion-approved.json' with { type: 'json' };
+import modeJson from './expansion-mode.json' with { type: 'json' };
 import type { Herb } from './types.ts';
 
 /**
  * THE EXPANSION ACTIVATION GATE (cards #57-141, collection-02 placeholder).
  *
- * Three build modes, selected by NEXT_PUBLIC_EXPANSION (Deno: the PLANTDEX_EXPANSION secret):
+ * Three build modes, selected by NEXT_PUBLIC_EXPANSION (Deno: the PLANTDEX_EXPANSION secret, else the
+ * `_shared/herbdex/expansion-mode.json` default, which is committed as "off" and is rewritten to "active" only by
+ * a TEST deploy - the project's access token has no permission to write function secrets):
  *
  *   off     (default)  the public build. No expansion card, route, asset, id or synonym exists.
  *   test               a PRIVATE review build: all 85 cards; unapproved ones carry a draft banner.
@@ -61,6 +64,7 @@ function readMode(): ExpansionMode {
       raw = undefined;
     }
   }
+  if (!raw) raw = (modeJson as { mode?: string }).mode;
   return raw === 'test' || raw === 'active' ? raw : 'off';
 }
 

@@ -134,7 +134,7 @@ export function rewriteForDeno(name, source) {
     const staticDraft = repointed
       .replace(
         "import activeJson from '@/data/active-expansion.json';",
-        "import activeJson from './active-expansion.json' with { type: 'json' };\nimport draftJson from './herbs-expansion.json' with { type: 'json' };\nimport approvalJson from './expansion-approved.json' with { type: 'json' };",
+        "import activeJson from './active-expansion.json' with { type: 'json' };\nimport draftJson from './herbs-expansion.json' with { type: 'json' };\nimport approvalJson from './expansion-approved.json' with { type: 'json' };\nimport modeJson from './expansion-mode.json' with { type: 'json' };",
       )
       .replace(
         /const DRAFT: DraftFile = process\.env\.NEXT_PUBLIC_EXPANSION === 'test' \|\| process\.env\.NEXT_PUBLIC_EXPANSION === 'active' \? \(require\('\.\.\/data\/herbs-expansion\.json'\) as DraftFile\) : EMPTY_DRAFT;/,
@@ -143,6 +143,10 @@ export function rewriteForDeno(name, source) {
       .replace(
         /const APPROVAL: ApprovalFile = process\.env\.NEXT_PUBLIC_EXPANSION === 'test' \|\| process\.env\.NEXT_PUBLIC_EXPANSION === 'active' \? \(require\('\.\.\/data\/expansion-approved\.json'\) as ApprovalFile\) : EMPTY_APPROVAL;/,
         "const APPROVAL: ApprovalFile = EXPANSION_MODE !== 'off' ? (approvalJson as unknown as ApprovalFile) : EMPTY_APPROVAL;",
+      )
+      .replace(
+        "  // EDGE-SYNC-MARKER: mode default (Deno only; rewritten to read ./expansion-mode.json, a build-time constant for TEST deploys).\n",
+        "  if (!raw) raw = (modeJson as { mode?: string }).mode;\n",
       )
       .replace('// eslint-disable-next-line @typescript-eslint/no-require-imports\n', '');
     return addExplicitExtensions(staticDraft);
@@ -165,6 +169,9 @@ export function syncEdgeShared(root) {
   copyFileSync(join(root, 'src', 'data', 'herbs-expansion.json'), join(destDir, 'herbs-expansion.json'));
   copyFileSync(join(root, 'src', 'data', 'active-expansion.json'), join(destDir, 'active-expansion.json'));
   copyFileSync(join(root, 'src', 'data', 'expansion-approved.json'), join(destDir, 'expansion-approved.json'));
+  // The Deno default mode. ALWAYS written as "off" here; only a TEST deploy rewrites it (deploy-function.yml, after the
+  // copy-drift check), so a committed tree can never make a function activate the expansion by itself.
+  writeFileSync(join(destDir, 'expansion-mode.json'), JSON.stringify({ mode: 'off' }, null, 2) + '\n');
   return destDir;
 }
 

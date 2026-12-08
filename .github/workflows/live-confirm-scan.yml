@@ -19,6 +19,15 @@ name: Live confirm_scan checks (TEST project only)
 # `live-confirm-scan-e2e-guard.test.ts` still pins the TEST-only properties.
 on:
   workflow_dispatch:
+    inputs:
+      suite:
+        description: confirm-scan (default, e2e/scans-confirm.e2e.test.ts) or expansion (e2e/expansion.e2e.test.ts, run with NEXT_PUBLIC_EXPANSION=active)
+        required: false
+        default: confirm-scan
+        type: choice
+        options:
+          - confirm-scan
+          - expansion
 
 concurrency:
   group: live-confirm-scan
@@ -55,6 +64,7 @@ jobs:
           # A repository VARIABLE, not a secret: the anon key is public by design (it ships in every client
           # bundle; Row Level Security is the boundary). This job therefore holds NO secret at all.
           TEST_ANON_KEY: ${{ vars.TEST_SUPABASE_ANON_KEY }}
+          SUITE: ${{ inputs.suite }}
         run: |
           set -euo pipefail
           if [ -z "$TEST_ANON_KEY" ]; then
@@ -96,7 +106,13 @@ jobs:
           export NEXT_PUBLIC_SUPABASE_URL="https://$PROJECT_REF.supabase.co"
           export NEXT_PUBLIC_SUPABASE_ANON_KEY="$TEST_ANON_KEY"
           set +e
-          npx vitest run --config vitest.e2e.config.ts e2e/scans-confirm.e2e.test.ts --reporter=verbose 2>&1 | tee "$RUNNER_TEMP/live.log"
+          SUITE_FILE=e2e/scans-confirm.e2e.test.ts
+          if [ "${SUITE:-confirm-scan}" = "expansion" ]; then
+            SUITE_FILE=e2e/expansion.e2e.test.ts
+            export NEXT_PUBLIC_EXPANSION=active
+          fi
+          echo "Suite file: $SUITE_FILE (project $PROJECT_REF)"
+          npx vitest run --config vitest.e2e.config.ts "$SUITE_FILE" --reporter=verbose 2>&1 | tee "$RUNNER_TEMP/live.log"
           code=${PIPESTATUS[0]}
           set -e
           if [ "$code" != "0" ] && grep -q "Email not confirmed" "$RUNNER_TEMP/live.log"; then

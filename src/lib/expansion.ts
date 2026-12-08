@@ -4,7 +4,9 @@ import type { Herb } from './types';
 /**
  * THE EXPANSION ACTIVATION GATE (cards #57-141, collection-02 placeholder).
  *
- * Three build modes, selected by NEXT_PUBLIC_EXPANSION (Deno: the PLANTDEX_EXPANSION secret):
+ * Three build modes, selected by NEXT_PUBLIC_EXPANSION (Deno: the PLANTDEX_EXPANSION secret, else the
+ * `_shared/herbdex/expansion-mode.json` default, which is committed as "off" and is rewritten to "active" only by
+ * a TEST deploy - the project's access token has no permission to write function secrets):
  *
  *   off     (default)  the public build. No expansion card, route, asset, id or synonym exists.
  *   test               a PRIVATE review build: all 85 cards; unapproved ones carry a draft banner.
@@ -59,6 +61,7 @@ function readMode(): ExpansionMode {
       raw = undefined;
     }
   }
+  // EDGE-SYNC-MARKER: mode default (Deno only; rewritten to read ./expansion-mode.json, a build-time constant for TEST deploys).
   return raw === 'test' || raw === 'active' ? raw : 'off';
 }
 

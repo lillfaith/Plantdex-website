@@ -21,11 +21,17 @@ describe('TEST-only seeds and probes', () => {
   it('still accepts only a file NAME, never a path', () => {
     expect(mig).toContain('*/*|..*) echo "::error::Give a file name, not a path."');
   });
-  it('deploy-function sets the expansion secret only for TEST, only to the literal word active', () => {
+  it('deploy-function bakes mode=active only for TEST, only into the runner checkout, after the drift check', () => {
     expect(dep).toContain(`[ "$PROJECT_REF" != "${TEST_REF}" ]`);
-    expect(dep).toContain("'[{\"name\":\"PLANTDEX_EXPANSION\",\"value\":\"active\"}]'");
     expect(dep).toContain("if: ${{ inputs.expansion_mode == 'active' }}");
-    expect(dep.indexOf('Set the expansion mode secret')).toBeLessThan(dep.indexOf('- name: Deploy\n'));
+    expect(dep).toContain('supabase/functions/_shared/herbdex/expansion-mode.json');
+    expect(dep.indexOf('Fail if the generated copies were out of date')).toBeLessThan(dep.indexOf('Bake the expansion mode'));
+    expect(dep.indexOf('Bake the expansion mode')).toBeLessThan(dep.indexOf('- name: Deploy\n'));
+    expect(dep).not.toContain('PLANTDEX_EXPANSION","value"'); // the token cannot write secrets; nothing tries to
+  });
+  it('the committed default mode is off, and the sync always writes off', () => {
+    expect(JSON.parse(read('supabase/functions/_shared/herbdex/expansion-mode.json'))).toEqual({ mode: 'off' });
+    expect(read('scripts/sync-edge-shared.mjs')).toContain("JSON.stringify({ mode: 'off' }");
   });
   it('the production ref never appears in a seed or probe, and probes are read-only', () => {
     for (const f of ['check-state.sql', 'test-expansion-approved.sql', 'test-expansion-approved.rollback.sql']) {
