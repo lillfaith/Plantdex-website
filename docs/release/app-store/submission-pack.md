@@ -72,3 +72,58 @@ The app uses only standard HTTPS/TLS (OS-provided) to reach Supabase, the identi
 8. TEST Supabase allow-list entry for `capacitor://localhost` auth redirects; decide universal links; decide haptics.
 9. Content rights for card art and photographs (licence confirmation for the live 54).
 10. Safety review of the 4.2 and 1.4.1 positions with a real device pass (`v1-real-device-checklist.md`).
+
+---
+# V1 update (lane A, 2026-12-08): what is READY, what needs the owner, what is blocked
+
+Nothing is submitted. Sections 1-8 above stay the draft source; this section supersedes them where it differs.
+
+## 9. Status table
+| Item | Status | Note |
+|---|---|---|
+| Name, subtitle, description, keywords, promo text (section 1) | READY (draft copy; owner approves) | No medical, safety, price, date or scarcity claims. Name availability: NEEDS OWNER |
+| Support URL, marketing URL, copyright entity | NEEDS OWNER | A real support contact page or email is mandatory |
+| Privacy policy URL `https://plantdex.online/privacy/` | READY | Must still match behaviour at the shipped version (re-read before submit) |
+| Privacy nutrition label (section 4 + 10 below) | READY for owner/legal sign-off | Derived from what the code stores |
+| Age rating answers (section 5) | READY | CHECK the medical-information question against Apple's current wording |
+| Camera + photo-library usage strings | READY | In `Info.plist`; camera is for the in-app capture, library for identify only |
+| Export compliance | READY | Standard HTTPS only, `ITSAppUsesNonExemptEncryption = false` |
+| App icon | NEEDS OWNER | Draft is an upscale of a 640x683 logo; a 1024px master is required |
+| Screenshots 6.9in / 6.5in | READY as stand-ins, regenerated last from the final build (mocked network); real-device ones NEEDS OWNER | See section 13 |
+| Apple Developer account, Team, bundle id registration, certificates | BLOCKED on owner | See `docs/release/v1/ios-install.md` |
+| First Xcode build and device pass | BLOCKED (not run; needs a Mac) | `v1-real-device-checklist.md` |
+| Reviewer demo account | NEEDS OWNER | Section 11 |
+| Production backend ready | BLOCKED | Section 12 |
+| Auth emails inside the app (universal links) | NEEDS OWNER (decision) | Links open Safari, not the app; use password sign-in or build universal links |
+| Donation / shop external links | NEEDS OWNER | CHECK Apple external-link and purchase rules; consider hiding in the app build |
+| Content rights for card art and photographs | NEEDS OWNER | Licence confirmation |
+
+## 10. Privacy label cross-check against the code
+- Email, user id: Supabase Auth, signed-in only. Linked, not tracking.
+- Display name, region id (state level), counts: only if the player opts into the Field Board (`leaderboard_participants`); nothing else is public.
+- Photos: scan photos are re-encoded on device (EXIF/GPS dropped), sent to the identification provider and not stored by Plantdex; sighting photos are stored privately only when the player saves a sighting.
+- Journal notes, sightings, discoveries, learned, mastered, research completions, achievements, scans (provider's top candidate and the chosen one): stored per user, exported and deleted with the account (`account-security.test.ts` keeps export and delete lists equal).
+- Location: never requested; no coordinates kept. Analytics: cookieless Plausible event names, no properties, no ids. Tracking: none, no ATT prompt.
+- Third parties: identification provider (images), Supabase (processor), Plausible (counts).
+
+## 11. Account deletion verification (guideline 5.1.1(v)) and reviewer demo plan
+Steps to verify on a TEST account before submitting: Profile (bottom) > Delete account > confirm. Expect: server removes photos, then rows, then the auth user; local data clears only after the server confirms; signing in again with the same email fails. Check in the TEST dashboard that the user and its `storage` folder are gone. The delete function reads no request body (identity from the caller's token). The path is in-app, no email request needed.
+
+Reviewer demo account: NEEDS OWNER. Options: (a) a review build pointed at the production backend with a dedicated demo account, created by the owner with a secure password never committed; or (b) a review build on TEST. Either way the demo account needs no real plant: Collection cards, Garden, Field Research and Profile work without a scan. Recommendation: (a), because a reviewer on TEST depends on TEST staying up and migrated.
+
+## 12. Production backend checklist (not started; never run from this repo's automation)
+1. Migrations absent on production and required by this build: 0014 (confirm scan), 0016 (capture enforcement), 0017 (daily research offers), 0018 (receipt confidence floor), 0019 (leaderboard journal zero), plus any lane B migration the integrated build needs. **Never apply 0015 to production** (it stores ids a build does not serve; see `v1-pre-enforcement-findings.md` F-12). Apply in order, one at a time, after `docs/release/production-security-posture-check.sql` and `test-apply-plan-0017-0019.md`.
+2. Edge functions to deploy after the sync: `identify-plant`, `herbdex-action`, `seed-packet`, `delete-account`, `challenge-submit`, `redeem-deck-code` (`npm run sync:edge-shared`, then deploy; `npm run check:edge` first).
+3. Secrets set in the production project (values never printed or committed): identification provider key and `PLANT_IDENTIFICATION_PROVIDER`, `SPECIES_ATTESTATION_SECRET`, `SCAN_QUOTA_SALT` (or rely on its derived default), service role key for functions only.
+4. Auth: Redirect URLs include the production site origins and, for the app, `capacitor://localhost/**`; Site URL set; confirm-email setting decided.
+5. The store build is built with the production `NEXT_PUBLIC_SUPABASE_*` and `NEXT_PUBLIC_NATIVE_WRAPPER=on`, camera/consent/confirm-RPC flags on, no `GITHUB_PAGES`/`SITE_DOMAIN`; verify the bundle contains the production ref and not the TEST ref.
+6. `check_live_scan.py` against the production ref after deploy (expected ref typed by hand).
+
+## 13. Review notes (paste into App Store Connect, after owner review)
+"Plantdex is a plant collection game built around a printed card deck. Cards are unlocked only by photographing a plant with the in-app camera while signed in; photos chosen from the library can help identify a plant but cannot unlock a card. If no plant is available to the reviewer: Collection shows every card, and Garden, Field Research, Journal and Profile work without a scan (demo account in the fields above). Identification is a suggestion from a plant identification service, never confirmation. Plantdex does not say whether any plant is safe to eat or use. The 'Medicinal uses' section reproduces traditional uses printed on the cards, framed as tradition and not medical advice, and is always shown with a safety notice. The app never requests location. Account deletion: Profile > Delete account."
+
+## 14. Release and rollback
+Release: tag the exact commit, build the production web bundle, `cap sync ios`, Archive, upload, TestFlight internal check on a real iPhone (checklist), then submit for review with manual release. Rollback: do not release the approved version; or expedite a fixed build. The web export is separate (GitHub Pages deploy of `main`), so a web regression is rolled back by redeploying the previous commit; server changes are additive migrations and edge function deploys, kept backward-compatible so an older app build keeps working. Migration rollback is by forward fix, never by deleting player rows.
+
+## 15. Screenshots
+Regenerated last from the final integrated build (mocked network, signed out, fixed demo collection; these are stand-ins, not device captures). Status recorded here when done.
