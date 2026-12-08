@@ -7,11 +7,12 @@ import { PlantSprite } from '@/components/PlantSprite';
 import { hasSprite } from '@/lib/plant-sprites';
 import { PlantdexIcon } from '@/components/icons/PlantdexIcon';
 import { HABITAT_VIEW_COPY, type HabitatTile } from '@/lib/habitat-view-model';
-import { exploreHabitats } from '@/lib/explore-habitats';
+import { exploreHabitats } from '@/lib/region-explore';
 import { RECORDED_COPY } from '@/lib/regional-nearby';
 import { useRegionScope } from '@/lib/region-scope';
+import { selectionPhrase } from '@/lib/region-selection';
 import { useRegionSelection } from '@/lib/region-selection-store';
-import { RegionSelectorSheet } from '@/components/regions/RegionSelectorSheet';
+import { RegionSelectorSheet } from './RegionSelectorSheet';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import type { AtlasBand } from './ExploreAtlas';
 
@@ -79,7 +80,7 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
   const { selection } = useRegionSelection(useRegionScope());
   const view = useMemo(() => exploreHabitats(state.discoveries, selection), [state.discoveries, selection]);
   const { vm, objective } = view;
-  const scoped = vm.scope.mode !== 'all';
+  const scoped = vm.scope.mode !== 'all' || selection.state !== null;
   const [idx, setIdx] = useState(0);
   const [sheet, setSheet] = useState<HabitatTile | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -108,7 +109,7 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
     <section id="atlas" aria-labelledby="atlas-heading" className="px-4 pt-5" data-habitat-explorer>
       <h2 id="atlas-heading" className="font-display text-xl leading-tight font-extrabold text-violet-50">Explore habitats</h2>
       <p className="mt-1 text-sm leading-relaxed text-violet-200">
-        {scoped ? `Plants recorded in ${view.label}, by where they usually grow.` : 'Every plant in the collection, by where it usually grows.'}{' '}
+        {scoped ? `Plants recorded in ${selectionPhrase(selection)}, by where they usually grow.` : 'Every plant in the collection, by where it usually grows.'}{' '}
         <button type="button" onClick={() => open(null, true)} className="tap-44 inline-flex items-center font-bold text-gold-300 underline underline-offset-2">
           About this data
         </button>
@@ -118,7 +119,7 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
 
       {objective.steps > 0 && (
         <p className="mt-3 text-sm leading-snug font-bold text-violet-100" data-region-objective>
-          {objective.started} of {objective.steps} habitats started{scoped ? ` in ${view.label}` : ''}.{' '}
+          {objective.started} of {objective.steps} habitats started{scoped ? ' in this selection' : ''}.{' '}
           {objective.next && <span className="font-semibold text-violet-200">{objective.next}</span>}
         </p>
       )}
@@ -196,7 +197,7 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
       </ul>
       {occasional.length > 0 && (
         <>
-          <h3 className="mt-4 text-[0.72rem] font-extrabold tracking-[0.12em] text-violet-100 uppercase">{RECORDED_COPY.occasionalLabel(view.label)}</h3>
+          <h3 className="mt-4 text-[0.72rem] font-extrabold tracking-[0.12em] text-violet-100 uppercase">{RECORDED_COPY.occasionalLabel(selectionPhrase(selection) || 'this selection')}</h3>
           <ul className="mt-2 grid grid-cols-3 gap-2">
             {occasional.map((t) => (
               <li key={t.herbId}><Tile tile={t} onOpen={(x) => open(x)} /></li>

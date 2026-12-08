@@ -66,7 +66,8 @@ describe('region selection', () => {
   it('labels it in words', () => {
     expect(selectionLabel(EVERYWHERE)).toBe('Everywhere');
     expect(selectionLabel({ regions: ['SE'], state: null })).toBe('Southeast Piedmont & Inland Plains');
-    expect(selectionLabel({ regions: ['SE', 'GC'], state: 'GA' })).toBe('2 regions, Georgia');
+    expect(selectionLabel({ regions: ['SE', 'GC'], state: 'GA' })).toBe('Southeast Piedmont & Inland Plains + Gulf & Atlantic Coastal Plains, Georgia');
+    expect(selectionLabel({ regions: ['SE', 'GC', 'NE'], state: null })).toBe('3 regions');
   });
 
   it('the pure module and the store read no location, clock or detector', () => {
@@ -74,5 +75,17 @@ describe('region selection', () => {
       const src = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
       expect(src, file).not.toMatch(/geolocation|navigator\.|Date\.now|new Date|Math\.random|fetch\(/);
     }
+  });
+});
+
+describe('stored selection', () => {
+  it('derives from the stored blob, else the migrated legacy Georgia choice, else Everywhere', async () => {
+    const { selectionFromStored } = await import('./region-selection-store');
+    expect(selectionFromStored(null, null)).toEqual({ regions: [], state: null });
+    expect(selectionFromStored(null, 'us-ga')).toEqual({ regions: ['SE', 'GC'], state: 'GA' });
+    expect(selectionFromStored('{"regions":["PC"],"state":null}', 'us-ga')).toEqual({ regions: ['PC'], state: null });
+    // Choosing Everywhere is stored, so the legacy key can never bring Georgia back.
+    expect(selectionFromStored('{"regions":[],"state":null}', 'us-ga')).toEqual({ regions: [], state: null });
+    expect(selectionFromStored('not json', null)).toEqual({ regions: [], state: null });
   });
 });

@@ -64,12 +64,31 @@ export function writeSelection(scope: string, selection: RegionSelection): void 
   emit();
 }
 
+/** The pure half: a stored blob (or null) and the legacy region id (or null) in, the effective selection out. */
+export function selectionFromStored(raw: string | null, legacy: string | null): RegionSelection {
+  let stored: RegionSelection | null = null;
+  if (raw !== null) {
+    try {
+      stored = parseSelection(JSON.parse(raw));
+    } catch {
+      stored = null;
+    }
+  }
+  return stored ?? migrateLegacyRegion(legacy) ?? EVERYWHERE;
+}
+
 /**
  * The effective selection: the stored one, else the migrated legacy Georgia choice, else Everywhere.
  * Migration is a READ, not a write: the legacy key stays as it was and the first real change persists the new shape.
  */
 export function effectiveSelection(scope: string): RegionSelection {
-  return readSelection(scope) ?? migrateLegacyRegion(readRegionId(scope)) ?? EVERYWHERE;
+  return selectionFromStored(readRaw(scope), readRegionId(scope));
+}
+
+const SERVER_SNAPSHOT = '\u0001server';
+
+function snapshotFor(scope: string): string {
+  return JSON.stringify([readRaw(scope), readRegionId(scope)]);
 }
 
 export function useRegionSelection(scope: string): {
@@ -77,23 +96,21 @@ export function useRegionSelection(scope: string): {
   ready: boolean;
   update: (next: (current: RegionSelection) => RegionSelection) => void;
 } {
-  // The snapshot is the raw string pair, so useSyncExternalStore compares by value and does not loop on a fresh object.
-  const snapshot = useSyncExternalStore(
-    subscribe,
-    () => `${readRaw(scope) ?? ''}\u0000${scope && typeof window !== 'undefined' ? safeLegacy(scope) : ''}`,
-    () => '\u0000',
-  );
+  /*
+   * THE SELECTION IS DERIVED FROM THE SNAPSHOT AND NOTHING ELSE. Reading localStorage again inside the render would
+   * hand hydration a different answer from the server's, which is React error #418; the server snapshot is a fixed
+   * string that decodes to Everywhere, and the client snapshot replaces it after hydration.
+   */
+  const snapshot = useSyncExternalStore(subscribe, () => snapshotFor(scope), () => SERVER_SNAPSHOT);
   const ready = useSyncExternalStore(subscribe, () => true, () => false);
-  // `snapshot` changes exactly when either source does, which is what makes this derivation safe to memoise on it.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const selection = useMemo(() => effectiveSelection(scope), [scope, snapshot]);
+  const selection = useMemo(() => {
+    if (snapshot === SERVER_SNAPSHOT) return EVERYWHERE;
+    const [raw, legacy] = JSON.parse(snapshot) as [string | null, string | null];
+    return selectionFromStored(raw, legacy);
+  }, [snapshot]);
   const update = useCallback(
     (next: (current: RegionSelection) => RegionSelection) => writeSelection(scope, next(effectiveSelection(scope))),
     [scope],
   );
   return { selection, ready, update };
-}
-
-function safeLegacy(scope: string): string {
-  return readRegionId(scope) ?? '';
 }

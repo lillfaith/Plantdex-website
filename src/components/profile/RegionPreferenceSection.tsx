@@ -1,6 +1,6 @@
 'use client';
 
-import { RegionChooser } from '@/components/regions/RegionChooser';
+import { RegionChooser } from '@/components/learn/RegionChooser';
 import { useRegionScope } from '@/lib/region-scope';
 import { selectionLabel } from '@/lib/region-selection';
 import { useRegionSelection } from '@/lib/region-selection-store';

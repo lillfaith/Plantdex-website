@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CATALOGUE } from './catalogue';
 import { PRINTED_CARDS } from './deck';
-import { exploreHabitats } from './explore-habitats';
+import { exploreHabitats } from './region-explore';
 import { HABITATS } from './habitat';
 import { EVERYWHERE, setState, toggleRegion } from './region-selection';
 import { SPECIES_RECORDS, statusIn, type EcoRegionCode } from './species-regions';
@@ -83,14 +83,14 @@ describe('Explore habitats for a selection', () => {
     const empty = exploreHabitats(none, sel('MW'));
     expect(empty.objective.started).toBe(0);
     expect(empty.objective.steps).toBeGreaterThan(0);
-    expect(empty.objective.next).toMatch(/^Find your first \w+ plant recorded in /);
+    expect(empty.objective.next).toMatch(/^Find your first \w+ plant\.$/);
     const full = exploreHabitats(everyPrinted, sel('MW'));
     expect(full.objective.started).toBe(full.objective.steps);
     expect(full.objective.next).toBe('Everything listed here is in your collection.');
   });
 
   it('imports no reducer, progression module or store, and reads no location', () => {
-    const src = readFileSync('src/lib/explore-habitats.ts', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const src = readFileSync('src/lib/region-explore.ts', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     expect(src).not.toMatch(/herbdex-reducer|progression|-store'|geolocation|navigator\./);
   });
 });

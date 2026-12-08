@@ -71,3 +71,11 @@ Per-region totals are the first table in `regional-coverage-matrix.md`.
 
 A status says a plant has been *recorded* in a region. It never says it grows where you stand, never blocks a find anywhere, never
 changes a collected card or a completed quest, and never carries a medicinal or edibility claim.
+
+## How the app uses it (agent B, AUTOMATED tests, MOCKED-BROWSER screenshots in `screenshots/`)
+
+* **Selection** (`region-selection.ts`, `region-selection-store.ts`): any of the ten regions, an optional state, or Everywhere. Chosen in Explore (a sheet) and on `/profile` ("Your regions"), the same stored choice. Remembered on this device per account scope under `plantdex.region-select.v1:<scope>` (swept by account deletion); no server column yet. No location permission, detection or coordinate: the stored value is region codes and one state code, rebuilt from validated parts on read.
+* **Migration**: with no stored selection, the legacy single choice `us-ga` reads as Southeast + Gulf & Atlantic Coastal Plains plus the Georgia state filter (the regions holding at least 15% of Georgia's land). The legacy key is not touched, so `/quests` is unchanged. Choosing Everywhere is stored, so the legacy key can never bring Georgia back.
+* **Explore** (`region-explore.ts` over the existing `habitatsViewModel`, the existing `HabitatExplorer` art): the five habitats list the deduplicated union of ESTABLISHED and OCCASIONAL plants for the selection; the state filter narrows last; collected is the player's own card; unclassified plants are in the total and in no band. The region objective reuses the Habitat Trail idea (a habitat is started once the player holds a plant recorded often there) and pays nothing. One next action per habitat, unchanged.
+* **Never blocks**: nothing the scanner or the discovery path reads depends on the selection; earned achievements and completed quests are untouched by it.
+* **Field Cards**: not in the dataset, so in no regional list or total.

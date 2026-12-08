@@ -102,10 +102,18 @@ export function regionNames(sel: RegionSelection): string[] {
   return sel.regions.map((c) => ECO_REGIONS.find((r) => r.code === c)?.name ?? c);
 }
 
-/** A short label for the selector button: Everywhere, one name, or a count. */
+/** A short label for the selector button: Everywhere, one or two names, or a count. */
 export function selectionLabel(sel: RegionSelection): string {
   const stateName = sel.state ? stateByCode(sel.state)?.name : null;
   const base =
-    sel.regions.length === 0 ? 'Everywhere' : sel.regions.length === 1 ? (regionNames(sel)[0] ?? '') : `${sel.regions.length} regions`;
+    sel.regions.length === 0 ? 'Everywhere' : sel.regions.length <= 2 ? regionNames(sel).join(' + ') : `${sel.regions.length} regions`;
   return stateName ? `${base}, ${stateName}` : base;
+}
+
+/** The scope as it reads inside a sentence: one name, or "your selected regions" once there are two or more. */
+export function selectionPhrase(sel: RegionSelection): string {
+  const stateName = sel.state ? stateByCode(sel.state)?.name : null;
+  const base = sel.regions.length === 0 ? '' : sel.regions.length === 1 ? (regionNames(sel)[0] ?? '') : 'your selected regions';
+  if (base && stateName) return `${base}, ${stateName} only`;
+  return base || (stateName ? `${stateName}` : '');
 }

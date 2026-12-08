@@ -15,7 +15,7 @@ export function RegionSelectorSheet() {
       <button
         type="button"
         onClick={() => dialogRef.current?.showModal()}
-        className="hx-chip mt-3 w-full !flex-row justify-between gap-2 px-3 text-left"
+        className="hx-chip mt-3 w-full !flex-row !items-center !justify-between gap-2 px-3 py-1.5 text-left"
         aria-haspopup="dialog"
         data-region-button
       >

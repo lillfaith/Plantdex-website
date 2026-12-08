@@ -12,7 +12,7 @@ import {
  *
  * ─────────────────────────────────────────────────────────────────────────────
  * A LENS OVER DISCOVERIES. It reads `discoveries` and the generated regional dataset, writes nothing, awards nothing and
- * imports no reducer, progression module or store (`explore-habitats.test.ts` reads the source and fails if one appears).
+ * imports no reducer, progression module or store (`region-explore.test.ts` reads the source and fails if one appears).
  * COLLECTED is the player's own card, never derived from a region; the regional list only decides which plants are SHOWN.
  *
  * ONE CATALOGUE, COUNTED ONCE. The list for several regions is the union of each region's ESTABLISHED and OCCASIONAL
@@ -67,7 +67,7 @@ export function exploreHabitats(
     everywhere: allCollectibleIds(),
   });
   const label = selectionLabel(selection);
-  return { vm, objective: objectiveFor(vm, label), label };
+  return { vm, objective: objectiveFor(vm), label };
 }
 
 /**
@@ -75,15 +75,14 @@ export function exploreHabitats(
  * plant recorded often, and it is started once the player holds any such plant. Built from supply, never from a round
  * number, so it cannot ask for what the scope does not hold, and it pays nothing: finishing is a mark, not XP.
  */
-export function objectiveFor(vm: HabitatsViewModel, label: string): RegionObjective {
+export function objectiveFor(vm: HabitatsViewModel): RegionObjective {
   const stepSections = vm.habitats.filter((s) => s.tiles.some((t) => !t.recordedOccasionally));
   const started = stepSections.filter((s) => s.tiles.some((t) => !t.recordedOccasionally && t.status === 'collected'));
   const open = stepSections.filter((s) => !started.includes(s)).map((s) => s.habitat);
   let next: string | null = null;
   if (stepSections.length > 0) {
-    const where = vm.scope.mode === 'all' ? '' : ` recorded in ${label}`;
-    if (open.length > 0) next = `Find your first ${HABITAT_LABEL[open[0]!].toLowerCase()} plant${where}.`;
-    else if (vm.total.collected < vm.total.total) next = `Every habitat is started. Find another plant${where}.`;
+    if (open.length > 0) next = `Find your first ${HABITAT_LABEL[open[0]!].toLowerCase()} plant.`;
+    else if (vm.total.collected < vm.total.total) next = 'Find another plant.';
     else next = 'Everything listed here is in your collection.';
   }
   return { steps: stepSections.length, started: started.length, open, next };

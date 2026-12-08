@@ -35,7 +35,7 @@ export function RegionChooser({ idPrefix }: { idPrefix?: string }) {
           update(chooseEverywhere);
           track('region_cleared');
         }}
-        className={`hx-chip w-full !flex-row gap-2 px-3 text-sm font-bold ${everywhere ? 'hx-chip--on' : ''}`}
+        className={`hx-chip w-full !flex-row !justify-center gap-2 px-3 text-sm font-bold ${everywhere ? 'hx-chip--on' : ''}`}
       >
         Everywhere
         <span className="text-xs font-semibold opacity-80">all plants, no region list</span>
