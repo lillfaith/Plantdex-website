@@ -104,10 +104,10 @@ export function GardenPreview({ entries }: { entries: GardenEntry[] }) {
               <li key={entry?.herbId ?? `label-${index}`} className="min-w-0 flex-1 text-center">
                 {herb && entry && (
                   <Link href={`/herbdex/${herb.id}`} className="tap-44 group block">
-                    <span className="block truncate text-[0.72rem] font-bold text-violet-200 group-hover:text-gold-300">
+                    <span className="block break-words [hyphens:auto] text-[0.72rem] font-bold text-violet-200 group-hover:text-gold-300">
                       {herb.commonName}
                     </span>
-                    <span className="block truncate text-[0.72rem] text-violet-400">
+                    <span className="block break-words [hyphens:auto] text-[0.72rem] text-violet-400">
                       {STAGE_LABEL[entry.stage]}
                     </span>
                   </Link>

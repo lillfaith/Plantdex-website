@@ -7,6 +7,7 @@ import type { Herb } from '@/lib/types';
 import { assetPath } from '@/lib/asset-path';
 import { MASTERY_STAGE_LABEL, type MasteryStage } from '@/lib/mastery';
 import { RarityBadge } from './RarityBadge';
+import { UndiscoveredBack } from './UndiscoveredBack';
 
 /**
  * A single slot in the Herbdex grid.
@@ -150,13 +151,3 @@ export function HerbCard({
 }
 
 /** A card lying face down: dark, patterned and numbered. No silhouette, no name, nothing to peek at. */
-function UndiscoveredBack({ numeral }: { numeral: string }) {
-  return (
-    <div aria-hidden="true" className="d2-undisc">
-      <span className="d2-undisc__num">{numeral}</span>
-      <svg viewBox="0 0 16 16" className="d2-undisc__emblem" shapeRendering="crispEdges" fill="currentColor">
-        <path d="M5 1h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V4h1V2h2zM5 3v1H4v1H3v4h1v1h1v1h6v-1h1V9h1V5h-1V4h-1V3zM7 5h2v2h2v2H9v2H7V9H5V7h2z" />
-      </svg>
-    </div>
-  );
-}

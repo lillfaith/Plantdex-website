@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useAuth } from '@/state/AuthProvider';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { isAccountsConfigured } from '@/lib/supabase-client';
-import { PlantdexIcon } from '../icons/PlantdexIcon';
 
 /**
  * "Your progress is on this device."
@@ -96,36 +95,31 @@ export function LocalProgressNotice() {
   return (
     <aside
       aria-labelledby="local-progress-heading"
-      className="panel relative mb-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4"
+      className="panel relative mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 p-2.5"
     >
-      <PlantdexIcon
-        name="storage"
-        className="shrink-0 text-xl text-violet-300"
-        aria-hidden="true"
-      />
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-[1_1_14rem]">
         <h2
           id="local-progress-heading"
-          className="text-[0.72rem] font-bold tracking-[0.1em] text-gold-400 uppercase"
+          className="inline text-[0.72rem] font-bold tracking-[0.1em] text-gold-400 uppercase"
         >
           Saved on this device
-        </h2>
-        <p className="mt-1 text-sm leading-relaxed text-violet-200">
-          Your {discoveries} discoveries are stored in this browser only. Clearing your site
-          data would delete them. An account syncs your collection and keeps it safe.
+        </h2>{' '}
+        <p className="inline text-[0.8rem] leading-snug text-violet-200">
+          Your {discoveries} discoveries are stored in this browser only; clearing site data would delete
+          them. An account keeps them safe.
         </p>
       </div>
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1">
         <Link
           href="/account"
-          className="inline-flex min-h-11 items-center rounded-full bg-gold-500 px-4 text-sm font-bold text-violet-deep hover:bg-gold-400"
+          className="tap-44 inline-flex min-h-11 items-center rounded-full bg-gold-500 px-3.5 text-sm font-bold text-violet-deep hover:bg-gold-400"
         >
           Create an account
         </Link>
         <button
           type="button"
           onClick={onDismiss}
-          className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-violet-300 hover:text-gold-400"
+          className="inline-flex min-h-11 items-center rounded-full px-2.5 text-sm font-semibold text-violet-300 hover:text-gold-400"
         >
           Not now
         </button>

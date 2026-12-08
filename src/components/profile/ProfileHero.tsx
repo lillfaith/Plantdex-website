@@ -308,7 +308,7 @@ export function ProfileHero({
               <p className={`${MICRO_LABEL} text-mystery-pink`}>Signature plant</p>
               <Link
                 href={`/herbdex/${featured.id}`}
-                className="tap-44 mt-0.5 block truncate text-sm font-bold text-violet-100"
+                className="tap-44 mt-0.5 block break-words [hyphens:auto] text-sm font-bold text-violet-100"
               >
                 {featured.commonName}
               </Link>

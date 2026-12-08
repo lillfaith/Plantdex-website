@@ -4466,7 +4466,7 @@ body:has(.earned-card) .refusal-host {
 }
 .d2-tile { margin: 5px 5px 0; }
 .d2-card__cap { padding: 10px 5px 2px; }
-.d2-card__name { font: 500 16px/1.2 var(--d2-sans); color: var(--d2-lav-100); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d2-card__name { font: 500 16px/1.2 var(--d2-sans); color: var(--d2-lav-100); overflow-wrap: break-word; hyphens: auto; text-wrap: balance; }
 .d2-card__name--quiet { color: var(--d2-lav-200); }
 .d2-card__num { color: var(--d2-lav-300); font-variant-numeric: tabular-nums; margin-right: 2px; }
 .d2-card__stage { display: flex; align-items: center; gap: 6px; margin-top: 3px; font: 500 15px/1.2 var(--d2-sans); color: var(--d2-lav-200); }
@@ -4835,3 +4835,13 @@ dialog:has(.ff-celebrate) .ff-celebrate { max-width: 26rem; margin-inline: auto;
 main[data-shade='scan'] [aria-label*='dentification result'] h3, main[data-shade='scan'] [data-scan-outcome] h3, main[data-shade='scan'] h3.font-display { font-family: var(--d2-serif); font-weight: 700; }
 main[data-shade='scan'] [aria-label*='dentification result'], main[data-shade='scan'] [data-scan-outcome] { border-radius: 0; box-shadow: none; }
 main[data-shade='scan'] .pd-compare { margin-bottom: 8px; }
+
+/* ================= V1 lane A polish ================= */
+/* Medicinal uses sat below the fold behind the sticky action: tighten the identity block above it so it starts higher.
+   Nothing is hidden or reordered; warnings still precede it. */
+.pd-top { padding-bottom: 14px; }
+.pd-ident { padding-top: 14px; }
+.pd-h1 { font-size: clamp(28px, 8.4vw, 38px); line-height: 1.04; }
+.pd-sci { margin-top: 4px; font-size: clamp(17px, 5vw, 20px); }
+.pd-meta { margin-top: 8px; }
+.pd-uses { margin-top: 12px; padding-top: 12px; scroll-margin-block: 16px var(--d2-clear-b, 96px); }

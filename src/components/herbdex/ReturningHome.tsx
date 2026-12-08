@@ -69,8 +69,10 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
     primary = null;
   }
 
-  const lead = toLearn[0] ?? toMaster[0];
-  const compound = which === 'firstDiscovery' ? toLearn[0]?.back.compounds[0] : undefined;
+  // The plant the headline names must be the plant the artwork shows: in the mastery state that is the card
+  // ready to master, which is not necessarily the newest card still to learn.
+  const lead = which === 'mastery' ? toMaster[0] : toLearn[0] ?? toMaster[0];
+  const compound = which === 'firstDiscovery' ? lead?.back.compounds[0] : undefined;
 
   return (
     <section aria-labelledby="home-heading" data-returning-home={which} className="env-play mx-auto max-w-md px-1 pt-3 pb-4 text-left">

@@ -35,7 +35,7 @@ export function ResearchTeaser() {
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-bold text-gold-plate">Field Research</span>
-        <span className="block truncate text-xs text-violet-300">
+        <span className="block break-words [hyphens:auto] text-xs text-violet-300">
           {!ready
             ? 'Reasons to take the deck outside'
             : discoveredCount === 0

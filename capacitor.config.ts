@@ -14,9 +14,10 @@ const config: CapacitorConfig = {
   appId: 'online.plantdex.app', // owner-approved if available; Apple activation pending
   appName: 'Plantdex',
   webDir: 'out',
+  backgroundColor: '#170d2b',
   ios: {
     contentInset: 'never', // the web layout owns safe areas through env(safe-area-inset-*)
-    scheme: 'Plantdex',
+    backgroundColor: '#170d2b', // plum-950: no white flash before the web view paints
   },
   plugins: {
     // No push, no location, no splash plugin: nothing is requested that the product does not use.

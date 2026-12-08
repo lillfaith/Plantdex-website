@@ -81,10 +81,10 @@ export function PlantLibrary({ plants }: { plants: readonly LibraryRow[] }) {
                         <PlantdexIcon name="leaves" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-bold text-violet-100">
+                        <span className="block break-words [hyphens:auto] text-sm font-bold text-violet-100">
                           {plant.commonName}
                         </span>
-                        <span className="font-botanical block truncate text-xs text-violet-300 italic">
+                        <span className="font-botanical block break-words [hyphens:auto] text-xs text-violet-300 italic">
                           {plant.scientificName}
                         </span>
                       </span>

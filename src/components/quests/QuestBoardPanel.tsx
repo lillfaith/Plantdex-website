@@ -99,10 +99,10 @@ function PlantChip({
           />
         </span>
         <span className="min-w-0">
-          <span className="block truncate text-sm font-semibold text-violet-100">
+          <span className="block break-words [hyphens:auto] text-sm font-semibold text-violet-100">
             {card.commonName}
           </span>
-          <span className="block truncate text-xs text-violet-400">
+          <span className="block break-words [hyphens:auto] text-xs text-violet-400">
             {found ? 'Found' : 'Not yet found'}
             {qualifier && <span className="text-violet-300"> &middot; {qualifier}</span>}
           </span>

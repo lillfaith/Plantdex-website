@@ -112,7 +112,7 @@ export function RecentFinds({ finds, fitSprites = false }: { finds: RecentFind[]
                     />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold text-violet-100">
+                    <span className="block break-words [hyphens:auto] text-sm font-bold text-violet-100">
                       {herb.commonName}
                     </span>
                     <span className="block text-xs text-violet-300">

@@ -88,10 +88,10 @@ export default function SeasonsPage() {
                           className="h-10 w-10 shrink-0 object-contain"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-semibold text-violet-100">
+                          <span className="block break-words [hyphens:auto] text-sm font-semibold text-violet-100">
                             {herb.commonName}
                           </span>
-                          <span className="font-botanical block truncate text-xs text-violet-300 italic">
+                          <span className="font-botanical block break-words [hyphens:auto] text-xs text-violet-300 italic">
                             {herb.scientificName}
                           </span>
                         </span>
