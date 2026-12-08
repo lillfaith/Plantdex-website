@@ -1,5 +1,6 @@
 'use client';
 
+import '@/components/scan/restore-lane2.css';
 import { useEffect, useState } from 'react';
 
 import Link from 'next/link';
@@ -10,6 +11,8 @@ import { MASTERY_STAGE_LABEL } from '@/lib/mastery';
 import { clearAdvanced, recordStages, useGardenMoments } from '@/lib/garden-moments';
 import { GrowthSprite } from './GrowthSprite';
 import { PlantSprite } from '../PlantSprite';
+import { PixelIsland } from '../game/PixelIsland';
+import { companionAvailable } from '@/lib/plant-sprites';
 import { BEDS, BEDS_PER_SCENE, FILL_ORDER, SCENE_H, SCENE_W, sceneFor } from '@/lib/garden-scene';
 import { hasStageArt, spriteFor } from '@/lib/plant-sprites';
 import { useAuth } from '@/state/AuthProvider';
@@ -116,7 +119,7 @@ export function GardenView() {
   const stageIdx = selectedEntry ? (selectedEntry.stage === 'sprout' ? 0 : selectedEntry.stage === 'growing' ? 1 : 2) : -1;
 
   return (
-    <main id="main" data-ground="midnight" className="env-play d2-garden mx-auto max-w-[520px]" style={{ paddingBottom: 'var(--d2-clear-b)' }}>
+    <main id="main" data-ground="midnight" data-restore="v1" data-l2="garden" className="env-play d2-garden mx-auto max-w-[520px]" style={{ paddingBottom: 'var(--d2-clear-b)' }}>
       {/* THE ENVIRONMENT IS THE PAGE. The approved scene is a single 130x206 pixel painting with six beds; plants stand in
           the beds at the approved sprite scale, and the title sits in its sky. */}
       <div
@@ -235,14 +238,34 @@ export function GardenView() {
           </div>
         ) : (
           <>
-            <div className="flex items-baseline justify-between gap-3">
-              <h2 className="d2-title min-w-0 break-words">
-                {selectedHerb.commonName}
-                <span className="d2-gsheet__num"> #{String(selectedHerb.cardNumber).padStart(2, '0')}</span>
-              </h2>
-              <Link href={`/herbdex/${selectedHerb.id}`} className="d2-btn d2-btn--tertiary shrink-0">
-                Open card
-              </Link>
+            <div className="d2-gsel">
+              <div className="d2-gsel__art" aria-hidden="true">
+                {companionAvailable(selectedHerb.id) ? (
+                  <>
+                    <div className="d2-gsel__sprite">
+                      <PlantSprite herbId={selectedHerb.id} stage={selectedEntry.stage} fit frozen alt="" />
+                    </div>
+                    <PixelIsland className="relative z-0" />
+                  </>
+                ) : (
+                  <span className="d2-gsel__soon">?</span>
+                )}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h2 className="d2-title min-w-0 break-words">
+                    {selectedHerb.commonName}
+                    <span className="d2-gsheet__num"> #{String(selectedHerb.cardNumber).padStart(2, '0')}</span>
+                  </h2>
+                </div>
+                <p className="d2-gsel__stage" data-stage={selectedEntry.stage}>
+                  {bossForms.has(selectedHerb.id) ? 'Boss Form' : MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[selectedEntry.stage]]}
+                  {!companionAvailable(selectedHerb.id) && <span> · Companion coming soon</span>}
+                </p>
+                <Link href={`/herbdex/${selectedHerb.id}`} className="d2-gsel__card">
+                  Open card
+                </Link>
+              </div>
             </div>
             <ol aria-label="Growth" className="d2-gtrack">
               {['Found', 'Learned', 'Mastered'].map((label, i) => (
@@ -262,6 +285,13 @@ export function GardenView() {
 
       {ready && (
         <StickyAction label="Garden action">
+          {selectedHerb && selectedEntry && (
+            <p className="d2-gstrip" data-garden-strip="true">
+              <strong>{selectedHerb.commonName}</strong>
+              <span> · {bossForms.has(selectedHerb.id) ? 'Boss Form' : MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[selectedEntry.stage]]}</span>
+              <span className="d2-gstrip__next"> · {nextStageHint(selectedEntry.stage) ?? 'Fully grown'}</span>
+            </p>
+          )}
           <Link href={primary.href} className="d2-btn d2-btn--primary">
             {primary.label}
           </Link>

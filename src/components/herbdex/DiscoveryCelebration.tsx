@@ -1,5 +1,6 @@
 'use client';
 
+import '@/components/scan/restore-lane2.css';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -10,6 +11,7 @@ import { tracksMastery } from '@/lib/mastery';
 import { assetPath } from '@/lib/asset-path';
 import { MysteryCard } from './MysteryCard';
 import { PlantSprite } from '../PlantSprite';
+import { PixelIsland } from '../game/PixelIsland';
 import { hasSprite } from '@/lib/plant-sprites';
 import { Insignia } from '../ui/Insignia';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
@@ -396,7 +398,7 @@ export function DiscoveryCelebration({
 
   const companionArt =
     companion === 'sprite' ? (
-      <PlantSprite herbId={herb.id} stage="sprout" alt="" fit frozen={false} />
+      <PlantSprite herbId={herb.id} stage="sprout" alt="" fit once={!direct} frozen={direct} />
     ) : (
       <span aria-hidden="true" className="pd-cel-soon">?</span>
     );
@@ -494,9 +496,10 @@ export function DiscoveryCelebration({
             <h2 id="celebrate-companion" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold text-gold-plate outline-none">
               Meet your companion
             </h2>
-            <div className="pd-cel-ground mt-4" data-celebration-companion="true">
+            <div className="pd-cel-island mt-4" data-celebration-companion="true">
+              <span aria-hidden="true" className="pd-cel-glow" />
               <span className="pd-cel-companion">{companionArt}</span>
-              <span aria-hidden="true" className="pd-cel-patch" />
+              <PixelIsland className="pd-cel-isle relative z-0" />
             </div>
             <p className="mt-3 text-sm font-semibold text-violet-100">
               {companion === 'sprite'
@@ -584,9 +587,14 @@ export function DiscoveryCelebration({
               {leveledUp ? ' · level up' : ''}
             </p>
             {inGarden && (
-              <div className="pd-cel-ground pd-cel-ground--small mt-3" aria-hidden="true">
+              <p className="mt-1 text-xs font-semibold text-violet-200" data-celebration-changed="true">
+                Collection {discoveredCount} of {PRINTED_DECK_SIZE} · {companion === 'sprite' ? 'a new seedling in your Garden' : 'companion coming soon'}
+              </p>
+            )}
+            {inGarden && (
+              <div className="pd-cel-island pd-cel-island--small mt-3" aria-hidden="true">
                 <span className="pd-cel-companion">{companionArt}</span>
-                <span className="pd-cel-patch" />
+                <PixelIsland className="pd-cel-isle relative z-0" />
               </div>
             )}
             <p className="mt-3 text-sm leading-relaxed text-violet-200">

@@ -3,12 +3,16 @@
 import type { EarnedMoment } from '@/lib/earned-moments';
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { CountUp } from '@/components/herbdex/CountUp';
+import '@/components/scan/restore-lane2.css';
+import Link from 'next/link';
 import { PlantSprite } from '@/components/PlantSprite';
+import { PixelIsland } from '@/components/game/PixelIsland';
+import { gardenPlantHref } from '@/lib/card-reveal-beats';
 import { getCollectibleCard } from '@/lib/deck';
 import { haptic } from '@/lib/haptics';
-import { MASTERY_STAGE_BLURB, MASTERY_STAGE_LABEL } from '@/lib/mastery';
+import { MASTERY_STAGE_BLURB, MASTERY_STAGE_LABEL, tracksMastery } from '@/lib/mastery';
 import { hasSprite } from '@/lib/plant-sprites';
-import { LEVELS } from '@/lib/progression';
+import { LEVELS, XP_FOR_MASTERY } from '@/lib/progression';
 import { researchTaskById } from '@/lib/research';
 
 /**
@@ -114,9 +118,33 @@ const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 const MAX_ROWS = 3;
 
-function Row({ moment, labelled, settled }: { moment: EarnedMoment; labelled: boolean; settled: boolean }) {
+function Row({ moment, labelled, settled, onDismiss }: { moment: EarnedMoment; labelled: boolean; settled: boolean; onDismiss: () => void }) {
   const copy = describeMoment(moment);
   const showSprite = moment.kind === 'mastery' && hasSprite(moment.herbId);
+  if (moment.kind === 'mastery' && showSprite) {
+    /* THE FINAL FORM: the flowering companion, large, on its island under a gold ribbon, with the real XP and ONE next step. */
+    return (
+      <li className="earned-row" data-earned-kind="mastery" data-earned-final="true">
+        <span aria-hidden="true" className="earned-ribbon">{copy.kicker}</span>
+        <div className="earned-final-art">
+          <span aria-hidden="true" className="earned-final-glow" />
+          {!settled && <Burst />}
+          <div className="earned-final-sprite">
+            <PlantSprite herbId={moment.herbId} alt={copy.title} stage="flowering" fit once={!settled} frozen={settled} />
+          </div>
+          <PixelIsland className="relative z-0" />
+        </div>
+        <p className="earned-title">{copy.title}</p>
+        <p className="earned-detail">
+          {copy.detail}
+          {tracksMastery(moment.herbId) && <span className="earned-xp"> +{XP_FOR_MASTERY} XP</span>}
+        </p>
+        <Link href={gardenPlantHref(moment.herbId)} onClick={onDismiss} className="earned-cta">
+          See it in the Garden
+        </Link>
+      </li>
+    );
+  }
   return (
     <li className="earned-row" data-earned-kind={moment.kind}>
       <div className="earned-art" aria-hidden={showSprite ? undefined : true}>
@@ -227,7 +255,7 @@ function MomentCard({
       onPointerDown={() => {
         touched.current = true;
       }}
-      className={`earned-card ${settled ? 'earned-settled' : ''}`}
+      className={`earned-card ${settled ? 'earned-settled' : ''} ${moments.some((m) => m.kind === 'mastery' && hasSprite(m.herbId)) ? 'earned-card--final' : ''}`}
     >
       <div className="earned-head">
         <p className="earned-kicker">{headerKicker(moments)}</p>
@@ -238,7 +266,7 @@ function MomentCard({
       </div>
       <ul className="earned-rows">
         {moments.map((moment) => (
-          <Row key={moment.id} moment={moment} labelled={labelled} settled={settled} />
+          <Row key={moment.id} moment={moment} labelled={labelled} settled={settled} onDismiss={() => { touched.current = true; onDismiss(); }} />
         ))}
       </ul>
       {hidden > 0 && <p className="earned-more">+{hidden} more</p>}

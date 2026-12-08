@@ -1,0 +1,193 @@
+/* RESTORE LANE 2 (restore/v1-b): Scan, celebrations, learning checks, Garden.
+   Original live presentation (e3a5d4ed) re-asserted over the d2 flat rules, scoped to [data-restore] / [data-l2] so no other screen moves. */
+
+/* Holographic rim and gradient primary key, as the original Identify page had them. */
+[data-restore] .holo-border {
+  border: 2px solid transparent; border-radius: 1.25rem;
+  background:
+    linear-gradient(rgb(50 24 90 / 0.96), rgb(50 24 90 / 0.96)) padding-box,
+    linear-gradient(125deg, #ff9bd8 0%, #c9a8ff 22%, #8fd6ff 46%, #ffb4e6 68%, #a9c6ff 88%, #ff9bd8 100%) border-box;
+  box-shadow: 0 0 14px rgb(255 155 216 / 0.22), 0 0 18px rgb(143 214 255 / 0.18);
+}
+[data-restore] .holo-border.rounded-full { border-radius: 9999px; }
+[data-restore] .holo-fill {
+  background:
+    radial-gradient(120% 140% at 12% 0%, rgb(255 255 255 / 0.55), transparent 42%),
+    radial-gradient(90% 120% at 100% 100%, rgb(150 220 255 / 0.65), transparent 55%),
+    linear-gradient(100deg, #ff86c9 0%, #f79ae6 28%, #d3a4ff 52%, #a9c0ff 76%, #86d6ff 100%);
+  border-radius: 9999px; color: var(--color-plum-900);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.6), inset 0 -3px 0 rgb(120 90 200 / 0.25), 0 0 18px rgb(255 134 201 / 0.45), 0 0 24px rgb(134 214 255 / 0.35);
+}
+
+/* ---- Scan ---- */
+[data-l2='scan'] .photo-slot {
+  border-radius: 1.5rem; border: 2px dashed var(--color-violet-600); background: color-mix(in srgb, var(--color-plum-800) 70%, transparent); color: var(--color-violet-100);
+}
+[data-l2='scan'] .photo-slot[data-slot-role='primary'] {
+  border: 2px solid transparent; color: var(--color-violet-50);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--color-violet-800) 85%, var(--color-plum-900)), var(--color-plum-800)) padding-box,
+    linear-gradient(125deg, #ff9bd8, #c9a8ff 30%, #8fd6ff 60%, #ffb4e6) border-box;
+  box-shadow: 0 0 16px rgb(255 155 216 / 0.22), 0 10px 24px -12px rgb(0 0 0 / 0.7);
+}
+[data-l2='scan'] .photo-slot .photo-glyph { color: var(--color-gold-300); }
+[data-l2='scan'] .photo-slot[data-held='true'] { border-style: solid; border-color: var(--color-violet-400); background: var(--color-plum-900); }
+[data-l2='scan'] .photo-slot-next:not([data-slot-role='primary']):not([data-held='true']) { border-style: solid; border-color: var(--color-violet-400); }
+[data-l2='scan'] .photo-slot:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+[data-l2='scan'] aside, [data-l2='scan'] [role='note'] { border-radius: 1rem; }
+/* The consent's single primary action is the same gold-to-pink key as every other primary (d2 pinned it flat with !important). */
+[data-restore] [data-consent-primary='true'] {
+  background: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)) !important;
+  color: var(--color-plum-950); border-radius: 9999px;
+  box-shadow: 0 8px 22px -6px rgb(242 128 179 / 0.45), 0 2px 0 rgb(0 0 0 / 0.25);
+}
+/* A short phone (SE-class) spends its first screen on the camera: the mascot and rule step aside, the title and words stay. */
+@media (max-height: 640px) {
+  [data-l2='scan'] .scan-flourish { display: none; }
+  [data-l2='scan'] [data-scan-collect-gate] { margin-bottom: 0.5rem; }
+}
+@media (max-height: 640px) { [data-l2='scan'] [data-scan-capture-pill], [data-l2='scan'] .holo-border.rounded-full p { font-size: 0.8125rem; line-height: 1.3; } }
+
+/* ---- Celebrations: original plum wash, floating island, gold-to-pink keys ---- */
+dialog.pd-cel-dialog:has(.ff-celebrate), dialog:has(.pd-cel) {
+  background: radial-gradient(ellipse at 50% 28%, #3a1c66 0%, #230f45 48%, #170d2b 100%);
+}
+.pd-cel .d2-reveal-shaft, .pd-cel.d2-reveal::before { opacity: 0.9; }
+.pd-cel-dots li { border-radius: 9999px; }
+.pd-cel .ff-btn--primary, .pd-cel .ff-btn--reward {
+  background-image: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)); background-color: transparent;
+  color: var(--color-violet-deep); border-radius: 9999px;
+  box-shadow: 0 8px 22px -6px rgb(242 128 179 / 0.45), 0 2px 0 rgb(0 0 0 / 0.25); transition: transform 0.12s;
+}
+.pd-cel .ff-btn--primary:hover, .pd-cel .ff-btn--reward:hover { background-color: transparent; filter: brightness(1.06); }
+.pd-cel .ff-btn--primary:active, .pd-cel .ff-btn--reward:active { transform: scale(0.97); }
+.pd-cel .ff-btn--secondary { border-radius: 9999px; background: color-mix(in srgb, var(--color-violet-600) 22%, transparent); color: var(--color-violet-50); box-shadow: inset 0 0 0 1.5px var(--color-violet-400); }
+.pd-cel .ff-btn--secondary:active { transform: scale(0.97); }
+.pd-cel .ff-notice { border-radius: 1rem; }
+.pd-cel-level { border-radius: 1.25rem; padding: 0.75rem; background: color-mix(in srgb, var(--color-plum-900) 70%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-violet-500) 60%, transparent); }
+
+/* The floating island: the companion LARGE and crisp, standing on the original pixel island with a soft golden glow. */
+.pd-cel-island { position: relative; margin-inline: auto; width: min(17rem, 78vw); padding-top: 1.5rem; }
+.pd-cel-island--small { width: 8.5rem; padding-top: 0.5rem; }
+.pd-cel-glow { position: absolute; inset: 0 -12% 8% -12%; pointer-events: none; background: radial-gradient(closest-side, rgb(255 226 140 / 0.5), rgb(255 159 207 / 0.16) 62%, transparent 76%); animation: pd-cel-glow-in 700ms ease-out 1 both; }
+.pd-cel-island .pd-cel-companion { position: relative; inset: auto; bottom: auto; margin: 0 0 -24% 0; width: 100%; max-width: none; z-index: 10; margin-inline: auto; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45)); animation: find-pop 520ms cubic-bezier(0.2, 0.8, 0.3, 1) 1 both; }
+.pd-cel-island--small .pd-cel-companion { width: 90%; animation: none; }
+.pd-cel-island .pd-cel-isle { animation: pd-cel-isle-rise 560ms cubic-bezier(0.2, 0.8, 0.3, 1) 1 both; }
+.pd-cel-island--small .pd-cel-isle { animation: none; }
+@keyframes pd-cel-glow-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pd-cel-isle-rise { from { transform: translateY(0.75rem); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .pd-cel-glow, .pd-cel-island .pd-cel-companion, .pd-cel-island .pd-cel-isle { animation: none !important; }
+}
+
+/* ---- Card check: the original plum panel with rounded answer rows, over the modern three-part flow ---- */
+dialog.pd-learn {
+  --d2-ink: var(--color-violet-50); --d2-ink-2: var(--color-violet-200);
+  background: radial-gradient(ellipse at 50% 18%, #3a1c66 0%, #230f45 55%, #170d2b 100%);
+}
+dialog.pd-learn .pd-learn__body {
+  clip-path: none; border-radius: 1.5rem; --d2-focus: #fff;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--color-violet-800) 80%, var(--color-plum-900)), color-mix(in srgb, var(--color-plum-800) 88%, black));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-violet-500) 55%, transparent), 0 14px 34px -14px rgb(0 0 0 / 0.7);
+}
+dialog.pd-learn .pd-learn__who { border-bottom-color: color-mix(in srgb, var(--color-violet-500) 45%, transparent); }
+dialog.pd-learn .pd-learn__name, dialog.pd-learn .pd-learn__title, dialog.pd-learn .pd-learn__xp { font-family: var(--font-display); background: none; color: var(--color-gold-300); }
+dialog.pd-learn .pd-learn__q { font-family: var(--font-display); color: var(--color-violet-50); font-size: clamp(1.25rem, 5.5vw, 1.5rem); }
+dialog.pd-learn .pd-learn__dots i { border-radius: 9999px; width: 14px; height: 6px; background: color-mix(in srgb, var(--color-violet-500) 45%, transparent); }
+dialog.pd-learn .pd-learn__dots i[data-done] { background: var(--color-gold-500); }
+dialog.pd-learn .pd-learn__dots i[data-now] { background: var(--color-violet-300); }
+dialog.pd-learn .pd-eyebrow { color: var(--color-violet-300) !important; }
+dialog.pd-learn .pd-learn__opt {
+  border-radius: 1rem; font-weight: 600; font-size: 1rem; line-height: 1.3; color: var(--color-violet-100);
+  background: color-mix(in srgb, var(--color-plum-800) 55%, transparent); box-shadow: inset 0 0 0 1.5px var(--color-violet-600);
+  transition: background-color 0.15s, transform 0.1s;
+}
+dialog.pd-learn .pd-learn__opt:not(:disabled):hover { background: var(--color-plum-600); }
+dialog.pd-learn .pd-learn__opt:not(:disabled):active { transform: scale(0.985); }
+dialog.pd-learn .pd-learn__opt:focus-visible { outline: 3px solid #fff; }
+dialog.pd-learn .pd-learn__letter { border-radius: 9999px; background: color-mix(in srgb, var(--color-violet-500) 55%, transparent); color: var(--color-violet-50); }
+dialog.pd-learn .pd-learn__opt[data-state='answer'] { background: color-mix(in srgb, var(--color-gold-500) 16%, transparent); box-shadow: inset 0 0 0 2px var(--color-gold-500); color: var(--color-gold-300); animation: pd-learn-pop 260ms ease-out 1 both; }
+dialog.pd-learn .pd-learn__opt[data-state='answer'] .pd-learn__letter { background: var(--color-gold-500); color: var(--color-violet-deep); }
+dialog.pd-learn .pd-learn__opt[data-state='wrong'] { background: color-mix(in srgb, var(--color-pink-accent) 16%, transparent); box-shadow: inset 0 0 0 2px var(--color-pink-accent); color: var(--color-violet-50); animation: pd-learn-shake 300ms ease-out 1 both; }
+dialog.pd-learn .pd-learn__opt[data-state='wrong'] .pd-learn__letter { background: var(--color-pink-accent); color: var(--color-violet-deep); }
+dialog.pd-learn .pd-learn__opt[data-state='other'] { color: var(--color-violet-300); opacity: 0.8; }
+dialog.pd-learn .pd-learn__fb { background: color-mix(in srgb, var(--color-plum-900) 70%, transparent); border-left-color: var(--color-violet-400); border-radius: 0 1rem 1rem 0; color: var(--color-violet-100); }
+dialog.pd-learn .pd-learn__fb[data-correct] { border-left-color: var(--color-gold-500); }
+dialog.pd-learn .pd-learn__fb-h { font-family: var(--font-display); color: var(--color-gold-300); }
+dialog.pd-learn .pd-learn__where, dialog.pd-learn .pd-learn__safe, dialog.pd-learn .pd-learn__grow figcaption { color: var(--color-violet-200); }
+dialog.pd-learn .pd-learn__grow figcaption[data-now] { color: var(--color-gold-300); }
+dialog.pd-learn .pd-learn__dia { background: var(--color-gold-500); }
+dialog.pd-learn .pd-learn__copy { color: var(--color-violet-100); font-size: 1rem; }
+dialog.pd-learn .pd-learn__again { color: var(--color-violet-100); }
+dialog.pd-learn .pd-learn__foot { background: transparent; border-top: 0; }
+dialog.pd-learn .pd-learn__foot .d2-btn--primary {
+  background-image: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)); background-color: transparent; color: var(--color-violet-deep);
+  border-radius: 9999px; box-shadow: 0 8px 22px -6px rgb(242 128 179 / 0.45), 0 2px 0 rgb(0 0 0 / 0.25); outline: 0; transition: transform 0.12s;
+}
+dialog.pd-learn .pd-learn__foot .d2-btn--primary:active:not(:disabled) { transform: scale(0.97); }
+dialog.pd-learn .pd-learn__foot .d2-btn[disabled], dialog.pd-learn .pd-learn__foot .d2-btn:disabled { background-image: none; background: var(--color-plum-700); color: #d9ccf0; box-shadow: none; }
+dialog.pd-learn .pd-learn__grow .stage-grow { position: relative; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45)); }
+@keyframes pd-learn-pop { from { transform: scale(0.97); } to { transform: none; } }
+@keyframes pd-learn-shake { 0% { transform: translateX(0); } 30% { transform: translateX(-4px); } 60% { transform: translateX(3px); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { dialog.pd-learn .pd-learn__opt { animation: none !important; transition: none; } }
+
+/* The card-check trigger and the mastery-track actions are the same gold-to-pink key on the restored plant page. */
+[data-restore] .d2-btn--primary {
+  background-image: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)); background-color: transparent; color: var(--color-violet-deep);
+  border-radius: 9999px; outline: 0; box-shadow: 0 8px 22px -6px rgb(242 128 179 / 0.45), 0 2px 0 rgb(0 0 0 / 0.25); transition: transform 0.12s;
+}
+[data-restore] .d2-btn--primary:active:not(:disabled) { transform: scale(0.97); }
+
+/* The check's dialog sits inside the ivory reading block, whose tokens are re-pointed dark; the dialog is a plum surface again, so it restores the deck tokens it uses. */
+dialog.pd-learn {
+  --color-violet-50: #fbf6fe; --color-violet-100: #f6ebfd; --color-violet-200: #ecd4fb; --color-violet-300: #ddd0ef; --color-violet-400: #dd9ef6; --color-violet-500: #bf70fb; --color-violet-600: #9c21f8;
+  --color-violet-800: #56108a; --color-gold-300: #fff0b3; --color-gold-400: #ffe27a; --color-gold-500: #ffd54a; --color-pink-accent: #f280b3; --color-violet-deep: #211827;
+  --color-plum-600: #43334f; --color-plum-700: #362941; --color-plum-800: #2b2033; --color-plum-900: #211827;
+}
+
+/* ---- Mastery: the final-form moment ---- */
+.earned-card.earned-card--final { max-height: min(30rem, calc(100dvh - 8rem)); max-width: 22rem; border-radius: 1.5rem; border: 1px solid color-mix(in srgb, var(--color-gold-500) 65%, transparent); color: var(--color-violet-100);
+  background: radial-gradient(ellipse at 50% 30%, #4a2487 0%, #2a1252 62%, #1b0e33 100%); box-shadow: 0 0 30px rgb(255 213 74 / 0.28), 0 14px 34px -10px rgb(0 0 0 / 0.75); animation: earned-final-rise 420ms cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.earned-card.earned-card--final .earned-head { background: transparent; }
+.earned-card.earned-card--final .earned-kicker { display: none; }
+.earned-card.earned-card--final .earned-skip { margin-left: auto; }
+.earned-card.earned-card--final .earned-skip { color: var(--color-violet-100); background: transparent; border-color: color-mix(in srgb, var(--color-violet-400) 70%, transparent); border-radius: 9999px; }
+.earned-card.earned-card--final .earned-rows { padding: 0 1rem 1rem; }
+.earned-row[data-earned-final] { flex-direction: column; align-items: center; text-align: center; gap: 0.25rem; padding-block: 0; position: relative; }
+.earned-ribbon { position: relative; padding: 0.15rem 1.1rem; border-radius: 9999px; background: linear-gradient(to right, #ffd54a, #ffb347); color: #3a2a00; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; box-shadow: 0 2px 0 rgb(0 0 0 / 0.3); }
+.earned-final-art { position: relative; width: min(14rem, 62vw); margin-top: 0.5rem; }
+.earned-final-glow { position: absolute; inset: -10% -14% 6% -14%; background: radial-gradient(closest-side, rgb(255 226 140 / 0.55), rgb(255 159 207 / 0.16) 62%, transparent 76%); animation: pd-cel-glow-in 700ms ease-out 1 both; }
+.earned-final-sprite { position: relative; z-index: 10; width: 118%; margin: 0 -9% -22%; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45)); animation: earned-final-grow 700ms cubic-bezier(0.2, 0.8, 0.3, 1) 1 both; }
+.earned-card.earned-card--final .earned-title { color: var(--color-gold-300); font-size: 1.35rem; margin-top: 0.4rem; }
+.earned-card.earned-card--final .earned-detail { color: var(--color-violet-100); }
+.earned-xp { color: var(--color-gold-400); font-weight: 800; white-space: nowrap; }
+.earned-cta { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 3rem; margin-top: 0.6rem; border-radius: 9999px; background-image: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)); color: var(--color-violet-deep); font-weight: 800; text-decoration: none; box-shadow: 0 8px 22px -6px rgb(242 128 179 / 0.45), 0 2px 0 rgb(0 0 0 / 0.25); transition: transform 0.12s; }
+.earned-cta:active { transform: scale(0.97); }
+@keyframes earned-final-rise { from { transform: translateY(1rem) scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes earned-final-grow { from { transform: translateY(0.6rem) scale(0.8); opacity: 0.2; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .earned-card--final, .earned-final-sprite, .earned-final-glow { animation: none !important; } }
+
+/* ---- Garden: the painted scene stays; the selection strip is the original rounded plum companion card ---- */
+[data-l2='garden'] .d2-gsheet {
+  margin: 0.75rem 1rem 0; padding: 0.9rem 1rem 1rem; border-radius: 1.5rem; background: linear-gradient(160deg, color-mix(in srgb, var(--color-violet-800) 80%, var(--color-plum-900)), color-mix(in srgb, var(--color-plum-800) 88%, black));
+  border: 1px solid color-mix(in srgb, var(--color-violet-500) 55%, transparent); box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.7);
+}
+[data-l2='garden'] .d2-gsheet.px-4 { padding-inline: 1rem; }
+[data-l2='garden'] .d2-gsel { display: flex; align-items: center; gap: 0.9rem; }
+[data-l2='garden'] .d2-gsel__art { position: relative; flex: none; width: 6.5rem; padding-top: 0.25rem; }
+[data-l2='garden'] .d2-gsel__art::before { content: ''; position: absolute; inset: -8% -14% 10% -14%; background: radial-gradient(closest-side, rgb(255 226 140 / 0.42), rgb(255 159 207 / 0.12) 62%, transparent 76%); }
+[data-l2='garden'] .d2-gsel__sprite { position: relative; z-index: 10; width: 100%; margin-bottom: -22%; filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.45)); }
+[data-l2='garden'] .d2-gsel__soon { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 1rem; border: 2px dashed var(--color-violet-400); color: var(--color-violet-200); font-weight: 800; font-size: 1.5rem; }
+[data-l2='garden'] .d2-gsel__stage { margin-top: 0.15rem; display: inline-block; padding: 0.1rem 0.7rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; color: var(--color-violet-100); background: color-mix(in srgb, var(--color-violet-500) 28%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-violet-400) 55%, transparent); }
+[data-l2='garden'] .d2-gsel__stage[data-stage='flowering'] { color: #3a2a00; background: linear-gradient(to right, #ffd54a, #ffb347); box-shadow: none; }
+[data-l2='garden'] .d2-gsel__card { display: block; margin-top: 0.35rem; min-height: 2.75rem; line-height: 2.75rem; font-size: 0.85rem; font-weight: 700; color: var(--color-gold-300); text-decoration: underline; text-underline-offset: 3px; }
+[data-l2='garden'] .d2-gtrack { margin: 0.75rem 0 0.5rem; }
+[data-l2='garden'] .d2-gtrack li[data-state='current'] { color: var(--color-gold-300); }
+[data-l2='garden'] .d2-gsheet__next { color: var(--color-violet-100); }
+[data-l2='garden'] .d2-gsheet[aria-busy] , [data-l2='garden'] [data-empty='true'] { text-align: center; }
+[data-l2='garden'] .panel { border-radius: 1.5rem; background: linear-gradient(160deg, color-mix(in srgb, var(--color-violet-800) 70%, var(--color-plum-900)), var(--color-plum-800)); border: 1px solid color-mix(in srgb, var(--color-violet-500) 45%, transparent); }
+[data-l2='garden'] .d2-garden-chip { background: color-mix(in srgb, var(--color-plum-800) 60%, transparent); border-color: var(--color-violet-600); color: var(--color-violet-100); }
+[data-l2='garden'] .d2-garden-chip[aria-pressed='true'] { border-color: var(--color-gold-500); color: var(--color-gold-300); background: color-mix(in srgb, var(--color-gold-500) 14%, transparent); }
+[data-l2='garden'] .d2-gstrip { margin: 0 0 0.4rem; text-align: center; font-size: 0.85rem; line-height: 1.3; color: var(--color-violet-100); }
+[data-l2='garden'] .d2-gstrip strong { color: var(--color-gold-300); font-weight: 800; }
+[data-l2='garden'] .d2-gstrip__next { color: var(--color-violet-200); }

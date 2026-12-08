@@ -121,7 +121,7 @@ export function ScanOutcome(props: ScanOutcomeProps) {
         <Link
           href={props.href}
           onClick={() => track('herbdex_opened_from_scan')}
-          className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-gold-400 underline underline-offset-2 hover:text-gold-300"
+          className="mt-2 inline-flex min-h-11 items-center justify-center rounded-full border border-violet-400 bg-violet-600/20 px-5 text-sm font-bold text-violet-50 transition-transform active:scale-[0.98]"
         >
           Open its card &rarr;
         </Link>
@@ -277,10 +277,10 @@ export function ScanOutcome(props: ScanOutcomeProps) {
             onClick={() =>
               track(card ? 'herbdex_opened_from_scan' : 'seed_shelf_opened_from_scan')
             }
-            className={`mt-3 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-2 ${
+            className={`mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-full px-5 text-sm font-extrabold transition-transform active:scale-[0.98] ${
               card
-                ? 'text-gold-400 hover:text-gold-300'
-                : 'text-violet-100 hover:text-gold-400'
+                ? 'bg-gradient-to-r from-gold-500 to-pink-accent text-plum-950'
+                : 'border border-violet-400 bg-violet-600/20 text-violet-50'
             }`}
           >
             {card ? 'Open its card' : 'Open your Seed Shelf'} &rarr;
