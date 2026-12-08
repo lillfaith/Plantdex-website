@@ -59,7 +59,7 @@ export interface HabitatSection {
 }
 
 export interface ScopeDescriptor {
-  mode: 'singleRegion' | 'regions';
+  mode: 'singleRegion' | 'regions' | 'all';
   regionIds: readonly string[];
   stateId: string | null;
   source: 'occurrence' | 'membership' | 'none';
@@ -103,12 +103,32 @@ export interface HabitatsInput {
   occurrence?: (regionId: string) => readonly RegionalSpecies[];
   stateSpecies?: (stateId: string) => readonly string[];
   regionName?: (regionId: string) => string;
+  /**
+   * Resolve a card. Defaults to the printed deck, which is what every existing caller means. Explore passes the
+   * catalogue so expansion cards in a build that carries them can appear.
+   */
+  cardLookup?: (herbId: string) => { commonName: string; cardNumber: number; scientificName: string } | undefined;
+  /** Habitat classes of a species. Defaults to the confirmed printed-deck table. */
+  habitatsFor?: (herbId: string) => readonly HabitatClass[];
+  /**
+   * The "Everywhere" universe: with no region lens and no legacy region, show these species (narrowed by `stateId`
+   * when one is set) instead of the empty `noRegionSelected` state. Records nothing about presence.
+   */
+  everywhere?: readonly string[];
 }
+
+type CardLookup = NonNullable<HabitatsInput['cardLookup']>;
+type HabitatsFor = NonNullable<HabitatsInput['habitatsFor']>;
 
 interface Row { herbId: string; recorded: boolean; occasional: boolean }
 
-function tileFor(row: Row, discoveries: Readonly<Record<string, unknown>>): HabitatTile | null {
-  const card = getPrintedCard(row.herbId);
+function tileFor(
+  row: Row,
+  discoveries: Readonly<Record<string, unknown>>,
+  lookup: CardLookup,
+  habitatsFor: HabitatsFor,
+): HabitatTile | null {
+  const card = lookup(row.herbId);
   if (!card) return null;
   const collected = Boolean(discoveries[row.herbId]);
   return {
@@ -122,7 +142,7 @@ function tileFor(row: Row, discoveries: Readonly<Record<string, unknown>>): Habi
       herbId: row.herbId,
       commonName: card.commonName,
       scientificName: card.scientificName,
-      habitats: habitatsOf(row.herbId).map((id) => ({ id, label: HABITAT_LABEL[id] })),
+      habitats: habitatsFor(row.herbId).map((id) => ({ id, label: HABITAT_LABEL[id] })),
       collected,
       cardHref: `/herbdex/${row.herbId}`,
     },
@@ -140,9 +160,10 @@ function assemble(
   tiles: readonly HabitatTile[],
   scope: ScopeDescriptor,
   state: ViewState,
+  habitatsFor: HabitatsFor = habitatsOf,
 ): HabitatsViewModel {
   const sections = HABITATS.map((habitat) => {
-    const inHabitat = ordered(tiles.filter((t) => habitatsOf(t.herbId).includes(habitat)));
+    const inHabitat = ordered(tiles.filter((t) => habitatsFor(t.herbId).includes(habitat)));
     return {
       habitat,
       label: HABITAT_LABEL[habitat],
@@ -177,6 +198,21 @@ export function habitatsViewModel(input: HabitatsInput): HabitatsViewModel {
   const occurrence = input.occurrence ?? ((id: string) => speciesForRegion(id));
   const nameOf = input.regionName ?? ((id: string) => DEFAULT_NAMES[id] ?? id);
   const lens = input.enabled ? selectedRegions(preference) : [];
+  const lookup: CardLookup = input.cardLookup ?? getPrintedCard;
+  const habitatsFor: HabitatsFor = input.habitatsFor ?? habitatsOf;
+
+  if (lens.length === 0 && input.everywhere) {
+    const stateIds = stateId === null ? null : new Set(input.stateSpecies ? input.stateSpecies(stateId) : occurrence(stateId).map((e) => e.herbId));
+    const ids = [...new Set(input.everywhere)].filter((id) => stateIds === null || stateIds.has(id));
+    const scope: ScopeDescriptor = {
+      mode: 'all', regionIds: [], stateId, source: 'none',
+      label: stateId ? `${nameOf(stateId)} records` : 'All plants',
+    };
+    const tiles = ids
+      .map((id) => tileFor({ herbId: id, recorded: stateIds !== null, occasional: false }, discoveries, lookup, habitatsFor))
+      .filter((t): t is HabitatTile => t !== null);
+    return assemble(tiles, scope, stateIds !== null && stateIds.size === 0 ? 'noRegionData' : tiles.length === 0 ? 'empty' : 'ready', habitatsFor);
+  }
 
   if (lens.length === 0) {
     // Today's experience, reproduced from the existing grouping.
@@ -194,8 +230,8 @@ export function habitatsViewModel(input: HabitatsInput): HabitatsViewModel {
       for (const id of g.confirmed) if (!seen.has(id)) seen.set(id, { herbId: id, recorded: true, occasional: false });
       for (const id of g.likely) if (!seen.has(id)) seen.set(id, { herbId: id, recorded: true, occasional: true });
     }
-    const tiles = [...seen.values()].map((r) => tileFor(r, discoveries)).filter((t): t is HabitatTile => t !== null);
-    return assemble(tiles, scope, species.length === 0 ? 'noRegionData' : tiles.length === 0 ? 'empty' : 'ready');
+    const tiles = [...seen.values()].map((r) => tileFor(r, discoveries, lookup, habitatsFor)).filter((t): t is HabitatTile => t !== null);
+    return assemble(tiles, scope, species.length === 0 ? 'noRegionData' : tiles.length === 0 ? 'empty' : 'ready', habitatsFor);
   }
 
   const occ = new Map<string, Row>();
@@ -211,7 +247,7 @@ export function habitatsViewModel(input: HabitatsInput): HabitatsViewModel {
     enabled: true, preference, membership: input.membership, stateId, stateSpecies: input.stateSpecies,
   }) ?? [];
   const tiles = [...new Set(inView)]
-    .map((id) => tileFor(occ.get(id) ?? { herbId: id, recorded: false, occasional: false }, discoveries))
+    .map((id) => tileFor(occ.get(id) ?? { herbId: id, recorded: false, occasional: false }, discoveries, lookup, habitatsFor))
     .filter((t): t is HabitatTile => t !== null);
 
   const hasData = lens.some((id) => (input.membership[id]?.length ?? 0) > 0 || occurrence(id).length > 0);
@@ -226,5 +262,5 @@ export function habitatsViewModel(input: HabitatsInput): HabitatsViewModel {
     !hasData || (stateList !== null && stateList.length === 0) ? 'noRegionData'
     : tiles.length === 0 ? 'empty'
     : 'ready';
-  return assemble(tiles, scope, state);
+  return assemble(tiles, scope, state, habitatsFor);
 }

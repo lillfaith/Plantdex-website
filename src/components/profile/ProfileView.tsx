@@ -22,6 +22,7 @@ import { PinnedAchievements } from './PinnedAchievements';
 import { ProfileHero } from './ProfileHero';
 import { NextActionButton } from '@/components/ui/NextActionButton';
 import { RecentFinds } from './RecentFinds';
+import { RegionPreferenceSection } from './RegionPreferenceSection';
 
 /**
  * The profile, assembled.
@@ -120,6 +121,7 @@ export function ProfileView() {
       <div className="mt-8 space-y-3 sm:mt-6">
         <FieldRecord stats={stats} />
         <HabitatIdentity stats={stats} />
+        <RegionPreferenceSection />
         <FieldCardsHeld />
       </div>
 
