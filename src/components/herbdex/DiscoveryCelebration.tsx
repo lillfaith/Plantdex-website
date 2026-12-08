@@ -433,7 +433,7 @@ export function DiscoveryCelebration({
             <li key={name} aria-current={index === stepIndex ? 'step' : undefined} data-done={index <= stepIndex ? 'true' : 'false'} />
           ))}
         </ol>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           {!last && (
             <button
               type="button"
@@ -506,9 +506,10 @@ export function DiscoveryCelebration({
                 ? `${herb.commonName} joined your Garden.`
                 : `${herb.commonName} is in your collection. Its companion is coming soon.`}
             </p>
-            {companion === 'sprite' && (
+            {companion === 'sprite' && ready && (
               <p className="mt-1 text-xs font-semibold text-violet-200 tabular-nums">
-                {discoveredCount} of {PRINTED_DECK_SIZE} planted
+                {/* A card that "joined your Garden" is planted by definition: never print a count that excludes it. */}
+                {Math.max(discoveredCount, 1)} of {PRINTED_DECK_SIZE} planted
               </p>
             )}
           </section>
@@ -644,13 +645,13 @@ export function DiscoveryCelebration({
                 Keep looking around
               </button>
             )}
-            <div className="flex items-center justify-center gap-2">
+            <div className="pd-cel-secondary">
               {inGarden && (
-                <Link href={gardenHref} onClick={onClose} className="ff-btn ff-btn--secondary flex-1">
+                <Link href={gardenHref} onClick={onClose} className="ff-btn ff-btn--secondary">
                   Visit my Garden
                 </Link>
               )}
-              <button type="button" onClick={onClose} className="ff-btn ff-btn--tertiary flex-1">
+              <button type="button" onClick={onClose} className="ff-btn ff-btn--tertiary">
                 {next ? next.dismissLabel : 'Keep exploring'}
               </button>
             </div>

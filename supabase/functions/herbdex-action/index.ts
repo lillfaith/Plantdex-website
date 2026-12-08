@@ -1,4 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { countCountableSightings } from '../_shared/herbdex/sighting-dates.ts';
 import { emptyState } from '../_shared/herbdex/herbdex-state.ts';
 import type { HerbdexState } from '../_shared/herbdex/types.ts';
 import { handleReconcile, type DailyPayResult, type HandlerDeps, type OfferRow } from './handler.ts';
@@ -133,7 +134,7 @@ Deno.serve(async (req) => {
         supabase.from('mastered').select('herb_id, mastered_at').eq('user_id', userId),
         supabase.from('research_completions').select('task_id, completed_at').eq('user_id', userId),
         supabase.from('unlocked_achievements').select('achievement_id, unlocked_at').eq('user_id', userId),
-        supabase.from('sightings').select('herb_id').eq('user_id', userId),
+        supabase.from('sightings').select('herb_id, date').eq('user_id', userId),
         supabase
           .from('research_daily_offers')
           .select('task_id, board_day')
@@ -153,11 +154,13 @@ Deno.serve(async (req) => {
         research: rowsToRecord(research.data, 'task_id', 'completed_at'),
         achievements: rowsToRecord(achievements.data, 'achievement_id', 'unlocked_at'),
       };
-      const sightingCounts: Record<string, number> = {};
-      for (const row of sightings.data ?? []) {
-        const herbId = (row as { herb_id?: unknown }).herb_id;
-        if (typeof herbId === 'string') sightingCounts[herbId] = (sightingCounts[herbId] ?? 0) + 1;
-      }
+      // A future-dated sighting cannot be true and must not master a card: count by date, server-side.
+      const sightingCounts = countCountableSightings(
+        (sightings.data ?? []).map((row) => ({
+          herbId: (row as { herb_id?: unknown }).herb_id,
+          date: (row as { date?: unknown }).date,
+        })),
+      );
       return { state, sightingCounts, offers: (offers.data ?? []) as OfferRow[] };
     },
     async recordOffers(taskIds) {

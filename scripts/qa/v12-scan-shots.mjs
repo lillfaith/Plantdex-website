@@ -19,7 +19,7 @@ const CAND = { candidates: [{ scientificName: 'Taraxacum officinale', commonName
 for (const [w, h] of [[390, 844], [320, 568]]) {
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, permissions: ['camera'] });
   await c.route(/^https?:\/\/(?!127)/, async (r) => { const u = r.request().url(); if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: CORS });
-    if (u.includes('identify-plant')) return r.fulfill({ status: 200, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify(CAND) });
+    if (u.includes('identify-plant')) { await new Promise((ok) => setTimeout(ok, 3500)); return r.fulfill({ status: 200, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify(CAND) }); }
     return r.fulfill({ status: 200, headers: { ...CORS, 'content-type': 'application/json' }, body: '[]' }); });
   await c.route(/^http:\/\/127\.0\.0\.1.*\.css(\?.*)?$/, async (r) => { const resp = await r.fetch(); let t = await resp.text(); t = t.replace(/env\(safe-area-inset-top(?:,\s*0px)?\)/g, '47px').replace(/env\(safe-area-inset-bottom(?:,\s*0px)?\)/g, '34px'); await r.fulfill({ response: resp, body: t }); });
   await c.addInitScript(() => { try { localStorage.setItem('plantdex.welcome.v1:device', 'seen'); localStorage.setItem('plantdex.walkthrough.v1:device', 'done'); } catch {} });
@@ -45,8 +45,8 @@ for (const [w, h] of [[390, 844], [320, 568]]) {
   await p.getByRole('button', { name: /continue with|identify$/i }).first().click({ timeout: 4000 }).catch(() => {}); await p.waitForTimeout(500);
   await shot('3b-consent-library');
   await p.getByRole('button', { name: /^send photo/i }).first().click({ timeout: 4000 }).catch((e) => console.log('nosend', String(e).slice(0, 60)));
-  await p.waitForTimeout(150); await shot('4-processing');
-  await p.waitForTimeout(2500);
+  await p.waitForTimeout(900); await shot('4-processing');
+  await p.waitForTimeout(4500);
   await p.locator('[data-result-headline]').first().scrollIntoViewIfNeeded().catch(() => {});
   await shot('5-result');
   await p.evaluate(() => window.scrollBy(0, 500)); await shot('5b-result-lower');

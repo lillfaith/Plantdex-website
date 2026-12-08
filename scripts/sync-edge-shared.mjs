@@ -39,6 +39,8 @@ export const PURE_MODULES = [
   'achievements.ts',
   'progression.ts',
   'mastery.ts',
+  // Future-dated sightings never count toward mastery or research; the server applies it to its own rows.
+  'sighting-dates.ts',
   'rng.ts',
   'research.ts',
   // Boss Form pilot. `challenge-submit` rebuilds and scores a submission with exactly the

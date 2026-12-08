@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { DiscoveryCelebration } from '@/components/herbdex/DiscoveryCelebration';
 import { getCatalogueEntry } from '@/lib/catalogue';
+import { useHerbdex } from '@/state/HerbdexProvider';
 
 const PRESETS: Record<string, { herb: string; xp: number; base: number; ach: string[] }> = {
   first: { herb: 'taraxacum-officinale', xp: 250, base: 0, ach: ['first-find'] },
@@ -20,6 +21,13 @@ export default function Page() {
     if (preset) ref.current?.showModal();
   }, [preset]);
   const cfg = preset ? PRESETS[preset] : null;
+  // FIXTURE FIX (V1.2.1): the real app records the discovery BEFORE the celebration mounts, so its count includes
+  // the new card. The harness mounted the celebration over an empty store and printed "0 of 45 planted".
+  const { discover, ready } = useHerbdex();
+  const seeded = useRef(false);
+  useEffect(() => {
+    if (ready && cfg && !seeded.current) { seeded.current = true; const h = getCatalogueEntry(cfg.herb); if (h) discover(h); }
+  }, [ready, cfg, discover]);
   const herb = cfg ? getCatalogueEntry(cfg.herb) : null;
   return (
     <main id="main">

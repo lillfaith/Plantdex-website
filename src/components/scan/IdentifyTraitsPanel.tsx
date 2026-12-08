@@ -248,12 +248,15 @@ export function IdentifyTraitsPanel({
             plant" is simply the next thing below the habitat sentence.
           */}
           <div className="mt-5 flex flex-col gap-2 border-t border-violet-800/70 pt-5">
+            <p className="text-xs leading-relaxed text-violet-300">
+              Recording a sighting saves what you saw. It does not confirm the identification.
+            </p>
             <button
               type="button"
               onClick={onConfirm}
               className="arcade-key min-h-12 w-full rounded-full bg-gold-400 px-4 text-sm font-bold tracking-wide text-plum-900 uppercase transition-colors hover:bg-gold-300"
             >
-              Yes, that&rsquo;s it
+              Record this sighting
             </button>
             {/*
               NOT A CANCEL. "I'm not sure yet" is the honest answer to a comparison somebody

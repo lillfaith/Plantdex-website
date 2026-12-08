@@ -28,7 +28,7 @@ export const HINT_COPY: Record<HintId, { title: string; body: string }> = {
   },
   scan: {
     title: 'Scanning',
-    body: 'Point the in-app camera at one plant. A card is saved only once you confirm a match.',
+    body: 'Point the in-app camera at one plant. A card is saved only once you record a sighting from a match you checked.',
   },
 };
 
