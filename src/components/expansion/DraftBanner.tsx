@@ -7,7 +7,7 @@ export function DraftBanner() {
     <div
       role="note"
       data-testid="expansion-draft-banner"
-      className="mx-auto mt-4 max-w-3xl rounded-lg border border-gold-500/60 bg-plum-900 px-4 py-3 text-center text-sm font-bold text-gold-300"
+      className="mx-auto mt-[3.5rem] max-w-3xl rounded-lg sm:mt-4 border border-gold-500/60 bg-plum-900 px-4 py-3 text-center text-sm font-bold text-gold-300"
     >
       Unreviewed draft — not for release
       <span className="mt-1 block text-xs font-normal text-violet-200">

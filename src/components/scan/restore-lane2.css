@@ -194,3 +194,9 @@ dialog.pd-learn {
 [data-l2='garden'] .d2-gstrip { margin: 0 0 0.4rem; text-align: center; font-size: 0.85rem; line-height: 1.3; color: var(--color-violet-100); }
 [data-l2='garden'] .d2-gstrip strong { color: var(--color-gold-300); font-weight: 800; }
 [data-l2='garden'] .d2-gstrip__next { color: var(--color-violet-200); }
+
+/* The welcome intro's key is the same gold-to-pink primary as every other first action. */
+a.welcome-key.arcade-key, button.welcome-key.arcade-key {
+  background: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)); color: var(--color-violet-deep); border-radius: 9999px;
+  box-shadow: 0 8px 22px -6px rgb(242 128 179 / 0.45), 0 2px 0 rgb(0 0 0 / 0.25); outline: 0;
+}

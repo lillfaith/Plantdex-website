@@ -44,7 +44,7 @@ export default function ScanPage() {
       */}
       <ScanIntroGate>
       <div className="relative flex flex-col items-center text-center">
-        <h1 className="font-display text-gold-plate relative flex items-center gap-3 text-2xl font-extrabold min-[360px]:text-3xl">
+        <h1 className="font-display text-gold-plate relative flex flex-wrap items-center justify-center gap-x-3 text-center text-2xl font-extrabold min-[360px]:text-3xl">
           <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-gold-300" />
           Identify a Plant
           <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-gold-300" />
