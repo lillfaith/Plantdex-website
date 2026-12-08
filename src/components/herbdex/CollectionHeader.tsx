@@ -100,7 +100,7 @@ export function CollectionHeader() {
           </div>
           <XpMilestones progress={progress} />
         </div>
-        <p className="sr-only">{progressionSubtext(progress)}</p>
+        <p className="mt-1 text-[0.8rem] leading-snug text-violet-200" data-xp-next="true">{progressionSubtext(progress)}</p>
         {ready && progress.xp === 0 && (
           <p className="sr-only">
             Earn XP by exploring and completing Field Research. Higher levels unlock digital Field

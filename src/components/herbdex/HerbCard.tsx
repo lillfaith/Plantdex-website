@@ -180,7 +180,7 @@ export function HerbCard({
 
         <div className={`space-y-0.5 px-2 pt-1.5 pb-2 ${mastered ? 'bg-[linear-gradient(180deg,#3a2a14,#2a1d35)]' : 'bg-plum-800/90'}`} data-stage-footer={stage ?? (discovered ? 'discovered' : 'none')}>
           <p className="flex items-center justify-between gap-1">
-            <span className={`truncate text-xs font-bold ${showFace ? 'text-violet-100' : 'text-violet-300'}`}>
+            <span className={`text-xs leading-tight font-bold ${showFace ? 'text-violet-100' : 'text-violet-300'}`}>
               {showFace ? (
                 <>
                   <span className="mr-1 text-gold-400 tabular-nums">{number}</span>

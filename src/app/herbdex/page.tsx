@@ -45,12 +45,12 @@ export default function HerbdexPage() {
       <h1 className="sr-only">My Collection</h1>
       {/* The player header from the original collection: avatar, level, gradient XP bar and the three counts. */}
       <CollectionHeader />
-      <p className="mt-2 text-sm text-violet-200">
-        Spotted something growing?{' '}
-        <Link href="/scan" className="font-bold text-violet-50 underline underline-offset-4">
-          Identify a plant
-        </Link>
-      </p>
+      {/* One tap to the three things that used to sit below 130 cards. Scan is the central tab, so there is no second "identify" key here. */}
+      <nav aria-label="Collection shortcuts" className="mt-1 flex flex-wrap gap-1.5" data-part="shortcuts">
+        <Link href="/leaderboard" className="rc-chip">Leaderboard</Link>
+        <a href="#recent" className="rc-chip">Recent finds</a>
+        <Link href="/herbdex/research" className="rc-chip">Field Research</Link>
+      </nav>
       <ExpansionJumpBar />
       <div className="mt-2">
         <HerbGrid herbs={herbs} fieldCards={fieldCards} />
@@ -62,6 +62,12 @@ export default function HerbdexPage() {
           Seed Shelf is a kept thing that is effectively lost if nothing here points at it
           (`launch-loop.test.ts`). Text, not rectangles: the primary nav carries Scan too. */}
       <nav aria-label="More ways to explore" className="mt-6 space-y-1 text-center text-sm text-violet-200">
+        <p>
+          Spotted something growing?{' '}
+          <Link href="/scan" className="tap-44 inline-flex items-center font-bold text-violet-50 underline decoration-2 underline-offset-4">
+            Identify a plant
+          </Link>
+        </p>
         <p>
           Found a plant with no card?{' '}
           <Link
@@ -91,7 +97,7 @@ export default function HerbdexPage() {
       <FirstQuestCard />
       <FirstUseHint id="collection" />
 
-      <div className="mt-3" data-part="recent">
+      <div id="recent" className="mt-3 scroll-mt-16" data-part="recent">
         <RecentFindsStrip />
       </div>
 

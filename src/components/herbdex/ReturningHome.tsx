@@ -178,7 +178,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
                 <li key={f.herbId} className="min-w-0 flex-1 text-center">
                   <Link href={`/herbdex/${h.id}`} className="block">
                     <PlantSprite herbId={h.id} stage={stageForState(state, h.id) ?? undefined} fit alt="" className="w-full" />
-                    <span className="block truncate text-[0.8rem] font-semibold text-violet-200">{h.commonName}</span>
+                    <span className="block text-[0.8rem] leading-tight font-semibold text-violet-200 [overflow-wrap:anywhere]">{h.commonName}</span>
                   </Link>
                 </li>
               ) : null;

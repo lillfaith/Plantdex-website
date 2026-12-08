@@ -83,7 +83,7 @@ export default function HomePage() {
           far end rather than stopping, so the line reads as light catching an edge instead
           of as a border somebody drew. `aria-hidden` on both: the sentence is the content.
         */}
-        <p className="flex items-center justify-center gap-3 max-sm:pt-8 text-xs font-bold tracking-[0.25em] text-violet-300 uppercase">
+        <p className="home-hero-eyebrow flex items-center justify-center gap-3 max-sm:pt-8 text-xs font-bold tracking-[0.25em] text-violet-300 uppercase">
           <span
             aria-hidden="true"
             className="hidden h-px w-16 bg-gradient-to-r from-transparent to-gold-500/50 sm:block"
@@ -123,7 +123,7 @@ export default function HomePage() {
           favicon is `src/app/icon.png`, a separate file, and the nav badge is the player's
           own avatar rather than the logo.
         */}
-        <h1 className="relative mt-3">
+        <h1 className="home-hero-logo relative mt-3">
           <span className="sr-only">Plantdex</span>
           <span
             aria-hidden="true"
@@ -139,12 +139,12 @@ export default function HomePage() {
             className="mx-auto h-auto w-30 sm:w-39"
           />
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-violet-200 sm:text-lg">
+        <p className="home-hero-tagline mx-auto mt-4 max-w-xl text-base leading-relaxed text-violet-200 sm:text-lg">
           Common wild medicinal plants around you, as a collectible deck.
         </p>
 
         {/* A rule with a sparkle on it: the break between the promise and the characters. */}
-        <div aria-hidden="true" className="mx-auto mt-5 flex max-w-sm items-center gap-3">
+        <div aria-hidden="true" className="home-hero-divider mx-auto mt-5 flex max-w-sm items-center gap-3">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-band-leaf/45" />
           <PlantdexIcon name="sprout" className="text-sm text-gold-400" />
           <span className="h-px flex-1 bg-gradient-to-l from-transparent to-band-leaf/45" />
@@ -169,7 +169,7 @@ export default function HomePage() {
         */}
         <ul
           aria-label="Plant characters from the deck"
-          className="mx-auto mt-8 flex w-full max-w-2xl items-end justify-center gap-2 sm:gap-4"
+          className="home-hero-comp mx-auto mt-8 flex w-full max-w-2xl items-end justify-center gap-2 sm:gap-4"
         >
           {HERO_CREATURES.map((herbId) => {
             const herb = getPrintedCard(herbId);
@@ -206,7 +206,7 @@ export default function HomePage() {
                     A decoration that eats the word it decorates is not a decoration, so on a
                     phone the label goes back to what it was.
                   */}
-                  <span className="mt-2 max-w-full truncate text-center text-[0.8rem] font-semibold text-violet-200 sm:mt-2 sm:rounded-full sm:border sm:border-gold-500/35 sm:bg-plum-800/70 sm:px-2.5 sm:py-0.5 sm:text-xs">
+                  <span className="home-hero-name mt-2 max-w-full text-center text-[0.8rem] leading-tight font-semibold text-violet-200 sm:mt-2 sm:rounded-full sm:border sm:border-gold-500/35 sm:bg-plum-800/70 sm:px-2.5 sm:py-0.5 sm:text-xs">
                     {herb.commonName}
                   </span>
                 </Link>
