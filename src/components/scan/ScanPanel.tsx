@@ -35,6 +35,7 @@ import { IdentifyTraitsPanel } from './IdentifyTraitsPanel';
 import { ScanCaution } from './ScanCaution';
 import { ScanOutcome } from './ScanOutcome';
 import { ScanCollectGate } from './ScanCollectGate';
+import { CheckBeforeLog } from './CheckBeforeLog';
 import { ScanOutcomeNotice, ScanReviewActions } from './ScanReviewActions';
 import { confirmFlight, confirmKey, confirmOutcomeKind, withReturnTo, type ScanOutcomeKind } from '@/lib/scan-first-find';
 import { meetsReceiptFloor } from '@/lib/observation-capture-receipt';
@@ -1287,6 +1288,8 @@ export function ScanPanel() {
                            * they have not earned. The confirmation lives inside it, so the
                            * deliberate tap comes AFTER the comparison rather than instead of it.
                            */
+                          <>
+                          {index === 0 && candidate.match.confirmable && <CheckBeforeLog herb={herb} />}
                           <button
                             type="button"
                             onClick={() => {
@@ -1297,6 +1300,7 @@ export function ScanPanel() {
                           >
                             Check traits <span aria-hidden="true">&rarr;</span>
                           </button>
+                          </>
                         )}
                       </li>
                     );
