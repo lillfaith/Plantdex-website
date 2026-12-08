@@ -1,0 +1,4230 @@
+{
+ "collectionId": "collection-02-draft",
+ "rows": [
+  {
+   "cardNumber": 57,
+   "commonName": "Boneset",
+   "scientificName": "Eupatorium perfoliatum",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "immune",
+    "tea"
+   ],
+   "stats": {
+    "water": 5,
+    "sun": 4,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Fever aid",
+     "Sweat-inducing",
+     "Cold support",
+     "Digestive aid"
+    ],
+    "compounds": [
+     "Sesquiterpenes",
+     "Flavonoids",
+     "Tannins"
+    ],
+    "taste": [
+     "Bitter",
+     "Sharp",
+     "Harsh"
+    ],
+    "aromatic": [
+     "Herbal",
+     "Grassy",
+     "Faint"
+    ],
+    "preparations": [
+     "Dried Herb",
+     "Infusion",
+     "Tincture"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 58,
+   "commonName": "Hollow Joe-Pye Weed",
+   "scientificName": "Eutrochium fistulosum",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "urinary",
+    "topical"
+   ],
+   "stats": {
+    "water": 5,
+    "sun": 4,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Urinary support",
+     "Kidney aid",
+     "Liver aid",
+     "Diuretic"
+    ],
+    "compounds": [
+     "Flavonoids",
+     "Tannins",
+     "Terpenoids"
+    ],
+    "taste": [
+     "Pungent",
+     "Bitter",
+     "Strong"
+    ],
+    "aromatic": [
+     "Earthy",
+     "Herbaceous",
+     "Faint"
+    ],
+    "preparations": [
+     "Decoction",
+     "Poultice",
+     "Dye"
+    ],
+    "usableParts": [
+     "Root",
+     "Rhizome",
+     "Leaf",
+     "Flower"
+    ]
+   }
+  },
+  {
+   "cardNumber": 59,
+   "commonName": "New Jersey Tea",
+   "scientificName": "Ceanothus americanus",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "tea",
+    "topical"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 4,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Astringent",
+     "Fever aid",
+     "Gum soothing",
+     "Expectorant",
+     "Sore throat aid"
+    ],
+    "compounds": [
+     "Ceanothine",
+     "Ceanothic acid",
+     "Catechins"
+    ],
+    "taste": [
+     "Mild",
+     "Gentle",
+     "Tea-like"
+    ],
+    "aromatic": [
+     "Mild",
+     "Leafy",
+     "Earthy"
+    ],
+    "preparations": [
+     "Tea",
+     "Gargle",
+     "Wash",
+     "Dye"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Root Bark",
+     "Flower"
+    ]
+   }
+  },
+  {
+   "cardNumber": 60,
+   "commonName": "Black-Eyed Susan",
+   "scientificName": "Rudbeckia hirta",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "wound",
+    "topical"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Wound support",
+     "Skin soothing",
+     "Cold support",
+     "Fever aid",
+     "Immune aid",
+     "Snakebite aid"
+    ],
+    "compounds": [
+     "Flavonoids",
+     "Tannins",
+     "Phenolic acid"
+    ],
+    "taste": [
+     "Bitter",
+     "Green",
+     "Earthy"
+    ],
+    "aromatic": [
+     "Green",
+     "Grassy",
+     "Mild"
+    ],
+    "preparations": [
+     "Wash",
+     "Poultice",
+     "Dye"
+    ],
+    "usableParts": [
+     "Root",
+     "Flower",
+     "Leaf"
+    ]
+   }
+  },
+  {
+   "cardNumber": 61,
+   "commonName": "Narrowleaf Mountain Mint",
+   "scientificName": "Pycnanthemum tenuifolium",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "digestive",
+    "tea"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Digestive aid",
+     "Breath freshening",
+     "Decongestant",
+     "Insect repellent"
+    ],
+    "compounds": [
+     "Pulegone",
+     "Isomenthone",
+     "Cineole"
+    ],
+    "taste": [
+     "Minty",
+     "Pungent",
+     "Cooling"
+    ],
+    "aromatic": [
+     "Minty",
+     "Fresh",
+     "Pungent"
+    ],
+    "preparations": [
+     "Tea",
+     "Seasoning",
+     "Syrup",
+     "Sachet"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 62,
+   "commonName": "California Buckwheat",
+   "scientificName": "Eriogonum fasciculatum",
+   "rarity": "Uncommon",
+   "season": "summer",
+   "uses": [
+    "tea",
+    "wound"
+   ],
+   "stats": {
+    "water": 1,
+    "sun": 5,
+    "temperature": 5
+   },
+   "back": {
+    "healingTraits": [
+     "Wound wash",
+     "Astringent",
+     "Glucose reg.",
+     "Dietary fiber",
+     "Energy source"
+    ],
+    "compounds": [
+     "Tannins",
+     "Flavonoids",
+     "Phenolics"
+    ],
+    "taste": [
+     "Earthy",
+     "Woody",
+     "Astringent"
+    ],
+    "aromatic": [
+     "Woody",
+     "Dry",
+     "Earthy"
+    ],
+    "preparations": [
+     "Tea",
+     "Flour",
+     "Decoction"
+    ],
+    "usableParts": [
+     "Flower",
+     "Leaf",
+     "Seed",
+     "Root"
+    ]
+   }
+  },
+  {
+   "cardNumber": 63,
+   "commonName": "Wild Quinine",
+   "scientificName": "Parthenium integrifolium",
+   "rarity": "Uncommon",
+   "season": "summer",
+   "uses": [
+    "wound",
+    "topical"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Fever aid",
+     "Burn poultice",
+     "Bitter tonic",
+     "Digestive aid",
+     "Respiratory aid"
+    ],
+    "compounds": [
+     "Sesquiterpenes",
+     "Flavonoids",
+     "Tannins"
+    ],
+    "taste": [
+     "Bitter",
+     "Sharp",
+     "Strong"
+    ],
+    "aromatic": [
+     "Herbal",
+     "Grassy",
+     "Subtle"
+    ],
+    "preparations": [
+     "Decoction",
+     "Poultice",
+     "Wash"
+    ],
+    "usableParts": [
+     "Root",
+     "Leaf",
+     "Flower"
+    ]
+   }
+  },
+  {
+   "cardNumber": 64,
+   "commonName": "Sweet Everlasting",
+   "scientificName": "Pseudognaphalium obtusifolium",
+   "rarity": "Common",
+   "season": "autumn",
+   "uses": [
+    "lungs",
+    "tea"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Cough soothing",
+     "Pain relief",
+     "Cold support",
+     "Aromatic"
+    ],
+    "compounds": [
+     "Quercetin",
+     "Apigenin",
+     "Terpenoids"
+    ],
+    "taste": [
+     "Bitter",
+     "Herbal",
+     "Earthy"
+    ],
+    "aromatic": [
+     "Warm",
+     "Sweet",
+     "Herbal"
+    ],
+    "preparations": [
+     "Tea",
+     "Incense",
+     "Sachet",
+     "Dried Flowers"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower"
+    ]
+   }
+  },
+  {
+   "cardNumber": 65,
+   "commonName": "American Lotus",
+   "scientificName": "Nelumbo lutea",
+   "rarity": "Uncommon",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 5,
+    "sun": 5,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Edible rhizome",
+     "Seed nutrition",
+     "Dietary fiber",
+     "Antioxidant"
+    ],
+    "compounds": [
+     "Nuciferine",
+     "Quercetin",
+     "Starch"
+    ],
+    "taste": [
+     "Sweet",
+     "Starchy",
+     "Bitter"
+    ],
+    "aromatic": [
+     "Fresh",
+     "Floral",
+     "Delicate"
+    ],
+    "preparations": [
+     "Boiled",
+     "Roasted",
+     "Flour",
+     "Tea"
+    ],
+    "usableParts": [
+     "Rhizome",
+     "Seed",
+     "Leaf",
+     "Flower"
+    ]
+   }
+  },
+  {
+   "cardNumber": 66,
+   "commonName": "Annual Fleabane",
+   "scientificName": "Erigeron annuus",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "topical"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Skin soothing",
+     "Astringent",
+     "Insect repellent",
+     "Anti-inflam.",
+     "Anti-diabetic",
+     "Antioxidant"
+    ],
+    "compounds": [
+     "Flavonoids",
+     "Tannins",
+     "Terpenoids"
+    ],
+    "taste": [
+     "Peppery",
+     "Bitter",
+     "Resinous"
+    ],
+    "aromatic": [
+     "Herbal",
+     "Green",
+     "Faint"
+    ],
+    "preparations": [
+     "Cooked Greens",
+     "Tea",
+     "Poultice",
+     "Sachet"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 67,
+   "commonName": "Curly Dock",
+   "scientificName": "Rumex crispus",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "digestive",
+    "edible"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Anti-parasitic",
+     "Digestive aid",
+     "Iron source",
+     "Laxative",
+     "Antimicrob."
+    ],
+    "compounds": [
+     "Emodin",
+     "Chrysophanol",
+     "Physcion"
+    ],
+    "taste": [
+     "Sour",
+     "Tart",
+     "Bitter"
+    ],
+    "aromatic": [
+     "Earthy",
+     "Grassy",
+     "Mild"
+    ],
+    "preparations": [
+     "Cooked Greens",
+     "Flour",
+     "Dye",
+     "Roasted Seed"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Seed",
+     "Root",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 68,
+   "commonName": "Narrowleaf Plantain",
+   "scientificName": "Plantago lanceolata",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "wound",
+    "edible"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Wound support",
+     "Bite soothing",
+     "Respiratory aid",
+     "Anti-inflam."
+    ],
+    "compounds": [
+     "Aucubin",
+     "Acteoside",
+     "Mucilage"
+    ],
+    "taste": [
+     "Mild",
+     "Grassy",
+     "Bitter"
+    ],
+    "aromatic": [
+     "Green",
+     "Grassy",
+     "Faint"
+    ],
+    "preparations": [
+     "Salad",
+     "Cooked Greens",
+     "Poultice",
+     "Seed Fiber"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower",
+     "Seed"
+    ]
+   }
+  },
+  {
+   "cardNumber": 69,
+   "commonName": "Common Mugwort",
+   "scientificName": "Artemisia vulgaris",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "digestive",
+    "tea"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Bitter tonic",
+     "Appetite aid",
+     "Antioxidant",
+     "Menstrual aid"
+    ],
+    "compounds": [
+     "Thujone",
+     "Camphor",
+     "Rutin"
+    ],
+    "taste": [
+     "Bitter",
+     "Pungent",
+     "Sharp"
+    ],
+    "aromatic": [
+     "Herbal",
+     "Camphorous",
+     "Strong"
+    ],
+    "preparations": [
+     "Seasoning",
+     "Tea",
+     "Incense"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 70,
+   "commonName": "Motherwort",
+   "scientificName": "Leonurus cardiaca",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "calm",
+    "heart"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Calming",
+     "Tension relief",
+     "Heart health",
+     "Menstrual support"
+    ],
+    "compounds": [
+     "Stachydrine",
+     "Verbascoside",
+     "Rutin"
+    ],
+    "taste": [
+     "Bitter",
+     "Sharp",
+     "Persistent"
+    ],
+    "aromatic": [
+     "Herbal",
+     "Earthy",
+     "Pungent"
+    ],
+    "preparations": [
+     "Infusion",
+     "Tincture"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 71,
+   "commonName": "New York Ironweed",
+   "scientificName": "Vernonia noveboracensis",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "digestive",
+    "topical"
+   ],
+   "stats": {
+    "water": 4,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Stomach aid",
+     "Hormone support",
+     "Menstrual health"
+    ],
+    "compounds": [
+     "Flavonoids",
+     "Terpenoids",
+     "Tannins"
+    ],
+    "taste": [
+     "Bitter",
+     "Sharp",
+     "Strong"
+    ],
+    "aromatic": [
+     "Green",
+     "Herbal",
+     "Faint"
+    ],
+    "preparations": [
+     "Decoction",
+     "Wash",
+     "Dye"
+    ],
+    "usableParts": [
+     "Root",
+     "Leaf",
+     "Flower"
+    ]
+   }
+  },
+  {
+   "cardNumber": 72,
+   "commonName": "Anise Hyssop",
+   "scientificName": "Agastache foeniculum",
+   "rarity": "Uncommon",
+   "season": "summer",
+   "uses": [
+    "tea",
+    "edible"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 5,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Wound healing",
+     "Throat soothing",
+     "Antioxidant",
+     "Antimicrob.",
+     "Breath freshening"
+    ],
+    "compounds": [
+     "Rosmarinic acid",
+     "Estragole",
+     "Quercetin"
+    ],
+    "taste": [
+     "Sweet",
+     "Anise-like",
+     "Licorice"
+    ],
+    "aromatic": [
+     "Anise",
+     "Sweet",
+     "Licorice"
+    ],
+    "preparations": [
+     "Tea",
+     "Seasoning",
+     "Syrup",
+     "Garnish"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower",
+     "Seed"
+    ]
+   }
+  },
+  {
+   "cardNumber": 73,
+   "commonName": "Virginia Spring Beauty",
+   "scientificName": "Claytonia virginica",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 3,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Antispasmodic",
+     "Nutrient-rich",
+     "Starchy energy"
+    ],
+    "compounds": [
+     "Ascorbic acid",
+     "Carotenoids",
+     "Starch"
+    ],
+    "taste": [
+     "Mild",
+     "Earthy",
+     "Starchy"
+    ],
+    "aromatic": [
+     "Fresh",
+     "Green",
+     "Mild"
+    ],
+    "preparations": [
+     "Salad",
+     "Boiled",
+     "Roasted",
+     "Sautéed"
+    ],
+    "usableParts": [
+     "Corm",
+     "Leaf",
+     "Stem",
+     "Flower"
+    ]
+   }
+  },
+  {
+   "cardNumber": 74,
+   "commonName": "Smooth Solomon's Seal",
+   "scientificName": "Polygonatum biflorum",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "edible",
+    "bone"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 2,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Joint soothing",
+     "Tissue support",
+     "Glucose reg.",
+     "Metabolic"
+    ],
+    "compounds": [
+     "Saponins",
+     "Polysaccharides",
+     "Flavonoids"
+    ],
+    "taste": [
+     "Asparagus",
+     "Nutty",
+     "Verdant"
+    ],
+    "aromatic": [
+     "Green",
+     "Earthy",
+     "Mild"
+    ],
+    "preparations": [
+     "Cooked Shoot",
+     "Starch",
+     "Salve"
+    ],
+    "usableParts": [
+     "Shoot",
+     "Stem",
+     "Rhizome"
+    ]
+   }
+  },
+  {
+   "cardNumber": 75,
+   "commonName": "Partridgeberry",
+   "scientificName": "Mitchella repens",
+   "rarity": "Common",
+   "season": "autumn",
+   "uses": [
+    "tea",
+    "edible"
+   ],
+   "stats": {
+    "water": 4,
+    "sun": 2,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Women's tonic",
+     "Menstrual support",
+     "Astringent",
+     "Urinary aid"
+    ],
+    "compounds": [
+     "Tannins",
+     "Flavonoids",
+     "Glycosides"
+    ],
+    "taste": [
+     "Bland",
+     "Sweet",
+     "Subtle"
+    ],
+    "aromatic": [
+     "Faint",
+     "Green",
+     "Delicate"
+    ],
+    "preparations": [
+     "Raw Fruit",
+     "Jam",
+     "Baking",
+     "Tea"
+    ],
+    "usableParts": [
+     "Berry",
+     "Leaf",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 76,
+   "commonName": "American Groundnut",
+   "scientificName": "Apios americana",
+   "rarity": "Uncommon",
+   "season": "autumn",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 5,
+    "sun": 4,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Plant protein",
+     "Dietary fiber",
+     "Mineral source",
+     "Cardiovascular support",
+     "Anti-inflam.",
+     "Glucose reg."
+    ],
+    "compounds": [
+     "Starch",
+     "Protein",
+     "Isoflavones"
+    ],
+    "taste": [
+     "Nutty",
+     "Earthy",
+     "Starchy"
+    ],
+    "aromatic": [
+     "Earthy",
+     "Nutty",
+     "Mild"
+    ],
+    "preparations": [
+     "Boiled",
+     "Roasted",
+     "Mashed",
+     "Stewed Seed"
+    ],
+    "usableParts": [
+     "Tuber",
+     "Seed"
+    ]
+   }
+  },
+  {
+   "cardNumber": 77,
+   "commonName": "Wild Yam",
+   "scientificName": "Dioscorea villosa",
+   "rarity": "Uncommon",
+   "season": "summer",
+   "uses": [
+    "digestive",
+    "topical"
+   ],
+   "stats": {
+    "water": 4,
+    "sun": 3,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Cramp relief",
+     "Muscle soothing",
+     "Expectorant",
+     "Women's health",
+     "Menopause support"
+    ],
+    "compounds": [
+     "Diosgenin",
+     "Dioscin",
+     "Saponins"
+    ],
+    "taste": [
+     "Bitter",
+     "Strong",
+     "Sharp"
+    ],
+    "aromatic": [
+     "Earthy",
+     "Woody",
+     "Faint"
+    ],
+    "preparations": [
+     "Decoction",
+     "Tincture",
+     "Cream"
+    ],
+    "usableParts": [
+     "Rhizome",
+     "Root"
+    ]
+   }
+  },
+  {
+   "cardNumber": 78,
+   "commonName": "Virginia Pepperweed",
+   "scientificName": "Lepidium virginicum",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Vitamin-rich",
+     "Antiprotozoal",
+     "Digestive aid",
+     "Antidiabetic"
+    ],
+    "compounds": [
+     "Glucosinolates",
+     "Sinigrin",
+     "Vitamin C"
+    ],
+    "taste": [
+     "Peppery",
+     "Pungent",
+     "Sharp"
+    ],
+    "aromatic": [
+     "Peppery",
+     "Green",
+     "Pungent"
+    ],
+    "preparations": [
+     "Salad",
+     "Cooked Greens",
+     "Pickle",
+     "Seasoning"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Pod",
+     "Seed"
+    ]
+   }
+  },
+  {
+   "cardNumber": 79,
+   "commonName": "Common Cinquefoil",
+   "scientificName": "Potentilla simplex",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "tea",
+    "topical"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 4,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Astringent",
+     "Gum soothing",
+     "Digestive aid",
+     "Antioxidant",
+     "Sore throat aid"
+    ],
+    "compounds": [
+     "Tannins",
+     "Flavonoids",
+     "Phenolic acid"
+    ],
+    "taste": [
+     "Astringent",
+     "Drying",
+     "Tart"
+    ],
+    "aromatic": [
+     "Green",
+     "Grassy",
+     "Subtle"
+    ],
+    "preparations": [
+     "Tea",
+     "Decoction",
+     "Gargle",
+     "Compress"
+    ],
+    "usableParts": [
+     "Root",
+     "Leaf"
+    ]
+   }
+  },
+  {
+   "cardNumber": 80,
+   "commonName": "White Clover",
+   "scientificName": "Trifolium repens",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "edible",
+    "tea"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Mineral source",
+     "Antioxidant",
+     "Wound aid",
+     "Antitumor"
+    ],
+    "compounds": [
+     "Formononetin",
+     "Genistein",
+     "Coumestrol"
+    ],
+    "taste": [
+     "Mild",
+     "Sweet",
+     "Grassy"
+    ],
+    "aromatic": [
+     "Sweet",
+     "Floral",
+     "Grassy"
+    ],
+    "preparations": [
+     "Salad",
+     "Cooked Greens",
+     "Tea",
+     "Flour"
+    ],
+    "usableParts": [
+     "Flower",
+     "Leaf"
+    ]
+   }
+  },
+  {
+   "cardNumber": 81,
+   "commonName": "Queen Anne's Lace",
+   "scientificName": "Daucus carota",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "digestive"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Digestive aid",
+     "Carminative",
+     "Women's health",
+     "Antitumor",
+     "Antioxidant",
+     "Anti-inflam."
+    ],
+    "compounds": [
+     "Carotenoids",
+     "Limonene",
+     "Pinene"
+    ],
+    "taste": [
+     "Carrot",
+     "Earthy",
+     "Sweet"
+    ],
+    "aromatic": [
+     "Earthy",
+     "Carrot",
+     "Herbal"
+    ],
+    "preparations": [
+     "Cooked Root",
+     "Fritter",
+     "Jelly",
+     "Seasoning"
+    ],
+    "usableParts": [
+     "Root",
+     "Flower",
+     "Seed"
+    ]
+   }
+  },
+  {
+   "cardNumber": 82,
+   "commonName": "American Skullcap",
+   "scientificName": "Scutellaria lateriflora",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "calm",
+    "tea"
+   ],
+   "stats": {
+    "water": 5,
+    "sun": 3,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Mood support",
+     "Sleep aid",
+     "Restlessness aid"
+    ],
+    "compounds": [
+     "Baicalin",
+     "Wogonoside",
+     "Scutellarin"
+    ],
+    "taste": [
+     "Bitter",
+     "Astringent",
+     "Drying"
+    ],
+    "aromatic": [
+     "Herbal",
+     "Grassy",
+     "Mild"
+    ],
+    "preparations": [
+     "Tea",
+     "Tincture",
+     "Dried Herb"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 83,
+   "commonName": "Mountain Monardella",
+   "scientificName": "Monardella odoratissima",
+   "rarity": "Epic",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "tea"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Digestive aid",
+     "Breath freshening",
+     "Carminative",
+     "Anti-inflam."
+    ],
+    "compounds": [
+     "Terpenoids",
+     "Rosmarinic acid",
+     "Flavonoids"
+    ],
+    "taste": [
+     "Minty",
+     "Herbal",
+     "Pungent"
+    ],
+    "aromatic": [
+     "Minty",
+     "Aromatic",
+     "Pungent"
+    ],
+    "preparations": [
+     "Seasoning",
+     "Tea",
+     "Garnish"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower"
+    ]
+   }
+  },
+  {
+   "cardNumber": 84,
+   "commonName": "Slippery Elm",
+   "scientificName": "Ulmus rubra",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "lungs",
+    "topical"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 2,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Throat coating",
+     "Cough aid",
+     "Gut soothing",
+     "Bladder aid"
+    ],
+    "compounds": [
+     "Mucilage",
+     "Rutin",
+     "Catechins"
+    ],
+    "taste": [
+     "Mild",
+     "Bland",
+     "Neutral"
+    ],
+    "aromatic": [
+     "Woody",
+     "Mild",
+     "Earthy"
+    ],
+    "preparations": [
+     "Gruel",
+     "Lozenge",
+     "Poultice",
+     "Flour"
+    ],
+    "usableParts": [
+     "Inner Bark",
+     "Fruit"
+    ]
+   }
+  },
+  {
+   "cardNumber": 85,
+   "commonName": "Black Cherry",
+   "scientificName": "Prunus serotina",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "lungs"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 3,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Cough aid",
+     "Throat soothing",
+     "Mild astringent",
+     "Antioxidant",
+     "Vascular support"
+    ],
+    "compounds": [
+     "Prunasin",
+     "Amygdalin",
+     "Cyanogens"
+    ],
+    "taste": [
+     "Sweet",
+     "Tart",
+     "Fruity"
+    ],
+    "aromatic": [
+     "Almond",
+     "Fruity",
+     "Sweet"
+    ],
+    "preparations": [
+     "Jam",
+     "Jelly",
+     "Syrup",
+     "Bark Extract"
+    ],
+    "usableParts": [
+     "Fruit",
+     "Inner Bark"
+    ]
+   }
+  },
+  {
+   "cardNumber": 86,
+   "commonName": "Black Walnut",
+   "scientificName": "Juglans nigra",
+   "rarity": "Common",
+   "season": "autumn",
+   "uses": [
+    "edible",
+    "topical"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 4,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Astringent",
+     "Nutrient-rich",
+     "Cholesterol aid",
+     "Cytotoxic",
+     "Cardiovascular aid"
+    ],
+    "compounds": [
+     "Juglone",
+     "Ellagic acid",
+     "Linolenic acid"
+    ],
+    "taste": [
+     "Rich",
+     "Nutty",
+     "Bitter"
+    ],
+    "aromatic": [
+     "Nutty",
+     "Earthy",
+     "Woody"
+    ],
+    "preparations": [
+     "Roasted Nut",
+     "Nut Oil",
+     "Dye",
+     "Syrup"
+    ],
+    "usableParts": [
+     "Nut",
+     "Fruit",
+     "Sap"
+    ]
+   }
+  },
+  {
+   "cardNumber": 87,
+   "commonName": "Eastern Red Cedar",
+   "scientificName": "Juniperus virginiana",
+   "rarity": "Common",
+   "season": "autumn",
+   "uses": [
+    "lungs",
+    "edible"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Cold aid",
+     "Cough support",
+     "Expectorant",
+     "Joint health",
+     "Moth repellent"
+    ],
+    "compounds": [
+     "Cedrol",
+     "Cedrene",
+     "Thujopsene"
+    ],
+    "taste": [
+     "Citrusy",
+     "Peppery",
+     "Sweet"
+    ],
+    "aromatic": [
+     "Woody",
+     "Cedar",
+     "Resinous"
+    ],
+    "preparations": [
+     "Seasoning",
+     "Cordage",
+     "Tinder",
+     "Woodcraft"
+    ],
+    "usableParts": [
+     "Cone",
+     "Bark",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 88,
+   "commonName": "Pawpaw",
+   "scientificName": "Asimina triloba",
+   "rarity": "Common",
+   "season": "autumn",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 2,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Energy source",
+     "Vitamin-rich",
+     "Anti-lice",
+     "Anticancer",
+     "Dietary fiber"
+    ],
+    "compounds": [
+     "Acetogenins",
+     "Asimicin",
+     "Annonacin"
+    ],
+    "taste": [
+     "Sweet",
+     "Custardy",
+     "Fruity"
+    ],
+    "aromatic": [
+     "Fruity",
+     "Tropical",
+     "Sweet"
+    ],
+    "preparations": [
+     "Fresh Pulp",
+     "Ice Cream",
+     "Baking",
+     "Cordage"
+    ],
+    "usableParts": [
+     "Fruit",
+     "Inner Bark"
+    ]
+   }
+  },
+  {
+   "cardNumber": 89,
+   "commonName": "American Persimmon",
+   "scientificName": "Diospyros virginiana",
+   "rarity": "Common",
+   "season": "autumn",
+   "uses": [
+    "edible",
+    "tea"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Digestive aid",
+     "Antioxidant-rich",
+     "Nutritive fruit",
+     "Energy source"
+    ],
+    "compounds": [
+     "Gallic acid",
+     "Catechin",
+     "Lycopene"
+    ],
+    "taste": [
+     "Sweet",
+     "Honeyed",
+     "Astringent"
+    ],
+    "aromatic": [
+     "Fruity",
+     "Sweet",
+     "Mild"
+    ],
+    "preparations": [
+     "Fresh Fruit",
+     "Dried Fruit",
+     "Tea",
+     "Roasted Seed"
+    ],
+    "usableParts": [
+     "Fruit",
+     "Leaf",
+     "Seed"
+    ]
+   }
+  },
+  {
+   "cardNumber": 90,
+   "commonName": "Flowering Dogwood",
+   "scientificName": "Cornus florida",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "topical",
+    "wound"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 3,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Fever aid",
+     "Bitter tonic",
+     "Mouth cleaning",
+     "Astringent"
+    ],
+    "compounds": [
+     "Cornin",
+     "Tannins",
+     "Gallic acid"
+    ],
+    "taste": [
+     "Bitter",
+     "Astringent",
+     "Sharp"
+    ],
+    "aromatic": [
+     "Floral",
+     "Green",
+     "Mild"
+    ],
+    "preparations": [
+     "Topical Wash",
+     "Dye",
+     "Chew Stick",
+     "Woodcraft"
+    ],
+    "usableParts": [
+     "Inner Bark",
+     "Twig",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 91,
+   "commonName": "Eastern Redbud",
+   "scientificName": "Cercis canadensis",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 3,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Nutritive flower",
+     "Astringent",
+     "Antiseptic",
+     "Cold support"
+    ],
+    "compounds": [
+     "Cyanidin",
+     "Quercetin",
+     "Kaempferol"
+    ],
+    "taste": [
+     "Mild",
+     "Tangy",
+     "Fresh"
+    ],
+    "aromatic": [
+     "Floral",
+     "Light",
+     "Sweet"
+    ],
+    "preparations": [
+     "Salad",
+     "Pickle",
+     "Sautéed Pod",
+     "Baking"
+    ],
+    "usableParts": [
+     "Flower",
+     "Pod"
+    ]
+   }
+  },
+  {
+   "cardNumber": 92,
+   "commonName": "American Sweetgum",
+   "scientificName": "Liquidambar styraciflua",
+   "rarity": "Common",
+   "season": "autumn",
+   "uses": [
+    "topical",
+    "wound"
+   ],
+   "stats": {
+    "water": 4,
+    "sun": 5,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Antioxidant",
+     "Anti-inflam.",
+     "Antifungal",
+     "Antiviral",
+     "Antibacterial"
+    ],
+    "compounds": [
+     "Cinnamic acid",
+     "Shikimic acid",
+     "Terpenoids"
+    ],
+    "taste": [
+     "Bitter",
+     "Resinous",
+     "Pungent"
+    ],
+    "aromatic": [
+     "Resinous",
+     "Balsamic",
+     "Sweet"
+    ],
+    "preparations": [
+     "Chewing Gum",
+     "Incense",
+     "Salve",
+     "Chew Stick"
+    ],
+    "usableParts": [
+     "Resin",
+     "Sap",
+     "Twig"
+    ]
+   }
+  },
+  {
+   "cardNumber": 93,
+   "commonName": "American Sycamore",
+   "scientificName": "Platanus occidentalis",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "lungs",
+    "topical"
+   ],
+   "stats": {
+    "water": 5,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Cough soothing",
+     "Anti-rheumatic",
+     "Mild astringent"
+    ],
+    "compounds": [
+     "Tannins",
+     "Flavonoids",
+     "Phenolics"
+    ],
+    "taste": [
+     "Mild",
+     "Sweet",
+     "Woody"
+    ],
+    "aromatic": [
+     "Woody",
+     "Earthy",
+     "Faint"
+    ],
+    "preparations": [
+     "Syrup",
+     "Topical Wash",
+     "Infusion"
+    ],
+    "usableParts": [
+     "Sap",
+     "Inner Bark"
+    ]
+   }
+  },
+  {
+   "cardNumber": 94,
+   "commonName": "Sweetfern",
+   "scientificName": "Comptonia peregrina",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "tea"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Digestive tea",
+     "Headache aid",
+     "Insect repellent"
+    ],
+    "compounds": [
+     "Myricetin",
+     "Quercetin",
+     "Tannins"
+    ],
+    "taste": [
+     "Resinous",
+     "Warm",
+     "Citrusy"
+    ],
+    "aromatic": [
+     "Sweet",
+     "Resinous",
+     "Spicy"
+    ],
+    "preparations": [
+     "Tea",
+     "Seasoning",
+     "Raw Nut",
+     "Repellent"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Nut"
+    ]
+   }
+  },
+  {
+   "cardNumber": 95,
+   "commonName": "American Beech",
+   "scientificName": "Fagus grandifolia",
+   "rarity": "Common",
+   "season": "autumn",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 2,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Healthy fats",
+     "Skin support",
+     "Anti-inflam.",
+     "Astringent",
+     "Plant protein"
+    ],
+    "compounds": [
+     "Oleic acid",
+     "Linoleic acid",
+     "Catechin"
+    ],
+    "taste": [
+     "Mild",
+     "Nutty",
+     "Earthy"
+    ],
+    "aromatic": [
+     "Woody",
+     "Nutty",
+     "Mild"
+    ],
+    "preparations": [
+     "Roasted Nut",
+     "Nut Flour",
+     "Nut Oil",
+     "Salad"
+    ],
+    "usableParts": [
+     "Nut",
+     "Leaf"
+    ]
+   }
+  },
+  {
+   "cardNumber": 96,
+   "commonName": "American Basswood",
+   "scientificName": "Tilia americana",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "calm",
+    "tea"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 3,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Calming",
+     "Cough soothing",
+     "Burn aid",
+     "Respiratory aid",
+     "Skincare",
+     "Digestive aid"
+    ],
+    "compounds": [
+     "Mucilage",
+     "Quercetin",
+     "Rutin"
+    ],
+    "taste": [
+     "Mild",
+     "Sweet",
+     "Delicate"
+    ],
+    "aromatic": [
+     "Sweet",
+     "Floral",
+     "Honeyed"
+    ],
+    "preparations": [
+     "Salad",
+     "Tea",
+     "Cordage",
+     "Syrup"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower",
+     "Inner Bark",
+     "Sap"
+    ]
+   }
+  },
+  {
+   "cardNumber": 97,
+   "commonName": "Yaupon Holly",
+   "scientificName": "Ilex vomitoria",
+   "rarity": "Uncommon",
+   "season": "winter",
+   "uses": [
+    "energy",
+    "tea"
+   ],
+   "stats": {
+    "water": 4,
+    "sun": 4,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Alertness",
+     "Mental focus",
+     "Mild stimulant",
+     "Antioxidant",
+     "Caffeine source"
+    ],
+    "compounds": [
+     "Caffeine",
+     "Theobromine",
+     "Chlorogenic acid"
+    ],
+    "taste": [
+     "Bitter",
+     "Earthy",
+     "Roasted"
+    ],
+    "aromatic": [
+     "Toasty",
+     "Herbal",
+     "Earthy"
+    ],
+    "preparations": [
+     "Roasted Tea",
+     "Dried Tea"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Twig"
+    ]
+   }
+  },
+  {
+   "cardNumber": 98,
+   "commonName": "Southern Wax Myrtle",
+   "scientificName": "Morella cerifera",
+   "rarity": "Uncommon",
+   "season": "autumn",
+   "uses": [
+    "edible",
+    "topical"
+   ],
+   "stats": {
+    "water": 4,
+    "sun": 5,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Breath freshening",
+     "Insect repellent",
+     "Fever aid",
+     "Dysentery aid",
+     "Antibacterial",
+     "Antimicrob."
+    ],
+    "compounds": [
+     "Myricetin",
+     "Quercetin",
+     "Terpenes"
+    ],
+    "taste": [
+     "Bay Leaf",
+     "Pungent",
+     "Spicy"
+    ],
+    "aromatic": [
+     "Spicy",
+     "Bay",
+     "Resinous"
+    ],
+    "preparations": [
+     "Seasoning",
+     "Candle Wax",
+     "Soap"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Berry"
+    ]
+   }
+  },
+  {
+   "cardNumber": 99,
+   "commonName": "Devil's Walkingstick",
+   "scientificName": "Aralia spinosa",
+   "rarity": "Uncommon",
+   "season": "spring",
+   "uses": [
+    "edible",
+    "topical"
+   ],
+   "stats": {
+    "water": 4,
+    "sun": 3,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Toothache aid",
+     "Anti-rheumatic",
+     "Respiratory aid",
+     "Astringent"
+    ],
+    "compounds": [
+     "Saponins",
+     "Terpenoids",
+     "Phenolics"
+    ],
+    "taste": [
+     "Celery",
+     "Bitter",
+     "Asparagus"
+    ],
+    "aromatic": [
+     "Green",
+     "Herbal",
+     "Faint"
+    ],
+    "preparations": [
+     "Cooked Shoot",
+     "Infusion",
+     "Poultice"
+    ],
+    "usableParts": [
+     "Shoot",
+     "Stem",
+     "Leaf",
+     "Bark"
+    ]
+   }
+  },
+  {
+   "cardNumber": 100,
+   "commonName": "Canadian Serviceberry",
+   "scientificName": "Amelanchier canadensis",
+   "rarity": "Uncommon",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 4,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Deworming",
+     "Antioxidant",
+     "Digestive aid",
+     "Dietary fiber",
+     "Energy source"
+    ],
+    "compounds": [
+     "Castalagin",
+     "Vescalagin",
+     "Hyperoside"
+    ],
+    "taste": [
+     "Sweet",
+     "Fruity",
+     "Tart"
+    ],
+    "aromatic": [
+     "Fruity",
+     "Mild",
+     "Sweet"
+    ],
+    "preparations": [
+     "Fresh Fruit",
+     "Jam",
+     "Dried Fruit",
+     "Woodcraft"
+    ],
+    "usableParts": [
+     "Berry",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 101,
+   "commonName": "Muscadine Grape",
+   "scientificName": "Vitis rotundifolia",
+   "rarity": "Common",
+   "season": "autumn",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 5,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Metabolic health",
+     "Anti-cancer",
+     "Glucose reg.",
+     "Hydration",
+     "Antioxidant-rich"
+    ],
+    "compounds": [
+     "Resveratrol",
+     "Ellagic acid",
+     "Cyanidin"
+    ],
+    "taste": [
+     "Sweet",
+     "Tart",
+     "Fruity"
+    ],
+    "aromatic": [
+     "Fruity",
+     "Musky",
+     "Sweet"
+    ],
+    "preparations": [
+     "Fresh Fruit",
+     "Juice",
+     "Jam",
+     "Stuffed Leaf"
+    ],
+    "usableParts": [
+     "Fruit",
+     "Leaf",
+     "Shoot",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 102,
+   "commonName": "California Poppy",
+   "scientificName": "Eschscholzia californica",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "calm",
+    "tea"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Calming",
+     "Sleep support",
+     "Anti-anxiety",
+     "Tension relief"
+    ],
+    "compounds": [
+     "Californidine",
+     "Protopine",
+     "Eschscholzine"
+    ],
+    "taste": [
+     "Bitter",
+     "Herbal",
+     "Latex"
+    ],
+    "aromatic": [
+     "Green",
+     "Herbal",
+     "Faint"
+    ],
+    "preparations": [
+     "Infusion",
+     "Tincture"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower",
+     "Root"
+    ]
+   }
+  },
+  {
+   "cardNumber": 103,
+   "commonName": "California Yerba Santa",
+   "scientificName": "Eriodictyon californicum",
+   "rarity": "Rare",
+   "season": "summer",
+   "uses": [
+    "lungs",
+    "tea"
+   ],
+   "stats": {
+    "water": 1,
+    "sun": 5,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Salivary aid",
+     "Expectorant",
+     "Skin soothing",
+     "Respiratory aid"
+    ],
+    "compounds": [
+     "Sterubin",
+     "Eriodictyol",
+     "Homoeriodictyol"
+    ],
+    "taste": [
+     "Bitter",
+     "Resinous",
+     "Pungent"
+    ],
+    "aromatic": [
+     "Resinous",
+     "Balsamic",
+     "Pungent"
+    ],
+    "preparations": [
+     "Tea",
+     "Chewed Leaf",
+     "Smoking Blend"
+    ],
+    "usableParts": [
+     "Leaf"
+    ]
+   }
+  },
+  {
+   "cardNumber": 104,
+   "commonName": "California Spikenard",
+   "scientificName": "Aralia californica",
+   "rarity": "Epic",
+   "season": "spring",
+   "uses": [
+    "lungs",
+    "edible"
+   ],
+   "stats": {
+    "water": 4,
+    "sun": 3,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Skin soothing",
+     "Respiratory aid",
+     "Breath freshening",
+     "Metabolic",
+     "Brain health",
+     "Calming"
+    ],
+    "compounds": [
+     "Saponins",
+     "Terpenoids",
+     "Phenolics"
+    ],
+    "taste": [
+     "Ginseng",
+     "Spicy",
+     "Anise"
+    ],
+    "aromatic": [
+     "Spicy",
+     "Musky",
+     "Herbal"
+    ],
+    "preparations": [
+     "Decoction",
+     "Poultice",
+     "Cooked Shoot"
+    ],
+    "usableParts": [
+     "Root",
+     "Shoot",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 105,
+   "commonName": "California Mugwort",
+   "scientificName": "Artemisia douglasiana",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "topical",
+    "wound"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Itch relief",
+     "Skin soothing",
+     "Joint health",
+     "Anticancer",
+     "Menstrual support"
+    ],
+    "compounds": [
+     "Thujone",
+     "Cineole",
+     "Camphor"
+    ],
+    "taste": [
+     "Bitter",
+     "Aromatic",
+     "Pungent"
+    ],
+    "aromatic": [
+     "Herbal",
+     "Sage",
+     "Pungent"
+    ],
+    "preparations": [
+     "Skin Wash",
+     "Poultice",
+     "Incense"
+    ],
+    "usableParts": [
+     "Leaf"
+    ]
+   }
+  },
+  {
+   "cardNumber": 106,
+   "commonName": "California Bay Laurel",
+   "scientificName": "Umbellularia californica",
+   "rarity": "Uncommon",
+   "season": "spring",
+   "uses": [
+    "edible",
+    "topical"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 3,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Headache aid",
+     "Joint poultice",
+     "Pest repellent"
+    ],
+    "compounds": [
+     "Umbellulone",
+     "Cineole",
+     "Sabinene"
+    ],
+    "taste": [
+     "Pungent",
+     "Peppery",
+     "Sharp"
+    ],
+    "aromatic": [
+     "Spicy",
+     "Camphorous",
+     "Pungent"
+    ],
+    "preparations": [
+     "Seasoning",
+     "Roasted Nut",
+     "Ground Nut"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Seed"
+    ]
+   }
+  },
+  {
+   "cardNumber": 107,
+   "commonName": "Oregon Grape",
+   "scientificName": "Mahonia aquifolium",
+   "rarity": "Uncommon",
+   "season": "autumn",
+   "uses": [
+    "digestive",
+    "topical"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 2,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Skin soothing",
+     "Antimicrob.",
+     "Digestive aid"
+    ],
+    "compounds": [
+     "Berberine",
+     "Oxyacanthine",
+     "Jatrorrhizine"
+    ],
+    "taste": [
+     "Bitter",
+     "Astringent",
+     "Strong"
+    ],
+    "aromatic": [
+     "Earthy",
+     "Rooty",
+     "Bitter"
+    ],
+    "preparations": [
+     "Jam",
+     "Jelly",
+     "Dye",
+     "Bark Extract"
+    ],
+    "usableParts": [
+     "Berry",
+     "Root",
+     "Inner Bark"
+    ]
+   }
+  },
+  {
+   "cardNumber": 108,
+   "commonName": "Cascara",
+   "scientificName": "Frangula purshiana",
+   "rarity": "Rare",
+   "season": "summer",
+   "uses": [
+    "digestive",
+    "tea"
+   ],
+   "stats": {
+    "water": 4,
+    "sun": 3,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Laxative",
+     "Constipation aid",
+     "Bitter tonic",
+     "Digestive aid"
+    ],
+    "compounds": [
+     "Cascarosides",
+     "Emodin",
+     "Aloe-emodin"
+    ],
+    "taste": [
+     "Bitter",
+     "Sharp",
+     "Persistent"
+    ],
+    "aromatic": [
+     "Woody",
+     "Earthy",
+     "Subtle"
+    ],
+    "preparations": [
+     "Decoction"
+    ],
+    "usableParts": [
+     "Bark"
+    ]
+   }
+  },
+  {
+   "cardNumber": 109,
+   "commonName": "Salal",
+   "scientificName": "Gaultheria shallon",
+   "rarity": "Uncommon",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "wound"
+   ],
+   "stats": {
+    "water": 4,
+    "sun": 2,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Burn soothing",
+     "Anti-inflam.",
+     "Diarrhea aid",
+     "Cough soothing"
+    ],
+    "compounds": [
+     "Catechin",
+     "Anthocyanins",
+     "Tannins"
+    ],
+    "taste": [
+     "Sweet",
+     "Earthy",
+     "Fruity"
+    ],
+    "aromatic": [
+     "Fruity",
+     "Sweet",
+     "Mild"
+    ],
+    "preparations": [
+     "Fresh Fruit",
+     "Fruit Leather",
+     "Jam",
+     "Poultice"
+    ],
+    "usableParts": [
+     "Berry",
+     "Leaf"
+    ]
+   }
+  },
+  {
+   "cardNumber": 110,
+   "commonName": "California Figwort",
+   "scientificName": "Scrophularia californica",
+   "rarity": "Epic",
+   "season": "spring",
+   "uses": [
+    "topical",
+    "wound"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 3,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Urine inducing",
+     "Skin soothing",
+     "Lymphatic aid",
+     "Digestive aid"
+    ],
+    "compounds": [
+     "Iridoids",
+     "Flavonoids",
+     "Phenolics"
+    ],
+    "taste": [
+     "Bitter",
+     "Herbal",
+     "Pungent"
+    ],
+    "aromatic": [
+     "Green",
+     "Herbal",
+     "Faint"
+    ],
+    "preparations": [
+     "Poultice",
+     "Skin Wash",
+     "Infused Oil"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Root"
+    ]
+   }
+  },
+  {
+   "cardNumber": 111,
+   "commonName": "Red-Flowering Currant",
+   "scientificName": "Ribes sanguineum",
+   "rarity": "Rare",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "tea"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 4,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Antioxidant-rich",
+     "Antibacterial",
+     "Antiviral",
+     "Calming"
+    ],
+    "compounds": [
+     "Anthocyanins",
+     "Flavonoids",
+     "Vitamin C"
+    ],
+    "taste": [
+     "Tart",
+     "Sweet",
+     "Fruity"
+    ],
+    "aromatic": [
+     "Floral",
+     "Fruity",
+     "Subtle"
+    ],
+    "preparations": [
+     "Jam",
+     "Jelly",
+     "Syrup",
+     "Flower Vinegar"
+    ],
+    "usableParts": [
+     "Berry",
+     "Flower",
+     "Leaf"
+    ]
+   }
+  },
+  {
+   "cardNumber": 112,
+   "commonName": "Desert Lavender",
+   "scientificName": "Condea emoryi",
+   "rarity": "Epic",
+   "season": "spring",
+   "uses": [
+    "tea",
+    "digestive"
+   ],
+   "stats": {
+    "water": 1,
+    "sun": 5,
+    "temperature": 5
+   },
+   "back": {
+    "healingTraits": [
+     "Aromatic",
+     "Digestive tea",
+     "Calming aroma",
+     "Sleep aid",
+     "Cough support"
+    ],
+    "compounds": [
+     "Terpenoids",
+     "Flavonoids",
+     "Phenolics"
+    ],
+    "taste": [
+     "Earthy",
+     "Herbal",
+     "Minty"
+    ],
+    "aromatic": [
+     "Minty",
+     "Floral",
+     "Aromatic"
+    ],
+    "preparations": [
+     "Herbal Tea",
+     "Seasoning",
+     "Incense"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 113,
+   "commonName": "Desert Globemallow",
+   "scientificName": "Sphaeralcea ambigua",
+   "rarity": "Uncommon",
+   "season": "spring",
+   "uses": [
+    "lungs",
+    "topical"
+   ],
+   "stats": {
+    "water": 1,
+    "sun": 5,
+    "temperature": 5
+   },
+   "back": {
+    "healingTraits": [
+     "Throat coating",
+     "Cough soothing",
+     "Digestive aid",
+     "Skin soothing"
+    ],
+    "compounds": [
+     "Mucilage",
+     "Polysaccharides",
+     "Flavonoids"
+    ],
+    "taste": [
+     "Bitter",
+     "Sweet",
+     "Herbal"
+    ],
+    "aromatic": [
+     "Green",
+     "Herbal",
+     "Subtle"
+    ],
+    "preparations": [
+     "Garnish",
+     "Decoction",
+     "Poultice"
+    ],
+    "usableParts": [
+     "Flower",
+     "Root",
+     "Leaf"
+    ]
+   }
+  },
+  {
+   "cardNumber": 114,
+   "commonName": "Jojoba",
+   "scientificName": "Simmondsia chinensis",
+   "rarity": "Rare",
+   "season": "autumn",
+   "uses": [
+    "topical",
+    "wound"
+   ],
+   "stats": {
+    "water": 1,
+    "sun": 5,
+    "temperature": 5
+   },
+   "back": {
+    "healingTraits": [
+     "Moisturizing",
+     "Conditioner",
+     "Barrier support",
+     "Emollient"
+    ],
+    "compounds": [
+     "Simmondsin",
+     "Wax esters",
+     "Tocopherols"
+    ],
+    "taste": [
+     "Waxy",
+     "Bitter",
+     "Nutty"
+    ],
+    "aromatic": [
+     "Nutty",
+     "Waxy",
+     "Mild"
+    ],
+    "preparations": [
+     "Pressed Oil",
+     "Salve",
+     "Hair Oil"
+    ],
+    "usableParts": [
+     "Seed"
+    ]
+   }
+  },
+  {
+   "cardNumber": 115,
+   "commonName": "Engelmann Prickly Pear",
+   "scientificName": "Opuntia engelmannii",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 1,
+    "sun": 5,
+    "temperature": 5
+   },
+   "back": {
+    "healingTraits": [
+     "Dietary fiber",
+     "Glucose reg.",
+     "Hydration",
+     "Digestive aid"
+    ],
+    "compounds": [
+     "Betanin",
+     "Indicaxanthin",
+     "Pectin"
+    ],
+    "taste": [
+     "Mild",
+     "Sweet",
+     "Fruity"
+    ],
+    "aromatic": [
+     "Fruity",
+     "Fresh",
+     "Mild"
+    ],
+    "preparations": [
+     "Grilled Pad",
+     "Sautéed Pad",
+     "Fresh Fruit",
+     "Jelly"
+    ],
+    "usableParts": [
+     "Stem",
+     "Fruit",
+     "Flower"
+    ]
+   }
+  },
+  {
+   "cardNumber": 116,
+   "commonName": "Honey Mesquite",
+   "scientificName": "Prosopis glandulosa",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 1,
+    "sun": 5,
+    "temperature": 5
+   },
+   "back": {
+    "healingTraits": [
+     "Sore throat aid",
+     "Energy source",
+     "Plant protein",
+     "Antimicrob.",
+     "Digestive aid",
+     "Toothache aid"
+    ],
+    "compounds": [
+     "Galactomannan",
+     "Quercetin",
+     "Catechin"
+    ],
+    "taste": [
+     "Sweet",
+     "Malty",
+     "Earthy"
+    ],
+    "aromatic": [
+     "Sweet",
+     "Toasty",
+     "Malty"
+    ],
+    "preparations": [
+     "Pod Flour",
+     "Sap Candy",
+     "Adhesive",
+     "Smoking"
+    ],
+    "usableParts": [
+     "Pod",
+     "Sap",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 117,
+   "commonName": "Desert Willow",
+   "scientificName": "Chilopsis linearis",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "topical"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 5
+   },
+   "back": {
+    "healingTraits": [
+     "Skin wash",
+     "Respiratory aid",
+     "Antifungal",
+     "Cough relief"
+    ],
+    "compounds": [
+     "Flavonoids",
+     "Iridoids",
+     "Phenolics"
+    ],
+    "taste": [
+     "Bitter",
+     "Sweet",
+     "Green"
+    ],
+    "aromatic": [
+     "Floral",
+     "Delicate",
+     "Sweet"
+    ],
+    "preparations": [
+     "Garnish",
+     "Flower Tea",
+     "Skin Wash",
+     "Basketry"
+    ],
+    "usableParts": [
+     "Flower",
+     "Pod",
+     "Leaf",
+     "Branch"
+    ]
+   }
+  },
+  {
+   "cardNumber": 118,
+   "commonName": "Yerba Mansa",
+   "scientificName": "Anemopsis californica",
+   "rarity": "Rare",
+   "season": "summer",
+   "uses": [
+    "lungs",
+    "topical"
+   ],
+   "stats": {
+    "water": 5,
+    "sun": 4,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Anti-catarrhal",
+     "Skin soothing",
+     "Muscle health",
+     "Expectorant",
+     "Respiratory aid"
+    ],
+    "compounds": [
+     "Methyleugenol",
+     "Elemicin",
+     "Thymol"
+    ],
+    "taste": [
+     "Peppery",
+     "Pungent",
+     "Sharp"
+    ],
+    "aromatic": [
+     "Spicy",
+     "Peppery",
+     "Strong"
+    ],
+    "preparations": [
+     "Decoction",
+     "Tincture",
+     "Foot Soak",
+     "Poultice"
+    ],
+    "usableParts": [
+     "Root",
+     "Rhizome",
+     "Leaf"
+    ]
+   }
+  },
+  {
+   "cardNumber": 119,
+   "commonName": "Desert Chia",
+   "scientificName": "Salvia columbariae",
+   "rarity": "Rare",
+   "season": "spring",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 1,
+    "sun": 5,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Hydration",
+     "Energy source",
+     "Eye care",
+     "Wound aid",
+     "Dietary fiber"
+    ],
+    "compounds": [
+     "Linolenic acid",
+     "Mucilage",
+     "Quercetin"
+    ],
+    "taste": [
+     "Mild",
+     "Nutty",
+     "Earthy"
+    ],
+    "aromatic": [
+     "Nutty",
+     "Earthy",
+     "Faint"
+    ],
+    "preparations": [
+     "Soaked Seed",
+     "Seed Drink",
+     "Pinole Flour"
+    ],
+    "usableParts": [
+     "Seed"
+    ]
+   }
+  },
+  {
+   "cardNumber": 120,
+   "commonName": "Brittlebush",
+   "scientificName": "Encelia farinosa",
+   "rarity": "Uncommon",
+   "season": "spring",
+   "uses": [
+    "topical",
+    "wound"
+   ],
+   "stats": {
+    "water": 1,
+    "sun": 5,
+    "temperature": 5
+   },
+   "back": {
+    "healingTraits": [
+     "Skin soothing",
+     "Bloating aid",
+     "Joint health",
+     "Congestion aid"
+    ],
+    "compounds": [
+     "Resins",
+     "Terpenoids",
+     "Flavonoids"
+    ],
+    "taste": [
+     "Bitter",
+     "Resinous",
+     "Astringent"
+    ],
+    "aromatic": [
+     "Resinous",
+     "Balsamic",
+     "Strong"
+    ],
+    "preparations": [
+     "Chewing Resin",
+     "Incense",
+     "Adhesive",
+     "Salve"
+    ],
+    "usableParts": [
+     "Resin",
+     "Sap"
+    ]
+   }
+  },
+  {
+   "cardNumber": 121,
+   "commonName": "Mormon Tea",
+   "scientificName": "Ephedra trifurca",
+   "rarity": "Rare",
+   "season": "spring",
+   "uses": [
+    "urinary",
+    "tea"
+   ],
+   "stats": {
+    "water": 1,
+    "sun": 5,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Cold support",
+     "Fever aid",
+     "Respiratory aid",
+     "Focus support"
+    ],
+    "compounds": [
+     "Tannins",
+     "Flavonoids",
+     "Alkaloids"
+    ],
+    "taste": [
+     "Bitter",
+     "Herbal",
+     "Earthy"
+    ],
+    "aromatic": [
+     "Herbal",
+     "Woody",
+     "Faint"
+    ],
+    "preparations": [
+     "Infusion"
+    ],
+    "usableParts": [
+     "Stem",
+     "Twig"
+    ]
+   }
+  },
+  {
+   "cardNumber": 122,
+   "commonName": "Rocky Mountain Beeplant",
+   "scientificName": "Cleomella serrulata",
+   "rarity": "Uncommon",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Seed protein",
+     "Fever aid",
+     "Digestive aid",
+     "Odor aid"
+    ],
+    "compounds": [
+     "Glucosinolates",
+     "Flavonoids",
+     "Protein"
+    ],
+    "taste": [
+     "Bitter",
+     "Strong",
+     "Pungent"
+    ],
+    "aromatic": [
+     "Herbal",
+     "Green",
+     "Pungent"
+    ],
+    "preparations": [
+     "Cooked Greens",
+     "Seed Flour",
+     "Pottery Paint"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Shoot",
+     "Seed",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 123,
+   "commonName": "Arrowleaf Balsamroot",
+   "scientificName": "Balsamorhiza sagittata",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "edible",
+    "lungs"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Respiratory aid",
+     "Expectorant",
+     "Seed energy",
+     "Immune aid"
+    ],
+    "compounds": [
+     "Sesquiterpenes",
+     "Inulin",
+     "Quercetin"
+    ],
+    "taste": [
+     "Bitter",
+     "Resinous",
+     "Earthy"
+    ],
+    "aromatic": [
+     "Resinous",
+     "Rooty",
+     "Earthy"
+    ],
+    "preparations": [
+     "Roasted Root",
+     "Cooked Shoot",
+     "Seed Flour",
+     "Nut Butter"
+    ],
+    "usableParts": [
+     "Root",
+     "Shoot",
+     "Stem",
+     "Seed"
+    ]
+   }
+  },
+  {
+   "cardNumber": 124,
+   "commonName": "Fireweed",
+   "scientificName": "Chamerion angustifolium",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "tea"
+   ],
+   "stats": {
+    "water": 4,
+    "sun": 5,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Digestive aid",
+     "Urinary aid",
+     "Anti-inflam.",
+     "Ulcer aid",
+     "Prostate health"
+    ],
+    "compounds": [
+     "Oenothein B",
+     "Quercetin",
+     "Kaempferol",
+     "Mucilage"
+    ],
+    "taste": [
+     "Mild",
+     "Sweet",
+     "Grassy"
+    ],
+    "aromatic": [
+     "Floral",
+     "Honeyed",
+     "Fresh"
+    ],
+    "preparations": [
+     "Cooked Shoot",
+     "Tea",
+     "Flower Jelly",
+     "Raw Pith"
+    ],
+    "usableParts": [
+     "Stem",
+     "Leaf",
+     "Flower",
+     "Pith"
+    ]
+   }
+  },
+  {
+   "cardNumber": 125,
+   "commonName": "Kinnikinnick",
+   "scientificName": "Arctostaphylos uva-ursi",
+   "rarity": "Common",
+   "season": "autumn",
+   "uses": [
+    "urinary",
+    "tea"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 4,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Mild astringent",
+     "Bladder tonic",
+     "Antiseptic",
+     "Urinary aid"
+    ],
+    "compounds": [
+     "Arbutin",
+     "Tannins",
+     "Gallic acid"
+    ],
+    "taste": [
+     "Astringent",
+     "Bland",
+     "Drying"
+    ],
+    "aromatic": [
+     "Earthy",
+     "Woody",
+     "Mild"
+    ],
+    "preparations": [
+     "Cooked Berry",
+     "Sauce",
+     "Pemmican",
+     "Infusion"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Berry"
+    ]
+   }
+  },
+  {
+   "cardNumber": 126,
+   "commonName": "Swamp Rose Mallow",
+   "scientificName": "Hibiscus moscheutos",
+   "rarity": "Uncommon",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "lungs"
+   ],
+   "stats": {
+    "water": 5,
+    "sun": 5,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Throat coating",
+     "Demulcent",
+     "Gut soothing",
+     "Emollient",
+     "Respiratory aid",
+     "Anti-inflam."
+    ],
+    "compounds": [
+     "Mucilage",
+     "Cyanidin",
+     "Quercetin"
+    ],
+    "taste": [
+     "Mild",
+     "Bland",
+     "Earthy"
+    ],
+    "aromatic": [
+     "Floral",
+     "Light",
+     "Soft"
+    ],
+    "preparations": [
+     "Salad",
+     "Cooked Greens",
+     "Flower Tea",
+     "Infusion"
+    ],
+    "usableParts": [
+     "Flower",
+     "Leaf",
+     "Root"
+    ]
+   }
+  },
+  {
+   "cardNumber": 127,
+   "commonName": "Quaking Aspen",
+   "scientificName": "Populus tremuloides",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "topical",
+    "tea"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 5,
+    "temperature": 1
+   },
+   "back": {
+    "healingTraits": [
+     "Pain relief",
+     "Digestive aid",
+     "Fever aid",
+     "Anti-inflam.",
+     "Headache aid"
+    ],
+    "compounds": [
+     "Salicin",
+     "Populin",
+     "Salicortin"
+    ],
+    "taste": [
+     "Bitter",
+     "Astringent",
+     "Sharp"
+    ],
+    "aromatic": [
+     "Woody",
+     "Green",
+     "Faint"
+    ],
+    "preparations": [
+     "Bark Flour",
+     "Infusion",
+     "Skin Powder"
+    ],
+    "usableParts": [
+     "Inner Bark",
+     "Bark"
+    ]
+   }
+  },
+  {
+   "cardNumber": 128,
+   "commonName": "Big Sagebrush",
+   "scientificName": "Artemisia tridentata",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "lungs",
+    "topical"
+   ],
+   "stats": {
+    "water": 1,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Congestion aid",
+     "Insect repellent",
+     "Antimicrob.",
+     "Antifungal",
+     "Respiratory aid"
+    ],
+    "compounds": [
+     "Camphor",
+     "Thujone",
+     "Cineole"
+    ],
+    "taste": [
+     "Bitter",
+     "Resinous",
+     "Pungent"
+    ],
+    "aromatic": [
+     "Sage",
+     "Camphorous",
+     "Strong"
+    ],
+    "preparations": [
+     "Incense",
+     "Repellent",
+     "Cordage",
+     "Tinder"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Bark"
+    ]
+   }
+  },
+  {
+   "cardNumber": 129,
+   "commonName": "Canada Buffaloberry",
+   "scientificName": "Shepherdia canadensis",
+   "rarity": "Rare",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 4,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Wound care",
+     "Antioxidant-rich",
+     "Cathartic",
+     "Digestive aid",
+     "Blood pressure aid"
+    ],
+    "compounds": [
+     "Saponins",
+     "Flavonoids",
+     "Phenolics"
+    ],
+    "taste": [
+     "Tart",
+     "Bitter",
+     "Sharp"
+    ],
+    "aromatic": [
+     "Fruity",
+     "Tart",
+     "Mild"
+    ],
+    "preparations": [
+     "Berry Dessert",
+     "Jelly",
+     "Sauce"
+    ],
+    "usableParts": [
+     "Berry",
+     "Stem",
+     "Leaf",
+     "Bark"
+    ]
+   }
+  },
+  {
+   "cardNumber": 130,
+   "commonName": "American Licorice",
+   "scientificName": "Glycyrrhiza lepidota",
+   "rarity": "Uncommon",
+   "season": "summer",
+   "uses": [
+    "lungs",
+    "digestive"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Throat soothing",
+     "Cough aid",
+     "Digestive aid",
+     "Oral health"
+    ],
+    "compounds": [
+     "Glycyrrhizin",
+     "Liquiritin",
+     "Isoliquiritin"
+    ],
+    "taste": [
+     "Sweet",
+     "Licorice",
+     "Lingering"
+    ],
+    "aromatic": [
+     "Sweet",
+     "Rooty",
+     "Earthy"
+    ],
+    "preparations": [
+     "Chewed Root",
+     "Roasted Root",
+     "Infusion"
+    ],
+    "usableParts": [
+     "Root",
+     "Rhizome"
+    ]
+   }
+  },
+  {
+   "cardNumber": 131,
+   "commonName": "Curlycup Gumweed",
+   "scientificName": "Grindelia squarrosa",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "lungs",
+    "topical"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Cough aid",
+     "Poison ivy care",
+     "Skin soothing",
+     "Respiratory soothing"
+    ],
+    "compounds": [
+     "Grindelic acid",
+     "Quercetin",
+     "Resins"
+    ],
+    "taste": [
+     "Bitter",
+     "Resinous",
+     "Sharp"
+    ],
+    "aromatic": [
+     "Resinous",
+     "Balsamic",
+     "Herbal"
+    ],
+    "preparations": [
+     "Infusion",
+     "Tincture",
+     "Skin Wash"
+    ],
+    "usableParts": [
+     "Flower",
+     "Leaf",
+     "Sap"
+    ]
+   }
+  },
+  {
+   "cardNumber": 132,
+   "commonName": "Leadplant",
+   "scientificName": "Amorpha canescens",
+   "rarity": "Uncommon",
+   "season": "summer",
+   "uses": [
+    "topical",
+    "wound"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Eczema aid",
+     "Wound aid",
+     "Anti-parasitic",
+     "Anti-rheumatic"
+    ],
+    "compounds": [
+     "Flavonoids",
+     "Tannins",
+     "Phenolics"
+    ],
+    "taste": [
+     "Sweet",
+     "Earthy",
+     "Floral"
+    ],
+    "aromatic": [
+     "Floral",
+     "Honeyed",
+     "Mild"
+    ],
+    "preparations": [
+     "Tea",
+     "Root Decoction",
+     "Wash"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Root"
+    ]
+   }
+  },
+  {
+   "cardNumber": 133,
+   "commonName": "Purple Prairie Clover",
+   "scientificName": "Dalea purpurea",
+   "rarity": "Uncommon",
+   "season": "summer",
+   "uses": [
+    "digestive",
+    "tea"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Digestive aid",
+     "Heart health",
+     "Circulatory support",
+     "Respiratory aid"
+    ],
+    "compounds": [
+     "Flavonoids",
+     "Tannins",
+     "Phenolics"
+    ],
+    "taste": [
+     "Mild",
+     "Floral",
+     "Sweet"
+    ],
+    "aromatic": [
+     "Floral",
+     "Sweet",
+     "Mild"
+    ],
+    "preparations": [
+     "Tea",
+     "Chewed Root",
+     "Decoction"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower",
+     "Root"
+    ]
+   }
+  },
+  {
+   "cardNumber": 134,
+   "commonName": "Narrowleaf Purple Coneflower",
+   "scientificName": "Echinacea angustifolia",
+   "rarity": "Rare",
+   "season": "summer",
+   "uses": [
+    "immune",
+    "lungs"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 3
+   },
+   "back": {
+    "healingTraits": [
+     "Oral numbing",
+     "Immune aid",
+     "Cold support",
+     "Pain relief",
+     "Salivary aid"
+    ],
+    "compounds": [
+     "Echinacoside",
+     "Cichoric acid",
+     "Alkamides"
+    ],
+    "taste": [
+     "Bitter",
+     "Tingling",
+     "Pungent"
+    ],
+    "aromatic": [
+     "Earthy",
+     "Rooty",
+     "Pungent"
+    ],
+    "preparations": [
+     "Root Tincture",
+     "Root Decoction",
+     "Leaf Tea"
+    ],
+    "usableParts": [
+     "Root",
+     "Leaf",
+     "Flower"
+    ]
+   }
+  },
+  {
+   "cardNumber": 135,
+   "commonName": "Fringed Sagewort",
+   "scientificName": "Artemisia frigida",
+   "rarity": "Uncommon",
+   "season": "summer",
+   "uses": [
+    "digestive",
+    "tea"
+   ],
+   "stats": {
+    "water": 2,
+    "sun": 5,
+    "temperature": 2
+   },
+   "back": {
+    "healingTraits": [
+     "Digestive aid",
+     "Cold support",
+     "Bitter tonic",
+     "Fever aid",
+     "Menstrual support"
+    ],
+    "compounds": [
+     "Terpenoids",
+     "Flavonoids",
+     "Thujone"
+    ],
+    "taste": [
+     "Bitter",
+     "Aromatic",
+     "Herbal"
+    ],
+    "aromatic": [
+     "Sage",
+     "Herbal",
+     "Aromatic"
+    ],
+    "preparations": [
+     "Seasoning",
+     "Incense",
+     "Infusion"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 136,
+   "commonName": "Saw Palmetto",
+   "scientificName": "Serenoa repens",
+   "rarity": "Uncommon",
+   "season": "autumn",
+   "uses": [
+    "urinary",
+    "edible"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 5,
+    "temperature": 5
+   },
+   "back": {
+    "healingTraits": [
+     "Urinary aid",
+     "Hair health",
+     "Anti-inflam."
+    ],
+    "compounds": [
+     "Lauric acid",
+     "Oleic acid",
+     "Beta-sitosterol"
+    ],
+    "taste": [
+     "Soapy",
+     "Rancid",
+     "Peppery"
+    ],
+    "aromatic": [
+     "Earthy",
+     "Nutty",
+     "Musky"
+    ],
+    "preparations": [
+     "Berry Extract",
+     "Dried Berry",
+     "Palm Heart",
+     "Basketry"
+    ],
+    "usableParts": [
+     "Berry",
+     "Shoot",
+     "Leaf"
+    ]
+   }
+  },
+  {
+   "cardNumber": 137,
+   "commonName": "Spanish Needles",
+   "scientificName": "Bidens alba",
+   "rarity": "Common",
+   "season": "summer",
+   "uses": [
+    "edible",
+    "tea"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 5,
+    "temperature": 5
+   },
+   "back": {
+    "healingTraits": [
+     "Wound aid",
+     "Oral health",
+     "Antimicrob.",
+     "Antibacterial"
+    ],
+    "compounds": [
+     "Okanin",
+     "Luteolin",
+     "Quercetin"
+    ],
+    "taste": [
+     "Mild",
+     "Bitter",
+     "Grassy"
+    ],
+    "aromatic": [
+     "Green",
+     "Grassy",
+     "Mild"
+    ],
+    "preparations": [
+     "Salad",
+     "Cooked Greens",
+     "Flower Tea",
+     "Garnish"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Shoot",
+     "Stem",
+     "Flower"
+    ]
+   }
+  },
+  {
+   "cardNumber": 138,
+   "commonName": "Water Hyssop (Brahmi)",
+   "scientificName": "Bacopa monnieri",
+   "rarity": "Epic",
+   "season": "summer",
+   "uses": [
+    "calm",
+    "tea"
+   ],
+   "stats": {
+    "water": 5,
+    "sun": 5,
+    "temperature": 5
+   },
+   "back": {
+    "healingTraits": [
+     "Memory aid",
+     "Focus support",
+     "Cognitive aid",
+     "Calming",
+     "Digestive aid"
+    ],
+    "compounds": [
+     "Bacoside A",
+     "Bacopasides",
+     "Jujubogenin"
+    ],
+    "taste": [
+     "Bitter",
+     "Sharp",
+     "Strong"
+    ],
+    "aromatic": [
+     "Green",
+     "Herbal",
+     "Faint"
+    ],
+    "preparations": [
+     "Cooked Greens",
+     "Herbal Tonic",
+     "Tincture"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Stem"
+    ]
+   }
+  },
+  {
+   "cardNumber": 139,
+   "commonName": "Saw Greenbrier",
+   "scientificName": "Smilax bona-nox",
+   "rarity": "Common",
+   "season": "spring",
+   "uses": [
+    "edible",
+    "energy"
+   ],
+   "stats": {
+    "water": 4,
+    "sun": 3,
+    "temperature": 4
+   },
+   "back": {
+    "healingTraits": [
+     "Antioxidant",
+     "Urinary aid",
+     "Mineral source",
+     "Metabolic health"
+    ],
+    "compounds": [
+     "Diosgenin",
+     "Saponins",
+     "Starch"
+    ],
+    "taste": [
+     "Mild",
+     "Earthy",
+     "Grassy"
+    ],
+    "aromatic": [
+     "Green",
+     "Earthy",
+     "Subtle"
+    ],
+    "preparations": [
+     "Raw Shoot",
+     "Cooked Shoot",
+     "Root Flour",
+     "Thickener"
+    ],
+    "usableParts": [
+     "Shoot",
+     "Stem",
+     "Leaf",
+     "Rhizome"
+    ]
+   }
+  },
+  {
+   "cardNumber": 140,
+   "commonName": "Bog Labrador Tea",
+   "scientificName": "Rhododendron groenlandicum",
+   "rarity": "Rare",
+   "season": "summer",
+   "uses": [
+    "lungs",
+    "tea"
+   ],
+   "stats": {
+    "water": 5,
+    "sun": 3,
+    "temperature": 1
+   },
+   "back": {
+    "healingTraits": [
+     "Cough soothing",
+     "Antioxidant",
+     "Respiratory aid",
+     "Kidney health"
+    ],
+    "compounds": [
+     "Sabinene",
+     "Germacrene D",
+     "Ledol"
+    ],
+    "taste": [
+     "Bitter",
+     "Herbal",
+     "Resinous"
+    ],
+    "aromatic": [
+     "Resinous",
+     "Herbal",
+     "Pungent"
+    ],
+    "preparations": [
+     "Infusion",
+     "Flower Tea",
+     "Twig Tea"
+    ],
+    "usableParts": [
+     "Leaf",
+     "Flower",
+     "Twig"
+    ]
+   }
+  },
+  {
+   "cardNumber": 141,
+   "commonName": "Lingonberry",
+   "scientificName": "Vaccinium vitis-idaea",
+   "rarity": "Uncommon",
+   "season": "autumn",
+   "uses": [
+    "urinary",
+    "edible"
+   ],
+   "stats": {
+    "water": 3,
+    "sun": 3,
+    "temperature": 1
+   },
+   "back": {
+    "healingTraits": [
+     "Oral health",
+     "Urinary aid",
+     "Antioxidant",
+     "Glucose reg.",
+     "Metabolic health",
+     "Prebiotic"
+    ],
+    "compounds": [
+     "Arbutin",
+     "Procyanidins",
+     "Cyanidin"
+    ],
+    "taste": [
+     "Tart",
+     "Bitter",
+     "Sharp"
+    ],
+    "aromatic": [
+     "Fruity",
+     "Tart",
+     "Subtle"
+    ],
+    "preparations": [
+     "Jam",
+     "Sauce",
+     "Juice",
+     "Infusion"
+    ],
+    "usableParts": [
+     "Berry",
+     "Leaf"
+    ]
+   }
+  }
+ ],
+ "knownCardIssues": {
+  "57": "Nomenclature: one source heads this species Eutrochium perfoliatum; card prints Eupatorium (botanist question)",
+  "61": "\"Breath freshening\" is printed in a smaller font than its neighbours (layout only, text unambiguous)",
+  "123": "Taxonomy: card prints Balsamorhiza sagittata; GBIF backbone treats it as a synonym of Wyethia sagittata (see gates/gbif-results.csv). Transcribed as printed; botanist/owner ruling needed (not corrected).",
+  "124": "Taxonomy: card prints Chamerion angustifolium; GBIF backbone accepts Chamaenerion angustifolium (see gates/gbif-results.csv). Transcribed as printed; botanist/owner ruling needed (not corrected)."
+ }
+}

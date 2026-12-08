@@ -4,7 +4,7 @@ import type { EarnedMoment } from '@/lib/earned-moments';
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { CountUp } from '@/components/herbdex/CountUp';
 import { PlantSprite } from '@/components/PlantSprite';
-import { getPrintedCard } from '@/lib/deck';
+import { getCollectibleCard } from '@/lib/deck';
 import { haptic } from '@/lib/haptics';
 import { MASTERY_STAGE_BLURB, MASTERY_STAGE_LABEL } from '@/lib/mastery';
 import { hasSprite } from '@/lib/plant-sprites';
@@ -47,7 +47,7 @@ export function describeMoment(moment: EarnedMoment): MomentCopy {
     return { kicker: 'Level up', title: `Level ${moment.toLevel}`, detail: name, short: `Level ${moment.toLevel}` };
   }
   if (moment.kind === 'mastery') {
-    const name = getPrintedCard(moment.herbId)?.commonName ?? 'A card';
+    const name = getCollectibleCard(moment.herbId)?.commonName ?? 'A card';
     return {
       kicker: MASTERY_STAGE_LABEL.mastered,
       title: name,
@@ -124,7 +124,7 @@ function Row({ moment, labelled, settled }: { moment: EarnedMoment; labelled: bo
         {showSprite && moment.kind === 'mastery' ? (
           <PlantSprite
             herbId={moment.herbId}
-            alt={getPrintedCard(moment.herbId)?.commonName ?? ''}
+            alt={getCollectibleCard(moment.herbId)?.commonName ?? ''}
             stage="flowering"
             fit
             frozen={settled}

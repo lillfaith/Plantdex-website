@@ -30,7 +30,8 @@ except ImportError:  # pragma: no cover - dev tooling only
     sys.exit("Pillow is required: pip3 install pillow")
 
 REPO = Path(__file__).resolve().parent.parent
-ART = REPO / "public" / "cards"
+import os
+ART = Path(os.environ["CARDS_DIR"]) if os.environ.get("CARDS_DIR") else REPO / "public" / "cards"
 CHIP_WIDTH = 112
 
 

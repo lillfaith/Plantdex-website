@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 import Link from 'next/link';
-import { PRINTED_DECK_SIZE, getPrintedCard, printedCardsInDeckOrder } from '@/lib/deck';
+import { COLLECTIBLE_CARDS, getCollectibleCard, collectibleCardsInDeckOrder } from '@/lib/deck';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { buildGarden, nextStageHint, MASTERY_BY_GARDEN_STAGE } from '@/lib/garden';
 import { MASTERY_STAGE_LABEL } from '@/lib/mastery';
@@ -35,7 +35,7 @@ import { plantIdFromHash } from '@/lib/card-reveal-beats';
 export function GardenView() {
   const { state, ready, masteredCount } = useHerbdex();
 
-  const order = printedCardsInDeckOrder().map((herb) => herb.id);
+  const order = collectibleCardsInDeckOrder().map((herb) => herb.id);
   const garden = ready ? buildGarden(state, order) : [];
 
   /*
@@ -79,7 +79,7 @@ export function GardenView() {
   const selectedId =
     garden.find((entry) => entry.herbId === picked)?.herbId ?? garden[0]?.herbId ?? null;
   const selectedEntry = garden.find((entry) => entry.herbId === selectedId) ?? null;
-  const selectedHerb = selectedId ? getPrintedCard(selectedId) : null;
+  const selectedHerb = selectedId ? getCollectibleCard(selectedId) : null;
   const stageSignature = garden.map((entry) => `${entry.herbId}:${entry.stage}`).join(',');
 
   // Pausing offscreen sprites is `PlantSprite`'s own job now (one shared observer; see
@@ -129,7 +129,7 @@ export function GardenView() {
             {ready ? (total === 0 ? 'Nothing planted yet' : `${total} ${total === 1 ? 'plant' : 'plants'} growing`) : 'Loading your garden'}
             <span className="sr-only">
               {' '}
-              {total} of {PRINTED_DECK_SIZE} species planted{masteredCount > 0 ? `, ${masteredCount} flowering` : ''}
+              {total} of {COLLECTIBLE_CARDS.length} species planted{masteredCount > 0 ? `, ${masteredCount} flowering` : ''}
             </span>
           </p>
         </div>
@@ -146,7 +146,7 @@ export function GardenView() {
         })}
         {ready &&
           onScene.map(({ herbId, stage }, i) => {
-            const herb = getPrintedCard(herbId);
+            const herb = getCollectibleCard(herbId);
             if (!herb) return null;
             const bed = BEDS[FILL_ORDER[i]!]!;
             const drawStage = bossForms.has(herbId) ? 'boss' : stage;
@@ -183,7 +183,7 @@ export function GardenView() {
           })}
         {ready &&
           onScene.map(({ herbId }, i) => {
-            const herb = getPrintedCard(herbId);
+            const herb = getCollectibleCard(herbId);
             if (!herb) return null;
             const bed = BEDS[FILL_ORDER[i]!]!;
             return (
@@ -265,7 +265,7 @@ export function GardenView() {
           <nav aria-label="Planted companions">
             <ul className="mt-2 flex flex-wrap gap-2">
               {garden.map(({ herbId, stage }) => {
-                const herb = getPrintedCard(herbId);
+                const herb = getCollectibleCard(herbId);
                 if (!herb) return null;
                 return (
                   <li key={herbId}>

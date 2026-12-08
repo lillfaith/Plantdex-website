@@ -1,0 +1,86 @@
+card,id,gaps
+57,eupatorium-perfoliatum,notFound:7 | compoundsNotInTable:1 | traitsWithoutGlyph:2
+58,eutrochium-fistulosum,notFound:12 | compoundsNotInTable:1 | traitsWithoutGlyph:1
+59,ceanothus-americanus,siteCaution:MISSING (no species-specific caution proposed) | notFound:9 | compoundsNotInTable:2 | traitsWithoutGlyph:1
+60,rudbeckia-hirta,notFound:6 | traitsWithoutGlyph:2
+61,pycnanthemum-tenuifolium,notFound:5 | compoundsNotInTable:3 | traitsWithoutGlyph:3
+62,eriogonum-fasciculatum,siteCaution:MISSING (no species-specific caution proposed) | notFound:8 | traitsWithoutGlyph:2
+63,parthenium-integrifolium,notFound:7 | compoundsNotInTable:1 | traitsWithoutGlyph:2
+64,pseudognaphalium-obtusifolium,notFound:8 | compoundsNotInTable:2 | traitsWithoutGlyph:2
+65,nelumbo-lutea,siteCaution:MISSING (no species-specific caution proposed) | notFound:7 | compoundsNotInTable:2 | traitsWithoutGlyph:3
+66,erigeron-annuus,notFound:10 | compoundsNotInTable:1 | traitsWithoutGlyph:2
+67,rumex-crispus,notFound:6 | compoundsNotInTable:2 | traitsWithoutGlyph:2
+68,plantago-lanceolata,notFound:3 | compoundsNotInTable:1
+69,artemisia-vulgaris,notFound:3 | compoundsNotInTable:2 | traitsWithoutGlyph:1
+70,leonurus-cardiaca,notFound:4 | compoundsNotInTable:1 | traitsWithoutGlyph:2
+71,vernonia-noveboracensis,notFound:9 | compoundsNotInTable:1 | traitsWithoutGlyph:1
+72,agastache-foeniculum,notFound:8 | compoundsNotInTable:1 | traitsWithoutGlyph:1
+73,claytonia-virginica,siteCaution:MISSING (no species-specific caution proposed) | notFound:13 | compoundsNotInTable:2 | traitsWithoutGlyph:2
+74,polygonatum-biflorum,notFound:7 | compoundsNotInTable:1 | traitsWithoutGlyph:2
+75,mitchella-repens,notFound:6 | traitsWithoutGlyph:1
+76,apios-americana,notFound:4 | compoundsNotInTable:2 | traitsWithoutGlyph:3
+77,dioscorea-villosa,compoundsNotInTable:2 | traitsWithoutGlyph:2
+78,lepidium-virginicum,notFound:9 | traitsWithoutGlyph:2
+79,potentilla-simplex,siteCaution:MISSING (no species-specific caution proposed) | notFound:6 | traitsWithoutGlyph:1
+80,trifolium-repens,notFound:3 | compoundsNotInTable:2 | traitsWithoutGlyph:1
+81,daucus-carota,notFound:1 | traitsWithoutGlyph:3
+82,scutellaria-lateriflora,notFound:1 | compoundsNotInTable:3 | traitsWithoutGlyph:1
+83,monardella-odoratissima,notFound:6 | compoundsNotInTable:1 | traitsWithoutGlyph:2
+84,ulmus-rubra,notFound:5 | traitsWithoutGlyph:3
+85,prunus-serotina,compoundsNotInTable:3 | traitsWithoutGlyph:2
+86,juglans-nigra,notFound:3 | compoundsNotInTable:2 | traitsWithoutGlyph:3
+87,juniperus-virginiana,lookalikes:none sourced | notFound:5 | compoundsNotInTable:3 | traitsWithoutGlyph:3
+88,asimina-triloba,notFound:2 | compoundsNotInTable:3 | traitsWithoutGlyph:4
+89,diospyros-virginiana,lookalikes:none sourced | notFound:9 | compoundsNotInTable:2 | traitsWithoutGlyph:2
+90,cornus-florida,notFound:2 | compoundsNotInTable:1 | traitsWithoutGlyph:2
+91,cercis-canadensis,siteCaution:MISSING (no species-specific caution proposed) | lookalikes:none sourced | notFound:5 | compoundsNotInTable:1 | traitsWithoutGlyph:2
+92,liquidambar-styraciflua,siteCaution:MISSING (no species-specific caution proposed) | notFound:5 | compoundsNotInTable:3 | traitsWithoutGlyph:2
+93,platanus-occidentalis,notFound:1 | traitsWithoutGlyph:1
+94,comptonia-peregrina,siteCaution:MISSING (no species-specific caution proposed) | lookalikes:none sourced | notFound:4 | compoundsNotInTable:1 | traitsWithoutGlyph:1
+95,fagus-grandifolia,lookalikes:none sourced | notFound:5 | compoundsNotInTable:3 | traitsWithoutGlyph:2
+96,tilia-americana,notFound:2 | traitsWithoutGlyph:1
+97,ilex-vomitoria,lookalikes:none sourced | notFound:4 | compoundsNotInTable:2 | traitsWithoutGlyph:4
+98,morella-cerifera,lookalikes:none sourced | notFound:8 | compoundsNotInTable:1 | traitsWithoutGlyph:4
+99,aralia-spinosa,lookalikes:none sourced | notFound:7 | compoundsNotInTable:1 | traitsWithoutGlyph:2
+100,amelanchier-canadensis,siteCaution:MISSING (no species-specific caution proposed) | lookalikes:none sourced | notFound:6 | compoundsNotInTable:3 | traitsWithoutGlyph:3
+101,vitis-rotundifolia,notFound:10 | compoundsNotInTable:1 | traitsWithoutGlyph:3
+102,eschscholzia-californica,lookalikes:none sourced | notFound:3 | compoundsNotInTable:3 | traitsWithoutGlyph:1
+103,eriodictyon-californicum,lookalikes:none sourced | notFound:1 | compoundsNotInTable:3 | traitsWithoutGlyph:1
+104,aralia-californica,lookalikes:none sourced | notFound:12 | compoundsNotInTable:1 | traitsWithoutGlyph:3
+105,artemisia-douglasiana,lookalikes:none sourced | notFound:2 | compoundsNotInTable:3 | traitsWithoutGlyph:1
+106,umbellularia-californica,compoundsNotInTable:3 | traitsWithoutGlyph:1
+107,mahonia-aquifolium,lookalikes:none sourced | notFound:2 | compoundsNotInTable:3
+108,frangula-purshiana,lookalikes:none sourced | notFound:1 | compoundsNotInTable:2 | traitsWithoutGlyph:2
+109,gaultheria-shallon,siteCaution:MISSING (no species-specific caution proposed) | notFound:2 | compoundsNotInTable:1 | traitsWithoutGlyph:1
+110,scrophularia-californica,siteCaution:MISSING (no species-specific caution proposed) | lookalikes:none sourced | notFound:5 | traitsWithoutGlyph:1
+111,ribes-sanguineum,siteCaution:MISSING (no species-specific caution proposed) | lookalikes:none sourced | notFound:6 | traitsWithoutGlyph:1
+112,condea-emoryi,siteCaution:MISSING (no species-specific caution proposed) | lookalikes:none sourced | notFound:8 | compoundsNotInTable:1 | traitsWithoutGlyph:2
+113,sphaeralcea-ambigua,lookalikes:none sourced | notFound:13 | compoundsNotInTable:1 | traitsWithoutGlyph:1
+114,simmondsia-chinensis,lookalikes:none sourced | notFound:1 | compoundsNotInTable:3 | traitsWithoutGlyph:4
+115,opuntia-engelmannii,lookalikes:none sourced | notFound:7 | compoundsNotInTable:3 | traitsWithoutGlyph:2
+116,prosopis-glandulosa,lookalikes:none sourced | notFound:7 | compoundsNotInTable:2 | traitsWithoutGlyph:4
+117,chilopsis-linearis,siteCaution:MISSING (no species-specific caution proposed) | lookalikes:none sourced | notFound:6 | traitsWithoutGlyph:2
+118,anemopsis-californica,lookalikes:none sourced | notFound:3 | compoundsNotInTable:2 | traitsWithoutGlyph:2
+119,salvia-columbariae,lookalikes:none sourced | notFound:3 | compoundsNotInTable:1 | traitsWithoutGlyph:4
+120,encelia-farinosa,siteCaution:MISSING (no species-specific caution proposed) | lookalikes:none sourced | notFound:7 | compoundsNotInTable:2 | traitsWithoutGlyph:2
+121,ephedra-trifurca,lookalikes:none sourced | notFound:5 | traitsWithoutGlyph:2
+122,cleomella-serrulata,siteCaution:MISSING (no species-specific caution proposed) | lookalikes:none sourced | notFound:5 | compoundsNotInTable:1 | traitsWithoutGlyph:2
+123,balsamorhiza-sagittata,siteCaution:MISSING (no species-specific caution proposed) | habitat:MISSING (no prose) | habitatClass:MISSING | notFound:6 | compoundsNotInTable:1 | traitsWithoutGlyph:1
+124,chamerion-angustifolium,habitat:MISSING (no prose) | habitatClass:MISSING | lookalikes:none sourced | notFound:2 | compoundsNotInTable:1 | traitsWithoutGlyph:2
+125,arctostaphylos-uva-ursi,notFound:5 | compoundsNotInTable:1 | traitsWithoutGlyph:1
+126,hibiscus-moscheutos,siteCaution:MISSING (no species-specific caution proposed) | lookalikes:none sourced | notFound:14 | compoundsNotInTable:1 | traitsWithoutGlyph:3
+127,populus-tremuloides,siteCaution:MISSING (no species-specific caution proposed) | habitat:MISSING (no prose) | habitatClass:MISSING | lookalikes:none sourced | notFound:5 | compoundsNotInTable:1
+128,artemisia-tridentata,siteCaution:MISSING (no species-specific caution proposed) | habitat:MISSING (no prose) | habitatClass:MISSING | lookalikes:none sourced | notFound:11 | compoundsNotInTable:3 | traitsWithoutGlyph:3
+129,shepherdia-canadensis,siteCaution:MISSING (no species-specific caution proposed) | lookalikes:none sourced | notFound:12 | traitsWithoutGlyph:1
+130,glycyrrhiza-lepidota,siteCaution:MISSING (no species-specific caution proposed) | lookalikes:none sourced | notFound:6 | compoundsNotInTable:3 | traitsWithoutGlyph:1
+131,grindelia-squarrosa,lookalikes:none sourced | notFound:3 | compoundsNotInTable:2 | traitsWithoutGlyph:2
+132,amorpha-canescens,lookalikes:none sourced | notFound:4 | traitsWithoutGlyph:3
+133,dalea-purpurea,siteCaution:MISSING (no species-specific caution proposed) | notFound:3 | traitsWithoutGlyph:1
+134,echinacea-angustifolia,lookalikes:none sourced | notFound:3 | compoundsNotInTable:3 | traitsWithoutGlyph:2
+135,artemisia-frigida,identification:0 features (<3) | lookalikes:none sourced | notFound:1 | compoundsNotInTable:2 | traitsWithoutGlyph:2
+136,serenoa-repens,notFound:3 | compoundsNotInTable:3 | traitsWithoutGlyph:1
+137,bidens-alba,siteCaution:MISSING (no species-specific caution proposed) | notFound:8 | compoundsNotInTable:2 | traitsWithoutGlyph:1
+138,bacopa-monnieri,lookalikes:none sourced | notFound:4 | compoundsNotInTable:3 | traitsWithoutGlyph:3
+139,smilax-bona-nox,lookalikes:none sourced | notFound:8 | compoundsNotInTable:2 | traitsWithoutGlyph:1
+140,rhododendron-groenlandicum,notFound:6 | compoundsNotInTable:3 | traitsWithoutGlyph:1
+141,vaccinium-vitis-idaea,siteCaution:MISSING (no species-specific caution proposed) | lookalikes:none sourced | notFound:5 | compoundsNotInTable:3 | traitsWithoutGlyph:1

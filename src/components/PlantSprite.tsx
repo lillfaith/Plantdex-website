@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react';
 import { assetPath } from '@/lib/asset-path';
 import { spriteFor } from '@/lib/plant-sprites';
 import { observeSprite } from '@/lib/sprite-visibility';
+import { CompanionPlaceholder } from './CompanionPlaceholder';
 import type { SpriteStage } from '@/lib/plant-sprites';
 
 /**
@@ -92,7 +93,7 @@ export function PlantSprite({
   style?: CSSProperties;
 }) {
   const sprite = spriteFor(herbId, stage);
-  if (!sprite) return null;
+  if (!sprite) return <CompanionPlaceholder alt={alt || 'Companion coming soon'} className={className} />;
 
   const width = sprite.frameWidth * scale;
   const height = sprite.frameHeight * scale;

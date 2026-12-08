@@ -1,5 +1,6 @@
 import { PRINTED_CARDS, PRINTED_DECK_SIZE } from './deck';
 import { FIELD_CARDS } from './field-cards';
+import { EXPANSION_CARDS } from './expansion';
 import type { Herb } from './types';
 
 /**
@@ -61,7 +62,7 @@ export const DIGITAL_ONLY_ENTRIES: readonly Herb[] = FIELD_CARDS;
  * Ask for this only when you genuinely mean "anything Plantdex has a page for". If you mean
  * the deck someone bought, use `PRINTED_CARDS`.
  */
-export const CATALOGUE: readonly Herb[] = [...PRINTED_CARDS, ...DIGITAL_ONLY_ENTRIES];
+export const CATALOGUE: readonly Herb[] = [...PRINTED_CARDS, ...EXPANSION_CARDS, ...DIGITAL_ONLY_ENTRIES];
 
 /** How many species Plantdex knows in total. Not the same number as the printed deck. */
 export const CATALOGUE_SIZE = CATALOGUE.length;

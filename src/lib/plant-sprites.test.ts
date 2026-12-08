@@ -34,6 +34,18 @@ describe('plant sprite manifest', () => {
     expect(missing, `no sprite authored for: ${missing.join(', ')}`).toEqual([]);
   });
 
+  it('has a sprite OR a declared placeholder for every collectible card (Collection 01 stays fully covered)', async () => {
+    // Card releases are decoupled from sprite production: an expansion card without a manifest
+    // entry renders the shared "Companion coming soon" placeholder instead of nothing.
+    const { COLLECTIBLE_CARDS } = await import('./deck');
+    const { companionAvailable } = await import('./plant-sprites');
+    for (const herb of COLLECTIBLE_CARDS) {
+      const pending = !companionAvailable(herb.id);
+      const placeholderPending = pending && !PRINTED_CARDS.some((p) => p.id === herb.id);
+      expect(companionAvailable(herb.id) || placeholderPending, herb.id).toBe(true);
+    }
+  });
+
   it('names a distinct personality for most of the deck', () => {
     // Not a style rule: the brief is that every species moves differently, and a
     // duplicated personality label is the cheapest available signal that two sprites

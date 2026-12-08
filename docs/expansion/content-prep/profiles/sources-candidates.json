@@ -1,0 +1,5562 @@
+{
+ "stage": "STAGING ONLY - not src/data/sources.json",
+ "count": 372,
+ "sources": [
+  {
+   "id": "a-compositae-allergy",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Compositae allergy",
+   "organization": "DermNet",
+   "url": "https://dermnetnz.org/topics/compositae-allergy",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    63,
+    64,
+    66,
+    71
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a62-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Eriogonum fasciculatum Benth.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:694152-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    62
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a62-nps",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Plants of Casa Grande Ruins National Monument",
+   "organization": "National Park Service",
+   "url": "https://irma.nps.gov/DataStore/FileSource/Get/2185702?filename=PlantsOfCAGR_NRR2012534_2185702.pdf#page=64",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    62
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a62-ohlone",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "California buckwheat",
+   "organization": "Santa Clara University Ohlone Heritage Hub",
+   "url": "https://www.scu.edu/community-heritage-lab/ohlone-heritage-hub/ohlone-native-plant-garden/california-buckwheat/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    62
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a62-profile",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Plant Profile for Eriogonum fasciculatum, updated 2018",
+   "organization": "RCRCD and USDA Forest Service",
+   "url": "https://www.rcrcd.org/files/a4ce0561f/Montalvo%2Bet%2Bal%2B2018_Eriogonum%2Bfasciculatum_2018Update_urls2020.pdf#page=16",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    62
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a62-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "California buckwheat plant guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_erfa2.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    62
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a63-id-guide",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Prairie Seedling and Seeding Evaluation Guide",
+   "organization": "Iowa Department of Transportation",
+   "url": "https://secure.iowadot.gov/lrtf/docs/prairieseedlingguide.pdf#page=35",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a63-iowa",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Prairie Plants of Iowa: Parthenium integrifolium",
+   "organization": "University of Iowa Press",
+   "url": "https://uipress.lib.uiowa.edu/ppi/display.php?record=Parthenium_integrifolium",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    63
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a63-itis",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Parthenium integrifolium",
+   "organization": "ITIS",
+   "url": "https://www.itis.gov/servlet/SingleRpt/SingleRpt?print_version=PRT&search_topic=TSN&search_value=38166&source=to_print",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    63
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a63-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Wild quinine plant guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_pain3.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    63
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a64-cherokee",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "The Phytochemistry of Cherokee Aromatic Medicinal Plants",
+   "organization": "Medicines",
+   "url": "https://www.mdpi.com/2305-6320/5/4/121?type=check_update&version=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    64
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a64-ethnobotany",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Medicinal Plant Spread Sheet",
+   "organization": "University of Kansas American Indian Health and Diet Project",
+   "url": "https://aihd.ku.edu/health/documents/MedicinalPlantsSpreadSheet.pdf#page=12",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    64
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a64-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Pseudognaphalium obtusifolium",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:909626-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    64
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a64-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Fragrant Cudweed",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/pseudognaphalium-obtusifolium/common-name/fragrant-cudweed/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    64
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a65-cir",
+   "kind": "book",
+   "researchKind": "monograph",
+   "title": "Safety Assessment of Nelumbo nucifera-Derived Ingredients",
+   "organization": "Cosmetic Ingredient Review",
+   "url": "https://cir-safety.org/sites/default/files/FR_NelumboNucifera_092025_02_0.pdf#page=7",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    65
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a65-dnr",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Yellow Lotus",
+   "organization": "Minnesota DNR",
+   "url": "https://www.dnr.state.mn.us/aquatic_plants/floatingleaf_plants/yellow_lotus.html",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    65
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a65-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Nelumbo lutea Willd.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:605419-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    65
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a65-uf",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "American Lotus, Yellow Lotus: Nelumbo lutea",
+   "organization": "University of Florida IFAS",
+   "url": "https://ask.ifas.ufl.edu/publication/AG380/pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    65
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a66-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Erigeron annuus (L.) Desf.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:203539-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    66
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a66-ncflora",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Annual Fleabane species account",
+   "organization": "Vascular Plants of North Carolina",
+   "url": "https://auth1.dpr.ncparks.gov/flora/plant_list.php?name_sn=Erigeron+annuus",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    66
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a66-review",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Phytochemistry and biological activity of Erigeron annuus (L.) Pers.",
+   "organization": "Naunyn-Schmiedeberg’s Archives of Pharmacology",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37178275/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    66
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a66-wildflower",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Erigeron annuus",
+   "organization": "Lady Bird Johnson Wildflower Center",
+   "url": "https://www.wildflower.org/plants/result.php?id_plant=ERAN",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    66
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a67-anthraquinone",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "New seco-anthraquinone glucoside from the roots of Rumex crispus",
+   "organization": "Journal article via PMC",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9346041/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    67
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a67-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Rumex crispus L.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/224413-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    67
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a67-msd",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Range Plants of Temperate North America",
+   "organization": "MSD Veterinary Manual",
+   "url": "https://www.msdvetmanual.com/toxicology/poisonous-plants/range-plants-of-temperate-north-america",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    67
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a67-prosea",
+   "kind": "book",
+   "researchKind": "monograph",
+   "title": "Rumex",
+   "organization": "PROSEA",
+   "url": "https://prosea.prota4u.org/view.aspx?id=1285",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    67
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a67-umd",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Curly and Broadleaf Dock: Identification and Management",
+   "organization": "University of Maryland Extension",
+   "url": "https://extension.umd.edu/resource/curly-and-broadleaf-dock-identification-and-management",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    67
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a67-usfs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Special Forest Products Species Information Guide: Curly dock",
+   "organization": "USDA Forest Service",
+   "url": "https://www.fs.usda.gov/pnw/pubs/pnw_gtr513.pdf#page=109",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    67
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a68-ema",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Assessment report on Plantago lanceolata L., folium (revision 1)",
+   "organization": "EMA HMPC",
+   "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-plantaginis-lanceolatae-folium-revision-1_en.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    68
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a68-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Plantago lanceolata L.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:321285-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    68
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a68-review",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Ethnobotanical Uses, Chemical Constituents, and Application of Plantago lanceolata L.",
+   "organization": "Journal of Chemistry",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1155/2022/1532031",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    68
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a68-umd",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Plantains: Identification and Management",
+   "organization": "University of Maryland Extension",
+   "url": "https://www.extension.umd.edu/resource/plantains-identification-and-management",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    68
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a69-anses",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Phytotherapy and aromatherapy assessment",
+   "organization": "ANSES",
+   "url": "https://www.anses.fr/en/system/files/ERCA2020SA0083RaEN.pdf#page=101",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    69
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a69-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Artemisia vulgaris L.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/20812-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    69
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a69-mizzou",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Mugwort",
+   "organization": "University of Missouri WeedID",
+   "url": "https://weedid.missouri.edu/weedinfo.cfm?weed_id=31",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    69
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a69-nccih",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Mugwort: Usefulness and Safety",
+   "organization": "NCCIH",
+   "url": "https://www.nccih.nih.gov/health/mugwort",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    69
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a69-poison",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Mugwort",
+   "organization": "Missouri Poison Center",
+   "url": "https://missouripoisoncenter.org/is-this-a-poison/mugwort/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    69
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a69-uconn",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Invasive Plant Factsheet: Common mugwort",
+   "organization": "University of Connecticut Extension",
+   "url": "https://ipm.cahnr.uconn.edu/invasive_plants_common_mugwort/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    69
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a70-ema",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Motherwort summary",
+   "organization": "EMA HMPC",
+   "url": "https://www.ema.europa.eu/en/medicines/herbal/leonuri-cardiacae-herba",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    70
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a70-ema-assessment",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Assessment report on Leonurus cardiaca L., herba",
+   "organization": "EMA HMPC",
+   "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-leonurus-cardiaca-l-herba_en.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    70
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a70-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Leonurus cardiaca L.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/449168-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    70
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a70-ncflora",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Common Motherwort species account",
+   "organization": "Vascular Plants of North Carolina",
+   "url": "https://auth1.dpr.ncparks.gov/flora/species_account.php?id=1761",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    70
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a71-birch",
+   "kind": "book",
+   "researchKind": "book",
+   "title": "Ethnobotanical data associated with the Gideon Lincecum Herbarium",
+   "organization": "University of Texas",
+   "url": "https://w3.biosci.utexas.edu/prc/lincecum/Birch_2005.pdf#page=127",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    71
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a71-gobotany",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Vernonia noveboracensis",
+   "organization": "Native Plant Trust",
+   "url": "https://gobotany.nativeplanttrust.org/species/vernonia/noveboracensis/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    71
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a71-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Vernonia noveboracensis",
+   "organization": "Kew Medicinal Plant Names Services",
+   "url": "https://mpns.science.kew.org/mpns-portal/plantDetail?dbs=wcsCmp&plantId=3053387",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    71
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a71-wv",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Wetland plant field guide (draft)",
+   "organization": "West Virginia Department of Environmental Protection",
+   "url": "https://dep.wv.gov/WWE/watershed/wetland/Documents/Wetland%20Plant%20field%20guides/GuideWetlandPlants_draft_20190517.pdf#page=74",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    71
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a72-bwsr",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Featured plant: Anise hyssop",
+   "organization": "Minnesota BWSR",
+   "url": "https://bwsr.state.mn.us/sites/default/files/2025-01/featured_plant_february_2025_anise_hyssop.pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    72
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a72-ema",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Public statement on use of herbal medicinal products containing estragole",
+   "organization": "EMA HMPC",
+   "url": "https://www.ema.europa.eu/en/documents/public-statement/public-statement-use-herbal-medicinal-products-containing-estragole_en.pdf#page=4",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    72
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a72-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Agastache foeniculum",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/6304-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    72
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a72-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Anise hyssop",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/agastache-foeniculum/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    72
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a72-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Purple giant hyssop plant guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_agsc.pdf#page=2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a73-herbs",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Spring beauty",
+   "organization": "Herb Society of America",
+   "url": "https://www.herbsociety.org/file_download/a8c8d42c-bb76-4902-b5f2-94a35c986b2f#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a73-mdc",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Spring beauty",
+   "organization": "Missouri Department of Conservation",
+   "url": "https://mdc.mo.gov/discover-nature/field-guide/spring-beauty",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    73
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a73-uga",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Native plants for Georgia",
+   "organization": "University of Georgia Extension",
+   "url": "https://secure.caes.uga.edu/extension/publications/files/pdf/B%201339_4.PDF#page=8",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    73
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a73-wfo",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Claytonia virginica L.",
+   "organization": "World Flora Online",
+   "url": "https://www.worldfloraonline.org/taxon/wfo-0000609208",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    73
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a74-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Polygonatum biflorum",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:540091-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    74
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a74-mdc",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Solomon’s seal",
+   "organization": "Missouri Department of Conservation",
+   "url": "https://mdc.mo.gov/discover-nature/field-guide/solomons-seal",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    74
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a74-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Solomon’s seal",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/polygonatum-biflorum/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    74
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a74-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Culturally significant plants",
+   "organization": "USDA NRCS",
+   "url": "https://www.nrcs.usda.gov/plantmaterials/kspmcpu9871.pdf#page=19",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    74
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a74-usfs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Culturally significant plants",
+   "organization": "USDA Forest Service",
+   "url": "https://www.fs.usda.gov/wildflowers/pollinators/documents/CulturallySignificantPlants.pdf#page=24",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    74
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a75-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Mitchella repens",
+   "organization": "Kew MPNS",
+   "url": "https://mpns.science.kew.org/mpns-portal/plantDetail?dbs=wcs&plantId=128666",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    75
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a75-musk",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Mitchella repens profile",
+   "organization": "Muskegon Community College",
+   "url": "https://www.muskegoncc.edu/wp-content/uploads/2024/04/Mitchella.pdf#page=2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    75
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a75-osu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Mitchella repens",
+   "organization": "Oregon State University",
+   "url": "https://landscapeplants.oregonstate.edu/plants/mitchella-repens",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    75
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a75-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Historical medicinal plants",
+   "organization": "US Government Publishing Office",
+   "url": "https://www.govinfo.gov/content/pkg/GOVPUB-A-PURL-gpo24979/pdf/GOVPUB-A-PURL-gpo24979.pdf#page=180",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    75
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a75-wintergreen",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Kasey Hartz Natural Area Reference Sheet: Gaultheria procumbens",
+   "organization": "Muskegon Community College",
+   "url": "https://www.muskegoncc.edu/wp-content/uploads/2024/04/Gaultheria_procumbens_revised.pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a76-crop",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Apios americana crop review",
+   "organization": "Crop Science",
+   "url": "https://acsess.onlinelibrary.wiley.com/doi/full/10.2135/cropsci2014.04.0281",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    76
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a76-itis",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Apios americana",
+   "organization": "ITIS",
+   "url": "https://www.itis.gov/servlet/SingleRpt/SingleRpt?print_version=PRT&search_topic=TSN&search_value=25390&source=to_print",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    76
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a76-jones",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Legume guide",
+   "organization": "Jones Center at Ichauway",
+   "url": "https://www.jonesctr.org/wp-content/uploads/2022/02/legume_guide.pdf#page=14",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    76
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a76-pubmed",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Isoflavones of Apios americana",
+   "organization": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23265491/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    76
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a76-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "American groundnut plant guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_apam.pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    76
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "a76-wisteria",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Wisteria",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/wisteria/common-name/wisteria/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    76
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b77-hk",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Dioscorea bulbifera",
+   "organization": "Hospital Authority Toxicology Reference Laboratory",
+   "url": "https://www3.ha.org.hk/toxicplant/en/dioscorea_bulbifera.html",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    77
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b77-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Dioscorea villosa L.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:318778-1/general-information",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    77
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b77-med",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Wild Yam",
+   "organization": "MedlinePlus",
+   "url": "https://www.medlineplus.gov/druginfo/natural/970.html",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    77
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b77-msk",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Wild Yam",
+   "organization": "Memorial Sloan Kettering Cancer Center",
+   "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/wild-yam",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    77
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b77-nc",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Dioscorea villosa",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/dioscorea-villosa/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    77
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b77-smith",
+   "kind": "book",
+   "researchKind": "book",
+   "title": "Ethnobotany of the Menomini Indians",
+   "organization": "Public Museum of Milwaukee",
+   "url": "https://virtualgarden.greenspell.org/content/files/2025/01/Ethnobotany-of-the-Menomini-Indians.pdf#page=34",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    77
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b77-stock",
+   "kind": "book",
+   "researchKind": "book",
+   "title": "Stockley’s Herbal Medicines Interactions: Wild yam",
+   "organization": "Pharmaceutical Press",
+   "url": "https://www.stonybrookmedicine.edu/sites/default/files/herbal_medicines_interactions-1.pdf#page=407",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    77
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b77-tn",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Similar plants: Dioscorea villosa",
+   "organization": "Tennessee Invasive Plant Council",
+   "url": "https://www.tnipc.org/invasive-plants/plant-details/similar-plants/?id=78",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    77
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b78-cal",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Antiamoebic activity of benzyl glucosinolate from Lepidium virginicum",
+   "organization": "Phytotherapy Research",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12820228/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    78
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b78-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Lepidium virginicum L.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:138164-2/general-information",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    78
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b78-mo",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Field pepperweed",
+   "organization": "University of Missouri Extension",
+   "url": "https://weedid.missouri.edu/weedinfo.cfm?weed_id=155",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b78-mx",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Biología y uso de la lentejilla",
+   "organization": "CONAHCYT",
+   "url": "https://conahcyt.mx/wp-content/uploads/publicaciones_conacyt/boletines_tematicos/MEIA_08_herbicidas_naturales.pdf#page=5",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    78
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b78-tramil",
+   "kind": "book",
+   "researchKind": "monograph",
+   "title": "Lepidium virginicum",
+   "organization": "TRAMIL",
+   "url": "https://www.tramil.net/es/plant/lepidium-virginicum",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    78
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b78-vt",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Virginia pepperweed",
+   "organization": "Virginia Tech",
+   "url": "https://weedid.cals.vt.edu/profile/664/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    78
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b79-historical",
+   "kind": "book",
+   "researchKind": "book",
+   "title": "The house surgeon and physician, American remedies No. 116",
+   "organization": "National Library of Medicine digitized historical text",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/The_house_surgeon_and_physician_designed_to_assist_heads_of_families_travellers_and_sea-faring_people_in_discerning_distinguishing_%28IA_2556024R.nlm.nih.gov%29.pdf#page=182",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    79
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b79-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Potentilla simplex Michx.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:728987-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    79
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b79-md",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Common Cinquefoil: Identification and Management",
+   "organization": "University of Maryland Extension",
+   "url": "https://www.extension.umd.edu/resource/common-cinquefoil-identification-and-management",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    79
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b79-me",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Common Cinquefoil",
+   "organization": "University of Maine Extension",
+   "url": "https://extension.umaine.edu/cranberries/grower-services/weeds/common-cinquefoil/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    79
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b79-pa",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Common Cinquefoil",
+   "organization": "Flora of Pennsylvania",
+   "url": "https://www.paenflowered.org/apgii/rosales/rosaceae/potentilla/potentilla-simplex",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    79
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b79-review",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Recent phytochemical and pharmacological advances in the genus Potentilla L. sensu lato",
+   "organization": "Journal of Ethnopharmacology",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32987127/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    79
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b80-fpi",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Trifolium repens L. Plant Fact Sheet",
+   "organization": "Food Plants International",
+   "url": "https://assets-global.echocommunity.org/pdf/cde1800e-9f64-48d4-82fe-54802273bd3f/en/trifolium-repens.pdf?v=9e53c9ef0e3a0c3a461e7c9d2ef7ce4a#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    80
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b80-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Trifolium repens L.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:523626-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    80
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b80-md",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "White Clover: Identification and Management",
+   "organization": "University of Maryland Extension",
+   "url": "https://www.extension.umd.edu/resource/white-clover-identification-and-management",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    80
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b80-mo",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "White Clover",
+   "organization": "Missouri Department of Conservation",
+   "url": "https://mdc.mo.gov/discover-nature/field-guide/white-clover",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    80
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b80-olsen",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Molecular evolution of the Li/li chemical defence polymorphism in white clover",
+   "organization": "Molecular Ecology",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17784921/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    80
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b80-phyto",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Phytoestrogen Content and Estrogenic Effects of Legume Fodder",
+   "organization": "Experimental Biology and Medicine",
+   "url": "https://public-pages-files-2025.ebm-journal.org/journals/experimental-biology-and-medicine/articles/10.3181/00379727-208-43825/pdf#page=3",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    80
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b80-tundis",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Trifolium pratense and T. repens: Edible Flower Extracts as Functional Ingredients",
+   "organization": "Foods, University of Bozen-Bolzano repository",
+   "url": "https://bia.unibz.it/esploro/outputs/journalArticle/Trifolium-pratense-and-T-repens-Leguminosae/991006451997801241",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    80
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b81-cdc",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "PCPHCoP Foraging Newsletter April 2026",
+   "organization": "CDC",
+   "url": "https://www.cdc.gov/chemical-radiological-surveillance/media/pdfs/2026/04/PCPHCoP-Newsletter-Foraging-508.pdf#page=3",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    81
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b81-cicuta",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Cicuta maculata",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/cicuta-maculata/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    81
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b81-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Daucus carota L.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/841063-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    81
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b81-nc",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Daucus carota",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/daucus-carota/common-name/wild-carrot/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    81
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b81-review",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "The Wild Carrot (Daucus carota): A Phytochemical and Pharmacological Review",
+   "organization": "Plants",
+   "url": "https://www.mdpi.com/2223-7747/13/1/93",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    81
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b81-wi",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Queen Anne’s Lace, Daucus carota",
+   "organization": "University of Wisconsin Extension",
+   "url": "https://hort.extension.wisc.edu/articles/queen-annes-lace-daucus-carota/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    81
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b82-burke",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Scutellaria lateriflora",
+   "organization": "Burke Herbarium",
+   "url": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Scutellaria+lateriflora",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    82
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b82-hc",
+   "kind": "book",
+   "researchKind": "monograph",
+   "title": "SKULLCAP - SCUTELLARIA LATERIFLORA",
+   "organization": "Health Canada",
+   "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=skullcap.scutellaire2&lang=eng",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    82
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b82-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Scutellaria lateriflora L.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:458402-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    82
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b82-liver",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Skullcap",
+   "organization": "LiverTox, NIDDK",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK548757/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    82
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b82-mo",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "American Germander",
+   "organization": "Missouri Department of Conservation",
+   "url": "https://mdc.mo.gov/discover-nature/field-guide/american-germander",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b82-mood",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "American Skullcap: a randomised, double-blind placebo-controlled crossover study of its effects on mood in healthy volunteers",
+   "organization": "Phytotherapy Research",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23878109/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    82
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b82-nc",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Mad-dog Skullcap",
+   "organization": "Vascular Plants of North Carolina",
+   "url": "https://auth1.dpr.ncparks.gov/flora/plant_list.php?name_sn=Scutellaria+lateriflora",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    82
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b82-sleep",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Efficacy and Tolerability of a Chemically Characterized Scutellaria lateriflora L. Extract-Based Food Supplement for Sleep Management",
+   "organization": "Nutrients",
+   "url": "https://www.mdpi.com/2072-6643/17/9/1491",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    82
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b83-blm",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Narrow-leaf Monardella",
+   "organization": "Bureau of Land Management",
+   "url": "https://www.blm.gov/sites/blm.gov/files/uploads/BLM_ID_Rare%20Plants_2019.pdf#page=121",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b83-burke",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Monardella odoratissima",
+   "organization": "Burke Herbarium",
+   "url": "https://www.burkeherbarium.org/imagecollection/taxon.php?Taxon=Monardella+odoratissima",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    83
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b83-ema",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Public statement on the use of herbal medicinal products containing pulegone and menthofuran",
+   "organization": "European Medicines Agency",
+   "url": "https://www.ema.europa.eu/system/files/documents/scientific-guideline/wc500211079_en.pdf#page=9",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    83
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b83-nps",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Mountain Coyote Mint",
+   "organization": "National Park Service",
+   "url": "https://home.nps.gov/cebr/learn/nature/mountain-coyote-mint.htm",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    83
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b83-oil",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Essential Oil Composition and Enantioselective Profile of Agastache urticifolia and Monardella odoratissima from Utah",
+   "organization": "Molecules",
+   "url": "https://www.mdpi.com/1420-3049/28/5/2249",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    83
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b84-kew",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Ulmus rubra Muhl.",
+   "organization": "Kew",
+   "url": "https://powo.science.kew.org/taxon/306680-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    84
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b84-liver",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Slippery Elm",
+   "organization": "LiverTox",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK599741/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    84
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b84-med",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Slippery Elm",
+   "organization": "MedlinePlus",
+   "url": "https://medlineplus.gov/druginfo/natural/978.html",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    84
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b84-msk",
+   "kind": "book",
+   "researchKind": "monograph",
+   "title": "Slippery Elm",
+   "organization": "Memorial Sloan Kettering",
+   "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/slippery-elm",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    84
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b84-ua",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Slippery Elm",
+   "organization": "University of Alabama Arboretum",
+   "url": "https://arboretum.ua.edu/whats-growing-on/slippery-elm-ulmus-rubra/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    84
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b84-vt",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Slippery elm",
+   "organization": "Virginia Tech",
+   "url": "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=42",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    84
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b85-eth",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Useful Plants of Schmeeckle Reserve Field Guide",
+   "organization": "University of Wisconsin Stevens Point",
+   "url": "https://www3.uwsp.edu/cnr-ap/schmeeckle/Documents/natural_history/Schmeeckle_useful_plants_guide.pdf#page=29",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    85
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b85-lab",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Antioxidant capacity of capulin fruit at different stages of ripening",
+   "organization": "Ecosistemas y Recursos Agropecuarios",
+   "url": "https://era.ujat.mx/rera/en/article/view/1947",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    85
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b85-nc",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Prunus serotina",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/prunus-serotina/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    85
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b85-tox",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Black Cherry",
+   "organization": "Purdue",
+   "url": "https://ag.purdue.edu/department/arge/PACs/sipac/toxic-plants/black-cherry.html",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    85
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b85-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Black Cherry Plant Guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_prse2.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    85
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b85-wild",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Wild Cherries",
+   "organization": "USDA NRCS",
+   "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/WildCherries.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    85
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b86-butternut",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Butternut dendrology fact sheet",
+   "organization": "Virginia Tech",
+   "url": "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=31",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b86-cornell",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Know Your Trees",
+   "organization": "Cornell University",
+   "url": "https://cpb-us-e1.wpmucdn.com/blogs.cornell.edu/dist/d/5957/files/2020/03/Know-Your-Trees-2014.pdf#page=70",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    86
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b86-fda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Guidance for Industry: Questions and Answers Regarding Food Allergens",
+   "organization": "FDA",
+   "url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/FDA-Guidance-Jan2025-AllergenLabelingQA-12292024.pdf#page=15",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    86
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b86-food",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "USDA National Nutrient Database for Standard Reference Release 28",
+   "organization": "USDA ARS",
+   "url": "https://www.ars.usda.gov/ARSUserFiles/80400535/Data/SR/SR28/reports/sr28fg12.pdf#page=255",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    86
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b86-lab",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Comprehensive Characterization of Phytochemical Composition, Membrane Permeability, and Antiproliferative Activity of Juglans nigra Polyphenols",
+   "organization": "International Journal of Molecular Sciences",
+   "url": "https://www.mdpi.com/1422-0067/25/13/6930",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    86
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b86-nc",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Juglans nigra",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/juglans-nigra/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    86
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b86-trial",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Cardiovascular Effects of Consumption of Black Versus English Walnuts",
+   "organization": "Journal of Medicinal Food",
+   "url": "https://journals.sagepub.com/doi/10.1089/jmf.2010.0169",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    86
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "b86-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Black Walnut Plant Guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_juni.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    86
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "coord-123-feis",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Arrowleaf balsamroot species review",
+   "organization": "USDA Forest Service",
+   "url": "https://research.fs.usda.gov/feis/species-reviews/balsag",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "coord-123-usu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Hooker’s balsamroot",
+   "organization": "Utah State University Extension",
+   "url": "https://extension.usu.edu/rangeplants/forbs-herbaceous/hookers-balsamroot",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "coord-62-ucla",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Coastal California buckwheat: botanical description",
+   "organization": "UCLA Santa Monica Mountains flora",
+   "url": "https://www.smmflowers.org/mobile/ANF-descriptions/Eriogonum_fasciculatum_foliolosum_UCLA_SantaMonicas.pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "coord-64-key",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Pseudognaphalium dichotomous key",
+   "organization": "Native Plant Trust",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/pseudognaphalium/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "coord-65-mizzou",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "American lotus identification",
+   "organization": "University of Missouri Extension",
+   "url": "https://weedid.missouri.edu/weedinfo.cfm?weed_id=359",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ca-efsa",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Safety of hydroxyanthracene derivatives for use in food",
+   "organization": "EFSA Journal",
+   "url": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2018.5090",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    108
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ca-ema",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Rhamni purshianae cortex",
+   "organization": "European Medicines Agency",
+   "url": "https://www.ema.europa.eu/en/medicines/herbal/rhamni-purshianae-cortex",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    108
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ca-ema-report",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Draft assessment report on Rhamnus purshiana DC., cortex",
+   "organization": "European Medicines Agency",
+   "url": "https://www.ema.europa.eu/en/documents/herbal-report/draft-assessment-report-rhamnus-purshiana-dc-cortex-revision-1_en.pdf#page=5",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    108
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ca-field",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Field Guide for Common Riparian Woody Plants, cascara",
+   "organization": "USDA NRCS",
+   "url": "https://www.nrcs.usda.gov/plantmaterials/idpmcpu12618.pdf#page=66",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    108
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ca-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Frangula purshiana",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/30426867-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    108
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-fig-flora",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Scrophularia californica",
+   "organization": "Burke Herbarium, University of Washington",
+   "url": "https://www.burkeherbarium.org/imagecollection/taxon.php?Taxon=Scrophularia+californica",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    110
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-fig-genus",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Biologically Active Substances from the Genus Scrophularia",
+   "organization": "Pharmaceutical Biology",
+   "url": "https://www.tandfonline.com/doi/pdf/10.1076/phbi.40.1.45.5864#page=2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    110
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-fig-study",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Iridoid and phenylethanoid/phenylpropanoid metabolite profiles of Scrophularia and Verbascum species used medicinally in North America",
+   "organization": "Phytochemistry / PMC",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7402375/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    110
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-fig-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Scrophularia californica",
+   "organization": "Kew MPNS / WCVP",
+   "url": "https://mpns.science.kew.org/mpns-portal/plantDetail?dbs=wcsCmp&plantId=2585620",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    110
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ma-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Berberis aquifolium",
+   "organization": "North Carolina State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/berberis-aquifolium/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    107
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ma-preg",
+   "kind": "book",
+   "researchKind": "monograph",
+   "title": "Berberine",
+   "organization": "MotherToBaby",
+   "url": "https://mothertobaby.org/fact-sheets/berberine/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    107
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ma-stockley",
+   "kind": "book",
+   "researchKind": "book",
+   "title": "Stockley’s Herbal Medicines Interactions, Oregon grape",
+   "organization": "Pharmaceutical Press / Stony Brook Medicine",
+   "url": "https://www.stonybrookmedicine.edu/sites/default/files/herbal_medicines_interactions-1.pdf#page=312",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    107
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ma-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Mahonia aquifolium (Pursh) Nutt.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/1148915-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    107
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ma-trial",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Mahonia aquifolium in patients with psoriasis vulgaris - an intraindividual study",
+   "organization": "Phytomedicine",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23195075/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    107
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ri-ethno",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Red-flowering currant",
+   "organization": "University of Washington Bothell",
+   "url": "https://www.uwb.edu/wetland/plants/ribes-sanguineum",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    111
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ri-field",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Red-flowering currant plant fact sheet",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_risa.pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    111
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ri-review",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "The Current State of Knowledge on Ribes spp. (Currant) Plants",
+   "organization": "Plants",
+   "url": "https://www.mdpi.com/2223-7747/14/20/3196",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    111
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-ri-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Ribes sanguineum Pursh",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:317405-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    111
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-sal-chem",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Salal and aronia fruits from Orkney: Phenolic content, composition and effect of wine-making",
+   "organization": "Food Chemistry / UHI",
+   "url": "https://pure.uhi.ac.uk/files/1896094/salal_wine_paper.pdf#page=2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    109
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-sal-flora",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "The biology of Canadian weeds. 102. Gaultheria shallon Pursh.",
+   "organization": "Canadian Journal of Plant Science",
+   "url": "https://schirp.sites.olt.ubc.ca/files/2019/05/Fraser-1993.pdf#page=3",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    109
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-sal-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Gaultheria shallon Pursh",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/317388-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    109
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-sal-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Woody Plant Seed Manual: Gaultheria",
+   "organization": "USDA Forest Service",
+   "url": "https://www.fs.usda.gov/nsl/Wpsm/Gaultheria.pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    109
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d11-seattle",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Vi Hilbert Ethnobotanical Garden Plant Guide",
+   "organization": "Seattle University",
+   "url": "https://www.seattleu.edu/media/seattle-university/life-at-seattle-u/our-campus/grounds/downloads/Vi-Hilbert-Ethno-Garden-Plant-Guide-complete.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    107,
+    109
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-con-ethno",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Hyptis emoryi, desert lavender",
+   "organization": "University of Arizona Campus Arboretum",
+   "url": "https://arboretum.arizona.edu/midtown-farm-hyptis-emoryi-desert-lavender-salvia",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    112
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-con-field",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Condea emoryi, Plants of San Diego County",
+   "organization": "San Diego State University",
+   "url": "https://plants.sdsu.edu/sdpls/plants/Condea_emoryi.html",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    112
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-con-oil",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Chemical composition of Hyptis species essential oils, table 1",
+   "organization": "Molecules",
+   "url": "https://www.mdpi.org/molecules/papers/21100165.pdf#page=3",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    112
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-con-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Condea emoryi",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77120829-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    112
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-joj-field",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Simmondsia chinensis, jojoba",
+   "organization": "USDA Forest Service FEIS",
+   "url": "https://research.fs.usda.gov/feis/species-reviews/simchi",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    114
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-joj-review",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Jojoba Oil: An Updated Comprehensive Review on Chemistry, Pharmaceutical Uses, and Toxicity",
+   "organization": "Polymers",
+   "url": "https://www.mdpi.com/2073-4360/13/11/1711",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    114
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-joj-skin",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "An updated review on efficacy and benefits of sweet almond, evening primrose and jojoba oils in skin care applications",
+   "organization": "International Journal of Cosmetic Science",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/ics.12758",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    114
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-joj-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Simmondsia chinensis",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:236600-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    114
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-mal-blm",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Desert Globemallow: Mojave Desert Native Plants",
+   "organization": "Bureau of Land Management",
+   "url": "https://www.blm.gov/sites/default/files/docs/2025-02/Mojave-Desert-Plant-Guide-Desert-Globemallow.pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    113
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-mal-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Sphaeralcea ambigua A.Gray",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/241593-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    113
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-mal-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Desert Globemallow Plant Guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_spam2.pdf#page=2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    113
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-mes-fao",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Ecocrop Prosopis glandulosa",
+   "organization": "FAO",
+   "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=11752",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    116
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-mes-feis",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Prosopis glandulosa, honey mesquite",
+   "organization": "USDA Forest Service",
+   "url": "https://research.fs.usda.gov/feis/species-reviews/progla",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    116
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-mes-field",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Honey Mesquite, Prosopis glandulosa",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/cs_prgl2.pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    116
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-mes-gal",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Macromolecular and functional properties of galactomannan from mesquite seed",
+   "organization": "Carbohydrate Polymers / UFC repository",
+   "url": "https://repositorio.ufc.br/bitstream/riufc/10821/1/2014_dis_fdsousa.pdf#page=62",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    116
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-mes-review",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Current Insights into Phytochemistry, Nutritional, and Pharmacological Properties of Prosopis Plants",
+   "organization": "Evidence-Based Complementary and Alternative Medicine",
+   "url": "https://onlinelibrary.wiley.com/doi/full/10.1155/2022/2218029",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    116
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-mes-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Neltuma glandulosa",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:168104-2/general-information",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    116
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-mes-var",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Honey Mesquite, Prosopis glandulosa var. torreyana",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_prglt.pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    116
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-op-chem",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "By-product recovery of Opuntia spp. peels: Betalainic and phenolic profiles and bioactive properties",
+   "organization": "Industrial Crops and Products / UPV repository",
+   "url": "https://riunet.upv.es/server/api/core/bitstreams/b8e22577-2d3c-4338-848a-9fd14b889460/content#page=23",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    115
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-op-ethno",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Medicinal Sonoran Native Plants Tour, Opuntia engelmannii",
+   "organization": "University of Arizona Campus Arboretum",
+   "url": "https://www.arboretum.arizona.edu/sites/default/files/2020%20Medicinal%20Sonoran%20Native%20Plants%20Tour.pdf#page=8",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    115
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-op-field",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Opuntia engelmannii - cactus apple",
+   "organization": "University of Arizona Yavapai County Extension",
+   "url": "https://yavapaiplants.extension.arizona.edu/opuntia-engelmannii",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    115
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d12-op-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Opuntia engelmannii",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60447905-2/general-information",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    115
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-an-chem",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Anemopsis californica essential oil chemistry",
+   "organization": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2330197/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    118
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-an-guide",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Yerba mansa plant guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_anca10.pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    118
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-an-safe",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Toxicological review of Anemopsis californica",
+   "organization": "Archives of Toxicology",
+   "url": "https://link.springer.com/article/10.1007/s00204-025-04123-y",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    118
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-an-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Anemopsis californica",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:677262-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    118
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-ch-field",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Chilopsis linearis: desert willow",
+   "organization": "University of Arizona Arboretum",
+   "url": "https://arboretum.arizona.edu/chilopsis-linearis-desert-willow",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    117
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-ch-guide",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Desert willow plant guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_chli2.pdf#page=2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    117
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-ch-iri",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Lepidopterists Society 2012 meeting program",
+   "organization": "Lepidopterists Society",
+   "url": "https://lepsoc.org/wp-content/uploads/2025/02/LepSoc2012_program.pdf#page=12",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    117
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-ch-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Chilopsis linearis",
+   "organization": "Kew MPNS",
+   "url": "https://mpns.science.kew.org/mpns-portal/plantDetail?dbs=wcs&plantId=320433",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    117
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-ch-usfs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Chilopsis linearis",
+   "organization": "USDA Forest Service",
+   "url": "https://research.fs.usda.gov/feis/species-reviews/chilin",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    117
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-en-flav",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Encelia farinosa extract analysis",
+   "organization": "Universidad de Sonora",
+   "url": "https://repositorioinstitucional.uson.mx/bitstream/20.500.12984/2165/1/moralesramirezgeorginal.pdf#page=38",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    120
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-en-res",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Resin ducts and secondary metabolites of Encelia",
+   "organization": "Zeitschrift für Naturforschung C",
+   "url": "https://www.degruyterbrill.com/document/doi/10.1515/znc-1985-5-602/pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    120
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-en-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Encelia farinosa",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:203119-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    120
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-en-usfs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Encelia farinosa",
+   "organization": "USDA Forest Service",
+   "url": "https://research.fs.usda.gov/feis/species-reviews/encfar",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    120
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-ep-anal",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "New World Ephedra nitrogen metabolism",
+   "organization": "American Journal of Botany",
+   "url": "https://bsapubs.onlinelibrary.wiley.com/doi/10.2307/3558330",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    121
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-ep-ncc",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Ephedra",
+   "organization": "NCCIH",
+   "url": "https://www.nccih.nih.gov/health/ephedra/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    121
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-ep-review",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Ephedra alkaloids review",
+   "organization": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2584348/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    121
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-ep-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Ephedra trifurca",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/77513667-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    121
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-nps",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Trees and shrubs",
+   "organization": "National Park Service",
+   "url": "https://home.nps.gov/tont/learn/nature/treesandshrubs.htm",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    120,
+    121
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-sa-chem",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Seed composition of chia species",
+   "organization": "EPA HERO",
+   "url": "https://hero.epa.gov/reference/5335740/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    119
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-sa-guide",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Chia plant guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_saco6.pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    119
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-sa-nps",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Plants of Casa Grande Ruins National Monument",
+   "organization": "National Park Service",
+   "url": "https://irma.nps.gov/DataStore/FileSource/Get/2185702?filename=PlantsOfCAGR_NRR2012534_2185702.pdf#page=117",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    119
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "d13-sa-tax",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Salvia columbariae",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:455999-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    119
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e122-fs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Rocky Mountain beeplant",
+   "organization": "USDA Forest Service",
+   "url": "https://www.fs.usda.gov/rm/pubs_journals/forbs/rocky_mountain_beeplant.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    122
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e122-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Cleomella serrulata",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77146869-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    122
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e122-nrcs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Rocky Mountain beeplant plant guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_CLSE.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    122
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e122-ute",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Ute Ethnographic and Ethnobotanical Research",
+   "organization": "Southern Ute Indian Tribe",
+   "url": "https://www.southernute-nsn.gov/wp-content/uploads/sites/15/2021/07/Ute-Ethnographic-and-Ethnobotanical-Research-in-the-Bonita-Peak-Mining-District_FINAL_4-30-2021.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    122
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e123-fs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Arrowleaf balsamroot",
+   "organization": "USDA Forest Service",
+   "url": "https://www.fs.usda.gov/rm/pubs_journals/forbs/arrowleaf_balsamroot.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    123
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e123-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Balsamorhiza sagittata",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/1103602-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    123
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e123-nrcs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Plant guide for arrowleaf balsamroot",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_basa3.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    123
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e124-chem",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Phytochemical variability during vegetation of Chamerion angustifolium genotypes derived from in vitro cultures",
+   "organization": "Plant Cell Tissue and Organ Culture",
+   "url": "https://link.springer.com/content/pdf/10.1007/s11240-021-02154-8.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    124
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e124-ema",
+   "kind": "book",
+   "researchKind": "monograph",
+   "title": "Assessment report on Epilobium angustifolium and/or Epilobium parviflorum",
+   "organization": "EMA",
+   "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-epilobium-angustifolium-l-andor-epilobium-parviflorum-schreb-herba_en.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    124
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e124-gobotany",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Narrow-leaved fireweed",
+   "organization": "Native Plant Trust",
+   "url": "https://gobotany.nativeplanttrust.org/species/chamerion/angustifolium/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    124
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e124-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Chamerion angustifolium",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:55479-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    124
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e124-mpns",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Epilobium angustifolium medicinal plant names",
+   "organization": "Royal Botanic Gardens Kew",
+   "url": "https://mpns.science.kew.org/mpns-portal/plantDetail?dbs=wcsCmp&plantId=2790112",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    124
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e124-natifs",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Fireweed",
+   "organization": "NATIFS",
+   "url": "https://natifs.org/wp-content/uploads/2025/09/Alaska-Plant-Sheets-Fireweed-comp.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    124
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e124-nrcs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Fireweed plant guide",
+   "organization": "USDA NRCS",
+   "url": "https://www.nrcs.usda.gov/plantmaterials/wapmspg12854.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    124
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e125-cotoneaster-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Cotoneaster dammeri",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/cotoneaster-dammeri/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    125
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e125-cotoneaster-poison",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Cotoneaster",
+   "organization": "University of Utah Poison Control",
+   "url": "https://poisoncontrol.utah.edu/plant-guide/cotoneaster",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    125
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e125-cotoneaster-uc",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Poisonous Plants",
+   "organization": "University of California Agriculture and Natural Resources",
+   "url": "https://anrcatalog.ucanr.edu/pdf/8560.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    125
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e125-ema",
+   "kind": "book",
+   "researchKind": "monograph",
+   "title": "Bearberry leaf",
+   "organization": "EMA",
+   "url": "https://www.ema.europa.eu/en/medicines/herbal/uvae-ursi-folium",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    125
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e125-livertox",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Uva Ursi",
+   "organization": "NIDDK LiverTox",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK556475/?report=reader",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    125
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e125-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Bearberry",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/arctostaphylos-uva-ursi/common-name/bearberry/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    125
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e125-osu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Lingonberry production guide for the Pacific Northwest",
+   "organization": "Oregon State University Extension",
+   "url": "https://extension.oregonstate.edu/catalog/pnw-583-lingonberry-production-guide-pacific-northwest",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e125-vt",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Kinnikinick dendrology fact sheet",
+   "organization": "Virginia Tech",
+   "url": "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=421",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    125
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e126-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Hibiscus moscheutos",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30181863-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    126
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e126-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Muenchhusia moscheutos",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/muenchhusia-moscheutos/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    126
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e126-rizk",
+   "kind": "book",
+   "researchKind": "book",
+   "title": "Phytochemical references on Hibiscus species",
+   "organization": "A. Rizk and A. Al-Nowaihi",
+   "url": "https://www.qu.edu.qa/en-us/research/esc/documents/books/0-900040-30-0.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    126
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e127-alaska",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Medicinal Flora of Alaska Natives",
+   "organization": "University of Alaska Anchorage",
+   "url": "https://accs.uaa.alaska.edu/wp-content/uploads/Medicinal_Flora_Alaska_Natives.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    127
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e127-usu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Native American Uses of Utah Forest Trees",
+   "organization": "Utah State University Extension",
+   "url": "https://extension.usu.edu/forestry/publications/utah-forest-facts/018-native-american-uses-of-utah-forest-trees",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    127
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e127-uwsp",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Useful Plants of Schmeeckle Reserve Field Guide",
+   "organization": "University of Wisconsin Stevens Point",
+   "url": "https://www3.uwsp.edu/cnr-ap/schmeeckle/Documents/natural_history/Schmeeckle_useful_plants_guide.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    127
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e128-thompson",
+   "kind": "book",
+   "researchKind": "book",
+   "title": "Big Sagebrush",
+   "organization": "Thompson Rivers University Pressbooks, Indigenous Medicinal and Food Plants",
+   "url": "https://indigenousmedicinescayoosecreek.pressbooks.tru.ca/chapter/big-sagebrush/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    128
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e129-sfu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Soapberry",
+   "organization": "Simon Fraser University Halkomelem Ethnobiology",
+   "url": "https://www.sfu.ca/halk-ethnobiology/html/plants/soapberry.htm",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    129
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e130-nih",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Licorice Root",
+   "organization": "NIH NCCAM",
+   "url": "https://www.govinfo.gov/content/pkg/GOVPUB-HE20_7250-PURL-gpo29338/pdf/GOVPUB-HE20_7250-PURL-gpo29338.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    130
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e130-nrcs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "American licorice plant fact sheet",
+   "organization": "USDA NRCS",
+   "url": "https://plants.usda.gov/DocumentLibrary/factsheet/pdf/fs_glle3.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    130
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e130-risk",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Risk and safety assessment on consumption of licorice root",
+   "organization": "Regulatory Toxicology and Pharmacology",
+   "url": "https://tobacco-information.hpa.gov.tw/common/Download.ashx?f=16830349%2F16830349_A0145.PDF&t=CLI8001#page=2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    130
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e131-ema",
+   "kind": "book",
+   "researchKind": "monograph",
+   "title": "Assessment report on Grindelia species",
+   "organization": "EMA",
+   "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-grindelia-robusta-nutt-grindelia-squarrosa-pursh-dunal-grindelia-humilis-hook-et-arn-grindelia-camporum-greene-herba_en.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    131
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e131-grindelic",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Grindelia squarrosa Extract and Grindelic Acid Modulate Pro-inflammatory Functions of Respiratory Epithelium and Human Macrophages",
+   "organization": "Frontiers in Pharmacology",
+   "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2020.534111/full",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    131
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "e131-nrcs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Propagation, Production and Management of Selected Plants with Ethnobotanical Uses in Southern Idaho",
+   "organization": "USDA NRCS",
+   "url": "https://nrcs.usda.gov/plantmaterials/idpmctn13850.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    131
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-ageratina-altissima-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Ageratina altissima — Plant Toolbox",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/ageratina-altissima/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    57
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-black-eyed-susan-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Black-eyed Susan (Rudbeckia hirta) plant guide",
+   "organization": "USDA NRCS",
+   "url": "https://www.nrcs.usda.gov/plantmaterials/etpmcpg13467.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    60
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-boneset-pa-2018",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Potentially toxic pyrrolizidine alkaloids in Eupatorium perfoliatum and three related species",
+   "organization": "Phytochemical Analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29968391/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    57
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-boneset-powo",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Eupatorium perfoliatum L.",
+   "organization": "Royal Botanic Gardens, Kew",
+   "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:277036-2",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    57
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-boneset-stockley",
+   "kind": "book",
+   "researchKind": "monograph",
+   "title": "Stockley’s Herbal Medicines Interactions: Boneset",
+   "organization": "Pharmaceutical Press",
+   "url": "https://www.stonybrookmedicine.edu/sites/default/files/herbal_medicines_interactions-1.pdf#page=89",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    57
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-cdc-venomous-bite",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Reptiles and Amphibians: seek medical attention for venomous bites",
+   "organization": "CDC",
+   "url": "https://www.cdc.gov/healthy-pets/about/reptiles-and-amphibians.html",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    60
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-ceanothus-alkaloids-1969",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Peptide Alkaloids from Ceanothus americanus L. (Rhamnaceae)",
+   "organization": "Journal of the American Chemical Society",
+   "url": "https://file1.lookchem.com/doi/2022/2/2/fb0f2533-2d6e-49ed-9e22-acf825e62f46.pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    59
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-ceanothus-americanus-gobotany",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Ceanothus americanus — Go Botany",
+   "organization": "Native Plant Trust",
+   "url": "https://gobotany.nativeplanttrust.org/species/ceanothus/americanus/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    59
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-ceanothus-americanus-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Ceanothus americanus — Plant Toolbox",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/ceanothus-americanus/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    59
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-culturally-significant-plants",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Culturally Significant Plants: New Jersey Tea",
+   "organization": "USDA NRCS",
+   "url": "https://efotg.sc.egov.usda.gov/references/Public/RI/Culturally_Significant_Plants.pdf#page=11",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    59
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-eupatorium-perfoliatum-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Eupatorium perfoliatum — Plant Toolbox",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/eupatorium-perfoliatum/common-name/american-boneset/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    57
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-eutrochium-fistulosum-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Eutrochium fistulosum — Plant Toolbox",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/eutrochium-fistulosum/common-name/joe-pye-weed-2/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    58
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-eutrochium-key-gobotany",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Eutrochium key — Go Botany",
+   "organization": "Native Plant Trust",
+   "url": "https://gobotany.nativeplanttrust.org/dkey/eutrochium/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    58
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-hollow-joe-pye-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Hollow-stemmed Joe-Pye Weed fact sheet",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_eufi2.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    58
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-joe-pye-ahpa",
+   "kind": "book",
+   "researchKind": "monograph",
+   "title": "Botanical Safety Handbook, second edition: front matter, pyrrolizidine alkaloids",
+   "organization": "American Herbal Products Association",
+   "url": "https://bsh.ahpa.org/Mobile/m-frontMatter.aspx",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    58
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-mountainmint-oil-2023",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Gas chromatographic-mass spectrometric characteristics of essential oils of plants of the genus Pycnanthemum",
+   "organization": "Studia Biologica",
+   "url": "https://publications.lnu.edu.ua/journals/index.php/biology/article/download/2699/1606#page=9",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    61
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-narrowleaf-mint-lsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Narrow leaf mountain mint",
+   "organization": "LSU AgCenter",
+   "url": "https://www.lsuagcenter.com/profiles/lblack/articles/page1719939204249",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    61
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-narrowleaf-mint-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Narrowleaf Mountainmint plant guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_pyte.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    61
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-new-jersey-tea-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "New Jersey Tea plant guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_ceam.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    59
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-pulegone-ema",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Public statement on the use of herbal medicinal products containing pulegone and menthofuran, revision 1",
+   "organization": "European Medicines Agency",
+   "url": "https://www.ema.europa.eu/en/documents/scientific-guideline/public-statement-use-herbal-medicinal-products-containing-pulegone-and-menthofuran-revision-1_en.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    61
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-pycnanthemum-tenuifolium-gobotany",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Pycnanthemum tenuifolium — Go Botany",
+   "organization": "Native Plant Trust",
+   "url": "https://gobotany.nativeplanttrust.org/species/pycnanthemum/tenuifolium/?key=dichotomous",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    61
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-pycnanthemum-tenuifolium-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Pycnanthemum tenuifolium — Plant Toolbox",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/pycnanthemum-tenuifolium/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    61
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-rudbeckia-contact-fdacs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Division of Plant Industry workshop: poisonous plants",
+   "organization": "Florida Department of Agriculture and Consumer Services",
+   "url": "https://www.fdacs.gov/content/download/12627/file/poisonplants.pdf#page=30",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    60
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-rudbeckia-ethnobotany-md",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Investigations at 18FR617, 18FR618, and 18FR628, Frederick County, Maryland",
+   "organization": "Maryland Archaeological Conservation Laboratory",
+   "url": "https://apps.jefpat.maryland.gov/archeobotany/ReportPages/18FR617-618-628.pdf#page=17",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    60
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-rudbeckia-hirta-gobotany",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Rudbeckia hirta — Go Botany",
+   "organization": "Native Plant Trust",
+   "url": "https://gobotany.nativeplanttrust.org/species/rudbeckia/hirta/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    60
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "exp-rudbeckia-hirta-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Rudbeckia hirta — Plant Toolbox",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    60
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f087-dnr",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Eastern red cedar seed collection guide",
+   "organization": "Minnesota DNR",
+   "url": "https://www.dnr.state.mn.us/forestry/nursery/eastern-red-cedar-seed-collection-guide.html",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f087-ntp",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Toxicity studies of cedarwood oil, TOX-86",
+   "organization": "NTP",
+   "url": "https://ntp.niehs.nih.gov/publications/reports/tox/000s/tox086",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    87
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f087-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Eastern Red Cedar Plant Guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_juvi.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    87
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f088-buckeye",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "NC Common Wetland Plants Guide: Aesculus sylvatica",
+   "organization": "NC Division of Water Resources",
+   "url": "https://harvest.cals.ncsu.edu/plantguidedb/index.cfm?ViewPlantID=10541",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    88
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f088-buckeye-toxic",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Painted Buckeye",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/aesculus-sylvatica/common-name/painted-buckeye/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    88
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f088-feis",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Asimina triloba, pawpaw",
+   "organization": "US Forest Service",
+   "url": "https://research.fs.usda.gov/feis/species-reviews/asitri",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    88
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f088-msk",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "American pawpaw",
+   "organization": "Memorial Sloan Kettering Cancer Center",
+   "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/american-pawpaw",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    88
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f088-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Pawpaw",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/asimina-triloba/common-name/pawpaw/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    88
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f088-ncsu-poison",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Common Pawpaw",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/asimina-triloba/common-name/common-pawpaw/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    88
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f088-nutrition",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Pawpaw Description and Nutritional Information",
+   "organization": "Kentucky State University",
+   "url": "https://www.kysu.edu/academics/college-ahnr/school-of-anr/pawpaw/pawpaw-description-and-nutritional-information.php",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    88
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f088-pomper",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Identification of annonaceous acetogenins in ripe pawpaw fruit",
+   "organization": "Journal of Agricultural and Food Chemistry",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19711911/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    88
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f088-wetland",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "NC Common Wetland Plants Guide: Asimina triloba",
+   "organization": "NC Division of Water Resources",
+   "url": "https://harvest.cals.ncsu.edu/plantguidedb/index.cfm?ViewPlantID=10554",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    88
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f089-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Diospyros virginiana",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/diospyros-virginiana/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    89
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f089-nrcs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Common Persimmon Plant Guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_divi5.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    89
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f089-phenolic",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Antioxidant activities and phenolic compounds in fruits of various genotypes of American persimmon",
+   "organization": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29803213/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    89
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f090-extractives",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Extractives of North American Hardwoods",
+   "organization": "USDA Forest Products Laboratory",
+   "url": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr18.pdf#page=18",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    90
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f090-feis",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Cornus florida flowering dogwood",
+   "organization": "US Forest Service",
+   "url": "https://research.fs.usda.gov/feis/species-reviews/corflo",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    90
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f090-hartz",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Kasey Hartz Natural Area Reference Sheet Cornus florida",
+   "organization": "Muskegon Community College",
+   "url": "https://www.muskegoncc.edu/wp-content/uploads/2024/04/Cornus_florida.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    90
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f090-invaders",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "New Invaders of the Northeast and Northcentral United States",
+   "organization": "USDA Forest Service",
+   "url": "https://www.govinfo.gov/content/pkg/GOVPUB-A13-PURL-gpo90350/pdf/GOVPUB-A13-PURL-gpo90350.pdf#page=89",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    90
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f090-nrcs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Flowering Dogwood Plant Guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_cofl2.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    90
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f090-vtech",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Cornus florida fact sheet",
+   "organization": "Virginia Tech",
+   "url": "https://web.uri.edu/wp-content/uploads/sites/2078/Cornus-florida.pdf#page=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    90
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f091-ifas",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Eastern Redbud",
+   "organization": "UF IFAS",
+   "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/redbud/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    91
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f091-nrcs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Eastern Redbud Plant Guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/cs_ceca4.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    91
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f091-pigment",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Anthocyanin Pigments in Redbud Flowers",
+   "organization": "Journal of Horticultural Science and Research",
+   "url": "https://scholars.direct/Articles/horticulture/jhsr-1-003.pdf?jid=horticulture",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    91
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f091-silvics",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Silvics Manual Volume 2 Hardwoods, Eastern Redbud",
+   "organization": "US Forest Service",
+   "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/silvics_v2.pdf#page=533",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    91
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f132-lis",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Chemical Composition of the Essential Oil of Amorpha canescens Pursh",
+   "organization": "Journal of Oleo Science",
+   "url": "https://www.jstage.jst.go.jp/article/jos/63/12/63_ess14152/_pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    132
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f132-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Lead Plant",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/amorpha-canescens/common-name/lead-plant/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    132
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f133-feis",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Dalea purpurea, purple prairie clover",
+   "organization": "US Forest Service",
+   "url": "https://research.fs.usda.gov/feis/species-reviews/dalpur",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    133
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f133-huang",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Composition and Protein Precipitation Capacity of Condensed Tannins in Purple Prairie Clover",
+   "organization": "Frontiers in Plant Science",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8509305/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    133
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f133-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Culturally Significant Plants",
+   "organization": "USDA",
+   "url": "https://www.govinfo.gov/content/pkg/GOVPUB-A-PURL-gpo184405/pdf/GOVPUB-A-PURL-gpo184405.pdf#page=28",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    133
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f134-cot",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Annex A to TOX/2026/11",
+   "organization": "UK Committee on Toxicity",
+   "url": "https://www.gov.uk/government/publications/31st-march-2026-committee-on-toxicity-meeting/annex-a-to-tox202611",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    134
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f134-cultural",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Culturally Significant Plants",
+   "organization": "USDA",
+   "url": "https://www.govinfo.gov/content/pkg/GOVPUB-A-PURL-gpo184405/pdf/GOVPUB-A-PURL-gpo184405.pdf#page=29",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    134
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f134-guide",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Southern Plains Plant Guide, Narrowleaf Purple Coneflower",
+   "organization": "USDA NRCS",
+   "url": "https://www.nrcs.usda.gov/sites/default/files/2024-11/NRCS_Southern%20Plains%20Plant%20Guide_1024.pdf#page=72",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    134
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f135-flav",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Caffeoylquinic Acids and Flavonoids of Fringed Sagewort",
+   "organization": "Antioxidants",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31416222/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    135
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f135-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Prairie Sagewort Plant Guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_arfr4.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    135
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f136-ema",
+   "kind": "book",
+   "researchKind": "monograph",
+   "title": "Assessment report on Serenoa repens fructus",
+   "organization": "EMA",
+   "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-serenoa-repens-w-bartram-small-fructus_en.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    136
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f136-florida",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Native Palms of Florida",
+   "organization": "Florida Department of Agriculture and Consumer Services",
+   "url": "https://ccmedia.fdacs.gov/content/download/89912/file/CIRCULAR-Native-Palms-of-Florida_BH.pdf#page=13",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    136
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f136-nccih",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Saw Palmetto: Usefulness and Safety",
+   "organization": "NCCIH",
+   "url": "https://www.nccih.nih.gov/health/saw-palmetto",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    136
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f137-food",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Eat the Weeds",
+   "organization": "UF IFAS",
+   "url": "https://blogs.ifas.ufl.edu/duvalco/2025/02/11/eat-the-weeds/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    137
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f137-ifas",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Biology and Management of Spanish Needles",
+   "organization": "UF IFAS",
+   "url": "https://ask.ifas.ufl.edu/publication/EP572/pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    137
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f137-kew",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Bidens alba (L.) DC.",
+   "organization": "Kew POWO",
+   "url": "https://powo.science.kew.org/taxon/184711-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f137-omics",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Multi-omics integration reveals organ-specific biosynthesis of flavonoids and terpenoids in the medicinal plant Bidens alba",
+   "organization": "PMC",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12536714/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    137
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f138-aip",
+   "kind": "book",
+   "researchKind": "monograph",
+   "title": "Bacopa herb",
+   "organization": "Australian Institute of Pharmacognosy",
+   "url": "https://www.australian-pharmacognosy.org/pharmacopoeia/bacopa-monnieri/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    138
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f138-livertox",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Bacopa monnieri",
+   "organization": "NIDDK LiverTox",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK603563/?report=classic",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    138
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f138-msd",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Bacopa",
+   "organization": "MSD Manual Professional",
+   "url": "https://www.msdmanuals.com/professional/special-subjects/dietary-supplements/bacopa",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    138
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f138-review",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Neuropharmacological Review of the Nootropic Herb Bacopa monnieri",
+   "organization": "PMC",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3746283/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    138
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f139-ncsu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Saw Greenbrier",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/smilax-bona-nox/common-name/saw-greenbrier/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    139
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f140-flora",
+   "kind": "web",
+   "researchKind": "flora",
+   "title": "Rhododendron groenlandicum",
+   "organization": "Flora of Newfoundland and Labrador",
+   "url": "https://newfoundland-labradorflora.ca/flora/dview/?id=485",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    140
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f140-uqac",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Comparison of essential oils from flowers and leaves of Rhododendron groenlandicum",
+   "organization": "Université du Québec à Chicoutimi",
+   "url": "https://constellation.uqac.ca/id/eprint/4646/1/Etienne_uqac_0862N_10471.pdf#page=37",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    140
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f141-fruit",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Lingonberry Fruit Phenolic Bioactivities—A Review of In Vitro and In Vivo Human Studies",
+   "organization": "PMC",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11433667/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    141
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f141-leaf",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Antioxidant Activities of Vaccinium vitis-idaea L. Leaves within Cultivars and Their Phenolic Compounds",
+   "organization": "PMC",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6429158/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    141
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "f141-osu",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Vaccinium vitis-idaea",
+   "organization": "Oregon State University",
+   "url": "https://landscapeplants.oregonstate.edu/plants/vaccinium-vitis-idaea",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    141
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-amelanchier-canadensis",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Amelanchier Canadensis",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/amelanchier-canadensis/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    100
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-aralia-ca",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "California Salmonid Stream Habitat Restoration Manual: Elk Clover",
+   "organization": "California Department of Fish and Game",
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=3594#page=71",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    104
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-aralia-calflora",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Aralia californica",
+   "organization": "Calflora",
+   "url": "https://www.calflora.org/app/taxon?crn=504",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    104
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-aralia-cyanogenesis",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Cyanogenesis in Aralia spinosa (Araliaceae)",
+   "organization": "Planta Medica",
+   "url": "https://www.thieme-connect.de/products/ejournals/pdf/10.1055/a-1671-5525.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    99
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-aralia-pomo",
+   "kind": "book",
+   "researchKind": "book",
+   "title": "Ethnographic Notes on the Southwestern Pomo",
+   "organization": "University of California Berkeley Anthropological Records",
+   "url": "https://digicoll.lib.berkeley.edu/nanna/record/84242/files/ucar025-001.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=19",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    104
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-aralia-spinosa",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Aralia Spinosa",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/aralia-spinosa/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    99
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-basswood-mdc",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "American Basswood (American Linden)",
+   "organization": "Missouri Department of Conservation",
+   "url": "https://mdc.mo.gov/discover-nature/field-guide/american-basswood-american-linden",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    96
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-basswood-mex",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Anxiolytic and sedative-like effects of flavonoids from Tilia americana var. mexicana",
+   "organization": "Salud Mental",
+   "url": "https://revistasaludmental.gob.mx/index.php/salud_mental/article/download/SM.0185-3325.2015.066/2817/4352?inline=1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    96
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-basswood-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "American Basswood Plant Guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_tiama.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    96
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-bay-oil",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Bark and Leaf Essential Oil of Umbellularia californica, California Bay Laurel, from Oregon",
+   "organization": "Natural Product Communications",
+   "url": "https://journals.sagepub.com/doi/pdf/10.1177/1934578X0700200715",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    106
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-bay-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "California Laurel Plant Guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_umca.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    106
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-cherokee",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "The Phytochemistry of Cherokee Aromatic Medicinal Plants",
+   "organization": "Medicines",
+   "url": "https://www.mdpi.com/2305-6320/5/4/121",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    92,
+    93,
+    96,
+    99
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-cherry-laurel-stanford",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Trees of Stanford: English Laurel",
+   "organization": "Stanford University (campus tree guide)",
+   "url": "https://web.stanford.edu/~stimby/TOS/PDF/tree%20book%20production%20v31.pdf#page=227",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-comptonia-peregrina",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Comptonia Peregrina",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/comptonia-peregrina/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    94
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-cultural",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Culturally Significant Plants",
+   "organization": "USDA Forest Service",
+   "url": "https://www.fs.usda.gov/wildflowers/pollinators/documents/CulturallySignificantPlants.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    92,
+    95
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-eschscholzia-californica",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Eschscholzia Californica",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/eschscholzia-californica/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    102
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-european-beech",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Chemical Profile of Cold-Pressed Beech Nut (Fagus sylvatica L.) Oil",
+   "organization": "Nutraceuticals via FAO AGRIS",
+   "url": "https://agris.fao.org/search/en/records/67597830c7a957febdf7f373",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    95
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-fagus-grandifolia",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Fagus Grandifolia",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/fagus-grandifolia/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    95
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-holarctic",
+   "kind": "book",
+   "researchKind": "book",
+   "title": "Database of Potential Paludiculture Plants: Platanus occidentalis",
+   "organization": "Greifswald Mire Centre",
+   "url": "https://greifswaldmoor.de/files/dokumente/GMC%20Schriften/2022_Abel%20%26%20Kallweit_2022_DPPP_Holarctis.pdf#page=299",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    93
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-ilex-vomitoria",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Ilex Vomitoria",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/ilex-vomitoria/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    97
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-liquidambar-styraciflua",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Liquidambar Styraciflua",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    92
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-moonseed",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Common Moonseed (Menispermum canadense)",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/menispermum-canadense/common-name/common-moonseed/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    101
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-moonseed-extension",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Grape or Moonseed #340623",
+   "organization": "Ask Extension",
+   "url": "https://ask.extension.org/kb/faq.php?id=340623",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    101
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-mugwort-oil",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Antimicrobial activity of Artemisia douglasiana leaf essential oil",
+   "organization": "Fitoterapia",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15030924/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    105
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-mugwort-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Douglas Sagewort Plant Guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/cs_ardo3.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    105
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-muscadine-nci",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Muscadine grape extract",
+   "organization": "National Cancer Institute",
+   "url": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/muscadine-grape-extract",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    101
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-muscadine-trial",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Muscadine Grape Skin Extract in Biochemically Recurrent Prostate Cancer: A Randomized, Placebo-Controlled, Biomarker-Enriched Trial",
+   "organization": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40325900/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    101
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-myrica-cerifera",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Myrica Cerifera",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/myrica-cerifera/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    98
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-plane-air",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "London Plane Tree bioaerosol exposure and allergic sensitization in Sydney, Australia",
+   "organization": "Ann Allergy Asthma Immunol",
+   "url": "https://stacks.cdc.gov/view/cdc/193056/cdc_193056_DS1.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    93
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-platanus-occidentalis",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Platanus Occidentalis",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/platanus-occidentalis/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    93
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-poppy-assess",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Assessment report on Eschscholzia californica Cham., herba",
+   "organization": "European Medicines Agency",
+   "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-eschscholzia-californica-cham-herba_en.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    102
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-poppy-ema",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Eschscholziae herba public summary",
+   "organization": "European Medicines Agency",
+   "url": "https://www.ema.europa.eu/en/medicines/herbal/eschscholziae-herba",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    102
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-poppy-hc",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "California poppy natural health product monograph",
+   "organization": "Health Canada",
+   "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_california-poppy_english.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    102
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-serviceberry-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Canadian Serviceberry Plant Guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_amca4.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    100
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-storax",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Committee of Experts on Flavouring Substances: Liquidambar styraciflua",
+   "organization": "Council of Europe",
+   "url": "https://rm.coe.int/090000168092a018#page=71",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    92
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-sweetfern-nps",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Wabanaki Peoples of Acadia: Inventory of Plants Used by Wabanakis",
+   "organization": "National Park Service",
+   "url": "https://www.nps.gov/parkhistory/online_books/acad/wabanaki_peoples_vol2.pdf#page=89",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    94
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-sweetfern-pfaf",
+   "kind": "database",
+   "researchKind": "database",
+   "title": "Comptonia peregrina",
+   "organization": "Plants For A Future",
+   "url": "https://pfaf.org/user/Plant.aspx?LatinName=Comptonia+peregrina",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    94
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-tilia-americana",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Tilia Americana",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/tilia-americana/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    96
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-uga-trees",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Native Medicinal Trees of Georgia",
+   "organization": "University of Georgia",
+   "url": "https://resources.ipmcenters.org/resource.cfm?rid=24218#page=34",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    95,
+    99
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-umbellularia-californica",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Umbellularia Californica",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/umbellularia-californica/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    106
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-valdosta",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Native Medicinal Plants",
+   "organization": "Valdosta State University",
+   "url": "https://www.valdosta.edu/biology/documents/faculty-documents/carter-docs/native-medicinal-plants.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    92
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-vitis-rotundifolia",
+   "kind": "web",
+   "researchKind": "university",
+   "title": "Vitis Rotundifolia",
+   "organization": "NC State Extension",
+   "url": "https://plants.ces.ncsu.edu/plants/vitis-rotundifolia/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    101
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-waxmyrtle-ethno",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Wax Myrtle",
+   "organization": "NC Native Ethnobotany Project",
+   "url": "https://www.ncnativeethnobotany.org/wax-myrtle",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    98
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-waxmyrtle-lab",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "Antimicrobial Activity of Crude Leaf Extracts from Native Southeastern Shrubs: Callicarpa americana and Morella cerifera",
+   "organization": "Auburn University at Montgomery undergraduate research abstract book",
+   "url": "https://digitalarchives.aum.edu/sites/default/files/2024-05/2013%20UGR%20-%20Abstract%20Book%20-%20Final.pdf#page=11",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    98
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-yaupon-assoc",
+   "kind": "web",
+   "researchKind": "other",
+   "title": "American Yaupon Association: Yaupon story and FAQ",
+   "organization": "American Yaupon Association",
+   "url": "https://www.yauponamerica.org/home-1-1-1",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    97
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-yerbasanta-chem",
+   "kind": "journal",
+   "researchKind": "journal",
+   "title": "Chemical Composition of Eriodictyon californicum (California Yerba Santa) Cultivated in Ontario, Oregon, USA",
+   "organization": "Molecules",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13118867/pdf/",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    103
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-yerbasanta-fs",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "Eriodictyon californicum: ecology and botany",
+   "organization": "USDA Forest Service",
+   "url": "https://www.fs.usda.gov/pnw/pubs/pnw_gtr513.pdf#page=71",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    103
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-yerbasanta-safety",
+   "kind": "book",
+   "researchKind": "book",
+   "title": "Botanical Safety Handbook, 2nd ed., Eriodictyon spp.",
+   "organization": "American Herbal Products Association",
+   "url": "https://s3.amazonaws.com/thinkific-import/5076/AmericanHerbalProductsAssociationsBotanicalSafetyHandbook2ndEd11529438093468-1559675898898.pdf#page=373",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    103
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  },
+  {
+   "id": "lane-c-yerbasanta-usda",
+   "kind": "web",
+   "researchKind": "government",
+   "title": "California Yerba Santa Plant Guide",
+   "organization": "USDA NRCS",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/cs_erca6.pdf",
+   "accessed": "2026-12-07",
+   "verified": false,
+   "openedByResearcher": true,
+   "usedByCards": [
+    103
+   ],
+   "note": "Candidate only. verified stays false until a human confirms it supports what it is cited for."
+  }
+ ]
+}

@@ -4,7 +4,7 @@ import { Fragment, useState } from 'react';
 import { PlantSprite } from '../PlantSprite';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { assetPath } from '@/lib/asset-path';
-import { getPrintedCard } from '@/lib/deck';
+import { getCollectibleCard } from '@/lib/deck';
 
 /**
  * FIND -> SCAN -> UNLOCK -> COLLECT, in four small pixel scenes across the whole width.
@@ -35,7 +35,7 @@ export function CollectFlow() {
    * start again. The button sits outside the keyed part so it keeps focus. No timeout anywhere.
    */
   const [run, setRun] = useState(0);
-  const herb = getPrintedCard(EXAMPLE);
+  const herb = getCollectibleCard(EXAMPLE);
   if (!herb) return null;
   const cardArt = assetPath(herb.thumb);
   return (

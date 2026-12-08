@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getPrintedCard } from '@/lib/deck';
+import { getCollectibleCard } from '@/lib/deck';
 import { GARDEN_STAGE_BY_MASTERY } from '@/lib/garden';
 import { MASTERY_STAGE_LABEL } from '@/lib/mastery';
 import type { RecentFind } from '@/lib/profile-stats';
@@ -82,7 +82,7 @@ export function RecentFinds({ finds, fitSprites = false }: { finds: RecentFind[]
             className="pixel-rail absolute top-5 bottom-5 left-[1.4rem] z-0"
           />
           {finds.map((find) => {
-            const herb = getPrintedCard(find.herbId);
+            const herb = getCollectibleCard(find.herbId);
             if (!herb) return null;
             // Collection only: scale the DRAWN sprite (measured ink box) to fill its node, so the
             // character itself is larger, not just the circle around it.

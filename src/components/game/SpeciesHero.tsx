@@ -8,6 +8,8 @@ import Link from 'next/link';
 import { cardLabel } from '@/lib/collection';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { CardFlip } from '../herbdex/CardFlip';
+import { companionAvailable } from '@/lib/plant-sprites';
+import { CompanionPlaceholder } from '../CompanionPlaceholder';
 import { PlantSprite } from '../PlantSprite';
 import { RARITY_LABEL } from '@/lib/deck';
 import type { SpriteStage } from '@/lib/plant-sprites';
@@ -59,7 +61,18 @@ export function SpeciesHero({
             <p className="pd-sci">{herb.scientificName}</p>
           </div>
           <div className="pd-companion" aria-hidden={discovered ? undefined : true}>
-            <PlantSprite herbId={herb.id} alt={`Pixel-art portrait of ${herb.commonName}`} stage={portraitStage} fit />
+            {companionAvailable(herb.id) ? (
+              <PlantSprite herbId={herb.id} alt={`Pixel-art portrait of ${herb.commonName}`} stage={portraitStage} fit />
+            ) : (
+              <CompanionPlaceholder
+                alt="Companion coming soon"
+                caption={
+                  discovered && stage
+                    ? `${MASTERY_STAGE_LABEL[stage]} - companion coming soon`
+                    : 'Companion coming soon'
+                }
+              />
+            )}
           </div>
         </div>
 

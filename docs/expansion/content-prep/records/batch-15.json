@@ -1,0 +1,738 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 15,
+ "cards": [
+  {
+   "record": {
+    "id": "populus-tremuloides",
+    "cardNumber": 127,
+    "commonName": "Quaking Aspen",
+    "scientificName": "Populus tremuloides",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "topical",
+     "tea"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 1
+    },
+    "back": {
+     "healingTraits": [
+      "Pain relief",
+      "Digestive aid",
+      "Fever aid",
+      "Anti-inflam.",
+      "Headache aid"
+     ],
+     "compounds": [
+      "Salicin",
+      "Populin",
+      "Salicortin"
+     ],
+     "taste": [
+      "Bitter",
+      "Astringent",
+      "Sharp"
+     ],
+     "aromatic": [
+      "Woody",
+      "Green",
+      "Faint"
+     ],
+     "preparations": [
+      "Bark Flour",
+      "Infusion",
+      "Skin Powder"
+     ],
+     "usableParts": [
+      "Inner Bark",
+      "Bark"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #127, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Populus Tremuloides",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 1
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/127_populus-tremuloides/front.png",
+    "back": "expansion/cards/127_populus-tremuloides/back.png",
+    "pdf": "expansion/cards/127_populus-tremuloides/populus-tremuloides_127.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Quaking Aspen?",
+      "options": [
+       "Winter",
+       "Autumn",
+       "Spring",
+       "Summer"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Quaking Aspen?",
+      "options": [
+       "Rare",
+       "Epic",
+       "Common",
+       "Uncommon"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Quaking Aspen's card list under Usable Parts?",
+      "options": [
+       "Stalk",
+       "Stock",
+       "Cone",
+       "Bark"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Quaking Aspen's card list?",
+      "options": [
+       "Sulfur compounds",
+       "Omega-3",
+       "Salicin",
+       "Azulene"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "artemisia-tridentata",
+    "cardNumber": 128,
+    "commonName": "Big Sagebrush",
+    "scientificName": "Artemisia tridentata",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "lungs",
+     "topical"
+    ],
+    "stats": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Congestion aid",
+      "Insect repellent",
+      "Antimicrob.",
+      "Antifungal",
+      "Respiratory aid"
+     ],
+     "compounds": [
+      "Camphor",
+      "Thujone",
+      "Cineole"
+     ],
+     "taste": [
+      "Bitter",
+      "Resinous",
+      "Pungent"
+     ],
+     "aromatic": [
+      "Sage",
+      "Camphorous",
+      "Strong"
+     ],
+     "preparations": [
+      "Incense",
+      "Repellent",
+      "Cordage",
+      "Tinder"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Bark"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #128, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Artemisia Tridentata",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/128_artemisia-tridentata/front.png",
+    "back": "expansion/cards/128_artemisia-tridentata/back.png",
+    "pdf": "expansion/cards/128_artemisia-tridentata/artemisia-tridentata_128.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Big Sagebrush?",
+      "options": [
+       "Summer",
+       "Spring",
+       "Winter",
+       "Autumn"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Big Sagebrush?",
+      "options": [
+       "Uncommon",
+       "Common",
+       "Epic",
+       "Rare"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Big Sagebrush's card list under Usable Parts?",
+      "options": [
+       "Berry",
+       "Stock",
+       "Bark",
+       "Flower"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Big Sagebrush's card list?",
+      "options": [
+       "Citronellal",
+       "Achilleine",
+       "Mucilage",
+       "Thujone"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "shepherdia-canadensis",
+    "cardNumber": 129,
+    "commonName": "Canada Buffaloberry",
+    "scientificName": "Shepherdia canadensis",
+    "rarity": "Rare",
+    "xp": 300,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "energy"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 4,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Wound care",
+      "Antioxidant-rich",
+      "Cathartic",
+      "Digestive aid",
+      "Blood pressure aid"
+     ],
+     "compounds": [
+      "Saponins",
+      "Flavonoids",
+      "Phenolics"
+     ],
+     "taste": [
+      "Tart",
+      "Bitter",
+      "Sharp"
+     ],
+     "aromatic": [
+      "Fruity",
+      "Tart",
+      "Mild"
+     ],
+     "preparations": [
+      "Berry Dessert",
+      "Jelly",
+      "Sauce"
+     ],
+     "usableParts": [
+      "Berry",
+      "Stem",
+      "Leaf",
+      "Bark"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #129, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Shepherdia Canadensis",
+    "encounterRate": "Rare",
+    "pips": {
+     "water": 2,
+     "sun": 4,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/129_shepherdia-canadensis/front.png",
+    "back": "expansion/cards/129_shepherdia-canadensis/back.png",
+    "pdf": "expansion/cards/129_shepherdia-canadensis/shepherdia-canadensis_129.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Canada Buffaloberry?",
+      "options": [
+       "Autumn",
+       "Winter",
+       "Summer",
+       "Spring"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Canada Buffaloberry?",
+      "options": [
+       "Epic",
+       "Common",
+       "Uncommon",
+       "Rare"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Canada Buffaloberry's card list under Usable Parts?",
+      "options": [
+       "Flower",
+       "Shoot",
+       "Hip",
+       "Berry"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Canada Buffaloberry's card list?",
+      "options": [
+       "Saponins",
+       "Fumaric acid",
+       "Potassium",
+       "Rutin"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "glycyrrhiza-lepidota",
+    "cardNumber": 130,
+    "commonName": "American Licorice",
+    "scientificName": "Glycyrrhiza lepidota",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "summer",
+    "uses": [
+     "lungs",
+     "digestive"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Throat soothing",
+      "Cough aid",
+      "Digestive aid",
+      "Oral health"
+     ],
+     "compounds": [
+      "Glycyrrhizin",
+      "Liquiritin",
+      "Isoliquiritin"
+     ],
+     "taste": [
+      "Sweet",
+      "Licorice",
+      "Lingering"
+     ],
+     "aromatic": [
+      "Sweet",
+      "Rooty",
+      "Earthy"
+     ],
+     "preparations": [
+      "Chewed Root",
+      "Roasted Root",
+      "Infusion"
+     ],
+     "usableParts": [
+      "Root",
+      "Rhizome"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #130, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Glycyrrhiza Lepidota",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/130_glycyrrhiza-lepidota/front.png",
+    "back": "expansion/cards/130_glycyrrhiza-lepidota/back.png",
+    "pdf": "expansion/cards/130_glycyrrhiza-lepidota/glycyrrhiza-lepidota_130.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find American Licorice?",
+      "options": [
+       "Autumn",
+       "Summer",
+       "Spring",
+       "Winter"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across American Licorice?",
+      "options": [
+       "Epic",
+       "Rare",
+       "Uncommon",
+       "Common"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does American Licorice's card list under Usable Parts?",
+      "options": [
+       "Nut",
+       "Root",
+       "Seed",
+       "Stem"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does American Licorice's card list?",
+      "options": [
+       "Histamine",
+       "Sesquiterpene lactones",
+       "Allicin",
+       "Glycyrrhizin"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "grindelia-squarrosa",
+    "cardNumber": 131,
+    "commonName": "Curlycup Gumweed",
+    "scientificName": "Grindelia squarrosa",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "lungs",
+     "topical"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Cough aid",
+      "Poison ivy care",
+      "Skin soothing",
+      "Respiratory soothing"
+     ],
+     "compounds": [
+      "Grindelic acid",
+      "Quercetin",
+      "Resins"
+     ],
+     "taste": [
+      "Bitter",
+      "Resinous",
+      "Sharp"
+     ],
+     "aromatic": [
+      "Resinous",
+      "Balsamic",
+      "Herbal"
+     ],
+     "preparations": [
+      "Infusion",
+      "Tincture",
+      "Skin Wash"
+     ],
+     "usableParts": [
+      "Flower",
+      "Leaf",
+      "Sap"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #131, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Grindelia Squarrosa",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/131_grindelia-squarrosa/front.png",
+    "back": "expansion/cards/131_grindelia-squarrosa/back.png",
+    "pdf": "expansion/cards/131_grindelia-squarrosa/grindelia-squarrosa_131.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Curlycup Gumweed?",
+      "options": [
+       "Winter",
+       "Spring",
+       "Autumn",
+       "Summer"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Curlycup Gumweed?",
+      "options": [
+       "Uncommon",
+       "Common",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Curlycup Gumweed's card list under Usable Parts?",
+      "options": [
+       "Flower",
+       "Twigs",
+       "Berry",
+       "Shoot"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Curlycup Gumweed's card list?",
+      "options": [
+       "Oxalic acid",
+       "Fumaric acid",
+       "Citronellal",
+       "Quercetin"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}

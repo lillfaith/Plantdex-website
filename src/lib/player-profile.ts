@@ -2,7 +2,8 @@
 
 import { useSyncExternalStore } from 'react';
 import { getAchievement } from './achievements';
-import { getPrintedCard } from './deck';
+import { getCollectibleCard } from './deck';
+import { companionAvailable } from './plant-sprites';
 import { DEFAULT_FRAME_ID, getFrame, resolveFrame, type FieldFrame } from './field-frames';
 import { getTitle, type FieldTitle } from './field-titles';
 import type { HerbdexState } from './types';
@@ -164,7 +165,11 @@ export function isEmptyProfile(profile: StoredProfile): boolean {
 }
 
 const isDiscovered = (state: HerbdexState, id: string | null): boolean =>
-  Boolean(id && getPrintedCard(id) && state.discoveries[id]);
+  Boolean(id && getCollectibleCard(id) && state.discoveries[id]);
+
+/** Avatar and sidekick are drawn as sprites, so a species with no companion yet cannot be chosen. */
+const hasCompanion = (state: HerbdexState, id: string | null): boolean =>
+  isDiscovered(state, id) && companionAvailable(id as string);
 
 /**
  * The stored choices, filtered down to the ones this collection actually supports.
@@ -177,12 +182,12 @@ export function resolveProfile(stored: StoredProfile, state: HerbdexState): Reso
   const chosenTitle = getTitle(stored.titleId);
   return {
     displayName: cleanName(stored.displayName),
-    avatarHerbId: isDiscovered(state, stored.avatarHerbId) ? stored.avatarHerbId : null,
+    avatarHerbId: hasCompanion(state, stored.avatarHerbId) ? stored.avatarHerbId : null,
     frame: resolveFrame(stored.avatarFrameId, state),
     title: chosenTitle?.isUnlocked(state) ? chosenTitle : null,
     // Discovery, not mastery: any plant you have actually found may travel with you, and its
     // sprite grows with its own mastery stage rather than with a second progression.
-    sidekickHerbId: isDiscovered(state, stored.sidekickHerbId) ? stored.sidekickHerbId : null,
+    sidekickHerbId: hasCompanion(state, stored.sidekickHerbId) ? stored.sidekickHerbId : null,
     featuredHerbId: isDiscovered(state, stored.featuredHerbId) ? stored.featuredHerbId : null,
     pinnedAchievementIds: stored.pinnedAchievementIds
       .filter((id) => getAchievement(id) && state.achievements[id])

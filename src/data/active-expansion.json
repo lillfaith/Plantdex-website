@@ -1,0 +1,5 @@
+{
+  "$comment": "The reviewed per-card activation list for the expansion collection. EMPTY for every public build: nothing is activated until a qualified review and the owner approve a card. Generated, with the activated cards' data, by scripts/expansion/activate.mjs from src/data/herbs-expansion.json. Never hand-edit.",
+  "ids": [],
+  "herbs": []
+}

@@ -1,5 +1,5 @@
 import type { HerbdexState } from './types';
-import { getPrintedCard } from './deck';
+import { getCollectibleCard } from './deck';
 import type { Herb } from './types';
 
 /**
@@ -30,7 +30,7 @@ function pick(state: HerbdexState, from: 'discovered' | 'learned'): Herb[] {
   const stamps = from === 'discovered' ? state.discoveries : learned;
   const out: Herb[] = [];
   for (const id of Object.keys(stamps)) {
-    const herb = getPrintedCard(id);
+    const herb = getCollectibleCard(id);
     if (!herb) continue;
     if (from === 'discovered' && learned[id]) continue;
     if (from === 'learned' && mastered[id]) continue;

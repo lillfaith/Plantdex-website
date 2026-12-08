@@ -1,5 +1,5 @@
 import type { HerbdexState } from './types';
-import { getPrintedCard } from './deck';
+import { getCollectibleCard, getPrintedCard } from './deck';
 
 /**
  * THE THREE-STAGE CARD MASTERY MODEL.
@@ -79,7 +79,7 @@ export function stageFor(state: HerbdexState, herbId: string): MasteryStage | nu
  *
  * THE PRINTED DECK, AND THE WHOLE SYSTEM AGREES ON THAT. `masteryTotals` counts printed
  * ids, `KNOWLEDGE_CHECK_POOL` is `PRINTED_CARDS`, achievements resolve through
- * `getPrintedCard`, the garden mirrors those stages and Field Research is sized against
+ * `getCollectibleCard`, the garden mirrors those stages and Field Research is sized against
  * printed supply. Mastery is what you do with a deck in your hands.
  *
  * IT IS EXPORTED BECAUSE DISCOVERY NO LONGER SHARES THAT SCOPE, and the gap is a real
@@ -88,11 +88,11 @@ export function stageFor(state: HerbdexState, herbId: string): MasteryStage | nu
  * through the printed deck. So a card can sit at `discovered` and be structurally unable
  * to reach `learned`, and every surface that draws the track, offers the check, or points
  * at the next stage has to ask the same question the reducer asks. It used to be four
- * separate `getPrintedCard` calls and one component that never checked at all, which is
+ * separate `getCollectibleCard` calls and one component that never checked at all, which is
  * how the UI came to offer a stage the reducer would silently refuse.
  */
 export function tracksMastery(herbId: string): boolean {
-  return Boolean(getPrintedCard(herbId));
+  return Boolean(getCollectibleCard(herbId));
 }
 
 /**
@@ -132,7 +132,7 @@ export interface MasteryTotals {
   mastered: number;
 }
 
-/** Deck-wide counts. Ids that are not in the deck are not counted. */
+/** Collection 01 counts (the figure every "of 45" surface uses). Ids outside the printed deck are not counted; see collection-progress.ts for the wider picture. */
 export function masteryTotals(state: HerbdexState): MasteryTotals {
   const count = (record: Record<string, string>): number =>
     Object.keys(record).filter((id) => getPrintedCard(id)).length;
