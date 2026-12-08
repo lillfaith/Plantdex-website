@@ -29,6 +29,7 @@ const STATES = {
 // [name, path, state, text200]
 const JOBS = [
   ['home-new', '/', 'zero', 1], ['home-returning', '/', 'six', 1],
+  ['home-found', '/', 'found', 0], ['home-learned', '/', 'learned', 0], ['home-mastered', '/', 'mastered', 0],
   ['collection-empty', '/herbdex/', 'zero', 1], ['collection-populated', '/herbdex/', 'six', 1],
   ['profile-discovered', `/herbdex/${DAN}/`, 'found', 0], ['profile-learned', `/herbdex/${DAN}/`, 'learned', 0], ['profile-mastered', `/herbdex/${DAN}/`, 'mastered', 0],
   ['garden-empty', '/garden/', 'zero', 1], ['garden-populated', '/garden/', 'six', 1],
@@ -57,6 +58,7 @@ for (const [w, h] of [[390, 844], [320, 568]]) for (const [name, path, state, t2
   else if (seen.has(key)) console.log(`DUP  ${tag} is byte-identical to ${seen.get(key)} (a state was not seeded or not framed)`);
   seen.set(key, tag);
   if (['home-new', 'home-returning', 'collection-populated', 'profile-mastered', 'player-profile', 'garden-populated', 'explore', 'collections-bar'].includes(name) && zoom === 1) await p.screenshot({ path: join(SHOTS, `${tag}-full.png`), fullPage: true });
+  if (name.startsWith('home-') && name !== 'home-new') { const r = await p.evaluate(() => { const b = document.querySelector('[data-returning-home] .rh-btn')?.getBoundingClientRect(); const n = document.querySelector('.nav-bar')?.getBoundingClientRect(); return b && n ? { bottom: Math.round(b.bottom), top: Math.round(b.top), nav: Math.round(n.top) } : null; }); console.log(`${r && r.bottom <= r.nav ? 'ACTION-VISIBLE' : 'ACTION-CLIPPED'} ${tag} ${JSON.stringify(r)}`); }
   const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   console.log(`${over > 1 ? 'OVER' : 'ok  '} ${tag} overflow=${over}`);
   await c.close();
