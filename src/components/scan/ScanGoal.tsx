@@ -22,9 +22,9 @@ export function ScanGoal({
     return (
     <section
       aria-label="Your progress"
-      className="holo-border flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 rounded-2xl px-3 py-2"
+      className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 border-t border-violet-500/30 px-1 pt-2 opacity-90"
     >
-      <p className="text-sm font-bold text-violet-50">
+      <p className="text-xs font-bold text-violet-50">
         Level {progress.level} <span className="font-semibold text-gold-300">{progress.levelName}</span>
         <span className="ml-2 text-xs font-semibold text-violet-300 tabular-nums">
           {ready ? progress.xp.toLocaleString() : 0}

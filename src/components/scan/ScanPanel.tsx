@@ -24,9 +24,7 @@ import { ScanStageCapture } from './ScanStageCapture';
 import { ScanStageConsent } from './ScanStageConsent';
 import { stageFor } from '@/lib/scan-stage';
 import { assetPath } from '@/lib/asset-path';
-import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { ScanGoal } from './ScanGoal';
-import { pixelForest } from '@/lib/pixel-art';
 import { useScanAllowance } from '@/lib/scan-allowance';
 import { warmIdentifier } from '@/lib/scan-warmup';
 import { track } from '@/lib/analytics';
@@ -43,13 +41,11 @@ import { SaveToSeedShelf } from '../seedshelf/SaveToSeedShelf';
 import { useProviderConsent } from './ProviderConsent';
 import {
   CAMERA_OFF_NOTICE,
-  FLOW_STEPS,
   LOOKUP_NOTICE,
   SIGNED_OUT_NOTICE,
   captureChannelNote,
   channelForPhotos,
   collectAllowed,
-  currentStep,
   type ObservationChannel,
 } from '@/lib/scan-flow';
 import { decideConfirm, shouldClaim } from '@/lib/scan-receipt';
@@ -611,29 +607,6 @@ export function ScanPanel() {
         Trim only — the frame is a pseudo-element and the rule is 3px tall, because the answer
         below still has to clear the fold on a 390x720 phone.
       */}
-      <ScanGoal progress={progress} ready={ready} allowance={allowance} />
-
-      {isCameraCaptureEnabled() && (
-        <ol
-          aria-label="Scan steps (test preview)"
-          data-ui-placeholder="flow-steps"
-          className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-violet-300"
-        >
-          {FLOW_STEPS.map((step) => {
-            const here =
-              step === currentStep({ hasResult: !!result, confirmed: !!confirmed, celebrating: !!celebrating });
-            return (
-              <li
-                key={step}
-                aria-current={here ? 'step' : undefined}
-                className={here ? 'font-extrabold text-gold-300' : undefined}
-              >
-                {step}
-              </li>
-            );
-          })}
-        </ol>
-      )}
 
       <section aria-label="Identify a plant">
         <ScanCollectGate signedIn={!!user} compact />
@@ -697,12 +670,9 @@ export function ScanPanel() {
               ? `Ready with ${photos.length} photo${photos.length === 1 ? '' : 's'}.${photoMinimum === 1 && photos.length < 3 ? ' Extra angles are optional.' : ''}`
               : `Add ${photoMinimum - photos.length} more photo${photoMinimum - photos.length === 1 ? '' : 's'} to identify.`}
         </p>
-        <span
-          aria-hidden="true"
-          className="scan-forest mt-4 block"
-          style={{ ['--scan-forest' as string]: pixelForest() }}
-        />
       </section>
+
+      <ScanGoal progress={progress} ready={ready} allowance={allowance} />
 
       {/*
         THE ANSWER REGION, AND WHY IT IS ONE ELEMENT.

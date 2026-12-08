@@ -9,6 +9,7 @@ import { buildGarden, nextStageHint, MASTERY_BY_GARDEN_STAGE } from '@/lib/garde
 import { MASTERY_STAGE_LABEL } from '@/lib/mastery';
 import { clearAdvanced, recordStages, useGardenMoments } from '@/lib/garden-moments';
 import { GrowthSprite } from './GrowthSprite';
+import { PlantSprite } from '../PlantSprite';
 import { BEDS, BEDS_PER_SCENE, FILL_ORDER, SCENE_H, SCENE_W, sceneFor } from '@/lib/garden-scene';
 import { hasStageArt, spriteFor } from '@/lib/plant-sprites';
 import { useAuth } from '@/state/AuthProvider';
@@ -219,6 +220,17 @@ export function GardenView() {
           <div data-empty="true">
             <p className="d2-title">Your garden is empty ground.</p>
             <p className="d2-body mt-2 text-violet-200">Every plant you discover takes root here.</p>
+            {/* WHAT IT BECOMES: the existing three growth stages of one deck plant, labelled as an example. Each
+                stage follows the card: found, learned, mastered. No timer, nothing grows by waiting. */}
+            <ul aria-label="Example: how a plant grows here" className="mt-3 flex items-end justify-between gap-2" data-garden-example="true">
+              {([['sprout', 'Found'], ['growing', 'Learned'], ['flowering', 'Mastered']] as const).map(([stage, label]) => (
+                <li key={stage} className="min-w-0 flex-1 text-center">
+                  <PlantSprite herbId="taraxacum-officinale" stage={stage} fit alt="" className="mx-auto w-3/4" />
+                  <span className="d2-cap block">{label}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="d2-cap mt-1">Example. A plant you find takes root, and grows as you learn and master its card.</p>
             {/* The action that plants something is the scanner, not an empty Collection. */}
           </div>
         ) : (

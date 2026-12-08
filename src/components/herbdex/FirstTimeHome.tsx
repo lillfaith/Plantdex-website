@@ -11,6 +11,11 @@ import { assetPath } from '@/lib/asset-path';
 import { PlantSprite } from '../PlantSprite';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import type { Herb } from '@/lib/types';
+import { Insignia } from '../ui/Insignia';
+import { getAchievement } from '@/lib/achievements';
+
+/** Companions shown waiting. Presentation only: they are the deck's own sprites, not a promise of what is nearby. */
+const WAITING = ['taraxacum-officinale', 'trifolium-pratense', 'achillea-millefolium', 'viola-sororia'] as const;
 
 /** The species shown as the example. Presentation only: a find may be any plant. */
 const EXAMPLE = 'taraxacum-officinale';
@@ -92,6 +97,27 @@ export function FirstTimeHome({ deck }: { deck?: ReactNode }) {
             </p>
           )}
           {actions.note && <p className="ff-meta mt-1 text-center">{actions.note}</p>}
+
+        <div className="mt-5 flex items-center gap-3" data-first-home-objective="true">
+          <Insignia id="first-find" earned={false} size="lg" />
+          <p className="ff-body">
+            <strong className="text-gold-300">Your first goal:</strong> make one find to earn the{' '}
+            {getAchievement('first-find')?.name ?? 'First Find'} badge. <span className="ff-meta">Example reward, not yet earned.</span>
+          </p>
+        </div>
+
+        <ul aria-label="Companions waiting in the deck" className="mt-4 flex items-end justify-between gap-2" data-first-home-companions="true">
+          {WAITING.map((id) => {
+            const h = getPrintedCard(id);
+            return h ? (
+              <li key={id} className="min-w-0 flex-1 text-center">
+                <PlantSprite herbId={id} fit alt="" className="w-full" />
+                <span className="ff-meta block truncate">{h.commonName}</span>
+              </li>
+            ) : null;
+          })}
+        </ul>
+        <p className="ff-meta mt-1 text-center">Companions from the deck, waiting for their first find.</p>
 
         <details className="d2-disc mt-4" data-first-home-details="true">
           <summary className="d2-label flex min-h-11 cursor-pointer items-center justify-between text-violet-100">What counts as a find?</summary>
