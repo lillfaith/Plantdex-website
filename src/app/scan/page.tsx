@@ -44,11 +44,7 @@ export default function ScanPage() {
       */}
       <ScanIntroGate>
       <div className="relative flex flex-col items-center text-center">
-        <span
-          aria-hidden="true"
-          className="absolute top-3 left-2 h-1.5 w-28 -rotate-[28deg] rounded-full bg-gradient-to-r from-transparent via-pink-accent/70 to-cyan-accent/80"
-        />
-        <h1 className="scan-title font-display relative flex items-center gap-2.5 text-3xl font-extrabold">
+        <h1 className="scan-title font-display relative flex items-center gap-2.5 text-2xl font-extrabold">
           <span aria-hidden="true" className="scan-pip" />
           <span className="scan-title-text">Identify a Plant</span>
           <span aria-hidden="true" className="scan-pip" />
@@ -66,7 +62,7 @@ export default function ScanPage() {
         description. Its wording is unchanged.
       */}
       <p className="mx-auto mt-1.5 max-w-sm text-center text-sm leading-relaxed text-violet-100">
-        Photograph something growing and see what Plantdex thinks it might be. The answer is a suggestion to check, not a verdict.
+        Photograph something growing. The answer is a suggestion to check, not a verdict.
       </p>
 
       </ScanIntroGate>

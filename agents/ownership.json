@@ -242,6 +242,7 @@
         "src/lib/catalogue*",
         "src/lib/progression*",
         "src/lib/mastery.*",
+        "src/lib/sighting-dates*",
         "src/lib/research.*",
         "src/lib/achievements*",
         "src/lib/field-cards*",
