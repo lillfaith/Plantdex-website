@@ -503,9 +503,10 @@ export function DiscoveryCelebration({
                 ? `${herb.commonName} joined your Garden.`
                 : `${herb.commonName} is in your collection. Its companion is coming soon.`}
             </p>
-            {companion === 'sprite' && (
+            {companion === 'sprite' && ready && (
               <p className="mt-1 text-xs font-semibold text-violet-200 tabular-nums">
-                {discoveredCount} of {PRINTED_DECK_SIZE} planted
+                {/* A card that "joined your Garden" is planted by definition: never print a count that excludes it. */}
+                {Math.max(discoveredCount, 1)} of {PRINTED_DECK_SIZE} planted
               </p>
             )}
           </section>
