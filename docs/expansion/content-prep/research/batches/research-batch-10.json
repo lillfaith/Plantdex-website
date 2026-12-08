@@ -1,0 +1,1081 @@
+{
+  "schemaVersion": 1,
+  "batch": 10,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 102,
+      "id": "eschscholzia-californica",
+      "scientificName": "Eschscholzia californica",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Eschscholzia californica Cham.",
+        "sourceIds": [
+          "lane-c-poppy-ema"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Calming",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-poppy-ema"
+          ],
+          "note": "EMA recognizes traditional relief of mild mental stress, not proven clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Sleep support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-poppy-ema"
+          ],
+          "note": "EMA traditional indication for supporting sleep."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-anxiety",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-poppy-ema"
+          ],
+          "note": "Traditional use for mild stress; not established anxiety disorder treatment."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Tension relief",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-poppy-ema"
+          ],
+          "note": "Traditional relief of mild mental stress; not muscle tension efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-poppy-ema"
+          ],
+          "note": "Included in above-ground herb used in traditional medicines."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-poppy-ema"
+          ],
+          "note": "Above-ground flowering herb included in traditional preparations."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "EMA and Health Canada scope aerial herb, not root use."
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "EMA assessment focuses on dried aerial herb and does not validate printed infusion preparation."
+        },
+        {
+          "section": "preparations",
+          "item": "Tincture",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "EMA assessment describes experimental alcoholic extracts, not established clinical tincture preparation."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Californidine",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-poppy-assess"
+          ],
+          "note": "Reported as an aerial-herb alkaloid."
+        },
+        {
+          "printed": "Protopine",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-poppy-assess"
+          ],
+          "note": "Reported in whole plant, leaves and stem."
+        },
+        {
+          "printed": "Eschscholzine",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-poppy-assess"
+          ],
+          "note": "Reported aerial-herb alkaloid."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Foliage",
+            "detail": "Finely divided blue-green leaves in low mound."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Cup-shaped orange to yellow flowers with four silky petals."
+          },
+          {
+            "trait": "Stems",
+            "detail": "Flowers borne on stems above foliage."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Capsules split to release numerous small black seeds."
+          }
+        ],
+        "habitat": "Open dry washes, slopes, grasslands and sagebrush communities.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "lane-c-eschscholzia-californica"
+        ],
+        "habitatSourceIds": [
+          "lane-c-eschscholzia-californica"
+        ],
+        "lookalikes": [],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: California poppy herb products can cause drowsiness. Health Canada contraindicates use during pregnancy and warns about alcohol, sedating and analgesic products; breastfeeding requires clinical advice. These monographs do not establish root-use safety.",
+        "kinds": [
+          "pregnancy",
+          "interaction",
+          "preparation",
+          "other"
+        ],
+        "rationale": "Health Canada monograph specific warnings; no clearance for wild preparations.",
+        "sourceIds": [
+          "lane-c-poppy-hc",
+          "lane-c-poppy-ema"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Assess look-alike risks; review root and raw preparation safety separately from regulated products.",
+        "Species-specific look-alike comparison remains unresolved after botanical and safety research; expert review needed."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "back.usableParts",
+          "printed": "Root",
+          "issue": "REVIEW BLOCKER: regulator traditional monograph concerns aerial parts, not root.",
+          "sourceIds": [
+            "lane-c-poppy-ema"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 103,
+      "id": "eriodictyon-californicum",
+      "scientificName": "Eriodictyon californicum",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Eriodictyon californicum (Hook. & Arn.) Torr.",
+        "sourceIds": [
+          "lane-c-yerbasanta-usda"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Salivary aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Ethnobotanical records of chewing do not demonstrate increased salivation; targeted search insufficient."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Expectorant",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-yerbasanta-usda"
+          ],
+          "note": "Historical coughing and respiratory use, not established mucus clearance efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Skin soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-yerbasanta-usda"
+          ],
+          "note": "Historical topical application to sores and wounds."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-yerbasanta-usda"
+          ],
+          "note": "Historical cough, cold and asthma uses, not treatment efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-yerbasanta-usda"
+          ],
+          "note": "Historical medicinal plant part."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-yerbasanta-usda"
+          ],
+          "note": "Historical leaf tea documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Chewed Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-yerbasanta-usda"
+          ],
+          "note": "Historical leaf chewing recorded, not recommendation."
+        },
+        {
+          "section": "preparations",
+          "item": "Smoking Blend",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-yerbasanta-usda"
+          ],
+          "note": "Historical leaf smoke use recorded; modern blend safety and efficacy not established."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Sterubin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-yerbasanta-chem"
+          ],
+          "note": "Identified in cultivated foliage by chromatographic chemical analysis, not clinical efficacy evidence."
+        },
+        {
+          "printed": "Eriodictyol",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-yerbasanta-chem"
+          ],
+          "note": "Identified in cultivated foliage by chromatographic chemical analysis, not clinical efficacy evidence."
+        },
+        {
+          "printed": "Homoeriodictyol",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-yerbasanta-chem"
+          ],
+          "note": "Identified in cultivated foliage by chromatographic chemical analysis, not clinical efficacy evidence."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Erect evergreen shrub with shedding bark and sticky twigs."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Alternate, leathery, sticky lance-shaped to oblong blades."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "White to purple funnel or bell-shaped flowers clustered at stem tips."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Four-valved capsule."
+          }
+        ],
+        "habitat": "Dry foothill slopes, roadsides, chaparral, oak woodland and grassland.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "lane-c-yerbasanta-fs"
+        ],
+        "habitatSourceIds": [
+          "lane-c-yerbasanta-fs"
+        ],
+        "lookalikes": [],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "kinds": [
+          "pregnancy",
+          "preparation"
+        ],
+        "siteCaution": "Beware: Pregnancy and breastfeeding safety have not been established, and historical smoking use does not establish inhalation safety or respiratory benefit.",
+        "rationale": "Botanical Safety Handbook finds no pregnancy/lactation evidence; smoking only historical in USDA guide.",
+        "sourceIds": [
+          "lane-c-yerbasanta-safety",
+          "lane-c-yerbasanta-usda"
+        ]
+      },
+      "openQuestions": [
+        "Human interaction data and pregnancy/lactation safety limited; investigate respiratory risks of smoke and review exact blend claim.",
+        "Species-specific look-alike comparison remains unresolved after botanical and safety research; expert review needed."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "back.preparations",
+          "printed": "Smoking Blend",
+          "issue": "REVIEW BLOCKER: historical smoking reported but no safety or efficacy evidence for blend; avoid implied respiratory treatment.",
+          "sourceIds": [
+            "lane-c-yerbasanta-usda"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 104,
+      "id": "aralia-californica",
+      "scientificName": "Aralia californica",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Aralia californica S. Watson",
+        "sourceIds": [
+          "lane-c-aralia-calflora"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Skin soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-aralia-pomo"
+          ],
+          "note": "Historical external root decoction for sores and itching; not clinical evidence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Exact-species search found related Aralia racemosa uses but not California spikenard evidence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Breath freshening",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No direct evidence located in exact-species ethnobotanical search."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Metabolic",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific metabolic study not found; related Aralia evidence not transferable."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Brain health",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No species-specific clinical evidence located."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Calming",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No species-specific clinical evidence located."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-aralia-pomo"
+          ],
+          "note": "Historical external root use, no internal use in account."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Shoot",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No species-specific edible or medicinal shoot evidence confirmed."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No direct medicinal or preparation stem evidence found."
+        },
+        {
+          "section": "preparations",
+          "item": "Decoction",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-aralia-pomo"
+          ],
+          "note": "Traditional external root decoction explicitly not taken internally in this account."
+        },
+        {
+          "section": "preparations",
+          "item": "Poultice",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Found historical root wash, not a poultice in sources opened."
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Shoot",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific historical use and safety of cooked shoots not established."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Saponins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Exact-species chemical searches located congeneric studies but not accessible direct confirmation of this compound."
+        },
+        {
+          "printed": "Terpenoids",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Exact-species chemical searches located congeneric studies but not accessible direct confirmation of this compound."
+        },
+        {
+          "printed": "Phenolics",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Exact-species chemical searches located congeneric studies but not accessible direct confirmation of this compound."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Large erect deciduous perennial."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Large compound blades with pointed, finely toothed ovate leaflets."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Long branched stalks with rounded white flower clusters."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Small round black fruits."
+          }
+        ],
+        "habitat": "Moist shady canyons, stream margins and riparian woodland.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "lane-c-aralia-ca",
+          "lane-c-aralia-calflora"
+        ],
+        "habitatSourceIds": [
+          "lane-c-aralia-ca",
+          "lane-c-aralia-calflora"
+        ],
+        "lookalikes": [],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Historical Pomo account restricts root decoction to external use; no species-specific ingestion safety established.",
+        "kinds": [
+          "preparation"
+        ],
+        "sourceIds": [
+          "lane-c-aralia-pomo"
+        ],
+        "siteCaution": "Beware: A historical ethnobotanical record describes root decoction as external only. Safety of internal use and cooked shoots has not been established."
+      },
+      "openQuestions": [
+        "High priority species-specific toxicity, chemistry and shoot safety remain unresolved. Do not extrapolate cyanogenesis from Aralia spinosa without species evidence.",
+        "Species-specific look-alike comparison remains unresolved after botanical and safety research; expert review needed."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "back.preparations",
+          "printed": "Cooked Shoot",
+          "issue": "REVIEW BLOCKER: no adequate exact-species safety evidence for ingestion.",
+          "sourceIds": [
+            "lane-c-aralia-pomo"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 105,
+      "id": "artemisia-douglasiana",
+      "scientificName": "Artemisia douglasiana",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Artemisia douglasiana Bess.",
+        "sourceIds": [
+          "lane-c-mugwort-usda"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Itch relief",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-mugwort-usda"
+          ],
+          "note": "Traditional poison oak rash use recorded, not clinical relief evidence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Skin soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-mugwort-usda"
+          ],
+          "note": "Historical external wound and sore use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Joint health",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "USDA describes swelling-related traditional uses but no joint-specific clinical support."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anticancer",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "lane-c-mugwort-usda"
+          ],
+          "note": "USDA reports cytotoxicity to human cells in experimental research; not a selective cancer treatment."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Menstrual support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-mugwort-usda"
+          ],
+          "note": "Historical use for menstrual symptoms; pregnancy risk explicitly documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-mugwort-usda"
+          ],
+          "note": "Historical leaf use, with toxic constituent concerns."
+        },
+        {
+          "section": "preparations",
+          "item": "Skin Wash",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-mugwort-usda"
+          ],
+          "note": "Historical bathing and topical use documented, not demonstrated safe treatment."
+        },
+        {
+          "section": "preparations",
+          "item": "Poultice",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-mugwort-usda"
+          ],
+          "note": "Historical compress for wounds documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Incense",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Specific incense preparation not established in USDA guide or targeted search."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Thujone",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-mugwort-oil"
+          ],
+          "note": "Reported in GC-MS chemical analysis of leaf essential oil."
+        },
+        {
+          "printed": "Cineole",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-mugwort-oil"
+          ],
+          "note": "Reported in GC-MS chemical analysis of leaf essential oil."
+        },
+        {
+          "printed": "Camphor",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-mugwort-oil"
+          ],
+          "note": "Reported in GC-MS chemical analysis of leaf essential oil."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Rhizomatous perennial with numerous slender upright stems."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Narrow elliptical to wider oblanceolate blades with lateral lobes."
+          },
+          {
+            "trait": "Upper leaf",
+            "detail": "Green to gray-green and sparsely hairy."
+          },
+          {
+            "trait": "Underside",
+            "detail": "Dense silvery-white hairs."
+          }
+        ],
+        "habitat": "Riparian corridors, drainages, shaded dry or moist sites and higher meadows.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "lane-c-mugwort-usda"
+        ],
+        "habitatSourceIds": [
+          "lane-c-mugwort-usda"
+        ],
+        "lookalikes": [],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Contains the neurotoxin thujone; serious exposures can cause seizures. USDA warns that ingestion during pregnancy can cause abortion and flags alcohol extracts. Printed anticancer and menstrual uses are not safety or treatment guidance.",
+        "kinds": [
+          "toxicity",
+          "pregnancy",
+          "preparation"
+        ],
+        "rationale": "Species-specific USDA warning and essential-oil analysis; no efficacy inference.",
+        "sourceIds": [
+          "lane-c-mugwort-usda",
+          "lane-c-mugwort-oil"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Confirm toxicology and clinical relevance for topical and smoke exposures; direct cytotoxicity paper PMC3780460 open blocked by captcha.",
+        "Species-specific look-alike comparison remains unresolved after botanical and safety research; expert review needed."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "back.healingTraits",
+          "printed": "Anticancer",
+          "issue": "REVIEW BLOCKER: cellular cytotoxicity is not clinical cancer efficacy; may injure healthy cells.",
+          "sourceIds": [
+            "lane-c-mugwort-usda"
+          ]
+        },
+        {
+          "field": "back.healingTraits",
+          "printed": "Menstrual support",
+          "issue": "REVIEW BLOCKER: historical use cannot be generalized to pregnancy; USDA warns of abortifacient and neurotoxic risk.",
+          "sourceIds": [
+            "lane-c-mugwort-usda"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 106,
+      "id": "umbellularia-californica",
+      "scientificName": "Umbellularia californica",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Umbellularia californica (Hook. & Arn.) Nutt.",
+        "sourceIds": [
+          "lane-c-bay-usda"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Headache aid",
+          "status": "CONFLICTING",
+          "sourceIds": [
+            "lane-c-bay-usda",
+            "lane-c-umbellularia-californica"
+          ],
+          "note": "Historical headache use recorded; extension warns that aroma can itself trigger headaches and sneezing."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Joint poultice",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-bay-usda"
+          ],
+          "note": "Historical Pomo rheumatism poultice, not clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Pest repellent",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-bay-usda"
+          ],
+          "note": "Historical leaves and branches used to discourage fleas."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-bay-usda"
+          ],
+          "note": "Historical medicinal plant part; irritant oil."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-bay-usda"
+          ],
+          "note": "Traditional food use recorded; no safety clearance."
+        },
+        {
+          "section": "preparations",
+          "item": "Seasoning",
+          "status": "CONFLICTING",
+          "sourceIds": [
+            "lane-c-umbellularia-californica",
+            "lane-c-bay-usda"
+          ],
+          "note": "Historical uses coexist with extension caution against culinary bay substitution; no preparation safety established."
+        },
+        {
+          "section": "preparations",
+          "item": "Roasted Nut",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-bay-usda"
+          ],
+          "note": "Traditional roasted seed use recorded; no preparation safety endorsement."
+        },
+        {
+          "section": "preparations",
+          "item": "Ground Nut",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-bay-usda"
+          ],
+          "note": "Traditional seed meal recorded; no preparation safety endorsement."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Umbellulone",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-bay-oil"
+          ],
+          "note": "Measured in leaf and bark oils."
+        },
+        {
+          "printed": "Cineole",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-bay-oil"
+          ],
+          "note": "1,8-cineole measured in leaf and bark oils."
+        },
+        {
+          "printed": "Sabinene",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-bay-oil"
+          ],
+          "note": "Measured in leaf oil."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Broadleaf evergreen tree or shrub."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Dark glossy lance-shaped leaves, lighter beneath."
+          },
+          {
+            "trait": "Bark",
+            "detail": "Mature reddish-brown scaly bark."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Small pale flowers arranged in short-stalked umbels."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Round to elliptical drupes, green to purple."
+          }
+        ],
+        "habitat": "Moist canyons, oak and evergreen woodland and stream margins.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "lane-c-umbellularia-californica",
+          "lane-c-bay-usda"
+        ],
+        "habitatSourceIds": [
+          "lane-c-umbellularia-californica",
+          "lane-c-bay-usda"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Cherry laurel (English laurel)",
+            "scientificName": "Prunus laurocerasus",
+            "dangerous": "yes",
+            "distinguishBy": "California laurel has small pale flowers in umbels; cherry laurel has erect elongated white flower clusters and glossy leaves with fine teeth. Do not rely on leaf shape or a shared common name.",
+            "risk": "Cherry laurel contains cyanogenic compounds and is poisonous.",
+            "sourceIds": [
+              "lane-c-bay-usda",
+              "lane-c-cherry-laurel-stanford"
+            ]
+          }
+        ],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Pungent leaf oils may cause skin irritation, sneezing and headache. This is not culinary bay leaf; historical seed and medicinal uses are not evidence of safe preparation.",
+        "kinds": [
+          "contact",
+          "toxicity",
+          "preparation"
+        ],
+        "rationale": "NC Extension and USDA warn of strong irritant oils and culinary substitution.",
+        "sourceIds": [
+          "lane-c-umbellularia-californica",
+          "lane-c-bay-usda",
+          "lane-c-bay-oil"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Verify direct clinical headache-trigger literature; evaluate differences from culinary bay and confirm seed preparation hazards."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "back.healingTraits",
+          "printed": "Headache aid",
+          "issue": "REVIEW BLOCKER: aroma can trigger headaches; conflicting historical use.",
+          "sourceIds": [
+            "lane-c-umbellularia-californica"
+          ]
+        },
+        {
+          "field": "back.preparations",
+          "printed": "Seasoning",
+          "issue": "REVIEW BLOCKER: extension cautions not to use as culinary bay.",
+          "sourceIds": [
+            "lane-c-umbellularia-californica"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "lane-c-eschscholzia-californica",
+      "kind": "university",
+      "title": "Eschscholzia Californica",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/eschscholzia-californica/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-poppy-ema",
+      "kind": "government",
+      "title": "Eschscholziae herba public summary",
+      "organization": "European Medicines Agency",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/eschscholziae-herba",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-poppy-assess",
+      "kind": "government",
+      "title": "Assessment report on Eschscholzia californica Cham., herba",
+      "organization": "European Medicines Agency",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-eschscholzia-californica-cham-herba_en.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-poppy-hc",
+      "kind": "government",
+      "title": "California poppy natural health product monograph",
+      "organization": "Health Canada",
+      "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_california-poppy_english.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-yerbasanta-usda",
+      "kind": "government",
+      "title": "California Yerba Santa Plant Guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/cs_erca6.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-yerbasanta-fs",
+      "kind": "government",
+      "title": "Eriodictyon californicum: ecology and botany",
+      "organization": "USDA Forest Service",
+      "url": "https://www.fs.usda.gov/pnw/pubs/pnw_gtr513.pdf#page=71",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-yerbasanta-chem",
+      "kind": "journal",
+      "title": "Chemical Composition of Eriodictyon californicum (California Yerba Santa) Cultivated in Ontario, Oregon, USA",
+      "organization": "Molecules",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13118867/pdf/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-yerbasanta-safety",
+      "kind": "book",
+      "title": "Botanical Safety Handbook, 2nd ed., Eriodictyon spp.",
+      "organization": "American Herbal Products Association",
+      "url": "https://s3.amazonaws.com/thinkific-import/5076/AmericanHerbalProductsAssociationsBotanicalSafetyHandbook2ndEd11529438093468-1559675898898.pdf#page=373",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-aralia-calflora",
+      "kind": "database",
+      "title": "Aralia californica",
+      "organization": "Calflora",
+      "url": "https://www.calflora.org/app/taxon?crn=504",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-aralia-ca",
+      "kind": "government",
+      "title": "California Salmonid Stream Habitat Restoration Manual: Elk Clover",
+      "organization": "California Department of Fish and Game",
+      "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=3594#page=71",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-aralia-pomo",
+      "kind": "book",
+      "title": "Ethnographic Notes on the Southwestern Pomo",
+      "organization": "University of California Berkeley Anthropological Records",
+      "url": "https://digicoll.lib.berkeley.edu/nanna/record/84242/files/ucar025-001.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=19",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-mugwort-usda",
+      "kind": "government",
+      "title": "Douglas Sagewort Plant Guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/cs_ardo3.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-mugwort-oil",
+      "kind": "journal",
+      "title": "Antimicrobial activity of Artemisia douglasiana leaf essential oil",
+      "organization": "Fitoterapia",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15030924/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-umbellularia-californica",
+      "kind": "university",
+      "title": "Umbellularia Californica",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/umbellularia-californica/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-bay-usda",
+      "kind": "government",
+      "title": "California Laurel Plant Guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_umca.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-bay-oil",
+      "kind": "journal",
+      "title": "Bark and Leaf Essential Oil of Umbellularia californica, California Bay Laurel, from Oregon",
+      "organization": "Natural Product Communications",
+      "url": "https://journals.sagepub.com/doi/pdf/10.1177/1934578X0700200715",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-cherry-laurel-stanford",
+      "kind": "university",
+      "title": "Trees of Stanford: English Laurel",
+      "organization": "Stanford University (campus tree guide)",
+      "url": "https://web.stanford.edu/~stimby/TOS/PDF/tree%20book%20production%20v31.pdf#page=227",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

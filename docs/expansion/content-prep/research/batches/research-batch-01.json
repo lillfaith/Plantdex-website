@@ -1,0 +1,1284 @@
+{
+  "schemaVersion": 1,
+  "batch": 1,
+  "preparedBy": "ChatGPT — first-pass research; human review required",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 57,
+      "id": "eupatorium-perfoliatum",
+      "scientificName": "Eupatorium perfoliatum",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Eupatorium perfoliatum",
+        "sourceIds": [
+          "exp-boneset-powo"
+        ],
+        "note": "Kew POWO accepts Eupatorium perfoliatum L., consistent with supplied GBIF. Eutrochium name dispute should not override this; keep printed name.",
+        "authority": "L.",
+        "gbifId": 5402874,
+        "powoId": "277036-2"
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Fever aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-eupatorium-perfoliatum-ncsu"
+          ],
+          "note": "Historical fever use; not a demonstrated therapeutic outcome."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Sweat-inducing",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cold support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-eupatorium-perfoliatum-ncsu",
+            "exp-boneset-stockley"
+          ],
+          "note": "Historical cold and respiratory use; no inference of clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "preparations",
+          "item": "Dried Herb",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "exp-boneset-pa-2018"
+          ],
+          "note": "Preparation documented analytically; PA exposure is a concern, not use guidance."
+        },
+        {
+          "section": "preparations",
+          "item": "Tincture",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "exp-boneset-pa-2018"
+          ],
+          "note": "Alcoholic preparation analyzed for PA content; no safety endorsement."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Sesquiterpenes",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "exp-boneset-stockley"
+          ],
+          "note": "Sesquiterpene lactones documented."
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "exp-boneset-stockley"
+          ],
+          "note": "Multiple flavonoids specifically described."
+        },
+        {
+          "printed": "Tannins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate species-level documentation located in first-pass sources. Further targeted search required."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Opposite pairs fused at the base around the stem."
+          },
+          {
+            "trait": "Leaf surface",
+            "detail": "Rough, toothed, elongated blades with conspicuous veins."
+          },
+          {
+            "trait": "Stem",
+            "detail": "Upright with prominent spreading hairs."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Small white flower heads gathered into broad clusters in late summer."
+          }
+        ],
+        "habitat": "Wet ground including marshes, seeps, stream margins and ditches.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "exp-eupatorium-perfoliatum-ncsu",
+          "exp-ageratina-altissima-ncsu"
+        ],
+        "habitatSourceIds": [
+          "exp-eupatorium-perfoliatum-ncsu",
+          "exp-ageratina-altissima-ncsu"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "White snakeroot",
+            "scientificName": "Ageratina altissima",
+            "distinguishBy": "White snakeroot has separate, stalked leaves rather than leaf bases joined around the stem. Both may have small white flower clusters.",
+            "dangerous": "yes",
+            "sourceIds": [
+              "exp-eupatorium-perfoliatum-ncsu",
+              "exp-ageratina-altissima-ncsu"
+            ],
+            "risk": "Poisonous; ingestion can lead to serious poisoning."
+          }
+        ],
+        "lookalikeNote": "These are comparison characters, not a stand-alone identification key. Do not taste to identify plants."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Boneset contains pyrrolizidine alkaloids associated with liver injury. Infusions and tinctures may contain these compounds; do not ingest on the basis of this card. Contact sensitivity is also possible.",
+        "kinds": [
+          "toxicity",
+          "preparation",
+          "contact",
+          "lookalike"
+        ],
+        "rationale": "Species-specific analytical study plus extension poison entry; not limited to chronic use.",
+        "sourceIds": [
+          "exp-boneset-pa-2018",
+          "exp-eupatorium-perfoliatum-ncsu",
+          "exp-ageratina-altissima-ncsu"
+        ]
+      },
+      "openQuestions": [
+        "Confirm tannins in a readable full abstract or text; candidate PMID 22004891 returned no readable abstract on direct open.",
+        "Confirm historical sweat-inducing and digestive uses and precisely which parts were used.",
+        "Kew accepts Eupatorium perfoliatum; do not automatically add Eutrochium perfoliatum as an accepted synonym.",
+        "All medicinal, part, preparation and safety statements require qualified human review; no release authorization."
+      ],
+      "confidence": "medium",
+      "printedCardIssues": [
+        {
+          "field": "back.preparations",
+          "printed": "Infusion; Tincture",
+          "issue": "Both listed preparations have been shown to contain PAs. Historical listing is not an endorsement.",
+          "sourceIds": [
+            "exp-boneset-pa-2018"
+          ]
+        },
+        {
+          "field": "back.usableParts",
+          "printed": "Leaf; Flower; Stem",
+          "issue": "Extension poison entry includes all these plant parts; label must not imply safe use.",
+          "sourceIds": [
+            "exp-eupatorium-perfoliatum-ncsu"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 58,
+      "id": "eutrochium-fistulosum",
+      "scientificName": "Eutrochium fistulosum",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Eutrochium fistulosum",
+        "sourceIds": [
+          "exp-eutrochium-fistulosum-ncsu"
+        ],
+        "note": "Matches supplied GBIF exact species gate and cited botanical source. Except #57, POWO independently not checked in this batch.",
+        "authority": "(Barratt) E.E. Lamont",
+        "gbifId": 3138201
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Urinary support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-hollow-joe-pye-usda"
+          ],
+          "note": "Historical diuretic use only; not evidence for urinary disorders."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Kidney aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Liver aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Diuretic",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-hollow-joe-pye-usda"
+          ],
+          "note": "NRCS records Indigenous use of a tea as a diuretic. No clinical efficacy established."
+        },
+        {
+          "section": "preparations",
+          "item": "Decoction",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "preparations",
+          "item": "Poultice",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "preparations",
+          "item": "Dye",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Rhizome",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate species-level documentation located in first-pass sources. Further targeted search required."
+        },
+        {
+          "printed": "Tannins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate species-level documentation located in first-pass sources. Further targeted search required."
+        },
+        {
+          "printed": "Terpenoids",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate species-level documentation located in first-pass sources. Further targeted search required."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Stem",
+            "detail": "Tall, often purple, conspicuously waxy and broadly hollow between nodes."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Several toothed leaves in each whorl."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Pinkish-purple heads in convex clusters."
+          },
+          {
+            "trait": "Habit",
+            "detail": "Tall upright perennial."
+          }
+        ],
+        "habitat": "Wet meadows, low woods, riparian areas and other moist ground.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "exp-eutrochium-fistulosum-ncsu",
+          "exp-eutrochium-key-gobotany"
+        ],
+        "habitatSourceIds": [
+          "exp-eutrochium-fistulosum-ncsu",
+          "exp-eutrochium-key-gobotany"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Spotted Joe-Pye weed",
+            "scientificName": "Eutrochium maculatum",
+            "distinguishBy": "Often has flatter flowering clusters and more florets per head; hollow stems alone do not separate the two.",
+            "dangerous": "yes",
+            "sourceIds": [
+              "exp-eutrochium-key-gobotany",
+              "exp-joe-pye-ahpa"
+            ],
+            "risk": "Also listed as containing unsaturated PAs."
+          },
+          {
+            "commonName": "Sweet Joe-Pye weed",
+            "scientificName": "Eutrochium purpureum",
+            "distinguishBy": "Typically has pigment around nodes and relatively solid, less waxy stems, rather than a broad cavity and prominent waxy bloom.",
+            "dangerous": "yes",
+            "sourceIds": [
+              "exp-eutrochium-key-gobotany",
+              "exp-joe-pye-ahpa"
+            ],
+            "risk": "Also listed as containing unsaturated PAs."
+          }
+        ],
+        "lookalikeNote": "These are comparison characters, not a stand-alone identification key. Do not taste to identify plants."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Hollow Joe-Pye weed is listed among plants containing unsaturated pyrrolizidine alkaloids, which are associated with liver toxicity. Do not interpret the card as approval for internal use.",
+        "kinds": [
+          "toxicity",
+          "preparation"
+        ],
+        "rationale": "AHPA explicitly lists herb, root and rhizome; species-specific quantitative toxicology remains unverified.",
+        "sourceIds": [
+          "exp-joe-pye-ahpa"
+        ]
+      },
+      "openQuestions": [
+        "Historical kidney and liver claims, individual parts, and decoction/poultice/dye not confirmed by sources read.",
+        "Locate primary species-specific phytochemistry for the three compounds; do not substitute E. purpureum.",
+        "All medicinal, part, preparation and safety statements require qualified human review; no release authorization."
+      ],
+      "confidence": "medium",
+      "printedCardIssues": [
+        {
+          "field": "back.healingTraits",
+          "printed": "Liver aid",
+          "issue": "Potentially misleading given PA risk; requires clinical and safety review before player-facing display.",
+          "sourceIds": [
+            "exp-joe-pye-ahpa"
+          ]
+        },
+        {
+          "field": "back.usableParts",
+          "printed": "Root; Rhizome",
+          "issue": "Listed by AHPA as PA-containing parts.",
+          "sourceIds": [
+            "exp-joe-pye-ahpa"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 59,
+      "id": "ceanothus-americanus",
+      "scientificName": "Ceanothus americanus",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Ceanothus americanus",
+        "sourceIds": [
+          "exp-ceanothus-americanus-ncsu"
+        ],
+        "note": "Matches supplied GBIF exact species gate and cited botanical source. Except #57, POWO independently not checked in this batch.",
+        "authority": "L.",
+        "gbifId": 3039318
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Astringent",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fever aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-culturally-significant-plants"
+          ],
+          "note": "Historical fever-related use; no proof of efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Gum soothing",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Expectorant",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Sore throat aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-new-jersey-tea-usda",
+            "exp-culturally-significant-plants"
+          ],
+          "note": "Historical tea use of leaves and root is documented; not use advice."
+        },
+        {
+          "section": "preparations",
+          "item": "Gargle",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "preparations",
+          "item": "Wash",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-culturally-significant-plants"
+          ],
+          "note": "Historical external wash documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Dye",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-culturally-significant-plants"
+          ],
+          "note": "Historical dye from root nodules; non-medicinal."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-new-jersey-tea-usda"
+          ],
+          "note": "Historical use as tea documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root Bark",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Ceanothine",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "exp-ceanothus-alkaloids-1969"
+          ],
+          "note": "Paper describes ceanothine-B and isolation of related ceanothines D and E in root bark."
+        },
+        {
+          "printed": "Ceanothic acid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate species-level documentation located in first-pass sources. Further targeted search required."
+        },
+        {
+          "printed": "Catechins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate species-level documentation located in first-pass sources. Further targeted search required."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Low rounded deciduous shrub."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Broadly egg-shaped and prominently veined."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Small creamy white flowers grouped in clusters."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Small dry fruits; Go Botany gives about 5–6 mm length."
+          }
+        ],
+        "habitat": "Open deciduous woods, edges, savannas and dry meadows.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "exp-ceanothus-americanus-ncsu",
+          "exp-ceanothus-americanus-gobotany"
+        ],
+        "habitatSourceIds": [
+          "exp-ceanothus-americanus-ncsu",
+          "exp-ceanothus-americanus-gobotany"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Inland New Jersey tea",
+            "scientificName": "Ceanothus herbaceus",
+            "distinguishBy": "Usually narrower elliptic leaves (10–25 mm versus mostly 20–60 mm wide) and slightly smaller fruits.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "exp-ceanothus-americanus-gobotany"
+            ]
+          }
+        ],
+        "lookalikeNote": "These are comparison characters, not a stand-alone identification key. Do not taste to identify plants.",
+        "habitatSecondary": "meadow"
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "rationale": "Root-bark peptide alkaloids are documented, but their presence by itself does not establish a species-specific human hazard. Safety in pregnancy, interactions and toxicity not resolved; no generic safety clearance.",
+        "sourceIds": [
+          "exp-ceanothus-alkaloids-1969"
+        ]
+      },
+      "openQuestions": [
+        "Confirm root bark rather than root as specifically documented traditional part; alkaloid isolation is not usable-part evidence.",
+        "Directly retrieve PMID 9276981: indexed abstract reports ceanothic acid and oral-pathogen laboratory work, but direct open failed. Verify catechins separately.",
+        "Do not translate historical pulmonary or toothache use into expectorant or gum efficacy. Complete targeted safety and look-alike search.",
+        "All medicinal, part, preparation and safety statements require qualified human review; no release authorization."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 60,
+      "id": "rudbeckia-hirta",
+      "scientificName": "Rudbeckia hirta",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Rudbeckia hirta",
+        "sourceIds": [
+          "exp-rudbeckia-hirta-ncsu"
+        ],
+        "note": "Matches supplied GBIF exact species gate and cited botanical source. Except #57, POWO independently not checked in this batch.",
+        "authority": "L.",
+        "gbifId": 3114225
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Wound support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-black-eyed-susan-usda"
+          ],
+          "note": "Records historical bathing of sores with root preparations; no wound-healing efficacy established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Skin soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-black-eyed-susan-usda"
+          ],
+          "note": "Historical external washing for swelling; narrower than general skin-soothing efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cold support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-black-eyed-susan-usda"
+          ],
+          "note": "Potawatomi historical use of root infusions for colds."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fever aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Immune aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Snakebite aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-rudbeckia-ethnobotany-md",
+            "exp-cdc-venomous-bite"
+          ],
+          "note": "Historical use reported only. No evidence it treats envenomation; emergency care must not be delayed."
+        },
+        {
+          "section": "preparations",
+          "item": "Wash",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-black-eyed-susan-usda"
+          ],
+          "note": "Historical leaf wash and bathing of sores documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Poultice",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "preparations",
+          "item": "Dye",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-black-eyed-susan-usda"
+          ],
+          "note": "Historical yellow and green pigments from flowers."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-black-eyed-susan-usda"
+          ],
+          "note": "Historical medicinal use of root documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-black-eyed-susan-usda"
+          ],
+          "note": "Historical dye from flowers; guide also notes uses of florets."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-black-eyed-susan-usda"
+          ],
+          "note": "Historical leaf wash documented."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate species-level documentation located in first-pass sources. Further targeted search required."
+        },
+        {
+          "printed": "Tannins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate species-level documentation located in first-pass sources. Further targeted search required."
+        },
+        {
+          "printed": "Phenolic acid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate species-level documentation located in first-pass sources. Further targeted search required."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Stem",
+            "detail": "Upright branching stem with stiff hairs."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Rough hairy leaves with broader basal leaves."
+          },
+          {
+            "trait": "Flower heads",
+            "detail": "Yellow or orange ray florets around a dark raised central disk."
+          },
+          {
+            "trait": "Habit",
+            "detail": "Typically biennial or short-lived perennial."
+          }
+        ],
+        "habitat": "Open sunny ground, meadows, disturbed areas and plantings.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "exp-rudbeckia-hirta-ncsu",
+          "exp-rudbeckia-hirta-gobotany",
+          "exp-black-eyed-susan-usda"
+        ],
+        "habitatSourceIds": [
+          "exp-rudbeckia-hirta-ncsu",
+          "exp-rudbeckia-hirta-gobotany",
+          "exp-black-eyed-susan-usda"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Showy coneflower",
+            "scientificName": "Rudbeckia fulgida",
+            "distinguishBy": "Has stolons and tiny crown-like pappus; R. hirta lacks both. A close key may be necessary.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "exp-rudbeckia-hirta-gobotany"
+            ]
+          },
+          {
+            "commonName": "Two-colored coneflower",
+            "scientificName": "Rudbeckia bicolor",
+            "distinguishBy": "Annual lacking basal leaf tufts, with more uniform stem leaves; R. hirta usually has basal leaf tufts and smaller leaves upward.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "exp-rudbeckia-hirta-gobotany"
+            ]
+          }
+        ],
+        "lookalikeNote": "These are comparison characters, not a stand-alone identification key. Do not taste to identify plants.",
+        "habitatSecondary": "wayside"
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Black-eyed Susan can cause contact sensitivity. Never use this plant for a snakebite; seek emergency medical care.",
+        "kinds": [
+          "contact",
+          "allergy",
+          "other"
+        ],
+        "rationale": "FDACS lists contact sensitivity; snakebite is historical only. Draft claim that seeds are toxic was not substantiated in the reviewed sources.",
+        "sourceIds": [
+          "exp-rudbeckia-contact-fdacs",
+          "exp-rudbeckia-ethnobotany-md",
+          "exp-cdc-venomous-bite"
+        ]
+      },
+      "openQuestions": [
+        "Verify compounds from full readable source; candidate PMID 24678714 public index mentions phenolic acids and flavonol glycosides, but direct open was unreadable.",
+        "Seed toxicity not established from opened sources; do not state as fact.",
+        "Confirm or remove unsubstantiated fever, immune and poultice statements after review.",
+        "All medicinal, part, preparation and safety statements require qualified human review; no release authorization."
+      ],
+      "confidence": "medium",
+      "printedCardIssues": [
+        {
+          "field": "back.healingTraits",
+          "printed": "Snakebite aid",
+          "issue": "Historical report only; dangerous if perceived as a treatment for envenomation. Must not be presented as advice.",
+          "sourceIds": [
+            "exp-rudbeckia-ethnobotany-md",
+            "exp-cdc-venomous-bite"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 61,
+      "id": "pycnanthemum-tenuifolium",
+      "scientificName": "Pycnanthemum tenuifolium",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Pycnanthemum tenuifolium",
+        "sourceIds": [
+          "exp-pycnanthemum-tenuifolium-ncsu"
+        ],
+        "note": "Matches supplied GBIF exact species gate and cited botanical source. Except #57, POWO independently not checked in this batch.",
+        "authority": "Schrad.",
+        "gbifId": 2927347
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-pycnanthemum-tenuifolium-gobotany"
+          ],
+          "note": "Historical Cherokee use for upset stomach, not efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Breath freshening",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Decongestant",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Insect repellent",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-narrowleaf-mint-lsu"
+          ],
+          "note": "Extension describes use of leaves against mosquitoes, not controlled efficacy or reliable protection."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-narrowleaf-mint-usda",
+            "exp-narrowleaf-mint-lsu"
+          ],
+          "note": "Historical herbal tea documented. No recommendation for use."
+        },
+        {
+          "section": "preparations",
+          "item": "Seasoning",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-narrowleaf-mint-usda",
+            "exp-narrowleaf-mint-lsu"
+          ],
+          "note": "Historical seasoning use documented; not a safety determination."
+        },
+        {
+          "section": "preparations",
+          "item": "Syrup",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "preparations",
+          "item": "Sachet",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-pycnanthemum-tenuifolium-gobotany",
+            "exp-narrowleaf-mint-lsu"
+          ],
+          "note": "Historical leaf use documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "exp-narrowleaf-mint-lsu"
+          ],
+          "note": "Extension reports historical/current tea or flavoring use of dried flowers."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate explicit support in sources reviewed in this first-pass search; not proof of absence. Further targeted review required."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Pulegone",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "exp-mountainmint-oil-2023"
+          ],
+          "note": "Species-specific oil analysis reports the constituent; concentration varies, and presence does not establish clinical benefit."
+        },
+        {
+          "printed": "Isomenthone",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "exp-mountainmint-oil-2023"
+          ],
+          "note": "Species-specific oil analysis reports the constituent; concentration varies, and presence does not establish clinical benefit."
+        },
+        {
+          "printed": "Cineole",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "exp-mountainmint-oil-2023"
+          ],
+          "note": "Species-specific oil analysis reports the constituent; concentration varies, and presence does not establish clinical benefit."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Very narrow linear blades, mostly 2–4 mm wide."
+          },
+          {
+            "trait": "Stem",
+            "detail": "Typically hairless or only sparsely hairy on angles."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Clusters of small two-lipped whitish to lavender flowers with purple spots."
+          },
+          {
+            "trait": "Habit",
+            "detail": "Clumping upright herbaceous perennial."
+          }
+        ],
+        "habitat": "Dry meadows, fields, upland prairies, thickets, open woods and roadside ground.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "exp-pycnanthemum-tenuifolium-ncsu",
+          "exp-pycnanthemum-tenuifolium-gobotany"
+        ],
+        "habitatSourceIds": [
+          "exp-pycnanthemum-tenuifolium-ncsu",
+          "exp-pycnanthemum-tenuifolium-gobotany"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Virginia mountain mint",
+            "scientificName": "Pycnanthemum virginianum",
+            "distinguishBy": "Typically broader leaves (3–12 mm) and distinctly hairy stem angles; narrowleaf mountain mint has narrow blades and little or no stem hair.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "exp-pycnanthemum-tenuifolium-gobotany"
+            ]
+          }
+        ],
+        "lookalikeNote": "These are comparison characters, not a stand-alone identification key. Do not taste to identify plants.",
+        "habitatSecondary": "wayside"
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Narrowleaf mountain mint essential oil contains pulegone, a constituent associated with toxicity at sufficient exposure. Do not ingest concentrated oils or rely on the card for safe use; pregnancy safety is not established.",
+        "kinds": [
+          "toxicity",
+          "preparation",
+          "pregnancy"
+        ],
+        "rationale": "Species oil analysis paired with EMA constituent review. Pregnancy-specific study for this species not identified; do not imply proven reproductive toxicity.",
+        "sourceIds": [
+          "exp-mountainmint-oil-2023",
+          "exp-pulegone-ema"
+        ]
+      },
+      "openQuestions": [
+        "Breath freshening, decongestant, syrup, sachet and stem use need direct species-specific evidence. Historical cold use is not a decongestant endpoint.",
+        "Check additional chemotypes and pregnancy-specific safety evidence.",
+        "All medicinal, part, preparation and safety statements require qualified human review; no release authorization."
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "sources": [
+    {
+      "id": "exp-eupatorium-perfoliatum-ncsu",
+      "kind": "university",
+      "title": "Eupatorium perfoliatum — Plant Toolbox",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/eupatorium-perfoliatum/common-name/american-boneset/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-ageratina-altissima-ncsu",
+      "kind": "university",
+      "title": "Ageratina altissima — Plant Toolbox",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/ageratina-altissima/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-boneset-pa-2018",
+      "kind": "journal",
+      "title": "Potentially toxic pyrrolizidine alkaloids in Eupatorium perfoliatum and three related species",
+      "organization": "Phytochemical Analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29968391/",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Read public abstract; reports results for 49 samples and extracts."
+    },
+    {
+      "id": "exp-boneset-powo",
+      "kind": "database",
+      "title": "Eupatorium perfoliatum L.",
+      "organization": "Royal Botanic Gardens, Kew",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:277036-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-boneset-stockley",
+      "kind": "monograph",
+      "title": "Stockley’s Herbal Medicines Interactions: Boneset",
+      "organization": "Pharmaceutical Press",
+      "url": "https://www.stonybrookmedicine.edu/sites/default/files/herbal_medicines_interactions-1.pdf#page=89",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Boneset entry, printed p. 80."
+    },
+    {
+      "id": "exp-eutrochium-fistulosum-ncsu",
+      "kind": "university",
+      "title": "Eutrochium fistulosum — Plant Toolbox",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/eutrochium-fistulosum/common-name/joe-pye-weed-2/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-hollow-joe-pye-usda",
+      "kind": "government",
+      "title": "Hollow-stemmed Joe-Pye Weed fact sheet",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_eufi2.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-eutrochium-key-gobotany",
+      "kind": "flora",
+      "title": "Eutrochium key — Go Botany",
+      "organization": "Native Plant Trust",
+      "url": "https://gobotany.nativeplanttrust.org/dkey/eutrochium/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-joe-pye-ahpa",
+      "kind": "monograph",
+      "title": "Botanical Safety Handbook, second edition: front matter, pyrrolizidine alkaloids",
+      "organization": "American Herbal Products Association",
+      "url": "https://bsh.ahpa.org/Mobile/m-frontMatter.aspx",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Explicitly lists E. fistulosum herb, root, rhizome among herbs containing unsaturated PAs; also E. maculatum."
+    },
+    {
+      "id": "exp-ceanothus-americanus-ncsu",
+      "kind": "university",
+      "title": "Ceanothus americanus — Plant Toolbox",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/ceanothus-americanus/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-new-jersey-tea-usda",
+      "kind": "government",
+      "title": "New Jersey Tea plant guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_ceam.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-culturally-significant-plants",
+      "kind": "government",
+      "title": "Culturally Significant Plants: New Jersey Tea",
+      "organization": "USDA NRCS",
+      "url": "https://efotg.sc.egov.usda.gov/references/Public/RI/Culturally_Significant_Plants.pdf#page=11",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-ceanothus-americanus-gobotany",
+      "kind": "flora",
+      "title": "Ceanothus americanus — Go Botany",
+      "organization": "Native Plant Trust",
+      "url": "https://gobotany.nativeplanttrust.org/species/ceanothus/americanus/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-ceanothus-alkaloids-1969",
+      "kind": "journal",
+      "title": "Peptide Alkaloids from Ceanothus americanus L. (Rhamnaceae)",
+      "organization": "Journal of the American Chemical Society",
+      "url": "https://file1.lookchem.com/doi/2022/2/2/fb0f2533-2d6e-49ed-9e22-acf825e62f46.pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Readable copy of original paper; root-bark peptide alkaloids."
+    },
+    {
+      "id": "exp-rudbeckia-hirta-ncsu",
+      "kind": "university",
+      "title": "Rudbeckia hirta — Plant Toolbox",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-black-eyed-susan-usda",
+      "kind": "government",
+      "title": "Black-eyed Susan (Rudbeckia hirta) plant guide",
+      "organization": "USDA NRCS",
+      "url": "https://www.nrcs.usda.gov/plantmaterials/etpmcpg13467.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-rudbeckia-hirta-gobotany",
+      "kind": "flora",
+      "title": "Rudbeckia hirta — Go Botany",
+      "organization": "Native Plant Trust",
+      "url": "https://gobotany.nativeplanttrust.org/species/rudbeckia/hirta/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-rudbeckia-ethnobotany-md",
+      "kind": "government",
+      "title": "Investigations at 18FR617, 18FR618, and 18FR628, Frederick County, Maryland",
+      "organization": "Maryland Archaeological Conservation Laboratory",
+      "url": "https://apps.jefpat.maryland.gov/archeobotany/ReportPages/18FR617-618-628.pdf#page=17",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Historical ethnobotany citing Moerman; snakebite use, not efficacy."
+    },
+    {
+      "id": "exp-rudbeckia-contact-fdacs",
+      "kind": "government",
+      "title": "Division of Plant Industry workshop: poisonous plants",
+      "organization": "Florida Department of Agriculture and Consumer Services",
+      "url": "https://www.fdacs.gov/content/download/12627/file/poisonplants.pdf#page=30",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Lists species-specific contact sensitivity."
+    },
+    {
+      "id": "exp-pycnanthemum-tenuifolium-ncsu",
+      "kind": "university",
+      "title": "Pycnanthemum tenuifolium — Plant Toolbox",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/pycnanthemum-tenuifolium/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-narrowleaf-mint-usda",
+      "kind": "government",
+      "title": "Narrowleaf Mountainmint plant guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_pyte.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-pycnanthemum-tenuifolium-gobotany",
+      "kind": "flora",
+      "title": "Pycnanthemum tenuifolium — Go Botany",
+      "organization": "Native Plant Trust",
+      "url": "https://gobotany.nativeplanttrust.org/species/pycnanthemum/tenuifolium/?key=dichotomous",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "exp-mountainmint-oil-2023",
+      "kind": "journal",
+      "title": "Gas chromatographic-mass spectrometric characteristics of essential oils of plants of the genus Pycnanthemum",
+      "organization": "Studia Biologica",
+      "url": "https://publications.lnu.edu.ua/journals/index.php/biology/article/download/2699/1606#page=9",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Table 5 explicitly separates four species; P. tenuifolium contains all three listed compounds."
+    },
+    {
+      "id": "exp-pulegone-ema",
+      "kind": "government",
+      "title": "Public statement on the use of herbal medicinal products containing pulegone and menthofuran, revision 1",
+      "organization": "European Medicines Agency",
+      "url": "https://www.ema.europa.eu/en/documents/scientific-guideline/public-statement-use-herbal-medicinal-products-containing-pulegone-and-menthofuran-revision-1_en.pdf",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Constituent-level toxicity; not evidence of unsafe concentrations in every whole-plant sample."
+    },
+    {
+      "id": "exp-narrowleaf-mint-lsu",
+      "kind": "university",
+      "title": "Narrow leaf mountain mint",
+      "organization": "LSU AgCenter",
+      "url": "https://www.lsuagcenter.com/profiles/lblack/articles/page1719939204249",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Reports traditional/observational use; no validated repellent efficacy."
+    },
+    {
+      "id": "exp-cdc-venomous-bite",
+      "kind": "government",
+      "title": "Reptiles and Amphibians: seek medical attention for venomous bites",
+      "organization": "CDC",
+      "url": "https://www.cdc.gov/healthy-pets/about/reptiles-and-amphibians.html",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

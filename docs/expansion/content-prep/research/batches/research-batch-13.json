@@ -1,0 +1,1091 @@
+{
+  "schemaVersion": 1,
+  "batch": 13,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 117,
+      "id": "chilopsis-linearis",
+      "scientificName": "Chilopsis linearis",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Chilopsis linearis (Cav.) Sweet",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d13-ch-tax"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Skin wash",
+          "status": "NOT_FOUND",
+          "note": "USDA documents historical poultices, but specific wash not verified.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "USDA documents historical cough use; not efficacy.",
+          "sourceIds": [
+            "d13-ch-guide"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antifungal",
+          "status": "NOT_FOUND",
+          "note": "No adequate opened species-specific experimental or clinical data.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cough relief",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historically tea was used for cough; not clinical evidence.",
+          "sourceIds": [
+            "d13-ch-guide"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical medicinal use.",
+          "sourceIds": [
+            "d13-ch-guide"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Pod",
+          "status": "NOT_FOUND",
+          "note": "No verified specific human use.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historically used in poultices.",
+          "sourceIds": [
+            "d13-ch-guide"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Branch",
+          "status": "SUPPORTED",
+          "note": "Historically used in baskets.",
+          "sourceIds": [
+            "d13-ch-guide"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Garnish",
+          "status": "NOT_FOUND",
+          "note": "No safe food use verified.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Flower Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical tea, not safety clearance.",
+          "sourceIds": [
+            "d13-ch-guide"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Skin Wash",
+          "status": "NOT_FOUND",
+          "note": "Specific wash unverified; poultice not equivalent.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Basketry",
+          "status": "SUPPORTED",
+          "note": "Historical branch basketry.",
+          "sourceIds": [
+            "d13-ch-guide"
+          ]
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "note": "No adequate opened species-specific evidence.",
+          "sourceIds": []
+        },
+        {
+          "printed": "Iridoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Conference abstract reports iridoid glycosides in Arizona populations.",
+          "sourceIds": [
+            "d13-ch-iri"
+          ]
+        },
+        {
+          "printed": "Phenolics",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Forest Service mentions phenolic acids.",
+          "sourceIds": [
+            "d13-ch-usfs"
+          ]
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Multi-stemmed small tree."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Long, slender, glossy linear leaves."
+          },
+          {
+            "trait": "Bark",
+            "detail": "Young twigs reddish purple; older bark gray and rough."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Trumpet-shaped flowers with fringed pink to white lobes."
+          }
+        ],
+        "habitat": "Desert washes and riparian woodland.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "d13-ch-field"
+        ],
+        "habitatSourceIds": [
+          "d13-ch-field"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "No adequate human ingestion or topical safety data; historical preparations are not clearance."
+      },
+      "openQuestions": [
+        "Confirm garnish, pod uses, and antifungal evidence.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 118,
+      "id": "anemopsis-californica",
+      "scientificName": "Anemopsis californica",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Anemopsis californica (Nutt.) Hook. & Arn.",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d13-an-tax"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Anti-catarrhal",
+          "status": "NOT_FOUND",
+          "note": "Historical respiratory use does not specifically establish anticatarrhal effect.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Skin soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical skin liniment and poultices.",
+          "sourceIds": [
+            "d13-an-guide"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Muscle health",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical leaf bath for muscular pain.",
+          "sourceIds": [
+            "d13-an-guide"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Expectorant",
+          "status": "NOT_FOUND",
+          "note": "Historical cough use does not establish expectoration.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical cold and cough use.",
+          "sourceIds": [
+            "d13-an-guide"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional root use; toxicological review warrants caution.",
+          "sourceIds": [
+            "d13-an-guide",
+            "d13-an-safe"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Rhizome",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical rhizome medicinal use.",
+          "sourceIds": [
+            "d13-an-safe"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical leaf baths.",
+          "sourceIds": [
+            "d13-an-guide"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Decoction",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical root preparation, not safe-use guidance.",
+          "sourceIds": [
+            "d13-an-guide"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Tincture",
+          "status": "NOT_FOUND",
+          "note": "No species-specific preparation safety or efficacy confirmed.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Foot Soak",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional leaf bath for sore feet.",
+          "sourceIds": [
+            "d13-an-guide"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Poultice",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical use for swellings.",
+          "sourceIds": [
+            "d13-an-guide"
+          ]
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Methyleugenol",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Root oil analysis detected this compound; concentrations vary by population.",
+          "sourceIds": [
+            "d13-an-chem"
+          ]
+        },
+        {
+          "printed": "Elemicin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Root oil analysis detected this compound; concentrations vary by population.",
+          "sourceIds": [
+            "d13-an-chem"
+          ]
+        },
+        {
+          "printed": "Thymol",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Root oil analysis detected this compound; concentrations vary by population.",
+          "sourceIds": [
+            "d13-an-chem"
+          ]
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Rhizome",
+            "detail": "Creeping aromatic woody rhizome."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Cone-shaped spike encircled by white petal-like bracts."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Simple alternate leaves."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Small capsules."
+          }
+        ],
+        "habitat": "Damp saline or alkaline soils, saltgrass flats and oases.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "d13-an-guide"
+        ],
+        "habitatSourceIds": [
+          "d13-an-guide"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "siteCaution": "Beware: Root and rhizome preparations have uncertain toxicity; constituents methyleugenol and elemicin raise genotoxicity concerns, and plants may accumulate contaminants from water.",
+        "kinds": [
+          "toxicity",
+          "preparation"
+        ],
+        "rationale": "Review describes animal toxicology and environmental contaminant risks; no safe human preparation inferred.",
+        "sourceIds": [
+          "d13-an-safe",
+          "d13-an-chem"
+        ]
+      },
+      "openQuestions": [
+        "Qualified toxicological review required for all ingestion and topical claims.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "printedCardIssues": [
+        {
+          "field": "back.preparations",
+          "printed": "Decoction",
+          "issue": "REVIEW BLOCKER: concentrated preparations may expose users to potentially genotoxic constituents; do not provide instructions.",
+          "sourceIds": [
+            "d13-an-safe",
+            "d13-an-chem"
+          ]
+        },
+        {
+          "field": "back.preparations",
+          "printed": "Tincture",
+          "issue": "REVIEW BLOCKER: concentrated preparations may expose users to potentially genotoxic constituents; do not provide instructions.",
+          "sourceIds": [
+            "d13-an-safe",
+            "d13-an-chem"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 119,
+      "id": "salvia-columbariae",
+      "scientificName": "Salvia columbariae",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Salvia columbariae Benth.",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d13-sa-tax"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Hydration",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional thirst-quenching beverage; not evidence of improved physiological hydration.",
+          "sourceIds": [
+            "d13-sa-guide"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Energy source",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Seeds historically a staple food and carried on journeys.",
+          "sourceIds": [
+            "d13-sa-guide"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Eye care",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical ocular use recorded; do not place seeds in eyes.",
+          "sourceIds": [
+            "d13-sa-nps"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Wound aid",
+          "status": "NOT_FOUND",
+          "note": "Historical infection poultices do not establish wound healing.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Dietary fiber",
+          "status": "NOT_FOUND",
+          "note": "Species-specific dietary fiber value not verified; commercial chia data not transferable.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional edible seed.",
+          "sourceIds": [
+            "d13-sa-guide"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Soaked Seed",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Seeds historically hydrated; expand in water.",
+          "sourceIds": [
+            "d13-sa-guide"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Seed Drink",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional seed beverage.",
+          "sourceIds": [
+            "d13-sa-guide"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Pinole Flour",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional ground seed meal.",
+          "sourceIds": [
+            "d13-sa-guide"
+          ]
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Linolenic acid",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Seed composition report identifies alpha-linolenic acid.",
+          "sourceIds": [
+            "d13-sa-chem"
+          ]
+        },
+        {
+          "printed": "Mucilage",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Seed mucilage and expansion with water documented.",
+          "sourceIds": [
+            "d13-sa-guide"
+          ]
+        },
+        {
+          "printed": "Quercetin",
+          "status": "NOT_FOUND",
+          "note": "No opened species-specific analytical report verified quercetin.",
+          "sourceIds": []
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Stems",
+            "detail": "Erect stems with mostly basal foliage."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Finely divided grayish hairy leaves."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Dense rounded clusters of purple flowers."
+          }
+        ],
+        "habitat": "Dry open desert sites.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "d13-sa-nps"
+        ],
+        "habitatSourceIds": [
+          "d13-sa-nps"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "siteCaution": "Beware: Do not put seeds into eyes: historical practice is not evidence of safety; seeds swell upon wetting.",
+        "kinds": [
+          "preparation"
+        ],
+        "rationale": "Historical eye use and seed swelling raise foreign-body and ingestion concerns; no direct injury rate established.",
+        "sourceIds": [
+          "d13-sa-nps",
+          "d13-sa-guide"
+        ]
+      },
+      "openQuestions": [
+        "Check species-specific human nutrition profile and eye injury evidence.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "printedCardIssues": [
+        {
+          "field": "back.healingTraits",
+          "printed": "Eye care",
+          "issue": "REVIEW BLOCKER: historical eye use must not become ocular application advice.",
+          "sourceIds": [
+            "d13-sa-nps",
+            "d13-sa-guide"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 120,
+      "id": "encelia-farinosa",
+      "scientificName": "Encelia farinosa",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Encelia farinosa A.Gray ex Torr.",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d13-en-tax"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Skin soothing",
+          "status": "NOT_FOUND",
+          "note": "Historical analgesic poultice is not evidence of skin soothing.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Bloating aid",
+          "status": "NOT_FOUND",
+          "note": "No direct evidence in opened species accounts.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Joint health",
+          "status": "NOT_FOUND",
+          "note": "Historical pain use not specifically joint health.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Congestion aid",
+          "status": "NOT_FOUND",
+          "note": "Historical chest pain use not evidence of decongestion.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Resin",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional resin chewing, glue and incense.",
+          "sourceIds": [
+            "d13-en-usfs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Sap",
+          "status": "NOT_FOUND",
+          "note": "Resin evidence not necessarily applicable to sap.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Chewing Resin",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical chewing of resin documented, not safety clearance.",
+          "sourceIds": [
+            "d13-en-usfs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Incense",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical incense use.",
+          "sourceIds": [
+            "d13-en-usfs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Adhesive",
+          "status": "SUPPORTED",
+          "note": "Traditional glue for arrows documented.",
+          "sourceIds": [
+            "d13-en-usfs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Salve",
+          "status": "NOT_FOUND",
+          "note": "Poultice use documented; salve specifically unverified.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Resins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Resin ducts and constituents reported.",
+          "sourceIds": [
+            "d13-en-res"
+          ]
+        },
+        {
+          "printed": "Terpenoids",
+          "status": "NOT_FOUND",
+          "note": "Search did not yield adequate readable species-specific analytical evidence.",
+          "sourceIds": []
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "University thesis reports flavonoids in methanolic extract.",
+          "sourceIds": [
+            "d13-en-flav"
+          ]
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Medium desert shrub."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Silvery gray, fuzzy and oval."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Yellow heads on stalks above foliage."
+          }
+        ],
+        "habitat": "Desert slopes, open desert and roadsides.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "d13-nps"
+        ],
+        "habitatSourceIds": [
+          "d13-nps"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "No adequate species-specific ingestion, inhalation or skin-exposure toxicity data; historical use not safety clearance."
+      },
+      "openQuestions": [
+        "Review chemical composition and airway effects of burning resin, ingestion and dermal allergy.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 121,
+      "id": "ephedra-trifurca",
+      "scientificName": "Ephedra trifurca",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Ephedra trifurca Torr. ex S.Watson",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d13-ep-tax"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Cold support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "NPS records historical cold tea; no clinical efficacy established.",
+          "sourceIds": [
+            "d13-nps"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fever aid",
+          "status": "NOT_FOUND",
+          "note": "No adequate exact-species evidence.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "CONFLICTING",
+          "note": "NPS refers to ephedrine, whereas chemical studies report none detected in New World Ephedra including E. trifurca. No clinical efficacy established.",
+          "sourceIds": [
+            "d13-nps",
+            "d13-ep-anal",
+            "d13-ep-review"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Focus support",
+          "status": "NOT_FOUND",
+          "note": "No human evidence and stimulant inference unsupported.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical stalk tea recorded.",
+          "sourceIds": [
+            "d13-nps"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Twig",
+          "status": "NOT_FOUND",
+          "note": "Exact twig-specific use not verified.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical cold tea; unsafe to infer modern use.",
+          "sourceIds": [
+            "d13-nps"
+          ]
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Tannins",
+          "status": "NOT_FOUND",
+          "note": "No adequate species-specific analytical evidence.",
+          "sourceIds": []
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "note": "No adequate species-specific analytical evidence.",
+          "sourceIds": []
+        },
+        {
+          "printed": "Alkaloids",
+          "status": "CONFLICTING",
+          "note": "Ephedrine alkaloids specifically reported undetected; NPS implies presence. Broad category requires chemical clarification; other nitrogen metabolites not equivalent to ephedrine.",
+          "sourceIds": [
+            "d13-ep-review",
+            "d13-ep-anal",
+            "d13-nps"
+          ]
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Erect branching desert shrub."
+          },
+          {
+            "trait": "Stems",
+            "detail": "Yellow-green jointed stems with very reduced leaves."
+          },
+          {
+            "trait": "Cones",
+            "detail": "Papery cones."
+          }
+        ],
+        "habitat": "Dry desert sites.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "d13-nps"
+        ],
+        "habitatSourceIds": [
+          "d13-nps"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "siteCaution": "Beware: Do not assume the effects or safety of this species from ephedrine-containing Ephedra products; its reported chemistry differs and human-use safety has not been established.",
+        "kinds": [
+          "toxicity",
+          "preparation",
+          "interaction"
+        ],
+        "rationale": "NCCIH documents serious adverse effects of ephedrine-containing products, but this species is analytically reported free of ephedrine alkaloids. No safe ingestion inferred.",
+        "sourceIds": [
+          "d13-ep-anal",
+          "d13-ep-review",
+          "d13-ep-ncc"
+        ]
+      },
+      "openQuestions": [
+        "Resolve alkaloid contradiction; review species-specific toxicity and interactions.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "printedCardIssues": [
+        {
+          "field": "back.compounds",
+          "printed": "Alkaloids",
+          "issue": "REVIEW BLOCKER: cannot infer ephedrine from this word; specific studies contradict NPS account.",
+          "sourceIds": [
+            "d13-ep-review",
+            "d13-ep-anal",
+            "d13-nps"
+          ]
+        },
+        {
+          "field": "back.healingTraits",
+          "printed": "Focus support",
+          "issue": "REVIEW BLOCKER: no evidence for focus and cannot infer stimulant properties from other species.",
+          "sourceIds": [
+            "d13-ep-review",
+            "d13-ep-anal"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "sources": [
+    {
+      "id": "d13-ch-tax",
+      "kind": "database",
+      "title": "Chilopsis linearis",
+      "organization": "Kew MPNS",
+      "url": "https://mpns.science.kew.org/mpns-portal/plantDetail?dbs=wcs&plantId=320433",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-ch-guide",
+      "kind": "government",
+      "title": "Desert willow plant guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_chli2.pdf#page=2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-ch-field",
+      "kind": "university",
+      "title": "Chilopsis linearis: desert willow",
+      "organization": "University of Arizona Arboretum",
+      "url": "https://arboretum.arizona.edu/chilopsis-linearis-desert-willow",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-ch-usfs",
+      "kind": "government",
+      "title": "Chilopsis linearis",
+      "organization": "USDA Forest Service",
+      "url": "https://research.fs.usda.gov/feis/species-reviews/chilin",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-ch-iri",
+      "kind": "other",
+      "title": "Lepidopterists Society 2012 meeting program",
+      "organization": "Lepidopterists Society",
+      "url": "https://lepsoc.org/wp-content/uploads/2025/02/LepSoc2012_program.pdf#page=12",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Conference abstract, lower-level evidence."
+    },
+    {
+      "id": "d13-an-tax",
+      "kind": "database",
+      "title": "Anemopsis californica",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:677262-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-an-guide",
+      "kind": "government",
+      "title": "Yerba mansa plant guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_anca10.pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-an-chem",
+      "kind": "journal",
+      "title": "Anemopsis californica essential oil chemistry",
+      "organization": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2330197/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-an-safe",
+      "kind": "journal",
+      "title": "Toxicological review of Anemopsis californica",
+      "organization": "Archives of Toxicology",
+      "url": "https://link.springer.com/article/10.1007/s00204-025-04123-y",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-sa-tax",
+      "kind": "database",
+      "title": "Salvia columbariae",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:455999-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-sa-guide",
+      "kind": "government",
+      "title": "Chia plant guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/cs_saco6.pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-sa-nps",
+      "kind": "government",
+      "title": "Plants of Casa Grande Ruins National Monument",
+      "organization": "National Park Service",
+      "url": "https://irma.nps.gov/DataStore/FileSource/Get/2185702?filename=PlantsOfCAGR_NRR2012534_2185702.pdf#page=117",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-sa-chem",
+      "kind": "journal",
+      "title": "Seed composition of chia species",
+      "organization": "EPA HERO",
+      "url": "https://hero.epa.gov/reference/5335740/",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Abstract."
+    },
+    {
+      "id": "d13-en-tax",
+      "kind": "database",
+      "title": "Encelia farinosa",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:203119-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-en-usfs",
+      "kind": "government",
+      "title": "Encelia farinosa",
+      "organization": "USDA Forest Service",
+      "url": "https://research.fs.usda.gov/feis/species-reviews/encfar",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-nps",
+      "kind": "government",
+      "title": "Trees and shrubs",
+      "organization": "National Park Service",
+      "url": "https://home.nps.gov/tont/learn/nature/treesandshrubs.htm",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-en-res",
+      "kind": "journal",
+      "title": "Resin ducts and secondary metabolites of Encelia",
+      "organization": "Zeitschrift für Naturforschung C",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/znc-1985-5-602/pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-en-flav",
+      "kind": "university",
+      "title": "Encelia farinosa extract analysis",
+      "organization": "Universidad de Sonora",
+      "url": "https://repositorioinstitucional.uson.mx/bitstream/20.500.12984/2165/1/moralesramirezgeorginal.pdf#page=38",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-ep-tax",
+      "kind": "database",
+      "title": "Ephedra trifurca",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/77513667-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-ep-review",
+      "kind": "journal",
+      "title": "Ephedra alkaloids review",
+      "organization": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2584348/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-ep-anal",
+      "kind": "journal",
+      "title": "New World Ephedra nitrogen metabolism",
+      "organization": "American Journal of Botany",
+      "url": "https://bsapubs.onlinelibrary.wiley.com/doi/10.2307/3558330",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d13-ep-ncc",
+      "kind": "government",
+      "title": "Ephedra",
+      "organization": "NCCIH",
+      "url": "https://www.nccih.nih.gov/health/ephedra/",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Refers chiefly to E. sinica / ephedrine alkaloids, not a species-specific risk determination."
+    }
+  ]
+}

@@ -1,0 +1,1183 @@
+{
+  "schemaVersion": 1,
+  "batch": 14,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 122,
+      "id": "cleomella-serrulata",
+      "scientificName": "Cleomella serrulata",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Cleomella serrulata (Pursh) Roalson & J.C.Hall",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "e122-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Ethnographic report records traditional uses for intestinal complaints and body odor; clinical benefit unestablished.",
+          "sourceIds": [
+            "e122-fs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Odor aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Ethnographic report records traditional uses for intestinal complaints and body odor; clinical benefit unestablished.",
+          "sourceIds": [
+            "e122-fs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Greens",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Documented historical food uses; not an endorsement of consumption.",
+          "sourceIds": [
+            "e122-ute",
+            "e122-nrcs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Seed Flour",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Documented historical food uses; not an endorsement of consumption.",
+          "sourceIds": [
+            "e122-ute",
+            "e122-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Documented historical food uses; not an endorsement of consumption.",
+          "sourceIds": [
+            "e122-ute",
+            "e122-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Shoot",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Documented historical food uses; not an endorsement of consumption.",
+          "sourceIds": [
+            "e122-ute",
+            "e122-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Documented historical food uses; not an endorsement of consumption.",
+          "sourceIds": [
+            "e122-ute",
+            "e122-nrcs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Pottery Paint",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical pigment use, not medicinal.",
+          "sourceIds": [
+            "e122-fs",
+            "e122-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical pigment use, not medicinal.",
+          "sourceIds": [
+            "e122-fs",
+            "e122-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed protein",
+          "status": "NOT_FOUND",
+          "note": "Species and synonym searches for seed protein and fever use did not establish these printed claims in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fever aid",
+          "status": "NOT_FOUND",
+          "note": "Species and synonym searches for seed protein and fever use did not establish these printed claims in opened sources.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Glucosinolates",
+          "status": "NOT_FOUND",
+          "note": "Species and synonym phytochemical searches did not locate opened evidence explicitly documenting this constituent in this species.",
+          "sourceIds": []
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "note": "Species and synonym phytochemical searches did not locate opened evidence explicitly documenting this constituent in this species.",
+          "sourceIds": []
+        },
+        {
+          "printed": "Protein",
+          "status": "NOT_FOUND",
+          "note": "Species and synonym phytochemical searches did not locate opened evidence explicitly documenting this constituent in this species.",
+          "sourceIds": []
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Tall upright annual."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Three narrow elliptic to lance-shaped leaflets."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Four pink to purple petals with long projecting stamens."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Elongate narrow pods."
+          }
+        ],
+        "habitat": "Disturbed roadsides, shrublands and grassland.",
+        "habitatClass": "wayside",
+        "lookalikes": [],
+        "sourceIds": [
+          "e122-nrcs"
+        ],
+        "habitatSourceIds": [
+          "e122-nrcs"
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "rationale": "No adequate source for safety clearance; do not infer safety from traditional food use."
+      },
+      "openQuestions": [
+        "Species-specific toxicity, interactions, allergies and dangerous look-alikes remain unresolved."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 123,
+      "id": "balsamorhiza-sagittata",
+      "scientificName": "Balsamorhiza sagittata",
+      "taxonomy": {
+        "status": "SYNONYM",
+        "acceptedName": "Wyethia sagittata",
+        "authority": "Kew POWO",
+        "synonyms": [
+          "Balsamorhiza sagittata"
+        ],
+        "note": "USDA NRCS and Forest Service retain printed name; do not silently replace printed identity.",
+        "sourceIds": [
+          "e123-kew",
+          "e123-nrcs",
+          "e123-fs"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical cough use; clinical efficacy unestablished.",
+          "sourceIds": [
+            "e123-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical underground root food use; Forest Service describes pit cooking, not a safety endorsement.",
+          "sourceIds": [
+            "e123-fs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Roasted Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical underground root food use; Forest Service describes pit cooking, not a safety endorsement.",
+          "sourceIds": [
+            "e123-fs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Shoot",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historic food use noted in USDA plant guide and Forest Service synthesis; not safety endorsement.",
+          "sourceIds": [
+            "e123-nrcs",
+            "e123-fs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historic food use noted in USDA plant guide and Forest Service synthesis; not safety endorsement.",
+          "sourceIds": [
+            "e123-nrcs",
+            "e123-fs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historic food use noted in USDA plant guide and Forest Service synthesis; not safety endorsement.",
+          "sourceIds": [
+            "e123-nrcs",
+            "e123-fs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Shoot",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical cooked young stems and ground seeds recorded in USDA plant guide.",
+          "sourceIds": [
+            "e123-nrcs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Seed Flour",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical cooked young stems and ground seeds recorded in USDA plant guide.",
+          "sourceIds": [
+            "e123-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Expectorant",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches for expectorant, seed energy, immune uses and nut butter did not locate explicit adequate support in opened sources."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed energy",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches for expectorant, seed energy, immune uses and nut butter did not locate explicit adequate support in opened sources."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Immune aid",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches for expectorant, seed energy, immune uses and nut butter did not locate explicit adequate support in opened sources."
+        },
+        {
+          "section": "preparations",
+          "item": "Nut Butter",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches for expectorant, seed energy, immune uses and nut butter did not locate explicit adequate support in opened sources."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Inulin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Root carbohydrate documented in Forest Service synthesis.",
+          "sourceIds": [
+            "e123-fs"
+          ]
+        },
+        {
+          "printed": "Sesquiterpenes",
+          "status": "NOT_FOUND",
+          "note": "Species-specific phytochemical searches did not locate adequate opened support."
+        },
+        {
+          "printed": "Quercetin",
+          "status": "NOT_FOUND",
+          "note": "Species-specific phytochemical searches did not locate adequate opened support."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Head",
+            "detail": "Solitary yellow ray and disk flower head."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Hairless achene lacking pappus."
+          },
+          {
+            "trait": "Root",
+            "detail": "Large deep taproot; avoid disturbing wild plant."
+          }
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Hooker\u2019s balsamroot",
+            "scientificName": "Balsamorhiza hookeri",
+            "distinguishBy": "Hooker\u2019s balsamroot has deeply divided basal leaves, unlike arrowleaf balsamroot\u2019s broad undivided arrowhead- to heart-shaped leaves; hybrids can show intermediate characters.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "coord-123-usu",
+              "coord-123-feis",
+              "e123-fs"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "e123-nrcs"
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "rationale": "Safety and allergy review incomplete."
+      },
+      "openQuestions": [
+        "Allergy and dangerous look-alike assessment unresolved; verify exact pharmacology and preparation gaps.",
+        "Hybridization with Hooker\u2019s balsamroot and other congeners is documented; a regional key and expert review remain necessary."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 124,
+      "id": "chamerion-angustifolium",
+      "scientificName": "Chamerion angustifolium",
+      "taxonomy": {
+        "status": "SYNONYM",
+        "acceptedName": "Epilobium angustifolium L.",
+        "authority": "Kew POWO",
+        "note": "Supplied GBIF maps to Chamaenerion angustifolium; Native Plant Trust retains Chamerion. Owner review required.",
+        "sourceIds": [
+          "e124-kew",
+          "e124-gobotany",
+          "e124-mpns"
+        ],
+        "synonyms": [
+          "Chamerion angustifolium (L.) Holub",
+          "Chamaenerion angustifolium (L.) Scop."
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional digestive use reported; no clinical conclusion.",
+          "sourceIds": [
+            "e124-natifs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Urinary aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "EMA assessment records traditional use for bladder complaints and BPH, not proven general prostate benefit.",
+          "sourceIds": [
+            "e124-ema"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Prostate health",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "EMA assessment records traditional use for bladder complaints and BPH, not proven general prostate benefit.",
+          "sourceIds": [
+            "e124-ema"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Shoot",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical food and beverage use documented, not advice.",
+          "sourceIds": [
+            "e124-nrcs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical food and beverage use documented, not advice.",
+          "sourceIds": [
+            "e124-nrcs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Raw Pith",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical food and beverage use documented, not advice.",
+          "sourceIds": [
+            "e124-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical food and beverage use documented, not advice.",
+          "sourceIds": [
+            "e124-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical food and beverage use documented, not advice.",
+          "sourceIds": [
+            "e124-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Pith",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical food and beverage use documented, not advice.",
+          "sourceIds": [
+            "e124-nrcs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Flower Jelly",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Recorded culinary use; not advice.",
+          "sourceIds": [
+            "e124-gobotany"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Recorded culinary use; not advice.",
+          "sourceIds": [
+            "e124-gobotany"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-inflam.",
+          "status": "PRECLINICAL",
+          "note": "NRCS cites extract effects on prostaglandin biosynthesis; not demonstrated clinical benefit.",
+          "sourceIds": [
+            "e124-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Ulcer aid",
+          "status": "NOT_FOUND",
+          "note": "Targeted digestive and ulcer searches did not establish the specific ulcer claim.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Oenothein B",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Analytical study found in aerial parts.",
+          "sourceIds": [
+            "e124-chem"
+          ]
+        },
+        {
+          "printed": "Quercetin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Quercetin derivatives documented in aerial parts; free aglycone not established by this study.",
+          "sourceIds": [
+            "e124-chem"
+          ]
+        },
+        {
+          "printed": "Kaempferol",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Kaempferol derivatives documented in aerial parts; free aglycone not established by this study.",
+          "sourceIds": [
+            "e124-chem"
+          ]
+        },
+        {
+          "printed": "Mucilage",
+          "status": "NOT_FOUND",
+          "note": "Targeted chemical search did not locate adequate evidence for this printed constituent.",
+          "sourceIds": []
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Alternate simple leaves."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Usually pink to purple."
+          },
+          {
+            "trait": "Leaf margin",
+            "detail": "Toothed leaf margins."
+          }
+        ],
+        "lookalikes": [],
+        "sourceIds": [
+          "e124-gobotany"
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: safety evidence in pregnancy and lactation is lacking; urinary and prostate symptoms require professional assessment.",
+        "kinds": [
+          "pregnancy",
+          "other"
+        ],
+        "rationale": "EMA report lacks pregnancy and lactation data and documents traditional indication, not treatment advice.",
+        "sourceIds": [
+          "e124-ema"
+        ]
+      },
+      "openQuestions": [
+        "Dangerous look-alikes and exact clinical safety profile remain unresolved."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 125,
+      "id": "arctostaphylos-uva-ursi",
+      "scientificName": "Arctostaphylos uva-ursi",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Arctostaphylos uva-ursi (L.) Spreng.",
+        "authority": "EMA, NC State Extension",
+        "sourceIds": [
+          "e125-ema",
+          "e125-ncsu"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Bladder tonic",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Restricted traditional use of bearberry leaf medicines; no demonstrated clinical efficacy.",
+          "sourceIds": [
+            "e125-ema"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Urinary aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Restricted traditional use of bearberry leaf medicines; no demonstrated clinical efficacy.",
+          "sourceIds": [
+            "e125-ema"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Restricted traditional use of bearberry leaf medicines; no demonstrated clinical efficacy.",
+          "sourceIds": [
+            "e125-ema"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antiseptic",
+          "status": "PRECLINICAL",
+          "note": "EMA reports laboratory antibacterial action, not demonstrated clinical antisepsis.",
+          "sourceIds": [
+            "e125-ema"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Berry",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical food use reported by LiverTox, not endorsement.",
+          "sourceIds": [
+            "e125-livertox"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Mild astringent",
+          "status": "NOT_FOUND",
+          "note": "Targeted astringency and preparation searches did not establish exact items in sources read in detail.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Berry",
+          "status": "NOT_FOUND",
+          "note": "Targeted astringency and preparation searches did not establish exact items in sources read in detail.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Sauce",
+          "status": "NOT_FOUND",
+          "note": "Targeted astringency and preparation searches did not establish exact items in sources read in detail.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Pemmican",
+          "status": "NOT_FOUND",
+          "note": "Targeted astringency and preparation searches did not establish exact items in sources read in detail.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "NOT_FOUND",
+          "note": "Targeted astringency and preparation searches did not establish exact items in sources read in detail.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Arbutin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "LiverTox documents constituent in leaves.",
+          "sourceIds": [
+            "e125-livertox"
+          ]
+        },
+        {
+          "printed": "Tannins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "LiverTox documents constituent in leaves.",
+          "sourceIds": [
+            "e125-livertox"
+          ]
+        },
+        {
+          "printed": "Gallic acid",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "LiverTox documents constituent in leaves.",
+          "sourceIds": [
+            "e125-livertox"
+          ]
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Prostrate evergreen mat with trailing twigs."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Alternate leathery, simple leaves with entire margins."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Pink-white urn-shaped flowers arranged in small terminal clusters."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Small round smooth red drupe."
+          },
+          {
+            "trait": "Bark",
+            "detail": "Dark reddish brown; older stems may exfoliate."
+          }
+        ],
+        "habitat": "Rocky sites, open woods and sandy hills.",
+        "habitatClass": "woodland",
+        "lookalikes": [
+          {
+            "commonName": "Lingonberry",
+            "scientificName": "Vaccinium vitis-idaea",
+            "distinguishBy": "Lingonberry leaves have notched tips and are slightly longer than those of bearberry; fruit size overlaps.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "e125-osu"
+            ]
+          },
+          {
+            "commonName": "Bearberry cotoneaster",
+            "scientificName": "Cotoneaster dammeri",
+            "distinguishBy": "Both can form low mats with red fruits; cotoneaster flowers are open, rose-like, whereas Arctostaphylos bearberry has urn-shaped pink-white flowers in small terminal clusters. Do not use red fruits alone to identify.",
+            "dangerous": "yes",
+            "risk": "Cotoneaster is listed as poisonous by Utah Poison Control; UC ANR reports cyanogenic glycosides in berries at low concentrations. Severity depends on exposure and species.",
+            "sourceIds": [
+              "e125-vt",
+              "e125-cotoneaster-ncsu",
+              "e125-cotoneaster-poison",
+              "e125-cotoneaster-uc"
+            ]
+          }
+        ],
+        "sourceIds": [
+          "e125-ncsu",
+          "e125-vt"
+        ],
+        "habitatSourceIds": [
+          "e125-ncsu"
+        ],
+        "lookalikeNote": "Cotoneaster comparison is a precaution based on overlapping growth habit and fruit, not a documented frequency of actual confusion. These traits are not sufficient to confirm identity."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: bearberry leaf medicines are contraindicated in kidney disorders; nausea, vomiting and abdominal pain have been reported. Urinary symptoms require clinical assessment. Do not confuse with poisonous Cotoneaster.",
+        "kinds": [
+          "toxicity",
+          "other",
+          "lookalike"
+        ],
+        "sourceIds": [
+          "e125-ema",
+          "e125-cotoneaster-poison",
+          "e125-cotoneaster-uc",
+          "e125-cotoneaster-ncsu",
+          "e125-vt"
+        ],
+        "rationale": "EMA explicitly excludes kidney disorders; traditional indication is restricted and not supported by adequate trials."
+      },
+      "openQuestions": [
+        "Review blocker: broad urinary and bladder claims omit limitations and contraindications. Verify pregnancy and interaction risks; additional dangerous lookalikes remain unassessed."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 126,
+      "id": "hibiscus-moscheutos",
+      "scientificName": "Hibiscus moscheutos",
+      "taxonomy": {
+        "status": "SYNONYM",
+        "acceptedName": "Muenchhusia moscheutos",
+        "authority": "Kew POWO",
+        "note": "FNA 2015 and regional floras accepted printed name under alternative taxonomy; no automatic scanner mapping.",
+        "sourceIds": [
+          "e126-kew",
+          "e126-ncsu"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Throat coating",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches under printed and synonym names for demulcent, emollient, respiratory, gastrointestinal, anti-inflammatory, throat and edible/medicinal preparation claims yielded no explicit species-level support in sufficiently relevant opened sources. Do not extrapolate from other Hibiscus species.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Demulcent",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches under printed and synonym names for demulcent, emollient, respiratory, gastrointestinal, anti-inflammatory, throat and edible/medicinal preparation claims yielded no explicit species-level support in sufficiently relevant opened sources. Do not extrapolate from other Hibiscus species.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Gut soothing",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches under printed and synonym names for demulcent, emollient, respiratory, gastrointestinal, anti-inflammatory, throat and edible/medicinal preparation claims yielded no explicit species-level support in sufficiently relevant opened sources. Do not extrapolate from other Hibiscus species.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Emollient",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches under printed and synonym names for demulcent, emollient, respiratory, gastrointestinal, anti-inflammatory, throat and edible/medicinal preparation claims yielded no explicit species-level support in sufficiently relevant opened sources. Do not extrapolate from other Hibiscus species.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches under printed and synonym names for demulcent, emollient, respiratory, gastrointestinal, anti-inflammatory, throat and edible/medicinal preparation claims yielded no explicit species-level support in sufficiently relevant opened sources. Do not extrapolate from other Hibiscus species.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-inflam.",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches under printed and synonym names for demulcent, emollient, respiratory, gastrointestinal, anti-inflammatory, throat and edible/medicinal preparation claims yielded no explicit species-level support in sufficiently relevant opened sources. Do not extrapolate from other Hibiscus species.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Salad",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches under printed and synonym names for demulcent, emollient, respiratory, gastrointestinal, anti-inflammatory, throat and edible/medicinal preparation claims yielded no explicit species-level support in sufficiently relevant opened sources. Do not extrapolate from other Hibiscus species.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Greens",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches under printed and synonym names for demulcent, emollient, respiratory, gastrointestinal, anti-inflammatory, throat and edible/medicinal preparation claims yielded no explicit species-level support in sufficiently relevant opened sources. Do not extrapolate from other Hibiscus species.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Flower Tea",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches under printed and synonym names for demulcent, emollient, respiratory, gastrointestinal, anti-inflammatory, throat and edible/medicinal preparation claims yielded no explicit species-level support in sufficiently relevant opened sources. Do not extrapolate from other Hibiscus species.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches under printed and synonym names for demulcent, emollient, respiratory, gastrointestinal, anti-inflammatory, throat and edible/medicinal preparation claims yielded no explicit species-level support in sufficiently relevant opened sources. Do not extrapolate from other Hibiscus species.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches under printed and synonym names for demulcent, emollient, respiratory, gastrointestinal, anti-inflammatory, throat and edible/medicinal preparation claims yielded no explicit species-level support in sufficiently relevant opened sources. Do not extrapolate from other Hibiscus species.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches under printed and synonym names for demulcent, emollient, respiratory, gastrointestinal, anti-inflammatory, throat and edible/medicinal preparation claims yielded no explicit species-level support in sufficiently relevant opened sources. Do not extrapolate from other Hibiscus species.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "NOT_FOUND",
+          "note": "Targeted searches under printed and synonym names for demulcent, emollient, respiratory, gastrointestinal, anti-inflammatory, throat and edible/medicinal preparation claims yielded no explicit species-level support in sufficiently relevant opened sources. Do not extrapolate from other Hibiscus species.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Mucilage",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "note": "Opened comparative phytochemical text documents this in other Hibiscus species, not this species.",
+          "sourceIds": [
+            "e126-rizk"
+          ]
+        },
+        {
+          "printed": "Quercetin",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "note": "Opened comparative phytochemical text documents this in other Hibiscus species, not this species.",
+          "sourceIds": [
+            "e126-rizk"
+          ]
+        },
+        {
+          "printed": "Cyanidin",
+          "status": "NOT_FOUND",
+          "note": "Targeted species compound searches did not establish cyanidin specifically.",
+          "sourceIds": []
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Upright perennial with woody base."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Large spreading petals with contrasting central eye and projecting staminal column."
+          },
+          {
+            "trait": "Leaf underside",
+            "detail": "White and hairy beneath."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Oval short-beaked capsule."
+          }
+        ],
+        "habitat": "Wetlands and creek edges.",
+        "habitatClass": "wetland",
+        "lookalikes": [],
+        "sourceIds": [
+          "e126-ncsu"
+        ],
+        "habitatSourceIds": [
+          "e126-ncsu"
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "rationale": "No species-specific safety clearance possible, including medicinal preparations; avoid extrapolating from other Hibiscus species."
+      },
+      "openQuestions": [
+        "Species-specific toxicology and dangerous lookalikes remain unresolved; botanical and medicinal source gaps are review blockers."
+      ],
+      "confidence": "low"
+    }
+  ],
+  "sources": [
+    {
+      "id": "e122-kew",
+      "kind": "database",
+      "title": "Cleomella serrulata",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77146869-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e122-nrcs",
+      "kind": "government",
+      "title": "Rocky Mountain beeplant plant guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_CLSE.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e122-fs",
+      "kind": "government",
+      "title": "Rocky Mountain beeplant",
+      "organization": "USDA Forest Service",
+      "url": "https://www.fs.usda.gov/rm/pubs_journals/forbs/rocky_mountain_beeplant.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e122-ute",
+      "kind": "other",
+      "title": "Ute Ethnographic and Ethnobotanical Research",
+      "organization": "Southern Ute Indian Tribe",
+      "url": "https://www.southernute-nsn.gov/wp-content/uploads/sites/15/2021/07/Ute-Ethnographic-and-Ethnobotanical-Research-in-the-Bonita-Peak-Mining-District_FINAL_4-30-2021.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e123-kew",
+      "kind": "database",
+      "title": "Balsamorhiza sagittata",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/1103602-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e123-nrcs",
+      "kind": "government",
+      "title": "Plant guide for arrowleaf balsamroot",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_basa3.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e123-fs",
+      "kind": "government",
+      "title": "Arrowleaf balsamroot",
+      "organization": "USDA Forest Service",
+      "url": "https://www.fs.usda.gov/rm/pubs_journals/forbs/arrowleaf_balsamroot.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e124-kew",
+      "kind": "database",
+      "title": "Chamerion angustifolium",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:55479-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e124-nrcs",
+      "kind": "government",
+      "title": "Fireweed plant guide",
+      "organization": "USDA NRCS",
+      "url": "https://www.nrcs.usda.gov/plantmaterials/wapmspg12854.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e124-gobotany",
+      "kind": "flora",
+      "title": "Narrow-leaved fireweed",
+      "organization": "Native Plant Trust",
+      "url": "https://gobotany.nativeplanttrust.org/species/chamerion/angustifolium/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e124-ema",
+      "kind": "monograph",
+      "title": "Assessment report on Epilobium angustifolium and/or Epilobium parviflorum",
+      "organization": "EMA",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-epilobium-angustifolium-l-andor-epilobium-parviflorum-schreb-herba_en.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e124-chem",
+      "kind": "journal",
+      "title": "Phytochemical variability during vegetation of Chamerion angustifolium genotypes derived from in vitro cultures",
+      "organization": "Plant Cell Tissue and Organ Culture",
+      "url": "https://link.springer.com/content/pdf/10.1007/s11240-021-02154-8.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e124-natifs",
+      "kind": "other",
+      "title": "Fireweed",
+      "organization": "NATIFS",
+      "url": "https://natifs.org/wp-content/uploads/2025/09/Alaska-Plant-Sheets-Fireweed-comp.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e125-ema",
+      "kind": "monograph",
+      "title": "Bearberry leaf",
+      "organization": "EMA",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/uvae-ursi-folium",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e125-livertox",
+      "kind": "government",
+      "title": "Uva Ursi",
+      "organization": "NIDDK LiverTox",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK556475/?report=reader",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e125-ncsu",
+      "kind": "university",
+      "title": "Bearberry",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/arctostaphylos-uva-ursi/common-name/bearberry/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e126-kew",
+      "kind": "database",
+      "title": "Hibiscus moscheutos",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30181863-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e126-ncsu",
+      "kind": "university",
+      "title": "Muenchhusia moscheutos",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/muenchhusia-moscheutos/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e126-rizk",
+      "kind": "book",
+      "title": "Phytochemical references on Hibiscus species",
+      "organization": "A. Rizk and A. Al-Nowaihi",
+      "url": "https://www.qu.edu.qa/en-us/research/esc/documents/books/0-900040-30-0.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e125-vt",
+      "kind": "university",
+      "title": "Kinnikinick dendrology fact sheet",
+      "organization": "Virginia Tech",
+      "url": "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=421",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e125-osu",
+      "kind": "university",
+      "title": "Lingonberry production guide for the Pacific Northwest",
+      "organization": "Oregon State University Extension",
+      "url": "https://extension.oregonstate.edu/catalog/pnw-583-lingonberry-production-guide-pacific-northwest",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e125-cotoneaster-ncsu",
+      "kind": "university",
+      "title": "Cotoneaster dammeri",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/cotoneaster-dammeri/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e125-cotoneaster-poison",
+      "kind": "university",
+      "title": "Cotoneaster",
+      "organization": "University of Utah Poison Control",
+      "url": "https://poisoncontrol.utah.edu/plant-guide/cotoneaster",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e125-cotoneaster-uc",
+      "kind": "university",
+      "title": "Poisonous Plants",
+      "organization": "University of California Agriculture and Natural Resources",
+      "url": "https://anrcatalog.ucanr.edu/pdf/8560.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e124-mpns",
+      "kind": "database",
+      "title": "Epilobium angustifolium medicinal plant names",
+      "organization": "Royal Botanic Gardens Kew",
+      "url": "https://mpns.science.kew.org/mpns-portal/plantDetail?dbs=wcsCmp&plantId=2790112",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "coord-123-usu",
+      "kind": "university",
+      "title": "Hooker\u2019s balsamroot",
+      "organization": "Utah State University Extension",
+      "url": "https://extension.usu.edu/rangeplants/forbs-herbaceous/hookers-balsamroot",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "coord-123-feis",
+      "kind": "government",
+      "title": "Arrowleaf balsamroot species review",
+      "organization": "USDA Forest Service",
+      "url": "https://research.fs.usda.gov/feis/species-reviews/balsag",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

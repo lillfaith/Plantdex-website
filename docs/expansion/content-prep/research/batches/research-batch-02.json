@@ -1,0 +1,1228 @@
+{
+  "schemaVersion": 1,
+  "batch": 2,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 62,
+      "id": "eriogonum-fasciculatum",
+      "scientificName": "Eriogonum fasciculatum",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Eriogonum fasciculatum Benth.",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "a62-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Wound wash",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Astringent",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Glucose reg.",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Dietary fiber",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Energy source",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a62-usda",
+            "a62-profile"
+          ],
+          "note": "Historic flower uses documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a62-usda",
+            "a62-profile"
+          ],
+          "note": "Historic leaf tea documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a62-profile",
+            "a62-ohlone"
+          ],
+          "note": "Historical seed food use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a62-usda",
+            "a62-profile"
+          ],
+          "note": "Historic root medicine."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a62-usda",
+            "a62-profile"
+          ],
+          "note": "Traditional tea documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Flour",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a62-ohlone"
+          ],
+          "note": "Traditional seed flour documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Decoction",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a62-profile"
+          ],
+          "note": "Traditional leaf decoction recorded."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Tannins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Phenolics",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Form",
+            "detail": "Low woody branching shrub."
+          },
+          {
+            "trait": "Leaf clusters",
+            "detail": "Small bundled leaves."
+          },
+          {
+            "trait": "Leaf hairs",
+            "detail": "Leaves hairy, especially below."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Tiny white to pink clustered flowers."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Small achenes."
+          }
+        ],
+        "habitat": "Dry rocky slopes and arid open shrublands; habitat mapping is approximate.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "a62-nps"
+        ],
+        "habitatSourceIds": [
+          "a62-nps"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Chamise",
+            "distinguishBy": "California buckwheat has alternate clusters of leaves along the main shoot; chamise has opposite short shoots bearing leaf clusters.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "coord-62-ucla"
+            ],
+            "scientificName": "Adenostoma fasciculatum"
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Species-specific toxicity, interaction and pregnancy safety were not established in available searches. No safety clearance."
+      },
+      "openQuestions": [
+        "Wound poultice is documented, not specifically a wound wash; searches did not establish glucose regulation, fiber, nutrient-energy composition or the printed compounds.",
+        "Safety searches found no adequate clinical species-specific data. Distinguish congeners through expert key.",
+        "No sufficiently documented comparative look-alike distinction found in accessible search; botanical review required.",
+        "Qualified botanical and clinical review required; do not activate.",
+        "Coordinator found a botanical comparison; toxic-confusion screening remains incomplete and the comparison alone cannot establish identification."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "healingTraits",
+          "printed": "Wound wash",
+          "issue": "Traditional root poultice does not substantiate wound washing; clinical safety and efficacy unknown.",
+          "sourceIds": [
+            "a62-usda",
+            "a62-profile"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 63,
+      "id": "parthenium-integrifolium",
+      "scientificName": "Parthenium integrifolium",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Parthenium integrifolium L.",
+        "authority": "ITIS",
+        "sourceIds": [
+          "a63-itis"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Fever aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Burn poultice",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a63-usda"
+          ],
+          "note": "Historic Catawba leaf application for burns; not supported as treatment."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Bitter tonic",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a63-usda"
+          ],
+          "note": "Historical root tea for dysentery, narrower than digestive aid."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a63-usda"
+          ],
+          "note": "Historical root tea."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a63-usda"
+          ],
+          "note": "Historical topical leaf application."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Decoction",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a63-usda"
+          ],
+          "note": "Historical boiled-root preparation."
+        },
+        {
+          "section": "preparations",
+          "item": "Poultice",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a63-usda"
+          ],
+          "note": "Historical leaf application; no safety endorsement."
+        },
+        {
+          "section": "preparations",
+          "item": "Wash",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Sesquiterpenes",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Tannins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a63-usda"
+          ],
+          "note": "USDA describes tannin in leaves, without quantification."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Stems",
+            "detail": "Several stiff-hairy upright stems may arise at one crown."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Alternate oval, toothed; lower leaves long-stalked."
+          },
+          {
+            "trait": "Upper leaves",
+            "detail": "Smaller, sessile or clasping."
+          },
+          {
+            "trait": "Flower heads",
+            "detail": "Small white heads with about five short rays."
+          },
+          {
+            "trait": "Inflorescence",
+            "detail": "Flat-topped branched clusters."
+          }
+        ],
+        "habitat": "Upland, sandy, bluff and moist prairies.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "a63-iowa"
+        ],
+        "habitatSourceIds": [
+          "a63-iowa"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Cup plant",
+            "scientificName": "Silphium perfoliatum",
+            "distinguishBy": "At the seedling stage, cup plant leaves tend to be more rounded or triangular, with more prominently winged leaf stalks than wild quinine.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "a63-id-guide"
+            ]
+          },
+          {
+            "commonName": "Yellow coneflower",
+            "scientificName": "Ratibida pinnata",
+            "distinguishBy": "Seedling leaves tend to have a more heart-shaped, non-tapering base, unlike the tapered base of wild quinine.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "a63-id-guide"
+            ]
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Daisy-family contact allergy is possible; species-specific safety is not established.",
+        "kinds": [
+          "allergy"
+        ],
+        "rationale": "Clinical dermatology describes cross-sensitization within Asteraceae; this is a family-level precaution, not proof of a reaction to this species.",
+        "genericLineJustified": false,
+        "sourceIds": [
+          "a63-iowa",
+          "a-compositae-allergy"
+        ]
+      },
+      "openQuestions": [
+        "Do not confuse with Tanacetum parthenium or Parthenium hysterophorus in medicinal or chemistry literature. No verified species-specific respiratory, fever or bitter-tonic evidence located; the common name does not prove antipyretic effect.",
+        "Qualified botanical and clinical review required; do not activate."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "healingTraits",
+          "printed": "Burn poultice",
+          "issue": "Historical use does not establish safe modern treatment of burns.",
+          "sourceIds": [
+            "a63-usda"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 64,
+      "id": "pseudognaphalium-obtusifolium",
+      "scientificName": "Pseudognaphalium obtusifolium",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Pseudognaphalium obtusifolium (L.) Hilliard & B.L.Burtt",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "a64-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Cough soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a64-cherokee",
+            "a64-ethnobotany"
+          ],
+          "note": "Historical cough use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Pain relief",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a64-ethnobotany"
+          ],
+          "note": "Cherokee analgesic use reported."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cold support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a64-cherokee",
+            "a64-ethnobotany"
+          ],
+          "note": "Historical cold use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Aromatic",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "a64-ncsu"
+          ],
+          "note": "Crushed leaves described as aromatic."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a64-cherokee"
+          ],
+          "note": "Historical infusion of herb; individual organs not specified."
+        },
+        {
+          "section": "preparations",
+          "item": "Incense",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Sachet",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Dried Flowers",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Quercetin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Apigenin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Terpenoids",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Stems",
+            "detail": "Silvery green stems with dense white woolly hairs."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Narrow elliptical blades."
+          },
+          {
+            "trait": "Leaf underside",
+            "detail": "Dense white wool."
+          },
+          {
+            "trait": "Bracts",
+            "detail": "Woolly bases."
+          }
+        ],
+        "habitat": "Open areas including woodland, sandy pineland, dunes and disturbed roadsides.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "a64-ncsu"
+        ],
+        "habitatSourceIds": [
+          "a64-ncsu"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Macoun’s cudweed",
+            "distinguishBy": "Macoun’s cudweed leaf bases continue down the stem as narrow wings; the leaves of P. obtusifolium do not form these wings.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "coord-64-key"
+            ],
+            "scientificName": "Pseudognaphalium macounii"
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Daisy-family contact allergy is possible; species-specific safety is not established.",
+        "kinds": [
+          "allergy"
+        ],
+        "rationale": "Clinical dermatology describes cross-sensitization within Asteraceae; this is a family-level precaution, not proof of a reaction to this species.",
+        "genericLineJustified": false,
+        "sourceIds": [
+          "a64-ncsu",
+          "a-compositae-allergy"
+        ]
+      },
+      "openQuestions": [
+        "Review lists several species-specific flavonoids, not printed quercetin or apigenin; adjacent species rows are not evidence. Individual parts and incense, sachet, dried flowers uses unresolved.",
+        "No sufficiently documented comparative look-alike distinction found in accessible search; botanical review required.",
+        "Qualified botanical and clinical review required; do not activate.",
+        "Coordinator found a botanical comparison; toxic-confusion screening remains incomplete and the comparison alone cannot establish identification."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 65,
+      "id": "nelumbo-lutea",
+      "scientificName": "Nelumbo lutea",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Nelumbo lutea Willd.",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "a65-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Edible rhizome",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a65-uf",
+            "a65-dnr"
+          ],
+          "note": "Historical rhizome food use; no present safety recommendation."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed nutrition",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Dietary fiber",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Rhizome",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a65-uf",
+            "a65-dnr"
+          ],
+          "note": "Historical rhizome use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a65-uf"
+          ],
+          "note": "Historical seed food use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a65-uf"
+          ],
+          "note": "Young leaf food use documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Boiled",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Roasted",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a65-uf"
+          ],
+          "note": "Historical seed food preparation."
+        },
+        {
+          "section": "preparations",
+          "item": "Flour",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a65-uf"
+          ],
+          "note": "Historical seed flour preparation."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Nuciferine",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "sourceIds": [
+            "a65-cir"
+          ],
+          "note": "Documented in N. nucifera; candidate American lotus isolation study inaccessible (https://www.sciencedirect.com/science/article/abs/pii/0040402063800253)."
+        },
+        {
+          "printed": "Quercetin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Starch",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a65-dnr"
+          ],
+          "note": "Tubers described as starchy."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Round shield-like leaves float or rise above water."
+          },
+          {
+            "trait": "Petiole",
+            "detail": "Attaches at the center of leaf."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Large pale-yellow flowers with numerous petals."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Flattened spongy seed-bearing head."
+          },
+          {
+            "trait": "Growth",
+            "detail": "Leaves arise from submerged rhizomes."
+          }
+        ],
+        "habitat": "Lakes, still streams and river backwaters.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "a65-dnr",
+          "a65-uf"
+        ],
+        "habitatSourceIds": [
+          "a65-dnr",
+          "a65-uf"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Water lilies",
+            "distinguishBy": "American lotus has round unnotched blades with a centrally attached stalk; typical water-lily blades have a deep notch.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "coord-65-mizzou"
+            ]
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Species-specific toxicity, interaction and pregnancy safety were not established in available searches. No safety clearance."
+      },
+      "openQuestions": [
+        "American lotus alkaloid paper inaccessible; do not infer safety of N. lutea from N. nucifera. Seed nutrient composition, fiber, antioxidant evidence and quercetin unresolved. Water lily comparison and medicinal human safety need review.",
+        "No sufficiently documented comparative look-alike distinction found in accessible search; botanical review required.",
+        "Qualified botanical and clinical review required; do not activate.",
+        "Coordinator found a botanical comparison; toxic-confusion screening remains incomplete and the comparison alone cannot establish identification."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 66,
+      "id": "erigeron-annuus",
+      "scientificName": "Erigeron annuus",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Erigeron annuus (L.) Desf.",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "a66-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Skin soothing",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Astringent",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Insect repellent",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a66-wildflower"
+          ],
+          "note": "Historic belief concerning dried flowers and fleas; efficacy unverified."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-inflam.",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "a66-review"
+          ],
+          "note": "Extract pharmacological activity reviewed, not established clinical treatment."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-diabetic",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a66-review"
+          ],
+          "note": "Chinese traditional use for diabetes reported; extract studies do not establish human benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "a66-review"
+          ],
+          "note": "Extract pharmacological activity, no demonstrated human effect."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Greens",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Poultice",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Sachet",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Flavonoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a66-review"
+          ],
+          "note": "Review describes flavonoids in various extracts."
+        },
+        {
+          "printed": "Tannins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Terpenoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a66-review"
+          ],
+          "note": "Review describes terpenoids in various extracts."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Stem",
+            "detail": "Upright with spreading hairs."
+          },
+          {
+            "trait": "Stem leaves",
+            "detail": "Broad-lance to elliptical, toothed."
+          },
+          {
+            "trait": "Basal leaves",
+            "detail": "Usually gone by flowering."
+          },
+          {
+            "trait": "Flower heads",
+            "detail": "Broad yellow centers ringed by numerous narrow white rays."
+          },
+          {
+            "trait": "Branches",
+            "detail": "Heads occur on short terminal branches."
+          }
+        ],
+        "habitat": "Fields, meadows, roadsides and other disturbed soils.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "a66-ncflora"
+        ],
+        "habitatSourceIds": [
+          "a66-ncflora"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Prairie fleabane",
+            "scientificName": "Erigeron strigosus",
+            "distinguishBy": "Prairie fleabane tends to have narrower leaves and short appressed hairs; annual fleabane has broader toothed leaves and spreading stem hairs.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "a66-ncflora"
+            ]
+          },
+          {
+            "commonName": "Philadelphia fleabane",
+            "scientificName": "Erigeron philadelphicus",
+            "distinguishBy": "Philadelphia fleabane retains prominent basal leaves while annual fleabane usually lacks them at flowering; rays may be pink-tinged.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "a66-ncflora"
+            ]
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Daisy-family contact allergy is possible; species-specific safety is not established.",
+        "kinds": [
+          "allergy"
+        ],
+        "rationale": "Clinical dermatology describes cross-sensitization within Asteraceae; this is a family-level precaution, not proof of a reaction to this species.",
+        "genericLineJustified": false,
+        "sourceIds": [
+          "a66-wildflower",
+          "a-compositae-allergy"
+        ]
+      },
+      "openQuestions": [
+        "Chemistry studies of aerial organs do not document these organs as usable medicinal parts. Skin, astringency, tannins and preparations remain unresolved. Kew uses Desf. author citation while regional flora and review use Pers.; retain printed binomial.",
+        "Qualified botanical and clinical review required; do not activate."
+      ],
+      "confidence": "low"
+    }
+  ],
+  "sources": [
+    {
+      "id": "a-compositae-allergy",
+      "kind": "other",
+      "title": "Compositae allergy",
+      "organization": "DermNet",
+      "url": "https://dermnetnz.org/topics/compositae-allergy",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a62-kew",
+      "kind": "database",
+      "title": "Eriogonum fasciculatum Benth.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:694152-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a62-nps",
+      "kind": "government",
+      "title": "Plants of Casa Grande Ruins National Monument",
+      "organization": "National Park Service",
+      "url": "https://irma.nps.gov/DataStore/FileSource/Get/2185702?filename=PlantsOfCAGR_NRR2012534_2185702.pdf#page=64",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a62-ohlone",
+      "kind": "university",
+      "title": "California buckwheat",
+      "organization": "Santa Clara University Ohlone Heritage Hub",
+      "url": "https://www.scu.edu/community-heritage-lab/ohlone-heritage-hub/ohlone-native-plant-garden/california-buckwheat/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a62-profile",
+      "kind": "government",
+      "title": "Plant Profile for Eriogonum fasciculatum, updated 2018",
+      "organization": "RCRCD and USDA Forest Service",
+      "url": "https://www.rcrcd.org/files/a4ce0561f/Montalvo%2Bet%2Bal%2B2018_Eriogonum%2Bfasciculatum_2018Update_urls2020.pdf#page=16",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a62-usda",
+      "kind": "government",
+      "title": "California buckwheat plant guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_erfa2.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a63-iowa",
+      "kind": "flora",
+      "title": "Prairie Plants of Iowa: Parthenium integrifolium",
+      "organization": "University of Iowa Press",
+      "url": "https://uipress.lib.uiowa.edu/ppi/display.php?record=Parthenium_integrifolium",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a63-itis",
+      "kind": "database",
+      "title": "Parthenium integrifolium",
+      "organization": "ITIS",
+      "url": "https://www.itis.gov/servlet/SingleRpt/SingleRpt?print_version=PRT&search_topic=TSN&search_value=38166&source=to_print",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a63-usda",
+      "kind": "government",
+      "title": "Wild quinine plant guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_pain3.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a64-cherokee",
+      "kind": "journal",
+      "title": "The Phytochemistry of Cherokee Aromatic Medicinal Plants",
+      "organization": "Medicines",
+      "url": "https://www.mdpi.com/2305-6320/5/4/121?type=check_update&version=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a64-ethnobotany",
+      "kind": "university",
+      "title": "Medicinal Plant Spread Sheet",
+      "organization": "University of Kansas American Indian Health and Diet Project",
+      "url": "https://aihd.ku.edu/health/documents/MedicinalPlantsSpreadSheet.pdf#page=12",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a64-kew",
+      "kind": "database",
+      "title": "Pseudognaphalium obtusifolium",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:909626-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a64-ncsu",
+      "kind": "university",
+      "title": "Fragrant Cudweed",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/pseudognaphalium-obtusifolium/common-name/fragrant-cudweed/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a65-cir",
+      "kind": "monograph",
+      "title": "Safety Assessment of Nelumbo nucifera-Derived Ingredients",
+      "organization": "Cosmetic Ingredient Review",
+      "url": "https://cir-safety.org/sites/default/files/FR_NelumboNucifera_092025_02_0.pdf#page=7",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a65-dnr",
+      "kind": "government",
+      "title": "Yellow Lotus",
+      "organization": "Minnesota DNR",
+      "url": "https://www.dnr.state.mn.us/aquatic_plants/floatingleaf_plants/yellow_lotus.html",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a65-kew",
+      "kind": "database",
+      "title": "Nelumbo lutea Willd.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:605419-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a65-uf",
+      "kind": "university",
+      "title": "American Lotus, Yellow Lotus: Nelumbo lutea",
+      "organization": "University of Florida IFAS",
+      "url": "https://ask.ifas.ufl.edu/publication/AG380/pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a66-kew",
+      "kind": "database",
+      "title": "Erigeron annuus (L.) Desf.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:203539-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a66-ncflora",
+      "kind": "flora",
+      "title": "Annual Fleabane species account",
+      "organization": "Vascular Plants of North Carolina",
+      "url": "https://auth1.dpr.ncparks.gov/flora/plant_list.php?name_sn=Erigeron+annuus",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a66-review",
+      "kind": "journal",
+      "title": "Phytochemistry and biological activity of Erigeron annuus (L.) Pers.",
+      "organization": "Naunyn-Schmiedeberg’s Archives of Pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37178275/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a66-wildflower",
+      "kind": "university",
+      "title": "Erigeron annuus",
+      "organization": "Lady Bird Johnson Wildflower Center",
+      "url": "https://www.wildflower.org/plants/result.php?id_plant=ERAN",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "coord-62-ucla",
+      "kind": "university",
+      "title": "Coastal California buckwheat: botanical description",
+      "organization": "UCLA Santa Monica Mountains flora",
+      "url": "https://www.smmflowers.org/mobile/ANF-descriptions/Eriogonum_fasciculatum_foliolosum_UCLA_SantaMonicas.pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "coord-64-key",
+      "kind": "flora",
+      "title": "Pseudognaphalium dichotomous key",
+      "organization": "Native Plant Trust",
+      "url": "https://gobotany.nativeplanttrust.org/dkey/pseudognaphalium/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "coord-65-mizzou",
+      "kind": "university",
+      "title": "American lotus identification",
+      "organization": "University of Missouri Extension",
+      "url": "https://weedid.missouri.edu/weedinfo.cfm?weed_id=359",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a63-id-guide",
+      "kind": "government",
+      "title": "Prairie Seedling and Seeding Evaluation Guide",
+      "organization": "Iowa Department of Transportation",
+      "url": "https://secure.iowadot.gov/lrtf/docs/prairieseedlingguide.pdf#page=35",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

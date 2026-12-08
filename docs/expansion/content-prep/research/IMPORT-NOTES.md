@@ -1,0 +1,3 @@
+# Import notes
+
+Isolated content-prep branch only; no activation, deployment, collection assignment, scanner eligibility, XP changes, name replacement, artwork or printed-data overwrite. Source registration and owner naming decisions remain pending. #57 preserve Eupatorium perfoliatum; #123 preserve Balsamorhiza sagittata and distinguish Kew/GBIF versus USDA usage; #124 preserve Chamerion angustifolium and distinguish GBIF versus Kew mapping. See original checkpoint for authority URLs. Supplemental caution is editorial, not printed. All 85 require qualified botanical and clinical review, regardless of validation. The Usable Parts Guide PDF was not supplied. Incomplete batches must not be imported as finished.

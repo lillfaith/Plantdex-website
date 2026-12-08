@@ -1,0 +1,1089 @@
+{
+  "schemaVersion": 1,
+  "batch": 9,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 97,
+      "id": "ilex-vomitoria",
+      "scientificName": "Ilex vomitoria",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Ilex vomitoria",
+        "sourceIds": [
+          "lane-c-ilex-vomitoria"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Alertness",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted searches found caffeine composition and historical stimulant use but no direct species-level human alertness trial."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Mental focus",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No adequate human focus study located; association consumer descriptions are not clinical evidence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Mild stimulant",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-yaupon-assoc"
+          ],
+          "note": "Historically consumed as stimulating beverage; magnitude unverified."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Trade association describes polyphenols; no species-specific clinical efficacy demonstrated."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Caffeine source",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-yaupon-assoc"
+          ],
+          "note": "Association reports caffeine in yaupon leaf beverage; independent analytical candidates could not be opened."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-ilex-vomitoria"
+          ],
+          "note": "Historical ceremonial leaf tea."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Twig",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Sources reviewed specify leaves; twig use not confirmed."
+        },
+        {
+          "section": "preparations",
+          "item": "Roasted Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-yaupon-assoc"
+          ],
+          "note": "Association documents historical roasting and brewing."
+        },
+        {
+          "section": "preparations",
+          "item": "Dried Tea",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-yaupon-assoc"
+          ],
+          "note": "Association describes loose-leaf and bagged tea; not evidence of home preparation safety."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Caffeine",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-yaupon-assoc"
+          ],
+          "note": "Reported in leaf beverage; industry source, direct chemistry study inaccessible."
+        },
+        {
+          "printed": "Theobromine",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-yaupon-assoc"
+          ],
+          "note": "Reported in leaf beverage; analytical verification needed."
+        },
+        {
+          "printed": "Chlorogenic acid",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-yaupon-assoc"
+          ],
+          "note": "Reported in leaves; analytical verification needed."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Evergreen woody shrub or small tree, often forming thickets."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Small leathery green leaves without sharp holly spines."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Bright red fruits on female shrubs."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Male and female flowers occur on separate plants."
+          }
+        ],
+        "habitat": "Coastal and other southeastern sites tolerating flooding, drought and salt spray.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "lane-c-ilex-vomitoria"
+        ],
+        "habitatSourceIds": [
+          "lane-c-ilex-vomitoria"
+        ],
+        "lookalikes": [],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Yaupon fruits can cause nausea, vomiting and diarrhea. Leaf beverages contain caffeine; the printed stimulant claims do not establish safety.",
+        "kinds": [
+          "toxicity",
+          "preparation",
+          "other"
+        ],
+        "rationale": "Extension lists fruit poisoning and historical leaf use. Industry reports caffeine; clinical safety review pending.",
+        "sourceIds": [
+          "lane-c-ilex-vomitoria",
+          "lane-c-yaupon-assoc"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Open analytical papers DOI 10.1016/j.afres.2026.102186 and 10.1021/acs.jafc.8b07168; accessible search entries but direct opens failed.",
+        "Clarify caffeine contraindications, interactions and other holly species confusion.",
+        "Species-specific look-alike comparison remains unresolved after botanical and safety research; expert review needed."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 98,
+      "id": "morella-cerifera",
+      "scientificName": "Morella cerifera",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Morella cerifera",
+        "synonyms": [
+          "Myrica cerifera"
+        ],
+        "note": "Supplied GBIF accepts printed Morella; NC State uses Myrica cerifera and lists Morella as previously known name. Preserve printed identity.",
+        "sourceIds": [
+          "lane-c-myrica-cerifera",
+          "lane-c-waxmyrtle-ethno"
+        ],
+        "gbifId": 3168995
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Breath freshening",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Traditional sore-throat use does not establish breath freshening; targeted search did not verify."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Insect repellent",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-waxmyrtle-ethno"
+          ],
+          "note": "Historical planting to deter fleas; efficacy unverified."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fever aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-waxmyrtle-ethno"
+          ],
+          "note": "Documented traditional leaf and stem use for fever."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Dysentery aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted search found traditional root/bark and leaf uses, but no reliable direct dysentery evidence read."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antibacterial",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "lane-c-waxmyrtle-lab"
+          ],
+          "note": "Undergraduate conference abstract reports inhibition of selected bacterial species in vitro, not clinical effect."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antimicrob.",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "lane-c-waxmyrtle-lab"
+          ],
+          "note": "Only bacterial assays reported, not a broad antimicrobial human benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-waxmyrtle-ethno"
+          ],
+          "note": "Historical leaf medicinal use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Berry",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Botany documents fruit wax; medicinal or preparation use not established."
+        },
+        {
+          "section": "preparations",
+          "item": "Seasoning",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Ethnobotany source records leaves used to improve flavor in herbal mixtures, not general culinary seasoning."
+        },
+        {
+          "section": "preparations",
+          "item": "Candle Wax",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Extension describes wax fruit covering; candle use not directly verified in opened text."
+        },
+        {
+          "section": "preparations",
+          "item": "Soap",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Search did not establish documented species-specific soap preparation."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Myricetin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Ethnobotany compilation names myricitrin, not free myricetin directly."
+        },
+        {
+          "printed": "Quercetin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted search did not confirm species-specific quercetin chemistry."
+        },
+        {
+          "printed": "Terpenes",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-waxmyrtle-ethno"
+          ],
+          "note": "Secondary compilation lists triterpenoids myricadiol, taraxerol and taraxerone; verify original chemical source."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Narrow leaves tapering toward base."
+          },
+          {
+            "trait": "Leaf glands",
+            "detail": "Yellow resin glands on lower leaf surface."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Gray sessile clustered fruits on older twigs with waxy coating."
+          },
+          {
+            "trait": "Habit",
+            "detail": "Usually evergreen woody shrub or small tree."
+          }
+        ],
+        "habitat": "Coastal, swampy and dry upland situations; tolerant of salt spray.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "lane-c-myrica-cerifera"
+        ],
+        "habitatSourceIds": [
+          "lane-c-myrica-cerifera"
+        ],
+        "lookalikes": [],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: An ethnobotany compilation cautions against pregnancy use; the clinical basis and safety of preparations remain unverified.",
+        "kinds": [
+          "pregnancy",
+          "preparation"
+        ],
+        "rationale": "Precaution is not proof of risk magnitude; independent clinical corroboration required.",
+        "sourceIds": [
+          "lane-c-waxmyrtle-ethno"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Confirm clinical pregnancy precaution and species-specific compound evidence; verify candle/soap uses.",
+        "Species-specific look-alike comparison remains unresolved after botanical and safety research; expert review needed."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 99,
+      "id": "aralia-spinosa",
+      "scientificName": "Aralia spinosa",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Aralia spinosa L.",
+        "sourceIds": [
+          "lane-c-cherokee"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Toothache aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-uga-trees"
+          ],
+          "note": "Historical use for toothache; not clinical analgesia."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-rheumatic",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-uga-trees"
+          ],
+          "note": "Historical arthritis and rheumatism use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-uga-trees"
+          ],
+          "note": "Historical lung and throat use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Astringent",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted species search and cited ethnobotany did not establish astringent effect."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Shoot",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Specific safe shoot use unverified."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Specific stem use unverified."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Leaf chemical evidence and cyanogenesis do not establish safe use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Bark",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-uga-trees"
+          ],
+          "note": "Historical medicinal part; dermatitis and ingestion risk."
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Shoot",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Preparation safety not established; cyanogenesis research materially raises safety concern."
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-uga-trees"
+          ],
+          "note": "Historical infusion listed; not safe-use evidence."
+        },
+        {
+          "section": "preparations",
+          "item": "Poultice",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-uga-trees"
+          ],
+          "note": "Historical poultice listed; contact risks."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Saponins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Indexed phytochemical paper was not successfully opened; no approved evidence for saponins located."
+        },
+        {
+          "printed": "Terpenoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-cherokee"
+          ],
+          "note": "Leaf oils contain myrcene, caryophyllene and related terpenes."
+        },
+        {
+          "printed": "Phenolics",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Indexed phytochemical paper could not be read directly; review focused on essential oil."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Stem",
+            "detail": "Sparse upright club-like stems with sharp spines."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Very large compound leaves crowded toward stem tops."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Large late-summer flower clusters."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Round black drupes borne in clusters."
+          }
+        ],
+        "habitat": "Edges of woods, fields, moist streamside woods and pastures.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "lane-c-aralia-spinosa"
+        ],
+        "habitatSourceIds": [
+          "lane-c-aralia-spinosa"
+        ],
+        "lookalikes": [],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Leaves and floral parts can release cyanide at some developmental stages. Bark and roots can irritate skin; ingestion of toxic parts may cause vomiting and diarrhea. Do not rely on the printed cooked-shoot preparation.",
+        "kinds": [
+          "toxicity",
+          "contact",
+          "preparation"
+        ],
+        "rationale": "Primary analytical study confirms cyanogenesis; NC Extension lists toxic bark, roots and unripe fruit.",
+        "sourceIds": [
+          "lane-c-aralia-spinosa",
+          "lane-c-aralia-cyanogenesis"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Review species-specific cyanogenic chemistry and clinical implications, especially printed cooked shoots; verify candidate detailed UHPLC article.",
+        "Species-specific look-alike comparison remains unresolved after botanical and safety research; expert review needed."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "back.preparations",
+          "printed": "Cooked Shoot",
+          "issue": "REVIEW BLOCKER: cyanogenic chemistry documented; no safe preparation established.",
+          "sourceIds": [
+            "lane-c-aralia-cyanogenesis"
+          ]
+        },
+        {
+          "field": "back.usableParts",
+          "printed": "Leaf",
+          "issue": "REVIEW BLOCKER: cyanogenesis identified in some leaves.",
+          "sourceIds": [
+            "lane-c-aralia-cyanogenesis"
+          ]
+        },
+        {
+          "field": "back.usableParts",
+          "printed": "Bark",
+          "issue": "REVIEW BLOCKER: bark listed as poison part and dermatitis risk.",
+          "sourceIds": [
+            "lane-c-aralia-spinosa"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 100,
+      "id": "amelanchier-canadensis",
+      "scientificName": "Amelanchier canadensis",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Amelanchier canadensis",
+        "sourceIds": [
+          "lane-c-serviceberry-usda"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Deworming",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-serviceberry-usda"
+          ],
+          "note": "Historical ROOT-BARK use to expel worms; not fruit or clinical treatment."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted compound and nutrition searches did not establish species-specific clinical antioxidation."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-serviceberry-usda"
+          ],
+          "note": "Historical root-bark use for indigestion and diarrhea; not fruit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Dietary fiber",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific analyzed nutrient fiber profile not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Energy source",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific quantified energy composition not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Berry",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-serviceberry-usda"
+          ],
+          "note": "Plant guide describes fruit use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-serviceberry-usda"
+          ],
+          "note": "Wood recorded for craft, not ingestion."
+        },
+        {
+          "section": "preparations",
+          "item": "Fresh Fruit",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-serviceberry-usda"
+          ],
+          "note": "Plant guide describes fresh historical/current fruit use; not safety endorsement."
+        },
+        {
+          "section": "preparations",
+          "item": "Jam",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-serviceberry-usda"
+          ],
+          "note": "Plant guide documents jam use."
+        },
+        {
+          "section": "preparations",
+          "item": "Dried Fruit",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-serviceberry-usda"
+          ],
+          "note": "Plant guide documents dried fruit uses."
+        },
+        {
+          "section": "preparations",
+          "item": "Woodcraft",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-serviceberry-usda"
+          ],
+          "note": "Plant guide describes wooden handles and rods."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Castalagin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted exact-species chemistry search did not establish direct compound evidence; other Amelanchier species cannot be extrapolated."
+        },
+        {
+          "printed": "Vescalagin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted exact-species chemistry search did not establish direct compound evidence; other Amelanchier species cannot be extrapolated."
+        },
+        {
+          "printed": "Hyperoside",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted exact-species chemistry search did not establish direct compound evidence; other Amelanchier species cannot be extrapolated."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Often clumped deciduous shrub or small understory tree."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "White five-petaled flowers in spring racemes before leaves unfold."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Alternate elliptical toothed blades."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Purple berry-like fruit following bloom."
+          }
+        ],
+        "habitat": "Swamps, bogs, thickets, lowlands and woodland understory.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "lane-c-amelanchier-canadensis",
+          "lane-c-serviceberry-usda"
+        ],
+        "habitatSourceIds": [
+          "lane-c-amelanchier-canadensis",
+          "lane-c-serviceberry-usda"
+        ],
+        "lookalikes": [],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Search did not establish an adequate species-specific safety profile; no clearance."
+      },
+      "openQuestions": [
+        "Clinical safety evidence and possible seed toxicity not established; confirm look-alikes and hard-to-distinguish congeners.",
+        "Species-specific look-alike comparison remains unresolved after botanical and safety research; expert review needed."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "back.healingTraits",
+          "printed": "Deworming",
+          "issue": "Historical record relates to root-bark rather than printed usable parts and is not clinical evidence.",
+          "sourceIds": [
+            "lane-c-serviceberry-usda"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 101,
+      "id": "vitis-rotundifolia",
+      "scientificName": "Vitis rotundifolia",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Vitis rotundifolia",
+        "sourceIds": [
+          "lane-c-vitis-rotundifolia"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Metabolic health",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "NCI describes potential anti-lipidemic mechanisms, not demonstrated metabolic-health clinical benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-cancer",
+          "status": "CONFLICTING",
+          "sourceIds": [
+            "lane-c-muscadine-nci",
+            "lane-c-muscadine-trial"
+          ],
+          "note": "Preclinical mechanisms described by NCI, but randomized human prostate cancer trial found no significant PSA benefit and stopped for futility. No treatment claim justified."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Glucose reg.",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted human metabolic/glucose search did not establish benefit for species."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Hydration",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific hydration claim not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant-rich",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "lane-c-muscadine-nci"
+          ],
+          "note": "Extract chemistry and potential antioxidant mechanisms; not a demonstrated human benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fruit",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-vitis-rotundifolia"
+          ],
+          "note": "Fruit use documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific medicinal or leaf preparation evidence not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Shoot",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific usable shoot evidence not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific usable stem evidence not established."
+        },
+        {
+          "section": "preparations",
+          "item": "Fresh Fruit",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-vitis-rotundifolia"
+          ],
+          "note": "Extension records fruit use; not endorsement of wild ingestion."
+        },
+        {
+          "section": "preparations",
+          "item": "Juice",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Opened species-specific reference discusses wine, not juice directly."
+        },
+        {
+          "section": "preparations",
+          "item": "Jam",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted search did not establish species-specific jam evidence in opened source."
+        },
+        {
+          "section": "preparations",
+          "item": "Stuffed Leaf",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No species-specific evidence of this preparation found."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Resveratrol",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-muscadine-nci"
+          ],
+          "note": "Reported in muscadine grape extract."
+        },
+        {
+          "printed": "Ellagic acid",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-muscadine-nci"
+          ],
+          "note": "Reported in muscadine grape extract."
+        },
+        {
+          "printed": "Cyanidin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "NCI mentions anthocyanin diglucosides without naming cyanidin directly; targeted search insufficient."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Tendrils",
+            "detail": "Simple unbranched tendrils."
+          },
+          {
+            "trait": "Bark",
+            "detail": "Smooth, non-peeling brownish bark."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Nearly circular, shiny blades with blunt teeth."
+          },
+          {
+            "trait": "Fruits",
+            "detail": "Large thick-skinned bronze or purplish-black fruits singly or in small groups."
+          }
+        ],
+        "habitat": "Woodlands, thickets, roadsides and swamps.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "lane-c-vitis-rotundifolia"
+        ],
+        "habitatSourceIds": [
+          "lane-c-vitis-rotundifolia"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Common moonseed",
+            "scientificName": "Menispermum canadense",
+            "dangerous": "yes",
+            "distinguishBy": "Muscadine vines bear unbranched tendrils; moonseed climbs by twining without tendrils and each fruit contains a single crescent-shaped seed rather than the round or pear-shaped grape seeds.",
+            "risk": "Moonseed fruit is poisonous to humans.",
+            "sourceIds": [
+              "lane-c-vitis-rotundifolia",
+              "lane-c-moonseed",
+              "lane-c-moonseed-extension"
+            ]
+          }
+        ],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Poisonous moonseed fruits can resemble wild grapes. Muscadine has unbranched tendrils, while moonseed lacks tendrils and its fruit has one crescent-shaped seed. Do not use these characters alone to determine identity.",
+        "kinds": [
+          "lookalike",
+          "toxicity"
+        ],
+        "rationale": "Extension explicitly documents poisonous moonseed grape confusion.",
+        "sourceIds": [
+          "lane-c-vitis-rotundifolia",
+          "lane-c-moonseed",
+          "lane-c-moonseed-extension"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Confirm species-specific fruit food composition and cyanidin chemical form; clinical review of extract interactions."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "back.healingTraits",
+          "printed": "Anti-cancer",
+          "issue": "REVIEW BLOCKER: randomized human trial found no significant PSA outcome benefit; not cancer treatment.",
+          "sourceIds": [
+            "lane-c-muscadine-trial"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "lane-c-ilex-vomitoria",
+      "kind": "university",
+      "title": "Ilex Vomitoria",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/ilex-vomitoria/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-yaupon-assoc",
+      "kind": "other",
+      "title": "American Yaupon Association: Yaupon story and FAQ",
+      "organization": "American Yaupon Association",
+      "url": "https://www.yauponamerica.org/home-1-1-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-myrica-cerifera",
+      "kind": "university",
+      "title": "Myrica Cerifera",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/myrica-cerifera/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-waxmyrtle-ethno",
+      "kind": "other",
+      "title": "Wax Myrtle",
+      "organization": "NC Native Ethnobotany Project",
+      "url": "https://www.ncnativeethnobotany.org/wax-myrtle",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-waxmyrtle-lab",
+      "kind": "other",
+      "title": "Antimicrobial Activity of Crude Leaf Extracts from Native Southeastern Shrubs: Callicarpa americana and Morella cerifera",
+      "organization": "Auburn University at Montgomery undergraduate research abstract book",
+      "url": "https://digitalarchives.aum.edu/sites/default/files/2024-05/2013%20UGR%20-%20Abstract%20Book%20-%20Final.pdf#page=11",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-aralia-spinosa",
+      "kind": "university",
+      "title": "Aralia Spinosa",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/aralia-spinosa/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-uga-trees",
+      "kind": "university",
+      "title": "Native Medicinal Trees of Georgia",
+      "organization": "University of Georgia",
+      "url": "https://resources.ipmcenters.org/resource.cfm?rid=24218#page=34",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-cherokee",
+      "kind": "journal",
+      "title": "The Phytochemistry of Cherokee Aromatic Medicinal Plants",
+      "organization": "Medicines",
+      "url": "https://www.mdpi.com/2305-6320/5/4/121",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-aralia-cyanogenesis",
+      "kind": "journal",
+      "title": "Cyanogenesis in Aralia spinosa (Araliaceae)",
+      "organization": "Planta Medica",
+      "url": "https://www.thieme-connect.de/products/ejournals/pdf/10.1055/a-1671-5525.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-amelanchier-canadensis",
+      "kind": "university",
+      "title": "Amelanchier Canadensis",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/amelanchier-canadensis/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-serviceberry-usda",
+      "kind": "government",
+      "title": "Canadian Serviceberry Plant Guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_amca4.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-vitis-rotundifolia",
+      "kind": "university",
+      "title": "Vitis Rotundifolia",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/vitis-rotundifolia/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-muscadine-nci",
+      "kind": "government",
+      "title": "Muscadine grape extract",
+      "organization": "National Cancer Institute",
+      "url": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/muscadine-grape-extract",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-muscadine-trial",
+      "kind": "journal",
+      "title": "Muscadine Grape Skin Extract in Biochemically Recurrent Prostate Cancer: A Randomized, Placebo-Controlled, Biomarker-Enriched Trial",
+      "organization": "PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40325900/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-moonseed",
+      "kind": "university",
+      "title": "Common Moonseed (Menispermum canadense)",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/menispermum-canadense/common-name/common-moonseed/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-moonseed-extension",
+      "kind": "university",
+      "title": "Grape or Moonseed #340623",
+      "organization": "Ask Extension",
+      "url": "https://ask.extension.org/kb/faq.php?id=340623",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

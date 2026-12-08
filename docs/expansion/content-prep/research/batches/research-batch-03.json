@@ -1,0 +1,1277 @@
+{
+  "schemaVersion": 1,
+  "batch": 3,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 67,
+      "id": "rumex-crispus",
+      "scientificName": "Rumex crispus",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Rumex crispus L.",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "a67-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Anti-parasitic",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a67-usfs"
+          ],
+          "note": "Historical root use for digestion."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Iron source",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a67-usfs"
+          ],
+          "note": "Root historically described as iron source; no quantitative bioavailability evidence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Laxative",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a67-usfs",
+            "a67-prosea"
+          ],
+          "note": "Historical root use for constipation; anthraquinones are laxative constituents, not proof of safe use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antimicrob.",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a67-usfs"
+          ],
+          "note": "Historical food and medicinal leaf use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a67-usfs"
+          ],
+          "note": "Historical medicinal root."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Greens",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a67-usfs"
+          ],
+          "note": "Historical potherb use; oxalate risk unresolved."
+        },
+        {
+          "section": "preparations",
+          "item": "Flour",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Dye",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a67-usfs"
+          ],
+          "note": "Historical dye use."
+        },
+        {
+          "section": "preparations",
+          "item": "Roasted Seed",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Emodin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a67-anthraquinone",
+            "a67-prosea"
+          ],
+          "note": "Compound isolated from R. crispus roots and reported from aerial parts."
+        },
+        {
+          "printed": "Chrysophanol",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a67-anthraquinone",
+            "a67-prosea"
+          ],
+          "note": "Compound isolated from R. crispus roots and reported from aerial parts."
+        },
+        {
+          "printed": "Physcion",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a67-anthraquinone",
+            "a67-prosea"
+          ],
+          "note": "Compound isolated from R. crispus roots and reported from aerial parts."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Rosette",
+            "detail": "Leaves radiate from base."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Long tapered blades with wavy margins."
+          },
+          {
+            "trait": "Flower clusters",
+            "detail": "Tiny greenish flowers darken rust-brown."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Papery smooth-edged wing-like covers around seeds."
+          },
+          {
+            "trait": "Stem",
+            "detail": "Tall flowering stem."
+          }
+        ],
+        "habitat": "Open disturbed fields, roadsides and damp soils.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "a67-umd",
+          "a67-usfs"
+        ],
+        "habitatSourceIds": [
+          "a67-umd",
+          "a67-usfs"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Broadleaf dock",
+            "scientificName": "Rumex obtusifolius",
+            "distinguishBy": "Broadleaf dock generally has flatter wider leaves and jagged-edged fruit valves; curly dock has wavy blade margins and smooth valve edges. Hybrids may complicate identification.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "a67-umd"
+            ]
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Oxalates in leaves, stems and seeds can pose kidney and systemic toxicity risks; root anthraquinones have laxative effects. Do not infer safety from historical food use.",
+        "kinds": [
+          "toxicity",
+          "preparation"
+        ],
+        "rationale": "USDA notes digestive and urinary effects of excessive leaf exposure; veterinary poisoning documents kidney injury and hypocalcemia. Human risk thresholds and preparation-specific safety not established.",
+        "sourceIds": [
+          "a67-usfs",
+          "a67-msd",
+          "a67-prosea"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Human exposure and kidney-stone caution need clinical review. Seed flour/roasted seed, stem use and anti-parasitic/antimicrobial claims not verified. Hybrid identification requires expert key.",
+        "Qualified botanical and clinical review required; do not activate."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "preparations",
+          "printed": "Cooked Greens",
+          "issue": "Traditional food use cannot establish a safe preparation or quantity; oxalate hazard.",
+          "sourceIds": [
+            "a67-usfs",
+            "a67-msd"
+          ]
+        },
+        {
+          "field": "preparations",
+          "printed": "Flour",
+          "issue": "Seed contains oxalates; safe preparation not established.",
+          "sourceIds": [
+            "a67-msd"
+          ]
+        },
+        {
+          "field": "preparations",
+          "printed": "Roasted Seed",
+          "issue": "Seed contains oxalates; roasting safety not established.",
+          "sourceIds": [
+            "a67-msd"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 68,
+      "id": "plantago-lanceolata",
+      "scientificName": "Plantago lanceolata",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Plantago lanceolata L.",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "a68-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Wound support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a68-ema",
+            "a68-review"
+          ],
+          "note": "Traditional topical leaf use for wounds; not clinical proof."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Bite soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a68-review"
+          ],
+          "note": "Traditional leaf use for insect stings/bites; no endorsement."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a68-ema"
+          ],
+          "note": "EMA traditional indication is dry cough and cold-related cough, not general respiratory treatment."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-inflam.",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a68-ema"
+          ],
+          "note": "EMA traditional indication for minor skin inflammation, not systemic efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a68-ema",
+            "a68-review"
+          ],
+          "note": "Leaf documented as traditional medicinal substance."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "a68-review"
+          ],
+          "note": "Seed mucilage documented in review; no safety or consumption advice."
+        },
+        {
+          "section": "preparations",
+          "item": "Salad",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a68-review"
+          ],
+          "note": "Historic leaf food use documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Greens",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Poultice",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Seed Fiber",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "a68-review"
+          ],
+          "note": "Seed mucilage reported, not equivalence to psyllium products."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Aucubin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a68-ema"
+          ],
+          "note": "Leaf iridoid described in EMA assessment."
+        },
+        {
+          "printed": "Acteoside",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a68-ema"
+          ],
+          "note": "Leaf standardization constituent."
+        },
+        {
+          "printed": "Mucilage",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a68-ema",
+            "a68-review"
+          ],
+          "note": "Leaf polysaccharide mucilage described; seed mucilage also reported."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Growth",
+            "detail": "Basal rosette."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Long narrow pointed blades."
+          },
+          {
+            "trait": "Veins",
+            "detail": "Three to five prominent lengthwise veins."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Tiny white flowers in a compact spike."
+          },
+          {
+            "trait": "Scapes",
+            "detail": "Slender and leafless."
+          }
+        ],
+        "habitat": "Developed landscapes and disturbed grassy areas.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "a68-umd"
+        ],
+        "habitatSourceIds": [
+          "a68-umd"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Broadleaf plantain",
+            "scientificName": "Plantago major",
+            "distinguishBy": "Broadleaf plantain has broad oval leaves; narrowleaf plantain has narrow lance-shaped leaves and a compact flower spike.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "a68-umd"
+            ]
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Ribwort plantain pollen or plant material may cause hypersensitivity. Pregnancy and breastfeeding safety are not established; seed preparations are not interchangeable with other plantain species.",
+        "kinds": [
+          "allergy",
+          "pregnancy",
+          "preparation"
+        ],
+        "rationale": "EMA assessment contraindicates hypersensitivity and notes inadequate pregnancy/lactation data; report is about leaf preparations, not generic seed use.",
+        "sourceIds": [
+          "a68-ema"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Species-specific cooked preparation and poultice methods not established in sources reviewed; flower medicinal use unresolved. Do not transfer seed-swelling directions from P. ovata or P. afra.",
+        "Qualified botanical and clinical review required; do not activate."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "preparations",
+          "printed": "Seed Fiber",
+          "issue": "Seed mucilage documented, but do not extrapolate clinical psyllium benefits or preparation safety.",
+          "sourceIds": [
+            "a68-review",
+            "a68-ema"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 69,
+      "id": "artemisia-vulgaris",
+      "scientificName": "Artemisia vulgaris",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Artemisia vulgaris L.",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "a69-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Bitter tonic",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a69-anses"
+          ],
+          "note": "Historical aperitif use described, not clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Appetite aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a69-anses"
+          ],
+          "note": "Traditional aperitif use recorded."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Menstrual aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a69-nccih",
+            "a69-anses"
+          ],
+          "note": "Historical gynecological use incl. painful menstruation, not efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a69-anses"
+          ],
+          "note": "ANSES lists this part in traditional/herbal-product context; not a safety approval."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a69-anses"
+          ],
+          "note": "ANSES lists this part in traditional/herbal-product context; not a safety approval."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a69-anses"
+          ],
+          "note": "ANSES lists this part in traditional/herbal-product context; not a safety approval."
+        },
+        {
+          "section": "preparations",
+          "item": "Seasoning",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a69-poison"
+          ],
+          "note": "Dried leaf flavoring use recorded."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a69-poison"
+          ],
+          "note": "Historical leaf tea recorded; not safety endorsement."
+        },
+        {
+          "section": "preparations",
+          "item": "Incense",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Thujone",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a69-poison",
+            "a69-anses"
+          ],
+          "note": "Variable constituent of essential oil; may be absent in particular samples."
+        },
+        {
+          "printed": "Camphor",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a69-poison",
+            "a69-anses"
+          ],
+          "note": "Constituent of essential oil."
+        },
+        {
+          "printed": "Rutin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Stem",
+            "detail": "Upright stems can become reddish-brown and woody."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Deeply cut foliage with distinct aroma; ragweed leaves tend to be even more dissected."
+          },
+          {
+            "trait": "Flower heads",
+            "detail": "Small inconspicuous heads in terminal clusters."
+          },
+          {
+            "trait": "Growth",
+            "detail": "Spreads through rhizomes."
+          }
+        ],
+        "habitat": "Roadside and disturbed open ground, meadows and valleys.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "a69-mizzou",
+          "a69-uconn"
+        ],
+        "habitatSourceIds": [
+          "a69-mizzou",
+          "a69-uconn"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Common ragweed",
+            "scientificName": "Ambrosia artemisiifolia",
+            "distinguishBy": "Ragweed seedlings generally have more finely divided leaves without mugwort’s characteristic aroma.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "a69-mizzou"
+            ]
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Mugwort is contraindicated during pregnancy. Concentrated essential oil may cause seizures and other serious poisoning; breastfeeding safety is unknown. Pollen may cause allergy.",
+        "kinds": [
+          "toxicity",
+          "pregnancy",
+          "allergy",
+          "preparation"
+        ],
+        "rationale": "NCCIH advises against pregnancy use and finds no adequate human evidence; Missouri Poison Center identifies concentrated oil as hazardous; UConn notes pollen allergy.",
+        "sourceIds": [
+          "a69-nccih",
+          "a69-poison",
+          "a69-uconn"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Rutin, antioxidant and incense preparation not adequate in sources reviewed. Product-specific toxicity and interactions require clinical review.",
+        "Qualified botanical and clinical review required; do not activate."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "healingTraits",
+          "printed": "Menstrual aid",
+          "issue": "Broad claim could encourage hazardous self-use, particularly in pregnancy; traditional evidence only.",
+          "sourceIds": [
+            "a69-nccih",
+            "a69-poison"
+          ]
+        },
+        {
+          "field": "preparations",
+          "printed": "Tea",
+          "issue": "Oral safety is not established; historical use is not recommendation.",
+          "sourceIds": [
+            "a69-nccih"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 70,
+      "id": "leonurus-cardiaca",
+      "scientificName": "Leonurus cardiaca",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Leonurus cardiaca L.",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "a70-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Calming",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a70-ema"
+          ],
+          "note": "Traditional mild nervous tension use only."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Tension relief",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a70-ema"
+          ],
+          "note": "EMA traditional nervous tension indication."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Heart health",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a70-ema"
+          ],
+          "note": "Traditional nervous palpitations indication only after exclusion of serious disease; not broad heart benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Menstrual support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a70-ema-assessment"
+          ],
+          "note": "Historical emmenagogue use documented; potential uterine stimulation is a safety hazard."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a70-ema"
+          ],
+          "note": "Flowering portions documented; isolated flowers not independently validated."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a70-ema"
+          ],
+          "note": "Herbal tea from flowering parts included in traditional assessment."
+        },
+        {
+          "section": "preparations",
+          "item": "Tincture",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a70-ema",
+            "a70-ema-assessment"
+          ],
+          "note": "Traditional solvent preparations discussed."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Stachydrine",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a70-ema-assessment"
+          ],
+          "note": "Quantified in herb samples."
+        },
+        {
+          "printed": "Verbascoside",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Rutin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Three pointed lobes on lower foliage."
+          },
+          {
+            "trait": "Upper leaves",
+            "detail": "Less deeply dissected above."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Pale pink in small axillary clusters."
+          },
+          {
+            "trait": "Flower position",
+            "detail": "Groups extend from mid-stem to stem tip."
+          }
+        ],
+        "habitat": "Roadsides, waste ground, fields and meadows; also woodland edges.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "a70-ncflora"
+        ],
+        "habitatSourceIds": [
+          "a70-ncflora"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Siberian motherwort",
+            "scientificName": "Leonurus sibirica",
+            "distinguishBy": "Potential confusion with specimens having much narrower, more deeply divided leaf segments; expert confirmation needed.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "a70-ncflora"
+            ]
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Motherwort is contraindicated during pregnancy; lactation safety is insufficient. Heart symptoms can indicate serious disease and are not appropriate for self-treatment.",
+        "kinds": [
+          "pregnancy",
+          "other"
+        ],
+        "sourceIds": [
+          "a70-ema",
+          "a70-ema-assessment"
+        ],
+        "rationale": "EMA identifies uterine stimulation and pregnancy contraindication; traditional nervous heart complaints require medical exclusion of serious causes.",
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Specific leaf and stem usage not separate from flowering herb; verbascoside and rutin not established by the EMA report; potential interactions need clinical review.",
+        "Qualified botanical and clinical review required; do not activate."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "healingTraits",
+          "printed": "Heart health",
+          "issue": "Overbroad relative to EMA traditional indication for nervous palpitations after medical exclusion of serious causes.",
+          "sourceIds": [
+            "a70-ema"
+          ]
+        },
+        {
+          "field": "healingTraits",
+          "printed": "Menstrual support",
+          "issue": "May imply use despite pregnancy contraindication; historic use not demonstrated efficacy.",
+          "sourceIds": [
+            "a70-ema-assessment"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 71,
+      "id": "vernonia-noveboracensis",
+      "scientificName": "Vernonia noveboracensis",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Vernonia noveboracensis (L.) Michx.",
+        "authority": "Kew WCVP via MPNS",
+        "sourceIds": [
+          "a71-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Stomach aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a71-birch",
+            "a71-gobotany"
+          ],
+          "note": "Traditional Cherokee root infusion for ulcer-related pain/hemorrhage, not efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Hormone support",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Menstrual health",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a71-birch"
+          ],
+          "note": "Historical root use documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Decoction",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a71-birch"
+          ],
+          "note": "Historic root decoction in childbirth-associated context; not safe-use evidence."
+        },
+        {
+          "section": "preparations",
+          "item": "Wash",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Dye",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Terpenoids",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Tannins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Stem",
+            "detail": "Tall upright stem unbranched below flowers."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Alternate rough lance-shaped toothed blades."
+          },
+          {
+            "trait": "Flower heads",
+            "detail": "Clusters of small deep-purple florets."
+          },
+          {
+            "trait": "Bracts",
+            "detail": "Rust-colored bracts with slender filament-like tips."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Puff-like mature seed clusters."
+          }
+        ],
+        "habitat": "Stream banks, floodplain woodland, marshes and wet meadows.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "a71-wv"
+        ],
+        "habitatSourceIds": [
+          "a71-wv"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Giant ironweed",
+            "scientificName": "Vernonia gigantea",
+            "distinguishBy": "Giant ironweed lacks the long filament-like bract tips of New York ironweed.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "a71-wv"
+            ]
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Daisy-family contact allergy is possible; species-specific safety is not established.",
+        "kinds": [
+          "allergy"
+        ],
+        "rationale": "Clinical dermatology describes cross-sensitization within Asteraceae; this is a family-level precaution, not proof of a reaction to this species.",
+        "genericLineJustified": false,
+        "sourceIds": [
+          "a71-kew",
+          "a-compositae-allergy"
+        ]
+      },
+      "openQuestions": [
+        "Traditional childbirth context does not substantiate menstrual or hormone regulation. Wash, dye, leaf, flower, and all printed constituents not verified. Pregnancy and interactions require clinical review.",
+        "Qualified botanical and clinical review required; do not activate."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "healingTraits",
+          "printed": "Hormone support",
+          "issue": "Historical gynecological use does not establish hormonal effect.",
+          "sourceIds": [
+            "a71-birch"
+          ]
+        },
+        {
+          "field": "healingTraits",
+          "printed": "Menstrual health",
+          "issue": "Childbirth-related tradition is not evidence specific to menstruation.",
+          "sourceIds": [
+            "a71-birch"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "a-compositae-allergy",
+      "kind": "other",
+      "title": "Compositae allergy",
+      "organization": "DermNet",
+      "url": "https://dermnetnz.org/topics/compositae-allergy",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a67-anthraquinone",
+      "kind": "journal",
+      "title": "New seco-anthraquinone glucoside from the roots of Rumex crispus",
+      "organization": "Journal article via PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9346041/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a67-kew",
+      "kind": "database",
+      "title": "Rumex crispus L.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/224413-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a67-msd",
+      "kind": "other",
+      "title": "Range Plants of Temperate North America",
+      "organization": "MSD Veterinary Manual",
+      "url": "https://www.msdvetmanual.com/toxicology/poisonous-plants/range-plants-of-temperate-north-america",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a67-prosea",
+      "kind": "monograph",
+      "title": "Rumex",
+      "organization": "PROSEA",
+      "url": "https://prosea.prota4u.org/view.aspx?id=1285",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a67-umd",
+      "kind": "university",
+      "title": "Curly and Broadleaf Dock: Identification and Management",
+      "organization": "University of Maryland Extension",
+      "url": "https://extension.umd.edu/resource/curly-and-broadleaf-dock-identification-and-management",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a67-usfs",
+      "kind": "government",
+      "title": "Special Forest Products Species Information Guide: Curly dock",
+      "organization": "USDA Forest Service",
+      "url": "https://www.fs.usda.gov/pnw/pubs/pnw_gtr513.pdf#page=109",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a68-ema",
+      "kind": "government",
+      "title": "Assessment report on Plantago lanceolata L., folium (revision 1)",
+      "organization": "EMA HMPC",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-plantaginis-lanceolatae-folium-revision-1_en.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a68-kew",
+      "kind": "database",
+      "title": "Plantago lanceolata L.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:321285-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a68-review",
+      "kind": "journal",
+      "title": "Ethnobotanical Uses, Chemical Constituents, and Application of Plantago lanceolata L.",
+      "organization": "Journal of Chemistry",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1155/2022/1532031",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a68-umd",
+      "kind": "university",
+      "title": "Plantains: Identification and Management",
+      "organization": "University of Maryland Extension",
+      "url": "https://www.extension.umd.edu/resource/plantains-identification-and-management",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a69-anses",
+      "kind": "government",
+      "title": "Phytotherapy and aromatherapy assessment",
+      "organization": "ANSES",
+      "url": "https://www.anses.fr/en/system/files/ERCA2020SA0083RaEN.pdf#page=101",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a69-kew",
+      "kind": "database",
+      "title": "Artemisia vulgaris L.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/20812-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a69-mizzou",
+      "kind": "university",
+      "title": "Mugwort",
+      "organization": "University of Missouri WeedID",
+      "url": "https://weedid.missouri.edu/weedinfo.cfm?weed_id=31",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a69-nccih",
+      "kind": "government",
+      "title": "Mugwort: Usefulness and Safety",
+      "organization": "NCCIH",
+      "url": "https://www.nccih.nih.gov/health/mugwort",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a69-poison",
+      "kind": "other",
+      "title": "Mugwort",
+      "organization": "Missouri Poison Center",
+      "url": "https://missouripoisoncenter.org/is-this-a-poison/mugwort/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a69-uconn",
+      "kind": "university",
+      "title": "Invasive Plant Factsheet: Common mugwort",
+      "organization": "University of Connecticut Extension",
+      "url": "https://ipm.cahnr.uconn.edu/invasive_plants_common_mugwort/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a70-ema",
+      "kind": "government",
+      "title": "Motherwort summary",
+      "organization": "EMA HMPC",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/leonuri-cardiacae-herba",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a70-ema-assessment",
+      "kind": "government",
+      "title": "Assessment report on Leonurus cardiaca L., herba",
+      "organization": "EMA HMPC",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-leonurus-cardiaca-l-herba_en.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a70-kew",
+      "kind": "database",
+      "title": "Leonurus cardiaca L.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/449168-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a70-ncflora",
+      "kind": "flora",
+      "title": "Common Motherwort species account",
+      "organization": "Vascular Plants of North Carolina",
+      "url": "https://auth1.dpr.ncparks.gov/flora/species_account.php?id=1761",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a71-birch",
+      "kind": "book",
+      "title": "Ethnobotanical data associated with the Gideon Lincecum Herbarium",
+      "organization": "University of Texas",
+      "url": "https://w3.biosci.utexas.edu/prc/lincecum/Birch_2005.pdf#page=127",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a71-gobotany",
+      "kind": "flora",
+      "title": "Vernonia noveboracensis",
+      "organization": "Native Plant Trust",
+      "url": "https://gobotany.nativeplanttrust.org/species/vernonia/noveboracensis/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a71-kew",
+      "kind": "database",
+      "title": "Vernonia noveboracensis",
+      "organization": "Kew Medicinal Plant Names Services",
+      "url": "https://mpns.science.kew.org/mpns-portal/plantDetail?dbs=wcsCmp&plantId=3053387",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a71-wv",
+      "kind": "government",
+      "title": "Wetland plant field guide (draft)",
+      "organization": "West Virginia Department of Environmental Protection",
+      "url": "https://dep.wv.gov/WWE/watershed/wetland/Documents/Wetland%20Plant%20field%20guides/GuideWetlandPlants_draft_20190517.pdf#page=74",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

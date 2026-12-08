@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": 1,
+  "batch": 12,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 112,
+      "id": "condea-emoryi",
+      "scientificName": "Condea emoryi",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Condea emoryi (Torr.) Harley & J.F.B.Pastore",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d12-con-tax"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Aromatic",
+          "status": "SUPPORTED",
+          "note": "Botanical description identifies fragrant foliage.",
+          "sourceIds": [
+            "d12-con-field"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive tea",
+          "status": "NOT_FOUND",
+          "note": "Arboretum documents medicinal tea for other complaints; specific digestive tea not established.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Calming aroma",
+          "status": "NOT_FOUND",
+          "note": "Arboretum reports sedative folk use, not inhaled aroma-specific effect.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Sleep aid",
+          "status": "NOT_FOUND",
+          "note": "Sedative use reported but no species-specific human sleep outcome or explicit traditional insomnia use located.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cough support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Seri traditional use for cough recorded by arboretum; no clinical outcome.",
+          "sourceIds": [
+            "d12-con-ethno"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Leaf use in external traditional preparations documented.",
+          "sourceIds": [
+            "d12-con-ethno"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Flower use in external traditional preparations documented.",
+          "sourceIds": [
+            "d12-con-ethno"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "note": "Sources discuss stems as botanical feature but not specific usable stem.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Herbal Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Arboretum documents tea use historically, no efficacy assurance.",
+          "sourceIds": [
+            "d12-con-ethno"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Seasoning",
+          "status": "NOT_FOUND",
+          "note": "No corroborating species-specific food-seasoning evidence located.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Incense",
+          "status": "NOT_FOUND",
+          "note": "No reliable opened ethnobotanical source for incense located.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Terpenoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Comparative essential oil table identifies mono- and sesquiterpenes under Hyptis emoryi synonym.",
+          "sourceIds": [
+            "d12-con-oil"
+          ]
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "note": "Opened oil analysis contains volatile terpenes; specific flavonoids not established.",
+          "sourceIds": []
+        },
+        {
+          "printed": "Phenolics",
+          "status": "NOT_FOUND",
+          "note": "Arboretum mentions polyphenols but no direct identified constituent or species-specific assay read.",
+          "sourceIds": []
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Tall shrub or small tree."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Fragrant opposite leaves."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Bilateral flowers in clusters along axis."
+          },
+          {
+            "trait": "Hairs",
+            "detail": "White branched hairs dense on flower axes and calyces."
+          }
+        ],
+        "habitat": "Desert washes and canyon sites. Habitat class wayside is approximate for dry open terrain; no desert class exists.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "d12-con-field"
+        ],
+        "habitatSourceIds": [
+          "d12-con-field"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Relatively limited human safety data; review potential sedative interactions, preparation and reproductive cautions. No generic reassurance."
+      },
+      "openQuestions": [
+        "Confirm primary Seri ethnobotany and exact plant parts.",
+        "Resolve lack of human toxicity, dose-independent aroma evidence, and concentrated oil hazards.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 113,
+      "id": "sphaeralcea-ambigua",
+      "scientificName": "Sphaeralcea ambigua",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Sphaeralcea ambigua A.Gray",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d12-mal-tax"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Throat coating",
+          "status": "NOT_FOUND",
+          "note": "Mucilage and throat claims found mainly in secondary genus-level descriptions; no convincing species-specific result.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cough soothing",
+          "status": "NOT_FOUND",
+          "note": "USDA describes historic cold preparations, explicitly uncertainty about exact species; cough benefit not confirmed.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "NOT_FOUND",
+          "note": "USDA documents Shoshoni upset-stomach use but species discrimination unresolved.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Skin soothing",
+          "status": "NOT_FOUND",
+          "note": "USDA historic poultices may be other globemallows; no species-specific efficacy established.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "note": "Garnish and edible-flower use did not have strong primary corroboration.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "NOT_FOUND",
+          "note": "Root-decoction claims in secondary databases; no primary species-specific corroboration read.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "note": "Primary species-specific medicinal leaf use remains unresolved; documented irritation risk.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Garnish",
+          "status": "NOT_FOUND",
+          "note": "Specific culinary garnish not substantiated by authoritative material.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Decoction",
+          "status": "NOT_FOUND",
+          "note": "USDA explicitly uncertain whether Shoshoni distinguished among globemallows; do not assign species-specific historical status.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Poultice",
+          "status": "NOT_FOUND",
+          "note": "Same species ambiguity affects historical poultice reports.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Mucilage",
+          "status": "NOT_FOUND",
+          "note": "Searches for individual chemical classes and Sphaeralcea ambigua returned genus-level or nonspecific material; exact species verification lacking.",
+          "sourceIds": []
+        },
+        {
+          "printed": "Polysaccharides",
+          "status": "NOT_FOUND",
+          "note": "Searches for individual chemical classes and Sphaeralcea ambigua returned genus-level or nonspecific material; exact species verification lacking.",
+          "sourceIds": []
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "note": "Searches for individual chemical classes and Sphaeralcea ambigua returned genus-level or nonspecific material; exact species verification lacking.",
+          "sourceIds": []
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Bushy perennial with woody base."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Three-lobed gray-green leaf blades."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Showy orange to red or sometimes pink petals."
+          },
+          {
+            "trait": "Hairs",
+            "detail": "Leaf surface hairy."
+          }
+        ],
+        "habitat": "Open desert and dry shrubland; wayside is approximate because desert habitat is absent from classification.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "d12-mal-blm"
+        ],
+        "habitatSourceIds": [
+          "d12-mal-blm"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "siteCaution": "Beware: Fine leaf hairs can irritate eyes; avoid eye exposure. Closely related globemallows hybridize and are difficult to distinguish.",
+        "kinds": [
+          "contact",
+          "lookalike"
+        ],
+        "rationale": "USDA notes historical eye use despite irritant hairs; BLM describes extensive hybridization.",
+        "sourceIds": [
+          "d12-mal-usda",
+          "d12-mal-blm"
+        ]
+      },
+      "openQuestions": [
+        "Primary ethnobotanical identification uncertain; BLM reports frequent interspecific hybrids.",
+        "No species-specific mucilage, polysaccharides, flavonoids quantification verified.",
+        "Do not present garnish or eye treatments as safe.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 114,
+      "id": "simmondsia-chinensis",
+      "scientificName": "Simmondsia chinensis",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Simmondsia chinensis (Link) C.K.Schneid.",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d12-joj-tax"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Moisturizing",
+          "status": "SUPPORTED",
+          "note": "Cosmetic review describes topical formulated jojoba oil emollient use; not wild seed use.",
+          "sourceIds": [
+            "d12-joj-skin"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Conditioner",
+          "status": "SUPPORTED",
+          "note": "Review documents cosmetic and scalp applications of oil.",
+          "sourceIds": [
+            "d12-joj-skin"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Barrier support",
+          "status": "SUPPORTED",
+          "note": "Cosmetic formulations relate to skin barrier homeostasis; evidence does not extend to ingestion.",
+          "sourceIds": [
+            "d12-joj-skin"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Emollient",
+          "status": "SUPPORTED",
+          "note": "Skin-care review documents use of oil in cosmetic preparations.",
+          "sourceIds": [
+            "d12-joj-skin"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "SUPPORTED",
+          "note": "Seed-derived oil and chemistry documented.",
+          "sourceIds": [
+            "d12-joj-review"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Pressed Oil",
+          "status": "SUPPORTED",
+          "note": "Seed oil is documented; extraction method requires corroboration from production standards.",
+          "sourceIds": [
+            "d12-joj-review"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Salve",
+          "status": "NOT_FOUND",
+          "note": "Topical oil products are documented but specific salve preparation not adequately substantiated.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Hair Oil",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical oil use in hair and scalp care documented; not evidence of hair growth.",
+          "sourceIds": [
+            "d12-joj-review"
+          ]
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Simmondsin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Jojoba meal chemistry reported in review and its references; not equivalent to refined oil.",
+          "sourceIds": [
+            "d12-joj-review"
+          ]
+        },
+        {
+          "printed": "Wax esters",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Oil principally consists of liquid wax esters.",
+          "sourceIds": [
+            "d12-joj-review"
+          ]
+        },
+        {
+          "printed": "Tocopherols",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Review identifies vitamin constituents including tocopherols in seed oil.",
+          "sourceIds": [
+            "d12-joj-review"
+          ]
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Evergreen shrub, sometimes low mound."
+          },
+          {
+            "trait": "Stems",
+            "detail": "Several stems from crown; younger twigs hairy."
+          },
+          {
+            "trait": "Bark",
+            "detail": "Smooth."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Small thick leathery leaves vertically oriented."
+          }
+        ],
+        "habitat": "Open dry desert shrubland and chaparral, often rocky uplands. Wayside class approximate because no desert category exists.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "d12-joj-field"
+        ],
+        "habitatSourceIds": [
+          "d12-joj-field"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "siteCaution": "Beware: Cosmetic evidence pertains to formulated topical oil, not ingestion of seeds or seed meal; simmondsin-containing meal is chemically distinct.",
+        "kinds": [
+          "preparation",
+          "toxicity"
+        ],
+        "rationale": "Safety of eating wild seed or meal cannot be inferred from cosmetic oil literature; ingestion and allergy review remain required.",
+        "sourceIds": [
+          "d12-joj-review",
+          "d12-joj-skin"
+        ]
+      },
+      "openQuestions": [
+        "Confirm pressed-oil processing evidence and precise salve formulation.",
+        "Verify seed meal toxicology and topical allergy risks with independent regulatory review.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 115,
+      "id": "opuntia-engelmannii",
+      "scientificName": "Opuntia engelmannii",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Opuntia engelmannii Salm-Dyck ex Engelm.",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d12-op-tax"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Dietary fiber",
+          "status": "SUPPORTED",
+          "note": "Arboretum notes fiber content; species-specific quantitative assay not established.",
+          "sourceIds": [
+            "d12-op-ethno"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Glucose reg.",
+          "status": "NOT_FOUND",
+          "note": "Arboretum claims glucose effects but provides insufficient species-specific human evidence; not extrapolated from O. ficus-indica.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Hydration",
+          "status": "NOT_FOUND",
+          "note": "Juicy fruit is described but hydration outcome not established.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "NOT_FOUND",
+          "note": "Arboretum discusses mucilage traditionally but species-specific digestive efficacy not established.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "SUPPORTED",
+          "note": "Pad stems documented in ethnobotanical context, not raw handling or ingestion guidance.",
+          "sourceIds": [
+            "d12-op-field",
+            "d12-op-ethno"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fruit",
+          "status": "SUPPORTED",
+          "note": "Fruit use documented by university arboretum.",
+          "sourceIds": [
+            "d12-op-ethno"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "note": "Human use of flowers not established.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Grilled Pad",
+          "status": "NOT_FOUND",
+          "note": "Specific grilled preparation not located in authoritative species-level source.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Sautéed Pad",
+          "status": "NOT_FOUND",
+          "note": "Specific sautéed preparation not located in authoritative species-level source.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Fresh Fruit",
+          "status": "SUPPORTED",
+          "note": "Extension documents fruit use; this does not recommend collection or consumption.",
+          "sourceIds": [
+            "d12-op-field"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Jelly",
+          "status": "SUPPORTED",
+          "note": "Arboretum documents fruit jelly.",
+          "sourceIds": [
+            "d12-op-ethno"
+          ]
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Betanin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Detected in peel analysis.",
+          "sourceIds": [
+            "d12-op-chem"
+          ]
+        },
+        {
+          "printed": "Indicaxanthin",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "note": "Comparative study detected isomers in O. ficus-indica but not in O. engelmannii peel; other tissues remain uncertain.",
+          "sourceIds": [
+            "d12-op-chem"
+          ]
+        },
+        {
+          "printed": "Pectin",
+          "status": "NOT_FOUND",
+          "note": "Search yielded generic Opuntia fruit pectin reports rather than verified species-specific result.",
+          "sourceIds": []
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Spreading cactus with multiple joints."
+          },
+          {
+            "trait": "Pads",
+            "detail": "Flat round to oblong blue-green stem pads."
+          },
+          {
+            "trait": "Areoles",
+            "detail": "Spines and tiny glochids in patches."
+          },
+          {
+            "trait": "Flower",
+            "detail": "Golden-yellow petals."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Pear-shaped red to purple fruit on pad edge."
+          }
+        ],
+        "habitat": "Dry open terrain with cactus scrub; wayside is an approximate class.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "d12-op-field"
+        ],
+        "habitatSourceIds": [
+          "d12-op-field"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "siteCaution": "Beware: Even pads with few large spines carry tiny glochids that can injure skin or eyes. Do not use this card as a foraging or preparation guide.",
+        "kinds": [
+          "contact",
+          "preparation"
+        ],
+        "rationale": "Species extension description documents glochids; exact exposure injury severity requires review.",
+        "sourceIds": [
+          "d12-op-field"
+        ]
+      },
+      "openQuestions": [
+        "Clinical glucose and medication interactions unresolved; do not infer from other prickly pears.",
+        "Verify species-level fiber, pectin, flower use and food preparation evidence.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 116,
+      "id": "prosopis-glandulosa",
+      "scientificName": "Prosopis glandulosa",
+      "taxonomy": {
+        "status": "SYNONYM",
+        "acceptedName": "Neltuma glandulosa (Torr.) Britton & Rose",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d12-mes-tax"
+        ],
+        "note": "Kew accepts Neltuma glandulosa; supplied GBIF preserves Prosopis. Printed name unchanged."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Sore throat aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "FAO reports traditional folk use for sore throat.",
+          "sourceIds": [
+            "d12-mes-fao"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Energy source",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional food use of pod flour documented; no quantitative energy claim.",
+          "sourceIds": [
+            "d12-mes-var"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Plant protein",
+          "status": "NOT_FOUND",
+          "note": "Genus review reports pod protein but no confidently species-specific measurement read.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antimicrob.",
+          "status": "NOT_FOUND",
+          "note": "Species-specific review indexed but direct article unreadable; broad genus antimicrobial findings not sufficient.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Comanche traditional antacid use documented; no efficacy claim.",
+          "sourceIds": [
+            "d12-mes-field"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Toothache aid",
+          "status": "NOT_FOUND",
+          "note": "Reports for other mesquites located, exact species support unresolved.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Pod",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historic food use of pods documented for var. torreyana.",
+          "sourceIds": [
+            "d12-mes-var"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Sap",
+          "status": "SUPPORTED",
+          "note": "FAO reports bark gum use, which is not identical to all sap.",
+          "sourceIds": [
+            "d12-mes-fao"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Navajo wood use in bows documented.",
+          "sourceIds": [
+            "d12-mes-field"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Pod Flour",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional flour from pods of var. torreyana described.",
+          "sourceIds": [
+            "d12-mes-var"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Sap Candy",
+          "status": "NOT_FOUND",
+          "note": "Gum use documented but candy preparation not adequately established.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Adhesive",
+          "status": "NOT_FOUND",
+          "note": "Specific species gum adhesive use not adequately established in sources read.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Smoking",
+          "status": "NOT_FOUND",
+          "note": "Specific traditional smoking use not adequately established; not recommended.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Galactomannan",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Direct analysis of seed polysaccharide.",
+          "sourceIds": [
+            "d12-mes-gal"
+          ]
+        },
+        {
+          "printed": "Quercetin",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "note": "Genus review documents quercetin derivatives in other species; species-specific table in inaccessible paper remains candidate.",
+          "sourceIds": [
+            "d12-mes-review"
+          ]
+        },
+        {
+          "printed": "Catechin",
+          "status": "NOT_FOUND",
+          "note": "Search located catechin-containing dimers for genus but exact free catechin in species not confirmed.",
+          "sourceIds": []
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Shrub or tree."
+          },
+          {
+            "trait": "Spines",
+            "detail": "One or two stout spines at nodes."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Alternate, twice-divided leaves with many slender leaflets."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Yellow elongated axillary flower spikes."
+          },
+          {
+            "trait": "Pods",
+            "detail": "Elongated straight pods narrowed between seeds."
+          }
+        ],
+        "habitat": "Dry plains and ranges; open-land wayside class approximate.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "d12-mes-field"
+        ],
+        "habitatSourceIds": [
+          "d12-mes-field"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "siteCaution": "Beware: Thorns may puncture skin; honey mesquite has caused allergic contact dermatitis in humans.",
+        "kinds": [
+          "contact",
+          "allergy"
+        ],
+        "rationale": "USDA reports human contact allergy and botanical spines; animal toxicity data do not establish human ingestion risk.",
+        "sourceIds": [
+          "d12-mes-feis",
+          "d12-mes-field"
+        ]
+      },
+      "openQuestions": [
+        "Reopen species chemical review PMC6995505 (blocked) to verify quercetin and antimicrobial experiments.",
+        "Verify species-specific protein, toothache, sap candy, adhesive and smoking historical records.",
+        "Resolve Kew Neltuma vs supplied GBIF Prosopis without changing printed identity.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "sources": [
+    {
+      "id": "d12-con-tax",
+      "kind": "database",
+      "title": "Condea emoryi",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77120829-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-con-field",
+      "kind": "flora",
+      "title": "Condea emoryi, Plants of San Diego County",
+      "organization": "San Diego State University",
+      "url": "https://plants.sdsu.edu/sdpls/plants/Condea_emoryi.html",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-con-oil",
+      "kind": "journal",
+      "title": "Chemical composition of Hyptis species essential oils, table 1",
+      "organization": "Molecules",
+      "url": "https://www.mdpi.org/molecules/papers/21100165.pdf#page=3",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-con-ethno",
+      "kind": "university",
+      "title": "Hyptis emoryi, desert lavender",
+      "organization": "University of Arizona Campus Arboretum",
+      "url": "https://arboretum.arizona.edu/midtown-farm-hyptis-emoryi-desert-lavender-salvia",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-mal-tax",
+      "kind": "database",
+      "title": "Sphaeralcea ambigua A.Gray",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/241593-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-mal-blm",
+      "kind": "government",
+      "title": "Desert Globemallow: Mojave Desert Native Plants",
+      "organization": "Bureau of Land Management",
+      "url": "https://www.blm.gov/sites/default/files/docs/2025-02/Mojave-Desert-Plant-Guide-Desert-Globemallow.pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-mal-usda",
+      "kind": "government",
+      "title": "Desert Globemallow Plant Guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_spam2.pdf#page=2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-joj-tax",
+      "kind": "database",
+      "title": "Simmondsia chinensis",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:236600-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-joj-field",
+      "kind": "government",
+      "title": "Simmondsia chinensis, jojoba",
+      "organization": "USDA Forest Service FEIS",
+      "url": "https://research.fs.usda.gov/feis/species-reviews/simchi",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-joj-review",
+      "kind": "journal",
+      "title": "Jojoba Oil: An Updated Comprehensive Review on Chemistry, Pharmaceutical Uses, and Toxicity",
+      "organization": "Polymers",
+      "url": "https://www.mdpi.com/2073-4360/13/11/1711",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-joj-skin",
+      "kind": "journal",
+      "title": "An updated review on efficacy and benefits of sweet almond, evening primrose and jojoba oils in skin care applications",
+      "organization": "International Journal of Cosmetic Science",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/ics.12758",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-op-tax",
+      "kind": "database",
+      "title": "Opuntia engelmannii",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60447905-2/general-information",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-op-field",
+      "kind": "university",
+      "title": "Opuntia engelmannii - cactus apple",
+      "organization": "University of Arizona Yavapai County Extension",
+      "url": "https://yavapaiplants.extension.arizona.edu/opuntia-engelmannii",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-op-ethno",
+      "kind": "university",
+      "title": "Medicinal Sonoran Native Plants Tour, Opuntia engelmannii",
+      "organization": "University of Arizona Campus Arboretum",
+      "url": "https://www.arboretum.arizona.edu/sites/default/files/2020%20Medicinal%20Sonoran%20Native%20Plants%20Tour.pdf#page=8",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-op-chem",
+      "kind": "journal",
+      "title": "By-product recovery of Opuntia spp. peels: Betalainic and phenolic profiles and bioactive properties",
+      "organization": "Industrial Crops and Products / UPV repository",
+      "url": "https://riunet.upv.es/server/api/core/bitstreams/b8e22577-2d3c-4338-848a-9fd14b889460/content#page=23",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-mes-tax",
+      "kind": "database",
+      "title": "Neltuma glandulosa",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:168104-2/general-information",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-mes-field",
+      "kind": "government",
+      "title": "Honey Mesquite, Prosopis glandulosa",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/cs_prgl2.pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-mes-var",
+      "kind": "government",
+      "title": "Honey Mesquite, Prosopis glandulosa var. torreyana",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_prglt.pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-mes-fao",
+      "kind": "government",
+      "title": "Ecocrop Prosopis glandulosa",
+      "organization": "FAO",
+      "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=11752",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-mes-feis",
+      "kind": "government",
+      "title": "Prosopis glandulosa, honey mesquite",
+      "organization": "USDA Forest Service",
+      "url": "https://research.fs.usda.gov/feis/species-reviews/progla",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-mes-gal",
+      "kind": "journal",
+      "title": "Macromolecular and functional properties of galactomannan from mesquite seed",
+      "organization": "Carbohydrate Polymers / UFC repository",
+      "url": "https://repositorio.ufc.br/bitstream/riufc/10821/1/2014_dis_fdsousa.pdf#page=62",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d12-mes-review",
+      "kind": "journal",
+      "title": "Current Insights into Phytochemistry, Nutritional, and Pharmacological Properties of Prosopis Plants",
+      "organization": "Evidence-Based Complementary and Alternative Medicine",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1155/2022/2218029",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

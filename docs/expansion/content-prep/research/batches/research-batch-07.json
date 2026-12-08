@@ -1,0 +1,1162 @@
+{
+  "schemaVersion": 1,
+  "batch": 7,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 87,
+      "id": "juniperus-virginiana",
+      "scientificName": "Juniperus virginiana",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Juniperus virginiana",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f087-usda"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Cold aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f087-usda"
+          ],
+          "note": "Historical ethnobotanical use documented, not clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cough support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f087-usda"
+          ],
+          "note": "Historical ethnobotanical use documented, not clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Expectorant",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Joint health",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f087-usda"
+          ],
+          "note": "Historical ethnobotanical use documented, not clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Moth repellent",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cone",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f087-usda"
+          ],
+          "note": "Historical ethnobotanical use documented, not clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Bark",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f087-usda"
+          ],
+          "note": "Historical ethnobotanical use documented, not clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f087-usda"
+          ],
+          "note": "Historical ethnobotanical use documented, not clinical efficacy."
+        },
+        {
+          "section": "preparations",
+          "item": "Seasoning",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Cordage",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Tinder",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Woodcraft",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f087-usda"
+          ],
+          "note": "Wood historically employed for craft objects and furniture."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Cedrol",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f087-ntp"
+          ],
+          "note": "Identified constituent of distilled Virginia cedarwood oil."
+        },
+        {
+          "printed": "Cedrene",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f087-ntp"
+          ],
+          "note": "Identified constituent of distilled Virginia cedarwood oil."
+        },
+        {
+          "printed": "Thujopsene",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f087-ntp"
+          ],
+          "note": "Identified constituent of distilled Virginia cedarwood oil."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Evergreen conical tree."
+          },
+          {
+            "trait": "Bark",
+            "detail": "Fibrous reddish bark exfoliating in strips."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Mature scale-like foliage and sharper juvenile leaves."
+          },
+          {
+            "trait": "Cones",
+            "detail": "Small blue-black berry-like cones."
+          }
+        ],
+        "habitat": "Open rocky soils, fields and wooded landscapes.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "f087-usda"
+        ],
+        "habitatSourceIds": [
+          "f087-usda"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Historical childbirth-related use raises pregnancy concerns; clinical safety is not established.",
+        "rationale": "USDA documents historical attempts to accelerate childbirth; NTP study separately documents adverse animal findings for concentrated oil.",
+        "kinds": [
+          "pregnancy",
+          "preparation"
+        ],
+        "sourceIds": [
+          "f087-usda"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Moth-specific repellent, seasoning, cordage and tinder research insufficient. Comparative toxic look-alikes and ingestion safety need further work."
+      ],
+      "printedCardIssues": [],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 88,
+      "id": "asimina-triloba",
+      "scientificName": "Asimina triloba",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Asimina triloba",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f088-ncsu"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Energy source",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f088-nutrition"
+          ],
+          "note": "Fruit nutrient composition documented by university extension."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Vitamin-rich",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f088-nutrition"
+          ],
+          "note": "Fruit nutrient composition documented by university extension."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-lice",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f088-msk"
+          ],
+          "note": "Twig and leaf extracts used in formulated shampoo; no raw-plant use endorsement."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anticancer",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "f088-msk"
+          ],
+          "note": "Extracts cytotoxic to cancer cells in vitro; no clinical cancer efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Dietary fiber",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f088-nutrition"
+          ],
+          "note": "Fruit nutrient composition documented by university extension."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fruit",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f088-feis"
+          ],
+          "note": "Historical or culinary use recorded, not ingestion advice."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Inner Bark",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Fresh Pulp",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f088-feis"
+          ],
+          "note": "Historical or culinary use recorded, not ingestion advice."
+        },
+        {
+          "section": "preparations",
+          "item": "Ice Cream",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f088-feis"
+          ],
+          "note": "Historical or culinary use recorded, not ingestion advice."
+        },
+        {
+          "section": "preparations",
+          "item": "Baking",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f088-feis"
+          ],
+          "note": "Historical or culinary use recorded, not ingestion advice."
+        },
+        {
+          "section": "preparations",
+          "item": "Cordage",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Acetogenins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f088-pomper"
+          ],
+          "note": "Multiple compounds identified in fruit pulp."
+        },
+        {
+          "printed": "Asimicin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f088-pomper"
+          ],
+          "note": "Identified by HPLC-MS in ripe pulp."
+        },
+        {
+          "printed": "Annonacin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f088-msk"
+          ],
+          "note": "Fruit constituent associated with in vitro neurotoxicity."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaf",
+            "detail": "Large alternate leaves in two ranks."
+          },
+          {
+            "trait": "Flower",
+            "detail": "Six-petaled purplish-brown blossoms."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Large fleshy oblong fruit."
+          },
+          {
+            "trait": "Bark",
+            "detail": "Smooth with wart-like lenticels."
+          }
+        ],
+        "habitat": "Moist nutrient-rich woods and riparian understory.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "f088-ncsu",
+          "f088-wetland"
+        ],
+        "habitatSourceIds": [
+          "f088-ncsu"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Painted buckeye",
+            "scientificName": "Aesculus sylvatica",
+            "distinguishBy": "Pawpaw has simple alternate leaves with unbroken margins and fleshy oblong fruits. Buckeye has opposite palmately compound leaves with serrated leaflets and a thick-walled seed capsule.",
+            "dangerous": "yes",
+            "risk": "Painted buckeye ingestion may cause vomiting, diarrhea, weakness and paralysis; multiple plant parts are poisonous.",
+            "sourceIds": [
+              "f088-wetland",
+              "f088-buckeye",
+              "f088-buckeye-toxic"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Pawpaw contains acetogenins with laboratory evidence of neurotoxicity. Fruit skin or seeds may cause gastrointestinal pain; leaves and stems pose ingestion concerns. Pregnancy and allergy concerns are documented.",
+        "rationale": "MSK clinical summary flags pregnancy, neurotoxicity, allergy and possible vomiting. NC State documents skin/seed gastrointestinal symptoms, contact dermatitis and leaf/stem ingestion risk; painted buckeye is a dangerous morphological confusion.",
+        "kinds": [
+          "toxicity",
+          "pregnancy",
+          "allergy",
+          "lookalike",
+          "contact"
+        ],
+        "sourceIds": [
+          "f088-msk",
+          "f088-ncsu-poison",
+          "f088-buckeye-toxic",
+          "f088-wetland",
+          "f088-buckeye"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Cordage and inner-bark specific use unresolved. Long-term neurotoxicity risk magnitude and other comparative look-alikes need review."
+      ],
+      "printedCardIssues": [
+        {
+          "field": "healingTraits",
+          "printed": "Anticancer",
+          "issue": "Preclinical cytotoxicity does not establish treatment; neurotoxicity simultaneously documented.",
+          "sourceIds": [
+            "f088-msk"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 89,
+      "id": "diospyros-virginiana",
+      "scientificName": "Diospyros virginiana",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Diospyros virginiana",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f089-nrcs"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f089-nrcs"
+          ],
+          "note": "Historical unripe fruit and bark use for diarrhea; not evidence of safe or effective therapy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant-rich",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "f089-phenolic"
+          ],
+          "note": "Fruit extracts showed chemical antioxidant activity in vitro."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Nutritive fruit",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f089-ncsu"
+          ],
+          "note": "Fruit documented as historical food; nutrient quantities not verified."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Energy source",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fruit",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f089-ncsu"
+          ],
+          "note": "Historically used part."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Fresh Fruit",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f089-ncsu"
+          ],
+          "note": "Historical raw ripe fruit use documented; no consumption recommendation."
+        },
+        {
+          "section": "preparations",
+          "item": "Dried Fruit",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Roasted Seed",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Gallic acid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted fruit chemical search found total phenolic study but not individual compound identification; do not infer from Asian persimmon."
+        },
+        {
+          "printed": "Catechin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted fruit chemical search found total phenolic study but not individual compound identification; do not infer from Asian persimmon."
+        },
+        {
+          "printed": "Lycopene",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted fruit chemical search found total phenolic study but not individual compound identification; do not infer from Asian persimmon."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Glossy simple blades with smooth edges."
+          },
+          {
+            "trait": "Bark",
+            "detail": "Dark gray deeply blocky bark."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Fleshy fruit becomes soft at maturity."
+          }
+        ],
+        "habitat": "Moist well-drained soils; tolerates dry and poor soils.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "f089-nrcs"
+        ],
+        "habitatSourceIds": [
+          "f089-nrcs"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Unripe fruit is strongly astringent; this card is not an ingestion or preparation guide.",
+        "rationale": "Extension describes unripe fruit astringency; species-specific bezoar and preparation toxicity evidence still needs verification.",
+        "kinds": [
+          "preparation"
+        ],
+        "sourceIds": [
+          "f089-ncsu"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Energy composition, dried fruit, leaf tea and roasted seed use need stronger opened evidence; clinical safety and look-alikes pending."
+      ],
+      "printedCardIssues": [],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 90,
+      "id": "cornus-florida",
+      "scientificName": "Cornus florida",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Cornus florida",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f090-hartz"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Fever aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f090-nrcs"
+          ],
+          "note": "Historical bark use recorded; no clinical efficacy established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Bitter tonic",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f090-nrcs"
+          ],
+          "note": "Historical bark use recorded; no clinical efficacy established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Mouth cleaning",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f090-hartz"
+          ],
+          "note": "Historical twig oral-cleaning use documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Astringent",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f090-nrcs"
+          ],
+          "note": "Historical bark use recorded; no clinical efficacy established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Inner Bark",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f090-extractives"
+          ],
+          "note": "Historical bark use documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Twig",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f090-hartz"
+          ],
+          "note": "Historical twig oral-cleaning use documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f090-feis"
+          ],
+          "note": "Woody material documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Topical Wash",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Dye",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f090-feis"
+          ],
+          "note": "Historical root dye documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Chew Stick",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f090-hartz"
+          ],
+          "note": "Historical twig oral-cleaning use documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Woodcraft",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f090-feis"
+          ],
+          "note": "Historical wood products documented."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Cornin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f090-extractives"
+          ],
+          "note": "Iridoid reported in bark."
+        },
+        {
+          "printed": "Tannins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f090-extractives"
+          ],
+          "note": "Bark tannins documented; wood lacked detected tannin in cited study."
+        },
+        {
+          "printed": "Gallic acid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Opened chemistry review did not identify free gallic acid in C. florida."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Bark",
+            "detail": "Mature bark divided into blocky plates."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Small central cluster surrounded by large petal-like white bracts."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Shiny ovoid red drupes."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Opposite oval leaves with veins curving toward the tip."
+          },
+          {
+            "trait": "Bract tips",
+            "detail": "Large rounded bracts with notches at the tips."
+          }
+        ],
+        "habitat": "Deciduous woodland understory, slopes and edges.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "f090-hartz",
+          "f090-vtech",
+          "f090-invaders"
+        ],
+        "habitatSourceIds": [
+          "f090-hartz"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Kousa dogwood",
+            "scientificName": "Cornus kousa",
+            "distinguishBy": "Flowering dogwood has rounded, notched bracts and separate smaller oval drupes in clusters; kousa bracts are pointed and its fruit resembles a single rounded raspberry.",
+            "dangerous": "no",
+            "risk": "Confusion in reverse is hazardous: flowering dogwood red fruit is poisonous to humans. This distinction alone is not an ingestion clearance.",
+            "sourceIds": [
+              "f090-invaders",
+              "f090-nrcs"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Flowering dogwood red fruits are poisonous to humans; do not confuse them with the raspberry-like fruits of kousa dogwood.",
+        "rationale": "USDA explicit warning. Avoid extrapolating from other dogwood species.",
+        "kinds": [
+          "toxicity",
+          "lookalike"
+        ],
+        "sourceIds": [
+          "f090-nrcs",
+          "f090-invaders"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Topical wash specifically and species-specific gallic acid unresolved. Bark exposure safety and other comparative dogwood identification remain pending."
+      ],
+      "printedCardIssues": [],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 91,
+      "id": "cercis-canadensis",
+      "scientificName": "Cercis canadensis",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Cercis canadensis",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f091-nrcs"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Nutritive flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Astringent",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f091-silvics"
+          ],
+          "note": "Historical bark medicine, not evidence for flowers or pods."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antiseptic",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cold support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f091-nrcs"
+          ],
+          "note": "Historic bark/root use for cough and congestion, not clinical benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f091-nrcs"
+          ],
+          "note": "Historical flower food use; not safety endorsement."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Pod",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Salad",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f091-ifas"
+          ],
+          "note": "Flower use in salads documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Pickle",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f091-ifas"
+          ],
+          "note": "Pickled flower use documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Saut\u00e9ed Pod",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Baking",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Cyanidin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f091-pigment"
+          ],
+          "note": "Flower cyanidin glycosides documented; free aglycone not established."
+        },
+        {
+          "printed": "Quercetin",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "sourceIds": [
+            "f091-pigment"
+          ],
+          "note": "Review cites Cercis genus leaf glycosides; exact species analytical identification not established."
+        },
+        {
+          "printed": "Kaempferol",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "sourceIds": [
+            "f091-pigment"
+          ],
+          "note": "Review cites Cercis genus leaf glycosides; exact species analytical identification not established."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Flowers",
+            "detail": "Pink pea-like clusters along older branches."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Alternate broadly heart-shaped leaf blades."
+          },
+          {
+            "trait": "Pods",
+            "detail": "Flat thin green pods mature brown."
+          }
+        ],
+        "habitat": "Woodland understory, rocky woods, ravines and old fields.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "f091-nrcs"
+        ],
+        "habitatSourceIds": [
+          "f091-nrcs"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Flower culinary documentation is not evidence for safety of pods or therapeutic use. Pod consumption uncommon; clinical safety data unresolved.",
+        "sourceIds": [
+          "f091-ifas"
+        ],
+        "kinds": [
+          "other"
+        ]
+      },
+      "openQuestions": [
+        "Antiseptic and nutritive flower claims, saut\u00e9ed pod and baking need stronger species-specific evidence. Look-alikes, pregnancy, allergy and interactions unresolved."
+      ],
+      "printedCardIssues": [],
+      "confidence": "medium"
+    }
+  ],
+  "sources": [
+    {
+      "id": "f087-usda",
+      "kind": "government",
+      "title": "Eastern Red Cedar Plant Guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_juvi.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f087-ntp",
+      "kind": "government",
+      "title": "Toxicity studies of cedarwood oil, TOX-86",
+      "organization": "NTP",
+      "url": "https://ntp.niehs.nih.gov/publications/reports/tox/000s/tox086",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f087-dnr",
+      "kind": "government",
+      "title": "Eastern red cedar seed collection guide",
+      "organization": "Minnesota DNR",
+      "url": "https://www.dnr.state.mn.us/forestry/nursery/eastern-red-cedar-seed-collection-guide.html",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f088-ncsu",
+      "kind": "university",
+      "title": "Pawpaw",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/asimina-triloba/common-name/pawpaw/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f088-msk",
+      "kind": "other",
+      "title": "American pawpaw",
+      "organization": "Memorial Sloan Kettering Cancer Center",
+      "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/american-pawpaw",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f088-pomper",
+      "kind": "journal",
+      "title": "Identification of annonaceous acetogenins in ripe pawpaw fruit",
+      "organization": "Journal of Agricultural and Food Chemistry",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19711911/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f088-nutrition",
+      "kind": "university",
+      "title": "Pawpaw Description and Nutritional Information",
+      "organization": "Kentucky State University",
+      "url": "https://www.kysu.edu/academics/college-ahnr/school-of-anr/pawpaw/pawpaw-description-and-nutritional-information.php",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f088-feis",
+      "kind": "government",
+      "title": "Asimina triloba, pawpaw",
+      "organization": "US Forest Service",
+      "url": "https://research.fs.usda.gov/feis/species-reviews/asitri",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f089-nrcs",
+      "kind": "government",
+      "title": "Common Persimmon Plant Guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_divi5.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f089-ncsu",
+      "kind": "university",
+      "title": "Diospyros virginiana",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/diospyros-virginiana/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f089-phenolic",
+      "kind": "journal",
+      "title": "Antioxidant activities and phenolic compounds in fruits of various genotypes of American persimmon",
+      "organization": "PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29803213/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f090-hartz",
+      "kind": "other",
+      "title": "Kasey Hartz Natural Area Reference Sheet Cornus florida",
+      "organization": "Muskegon Community College",
+      "url": "https://www.muskegoncc.edu/wp-content/uploads/2024/04/Cornus_florida.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f090-nrcs",
+      "kind": "government",
+      "title": "Flowering Dogwood Plant Guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_cofl2.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f090-extractives",
+      "kind": "government",
+      "title": "Extractives of North American Hardwoods",
+      "organization": "USDA Forest Products Laboratory",
+      "url": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr18.pdf#page=18",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f090-feis",
+      "kind": "government",
+      "title": "Cornus florida flowering dogwood",
+      "organization": "US Forest Service",
+      "url": "https://research.fs.usda.gov/feis/species-reviews/corflo",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f091-nrcs",
+      "kind": "government",
+      "title": "Eastern Redbud Plant Guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/cs_ceca4.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f091-ifas",
+      "kind": "university",
+      "title": "Eastern Redbud",
+      "organization": "UF IFAS",
+      "url": "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/redbud/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f091-pigment",
+      "kind": "journal",
+      "title": "Anthocyanin Pigments in Redbud Flowers",
+      "organization": "Journal of Horticultural Science and Research",
+      "url": "https://scholars.direct/Articles/horticulture/jhsr-1-003.pdf?jid=horticulture",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f091-silvics",
+      "kind": "government",
+      "title": "Silvics Manual Volume 2 Hardwoods, Eastern Redbud",
+      "organization": "US Forest Service",
+      "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/silvics_v2.pdf#page=533",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f088-wetland",
+      "kind": "government",
+      "title": "NC Common Wetland Plants Guide: Asimina triloba",
+      "organization": "NC Division of Water Resources",
+      "url": "https://harvest.cals.ncsu.edu/plantguidedb/index.cfm?ViewPlantID=10554",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f088-buckeye",
+      "kind": "government",
+      "title": "NC Common Wetland Plants Guide: Aesculus sylvatica",
+      "organization": "NC Division of Water Resources",
+      "url": "https://harvest.cals.ncsu.edu/plantguidedb/index.cfm?ViewPlantID=10541",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f088-buckeye-toxic",
+      "kind": "university",
+      "title": "Painted Buckeye",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/aesculus-sylvatica/common-name/painted-buckeye/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f088-ncsu-poison",
+      "kind": "university",
+      "title": "Common Pawpaw",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/asimina-triloba/common-name/common-pawpaw/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f090-invaders",
+      "kind": "government",
+      "title": "New Invaders of the Northeast and Northcentral United States",
+      "organization": "USDA Forest Service",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-A13-PURL-gpo90350/pdf/GOVPUB-A13-PURL-gpo90350.pdf#page=89",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f090-vtech",
+      "kind": "university",
+      "title": "Cornus florida fact sheet",
+      "organization": "Virginia Tech",
+      "url": "https://web.uri.edu/wp-content/uploads/sites/2078/Cornus-florida.pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

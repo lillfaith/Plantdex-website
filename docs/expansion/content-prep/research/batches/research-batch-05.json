@@ -1,0 +1,1409 @@
+{
+  "schemaVersion": 1,
+  "batch": 5,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 77,
+      "id": "dioscorea-villosa",
+      "scientificName": "Dioscorea villosa",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Dioscorea villosa L.",
+        "authority": "Kew POWO",
+        "gbifId": 2754553,
+        "sourceIds": [
+          "b77-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Cramp relief",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b77-stock"
+          ],
+          "note": "Historical use for intestinal colic; clinical efficacy is unestablished."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Muscle soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b77-msk"
+          ],
+          "note": "Traditional antispasmodic use reported in a monograph covering wild yam species; no direct human benefit established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Expectorant",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b77-smith"
+          ],
+          "note": "Smith records historical Wisconsin use of root tincture as expectorant; not evidence of efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Women's health",
+          "status": "UNSUPPORTED",
+          "sourceIds": [
+            "b77-msk",
+            "b77-med"
+          ],
+          "note": "Broad claim lacks established human benefit; human conversion of diosgenin to progesterone is not demonstrated."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Menopause support",
+          "status": "UNSUPPORTED",
+          "sourceIds": [
+            "b77-msk",
+            "b77-med"
+          ],
+          "note": "A topical D. villosa trial was ineffective; evidence from D. alata does not substantiate this species."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Rhizome",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b77-stock"
+          ],
+          "note": "Root/rhizome described in herbal monograph."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b77-smith",
+            "b77-stock"
+          ],
+          "note": "Historical root use documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Decoction",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b77-smith"
+          ],
+          "note": "Historical decoction for colic, not a recommendation."
+        },
+        {
+          "section": "preparations",
+          "item": "Tincture",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b77-smith"
+          ],
+          "note": "Historical tincture documented; not a recommendation."
+        },
+        {
+          "section": "preparations",
+          "item": "Cream",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "b77-msk"
+          ],
+          "note": "Topical extract formulation exists; efficacy is not established."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Diosgenin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b77-stock"
+          ],
+          "note": "Stockley lists root/rhizome steroidal saponins based on diosgenin, including dioscin."
+        },
+        {
+          "printed": "Dioscin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b77-stock"
+          ],
+          "note": "Stockley lists root/rhizome steroidal saponins based on diosgenin, including dioscin."
+        },
+        {
+          "printed": "Saponins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b77-stock"
+          ],
+          "note": "Stockley lists root/rhizome steroidal saponins based on diosgenin, including dioscin."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Growth form",
+            "detail": "Climbing perennial with smooth twining stems."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Heart-shaped blades with veins radiating from the base."
+          },
+          {
+            "trait": "Leaf underside",
+            "detail": "Soft hairs may be visible below."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Small greenish-white flowers occur in axillary racemes or panicles."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Three-angled seed capsule."
+          }
+        ],
+        "habitat": "Moist woodlands and forest margins, also thickets.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "b77-nc"
+        ],
+        "habitatSourceIds": [
+          "b77-nc"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Air potato",
+            "scientificName": "Dioscorea bulbifera",
+            "distinguishBy": "Air potato develops potato-like aerial bulbils at leaf axils; native wild yam lacks them. Absence alone cannot establish identity.",
+            "dangerous": "yes",
+            "risk": "Air potato tubers and bulbils can cause serious poisoning including liver and kidney impairment.",
+            "sourceIds": [
+              "b77-tn",
+              "b77-hk"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Toxic air potato can resemble wild yam. Wild yam has unestablished pregnancy and lactation safety and potential hormonal interactions; it is not a proven hormone replacement.",
+        "kinds": [
+          "toxicity",
+          "lookalike",
+          "pregnancy",
+          "interaction"
+        ],
+        "sourceIds": [
+          "b77-hk",
+          "b77-tn",
+          "b77-med",
+          "b77-msk"
+        ],
+        "rationale": "Air potato poisoning documented; wild yam clinical references caution in hormone-sensitive conditions and estrogen medication. Raw root irritation and specific severity require further species-level review."
+      },
+      "openQuestions": [
+        "Verify taxonomy of the D. villosa/quaternata complex before scanner mapping.",
+        "Qualified review required for raw-root irritation, reproductive safety, and drug interactions."
+      ],
+      "confidence": "medium",
+      "printedCardIssues": [
+        {
+          "field": "back.healingTraits",
+          "printed": "Menopause support",
+          "issue": "Topical D. villosa clinical evidence is negative; do not imply proven benefit.",
+          "sourceIds": [
+            "b77-msk",
+            "b77-med"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 78,
+      "id": "lepidium-virginicum",
+      "scientificName": "Lepidium virginicum",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Lepidium virginicum L.",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "b78-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Vitamin-rich",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted vitamin C composition searches returned food use and historical scurvy use, not quantitative species-specific evidence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antiprotozoal",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "b78-cal"
+          ],
+          "note": "Root extract and isolated benzyl glucosinolate inhibited Entamoeba in vitro; no clinical evidence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b78-cal",
+            "b78-tramil",
+            "b78-mx"
+          ],
+          "note": "Traditional use for diarrhea and dysentery recorded; not evidence of treatment efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antidiabetic",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted species antidiabetic and medicinal chemistry search found no adequate direct evidence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b78-tramil"
+          ],
+          "note": "Aerial material used historically; leaf extracts studied. No safety clearance."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Pod",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Botanical sources describe pods, but species-specific use documentation was not located."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Ethnobotanical and phytochemical searches found no adequate explicit seed-use evidence."
+        },
+        {
+          "section": "preparations",
+          "item": "Salad",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b78-mx"
+          ],
+          "note": "Mexican food-use record mentions salad; not advice."
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Greens",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Food and ethnobotanical searches did not establish this specific preparation."
+        },
+        {
+          "section": "preparations",
+          "item": "Pickle",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Food and ethnobotanical searches did not establish this specific preparation."
+        },
+        {
+          "section": "preparations",
+          "item": "Seasoning",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Food and ethnobotanical searches did not establish this specific preparation."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Glucosinolates",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b78-cal"
+          ],
+          "note": "Benzyl glucosinolate isolated from roots."
+        },
+        {
+          "printed": "Sinigrin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Specific sinigrin search did not establish presence; benzyl glucosinolate is distinct."
+        },
+        {
+          "printed": "Vitamin C",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific analytical vitamin C evidence not located in targeted search."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Upright branching herb."
+          },
+          {
+            "trait": "Basal leaves",
+            "detail": "Early rosette of lobed leaves, often absent at flowering."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Tiny white flowers in terminal racemes."
+          },
+          {
+            "trait": "Fruits",
+            "detail": "Flattened almost circular fruits with a shallow apical notch."
+          }
+        ],
+        "habitat": "Disturbed sunny soils, fields and cultivated ground.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "b78-kew",
+          "b78-vt"
+        ],
+        "habitatSourceIds": [
+          "b78-vt"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Field pepperweed",
+            "scientificName": "Lepidium campestre",
+            "distinguishBy": "Field pepperweed has clasping stem leaves and more oval robust fruits; Virginia pepperweed does not clasp the stem and has flat round fruits.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "b78-mo"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Medicinal use during pregnancy, breastfeeding or childhood has insufficient safety data; concentrated extracts have not been established as safe.",
+        "kinds": [
+          "pregnancy",
+          "preparation",
+          "other"
+        ],
+        "rationale": "TRAMIL reports data gaps and one death in a repeated-dose rat study. Human relevance unclear; no generic safety clearance.",
+        "sourceIds": [
+          "b78-tramil"
+        ]
+      },
+      "openQuestions": [
+        "Confirm clinically relevant safety and any more serious look-alikes.",
+        "Verify seed and fruit ethnobotanical use, specific food preparations and vitamin C analytically."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 79,
+      "id": "potentilla-simplex",
+      "scientificName": "Potentilla simplex",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Potentilla simplex Michx.",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "b79-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Astringent",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b79-historical"
+          ],
+          "note": "Historical infusion described as astringent, not evidence of clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Gum soothing",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species medicinal and ethnobotanical searches did not establish gum use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b79-pa"
+          ],
+          "note": "Historical leaf tea for stomach complaints and diarrhea described."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "NOT_FOUND",
+          "sourceIds": [
+            "b79-review"
+          ],
+          "note": "Genus-wide research does not establish species-specific activity."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Sore throat aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Ethnobotanical search produced reports for P. norvegica, not P. simplex."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b79-pa"
+          ],
+          "note": "Historical famine-food root use reported; not a safety clearance."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b79-pa"
+          ],
+          "note": "Traditional leaf infusion recorded."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b79-pa",
+            "b79-historical"
+          ],
+          "note": "Documented historical infusion; not advice."
+        },
+        {
+          "section": "preparations",
+          "item": "Decoction",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "No matching medicinal decoction evidence established for this species."
+        },
+        {
+          "section": "preparations",
+          "item": "Gargle",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Search produced root gargle for another Potentilla species; no confirmed match."
+        },
+        {
+          "section": "preparations",
+          "item": "Compress",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted ethnobotanical searches did not establish compress preparation."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Tannins",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "sourceIds": [
+            "b79-review"
+          ],
+          "note": "Genus review describes flavonoids, tannins and phenolics, but species-specific chemistry was not located; phenolic acid class remains specifically unconfirmed."
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "sourceIds": [
+            "b79-review"
+          ],
+          "note": "Genus review describes flavonoids, tannins and phenolics, but species-specific chemistry was not located; phenolic acid class remains specifically unconfirmed."
+        },
+        {
+          "printed": "Phenolic acid",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "sourceIds": [
+            "b79-review"
+          ],
+          "note": "Genus review describes flavonoids, tannins and phenolics, but species-specific chemistry was not located; phenolic acid class remains specifically unconfirmed."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Low perennial with creeping runners."
+          },
+          {
+            "trait": "Leaflets",
+            "detail": "Palmately compound leaves often have five toothed leaflets."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Solitary yellow five-petaled flowers on long axillary stalks."
+          },
+          {
+            "trait": "Stem",
+            "detail": "Alternate leaves; stem surface ranges from smooth to hairy."
+          }
+        ],
+        "habitat": "Dry open ground, meadows, roadsides, lawns and open woodland.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "b79-md",
+          "b79-me",
+          "b79-pa"
+        ],
+        "habitatSourceIds": [
+          "b79-pa",
+          "b79-me"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Indian mock strawberry",
+            "scientificName": "Potentilla indica",
+            "distinguishBy": "Mock strawberry consistently has three leaflets, whereas mature common cinquefoil usually has five; shape and other characters still require confirmation.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "b79-md"
+            ]
+          },
+          {
+            "commonName": "Dwarf cinquefoil",
+            "scientificName": "Potentilla canadensis",
+            "distinguishBy": "Dwarf cinquefoil has smaller leaflets with teeth restricted above the midpoint.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "b79-me"
+            ]
+          },
+          {
+            "commonName": "Sulphur cinquefoil",
+            "scientificName": "Potentilla recta",
+            "distinguishBy": "Sulphur cinquefoil is upright, has larger flowers and lacks stolons, unlike common cinquefoil.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "b79-md"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "rationale": "Species-specific toxicology search did not locate sufficiently robust human safety information. Pharmacology review calls for clinical safety studies at genus level; cannot infer absence of hazard.",
+        "sourceIds": [
+          "b79-review"
+        ]
+      },
+      "openQuestions": [
+        "Review species-specific toxicology, pregnancy/lactation and interaction risks; no generic clearance.",
+        "Verify gum, sore throat, compress and specific compound claims with direct species evidence."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 80,
+      "id": "trifolium-repens",
+      "scientificName": "Trifolium repens",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Trifolium repens L.",
+        "authority": "Kew POWO",
+        "gbifId": 5358748,
+        "sourceIds": [
+          "b80-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Mineral source",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted nutritional/mineral composition searches did not establish a relevant quantified species-specific nutritional claim."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "b80-tundis"
+          ],
+          "note": "Flower extracts showed radical scavenging in vitro; no clinical benefit established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Wound aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Ethnobotanical search did not establish this species-specific wound indication."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antitumor",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted anticancer search did not establish human or adequate species-specific evidence; serious treatment claim."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b80-mo",
+            "b80-fpi"
+          ],
+          "note": "Historical flower use recorded."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b80-mo",
+            "b80-fpi"
+          ],
+          "note": "Historical greens use recorded with cyanogenic risk."
+        },
+        {
+          "section": "preparations",
+          "item": "Salad",
+          "status": "UNSUPPORTED",
+          "sourceIds": [
+            "b80-mo",
+            "b80-fpi",
+            "b80-olsen"
+          ],
+          "note": "Raw leaf food claim is problematic given cyanogenesis and poor raw digestibility."
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Greens",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b80-mo",
+            "b80-fpi"
+          ],
+          "note": "Historical greens use described; no advice or safety clearance."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b80-mo",
+            "b80-fpi"
+          ],
+          "note": "Flower tea described; not a treatment recommendation."
+        },
+        {
+          "section": "preparations",
+          "item": "Flour",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b80-fpi"
+          ],
+          "note": "Food ethnobotanical compilation records dried flower heads and seeds in flour."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Formononetin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b80-phyto"
+          ],
+          "note": "Chemical analysis of white clover forage varieties detected this compound; coumestrol absent in some samples."
+        },
+        {
+          "printed": "Genistein",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b80-phyto"
+          ],
+          "note": "Chemical analysis of white clover forage varieties detected this compound; coumestrol absent in some samples."
+        },
+        {
+          "printed": "Coumestrol",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b80-phyto"
+          ],
+          "note": "Chemical analysis of white clover forage varieties detected this compound; coumestrol absent in some samples."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Low creeping perennial, stems rooting at nodes."
+          },
+          {
+            "trait": "Leaflets",
+            "detail": "Three finely toothed rounded leaflets often with pale crescent markings."
+          },
+          {
+            "trait": "Flower head",
+            "detail": "Round cluster of white to pink-tinged pea-like flowers."
+          },
+          {
+            "trait": "Flower stalk",
+            "detail": "Single leafless unbranched stalk arising at node."
+          }
+        ],
+        "habitat": "Lawns, pastures, old fields and roadsides, sometimes wet margins.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "b80-mo",
+          "b80-md"
+        ],
+        "habitatSourceIds": [
+          "b80-mo",
+          "b80-md"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Alsike clover",
+            "scientificName": "Trifolium hybridum",
+            "distinguishBy": "Alsike lacks node-rooting stems and pale crescents, and grows more upright.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "b80-mo"
+            ]
+          },
+          {
+            "commonName": "Red clover",
+            "scientificName": "Trifolium pratense",
+            "distinguishBy": "Usually upright with pink-red heads, more pointed leaflets and hairy stems rather than creeping white clover.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "b80-md"
+            ]
+          },
+          {
+            "commonName": "Black medic",
+            "scientificName": "Medicago lupulina",
+            "distinguishBy": "Yellow flower heads and a stalked central leaflet contrast with white clover.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "b80-md"
+            ]
+          },
+          {
+            "commonName": "Running buffalo clover",
+            "scientificName": "Trifolium stoloniferum",
+            "distinguishBy": "Flower stalks rise from a pair of leafy bracts on ascending branches rather than singly from the prostrate main stem.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "b80-mo"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Some white clover plants release hydrogen cyanide after tissue damage; others do not. This variability and human exposure risks need expert review. Raw leaf use is not cleared.",
+        "kinds": [
+          "toxicity",
+          "preparation"
+        ],
+        "sourceIds": [
+          "b80-olsen",
+          "b80-mo",
+          "b80-fpi"
+        ],
+        "rationale": "Cyanogenesis polymorphism is experimentally established; human relevant risk and preparation safety remain unresolved."
+      },
+      "openQuestions": [
+        "Review cyanogenic human exposure and relevance to preparations; pregnancy/lactation safety not established.",
+        "Antitumor and wound aid lack evidence."
+      ],
+      "confidence": "medium",
+      "printedCardIssues": [
+        {
+          "field": "back.preparations",
+          "printed": "Salad",
+          "issue": "Can imply raw consumption of leaves despite cyanogenesis; review blocker.",
+          "sourceIds": [
+            "b80-olsen",
+            "b80-mo",
+            "b80-fpi"
+          ]
+        },
+        {
+          "field": "back.healingTraits",
+          "printed": "Antitumor",
+          "issue": "Serious medical efficacy claim not supported by adequate evidence in searches."
+        }
+      ]
+    },
+    {
+      "cardNumber": 81,
+      "id": "daucus-carota",
+      "scientificName": "Daucus carota",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Daucus carota L.",
+        "authority": "Kew POWO",
+        "note": "Wild carrot research largely pertains to subsp. carota, not commercial cultivated carrot; do not infer scanner eligibility.",
+        "sourceIds": [
+          "b81-kew",
+          "b81-review"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Traditional digestive use reported; no clinical efficacy established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Carminative",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Reported traditional uses for flatulence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Women's health",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Traditional reproductive uses include menstrual stimulation and attempted contraception; efficacy and pregnancy safety not established; not advice."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antitumor",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Wild subsp. carota extracts studied in cancer cell lines and rodent tumor models; not human treatment efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Review reports laboratory antioxidant studies on wild carrot; not clinical benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-inflam.",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Wild carrot extracts studied preclinically for inflammatory outcomes; established human benefit absent."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Historical use reported; potentially fatal misidentification."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Historical umbel preparation recorded; no recommendation."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Historical use documented, including reproductive indications; not safe-use clearance."
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Culinary historical use reported; severe lookalike hazard."
+        },
+        {
+          "section": "preparations",
+          "item": "Fritter",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Review reports historically fried flower umbels; no recommendation."
+        },
+        {
+          "section": "preparations",
+          "item": "Jelly",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted flower jelly ethnobotanical search did not produce suitable direct documentation."
+        },
+        {
+          "section": "preparations",
+          "item": "Seasoning",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Reported seed oil flavoring use; safety not established."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Carotenoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Review describes carotenoids among D. carota constituents; wild vs cultivated concentrations not interchangeable."
+        },
+        {
+          "printed": "Limonene",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Reported in wild subsp. carota flowering umbels and roots in chemical profiling."
+        },
+        {
+          "printed": "Pinene",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b81-review"
+          ],
+          "note": "Alpha and beta pinene measured in wild subsp. carota oils."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Biennial with a first-year basal rosette."
+          },
+          {
+            "trait": "Stem",
+            "detail": "Coarse bristles on upright branched stems."
+          },
+          {
+            "trait": "Foliage",
+            "detail": "Finely divided fern-like leaves."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Flat lacy white compound umbels, sometimes with dark central floret."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Maturing fruit cluster often curves inward into a nest shape."
+          }
+        ],
+        "habitat": "Open fields and disturbed ground; dry sunny sites.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "b81-wi",
+          "b81-nc"
+        ],
+        "habitatSourceIds": [
+          "b81-wi"
+        ],
+        "lookalikeNote": "No single feature or photo guarantees identification; do not taste or handle unknown Apiaceae.",
+        "lookalikes": [
+          {
+            "commonName": "Poison hemlock",
+            "scientificName": "Conium maculatum",
+            "distinguishBy": "Poison hemlock stems are smooth and often purple-blotched; wild carrot stems are bristly. Blotches may not be apparent in young plants.",
+            "dangerous": "yes",
+            "risk": "Poison hemlock ingestion may cause respiratory paralysis and death.",
+            "sourceIds": [
+              "b81-cdc",
+              "b81-wi"
+            ]
+          },
+          {
+            "commonName": "Water hemlock",
+            "scientificName": "Cicuta maculata",
+            "distinguishBy": "Water hemlock has relatively distinct serrated leaflets with side veins ending in the tooth notches; wild carrot foliage is finely divided into narrow segments.",
+            "dangerous": "yes",
+            "risk": "Water hemlock is acutely poisonous and potentially fatal.",
+            "sourceIds": [
+              "b81-cicuta",
+              "b81-wi",
+              "b81-nc"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Poison hemlock and water hemlock resemble wild carrot and can be fatal if consumed. Wild carrot sap can irritate skin, particularly with light exposure. Traditional seed reproductive uses raise pregnancy concerns; efficacy and safety are not established.",
+        "kinds": [
+          "toxicity",
+          "lookalike",
+          "contact",
+          "pregnancy",
+          "preparation"
+        ],
+        "sourceIds": [
+          "b81-wi",
+          "b81-nc",
+          "b81-cdc",
+          "b81-cicuta",
+          "b81-review"
+        ]
+      },
+      "openQuestions": [
+        "Qualified review required before displaying any wild carrot culinary or reproductive-use indication.",
+        "Jelly evidence and subspecies applicability remain unresolved."
+      ],
+      "confidence": "medium",
+      "printedCardIssues": [
+        {
+          "field": "back.preparations",
+          "printed": "Cooked Root",
+          "issue": "Potentially fatal toxic-hemlock confusion; any culinary implication is a release blocker pending safety review.",
+          "sourceIds": [
+            "b81-wi",
+            "b81-cdc",
+            "b81-cicuta"
+          ]
+        },
+        {
+          "field": "back.healingTraits",
+          "printed": "Women's health",
+          "issue": "Vague term conceals historical uterine/reproductive use and lacks clinical safety and efficacy.",
+          "sourceIds": [
+            "b81-review"
+          ]
+        },
+        {
+          "field": "back.healingTraits",
+          "printed": "Antitumor",
+          "issue": "Evidence limited to preclinical research; serious treatment claim.",
+          "sourceIds": [
+            "b81-review"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "b77-kew",
+      "kind": "database",
+      "title": "Dioscorea villosa L.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:318778-1/general-information",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b77-nc",
+      "kind": "university",
+      "title": "Dioscorea villosa",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/dioscorea-villosa/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b77-msk",
+      "kind": "other",
+      "title": "Wild Yam",
+      "organization": "Memorial Sloan Kettering Cancer Center",
+      "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/wild-yam",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b77-med",
+      "kind": "government",
+      "title": "Wild Yam",
+      "organization": "MedlinePlus",
+      "url": "https://www.medlineplus.gov/druginfo/natural/970.html",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b77-stock",
+      "kind": "book",
+      "title": "Stockley\u2019s Herbal Medicines Interactions: Wild yam",
+      "organization": "Pharmaceutical Press",
+      "url": "https://www.stonybrookmedicine.edu/sites/default/files/herbal_medicines_interactions-1.pdf#page=407",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b77-smith",
+      "kind": "book",
+      "title": "Ethnobotany of the Menomini Indians",
+      "organization": "Public Museum of Milwaukee",
+      "url": "https://virtualgarden.greenspell.org/content/files/2025/01/Ethnobotany-of-the-Menomini-Indians.pdf#page=34",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b77-tn",
+      "kind": "other",
+      "title": "Similar plants: Dioscorea villosa",
+      "organization": "Tennessee Invasive Plant Council",
+      "url": "https://www.tnipc.org/invasive-plants/plant-details/similar-plants/?id=78",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b77-hk",
+      "kind": "government",
+      "title": "Dioscorea bulbifera",
+      "organization": "Hospital Authority Toxicology Reference Laboratory",
+      "url": "https://www3.ha.org.hk/toxicplant/en/dioscorea_bulbifera.html",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b78-kew",
+      "kind": "database",
+      "title": "Lepidium virginicum L.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:138164-2/general-information",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b78-cal",
+      "kind": "journal",
+      "title": "Antiamoebic activity of benzyl glucosinolate from Lepidium virginicum",
+      "organization": "Phytotherapy Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12820228/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b78-tramil",
+      "kind": "monograph",
+      "title": "Lepidium virginicum",
+      "organization": "TRAMIL",
+      "url": "https://www.tramil.net/es/plant/lepidium-virginicum",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b78-mo",
+      "kind": "university",
+      "title": "Field pepperweed",
+      "organization": "University of Missouri Extension",
+      "url": "https://weedid.missouri.edu/weedinfo.cfm?weed_id=155",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b78-vt",
+      "kind": "university",
+      "title": "Virginia pepperweed",
+      "organization": "Virginia Tech",
+      "url": "https://weedid.cals.vt.edu/profile/664/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b78-mx",
+      "kind": "government",
+      "title": "Biolog\u00eda y uso de la lentejilla",
+      "organization": "CONAHCYT",
+      "url": "https://conahcyt.mx/wp-content/uploads/publicaciones_conacyt/boletines_tematicos/MEIA_08_herbicidas_naturales.pdf#page=5",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b79-kew",
+      "kind": "database",
+      "title": "Potentilla simplex Michx.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:728987-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b79-pa",
+      "kind": "flora",
+      "title": "Common Cinquefoil",
+      "organization": "Flora of Pennsylvania",
+      "url": "https://www.paenflowered.org/apgii/rosales/rosaceae/potentilla/potentilla-simplex",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b79-md",
+      "kind": "university",
+      "title": "Common Cinquefoil: Identification and Management",
+      "organization": "University of Maryland Extension",
+      "url": "https://www.extension.umd.edu/resource/common-cinquefoil-identification-and-management",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b79-me",
+      "kind": "university",
+      "title": "Common Cinquefoil",
+      "organization": "University of Maine Extension",
+      "url": "https://extension.umaine.edu/cranberries/grower-services/weeds/common-cinquefoil/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b79-review",
+      "kind": "journal",
+      "title": "Recent phytochemical and pharmacological advances in the genus Potentilla L. sensu lato",
+      "organization": "Journal of Ethnopharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32987127/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b79-historical",
+      "kind": "book",
+      "title": "The house surgeon and physician, American remedies No. 116",
+      "organization": "National Library of Medicine digitized historical text",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/The_house_surgeon_and_physician_designed_to_assist_heads_of_families_travellers_and_sea-faring_people_in_discerning_distinguishing_%28IA_2556024R.nlm.nih.gov%29.pdf#page=182",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b80-kew",
+      "kind": "database",
+      "title": "Trifolium repens L.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:523626-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b80-md",
+      "kind": "university",
+      "title": "White Clover: Identification and Management",
+      "organization": "University of Maryland Extension",
+      "url": "https://www.extension.umd.edu/resource/white-clover-identification-and-management",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b80-mo",
+      "kind": "government",
+      "title": "White Clover",
+      "organization": "Missouri Department of Conservation",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/white-clover",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b80-olsen",
+      "kind": "journal",
+      "title": "Molecular evolution of the Li/li chemical defence polymorphism in white clover",
+      "organization": "Molecular Ecology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17784921/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b80-phyto",
+      "kind": "journal",
+      "title": "Phytoestrogen Content and Estrogenic Effects of Legume Fodder",
+      "organization": "Experimental Biology and Medicine",
+      "url": "https://public-pages-files-2025.ebm-journal.org/journals/experimental-biology-and-medicine/articles/10.3181/00379727-208-43825/pdf#page=3",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b80-fpi",
+      "kind": "other",
+      "title": "Trifolium repens L. Plant Fact Sheet",
+      "organization": "Food Plants International",
+      "url": "https://assets-global.echocommunity.org/pdf/cde1800e-9f64-48d4-82fe-54802273bd3f/en/trifolium-repens.pdf?v=9e53c9ef0e3a0c3a461e7c9d2ef7ce4a#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b80-tundis",
+      "kind": "journal",
+      "title": "Trifolium pratense and T. repens: Edible Flower Extracts as Functional Ingredients",
+      "organization": "Foods, University of Bozen-Bolzano repository",
+      "url": "https://bia.unibz.it/esploro/outputs/journalArticle/Trifolium-pratense-and-T-repens-Leguminosae/991006451997801241",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b81-kew",
+      "kind": "database",
+      "title": "Daucus carota L.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/841063-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b81-review",
+      "kind": "journal",
+      "title": "The Wild Carrot (Daucus carota): A Phytochemical and Pharmacological Review",
+      "organization": "Plants",
+      "url": "https://www.mdpi.com/2223-7747/13/1/93",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b81-nc",
+      "kind": "university",
+      "title": "Daucus carota",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/daucus-carota/common-name/wild-carrot/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b81-wi",
+      "kind": "university",
+      "title": "Queen Anne\u2019s Lace, Daucus carota",
+      "organization": "University of Wisconsin Extension",
+      "url": "https://hort.extension.wisc.edu/articles/queen-annes-lace-daucus-carota/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b81-cdc",
+      "kind": "government",
+      "title": "PCPHCoP Foraging Newsletter April 2026",
+      "organization": "CDC",
+      "url": "https://www.cdc.gov/chemical-radiological-surveillance/media/pdfs/2026/04/PCPHCoP-Newsletter-Foraging-508.pdf#page=3",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b81-cicuta",
+      "kind": "university",
+      "title": "Cicuta maculata",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/cicuta-maculata/",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

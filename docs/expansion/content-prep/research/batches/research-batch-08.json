@@ -1,0 +1,1101 @@
+{
+  "schemaVersion": 1,
+  "batch": 8,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 92,
+      "id": "liquidambar-styraciflua",
+      "scientificName": "Liquidambar styraciflua",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Liquidambar styraciflua L.",
+        "sourceIds": [
+          "lane-c-cultural"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Cherokee review reports polyphenols but no direct demonstrated human antioxidant effect; search found candidate laboratory research not opened."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-inflam.",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-valdosta"
+          ],
+          "note": "Historical skin preparations; mixed tincture descriptions cannot establish species-specific clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antifungal",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-valdosta"
+          ],
+          "note": "Historical use for ringworm, not evidence of effective antifungal treatment."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antiviral",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Shikimic acid is a chemical precursor, not demonstrated antiviral therapy from this tree."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antibacterial",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Search did not establish species-specific antibacterial clinical evidence; mixed benzoin tincture not equivalent."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Resin",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-cultural"
+          ],
+          "note": "Resin was used for topical historical preparations."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Sap",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-cultural"
+          ],
+          "note": "Sap is documented as historical gum source."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Twig",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Ethnobotanical sources reviewed document resin and bark, not twig use."
+        },
+        {
+          "section": "preparations",
+          "item": "Chewing Gum",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-cultural"
+          ],
+          "note": "Historical use of hardened gum."
+        },
+        {
+          "section": "preparations",
+          "item": "Incense",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-cultural"
+          ],
+          "note": "Historical aromatic resin use."
+        },
+        {
+          "section": "preparations",
+          "item": "Salve",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-cultural"
+          ],
+          "note": "Historical topical rosin preparation."
+        },
+        {
+          "section": "preparations",
+          "item": "Chew Stick",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Reviewed sources describe resin chewing, not twig chew sticks."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Cinnamic acid",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-storax"
+          ],
+          "note": "Free cinnamic acid in storax balsam."
+        },
+        {
+          "printed": "Shikimic acid",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-cherokee"
+          ],
+          "note": "Reported in bark."
+        },
+        {
+          "printed": "Terpenoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-cherokee"
+          ],
+          "note": "Triterpenoids in cones and bark; monoterpenes in leaf oil."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Glossy star-like blades with pointed lobes."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Rigid spherical fruit clusters with projecting spines."
+          },
+          {
+            "trait": "Habit",
+            "detail": "Tall deciduous woody tree."
+          },
+          {
+            "trait": "Branch",
+            "detail": "Some twigs have corky ridges."
+          }
+        ],
+        "habitat": "River bottoms, periodically flooded swamps and drier uplands.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "lane-c-liquidambar-styraciflua"
+        ],
+        "habitatSourceIds": [
+          "lane-c-liquidambar-styraciflua"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "American sycamore",
+            "scientificName": "Platanus occidentalis",
+            "distinguishBy": "Sweetgum fruit has rigid projecting spines; sycamore fruit is a fibrous ball of achenes and bark peels to cream patches.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "lane-c-liquidambar-styraciflua",
+              "lane-c-platanus-occidentalis"
+            ]
+          }
+        ],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Search did not establish an adequate species-specific safety profile; no clearance."
+      },
+      "openQuestions": [
+        "Confirm direct clinical safety and adverse reactions; composition of processed extracts does not establish raw resin safety.",
+        "Verify candidate Enrich et al. seed shikimic acid article (DOI 10.1016/j.tetlet.2008.02.140; direct page inaccessible)."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 93,
+      "id": "platanus-occidentalis",
+      "scientificName": "Platanus occidentalis",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Platanus occidentalis L.",
+        "sourceIds": [
+          "lane-c-holarctic"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Cough soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-cherokee"
+          ],
+          "note": "Inner bark infusion recorded for cough."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-rheumatic",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-holarctic"
+          ],
+          "note": "Historical bark/root use for rheumatism."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Mild astringent",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-holarctic"
+          ],
+          "note": "Inner bark described as astringent; degree and efficacy unverified."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Sap",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-holarctic"
+          ],
+          "note": "Recorded historical syrup source."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Inner Bark",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-cherokee"
+          ],
+          "note": "Historical medicinal use."
+        },
+        {
+          "section": "preparations",
+          "item": "Syrup",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-holarctic"
+          ],
+          "note": "Historical sap preparation."
+        },
+        {
+          "section": "preparations",
+          "item": "Topical Wash",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-holarctic"
+          ],
+          "note": "Historical bark wash on wounds."
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-cherokee"
+          ],
+          "note": "Historical inner bark infusion."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Tannins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Phytochemistry review establishes flavonoids but no direct tannin finding in species."
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-cherokee"
+          ],
+          "note": "Bark kaempferol derivatives identified."
+        },
+        {
+          "printed": "Phenolics",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-cherokee"
+          ],
+          "note": "Bark flavonoids are phenolic compounds; no therapeutic implication."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Bark",
+            "detail": "Outer gray-brown bark flakes away to expose white patches."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Alternate, broad three-to-five lobed blades with coarse teeth."
+          },
+          {
+            "trait": "Twigs",
+            "detail": "Stout orange-brown zigzag stems."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Round fibrous clusters of achenes."
+          }
+        ],
+        "habitat": "Moist wooded soils and bottomland forests.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "lane-c-platanus-occidentalis",
+          "lane-c-holarctic"
+        ],
+        "habitatSourceIds": [
+          "lane-c-platanus-occidentalis",
+          "lane-c-holarctic"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "American sweetgum",
+            "scientificName": "Liquidambar styraciflua",
+            "distinguishBy": "Sycamore has exfoliating pale upper bark and fibrous fruit balls; sweetgum has star-shaped leaves and stiff spiny fruits.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "lane-c-platanus-occidentalis",
+              "lane-c-liquidambar-styraciflua"
+            ]
+          }
+        ],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "kinds": [
+          "allergy",
+          "preparation"
+        ],
+        "rationale": "Historical bark use includes emetic/laxative effects; genus-level leaf hairs and fruit fibers may irritate eyes and airways, with study focused on London plane hybrid.",
+        "sourceIds": [
+          "lane-c-holarctic",
+          "lane-c-plane-air"
+        ],
+        "siteCaution": "Beware: Historical use records describe emetic and laxative effects of the bark. Plane-tree airborne particles may irritate eyes and airways; do not interpret the printed cough claim as medical advice."
+      },
+      "openQuestions": [
+        "Species-specific allergic response, bark toxicity and interactions need clinical review."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 94,
+      "id": "comptonia-peregrina",
+      "scientificName": "Comptonia peregrina",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Comptonia peregrina (L.) Coult.",
+        "sourceIds": [
+          "lane-c-sweetfern-nps"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Digestive tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-sweetfern-nps"
+          ],
+          "note": "Leaf tea historically recorded for stomach disorders."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Headache aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-sweetfern-nps"
+          ],
+          "note": "Historical root use for headache."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Insect repellent",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-sweetfern-nps"
+          ],
+          "note": "Historical topical repellent use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-sweetfern-nps"
+          ],
+          "note": "Historical beverage and topical use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Nut",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-sweetfern-nps"
+          ],
+          "note": "Nutlets recorded as historical food; not a safety endorsement."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-sweetfern-nps"
+          ],
+          "note": "Historical leaf beverage."
+        },
+        {
+          "section": "preparations",
+          "item": "Seasoning",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-sweetfern-pfaf"
+          ],
+          "note": "Secondary compilation records seasoning use."
+        },
+        {
+          "section": "preparations",
+          "item": "Raw Nut",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Historical nutlet use recorded; raw preparation and safety not established."
+        },
+        {
+          "section": "preparations",
+          "item": "Repellent",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-sweetfern-nps"
+          ],
+          "note": "Historical topical repellent use."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Myricetin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted species-specific compound searches and review sources did not establish direct evidence for this compound."
+        },
+        {
+          "printed": "Quercetin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted species-specific compound searches and review sources did not establish direct evidence for this compound."
+        },
+        {
+          "printed": "Tannins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted species-specific compound searches and review sources did not establish direct evidence for this compound."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Low densely branched deciduous shrub, rather than a fern."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Narrow fern-like aromatic lobed blades."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Short rounded female catkins and elongate male catkins."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Rounded burr-like nutlet clusters."
+          }
+        ],
+        "habitat": "Dry hills, roadsides, field edges and sandy acid soils.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "lane-c-sweetfern-nps",
+          "lane-c-comptonia-peregrina"
+        ],
+        "habitatSourceIds": [
+          "lane-c-sweetfern-nps",
+          "lane-c-comptonia-peregrina"
+        ],
+        "lookalikes": [],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Search did not establish an adequate species-specific safety profile; no clearance."
+      },
+      "openQuestions": [
+        "Review original ethnobotanical records for seasoning and raw nutlet preparation, compound analysis, pregnancy and contact risk.",
+        "Species-specific look-alike comparison remains unresolved after botanical and safety research; expert review needed."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 95,
+      "id": "fagus-grandifolia",
+      "scientificName": "Fagus grandifolia",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Fagus grandifolia Ehrh.",
+        "sourceIds": [
+          "lane-c-cultural"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Healthy fats",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "USDA reports seed oil but species-specific fatty acid profile or human health outcome not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Skin support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-uga-trees"
+          ],
+          "note": "Historical uses recorded for skin irritation and burns."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-inflam.",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-uga-trees"
+          ],
+          "note": "Historical use for swellings, not demonstrated anti-inflammatory benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Astringent",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-uga-trees"
+          ],
+          "note": "Historical astringent description."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Plant protein",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-cultural"
+          ],
+          "note": "USDA educational slide reports oil-rich seeds with protein; wording is ambiguous and exact amount not reliable."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Nut",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-cultural"
+          ],
+          "note": "Historical food use; gastrointestinal effects reported."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-cultural"
+          ],
+          "note": "Historical young leaf use."
+        },
+        {
+          "section": "preparations",
+          "item": "Roasted Nut",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Historical seed use documented, but roasted preparation not specifically confirmed in opened sources."
+        },
+        {
+          "section": "preparations",
+          "item": "Nut Flour",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "USDA describes ground inner bark, not nut flour specifically."
+        },
+        {
+          "section": "preparations",
+          "item": "Nut Oil",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-uga-trees"
+          ],
+          "note": "Historical oil preparation listed, plant part not specified."
+        },
+        {
+          "section": "preparations",
+          "item": "Salad",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Historical leaf use in cooked dishes does not establish salad use."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Oleic acid",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "sourceIds": [
+            "lane-c-european-beech"
+          ],
+          "note": "Measured in European beech, not American beech."
+        },
+        {
+          "printed": "Linoleic acid",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "sourceIds": [
+            "lane-c-european-beech"
+          ],
+          "note": "Measured in European beech, not American beech."
+        },
+        {
+          "printed": "Catechin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific seed oil and medicinal searches did not establish catechin."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Bark",
+            "detail": "Smooth light-gray trunk."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Prickly brown husk surrounding triangular nuts."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Alternate toothed ovate-oblong blades."
+          },
+          {
+            "trait": "Twigs",
+            "detail": "Slender pointed buds on zigzag twigs."
+          }
+        ],
+        "habitat": "Moist well-drained woodland and riparian soils.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "lane-c-fagus-grandifolia"
+        ],
+        "habitatSourceIds": [
+          "lane-c-fagus-grandifolia"
+        ],
+        "lookalikes": [],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Beechnuts have been associated with gastrointestinal irritation, and a university medicinal-tree reference warns of raw-seed toxicity. Printed food uses are not safety guidance.",
+        "kinds": [
+          "toxicity",
+          "preparation"
+        ],
+        "rationale": "NC extension identifies fruit as the poison part and reports stomach irritation; UGA warns about raw seeds.",
+        "sourceIds": [
+          "lane-c-fagus-grandifolia",
+          "lane-c-uga-trees"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Confirm nut oil preparation and composition from species-specific analyses; evaluate raw seed contraindication.",
+        "Species-specific look-alike comparison remains unresolved after botanical and safety research; expert review needed."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "back.preparations",
+          "printed": "Roasted Nut",
+          "issue": "Food-use presentation requires expert review; historical uses and reported toxicity do not establish safe preparation.",
+          "sourceIds": [
+            "lane-c-uga-trees"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 96,
+      "id": "tilia-americana",
+      "scientificName": "Tilia americana",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Tilia americana L.",
+        "sourceIds": [
+          "lane-c-basswood-usda"
+        ],
+        "note": "Name as used in the opened botanical authority; current POWO status not independently checked."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Calming",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "lane-c-basswood-mex"
+          ],
+          "note": "Mouse findings for Mexican variety; human efficacy and applicability to American variety unestablished."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cough soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-cherokee"
+          ],
+          "note": "Historical inner bark decoction for cough."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Burn aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Historical bark wound dressing recorded, but burns specifically not confirmed in sources read."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-cherokee"
+          ],
+          "note": "Historical cough use; broader respiratory benefit not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Skincare",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-basswood-usda"
+          ],
+          "note": "Historical wound bandage, not general skincare efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-cherokee"
+          ],
+          "note": "Historical inner bark use for diarrhea."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-basswood-usda"
+          ],
+          "note": "Historical young-leaf food and medicinal extract use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-basswood-mdc"
+          ],
+          "note": "Historical medicinal tea."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Inner Bark",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-basswood-usda"
+          ],
+          "note": "Historical fiber and bark use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Sap",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-basswood-usda"
+          ],
+          "note": "Historical sap beverage and syrup."
+        },
+        {
+          "section": "preparations",
+          "item": "Salad",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "lane-c-tilia-americana"
+          ],
+          "note": "Extension records salad use; no endorsement of safety."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-basswood-mdc"
+          ],
+          "note": "Historical flower tea."
+        },
+        {
+          "section": "preparations",
+          "item": "Cordage",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-basswood-usda"
+          ],
+          "note": "Historical inner bark cordage."
+        },
+        {
+          "section": "preparations",
+          "item": "Syrup",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "lane-c-basswood-usda"
+          ],
+          "note": "Historical sap syrup."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Mucilage",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted species search did not establish specific mucilage evidence."
+        },
+        {
+          "printed": "Quercetin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-basswood-mex"
+          ],
+          "note": "Reported for sampled Mexican variety; American variety unverified."
+        },
+        {
+          "printed": "Rutin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "lane-c-basswood-mex"
+          ],
+          "note": "Reported for sampled Mexican variety; American variety unverified."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Alternate, asymmetrically heart-shaped blades with toothed margins."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Fragrant pale flowers in hanging clusters."
+          },
+          {
+            "trait": "Bract",
+            "detail": "Long strap-shaped bract attached to the cluster stalk."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Small hard rounded fruits suspended from the bract."
+          }
+        ],
+        "habitat": "Moist woodland slopes, stream margins and rich forest soils.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "lane-c-basswood-mdc",
+          "lane-c-basswood-usda"
+        ],
+        "habitatSourceIds": [
+          "lane-c-basswood-mdc",
+          "lane-c-basswood-usda"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "White basswood",
+            "scientificName": "Tilia heterophylla",
+            "dangerous": "unknown",
+            "distinguishBy": "White basswood has dense matted hairs over the leaf underside and finer teeth; American basswood typically has coarser teeth and hairs mainly at vein axils. Taxonomic treatments vary.",
+            "sourceIds": [
+              "lane-c-basswood-mdc"
+            ]
+          }
+        ],
+        "lookalikeNote": "Not a sufficient identification key; field identification requires expert confirmation."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: NC State Extension warns that overuse of basswood flower tea may cause heart damage; clinical safety and interactions remain unverified.",
+        "kinds": [
+          "preparation",
+          "other"
+        ],
+        "rationale": "Extension warning needs clinical corroboration; no clearance or dose advice.",
+        "sourceIds": [
+          "lane-c-tilia-americana"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Clinical evidence for cardiac caution is not established in opened source; require corroboration and clarify Mexican variety applicability to printed species."
+      ],
+      "confidence": "low"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lane-c-cherokee",
+      "kind": "journal",
+      "title": "The Phytochemistry of Cherokee Aromatic Medicinal Plants",
+      "organization": "Medicines",
+      "url": "https://www.mdpi.com/2305-6320/5/4/121",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-cultural",
+      "kind": "government",
+      "title": "Culturally Significant Plants",
+      "organization": "USDA Forest Service",
+      "url": "https://www.fs.usda.gov/wildflowers/pollinators/documents/CulturallySignificantPlants.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-storax",
+      "kind": "government",
+      "title": "Committee of Experts on Flavouring Substances: Liquidambar styraciflua",
+      "organization": "Council of Europe",
+      "url": "https://rm.coe.int/090000168092a018#page=71",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-valdosta",
+      "kind": "university",
+      "title": "Native Medicinal Plants",
+      "organization": "Valdosta State University",
+      "url": "https://www.valdosta.edu/biology/documents/faculty-documents/carter-docs/native-medicinal-plants.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-liquidambar-styraciflua",
+      "kind": "university",
+      "title": "Liquidambar Styraciflua",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-platanus-occidentalis",
+      "kind": "university",
+      "title": "Platanus Occidentalis",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/platanus-occidentalis/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-holarctic",
+      "kind": "book",
+      "title": "Database of Potential Paludiculture Plants: Platanus occidentalis",
+      "organization": "Greifswald Mire Centre",
+      "url": "https://greifswaldmoor.de/files/dokumente/GMC%20Schriften/2022_Abel%20%26%20Kallweit_2022_DPPP_Holarctis.pdf#page=299",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-plane-air",
+      "kind": "journal",
+      "title": "London Plane Tree bioaerosol exposure and allergic sensitization in Sydney, Australia",
+      "organization": "Ann Allergy Asthma Immunol",
+      "url": "https://stacks.cdc.gov/view/cdc/193056/cdc_193056_DS1.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-sweetfern-nps",
+      "kind": "government",
+      "title": "Wabanaki Peoples of Acadia: Inventory of Plants Used by Wabanakis",
+      "organization": "National Park Service",
+      "url": "https://www.nps.gov/parkhistory/online_books/acad/wabanaki_peoples_vol2.pdf#page=89",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-sweetfern-pfaf",
+      "kind": "database",
+      "title": "Comptonia peregrina",
+      "organization": "Plants For A Future",
+      "url": "https://pfaf.org/user/Plant.aspx?LatinName=Comptonia+peregrina",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-comptonia-peregrina",
+      "kind": "university",
+      "title": "Comptonia Peregrina",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/comptonia-peregrina/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-fagus-grandifolia",
+      "kind": "university",
+      "title": "Fagus Grandifolia",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/fagus-grandifolia/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-uga-trees",
+      "kind": "university",
+      "title": "Native Medicinal Trees of Georgia",
+      "organization": "University of Georgia",
+      "url": "https://resources.ipmcenters.org/resource.cfm?rid=24218#page=34",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-european-beech",
+      "kind": "journal",
+      "title": "Chemical Profile of Cold-Pressed Beech Nut (Fagus sylvatica L.) Oil",
+      "organization": "Nutraceuticals via FAO AGRIS",
+      "url": "https://agris.fao.org/search/en/records/67597830c7a957febdf7f373",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-tilia-americana",
+      "kind": "university",
+      "title": "Tilia Americana",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/tilia-americana/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-basswood-usda",
+      "kind": "government",
+      "title": "American Basswood Plant Guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_tiama.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-basswood-mdc",
+      "kind": "government",
+      "title": "American Basswood (American Linden)",
+      "organization": "Missouri Department of Conservation",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/american-basswood-american-linden",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "lane-c-basswood-mex",
+      "kind": "journal",
+      "title": "Anxiolytic and sedative-like effects of flavonoids from Tilia americana var. mexicana",
+      "organization": "Salud Mental",
+      "url": "https://revistasaludmental.gob.mx/index.php/salud_mental/article/download/SM.0185-3325.2015.066/2817/4352?inline=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

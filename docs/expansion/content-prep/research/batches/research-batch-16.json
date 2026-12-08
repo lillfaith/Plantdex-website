@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 1,
+  "batch": 16,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 132,
+      "id": "amorpha-canescens",
+      "scientificName": "Amorpha canescens",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Amorpha canescens",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f132-ncsu"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Eczema aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f132-lis"
+          ],
+          "note": "Historical leaf infusion use reported; clinical benefit not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Wound aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-parasitic",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f132-lis"
+          ],
+          "note": "Historical leaf infusion use reported; clinical benefit not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-rheumatic",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f132-lis"
+          ],
+          "note": "Historical leaf infusion use reported; clinical benefit not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f132-lis"
+          ],
+          "note": "Historical leaf infusion use reported; clinical benefit not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f132-lis"
+          ],
+          "note": "Historical leaf infusion use reported; clinical benefit not established."
+        },
+        {
+          "section": "preparations",
+          "item": "Root Decoction",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Wash",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Flavonoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f132-lis"
+          ],
+          "note": "Leaf luteolin and related compounds reported."
+        },
+        {
+          "printed": "Tannins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f132-lis"
+          ],
+          "note": "Leaf procyanidin A2 reported."
+        },
+        {
+          "printed": "Phenolics",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f132-lis"
+          ],
+          "note": "Leaf flavonoids and stilbene derivatives reported."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Low deciduous semishrub."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Gray hairy pinnate leaves."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Purple terminal spikes."
+          }
+        ],
+        "habitat": "Well-drained prairies and open woods.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "f132-ncsu"
+        ],
+        "habitatSourceIds": [
+          "f132-ncsu"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Roots contain rotenoids, including rotenone; do not treat this card as a consumption guide.",
+        "rationale": "Chemical review identifies root rotenoids; human exposure risk and safety need clinical review.",
+        "kinds": [
+          "toxicity",
+          "preparation"
+        ],
+        "sourceIds": [
+          "f132-lis"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Wound historical source located but relevant dissertation lines require further review. Root decoction and wash not established; look-alike and clinical safety review pending."
+      ],
+      "printedCardIssues": [
+        {
+          "field": "preparations",
+          "printed": "Root Decoction",
+          "issue": "Root rotenoids raise a material safety concern; block publication pending expert assessment.",
+          "sourceIds": [
+            "f132-lis"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 133,
+      "id": "dalea-purpurea",
+      "scientificName": "Dalea purpurea",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Dalea purpurea",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f133-usda"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f133-usda"
+          ],
+          "note": "Historical use for stomach complaints or cardiovascular conditions; no clinical benefit established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Heart health",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f133-usda"
+          ],
+          "note": "Historical use for stomach complaints or cardiovascular conditions; no clinical benefit established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Circulatory support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f133-usda"
+          ],
+          "note": "Historical use for stomach complaints or cardiovascular conditions; no clinical benefit established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f133-feis"
+          ],
+          "note": "Historical Ponca use of leaves as tea or roots as chewed plant material."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f133-feis"
+          ],
+          "note": "Historical Ponca use of leaves as tea or roots as chewed plant material."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f133-feis"
+          ],
+          "note": "Historical Ponca use of leaves as tea or roots as chewed plant material."
+        },
+        {
+          "section": "preparations",
+          "item": "Chewed Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f133-feis"
+          ],
+          "note": "Historical Ponca use of leaves as tea or roots as chewed plant material."
+        },
+        {
+          "section": "preparations",
+          "item": "Decoction",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Flavonoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f133-huang"
+          ],
+          "note": "Flavonoid-derived condensed tannins contain epicatechin and epigallocatechin units; free flavonoid profile not established."
+        },
+        {
+          "printed": "Tannins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f133-huang"
+          ],
+          "note": "Condensed tannins measured in flowering heads, stems and leaves."
+        },
+        {
+          "printed": "Phenolics",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f133-huang"
+          ],
+          "note": "Condensed tannins documented; specific broader phenolic profile unverified."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Slender upright herbaceous stems."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Narrow leaflets."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Elongated cylindrical heads with a purple flower band."
+          }
+        ],
+        "habitat": "Native prairie grasslands.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "f133-usda"
+        ],
+        "habitatSourceIds": [
+          "f133-usda"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "White prairie clover",
+            "scientificName": "Dalea candida",
+            "distinguishBy": "White rather than purple flower heads in bloom.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "f133-usda"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Human clinical safety information was not located; livestock findings are not human safety evidence.",
+        "kinds": [
+          "other"
+        ],
+        "sourceIds": [
+          "f133-feis",
+          "f133-huang"
+        ]
+      },
+      "openQuestions": [
+        "Human toxicity, allergy, interactions and pregnancy safety remain unresolved. Flower and medicinal decoction documentation needs further checking."
+      ],
+      "printedCardIssues": [],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 134,
+      "id": "echinacea-angustifolia",
+      "scientificName": "Echinacea angustifolia",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Echinacea angustifolia",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f134-guide"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Oral numbing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f134-cultural"
+          ],
+          "note": "Root chewing historically associated with oral numbness."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Immune aid",
+          "status": "UNSUPPORTED",
+          "sourceIds": [
+            "f134-cultural",
+            "f134-cot"
+          ],
+          "note": "Use marketed as immune stimulation; no species-specific established efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cold support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f134-cot"
+          ],
+          "note": "EMA traditional-use designation; insufficient well-established clinical data for this species root."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Pain relief",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f134-cultural"
+          ],
+          "note": "Historical root use for tooth and throat pain."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Salivary aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f134-cultural"
+          ],
+          "note": "Historical use of all parts is reported; not a safety endorsement."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f134-cultural"
+          ],
+          "note": "Historical use of all parts is reported; not a safety endorsement."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f134-cultural"
+          ],
+          "note": "Historical use of all parts is reported; not a safety endorsement."
+        },
+        {
+          "section": "preparations",
+          "item": "Root Tincture",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f134-cot"
+          ],
+          "note": "EMA describes a traditional root tincture."
+        },
+        {
+          "section": "preparations",
+          "item": "Root Decoction",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Leaf Tea",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Echinacoside",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f134-cot"
+          ],
+          "note": "Dried root pharmacopoeial marker."
+        },
+        {
+          "printed": "Cichoric acid",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f134-cot"
+          ],
+          "note": "Root caffeic acid derivative reported."
+        },
+        {
+          "printed": "Alkamides",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f134-cot"
+          ],
+          "note": "Root alkylamides reported."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Flowers",
+            "detail": "Pink-purple drooping rays."
+          },
+          {
+            "trait": "Center",
+            "detail": "Dark cone with stout spines."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Narrow stem leaves with stiff rough hairs."
+          }
+        ],
+        "habitat": "Dry open prairies and barrens.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "f134-guide"
+        ],
+        "habitatSourceIds": [
+          "f134-guide"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Pregnancy and breastfeeding safety is not established.",
+        "rationale": "EMA does not recommend use in pregnancy/lactation because reproductive safety data are missing.",
+        "kinds": [
+          "pregnancy"
+        ],
+        "sourceIds": [
+          "f134-cot"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Salivary aid and leaf tea not substantiated. Comparative identification and allergy/interaction review still needed."
+      ],
+      "printedCardIssues": [],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 135,
+      "id": "artemisia-frigida",
+      "scientificName": "Artemisia frigida",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Artemisia frigida",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f135-usda"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f135-usda"
+          ],
+          "note": "Historical uses recorded; no clinical benefit established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cold support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f135-usda"
+          ],
+          "note": "Historical uses recorded; no clinical benefit established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Bitter tonic",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f135-usda"
+          ],
+          "note": "Historical uses recorded; no clinical benefit established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fever aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f135-usda"
+          ],
+          "note": "Historical uses recorded; no clinical benefit established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Menstrual support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f135-usda"
+          ],
+          "note": "Historical uses recorded; no clinical benefit established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f135-usda"
+          ],
+          "note": "Historical uses recorded; no clinical benefit established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f135-usda"
+          ],
+          "note": "Historical uses recorded; no clinical benefit established."
+        },
+        {
+          "section": "preparations",
+          "item": "Seasoning",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Incense",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f135-usda"
+          ],
+          "note": "Historical uses recorded; no clinical benefit established."
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f135-usda"
+          ],
+          "note": "Historical uses recorded; no clinical benefit established."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Terpenoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f135-usda"
+          ],
+          "note": "Thujone reported in plant."
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f135-flav"
+          ],
+          "note": "Chromatographic identification in Siberian herb samples."
+        },
+        {
+          "printed": "Thujone",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f135-usda"
+          ],
+          "note": "Guide reports thujone."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [],
+        "habitat": "Open dry prairie.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "f135-usda"
+        ],
+        "habitatSourceIds": [
+          "f135-usda"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Thujone toxicity is a concern; historical uses do not establish safety.",
+        "rationale": "USDA guide reports thujone and poisoning risk; menstrual-use claims especially require clinical review.",
+        "kinds": [
+          "toxicity",
+          "preparation",
+          "pregnancy"
+        ],
+        "sourceIds": [
+          "f135-usda"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Seasoning requires further review. Comparative look-alikes and modern toxicology, pregnancy and interaction data remain unresolved."
+      ],
+      "printedCardIssues": [
+        {
+          "field": "preparations",
+          "printed": "Infusion",
+          "issue": "Thujone-containing herb poses a toxicity concern; no consumption instructions should be published.",
+          "sourceIds": [
+            "f135-usda"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 136,
+      "id": "serenoa-repens",
+      "scientificName": "Serenoa repens",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Serenoa repens",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f136-florida"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Urinary aid",
+          "status": "UNSUPPORTED",
+          "sourceIds": [
+            "f136-nccih"
+          ],
+          "note": "Clinical trials and reviews find little or no benefit for BPH symptoms."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Hair health",
+          "status": "UNSUPPORTED",
+          "sourceIds": [
+            "f136-nccih"
+          ],
+          "note": "Small studies insufficient to establish efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-inflam.",
+          "status": "UNSUPPORTED",
+          "sourceIds": [
+            "f136-nccih"
+          ],
+          "note": "Clinical review of chronic prostatitis/pelvic pain found no significant benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Berry",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f136-ema"
+          ],
+          "note": "Fruit is the documented herbal substance."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Shoot",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f136-florida"
+          ],
+          "note": "Historical fiber use, not medicinal efficacy."
+        },
+        {
+          "section": "preparations",
+          "item": "Berry Extract",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f136-ema"
+          ],
+          "note": "Fruit extracts documented in regulatory assessment; not use advice."
+        },
+        {
+          "section": "preparations",
+          "item": "Dried Berry",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f136-ema"
+          ],
+          "note": "Dried ripe fruit documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Palm Heart",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Basketry",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Lauric acid",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f136-ema"
+          ],
+          "note": "Documented fruit constituent in EMA assessment."
+        },
+        {
+          "printed": "Oleic acid",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f136-ema"
+          ],
+          "note": "Documented fruit constituent in EMA assessment."
+        },
+        {
+          "printed": "Beta-sitosterol",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f136-ema"
+          ],
+          "note": "Documented fruit constituent in EMA assessment."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Stems",
+            "detail": "Creeping or subterranean clumping stems."
+          },
+          {
+            "trait": "Leaf",
+            "detail": "Fan-shaped blade on toothed petiole."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Dark blue-black ovoid ripe fruit."
+          }
+        ],
+        "habitat": "Dunes, pine forests and diverse wet and dry southeastern habitats.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "f136-florida"
+        ],
+        "habitatSourceIds": [
+          "f136-florida"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Sabal palms",
+            "distinguishBy": "Sabal has a conspicuous extension of the petiole into the blade; Serenoa has a short papery hastula and usually toothed petiole.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "f136-florida"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: May be unsafe during pregnancy or breastfeeding; adverse effects include gastrointestinal symptoms, headache and dizziness.",
+        "rationale": "NCCIH clinical summary; do not infer benefit for urinary symptoms.",
+        "kinds": [
+          "pregnancy",
+          "other"
+        ],
+        "sourceIds": [
+          "f136-nccih"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Palm heart, shoot and basketry-specific documentation unresolved; verify collection restrictions and interactions."
+      ],
+      "printedCardIssues": [
+        {
+          "field": "healingTraits",
+          "printed": "Urinary aid",
+          "issue": "Clinical evidence does not show meaningful BPH symptom improvement.",
+          "sourceIds": [
+            "f136-nccih"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "sources": [
+    {
+      "id": "f132-ncsu",
+      "kind": "university",
+      "title": "Lead Plant",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/amorpha-canescens/common-name/lead-plant/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f132-lis",
+      "kind": "journal",
+      "title": "Chemical Composition of the Essential Oil of Amorpha canescens Pursh",
+      "organization": "Journal of Oleo Science",
+      "url": "https://www.jstage.jst.go.jp/article/jos/63/12/63_ess14152/_pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f133-usda",
+      "kind": "government",
+      "title": "Culturally Significant Plants",
+      "organization": "USDA",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-A-PURL-gpo184405/pdf/GOVPUB-A-PURL-gpo184405.pdf#page=28",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f133-feis",
+      "kind": "government",
+      "title": "Dalea purpurea, purple prairie clover",
+      "organization": "US Forest Service",
+      "url": "https://research.fs.usda.gov/feis/species-reviews/dalpur",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f133-huang",
+      "kind": "journal",
+      "title": "Composition and Protein Precipitation Capacity of Condensed Tannins in Purple Prairie Clover",
+      "organization": "Frontiers in Plant Science",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8509305/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f134-guide",
+      "kind": "government",
+      "title": "Southern Plains Plant Guide, Narrowleaf Purple Coneflower",
+      "organization": "USDA NRCS",
+      "url": "https://www.nrcs.usda.gov/sites/default/files/2024-11/NRCS_Southern%20Plains%20Plant%20Guide_1024.pdf#page=72",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f134-cultural",
+      "kind": "government",
+      "title": "Culturally Significant Plants",
+      "organization": "USDA",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-A-PURL-gpo184405/pdf/GOVPUB-A-PURL-gpo184405.pdf#page=29",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f134-cot",
+      "kind": "government",
+      "title": "Annex A to TOX/2026/11",
+      "organization": "UK Committee on Toxicity",
+      "url": "https://www.gov.uk/government/publications/31st-march-2026-committee-on-toxicity-meeting/annex-a-to-tox202611",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f135-usda",
+      "kind": "government",
+      "title": "Prairie Sagewort Plant Guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_arfr4.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f135-flav",
+      "kind": "journal",
+      "title": "Caffeoylquinic Acids and Flavonoids of Fringed Sagewort",
+      "organization": "Antioxidants",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31416222/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f136-florida",
+      "kind": "government",
+      "title": "Native Palms of Florida",
+      "organization": "Florida Department of Agriculture and Consumer Services",
+      "url": "https://ccmedia.fdacs.gov/content/download/89912/file/CIRCULAR-Native-Palms-of-Florida_BH.pdf#page=13",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f136-ema",
+      "kind": "monograph",
+      "title": "Assessment report on Serenoa repens fructus",
+      "organization": "EMA",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-serenoa-repens-w-bartram-small-fructus_en.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f136-nccih",
+      "kind": "government",
+      "title": "Saw Palmetto: Usefulness and Safety",
+      "organization": "NCCIH",
+      "url": "https://www.nccih.nih.gov/health/saw-palmetto",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

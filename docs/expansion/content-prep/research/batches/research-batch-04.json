@@ -1,0 +1,1204 @@
+{
+  "schemaVersion": 1,
+  "batch": 4,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 72,
+      "id": "agastache-foeniculum",
+      "scientificName": "Agastache foeniculum",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Agastache foeniculum (Pursh) Kuntze",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "a72-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Wound healing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a72-bwsr"
+          ],
+          "note": "Traditional wound use documented; efficacy and wound safety not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Throat soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a72-bwsr"
+          ],
+          "note": "Historical cough use; throat-specific clinical evidence not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antimicrob.",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Breath freshening",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a72-bwsr",
+            "a72-ncsu"
+          ],
+          "note": "Historical leaf use and flavoring."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a72-ncsu"
+          ],
+          "note": "Historical culinary use."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a72-ncsu",
+            "a72-bwsr"
+          ],
+          "note": "Leaf tea reported."
+        },
+        {
+          "section": "preparations",
+          "item": "Seasoning",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a72-ncsu"
+          ],
+          "note": "Leaf flavoring reported."
+        },
+        {
+          "section": "preparations",
+          "item": "Syrup",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Garnish",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Rosmarinic acid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Estragole",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a72-ema"
+          ],
+          "note": "Reported as a major constituent of sampled essential oil; composition varies."
+        },
+        {
+          "printed": "Quercetin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Stem",
+            "detail": "Upright, square stems."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Opposite toothed leaves with aromatic foliage."
+          },
+          {
+            "trait": "Leaf underside",
+            "detail": "Whitish or gray-haired."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Dense lavender terminal spikes."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Small nutlets."
+          }
+        ],
+        "habitat": "Grasslands and open sunny locations.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "a72-ncsu",
+          "a72-bwsr"
+        ],
+        "habitatSourceIds": [
+          "a72-ncsu",
+          "a72-bwsr"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Purple giant hyssop",
+            "scientificName": "Agastache scrophulariifolia",
+            "distinguishBy": "Purple giant hyssop commonly has green leaf undersides and green sepals; anise hyssop has whitish undersides and bluish-purple sepals.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "a72-usda"
+            ]
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Concentrated essential oil may contain substantial estragole; safety of concentrated extracts and medicinal use in pregnancy is not established.",
+        "kinds": [
+          "toxicity",
+          "preparation"
+        ],
+        "rationale": "EMA documents estragole in anise-hyssop oil and genotoxic/carcinogenic concern based on animal studies; dose-dependent human risk not established.",
+        "genericLineJustified": false,
+        "sourceIds": [
+          "a72-ema"
+        ]
+      },
+      "openQuestions": [
+        "Antioxidant and antibacterial study candidate https://www.bibliomed.org/?mno=11375 inaccessible. Rosmarinic acid and quercetin not independently verified in accessible evidence. Syrup, garnish, flower use and breath freshening remain unresolved.",
+        "Qualified botanical and clinical review required; do not activate."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 73,
+      "id": "claytonia-virginica",
+      "scientificName": "Claytonia virginica",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Claytonia virginica L.",
+        "authority": "World Flora Online",
+        "sourceIds": [
+          "a73-wfo"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Antispasmodic",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Nutrient-rich",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Starchy energy",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Corm",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a73-uga"
+          ],
+          "note": "Historic corm food use; no present safety recommendation."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Salad",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Boiled",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Roasted",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Sautéed",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Ascorbic acid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Carotenoids",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Starch",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Flower",
+            "detail": "Five pale petals with pink veins."
+          },
+          {
+            "trait": "Stamens",
+            "detail": "Five pink stamens."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Opposite narrow leaves on flowering stem."
+          },
+          {
+            "trait": "Underground organ",
+            "detail": "Small corm."
+          }
+        ],
+        "habitat": "Moist deciduous woodland and mesic forest soils.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "a73-mdc",
+          "a73-uga"
+        ],
+        "habitatSourceIds": [
+          "a73-mdc",
+          "a73-uga"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Carolina spring beauty",
+            "scientificName": "Claytonia caroliniana",
+            "distinguishBy": "Carolina spring beauty has broader oval blades; Virginia spring beauty has narrow grasslike blades.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "a73-herbs",
+              "a73-mdc"
+            ]
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Species-specific toxicity, interaction and pregnancy safety were not established in available searches. No safety clearance."
+      },
+      "openQuestions": [
+        "Nutrient richness, starch and specific vitamins not verified by quantitative species-specific sources. Antispasmodic activity, stem/leaf/flower use and printed preparations not established; corm food use historical only.",
+        "Qualified botanical and clinical review required; do not activate."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 74,
+      "id": "polygonatum-biflorum",
+      "scientificName": "Polygonatum biflorum",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Polygonatum biflorum (Walter) Elliott",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "a74-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Joint soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a74-usda"
+          ],
+          "note": "Historical rheumatism use; no clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Tissue support",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Glucose reg.",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Metabolic",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Shoot",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a74-usda"
+          ],
+          "note": "Historical food use; not an endorsement of safety."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a74-usda"
+          ],
+          "note": "Historical food use; not an endorsement of safety."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Rhizome",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a74-usda"
+          ],
+          "note": "Historical food use; not an endorsement of safety."
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Shoot",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a74-usda"
+          ],
+          "note": "Historic shoot preparation, not a safe-use direction."
+        },
+        {
+          "section": "preparations",
+          "item": "Starch",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a74-usfs",
+            "a74-usda"
+          ],
+          "note": "Historic starch extraction use described."
+        },
+        {
+          "section": "preparations",
+          "item": "Salve",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Saponins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Polysaccharides",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Stems",
+            "detail": "Arching unbranched leafy stems."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Alternate with prominent parallel venation."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Small pale tubular flowers hang below stem."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Dark blue berries at maturity."
+          }
+        ],
+        "habitat": "Deciduous woodlands and shaded forest floors.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "a74-mdc"
+        ],
+        "habitatSourceIds": [
+          "a74-mdc"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "False Solomon’s seal",
+            "scientificName": "Maianthemum racemosum",
+            "distinguishBy": "False Solomon’s seal bears a terminal flower plume and reddish mature berries, unlike hanging axillary tubes on true Solomon’s seal.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "a74-mdc"
+            ]
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Berries are poisonous; other plant-part and preparation safety is not established. Do not infer edibility from historic use or from other Polygonatum species.",
+        "kinds": [
+          "toxicity",
+          "preparation"
+        ],
+        "rationale": "USDA identifies fruit as highly poisonous; NC State classifies plant as poisonous. Clinical thresholds and safety by preparation are unresolved.",
+        "genericLineJustified": false,
+        "sourceIds": [
+          "a74-usda",
+          "a74-ncsu"
+        ]
+      },
+      "openQuestions": [
+        "Saponins, polysaccharides and flavonoids not established in exact species by accessible opened evidence; do not infer from P. sibiricum or P. odoratum. Glucose, metabolic, tissue and salve claims unresolved.",
+        "Qualified botanical and clinical review required; do not activate."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "preparations",
+          "printed": "Cooked Shoot",
+          "issue": "Historic use is insufficient for safety clearance and poisonous berries occur on the same plant.",
+          "sourceIds": [
+            "a74-usda",
+            "a74-ncsu"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 75,
+      "id": "mitchella-repens",
+      "scientificName": "Mitchella repens",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Mitchella repens L.",
+        "authority": "Kew MPNS",
+        "sourceIds": [
+          "a75-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Women's tonic",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a75-musk"
+          ],
+          "note": "Historical uterine-related use; broad wording not supported as a wellness or treatment recommendation."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Menstrual support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a75-musk"
+          ],
+          "note": "Historical menstrual and uterine uses; no clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Astringent",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a75-musk",
+            "a75-usda"
+          ],
+          "note": "Historical astringent classification."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Urinary aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a75-musk",
+            "a75-usda"
+          ],
+          "note": "Historic diuretic use is narrower than general urinary benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Berry",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a75-osu"
+          ],
+          "note": "Historic food use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a75-musk"
+          ],
+          "note": "Historical medicinal leaf use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Raw Fruit",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a75-osu"
+          ],
+          "note": "Food use is reported; raw fruit safety not established."
+        },
+        {
+          "section": "preparations",
+          "item": "Jam",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Baking",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Tannins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a75-musk"
+          ],
+          "note": "Leaf tannins reported in educational profile; analytical source still needed."
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        },
+        {
+          "printed": "Glycosides",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific phytochemical searches did not establish this compound in the accessible sources."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Growth",
+            "detail": "Low evergreen creeping stems."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Opposite roundish leaves with pale midrib."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Paired pale trumpet-shaped flowers."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Red berry-like structure with two visible marks."
+          }
+        ],
+        "habitat": "Damp woodland floor in shade.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "a75-osu",
+          "a75-usda"
+        ],
+        "habitatSourceIds": [
+          "a75-osu",
+          "a75-usda"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Wintergreen",
+            "scientificName": "Gaultheria procumbens",
+            "distinguishBy": "Wintergreen bears alternating leaves and single urn-shaped flowers; partridgeberry has paired opposite leaves, paired flowers, and a fruit marked by two eyes.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "a75-wintergreen"
+            ]
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Historical uterine-stimulating use raises pregnancy concerns; medicinal and pregnancy safety have not been established.",
+        "kinds": [
+          "pregnancy",
+          "preparation"
+        ],
+        "rationale": "Historical uterine and menstrual use is reported, without modern clinical safety evidence.",
+        "genericLineJustified": false,
+        "sourceIds": [
+          "a75-musk",
+          "a75-usda"
+        ]
+      },
+      "openQuestions": [
+        "Flavonoids and glycosides not independently verified; jam, baking, tea and stem uses unresolved. Need qualified clinical review of uterine-safety concerns.",
+        "Qualified botanical and clinical review required; do not activate."
+      ],
+      "confidence": "low",
+      "printedCardIssues": [
+        {
+          "field": "healingTraits",
+          "printed": "Women's tonic",
+          "issue": "Broad claim masks uncertain pregnancy risk and lacks demonstrated clinical benefit.",
+          "sourceIds": [
+            "a75-musk"
+          ]
+        },
+        {
+          "field": "healingTraits",
+          "printed": "Menstrual support",
+          "issue": "Uterine-related tradition is not clinical safety or efficacy.",
+          "sourceIds": [
+            "a75-musk"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 76,
+      "id": "apios-americana",
+      "scientificName": "Apios americana",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Apios americana Medik.",
+        "authority": "ITIS",
+        "sourceIds": [
+          "a76-itis"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Plant protein",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "a76-crop"
+          ],
+          "note": "Tuber composition contains protein."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Dietary fiber",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "a76-crop"
+          ],
+          "note": "Fiber reported in nutritional composition."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Mineral source",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "a76-crop"
+          ],
+          "note": "Iron and other minerals reported; no dietary adequacy claim."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cardiovascular support",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-inflam.",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Glucose reg.",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Tuber",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a76-usda",
+            "a76-crop"
+          ],
+          "note": "Traditional food use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Seed",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a76-usda"
+          ],
+          "note": "Traditional cooked seed food use."
+        },
+        {
+          "section": "preparations",
+          "item": "Boiled",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a76-usda"
+          ],
+          "note": "Historical tuber food use."
+        },
+        {
+          "section": "preparations",
+          "item": "Roasted",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a76-jones"
+          ],
+          "note": "Traditional preparation reported."
+        },
+        {
+          "section": "preparations",
+          "item": "Mashed",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for this item and related uses did not locate adequate explicit evidence in the accessible sources; not proof of absence."
+        },
+        {
+          "section": "preparations",
+          "item": "Stewed Seed",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "a76-usda"
+          ],
+          "note": "Cooked seed use documented, stewing specifically not demonstrated."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Starch",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a76-crop"
+          ],
+          "note": "Documented in tuber nutritional composition."
+        },
+        {
+          "printed": "Protein",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a76-crop"
+          ],
+          "note": "Documented in tuber nutritional composition."
+        },
+        {
+          "printed": "Isoflavones",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "a76-crop",
+            "a76-pubmed"
+          ],
+          "note": "Tuber genistein glycoside and isoflavone study reported."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Twining perennial vine."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Odd pinnate leaves with typically 3–11 leaflets."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Clusters of reddish-brown pea flowers."
+          },
+          {
+            "trait": "Underground organs",
+            "detail": "Tubers along stolons."
+          }
+        ],
+        "habitat": "Moist meadow, streambank and wet woodland margins.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "a76-crop",
+          "a76-usda"
+        ],
+        "habitatSourceIds": [
+          "a76-crop",
+          "a76-usda"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Wisteria",
+            "scientificName": "Wisteria spp.",
+            "distinguishBy": "Wisteria typically has more leaflets and blue-purple racemes; groundnut usually has fewer leaflets and reddish-brown clustered flowers. Use expert identification, not a single character. Wisteria seeds contain toxic constituents.",
+            "dangerous": "yes",
+            "sourceIds": [
+              "a76-jones",
+              "a76-wisteria"
+            ],
+            "risk": "Seeds are poisonous if ingested; toxic lectin and glycoside documented by NC State Extension."
+          }
+        ],
+        "lookalikeNote": "A short character list cannot establish safe identification."
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Poisonous Wisteria may be confused with groundnut; no preparation-specific safety clearance is established.",
+        "kinds": [
+          "lookalike",
+          "preparation"
+        ],
+        "rationale": "NC State documents toxic Wisteria seeds; historical groundnut use is not a guarantee of identification or safe preparation.",
+        "sourceIds": [
+          "a76-wisteria",
+          "a76-usda"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Cardiovascular, glucose and anti-inflammatory benefits not established in human or accessible species-specific preclinical evidence consulted. Mashed preparation and stewing specifically unresolved; no edible-plant safety clearance. Wisteria toxicity and identification require specialist verification.",
+        "Qualified botanical and clinical review required; do not activate."
+      ],
+      "confidence": "low"
+    }
+  ],
+  "sources": [
+    {
+      "id": "a72-bwsr",
+      "kind": "government",
+      "title": "Featured plant: Anise hyssop",
+      "organization": "Minnesota BWSR",
+      "url": "https://bwsr.state.mn.us/sites/default/files/2025-01/featured_plant_february_2025_anise_hyssop.pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a72-ema",
+      "kind": "government",
+      "title": "Public statement on use of herbal medicinal products containing estragole",
+      "organization": "EMA HMPC",
+      "url": "https://www.ema.europa.eu/en/documents/public-statement/public-statement-use-herbal-medicinal-products-containing-estragole_en.pdf#page=4",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a72-kew",
+      "kind": "database",
+      "title": "Agastache foeniculum",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/6304-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a72-ncsu",
+      "kind": "university",
+      "title": "Anise hyssop",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/agastache-foeniculum/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a72-usda",
+      "kind": "government",
+      "title": "Purple giant hyssop plant guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_agsc.pdf#page=2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a73-herbs",
+      "kind": "other",
+      "title": "Spring beauty",
+      "organization": "Herb Society of America",
+      "url": "https://www.herbsociety.org/file_download/a8c8d42c-bb76-4902-b5f2-94a35c986b2f#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a73-mdc",
+      "kind": "government",
+      "title": "Spring beauty",
+      "organization": "Missouri Department of Conservation",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/spring-beauty",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a73-uga",
+      "kind": "university",
+      "title": "Native plants for Georgia",
+      "organization": "University of Georgia Extension",
+      "url": "https://secure.caes.uga.edu/extension/publications/files/pdf/B%201339_4.PDF#page=8",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a73-wfo",
+      "kind": "database",
+      "title": "Claytonia virginica L.",
+      "organization": "World Flora Online",
+      "url": "https://www.worldfloraonline.org/taxon/wfo-0000609208",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a74-kew",
+      "kind": "database",
+      "title": "Polygonatum biflorum",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:540091-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a74-mdc",
+      "kind": "government",
+      "title": "Solomon’s seal",
+      "organization": "Missouri Department of Conservation",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/solomons-seal",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a74-ncsu",
+      "kind": "university",
+      "title": "Solomon’s seal",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/polygonatum-biflorum/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a74-usda",
+      "kind": "government",
+      "title": "Culturally significant plants",
+      "organization": "USDA NRCS",
+      "url": "https://www.nrcs.usda.gov/plantmaterials/kspmcpu9871.pdf#page=19",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a74-usfs",
+      "kind": "government",
+      "title": "Culturally significant plants",
+      "organization": "USDA Forest Service",
+      "url": "https://www.fs.usda.gov/wildflowers/pollinators/documents/CulturallySignificantPlants.pdf#page=24",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a75-kew",
+      "kind": "database",
+      "title": "Mitchella repens",
+      "organization": "Kew MPNS",
+      "url": "https://mpns.science.kew.org/mpns-portal/plantDetail?dbs=wcs&plantId=128666",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a75-musk",
+      "kind": "university",
+      "title": "Mitchella repens profile",
+      "organization": "Muskegon Community College",
+      "url": "https://www.muskegoncc.edu/wp-content/uploads/2024/04/Mitchella.pdf#page=2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a75-osu",
+      "kind": "university",
+      "title": "Mitchella repens",
+      "organization": "Oregon State University",
+      "url": "https://landscapeplants.oregonstate.edu/plants/mitchella-repens",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a75-usda",
+      "kind": "government",
+      "title": "Historical medicinal plants",
+      "organization": "US Government Publishing Office",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-A-PURL-gpo24979/pdf/GOVPUB-A-PURL-gpo24979.pdf#page=180",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a76-crop",
+      "kind": "journal",
+      "title": "Apios americana crop review",
+      "organization": "Crop Science",
+      "url": "https://acsess.onlinelibrary.wiley.com/doi/full/10.2135/cropsci2014.04.0281",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a76-itis",
+      "kind": "database",
+      "title": "Apios americana",
+      "organization": "ITIS",
+      "url": "https://www.itis.gov/servlet/SingleRpt/SingleRpt?print_version=PRT&search_topic=TSN&search_value=25390&source=to_print",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a76-jones",
+      "kind": "flora",
+      "title": "Legume guide",
+      "organization": "Jones Center at Ichauway",
+      "url": "https://www.jonesctr.org/wp-content/uploads/2022/02/legume_guide.pdf#page=14",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a76-pubmed",
+      "kind": "journal",
+      "title": "Isoflavones of Apios americana",
+      "organization": "PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23265491/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a76-usda",
+      "kind": "government",
+      "title": "American groundnut plant guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_apam.pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a76-wisteria",
+      "kind": "university",
+      "title": "Wisteria",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/wisteria/common-name/wisteria/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "a75-wintergreen",
+      "kind": "university",
+      "title": "Kasey Hartz Natural Area Reference Sheet: Gaultheria procumbens",
+      "organization": "Muskegon Community College",
+      "url": "https://www.muskegoncc.edu/wp-content/uploads/2024/04/Gaultheria_procumbens_revised.pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

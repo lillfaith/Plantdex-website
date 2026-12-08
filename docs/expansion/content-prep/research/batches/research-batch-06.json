@@ -1,0 +1,1298 @@
+{
+  "schemaVersion": 1,
+  "batch": 6,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 82,
+      "id": "scutellaria-lateriflora",
+      "scientificName": "Scutellaria lateriflora",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Scutellaria lateriflora L.",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "b82-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Mood support",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "b82-mood"
+          ],
+          "note": "Small crossover study in healthy volunteers reported improvement on total mood disturbance, but no significant between-treatment anxiety difference and possible carryover; not treatment evidence for mood disorders."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Sleep aid",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "b82-sleep"
+          ],
+          "note": "One clinical trial of a characterized supplement in adults with primary insomnia found improved subjective sleep measures; carryover and subjective assessment limit generalization to raw plant or other products."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Restlessness aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b82-hc"
+          ],
+          "note": "Health Canada recognizes traditional use for restlessness; no direct clinical claim."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b82-liver"
+          ],
+          "note": "Historical aerial-part use documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b82-liver"
+          ],
+          "note": "Historical stem use documented."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b82-liver",
+            "b82-hc"
+          ],
+          "note": "Traditional leaf/stem infusion recorded."
+        },
+        {
+          "section": "preparations",
+          "item": "Tincture",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "b82-hc"
+          ],
+          "note": "Recognized preparation form, not advice."
+        },
+        {
+          "section": "preparations",
+          "item": "Dried Herb",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "b82-hc",
+            "b82-liver"
+          ],
+          "note": "Dried aerial herb documented."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Baicalin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b82-liver"
+          ],
+          "note": "Documented in aerial-part extract."
+        },
+        {
+          "printed": "Wogonoside",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted HPLC search identified wogonin (distinct aglycone); no verified wogonoside match."
+        },
+        {
+          "printed": "Scutellarin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b82-liver"
+          ],
+          "note": "Documented in aerial-part extract."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Branched perennial herb."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Opposite thin ovate toothed leaves."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Small blue flowers in one-sided axillary racemes."
+          },
+          {
+            "trait": "Calyx",
+            "detail": "Upper calyx lip bears a raised transverse appendage."
+          },
+          {
+            "trait": "Corolla",
+            "detail": "Short hooded upper lip and larger three-lobed lower lip."
+          }
+        ],
+        "habitat": "Marshes, swamps, bogs, wet bottomlands and seeps.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "b82-nc",
+          "b82-burke"
+        ],
+        "habitatSourceIds": [
+          "b82-nc"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "American germander",
+            "scientificName": "Teucrium canadense",
+            "distinguishBy": "Germander has dense flower clusters and a corolla with strongly reduced upper lip and protruding stamens; skullcap has a hooded upper lip and distinctive calyx appendage.",
+            "dangerous": "yes",
+            "risk": "Germander adulteration of skullcap products is associated with hepatotoxicity; identification requires expert confirmation.",
+            "sourceIds": [
+              "b82-mo",
+              "b82-burke",
+              "b82-liver"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Skullcap-containing products have been linked to rare liver injury, including cases with other botanicals or germander adulteration. Drowsiness and pregnancy or breastfeeding cautions apply; dried material is difficult to identify.",
+        "kinds": [
+          "toxicity",
+          "pregnancy",
+          "preparation",
+          "lookalike",
+          "other"
+        ],
+        "sourceIds": [
+          "b82-liver",
+          "b82-hc"
+        ],
+        "rationale": "Causality is uncertain in many liver injury reports; regulator warns against pregnancy/lactation and about drowsiness."
+      },
+      "openQuestions": [
+        "Confirm safety of concomitant sedative medications; independent clinical replication and product identity are needed.",
+        "Verify wogonoside with direct species-specific analytical evidence."
+      ],
+      "confidence": "medium",
+      "printedCardIssues": [
+        {
+          "field": "back.preparations",
+          "printed": "Dried Herb",
+          "issue": "Germander adulteration and liver injury require prominent expert-reviewed safety context.",
+          "sourceIds": [
+            "b82-liver"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 83,
+      "id": "monardella-odoratissima",
+      "scientificName": "Monardella odoratissima",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Monardella odoratissima Benth.",
+        "authority": "Burke Herbarium",
+        "sourceIds": [
+          "b83-burke"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b83-nps"
+          ],
+          "note": "Historical indigestion use reported."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Breath freshening",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Ethnobotanical and species medicinal searches did not establish this specific claim."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Carminative",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b83-nps"
+          ],
+          "note": "Traditional flatulence use reported, not evidence of efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-inflam.",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted species pharmacology search returned volatile chemistry, not adequate anti-inflammatory outcome evidence."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b83-nps"
+          ],
+          "note": "Historical leaf tea recorded."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b83-nps"
+          ],
+          "note": "Historical flower tea and decoction use recorded."
+        },
+        {
+          "section": "preparations",
+          "item": "Seasoning",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Food-use search did not establish seasoning specifically."
+        },
+        {
+          "section": "preparations",
+          "item": "Tea",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b83-nps"
+          ],
+          "note": "Historical leaf and flower tea use recorded; no safety clearance."
+        },
+        {
+          "section": "preparations",
+          "item": "Garnish",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted species food-use search did not establish garnish."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Terpenoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b83-oil"
+          ],
+          "note": "GC profiling found multiple terpenoids in essential oil including limonene, sabinene and pulegone."
+        },
+        {
+          "printed": "Rosmarinic acid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted species chemistry searches did not establish presence."
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific flavonoid evidence not located in chemistry searches; volatile oil profiling does not establish flavonoid content."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Perennial with a woody branching base and erect stems."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Opposite, narrow lance-shaped firm blades with entire margins."
+          },
+          {
+            "trait": "Inflorescence",
+            "detail": "Dense terminal rounded flower heads."
+          },
+          {
+            "trait": "Bracts",
+            "detail": "Dry veined bracts with hairy margins beneath flower heads."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Pink-purple to whitish two-lipped flowers."
+          }
+        ],
+        "habitat": "Open dry rocky sites, sagebrush and mountain forest openings.",
+        "habitatClass": "meadow",
+        "sourceIds": [
+          "b83-burke",
+          "b83-nps"
+        ],
+        "habitatSourceIds": [
+          "b83-burke",
+          "b83-nps"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Narrow-leaf monardella",
+            "scientificName": "Monardella angustifolia",
+            "distinguishBy": "Narrow-leaf monardella has very narrow folded leaves in tight clusters, unlike the broader unclustered opposite leaves of mountain monardella.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "b83-blm"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Mountain monardella essential oil contains pulegone, a constituent with documented toxicity concerns. Safety of concentrated oil and wild-plant preparations has not been established.",
+        "kinds": [
+          "toxicity",
+          "preparation"
+        ],
+        "sourceIds": [
+          "b83-oil",
+          "b83-ema"
+        ],
+        "rationale": "Pulegone was measured in Utah samples; constituent toxicology supports precaution but is not evidence of human poisoning from this species."
+      },
+      "openQuestions": [
+        "Independent human safety information, pregnancy and interaction assessment needed.",
+        "Confirm any serious look-alikes and variability of oil chemistry geographically; do not infer toxicity from the common name pennyroyal alone."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 84,
+      "id": "ulmus-rubra",
+      "scientificName": "Ulmus rubra",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Ulmus rubra Muhl.",
+        "authority": "Kew POWO",
+        "sourceIds": [
+          "b84-kew"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Throat coating",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b84-med",
+            "b84-msk"
+          ],
+          "note": "Mucilage gives proposed demulcent action; evidence of clinical efficacy is limited."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cough aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b84-ua",
+            "b84-msk"
+          ],
+          "note": "Historical cough use."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Gut soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b84-med",
+            "b84-liver"
+          ],
+          "note": "Historical digestive uses; no adequate evidence of efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Bladder aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b84-liver"
+          ],
+          "note": "Historical urinary tract use, not evidence of bladder benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Inner Bark",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b84-med",
+            "b84-ua"
+          ],
+          "note": "Documented historical use, not intended as harvest advice."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fruit",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species samara described in botanical source but edible-use evidence not established in targeted search."
+        },
+        {
+          "section": "preparations",
+          "item": "Gruel",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted flour/gruel search did not establish this preparation in opened authoritative sources."
+        },
+        {
+          "section": "preparations",
+          "item": "Lozenge",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "b84-liver"
+          ],
+          "note": "Commercial lozenge formulation documented; no claim of therapeutic efficacy."
+        },
+        {
+          "section": "preparations",
+          "item": "Poultice",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b84-ua"
+          ],
+          "note": "Historical topical use, not evidence of safety."
+        },
+        {
+          "section": "preparations",
+          "item": "Flour",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Targeted flour/gruel search did not yield adequate opened species-specific source."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Mucilage",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b84-med",
+            "b84-liver",
+            "b84-msk"
+          ],
+          "note": "Inner bark contains mucilage."
+        },
+        {
+          "printed": "Rutin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific bark chemistry search did not establish rutin as constituent."
+        },
+        {
+          "printed": "Catechins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific chemistry search did not establish catechins as constituents."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Alternate, rough upper surfaces with irregularly toothed margins and uneven leaf bases."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Small flowers emerge before leaves."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Round papery winged samaras with hair near the central seed."
+          },
+          {
+            "trait": "Buds",
+            "detail": "Rusty hairy darker buds."
+          },
+          {
+            "trait": "Twigs",
+            "detail": "Relatively stout."
+          }
+        ],
+        "habitat": "Temperate woodland in eastern North America.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "b84-vt",
+          "b84-ua"
+        ],
+        "habitatSourceIds": [
+          "b84-kew"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "American elm",
+            "scientificName": "Ulmus americana",
+            "distinguishBy": "American elm has slimmer twigs and lighter buds; slippery elm has central hair on its samara.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "b84-vt"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Slippery elm may interfere with absorption of oral medicines and can irritate skin or cause allergy. Avoid during pregnancy and breastfeeding because safety is uncertain.",
+        "kinds": [
+          "interaction",
+          "pregnancy",
+          "allergy"
+        ],
+        "sourceIds": [
+          "b84-med"
+        ],
+        "rationale": "Clinical monograph reports interaction and pregnancy precaution; do not endorse wild harvest or preparation."
+      },
+      "openQuestions": [
+        "Fruit edibility, flour and gruel preparations remain unverified; confirm species chemistry and clinical safety."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 85,
+      "id": "prunus-serotina",
+      "scientificName": "Prunus serotina",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Prunus serotina Ehrh.",
+        "authority": "USDA NRCS",
+        "sourceIds": [
+          "b85-usda"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Cough aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b85-usda",
+            "b85-eth"
+          ],
+          "note": "Historical inner bark medicinal use, not safe for home preparations."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Throat soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b85-eth"
+          ],
+          "note": "Historical use for sore throat, not clinical confirmation."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Mild astringent",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b85-eth"
+          ],
+          "note": "Historical astringent descriptor; no safe use established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "b85-lab"
+          ],
+          "note": "Spectroscopic antioxidant assays on capulin subspecies only; not human benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Vascular support",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b85-eth"
+          ],
+          "note": "Historical circulation use, not evidence of cardiovascular benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fruit",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "b85-wild",
+            "b85-nc"
+          ],
+          "note": "Ripe fruit flesh documented; toxic seeds and other parts not endorsed."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Inner Bark",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b85-usda",
+            "b85-eth"
+          ],
+          "note": "Documented historical use, but cyanogenic bark can be dangerous."
+        },
+        {
+          "section": "preparations",
+          "item": "Jam",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b85-eth"
+          ],
+          "note": "Historical fruit use; poisonous pits excluded from any safety endorsement."
+        },
+        {
+          "section": "preparations",
+          "item": "Jelly",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b85-eth"
+          ],
+          "note": "Historical fruit use; poisonous pits excluded."
+        },
+        {
+          "section": "preparations",
+          "item": "Syrup",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b85-eth"
+          ],
+          "note": "Historical bark syrup, not a recommendation because of cyanide risk."
+        },
+        {
+          "section": "preparations",
+          "item": "Bark Extract",
+          "status": "UNSUPPORTED",
+          "sourceIds": [
+            "b85-nc",
+            "b85-usda"
+          ],
+          "note": "Cyanogenic bark unsuitable for home extraction; no safe efficacy established."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Prunasin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b85-tox",
+            "b85-nc"
+          ],
+          "note": "Cyanogenic glycoside."
+        },
+        {
+          "printed": "Amygdalin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b85-tox",
+            "b85-nc"
+          ],
+          "note": "Cyanogenic glycoside."
+        },
+        {
+          "printed": "Cyanogens",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b85-tox",
+            "b85-nc"
+          ],
+          "note": "Cyanogenic glycosides are known toxic constituents."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Alternate glossy narrow leaves, finely serrated, often rusty hairs beneath along midvein."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "White flowers in long multi-flowered racemes."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Small round dark purple-black drupes."
+          },
+          {
+            "trait": "Bark",
+            "detail": "Young bark smoother; mature bark dark and scaly."
+          },
+          {
+            "trait": "Habit",
+            "detail": "Deciduous tree."
+          }
+        ],
+        "habitat": "Open woods, roadsides, fencerows and thickets.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "b85-wild",
+          "b85-tox"
+        ],
+        "habitatSourceIds": [
+          "b85-wild"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Chokecherry",
+            "scientificName": "Prunus virginiana",
+            "distinguishBy": "Usually shrub or smaller tree; obovate to oblong leaves have sharply ascending slender teeth.",
+            "dangerous": "yes",
+            "risk": "Cyanogenic parts of wild cherries can poison animals; avoid mistaken plant parts.",
+            "sourceIds": [
+              "b85-wild"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Bark, leaves, twigs and seeds contain cyanogenic compounds that can release toxic cyanide. Do not use homemade bark remedies or ingest crushed pits or seeds. Ripe fruit flesh is distinct from these parts.",
+        "kinds": [
+          "toxicity",
+          "preparation"
+        ],
+        "sourceIds": [
+          "b85-nc",
+          "b85-tox",
+          "b85-usda"
+        ],
+        "rationale": "Human extension warning and livestock toxicology agree that cyanogenic compounds occur in multiple parts. Do not imply historical bark remedies are safe."
+      },
+      "openQuestions": [
+        "Require clinical and toxicology review before publication of any medicinal or edible-use claim."
+      ],
+      "confidence": "medium",
+      "printedCardIssues": [
+        {
+          "field": "back.preparations",
+          "printed": "Bark Extract",
+          "issue": "Unsafe home extraction implication; cyanogenic bark contains toxins.",
+          "sourceIds": [
+            "b85-nc",
+            "b85-usda"
+          ]
+        }
+      ]
+    },
+    {
+      "cardNumber": 86,
+      "id": "juglans-nigra",
+      "scientificName": "Juglans nigra",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Juglans nigra L.",
+        "authority": "USDA NRCS",
+        "sourceIds": [
+          "b86-usda"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Astringent",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Traditional medicinal and species pharmacology searches did not establish astringent effect specifically."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Nutrient-rich",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "b86-food"
+          ],
+          "note": "Species-identified kernels provide protein, unsaturated fat and fiber."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cholesterol aid",
+          "status": "UNSUPPORTED",
+          "sourceIds": [
+            "b86-trial"
+          ],
+          "note": "Small comparative human study reports sex-dependent effects for black walnut; broad cholesterol claim not substantiated."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cytotoxic",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "b86-lab"
+          ],
+          "note": "Isolated juglone inhibited proliferation of cultured cancer cells; no clinical therapeutic implication."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cardiovascular aid",
+          "status": "UNSUPPORTED",
+          "sourceIds": [
+            "b86-trial"
+          ],
+          "note": "Trial authors explicitly require further black walnut research; endothelial function not preserved in small black walnut subgroup."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Nut",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "b86-food",
+            "b86-cornell"
+          ],
+          "note": "Edible kernel; allergen risk."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fruit",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b86-usda"
+          ],
+          "note": "Historical food use; distinguish edible kernel from husk."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Sap",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "b86-cornell"
+          ],
+          "note": "Sap used historically for syrup."
+        },
+        {
+          "section": "preparations",
+          "item": "Roasted Nut",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific food use and roasting searches established edible kernel but did not establish roasting in opened sources."
+        },
+        {
+          "section": "preparations",
+          "item": "Nut Oil",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific oil search returned experimental extracts or other walnut species; food oil use not established in opened sources."
+        },
+        {
+          "section": "preparations",
+          "item": "Dye",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "b86-usda"
+          ],
+          "note": "Historical bark dye use."
+        },
+        {
+          "section": "preparations",
+          "item": "Syrup",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "b86-cornell"
+          ],
+          "note": "Species-specific sap syrup use documented."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Juglone",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b86-nc",
+            "b86-lab"
+          ],
+          "note": "Juglone reported in tissues and isolated from pericarp."
+        },
+        {
+          "printed": "Ellagic acid",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b86-lab"
+          ],
+          "note": "Isolated from pericarp."
+        },
+        {
+          "printed": "Linolenic acid",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "b86-food"
+          ],
+          "note": "Species-identified kernels contain alpha-linolenic acid."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Alternate pinnate leaves with many serrate pointed leaflets; terminal leaflet often reduced or absent."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Globose green fleshy husk around a hard deeply ridged nut."
+          },
+          {
+            "trait": "Bark",
+            "detail": "Dark deeply furrowed ridges."
+          },
+          {
+            "trait": "Twig",
+            "detail": "Stout orange-brown twigs with pale chambered pith."
+          },
+          {
+            "trait": "Buds",
+            "detail": "Pale downy blunt terminal bud."
+          }
+        ],
+        "habitat": "Rich bottomlands, moist fertile coves and lower slopes; well-drained soils.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "b86-cornell"
+        ],
+        "habitatSourceIds": [
+          "b86-nc"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Butternut",
+            "scientificName": "Juglans cinerea",
+            "distinguishBy": "Butternut has elongated sticky husked fruit and dark brown chambered twig pith; black walnut has rounded fruit and cream-colored pith.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "b86-cornell",
+              "b86-butternut"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Black walnut is a major tree-nut allergen and may trigger severe allergic reactions. Edible kernels are distinct from juglone-containing tissues; do not infer medicinal safety for bark or hull extracts.",
+        "kinds": [
+          "allergy",
+          "toxicity",
+          "preparation"
+        ],
+        "sourceIds": [
+          "b86-fda",
+          "b86-lab",
+          "b86-nc"
+        ],
+        "rationale": "FDA specifically recognizes black walnut as a major allergen; laboratory chemical and cytotoxicity evidence does not establish safety of medicinal extracts."
+      },
+      "openQuestions": [
+        "Confirm preparation-specific uses, clinical safety of extracts, and geographic look-alikes."
+      ],
+      "confidence": "medium",
+      "printedCardIssues": [
+        {
+          "field": "back.healingTraits",
+          "printed": "Cytotoxic",
+          "issue": "Cell-line finding, not a proven therapeutic effect; avoid implied anticancer efficacy.",
+          "sourceIds": [
+            "b86-lab"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "b82-kew",
+      "kind": "database",
+      "title": "Scutellaria lateriflora L.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:458402-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b82-nc",
+      "kind": "flora",
+      "title": "Mad-dog Skullcap",
+      "organization": "Vascular Plants of North Carolina",
+      "url": "https://auth1.dpr.ncparks.gov/flora/plant_list.php?name_sn=Scutellaria+lateriflora",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b82-burke",
+      "kind": "flora",
+      "title": "Scutellaria lateriflora",
+      "organization": "Burke Herbarium",
+      "url": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Scutellaria+lateriflora",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b82-mo",
+      "kind": "government",
+      "title": "American Germander",
+      "organization": "Missouri Department of Conservation",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/american-germander",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b82-liver",
+      "kind": "government",
+      "title": "Skullcap",
+      "organization": "LiverTox, NIDDK",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK548757/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b82-hc",
+      "kind": "monograph",
+      "title": "SKULLCAP - SCUTELLARIA LATERIFLORA",
+      "organization": "Health Canada",
+      "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=skullcap.scutellaire2&lang=eng",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b82-mood",
+      "kind": "journal",
+      "title": "American Skullcap: a randomised, double-blind placebo-controlled crossover study of its effects on mood in healthy volunteers",
+      "organization": "Phytotherapy Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23878109/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b82-sleep",
+      "kind": "journal",
+      "title": "Efficacy and Tolerability of a Chemically Characterized Scutellaria lateriflora L. Extract-Based Food Supplement for Sleep Management",
+      "organization": "Nutrients",
+      "url": "https://www.mdpi.com/2072-6643/17/9/1491",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b83-burke",
+      "kind": "flora",
+      "title": "Monardella odoratissima",
+      "organization": "Burke Herbarium",
+      "url": "https://www.burkeherbarium.org/imagecollection/taxon.php?Taxon=Monardella+odoratissima",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b83-nps",
+      "kind": "government",
+      "title": "Mountain Coyote Mint",
+      "organization": "National Park Service",
+      "url": "https://home.nps.gov/cebr/learn/nature/mountain-coyote-mint.htm",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b83-blm",
+      "kind": "government",
+      "title": "Narrow-leaf Monardella",
+      "organization": "Bureau of Land Management",
+      "url": "https://www.blm.gov/sites/blm.gov/files/uploads/BLM_ID_Rare%20Plants_2019.pdf#page=121",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b83-oil",
+      "kind": "journal",
+      "title": "Essential Oil Composition and Enantioselective Profile of Agastache urticifolia and Monardella odoratissima from Utah",
+      "organization": "Molecules",
+      "url": "https://www.mdpi.com/1420-3049/28/5/2249",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b83-ema",
+      "kind": "government",
+      "title": "Public statement on the use of herbal medicinal products containing pulegone and menthofuran",
+      "organization": "European Medicines Agency",
+      "url": "https://www.ema.europa.eu/system/files/documents/scientific-guideline/wc500211079_en.pdf#page=9",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b84-kew",
+      "kind": "flora",
+      "title": "Ulmus rubra Muhl.",
+      "organization": "Kew",
+      "url": "https://powo.science.kew.org/taxon/306680-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b84-med",
+      "kind": "government",
+      "title": "Slippery Elm",
+      "organization": "MedlinePlus",
+      "url": "https://medlineplus.gov/druginfo/natural/978.html",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b84-liver",
+      "kind": "government",
+      "title": "Slippery Elm",
+      "organization": "LiverTox",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK599741/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b84-vt",
+      "kind": "university",
+      "title": "Slippery elm",
+      "organization": "Virginia Tech",
+      "url": "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=42",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b84-ua",
+      "kind": "university",
+      "title": "Slippery Elm",
+      "organization": "University of Alabama Arboretum",
+      "url": "https://arboretum.ua.edu/whats-growing-on/slippery-elm-ulmus-rubra/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b84-msk",
+      "kind": "monograph",
+      "title": "Slippery Elm",
+      "organization": "Memorial Sloan Kettering",
+      "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/slippery-elm",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b85-usda",
+      "kind": "government",
+      "title": "Black Cherry Plant Guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_prse2.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b85-tox",
+      "kind": "university",
+      "title": "Black Cherry",
+      "organization": "Purdue",
+      "url": "https://ag.purdue.edu/department/arge/PACs/sipac/toxic-plants/black-cherry.html",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b85-nc",
+      "kind": "university",
+      "title": "Prunus serotina",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/prunus-serotina/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b85-wild",
+      "kind": "government",
+      "title": "Wild Cherries",
+      "organization": "USDA NRCS",
+      "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/WildCherries.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b85-eth",
+      "kind": "university",
+      "title": "Useful Plants of Schmeeckle Reserve Field Guide",
+      "organization": "University of Wisconsin Stevens Point",
+      "url": "https://www3.uwsp.edu/cnr-ap/schmeeckle/Documents/natural_history/Schmeeckle_useful_plants_guide.pdf#page=29",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b85-lab",
+      "kind": "journal",
+      "title": "Antioxidant capacity of capulin fruit at different stages of ripening",
+      "organization": "Ecosistemas y Recursos Agropecuarios",
+      "url": "https://era.ujat.mx/rera/en/article/view/1947",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b86-usda",
+      "kind": "government",
+      "title": "Black Walnut Plant Guide",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_juni.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b86-nc",
+      "kind": "university",
+      "title": "Juglans nigra",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/juglans-nigra/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b86-cornell",
+      "kind": "university",
+      "title": "Know Your Trees",
+      "organization": "Cornell University",
+      "url": "https://cpb-us-e1.wpmucdn.com/blogs.cornell.edu/dist/d/5957/files/2020/03/Know-Your-Trees-2014.pdf#page=70",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b86-lab",
+      "kind": "journal",
+      "title": "Comprehensive Characterization of Phytochemical Composition, Membrane Permeability, and Antiproliferative Activity of Juglans nigra Polyphenols",
+      "organization": "International Journal of Molecular Sciences",
+      "url": "https://www.mdpi.com/1422-0067/25/13/6930",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b86-fda",
+      "kind": "government",
+      "title": "Guidance for Industry: Questions and Answers Regarding Food Allergens",
+      "organization": "FDA",
+      "url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/FDA-Guidance-Jan2025-AllergenLabelingQA-12292024.pdf#page=15",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b86-trial",
+      "kind": "journal",
+      "title": "Cardiovascular Effects of Consumption of Black Versus English Walnuts",
+      "organization": "Journal of Medicinal Food",
+      "url": "https://journals.sagepub.com/doi/10.1089/jmf.2010.0169",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b86-food",
+      "kind": "government",
+      "title": "USDA National Nutrient Database for Standard Reference Release 28",
+      "organization": "USDA ARS",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/80400535/Data/SR/SR28/reports/sr28fg12.pdf#page=255",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "b86-butternut",
+      "kind": "university",
+      "title": "Butternut dendrology fact sheet",
+      "organization": "Virginia Tech",
+      "url": "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=31",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

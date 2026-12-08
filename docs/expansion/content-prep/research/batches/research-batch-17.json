@@ -1,0 +1,1043 @@
+{
+  "schemaVersion": 1,
+  "batch": 17,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 137,
+      "id": "bidens-alba",
+      "scientificName": "Bidens alba",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Bidens alba",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f137-ifas"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Wound aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Oral health",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antimicrob.",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antibacterial",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f137-food"
+          ],
+          "note": "Culinary use documented by extension reference, not a foraging or safety endorsement."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Shoot",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f137-food"
+          ],
+          "note": "Culinary use documented by extension reference, not a foraging or safety endorsement."
+        },
+        {
+          "section": "preparations",
+          "item": "Salad",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f137-food"
+          ],
+          "note": "Culinary use documented by extension reference, not a foraging or safety endorsement."
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Greens",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f137-food"
+          ],
+          "note": "Culinary use documented by extension reference, not a foraging or safety endorsement."
+        },
+        {
+          "section": "preparations",
+          "item": "Flower Tea",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Garnish",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f137-food"
+          ],
+          "note": "Culinary use documented by extension reference, not a foraging or safety endorsement."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Okanin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific metabolomics review did not explicitly identify okanin in relevant text."
+        },
+        {
+          "printed": "Luteolin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f137-omics"
+          ],
+          "note": "Detected among flavonoids in organ-specific metabolomics."
+        },
+        {
+          "printed": "Quercetin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f137-omics"
+          ],
+          "note": "Detected, with stem accumulation patterns reported."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Flowers",
+            "detail": "Typically white rays around yellow center."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Opposite leaf arrangement."
+          },
+          {
+            "trait": "Fruits",
+            "detail": "Long narrow barbed achenes."
+          }
+        ],
+        "habitat": "Disturbed sunny ground, roadsides and clearings.",
+        "habitatClass": "wayside",
+        "sourceIds": [
+          "f137-ifas"
+        ],
+        "habitatSourceIds": [
+          "f137-ifas"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Hairy beggarticks",
+            "scientificName": "Bidens pilosa",
+            "distinguishBy": "Usually rayless in B. pilosa, white rays usually present in B. alba; hybridization means this is not definitive.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "f137-ifas"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Clinical toxicity and allergy evidence remain unresolved; identification challenge with B. pilosa; do not infer safety.",
+        "sourceIds": [
+          "f137-ifas"
+        ],
+        "kinds": [
+          "other"
+        ]
+      },
+      "openQuestions": [
+        "Medicinal evidence searched but species-level claims not substantiated; stem, shoot and flower tea require review. Allergy and pregnancy safety uncertain."
+      ],
+      "printedCardIssues": [],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 138,
+      "id": "bacopa-monnieri",
+      "scientificName": "Bacopa monnieri",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Bacopa monnieri",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f138-aip"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Memory aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f138-livertox"
+          ],
+          "note": "Historical Ayurvedic use; small trials show some outcomes but quality inadequate."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Focus support",
+          "status": "UNSUPPORTED",
+          "sourceIds": [
+            "f138-msd"
+          ],
+          "note": "Evidence inadequate for established cognitive benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cognitive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f138-livertox"
+          ],
+          "note": "Historical use; definitive clinical efficacy not established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Calming",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f138-livertox"
+          ],
+          "note": "Historical anxiety and insomnia use; no proven clinical effect."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f138-livertox"
+          ],
+          "note": "Leaf extract documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f138-aip"
+          ],
+          "note": "Dried aerial parts documented, not evidence for safety of raw stems."
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Greens",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Herbal Tonic",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Tincture",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Bacoside A",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f138-review"
+          ],
+          "note": "Mixture of saponins in whole-plant assays."
+        },
+        {
+          "printed": "Bacopasides",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f138-review"
+          ],
+          "note": "Several bacopasides documented."
+        },
+        {
+          "printed": "Jujubogenin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f138-review"
+          ],
+          "note": "Aglycone moiety of saponins; free compound not established."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Low creeping herb."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "White to pale mauve five-lobed corolla."
+          },
+          {
+            "trait": "Flower throat",
+            "detail": "Yellow center."
+          }
+        ],
+        "habitat": "Wet ground and wetlands.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "f138-aip"
+        ],
+        "habitatSourceIds": [
+          "f138-aip"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Potential interactions with anticholinergic, cholinergic and thyroid medicines; gastrointestinal side effects reported.",
+        "rationale": "MSD clinical interaction summary. Pregnancy and lactation data remain inadequate.",
+        "kinds": [
+          "interaction",
+          "other"
+        ],
+        "sourceIds": [
+          "f138-msd"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Gotu kola shares Brahmi name; botanical comparison required. Cooked greens, tonic, tincture and digestive claims remain unresolved."
+      ],
+      "printedCardIssues": [],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 139,
+      "id": "smilax-bona-nox",
+      "scientificName": "Smilax bona-nox",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Smilax bona-nox",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f139-ncsu"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Urinary aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f139-ncsu"
+          ],
+          "note": "Historical root use for urinary problems; no established efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Mineral source",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Metabolic health",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Shoot",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f139-ncsu"
+          ],
+          "note": "Extension documents historical or culinary use; not an ingestion recommendation."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f139-ncsu"
+          ],
+          "note": "Extension documents historical or culinary use; not an ingestion recommendation."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Rhizome",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Raw Shoot",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f139-ncsu"
+          ],
+          "note": "Extension documents historical or culinary use; not an ingestion recommendation."
+        },
+        {
+          "section": "preparations",
+          "item": "Cooked Shoot",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f139-ncsu"
+          ],
+          "note": "Extension documents historical or culinary use; not an ingestion recommendation."
+        },
+        {
+          "section": "preparations",
+          "item": "Root Flour",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f139-ncsu"
+          ],
+          "note": "Extension documents historical or culinary use; not an ingestion recommendation."
+        },
+        {
+          "section": "preparations",
+          "item": "Thickener",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f139-ncsu"
+          ],
+          "note": "Extension documents historical or culinary use; not an ingestion recommendation."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Diosgenin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific chemical search did not locate adequate opened analytical evidence; generic Smilax evidence not transferred."
+        },
+        {
+          "printed": "Saponins",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific chemical search did not locate adequate opened analytical evidence; generic Smilax evidence not transferred."
+        },
+        {
+          "printed": "Starch",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific chemical search did not locate adequate opened analytical evidence; generic Smilax evidence not transferred."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Tendril-climbing vine with lower stem prickles."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Thick, often white-mottled blades with basal lobes and prickly edges."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Dark grape-like clusters."
+          }
+        ],
+        "habitat": "Woodlands, disturbed ground and canopy edges.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "f139-ncsu"
+        ],
+        "habitatSourceIds": [
+          "f139-ncsu"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Sharp prickles may injure skin.",
+        "rationale": "Extension description of prickles and thorns. Chemical safety not established.",
+        "kinds": [
+          "contact"
+        ],
+        "sourceIds": [
+          "f139-ncsu"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Distinguish root from rhizome in ethnobotanical reference; comparative look-alikes, systemic safety and clinical uses remain unresolved."
+      ],
+      "printedCardIssues": [],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 140,
+      "id": "rhododendron-groenlandicum",
+      "scientificName": "Rhododendron groenlandicum",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Rhododendron groenlandicum",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f140-flora"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Cough soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f140-flora"
+          ],
+          "note": "Historical chest and sore throat uses; cough-specific clinical efficacy not demonstrated."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "f140-uqac"
+          ],
+          "note": "Laboratory oil assay, not clinical benefit."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f140-flora"
+          ],
+          "note": "Traditional chest complaints; no clinical efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Kidney health",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f140-flora"
+          ],
+          "note": "Traditional leaf use documented."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Twig",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "TRADITIONAL_USE_ONLY",
+          "sourceIds": [
+            "f140-flora"
+          ],
+          "note": "Historical leaf and flowering-shoot beverage, not safe-use advice."
+        },
+        {
+          "section": "preparations",
+          "item": "Flower Tea",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Twig Tea",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Sabinene",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f140-uqac"
+          ],
+          "note": "Earlier analysis reported in leaf and flower oil."
+        },
+        {
+          "printed": "Germacrene D",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Relevant oil study reports germacrene B; D not established by the opened passage."
+        },
+        {
+          "printed": "Ledol",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f140-flora"
+          ],
+          "note": "Flora reports toxic terpenoid."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Alternate narrow leathery blades with rolled margins."
+          },
+          {
+            "trait": "Underside",
+            "detail": "Rusty woolly hairs on mature leaves."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Terminal white clusters with protruding stamens."
+          }
+        ],
+        "habitat": "Bogs, barrens, open-canopy forests.",
+        "habitatClass": "wetland",
+        "sourceIds": [
+          "f140-flora"
+        ],
+        "habitatSourceIds": [
+          "f140-flora"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Northern Labrador tea",
+            "scientificName": "Rhododendron tomentosum",
+            "distinguishBy": "Northern Labrador tea is generally shorter and has narrower, more wrinkled leaves up to about 1.5 cm long; common Labrador tea has broader leathery blades usually 2\u20135 cm long.",
+            "dangerous": "unknown",
+            "sourceIds": [
+              "f140-flora"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: Contains potentially toxic ledol and grayanotoxins; do not use this card as a tea or ingestion guide.",
+        "rationale": "Flora explicitly documents toxins; preparation-related risk requires expert oversight.",
+        "kinds": [
+          "toxicity",
+          "preparation"
+        ],
+        "sourceIds": [
+          "f140-flora"
+        ],
+        "genericLineJustified": false
+      },
+      "openQuestions": [
+        "Flower tea, twig tea and kidney claims unresolved; comparative toxic look-alikes and exposure-specific clinical risk need review.",
+        "Coordinator added the regional flora comparison; toxic confusion remains unresolved and no single feature guarantees identification."
+      ],
+      "printedCardIssues": [
+        {
+          "field": "preparations",
+          "printed": "Infusion",
+          "issue": "Toxic constituents documented; preparation wording may be interpreted as ingestion advice.",
+          "sourceIds": [
+            "f140-flora"
+          ]
+        },
+        {
+          "field": "preparations",
+          "printed": "Flower Tea",
+          "issue": "Toxic constituents documented; preparation wording may be interpreted as ingestion advice.",
+          "sourceIds": [
+            "f140-flora"
+          ]
+        },
+        {
+          "field": "preparations",
+          "printed": "Twig Tea",
+          "issue": "Toxic constituents documented; preparation wording may be interpreted as ingestion advice.",
+          "sourceIds": [
+            "f140-flora"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 141,
+      "id": "vaccinium-vitis-idaea",
+      "scientificName": "Vaccinium vitis-idaea",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Vaccinium vitis-idaea",
+        "note": "Name used in opened botanical reference; independent Kew check pending.",
+        "sourceIds": [
+          "f141-osu"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Oral health",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f141-fruit"
+          ],
+          "note": "Limited human studies of specifically fermented, low-sugar lingonberry oral rinse show oral markers; not general berry or rinse efficacy."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Urinary aid",
+          "status": "UNSUPPORTED",
+          "sourceIds": [
+            "f141-fruit"
+          ],
+          "note": "Review notes no clinical evidence for UTI prevention."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant",
+          "status": "PRECLINICAL",
+          "sourceIds": [
+            "f141-leaf"
+          ],
+          "note": "Leaf chemical antioxidant assays."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Glucose reg.",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f141-fruit"
+          ],
+          "note": "Acute meal studies find attenuation of sucrose-associated glycemic response; not diabetes treatment."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Metabolic health",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Prebiotic",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f141-fruit"
+          ],
+          "note": "Specific fermented juice oral rinse studies observed lactic acid bacterial increase; no general gut benefit established."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Berry",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f141-fruit"
+          ],
+          "note": "Berry fruit preparations studied."
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f141-leaf"
+          ],
+          "note": "Leaf extracts analytically studied, not human use evidence."
+        },
+        {
+          "section": "preparations",
+          "item": "Jam",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Sauce",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        },
+        {
+          "section": "preparations",
+          "item": "Juice",
+          "status": "SUPPORTED",
+          "sourceIds": [
+            "f141-fruit"
+          ],
+          "note": "Fruit juice studied; not medical advice."
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Species-specific searches for traditional uses and clinical outcomes did not locate sufficiently explicit support in opened references."
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Arbutin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f141-leaf"
+          ],
+          "note": "Measured in leaf extracts."
+        },
+        {
+          "printed": "Procyanidins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "sourceIds": [
+            "f141-leaf"
+          ],
+          "note": "A2 and C1 measured in leaves."
+        },
+        {
+          "printed": "Cyanidin",
+          "status": "NOT_FOUND",
+          "sourceIds": [],
+          "note": "Cyanidin glycoside article located but direct publisher page unavailable; confirm aglycone versus glycoside separately."
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Evergreen low mat-forming shrub."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Leathery oval blades with dark gland dots beneath."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "White-pink terminal bells."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Dark red globular berries."
+          }
+        ],
+        "habitat": "Boreal forests and moist peaty ground.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "f141-osu"
+        ],
+        "habitatSourceIds": [
+          "f141-osu"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Leaf arbutin content is documented but toxicity thresholds, pregnancy risk and preparation safety remain unresolved.",
+        "sourceIds": [
+          "f141-leaf"
+        ],
+        "kinds": [
+          "other"
+        ]
+      },
+      "openQuestions": [
+        "Leaf infusion safety especially needs clinical review. Comparative bearberry identification and jam/sauce documentation pending."
+      ],
+      "printedCardIssues": [],
+      "confidence": "medium"
+    }
+  ],
+  "sources": [
+    {
+      "id": "f137-ifas",
+      "kind": "university",
+      "title": "Biology and Management of Spanish Needles",
+      "organization": "UF IFAS",
+      "url": "https://ask.ifas.ufl.edu/publication/EP572/pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f137-food",
+      "kind": "university",
+      "title": "Eat the Weeds",
+      "organization": "UF IFAS",
+      "url": "https://blogs.ifas.ufl.edu/duvalco/2025/02/11/eat-the-weeds/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f137-omics",
+      "kind": "journal",
+      "title": "Multi-omics integration reveals organ-specific biosynthesis of flavonoids and terpenoids in the medicinal plant Bidens alba",
+      "organization": "PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12536714/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f137-kew",
+      "kind": "database",
+      "title": "Bidens alba (L.) DC.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/184711-1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f138-aip",
+      "kind": "monograph",
+      "title": "Bacopa herb",
+      "organization": "Australian Institute of Pharmacognosy",
+      "url": "https://www.australian-pharmacognosy.org/pharmacopoeia/bacopa-monnieri/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f138-msd",
+      "kind": "other",
+      "title": "Bacopa",
+      "organization": "MSD Manual Professional",
+      "url": "https://www.msdmanuals.com/professional/special-subjects/dietary-supplements/bacopa",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f138-livertox",
+      "kind": "government",
+      "title": "Bacopa monnieri",
+      "organization": "NIDDK LiverTox",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK603563/?report=classic",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f138-review",
+      "kind": "journal",
+      "title": "Neuropharmacological Review of the Nootropic Herb Bacopa monnieri",
+      "organization": "PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3746283/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f139-ncsu",
+      "kind": "university",
+      "title": "Saw Greenbrier",
+      "organization": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/smilax-bona-nox/common-name/saw-greenbrier/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f140-flora",
+      "kind": "flora",
+      "title": "Rhododendron groenlandicum",
+      "organization": "Flora of Newfoundland and Labrador",
+      "url": "https://newfoundland-labradorflora.ca/flora/dview/?id=485",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f140-uqac",
+      "kind": "other",
+      "title": "Comparison of essential oils from flowers and leaves of Rhododendron groenlandicum",
+      "organization": "Universit\u00e9 du Qu\u00e9bec \u00e0 Chicoutimi",
+      "url": "https://constellation.uqac.ca/id/eprint/4646/1/Etienne_uqac_0862N_10471.pdf#page=37",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f141-osu",
+      "kind": "university",
+      "title": "Vaccinium vitis-idaea",
+      "organization": "Oregon State University",
+      "url": "https://landscapeplants.oregonstate.edu/plants/vaccinium-vitis-idaea",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f141-fruit",
+      "kind": "journal",
+      "title": "Lingonberry Fruit Phenolic Bioactivities\u2014A Review of In Vitro and In Vivo Human Studies",
+      "organization": "PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11433667/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "f141-leaf",
+      "kind": "journal",
+      "title": "Antioxidant Activities of Vaccinium vitis-idaea L. Leaves within Cultivars and Their Phenolic Compounds",
+      "organization": "PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6429158/",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

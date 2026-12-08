@@ -1,0 +1,1072 @@
+{
+  "schemaVersion": 1,
+  "batch": 11,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 107,
+      "id": "mahonia-aquifolium",
+      "scientificName": "Mahonia aquifolium",
+      "taxonomy": {
+        "status": "SYNONYM",
+        "acceptedName": "Berberis aquifolium Pursh",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d11-ma-tax"
+        ],
+        "note": "Kew accepts Berberis rather than Mahonia; supplied GBIF matching retains Mahonia. Owner review required; printed text preserved."
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Skin soothing",
+          "status": "CONFLICTING",
+          "note": "Controlled psoriasis ointment trial reported difference in patient ratings but not physician ratings; reported irritation/allergic reactions; not support for broad skin relief.",
+          "sourceIds": [
+            "d11-ma-trial"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antimicrob.",
+          "status": "NOT_FOUND",
+          "note": "Located a species-specific stem-bark in vitro paper PMID 15476315; direct abstract could not be read. No clinical evidence established.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Reference reports medicinal use for gastritis and diarrhea but does not establish efficacy.",
+          "sourceIds": [
+            "d11-ma-stockley"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Berry",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Documented use in jelly and dye, not a safety clearance.",
+          "sourceIds": [
+            "d11-ma-ncsu"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "SUPPORTED",
+          "note": "Root documented as alkaloid-bearing and used for dye.",
+          "sourceIds": [
+            "d11-seattle",
+            "d11-ma-stockley"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Inner Bark",
+          "status": "SUPPORTED",
+          "note": "Inner bark used for yellow dye.",
+          "sourceIds": [
+            "d11-ma-ncsu"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Jam",
+          "status": "NOT_FOUND",
+          "note": "University ethnobotany sources specifically document jelly for this species; jam found for M. nervosa, not assumed equivalent.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Jelly",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Ethnobotany report documents berry jelly.",
+          "sourceIds": [
+            "d11-ma-ncsu"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Dye",
+          "status": "SUPPORTED",
+          "note": "Inner bark and berries yield dyes historically.",
+          "sourceIds": [
+            "d11-ma-ncsu"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Bark Extract",
+          "status": "SUPPORTED",
+          "note": "Bark extract investigated in topical psoriasis trial; no wild-product equivalence.",
+          "sourceIds": [
+            "d11-ma-trial"
+          ]
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Berberine",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Recorded in root, rhizome and stem bark in Stockley reference.",
+          "sourceIds": [
+            "d11-ma-stockley"
+          ]
+        },
+        {
+          "printed": "Oxyacanthine",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Recorded in root, rhizome and stem bark in Stockley reference.",
+          "sourceIds": [
+            "d11-ma-stockley"
+          ]
+        },
+        {
+          "printed": "Jatrorrhizine",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Recorded in root, rhizome and stem bark in Stockley reference.",
+          "sourceIds": [
+            "d11-ma-stockley"
+          ]
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Evergreen woody shrub."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Compound, stiff and spiny toothed leaflets."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Yellow flower clusters."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Blue-black clustered fruit."
+          }
+        ],
+        "habitat": "Woodland and partially shaded sites.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "d11-ma-ncsu"
+        ],
+        "habitatSourceIds": [
+          "d11-ma-ncsu"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "siteCaution": "Beware: The plant contains berberine; pregnancy and nursing risks need clinical review. Berry ingestion can upset the stomach, and reported topical reactions include burning, itching and allergy.",
+        "kinds": [
+          "pregnancy",
+          "toxicity",
+          "allergy",
+          "interaction"
+        ],
+        "rationale": "Berberine-specific pregnancy risk must not be equated with a quantified whole-plant exposure; interactions unresolved.",
+        "sourceIds": [
+          "d11-ma-preg",
+          "d11-ma-ncsu",
+          "d11-ma-trial",
+          "d11-ma-stockley"
+        ]
+      },
+      "openQuestions": [
+        "Antimicrobial paper PMID 15476315 inaccessible at direct page; revisit actual abstract.",
+        "Confirm jam preparation independently from jelly.",
+        "Assess clinical implications of berberine interactions; owner review for Kew/GBIF disagreement.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 108,
+      "id": "frangula-purshiana",
+      "scientificName": "Frangula purshiana",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Frangula purshiana (DC.) A.Gray ex J.G.Cooper",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d11-ca-tax"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Laxative",
+          "status": "SUPPORTED",
+          "note": "EMA well-established use for standardized cascara bark medicines; no trials of cascara alone, evidence includes clinical experience.",
+          "sourceIds": [
+            "d11-ca-ema"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Constipation aid",
+          "status": "SUPPORTED",
+          "note": "EMA recognizes narrow occasional constipation indication, not crude bark or self-treatment.",
+          "sourceIds": [
+            "d11-ca-ema"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Bitter tonic",
+          "status": "NOT_FOUND",
+          "note": "EMA and EFSA sources focus on anthranoid laxative, not tonic benefit.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "UNSUPPORTED",
+          "note": "Broad digestive benefit unsupported; laxative effect can cause diarrhea and abdominal pain.",
+          "sourceIds": [
+            "d11-ca-ema"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Bark",
+          "status": "SUPPORTED",
+          "note": "Specifically dried medicinal bark in regulator monograph, not fresh bark.",
+          "sourceIds": [
+            "d11-ca-ema-report"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Decoction",
+          "status": "SUPPORTED",
+          "note": "Water extraction documented in pharmacopoeial context; not evidence for homemade decoction safety.",
+          "sourceIds": [
+            "d11-ca-efsa"
+          ]
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Cascarosides",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "EFSA explicitly documents compound in species bark.",
+          "sourceIds": [
+            "d11-ca-efsa"
+          ]
+        },
+        {
+          "printed": "Emodin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "EFSA explicitly documents compound in species bark.",
+          "sourceIds": [
+            "d11-ca-efsa"
+          ]
+        },
+        {
+          "printed": "Aloe-emodin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "EFSA explicitly documents compound in species bark.",
+          "sourceIds": [
+            "d11-ca-efsa"
+          ]
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Small deciduous tree or shrub."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Broadly oval, prominent parallel lateral veins."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Small yellow-green clusters."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Egg-shaped fruits become black-purple."
+          },
+          {
+            "trait": "Buds",
+            "detail": "Rusty hairy buds lack scales."
+          }
+        ],
+        "habitat": "Shady moist bottomlands and wooded sites, also drier sites.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "d11-ca-field"
+        ],
+        "habitatSourceIds": [
+          "d11-ca-field"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "siteCaution": "Beware: Cascara is a stimulant laxative; fresh bark can provoke vomiting. Risks include diarrhea, abdominal pain and electrolyte disturbance. Pregnancy, breastfeeding, children under 12 and bowel obstruction are contraindications for cascara medicines.",
+        "kinds": [
+          "toxicity",
+          "pregnancy",
+          "preparation",
+          "interaction"
+        ],
+        "rationale": "EMA recognizes narrow controlled medicinal application, not collection or DIY preparation.",
+        "sourceIds": [
+          "d11-ca-ema",
+          "d11-ca-ema-report"
+        ]
+      },
+      "openQuestions": [
+        "Investigate medication interactions and long-term/genotoxicity implications for editorial wording; no domestic preparation instructions.",
+        "Confirm bitter tonic claim separately.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "printedCardIssues": [
+        {
+          "field": "back.preparations",
+          "printed": "Decoction",
+          "issue": "REVIEW BLOCKER: no fresh/dried or regulated extract distinction; fresh bark contains emetic anthrones. Printed item must not become preparation guidance.",
+          "sourceIds": [
+            "d11-ca-ema-report",
+            "d11-ca-ema"
+          ]
+        },
+        {
+          "field": "back.usableParts",
+          "printed": "Bark",
+          "issue": "REVIEW BLOCKER: fresh bark is emetic; regulated bark medicines have substantial contraindications.",
+          "sourceIds": [
+            "d11-ca-ema-report",
+            "d11-ca-ema"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "cardNumber": 109,
+      "id": "gaultheria-shallon",
+      "scientificName": "Gaultheria shallon",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Gaultheria shallon Pursh",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d11-sal-tax"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Burn soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical leaf poultice for burns; no clinical benefit established.",
+          "sourceIds": [
+            "d11-seattle"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-inflam.",
+          "status": "NOT_FOUND",
+          "note": "Ethnobotany and fruit phenolic analysis do not establish anti-inflammatory effect.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Diarrhea aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical leaf tea for diarrhea.",
+          "sourceIds": [
+            "d11-seattle"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cough soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical leaf tea for cough.",
+          "sourceIds": [
+            "d11-seattle"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Berry",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical fresh and dried berry use.",
+          "sourceIds": [
+            "d11-sal-usda"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Ethnobotany documents leaf preparations.",
+          "sourceIds": [
+            "d11-seattle"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Fresh Fruit",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional fresh fruit use documented.",
+          "sourceIds": [
+            "d11-sal-usda"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Fruit Leather",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical dried fruit cakes reported, closely related but exact modern preparation unverified.",
+          "sourceIds": [
+            "d11-sal-chem"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Jam",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Forest Service documents berry jam or preserves.",
+          "sourceIds": [
+            "d11-sal-usda"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Poultice",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Ethnobotany documents leaf poultices.",
+          "sourceIds": [
+            "d11-seattle"
+          ]
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Catechin",
+          "status": "NOT_FOUND",
+          "note": "Opened fruit chemistry paper documented proanthocyanidins; exact catechin identity needs verification.",
+          "sourceIds": []
+        },
+        {
+          "printed": "Anthocyanins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Detected in fruit composition study.",
+          "sourceIds": [
+            "d11-sal-chem"
+          ]
+        },
+        {
+          "printed": "Tannins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Proanthocyanidins (condensed tannins) detected in fruit.",
+          "sourceIds": [
+            "d11-sal-chem"
+          ]
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Leaves",
+            "detail": "Broad shiny leathery oval evergreen leaves."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Dark purplish, hairy berry-like fruits."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Many flowers per raceme."
+          }
+        ],
+        "habitat": "Coastal forest understory and open-canopy woodland.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "d11-sal-flora"
+        ],
+        "habitatSourceIds": [
+          "d11-sal-flora"
+        ],
+        "lookalikes": [
+          {
+            "commonName": "Asian salal relative",
+            "scientificName": "Gaultheria miqueliana",
+            "dangerous": "unknown",
+            "distinguishBy": "G. miqueliana bears white fruit and usually six or fewer flowers per raceme; G. shallon has dark purple-black fruit and usually more flowers. Geographic overlap limited.",
+            "sourceIds": [
+              "d11-sal-flora"
+            ]
+          }
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Look-alike and species-specific safety searches did not locate adequate toxicology or pregnancy/drug interaction evidence; no generic clearance."
+      },
+      "openQuestions": [
+        "Verify accessible article on high proanthocyanidin content (PMID 29353157; direct page unreadable).",
+        "Confirm free catechin and anti-inflammatory evidence.",
+        "Review safety of concentrated leaf preparations.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 110,
+      "id": "scrophularia-californica",
+      "scientificName": "Scrophularia californica",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Scrophularia californica Cham. & Schltdl.",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d11-fig-tax"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Urine inducing",
+          "status": "UNSUPPORTED",
+          "note": "The historical diuretic use in comparative article is S. marilandica, not S. californica.",
+          "sourceIds": [
+            "d11-fig-study"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Skin soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical topical poultice for boils, swelling and infection.",
+          "sourceIds": [
+            "d11-fig-study"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Lymphatic aid",
+          "status": "NOT_FOUND",
+          "note": "Genus review and species ethnobotany searched; no species-specific clinical lymphatic benefit.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "NOT_FOUND",
+          "note": "Species paper and genus literature did not support this broad digestive claim.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Historical poultice from leaves recorded.",
+          "sourceIds": [
+            "d11-fig-study"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "NOT_FOUND",
+          "note": "Root morphology documented; species-specific medicinal use not established in stronger consulted source.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Poultice",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Ohlone and Kashaya Pomo historical leaf poultice documented.",
+          "sourceIds": [
+            "d11-fig-study"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Skin Wash",
+          "status": "NOT_FOUND",
+          "note": "Historical eye wash documented but not extrapolated to skin wash.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Infused Oil",
+          "status": "NOT_FOUND",
+          "note": "No explicit species-specific infused oil record located.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Iridoids",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Comparative species metabolite profiling identifies iridoids.",
+          "sourceIds": [
+            "d11-fig-study"
+          ]
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "note": "Genus review documents flavonoids; species-specific identity unresolved.",
+          "sourceIds": [
+            "d11-fig-genus"
+          ]
+        },
+        {
+          "printed": "Phenolics",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Species metabolite profiling documents phenylethanoid/phenylpropanoid chemistry.",
+          "sourceIds": [
+            "d11-fig-study"
+          ]
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Stem",
+            "detail": "Clustered four-angled stems, often finely hairy."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Opposite triangular-oval, sharply toothed leaf blades."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Small maroon two-lipped flowers in terminal loose clusters."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Ovoid capsules."
+          }
+        ],
+        "habitat": "Low-elevation margins of woodland, prairies and meadows.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "d11-fig-flora"
+        ],
+        "habitatSourceIds": [
+          "d11-fig-flora"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Species-specific human toxicity, pregnancy, lactation and interactions not established in sources read; cannot justify reassurance."
+      },
+      "openQuestions": [
+        "Confirm root, skin wash and oil in primary ethnobotanical records.",
+        "Resolve conflation of diuretic use with other species.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 111,
+      "id": "ribes-sanguineum",
+      "scientificName": "Ribes sanguineum",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Ribes sanguineum Pursh",
+        "authority": "Kew WCVP / POWO",
+        "sourceIds": [
+          "d11-ri-tax"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant-rich",
+          "status": "NOT_FOUND",
+          "note": "Genus review and chemical searches primarily concerned other currants; no species-specific quantitative data found.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antibacterial",
+          "status": "UNSUPPORTED",
+          "note": "USDA mentions investigation but provides no outcome or clinical efficacy evidence.",
+          "sourceIds": [
+            "d11-ri-field"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antiviral",
+          "status": "UNSUPPORTED",
+          "note": "USDA mentions investigation but provides no outcome or clinical efficacy evidence.",
+          "sourceIds": [
+            "d11-ri-field"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Calming",
+          "status": "NOT_FOUND",
+          "note": "No species-specific clinical or ethnobotanical source supporting calming located.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Berry",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Pacific Northwest tribal historical berry use documented.",
+          "sourceIds": [
+            "d11-ri-ethno"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "NOT_FOUND",
+          "note": "Flower use as food searched; authoritative opened sources document pollinator use, not human preparation.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "note": "Opened sources document animal browse but not a human medicinal leaf use.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Jam",
+          "status": "SUPPORTED",
+          "note": "USDA reports berry jam use.",
+          "sourceIds": [
+            "d11-ri-field"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Jelly",
+          "status": "SUPPORTED",
+          "note": "USDA reports berry jelly use.",
+          "sourceIds": [
+            "d11-ri-field"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Syrup",
+          "status": "SUPPORTED",
+          "note": "USDA reports berry syrup use.",
+          "sourceIds": [
+            "d11-ri-field"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Flower Vinegar",
+          "status": "NOT_FOUND",
+          "note": "Specific culinary flower vinegar evidence not found in reliable opened sources.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Anthocyanins",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "note": "Genus review documents anthocyanins; species-level analysis not found.",
+          "sourceIds": [
+            "d11-ri-review"
+          ]
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "note": "Genus review documents flavonoids; species-level analysis not found.",
+          "sourceIds": [
+            "d11-ri-review"
+          ]
+        },
+        {
+          "printed": "Vitamin C",
+          "status": "NOT_FOUND",
+          "note": "Nutritional search yielded black currant, not species-specific R. sanguineum result.",
+          "sourceIds": []
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Multistemmed thornless deciduous shrub."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Three to five rounded shallow lobes, alternate, dull finely hairy underside."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Drooping clusters of tubular pink to deep red flowers."
+          },
+          {
+            "trait": "Fruits",
+            "detail": "Small blue-black fruits with a pale wax bloom."
+          },
+          {
+            "trait": "Bark",
+            "detail": "Young orange-red bark matures gray-brown and peels."
+          }
+        ],
+        "habitat": "Open woodland, forest gaps and rocky slopes; disturbed sites also occur.",
+        "habitatClass": "woodland",
+        "sourceIds": [
+          "d11-ri-field"
+        ],
+        "habitatSourceIds": [
+          "d11-ri-field"
+        ],
+        "lookalikes": []
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "genericLineJustified": false,
+        "rationale": "Toxicology and look-alike searches did not establish adequate species-specific hazards; food history does not establish medicinal preparation safety."
+      },
+      "openQuestions": [
+        "Locate original antibacterial and antiviral experiments referenced by USDA and determine model.",
+        "Confirm flower and leaf use, flower vinegar and nutrient profile; distinguish from R. nigrum.",
+        "No sufficiently sourced species-specific comparative look-alike assessment; field safety review must remain open.",
+        "Pregnancy, lactation, interactions and preparation-specific safety remain pending qualified review; not clearance."
+      ],
+      "confidence": "low"
+    }
+  ],
+  "sources": [
+    {
+      "id": "d11-ma-tax",
+      "kind": "database",
+      "title": "Mahonia aquifolium (Pursh) Nutt.",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/1148915-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-ma-ncsu",
+      "kind": "university",
+      "title": "Berberis aquifolium",
+      "organization": "North Carolina State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/berberis-aquifolium/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-ma-stockley",
+      "kind": "book",
+      "title": "Stockley’s Herbal Medicines Interactions, Oregon grape",
+      "organization": "Pharmaceutical Press / Stony Brook Medicine",
+      "url": "https://www.stonybrookmedicine.edu/sites/default/files/herbal_medicines_interactions-1.pdf#page=312",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-ma-trial",
+      "kind": "journal",
+      "title": "Mahonia aquifolium in patients with psoriasis vulgaris - an intraindividual study",
+      "organization": "Phytomedicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23195075/",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Accessible abstract; patient versus physician ratings differed."
+    },
+    {
+      "id": "d11-ma-preg",
+      "kind": "monograph",
+      "title": "Berberine",
+      "organization": "MotherToBaby",
+      "url": "https://mothertobaby.org/fact-sheets/berberine/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-seattle",
+      "kind": "university",
+      "title": "Vi Hilbert Ethnobotanical Garden Plant Guide",
+      "organization": "Seattle University",
+      "url": "https://www.seattleu.edu/media/seattle-university/life-at-seattle-u/our-campus/grounds/downloads/Vi-Hilbert-Ethno-Garden-Plant-Guide-complete.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-ca-tax",
+      "kind": "database",
+      "title": "Frangula purshiana",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/30426867-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-ca-field",
+      "kind": "government",
+      "title": "Field Guide for Common Riparian Woody Plants, cascara",
+      "organization": "USDA NRCS",
+      "url": "https://www.nrcs.usda.gov/plantmaterials/idpmcpu12618.pdf#page=66",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-ca-ema",
+      "kind": "government",
+      "title": "Rhamni purshianae cortex",
+      "organization": "European Medicines Agency",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/rhamni-purshianae-cortex",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-ca-ema-report",
+      "kind": "government",
+      "title": "Draft assessment report on Rhamnus purshiana DC., cortex",
+      "organization": "European Medicines Agency",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/draft-assessment-report-rhamnus-purshiana-dc-cortex-revision-1_en.pdf#page=5",
+      "accessed": "2026-12-07",
+      "opened": true,
+      "note": "Draft report chemistry; verified separately against EFSA and final EMA public summary."
+    },
+    {
+      "id": "d11-ca-efsa",
+      "kind": "journal",
+      "title": "Safety of hydroxyanthracene derivatives for use in food",
+      "organization": "EFSA Journal",
+      "url": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2018.5090",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-sal-tax",
+      "kind": "database",
+      "title": "Gaultheria shallon Pursh",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/317388-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-sal-flora",
+      "kind": "journal",
+      "title": "The biology of Canadian weeds. 102. Gaultheria shallon Pursh.",
+      "organization": "Canadian Journal of Plant Science",
+      "url": "https://schirp.sites.olt.ubc.ca/files/2019/05/Fraser-1993.pdf#page=3",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-sal-chem",
+      "kind": "journal",
+      "title": "Salal and aronia fruits from Orkney: Phenolic content, composition and effect of wine-making",
+      "organization": "Food Chemistry / UHI",
+      "url": "https://pure.uhi.ac.uk/files/1896094/salal_wine_paper.pdf#page=2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-sal-usda",
+      "kind": "government",
+      "title": "Woody Plant Seed Manual: Gaultheria",
+      "organization": "USDA Forest Service",
+      "url": "https://www.fs.usda.gov/nsl/Wpsm/Gaultheria.pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-fig-tax",
+      "kind": "database",
+      "title": "Scrophularia californica",
+      "organization": "Kew MPNS / WCVP",
+      "url": "https://mpns.science.kew.org/mpns-portal/plantDetail?dbs=wcsCmp&plantId=2585620",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-fig-flora",
+      "kind": "flora",
+      "title": "Scrophularia californica",
+      "organization": "Burke Herbarium, University of Washington",
+      "url": "https://www.burkeherbarium.org/imagecollection/taxon.php?Taxon=Scrophularia+californica",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-fig-study",
+      "kind": "journal",
+      "title": "Iridoid and phenylethanoid/phenylpropanoid metabolite profiles of Scrophularia and Verbascum species used medicinally in North America",
+      "organization": "Phytochemistry / PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7402375/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-fig-genus",
+      "kind": "journal",
+      "title": "Biologically Active Substances from the Genus Scrophularia",
+      "organization": "Pharmaceutical Biology",
+      "url": "https://www.tandfonline.com/doi/pdf/10.1076/phbi.40.1.45.5864#page=2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-ri-tax",
+      "kind": "database",
+      "title": "Ribes sanguineum Pursh",
+      "organization": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:317405-2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-ri-field",
+      "kind": "government",
+      "title": "Red-flowering currant plant fact sheet",
+      "organization": "USDA NRCS",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_risa.pdf#page=1",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-ri-ethno",
+      "kind": "university",
+      "title": "Red-flowering currant",
+      "organization": "University of Washington Bothell",
+      "url": "https://www.uwb.edu/wetland/plants/ribes-sanguineum",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "d11-ri-review",
+      "kind": "journal",
+      "title": "The Current State of Knowledge on Ribes spp. (Currant) Plants",
+      "organization": "Plants",
+      "url": "https://www.mdpi.com/2223-7747/14/20/3196",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}

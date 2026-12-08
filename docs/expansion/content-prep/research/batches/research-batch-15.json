@@ -1,0 +1,903 @@
+{
+  "schemaVersion": 1,
+  "batch": 15,
+  "preparedBy": "ChatGPT",
+  "preparedOn": "2026-12-07",
+  "records": [
+    {
+      "cardNumber": 127,
+      "id": "populus-tremuloides",
+      "scientificName": "Populus tremuloides",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Populus tremuloides",
+        "authority": "Botanical name used in cited reference",
+        "sourceIds": [
+          "e127-alaska"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Pain relief",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional use of bark for pain, stomach complaints and fevers; historic bark preparations recorded, no clinical efficacy established.",
+          "sourceIds": [
+            "e127-usu",
+            "e127-uwsp"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional use of bark for pain, stomach complaints and fevers; historic bark preparations recorded, no clinical efficacy established.",
+          "sourceIds": [
+            "e127-usu",
+            "e127-uwsp"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Fever aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional use of bark for pain, stomach complaints and fevers; historic bark preparations recorded, no clinical efficacy established.",
+          "sourceIds": [
+            "e127-usu",
+            "e127-uwsp"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional use of bark for pain, stomach complaints and fevers; historic bark preparations recorded, no clinical efficacy established.",
+          "sourceIds": [
+            "e127-usu",
+            "e127-uwsp"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Inner Bark",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional use of bark for pain, stomach complaints and fevers; historic bark preparations recorded, no clinical efficacy established.",
+          "sourceIds": [
+            "e127-usu",
+            "e127-uwsp"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Bark",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Traditional use of bark for pain, stomach complaints and fevers; historic bark preparations recorded, no clinical efficacy established.",
+          "sourceIds": [
+            "e127-usu",
+            "e127-uwsp"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Anti-inflam.",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Headache aid",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Bark Flour",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Skin Powder",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Salicin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Species entry identifies this glycoside; further primary analytical verification needed.",
+          "sourceIds": [
+            "e127-alaska"
+          ]
+        },
+        {
+          "printed": "Populin",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Species entry identifies this glycoside; further primary analytical verification needed.",
+          "sourceIds": [
+            "e127-alaska"
+          ]
+        },
+        {
+          "printed": "Salicortin",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level constituent searches did not establish this exact constituent in opened sources.",
+          "sourceIds": []
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Bark",
+            "detail": "Pale greenish-gray to cream; darker grooves near base with age."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Rounded to heart-like leaves with fine teeth."
+          },
+          {
+            "trait": "Petiole",
+            "detail": "Flattened petioles permit trembling in breeze."
+          }
+        ],
+        "lookalikes": [],
+        "sourceIds": [
+          "e127-alaska",
+          "e127-uwsp"
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "rationale": "Salicylate glycosides are documented; species-specific clinical contraindications not established by these sources.",
+        "sourceIds": [
+          "e127-alaska"
+        ]
+      },
+      "openQuestions": [
+        "Dangerous look-alikes and complete clinical safety assessment remain unresolved; qualified review mandatory.",
+        "Review possible salicylate sensitivity and medication interactions, without extrapolating safety data from aspirin."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 128,
+      "id": "artemisia-tridentata",
+      "scientificName": "Artemisia tridentata",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Artemisia tridentata",
+        "authority": "Botanical name used in cited reference",
+        "sourceIds": [
+          "e128-thompson"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Congestion aid",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Insect repellent",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antimicrob.",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antifungal",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory aid",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Incense",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Repellent",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Cordage",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Tinder",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Bark",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Camphor",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Species essential oil constituent reported in institutional synthesis; abundance varies, confirm underlying analyses.",
+          "sourceIds": [
+            "e128-thompson"
+          ]
+        },
+        {
+          "printed": "Thujone",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Species essential oil constituent reported in institutional synthesis; abundance varies, confirm underlying analyses.",
+          "sourceIds": [
+            "e128-thompson"
+          ]
+        },
+        {
+          "printed": "Cineole",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Species essential oil constituent reported in institutional synthesis; abundance varies, confirm underlying analyses.",
+          "sourceIds": [
+            "e128-thompson"
+          ]
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Woody perennial shrub."
+          },
+          {
+            "trait": "Color",
+            "detail": "Silvery gray foliage with fine hairs."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Small leaves with three lobes."
+          }
+        ],
+        "lookalikes": [],
+        "sourceIds": [
+          "e128-thompson"
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "rationale": "Essential oil contains thujone and camphor. Species-specific toxicology and route-specific risk unresolved; do not treat traditional use as safety clearance.",
+        "sourceIds": [
+          "e128-thompson"
+        ]
+      },
+      "openQuestions": [
+        "Dangerous look-alikes and complete clinical safety assessment remain unresolved; qualified review mandatory.",
+        "High-priority review of concentrated essential oils and ingestion risks."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 129,
+      "id": "shepherdia-canadensis",
+      "scientificName": "Shepherdia canadensis",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Shepherdia canadensis",
+        "authority": "Botanical name used in cited reference",
+        "sourceIds": [
+          "e129-sfu"
+        ]
+      },
+      "claims": [
+        {
+          "section": "preparations",
+          "item": "Berry Dessert",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Halkomelem food tradition of whipped berry froth, not consumption recommendation.",
+          "sourceIds": [
+            "e129-sfu"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Berry",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Halkomelem food tradition of whipped berry froth, not consumption recommendation.",
+          "sourceIds": [
+            "e129-sfu"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Wound care",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Antioxidant-rich",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cathartic",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Blood pressure aid",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Jelly",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Sauce",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Stem",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Bark",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Saponins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Saponins reported in fruits.",
+          "sourceIds": [
+            "e129-sfu"
+          ]
+        },
+        {
+          "printed": "Flavonoids",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level constituent searches did not establish this exact constituent in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "printed": "Phenolics",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level constituent searches did not establish this exact constituent in opened sources.",
+          "sourceIds": []
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Deciduous shrub 1\u20132 m."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Oval leaves."
+          },
+          {
+            "trait": "Flowers",
+            "detail": "Small yellowish-brown flowers."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Bright red berries."
+          }
+        ],
+        "lookalikes": [],
+        "sourceIds": [
+          "e129-sfu"
+        ],
+        "habitat": "Dry to moist open woods and thickets.",
+        "habitatClass": "woodland",
+        "habitatSourceIds": [
+          "e129-sfu"
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "rationale": "Saponin content established; human toxicity and preparation-specific risks not established. No safety clearance.",
+        "sourceIds": [
+          "e129-sfu"
+        ]
+      },
+      "openQuestions": [
+        "Dangerous look-alikes and complete clinical safety assessment remain unresolved; qualified review mandatory."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 130,
+      "id": "glycyrrhiza-lepidota",
+      "scientificName": "Glycyrrhiza lepidota",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Glycyrrhiza lepidota",
+        "authority": "Botanical name used in cited reference",
+        "sourceIds": [
+          "e130-nrcs"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Digestive aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "NRCS documents historical medicinal root tea for digestive symptoms, not established treatment.",
+          "sourceIds": [
+            "e130-nrcs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "NRCS documents historical medicinal root tea for digestive symptoms, not established treatment.",
+          "sourceIds": [
+            "e130-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Root",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "NRCS documents historical medicinal root tea for digestive symptoms, not established treatment.",
+          "sourceIds": [
+            "e130-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Throat soothing",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Cough aid",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Oral health",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Chewed Root",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "preparations",
+          "item": "Roasted Root",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Rhizome",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Glycyrrhizin",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "note": "General licorice extract review describes this compound; no G. lepidota-specific confirmation.",
+          "sourceIds": [
+            "e130-risk"
+          ]
+        },
+        {
+          "printed": "Liquiritin",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "note": "General licorice extract review describes this compound; no G. lepidota-specific confirmation.",
+          "sourceIds": [
+            "e130-risk"
+          ]
+        },
+        {
+          "printed": "Isoliquiritin",
+          "status": "GENUS_OR_FAMILY_ONLY",
+          "note": "General licorice extract review describes this compound; no G. lepidota-specific confirmation.",
+          "sourceIds": [
+            "e130-risk"
+          ]
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Erect perennial legume."
+          },
+          {
+            "trait": "Stems",
+            "detail": "Smooth branched stems."
+          },
+          {
+            "trait": "Fruit",
+            "detail": "Hooked burr-like seed pods."
+          }
+        ],
+        "lookalikes": [],
+        "sourceIds": [
+          "e130-nrcs"
+        ],
+        "habitat": "Disturbed sites, draws, woods and depressions.",
+        "habitatClass": "wayside",
+        "habitatSourceIds": [
+          "e130-nrcs"
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "rationale": "Other licorice species containing glycyrrhizin can cause high blood pressure and hypokalemia and interact with medicines. Presence in this species not yet verified; urgently review rather than extrapolate.",
+        "sourceIds": [
+          "e130-nih",
+          "e130-risk"
+        ]
+      },
+      "openQuestions": [
+        "Dangerous look-alikes and complete clinical safety assessment remain unresolved; qualified review mandatory.",
+        "High-priority species analysis for glycyrrhizin and related cardiac, blood pressure and medication risks."
+      ],
+      "confidence": "low"
+    },
+    {
+      "cardNumber": 131,
+      "id": "grindelia-squarrosa",
+      "scientificName": "Grindelia squarrosa",
+      "taxonomy": {
+        "status": "ACCEPTED",
+        "acceptedName": "Grindelia squarrosa",
+        "authority": "Botanical name used in cited reference",
+        "sourceIds": [
+          "e131-nrcs"
+        ]
+      },
+      "claims": [
+        {
+          "section": "traditionalUse",
+          "item": "Cough aid",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Species-specific historical uses and preparations documented by NRCS; no demonstrated clinical efficacy.",
+          "sourceIds": [
+            "e131-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Poison ivy care",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Species-specific historical uses and preparations documented by NRCS; no demonstrated clinical efficacy.",
+          "sourceIds": [
+            "e131-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Skin soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Species-specific historical uses and preparations documented by NRCS; no demonstrated clinical efficacy.",
+          "sourceIds": [
+            "e131-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Respiratory soothing",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Species-specific historical uses and preparations documented by NRCS; no demonstrated clinical efficacy.",
+          "sourceIds": [
+            "e131-nrcs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Infusion",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Species-specific historical uses and preparations documented by NRCS; no demonstrated clinical efficacy.",
+          "sourceIds": [
+            "e131-nrcs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Skin Wash",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Species-specific historical uses and preparations documented by NRCS; no demonstrated clinical efficacy.",
+          "sourceIds": [
+            "e131-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Flower",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Species-specific historical uses and preparations documented by NRCS; no demonstrated clinical efficacy.",
+          "sourceIds": [
+            "e131-nrcs"
+          ]
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Leaf",
+          "status": "TRADITIONAL_USE_ONLY",
+          "note": "Species-specific historical uses and preparations documented by NRCS; no demonstrated clinical efficacy.",
+          "sourceIds": [
+            "e131-nrcs"
+          ]
+        },
+        {
+          "section": "preparations",
+          "item": "Tincture",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        },
+        {
+          "section": "traditionalUse",
+          "item": "Sap",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level medicinal, ethnobotanical and preparation searches did not establish this exact claim in opened sources.",
+          "sourceIds": []
+        }
+      ],
+      "compoundsCheck": [
+        {
+          "printed": "Grindelic acid",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "Isolated and identity verified using NMR in species extract.",
+          "sourceIds": [
+            "e131-grindelic"
+          ]
+        },
+        {
+          "printed": "Resins",
+          "status": "DOCUMENTED_IN_SPECIES",
+          "note": "NRCS describes resinous buds and bracts.",
+          "sourceIds": [
+            "e131-nrcs"
+          ]
+        },
+        {
+          "printed": "Quercetin",
+          "status": "NOT_FOUND",
+          "note": "Targeted species-level constituent searches did not establish this exact constituent in opened sources.",
+          "sourceIds": []
+        }
+      ],
+      "fieldNotes": {
+        "identification": [
+          {
+            "trait": "Habit",
+            "detail": "Short-lived perennial or biennial, branching stems."
+          },
+          {
+            "trait": "Head",
+            "detail": "Yellow ray and disk flowers."
+          },
+          {
+            "trait": "Bracts",
+            "detail": "Strongly recurved resinous bracts around flower head."
+          },
+          {
+            "trait": "Leaves",
+            "detail": "Alternate leaves, variable teeth."
+          }
+        ],
+        "lookalikes": [],
+        "sourceIds": [
+          "e131-nrcs"
+        ],
+        "habitat": "Disturbed roadsides, open fields, arid grasslands and prairie.",
+        "habitatClass": "wayside",
+        "habitatSourceIds": [
+          "e131-nrcs"
+        ]
+      },
+      "cautions": {
+        "status": "PROPOSED",
+        "siteCaution": "Beware: pregnancy and lactation safety is not established for gumweed herb; clinical evidence for skin and respiratory uses remains limited.",
+        "kinds": [
+          "pregnancy",
+          "other"
+        ],
+        "rationale": "EMA multispecies assessment includes G. squarrosa; no reproductive toxicity studies.",
+        "sourceIds": [
+          "e131-ema"
+        ]
+      },
+      "openQuestions": [
+        "Dangerous look-alikes and complete clinical safety assessment remain unresolved; qualified review mandatory.",
+        "Distinguish resin from sap; confirm allergy risk and exact tincture source."
+      ],
+      "confidence": "low"
+    }
+  ],
+  "sources": [
+    {
+      "id": "e127-usu",
+      "kind": "university",
+      "title": "Native American Uses of Utah Forest Trees",
+      "organization": "Utah State University Extension",
+      "url": "https://extension.usu.edu/forestry/publications/utah-forest-facts/018-native-american-uses-of-utah-forest-trees",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e127-alaska",
+      "kind": "university",
+      "title": "Medicinal Flora of Alaska Natives",
+      "organization": "University of Alaska Anchorage",
+      "url": "https://accs.uaa.alaska.edu/wp-content/uploads/Medicinal_Flora_Alaska_Natives.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e127-uwsp",
+      "kind": "university",
+      "title": "Useful Plants of Schmeeckle Reserve Field Guide",
+      "organization": "University of Wisconsin Stevens Point",
+      "url": "https://www3.uwsp.edu/cnr-ap/schmeeckle/Documents/natural_history/Schmeeckle_useful_plants_guide.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e128-thompson",
+      "kind": "book",
+      "title": "Big Sagebrush",
+      "organization": "Thompson Rivers University Pressbooks, Indigenous Medicinal and Food Plants",
+      "url": "https://indigenousmedicinescayoosecreek.pressbooks.tru.ca/chapter/big-sagebrush/",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e129-sfu",
+      "kind": "university",
+      "title": "Soapberry",
+      "organization": "Simon Fraser University Halkomelem Ethnobiology",
+      "url": "https://www.sfu.ca/halk-ethnobiology/html/plants/soapberry.htm",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e130-nrcs",
+      "kind": "government",
+      "title": "American licorice plant fact sheet",
+      "organization": "USDA NRCS",
+      "url": "https://plants.usda.gov/DocumentLibrary/factsheet/pdf/fs_glle3.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e130-risk",
+      "kind": "journal",
+      "title": "Risk and safety assessment on consumption of licorice root",
+      "organization": "Regulatory Toxicology and Pharmacology",
+      "url": "https://tobacco-information.hpa.gov.tw/common/Download.ashx?f=16830349%2F16830349_A0145.PDF&t=CLI8001#page=2",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e130-nih",
+      "kind": "government",
+      "title": "Licorice Root",
+      "organization": "NIH NCCAM",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-HE20_7250-PURL-gpo29338/pdf/GOVPUB-HE20_7250-PURL-gpo29338.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e131-nrcs",
+      "kind": "government",
+      "title": "Propagation, Production and Management of Selected Plants with Ethnobotanical Uses in Southern Idaho",
+      "organization": "USDA NRCS",
+      "url": "https://nrcs.usda.gov/plantmaterials/idpmctn13850.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e131-ema",
+      "kind": "monograph",
+      "title": "Assessment report on Grindelia species",
+      "organization": "EMA",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-grindelia-robusta-nutt-grindelia-squarrosa-pursh-dunal-grindelia-humilis-hook-et-arn-grindelia-camporum-greene-herba_en.pdf",
+      "accessed": "2026-12-07",
+      "opened": true
+    },
+    {
+      "id": "e131-grindelic",
+      "kind": "journal",
+      "title": "Grindelia squarrosa Extract and Grindelic Acid Modulate Pro-inflammatory Functions of Respiratory Epithelium and Human Macrophages",
+      "organization": "Frontiers in Pharmacology",
+      "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2020.534111/full",
+      "accessed": "2026-12-07",
+      "opened": true
+    }
+  ]
+}
