@@ -82,7 +82,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
           <span className="rh-lv tabular-nums">Lv. {progress.level}</span>
         </div>
         <div className="rh-xp mt-2" role="progressbar" aria-label="Progress through this level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
-          <i className="path-fill" style={{ '--fill': `${pct}%` } as React.CSSProperties} />
+          <i className="path-fill" style={{ '--fill': `${progress.xp > 0 ? Math.max(pct, 3) : pct}%` } as React.CSSProperties} />
         </div>
         <p className="rh-xptext mt-1 text-sm text-violet-200">
           {progress.nextLevelXp !== null ? `${progress.xp.toLocaleString()} / ${progress.nextLevelXp.toLocaleString()} XP` : `${progress.xp.toLocaleString()} XP`}
