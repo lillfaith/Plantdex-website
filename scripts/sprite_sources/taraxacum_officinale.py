@@ -541,7 +541,8 @@ CROWN_CENTRE = (16.0, 16.0 + BOSS_SHIFT)  # the mane's own centre, after the shi
 
 
 def _line(grid, x0, y0, x1, y1, char):
-    steps = max(int(round(abs(x1 - x0))), int(round(abs(y1 - y0))), 1)
+    # Twice the longer axis, so rounding can never skip a pixel and leave a wisp in broken pieces.
+    steps = max(int(round(abs(x1 - x0))), int(round(abs(y1 - y0))), 1) * 2
     for i in range(steps + 1):
         x = round(x0 + (x1 - x0) * i / steps)
         y = round(y0 + (y1 - y0) * i / steps)

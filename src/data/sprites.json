@@ -2688,14 +2688,14 @@
       "boss": {
         "herbId": "taraxacum-officinale-boss",
         "src": "/cards/animated/taraxacum-officinale-boss.png",
-        "version": "f46dca90",
+        "version": "e1bbf3bc",
         "frameWidth": 230,
         "frameHeight": 190,
         "frames": 18,
         "fps": 14,
         "personality": "energetic",
         "still": "/cards/animated/still/taraxacum-officinale-boss.png",
-        "stillVersion": "f6276dfa",
+        "stillVersion": "25435a37",
         "content": {
           "left": 0.0217,
           "top": 0.0789,
