@@ -4457,7 +4457,13 @@ body:has(.earned-card) .refusal-host {
 .d2-search .d2-field { padding-left: 38px; background: var(--d2-plum-800); color: var(--d2-lav-100); border: 0; box-shadow: inset 0 0 0 1.5px var(--d2-plum-600); }
 .d2-search .d2-field::placeholder { color: var(--d2-lav-200); opacity: 1; }
 .d2-tool { min-height: var(--d2-tap); padding: 0 12px; gap: 8px; }
-.d2-card { display: block; }
+.d2-card { display: block; container-type: inline-size; }
+@container (max-width: 140px) {
+  .d2-card__name { font-size: 13px; }
+  .d2-card__num { margin-right: 1px; }
+  .d2-card__stage { font-size: 12px; gap: 4px; margin-top: 2px; flex-wrap: wrap; }
+  .d2-pips > i { width: 7px; height: 7px; }
+}
 .d2-tile { margin: 5px 5px 0; }
 .d2-card__cap { padding: 10px 5px 2px; }
 .d2-card__name { font: 500 16px/1.2 var(--d2-sans); color: var(--d2-lav-100); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
