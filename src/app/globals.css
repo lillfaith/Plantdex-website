@@ -4358,9 +4358,9 @@ body:has(.earned-card) .refusal-host {
  * Gold means a primary action or an EARNED milestone and nothing else. Pink is decorative only. Red is destructive only.
  * ================================================================================================ */
 :root {
-  --d2-plum-950: #170d2b; --d2-plum-900: #21113d; --d2-plum-800: #2e1a52; --d2-plum-700: #42296f; --d2-plum-600: #5a3f8c;
-  --d2-lav-100: #f6ebfd; --d2-lav-200: #e6d3fa; --d2-lav-300: #c9a8ee;
-  --d2-gold-100: #ffe5a0; --d2-gold-300: #ffd54a; --d2-gold-500: #f2c75c; --d2-gold-700: #b8892a;
+  --d2-plum-950: #181224; --d2-plum-900: #221a35; --d2-plum-800: #2d2444; --d2-plum-700: #3d3258; --d2-plum-600: #54467a;
+  --d2-lav-100: #f6ebfd; --d2-lav-200: #ddd0ee; --d2-lav-300: #bfaee0;
+  --d2-gold-100: #f0dfae; --d2-gold-300: #e6c566; --d2-gold-500: #d9b45e; --d2-gold-700: #a07c2f;
   --d2-danger-600: #b3261e; --d2-danger-300: #ff8f7a; --d2-danger-100: #ffe4dd; --d2-danger-900: #7a1f17;
   --d2-ivory: #fbf4e4; --d2-ivory-2: #f3e7cc; --d2-ink: #2a1450; --d2-ink-2: #54417a; --d2-util: #efe8f8;
   --d2-serif: var(--font-fraunces), Fraunces, Georgia, serif;
@@ -4369,6 +4369,10 @@ body:has(.earned-card) .refusal-host {
   --d2-1: 4px; --d2-2: 8px; --d2-3: 12px; --d2-4: 16px; --d2-5: 24px; --d2-6: 32px; --d2-gutter: 16px;
   --d2-tap: 44px; --d2-primary-h: 52px;
   --d2-focus: #ffffff;
+  /* V12 Enchanted Herbarium accents. Blush and leaf are DECORATIVE and never carry text on their own;
+     the reading panel is the ONLY ivory surface and is always a localized block, never a page. */
+  --eh-blush: #d99ab8; --eh-leaf: #8cc79a; --eh-line: color-mix(in srgb, var(--d2-lav-300) 22%, transparent);
+  --eh-panel: color-mix(in srgb, var(--d2-plum-800) 88%, var(--d2-lav-300)); --eh-radius: 14px;
   /* Card stage tokens. Gold on a card is an earned milestone ONLY; an undiscovered card never uses it. */
   --d2-stage-undisc-bg: #241446; --d2-stage-undisc-edge: #4a3a70; --d2-stage-learned: var(--d2-lav-300); --d2-stage-mastered: var(--d2-gold-500);
   /* Persistent bottom controls. nav-total and bar-h are MEASURED from the real elements at run time (SiteNav / StickyAction)
@@ -4887,3 +4891,31 @@ body {
 dialog.pd-learn, dialog:has(.ff-celebrate) { padding-top: max(env(safe-area-inset-top, 0px), 0px); box-sizing: border-box; }
 dialog:has(.ff-celebrate) { padding-top: calc(1rem + env(safe-area-inset-top, 0px)); }
 .nav-bar { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+
+/* ==========================================================================================================================
+ * V12 LANE B — ENCHANTED HERBARIUM (owner 2026-12-08). Midnight plum ground, softer amethyst panels, antique gold, muted lavender.
+ * The palette itself is the `--d2-*` / `--eh-*` tokens above; this block only softens the shared PRIMITIVES so every page that already
+ * uses them follows without a per-page edit. Ivory is a LOCALIZED reading panel (`.eh-reading`), never a page.
+ * ======================================================================================================================== */
+.d2-btn { border-radius: 10px; }
+.d2-btn--primary {
+  background: var(--d2-gold-500);
+  box-shadow: inset 0 1px 0 var(--d2-gold-100), 0 2px 0 var(--d2-gold-700), 0 6px 14px -8px rgb(0 0 0 / 0.6);
+}
+.d2-btn--secondary { box-shadow: inset 0 0 0 1px var(--d2-lav-300); }
+.d2-btn--danger, .d2-btn--danger-quiet { border-radius: 10px; }
+.pd-btn, .pd-btn-quiet, .pd-rest .pd-btn { border-radius: 10px; }
+.pd-btn, .pd-rest .pd-btn { box-shadow: inset 0 1px 0 var(--d2-gold-100), 0 2px 0 var(--d2-gold-700); }
+.d2-field { border-radius: 8px; }
+.panel { border-color: var(--eh-line); border-radius: var(--eh-radius); }
+.panel-raised { border-color: var(--eh-line); }
+.panel-modal { border-color: var(--eh-line); }
+.d2-surface { border-radius: var(--eh-radius); }
+.d2-rule, .d2-list > * + * { background-color: var(--eh-line); }
+.d2-list > * + * { border-top-color: var(--eh-line); }
+.d2-bar, .d2-segbar { border-radius: 3px; overflow: hidden; }
+.d2-bar > i { background: var(--d2-lav-300); }
+/* Restrained heading scale: serif titles drop a step so one primary thing leads each screen. */
+:root { --d2-t-display: 30px; --d2-t-title: 24px; --d2-t-section: 19px; }
+/* A localized reading panel: ivory ink-on-paper for long text, rounded and inset on the plum ground. */
+.eh-reading { background: var(--d2-ivory); color: var(--d2-ink); border-radius: var(--eh-radius); padding: 16px; --d2-focus: var(--d2-plum-950); box-shadow: 0 0 0 1px var(--d2-ivory-2), 0 10px 24px -14px rgb(0 0 0 / 0.7); }
