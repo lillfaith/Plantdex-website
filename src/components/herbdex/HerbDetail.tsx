@@ -352,7 +352,7 @@ export function HerbDetail({ herb }: { herb: Herb }) {
 
       </SpeciesHero>
 
-      <div className="pd-rest learn-ivory env-learn">
+      <div className="pd-rest">
       {/*
         BELOW THE WARNINGS, ABOVE THE GAME. Being invasive is not a hazard to the reader, so it
         must not sit among the blocks that are — but it IS a fact about the plant in front of

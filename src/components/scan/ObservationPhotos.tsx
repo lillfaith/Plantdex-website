@@ -258,7 +258,7 @@ export function ObservationPhotos({
           const active = !one && firstEmpty?.key === slot.key;
           return (
             <li key={slot.key} hidden={slotHidden(index)} className={`${slotHidden(index) ? 'hidden' : 'flex'} flex-col items-center ${index === 0 ? 'col-span-2' : ''}`}>
-              <div className="relative w-full">
+              <div className={`relative w-full ${reviewing && index === 0 ? 'pd-px-corners' : ''}`}>
                 <button
                   type="button"
                   disabled={disabled}

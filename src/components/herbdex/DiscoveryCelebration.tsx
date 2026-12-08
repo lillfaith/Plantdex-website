@@ -367,7 +367,7 @@ export function DiscoveryCelebration({
     ) : null;
 
   const cardFlip = (
-    <div className="flip-scene pd-cel-card relative mx-auto" data-celebration-card="true">
+    <div className="flip-scene pd-cel-card pd-px-corners relative mx-auto" data-celebration-card="true">
       {/*
         A FULL REVOLUTION HERE, A HALF TURN EVERYWHERE ELSE. `flip-card-spin` takes the card round once
         before it lands face up (540deg), which is the flourish this one moment earns. `flip-card-instant`

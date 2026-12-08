@@ -212,13 +212,13 @@ export function ProfileTabs({ herb, access }: { herb: Herb; access: ProfileAcces
             role="tabpanel"
             aria-labelledby={`tab-${tab.id}`}
             hidden={tab.id !== active}
-            className={
+            className={`eh-reading learn-ivory env-learn mt-3 ${
               tab.id === 'field-identification'
                 ? 'field-guide space-y-6'
                 : tab.id === 'herbal-knowledge'
                   ? 'herbal-frame space-y-2'
-                  : 'space-y-4 pt-4'
-            }
+                  : 'space-y-4'
+            }`}
           >
             {tab.id === 'field-identification' && (
               <div>

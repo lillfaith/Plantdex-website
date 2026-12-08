@@ -4,6 +4,7 @@ import type { Herb } from '@/lib/types';
 import type { MasteryStage } from '@/lib/mastery';
 import { MASTERY_STAGE_LABEL, MASTERY_STAGES } from '@/lib/mastery';
 import { traitLabel } from '@/lib/trait-labels';
+import { findTerm } from '@/lib/glossary';
 import Link from 'next/link';
 import { cardLabel } from '@/lib/collection';
 import { useHerbdex } from '@/state/HerbdexProvider';
@@ -53,7 +54,7 @@ export function SpeciesHero({
         <CardFlip herb={herb} size="hero" />
       </div>
 
-      <section aria-label={`${herb.commonName} overview`} className="pd-ident learn-ivory env-learn">
+      <section aria-label={`${herb.commonName} overview`} className="pd-ident">
         <div className="pd-ident__row">
           <div className="min-w-0">
             <p className="pd-eyebrow">{cardLabel(herb)}</p>
@@ -79,7 +80,7 @@ export function SpeciesHero({
         <p className="pd-meta">
           <span>Encounter rate: {RARITY_LABEL[herb.rarity]}</span>
           <span>{SEASON_WORD(herb)}</span>
-          <a href="#safety" className="pd-link">
+          <a href="#safety" className="pd-safety-link">
             Safety notes
           </a>
         </p>
@@ -122,20 +123,26 @@ export function SpeciesHero({
 
         {children}
 
-        {/* Medicinal (traditional) uses straight after identity: the WHOLE printed list, full names, framed as tradition. */}
+        {/* Medicinal (traditional) uses straight after identity: the WHOLE printed list, full names, framed as tradition ONCE here. */}
         {traits.length > 0 && (
           <section data-testid="hero-traditional-uses" aria-labelledby="pd-uses" className="pd-uses">
             <h2 id="pd-uses" className="pd-h2">
               Medicinal uses
             </h2>
             <p className="pd-note">
-              Healing Traits, as printed on the card. These are traditional uses, not evidence that a plant works, and not advice
-              to use it. Traditional use, not proven treatment.
+              Healing Traits, as printed on the card. Not advice to use any plant. Traditional use, not proven treatment.
             </p>
             <ul className="pd-traits">
-              {traits.map((trait) => (
-                <li key={trait}>{traitLabel(trait)}</li>
-              ))}
+              {traits.map((trait) => {
+                const name = traitLabel(trait);
+                const def = findTerm(name)?.short;
+                return (
+                  <li key={trait}>
+                    <span className="pd-trait-name">{name}</span>
+                    {def && <span className="pd-trait-def">{def}</span>}
+                  </li>
+                );
+              })}
             </ul>
           </section>
         )}

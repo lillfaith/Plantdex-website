@@ -152,10 +152,7 @@ export function HealingTraitsSection({ herb }: { herb: Herb }) {
   return (
     <HerbalPanel id="healing-heading" icon="leaf" title={BACK_SECTION_LABEL.healingTraits}>
       <div className="space-y-2 px-2 pb-2">
-        {/* The one place on this page that says it, directly under the heading it qualifies. */}
-        <p className="text-xs leading-snug text-violet-200 italic">
-          Traditional uses, as printed on the card. Not proof of medical effect.
-        </p>
+        {/* The framing ("traditional use, not proven treatment") is stated once, in the profile's Medicinal uses summary. */}
         <TraitList traits={traits} render={(trait) => <Term>{traitLabel(trait)}</Term>} />
         <TraitEvidenceNote herb={herb} />
         <TermsOnCard herb={herb} />
