@@ -112,7 +112,7 @@ export function ProviderConsent({
           type="button"
           onClick={onAccept}
           data-consent-primary="true"
-          className="arcade-key min-h-12 rounded-full bg-gold-400 px-5 text-base font-extrabold text-plum-950 hover:bg-gold-300"
+          className="min-h-12 rounded-full bg-gradient-to-r from-gold-500 to-pink-accent px-5 text-base font-extrabold text-plum-950 transition-transform active:scale-[0.98]"
         >
           {CONSENT_COPY.accept}
         </button>

@@ -1,5 +1,6 @@
 'use client';
 
+import '@/app/restore-lane2.css';
 import { useEffect, useState } from 'react';
 
 import Link from 'next/link';

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
  */
 export default function ScanPage() {
   return (
-    <main id="main" data-ground="midnight" data-shade="scan" className="mx-auto max-w-2xl px-4 py-8">
+    <main id="main" data-restore="v1" data-l2="scan" className="mx-auto max-w-2xl px-4 pt-3 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
       <PageAtmosphere theme="scan" />
       {/*
         THE SCOUT SITS BESIDE THE HEADING, AND ON ITS LEFT.
@@ -49,13 +49,13 @@ export default function ScanPage() {
           aria-hidden="true"
           className="absolute top-3 left-2 h-1.5 w-28 -rotate-[28deg] rounded-full bg-gradient-to-r from-transparent via-pink-accent/70 to-cyan-accent/80"
         />
-        <ScanScout className="w-14 shrink-0" />
-        <h1 className="scan-title font-display relative mt-2 flex items-center gap-2.5 text-3xl font-extrabold">
-          <span aria-hidden="true" className="scan-pip" />
-          <span className="scan-title-text">Identify a Plant</span>
-          <span aria-hidden="true" className="scan-pip" />
+        <ScanScout className="w-16 shrink-0" />
+        <h1 className="font-display text-gold-plate relative mt-1 flex items-center gap-3 text-3xl font-extrabold">
+          <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-gold-300" />
+          Identify a Plant
+          <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-gold-300" />
         </h1>
-        <div aria-hidden="true" className="mt-2 flex w-full max-w-xs items-center gap-3">
+        <div aria-hidden="true" className="mt-1.5 flex w-full max-w-xs items-center gap-3">
           <span className="h-px flex-1 bg-violet-500/60" />
           <PlantdexIcon name="leaves" className="text-lg text-violet-300" />
           <span className="h-px flex-1 bg-violet-500/60" />

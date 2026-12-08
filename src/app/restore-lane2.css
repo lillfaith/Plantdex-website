@@ -1,0 +1,43 @@
+/* RESTORE LANE 2 (restore/v1-b): Scan, celebrations, learning checks, Garden.
+   Original live presentation (e3a5d4ed) re-asserted over the d2 flat rules, scoped to [data-restore] / [data-l2] so no other screen moves. */
+
+/* Holographic rim and gradient primary key, as the original Identify page had them. */
+[data-restore] .holo-border {
+  border: 2px solid transparent; border-radius: 1.25rem;
+  background:
+    linear-gradient(rgb(50 24 90 / 0.96), rgb(50 24 90 / 0.96)) padding-box,
+    linear-gradient(125deg, #ff9bd8 0%, #c9a8ff 22%, #8fd6ff 46%, #ffb4e6 68%, #a9c6ff 88%, #ff9bd8 100%) border-box;
+  box-shadow: 0 0 14px rgb(255 155 216 / 0.22), 0 0 18px rgb(143 214 255 / 0.18);
+}
+[data-restore] .holo-border.rounded-full { border-radius: 9999px; }
+[data-restore] .holo-fill {
+  background:
+    radial-gradient(120% 140% at 12% 0%, rgb(255 255 255 / 0.55), transparent 42%),
+    radial-gradient(90% 120% at 100% 100%, rgb(150 220 255 / 0.65), transparent 55%),
+    linear-gradient(100deg, #ff86c9 0%, #f79ae6 28%, #d3a4ff 52%, #a9c0ff 76%, #86d6ff 100%);
+  border-radius: 9999px; color: var(--color-plum-900);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.6), inset 0 -3px 0 rgb(120 90 200 / 0.25), 0 0 18px rgb(255 134 201 / 0.45), 0 0 24px rgb(134 214 255 / 0.35);
+}
+
+/* ---- Scan ---- */
+[data-l2='scan'] .photo-slot {
+  border-radius: 1.5rem; border: 2px dashed var(--color-violet-600); background: color-mix(in srgb, var(--color-plum-800) 70%, transparent); color: var(--color-violet-100);
+}
+[data-l2='scan'] .photo-slot[data-slot-role='primary'] {
+  border: 2px solid transparent; color: var(--color-violet-50);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--color-violet-800) 85%, var(--color-plum-900)), var(--color-plum-800)) padding-box,
+    linear-gradient(125deg, #ff9bd8, #c9a8ff 30%, #8fd6ff 60%, #ffb4e6) border-box;
+  box-shadow: 0 0 16px rgb(255 155 216 / 0.22), 0 10px 24px -12px rgb(0 0 0 / 0.7);
+}
+[data-l2='scan'] .photo-slot .photo-glyph { color: var(--color-gold-300); }
+[data-l2='scan'] .photo-slot[data-held='true'] { border-style: solid; border-color: var(--color-violet-400); background: var(--color-plum-900); }
+[data-l2='scan'] .photo-slot-next:not([data-slot-role='primary']):not([data-held='true']) { border-style: solid; border-color: var(--color-violet-400); }
+[data-l2='scan'] .photo-slot:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+[data-l2='scan'] aside, [data-l2='scan'] [role='note'] { border-radius: 1rem; }
+/* The consent's single primary action is the same gold-to-pink key as every other primary (d2 pinned it flat with !important). */
+[data-restore] [data-consent-primary='true'] {
+  background: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)) !important;
+  color: var(--color-plum-950); border-radius: 9999px;
+  box-shadow: 0 8px 22px -6px rgb(242 128 179 / 0.45), 0 2px 0 rgb(0 0 0 / 0.25);
+}
