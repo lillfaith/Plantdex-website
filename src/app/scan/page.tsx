@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import { ScanPanel } from '@/components/scan/ScanPanel';
-import { ScanScout } from '@/components/scan/ScanScout';
 import { CollectFlow } from '@/components/scan/CollectFlow';
 import { PlantdexIcon } from '@/components/icons/PlantdexIcon';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 import { ScanIntroGate } from '@/components/scan/ScanIntroGate';
-import { ContaminationNote, SafetyNotice } from '@/components/SafetyNotice';
+import { SafetyNotice } from '@/components/SafetyNotice';
+import { CONTAMINATION_LABEL, CONTAMINATION_WARNING } from '@/lib/foraging-safety';
 
 export const metadata: Metadata = {
   title: 'Identify a plant',
@@ -49,17 +49,12 @@ export default function ScanPage() {
           aria-hidden="true"
           className="absolute top-3 left-2 h-1.5 w-28 -rotate-[28deg] rounded-full bg-gradient-to-r from-transparent via-pink-accent/70 to-cyan-accent/80"
         />
-        <ScanScout className="w-14 shrink-0" />
-        <h1 className="scan-title font-display relative mt-2 flex items-center gap-2.5 text-3xl font-extrabold">
+        <h1 className="scan-title font-display relative flex items-center gap-2.5 text-3xl font-extrabold">
           <span aria-hidden="true" className="scan-pip" />
           <span className="scan-title-text">Identify a Plant</span>
           <span aria-hidden="true" className="scan-pip" />
         </h1>
-        <div aria-hidden="true" className="mt-2 flex w-full max-w-xs items-center gap-3">
-          <span className="h-px flex-1 bg-violet-500/60" />
-          <PlantdexIcon name="leaves" className="text-lg text-violet-300" />
-          <span className="h-px flex-1 bg-violet-500/60" />
-        </div>
+      </div>
       </div>
       {/*
         WHAT THIS SCANNER ACTUALLY ACCEPTS, WHICH IS NOT WHAT IT SAID. "see which cards it might
@@ -72,16 +67,13 @@ export default function ScanPage() {
         caution, so the safety framing reads as a statement and not as the tail of a feature
         description. Its wording is unchanged.
       */}
-      <p className="mx-auto mt-2 max-w-sm text-center text-sm leading-relaxed text-violet-100">
-        Photograph something growing and see what Plantdex thinks it might be.
-      </p>
-      <p className="mx-auto mt-1.5 max-w-sm text-center text-xs leading-relaxed font-semibold text-violet-100">
-        The answer is a suggestion to check, not a verdict.
+      <p className="mx-auto mt-1.5 max-w-sm text-center text-sm leading-relaxed text-violet-100">
+        Photograph something growing and see what Plantdex thinks it might be. The answer is a suggestion to check, not a verdict.
       </p>
 
       </ScanIntroGate>
 
-      <div className="mt-4">
+      <div className="mt-3">
         <ScanPanel />
       </div>
 
@@ -92,19 +84,16 @@ export default function ScanPage() {
         <CollectFlow />
       </details>
 
-      <div className="mt-8 space-y-3">
+      {/*
+        ONE safety notice, standard weight, linking to /safety. It carries both questions the two
+        old panels answered: the photograph might be wrong, and a right identification does not
+        make the ground safe. A scan cannot see either.
+      */}
+      <div className="mt-6">
         <SafetyNotice
           variant="standard"
-          context="An identification from a photograph is a starting point, not proof."
+          context={`An identification from a photograph is a starting point, not proof. ${CONTAMINATION_LABEL}: ${CONTAMINATION_WARNING}`}
         />
-        {/*
-          THE TWO NOTES ANSWER DIFFERENT QUESTIONS, which is why this is not one longer block.
-          Above: the photograph might be wrong. Here: the photograph might be right and the
-          plant still not safe to eat, because of where it was growing. A scan cannot see
-          either, and this is the one screen in the app that is about where somebody is
-          standing — so it is the one screen where the ground is the live question.
-        */}
-        <ContaminationNote />
       </div>
       </ScanIntroGate>
     </main>

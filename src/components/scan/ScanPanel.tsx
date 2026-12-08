@@ -970,7 +970,7 @@ export function ScanPanel() {
                   decide what is true. See `scan-summary.ts`.
                 */}
                 <h3 data-result-headline="true" className="font-display text-2xl leading-tight font-extrabold text-gold-plate [overflow-wrap:anywhere]">
-                  {/* A question until the player confirms: the identifier suggests, the player decides. */}
+                  {/* A question, always: confirming records a sighting; it never establishes botanical certainty. */}
                   {summary.headline}
                   {summary.level !== 'none' ? '?' : ''}
                 </h3>
@@ -979,7 +979,7 @@ export function ScanPanel() {
                 {summary.level !== 'none' && result.candidates[0] && (
                   <p data-match-pct="true" className="mt-1 text-xs font-bold text-violet-100">
                     Match {Math.round(result.candidates[0].score * 100)}%
-                    <span className="font-semibold text-violet-300"> &middot; a suggestion until you say yes</span>
+                    <span className="font-semibold text-violet-300"> &middot; a suggestion, not a confirmed identification</span>
                   </p>
                 )}
                 <p className="mt-1 text-sm leading-relaxed text-violet-300">{summary.detail}</p>
