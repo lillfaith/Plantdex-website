@@ -47,15 +47,15 @@ export default function ScanPage() {
       <div className="relative flex flex-col items-center text-center">
         <span
           aria-hidden="true"
-          className="absolute top-3 left-2 h-1.5 w-28 -rotate-[28deg] rounded-full bg-gradient-to-r from-transparent via-pink-accent/70 to-cyan-accent/80"
+          className="scan-flourish absolute top-3 left-2 h-1.5 w-28 -rotate-[28deg] rounded-full bg-gradient-to-r from-transparent via-pink-accent/70 to-cyan-accent/80"
         />
-        <ScanScout className="w-16 shrink-0" />
-        <h1 className="font-display text-gold-plate relative mt-1 flex items-center gap-3 text-3xl font-extrabold">
+        <ScanScout className="scan-flourish w-16 shrink-0" />
+        <h1 className="font-display text-gold-plate relative mt-1 flex items-center gap-3 text-2xl font-extrabold min-[360px]:text-3xl">
           <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-gold-300" />
           Identify a Plant
           <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-gold-300" />
         </h1>
-        <div aria-hidden="true" className="mt-1.5 flex w-full max-w-xs items-center gap-3">
+        <div aria-hidden="true" className="scan-flourish mt-1.5 flex w-full max-w-xs items-center gap-3">
           <span className="h-px flex-1 bg-violet-500/60" />
           <PlantdexIcon name="leaves" className="text-lg text-violet-300" />
           <span className="h-px flex-1 bg-violet-500/60" />

@@ -41,3 +41,9 @@
   color: var(--color-plum-950); border-radius: 9999px;
   box-shadow: 0 8px 22px -6px rgb(242 128 179 / 0.45), 0 2px 0 rgb(0 0 0 / 0.25);
 }
+/* A short phone (SE-class) spends its first screen on the camera: the mascot and rule step aside, the title and words stay. */
+@media (max-height: 640px) {
+  [data-l2='scan'] .scan-flourish { display: none; }
+  [data-l2='scan'] [data-scan-collect-gate] { margin-bottom: 0.5rem; }
+}
+@media (max-height: 640px) { [data-l2='scan'] [data-scan-capture-pill], [data-l2='scan'] .holo-border.rounded-full p { font-size: 0.8125rem; line-height: 1.3; } }
