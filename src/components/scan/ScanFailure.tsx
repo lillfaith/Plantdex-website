@@ -32,7 +32,7 @@ export function ScanFailure({
         <button
           type="button"
           onClick={onRetry}
-          className="pd-btn-quiet mt-3 min-h-11 w-full px-5 text-sm"
+          className="mt-3 min-h-12 w-full rounded-full bg-gradient-to-r from-gold-500 to-pink-accent px-5 text-sm font-extrabold text-violet-deep transition-transform active:scale-[0.98]"
         >
           Retry
         </button>
