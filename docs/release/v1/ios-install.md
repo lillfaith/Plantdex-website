@@ -15,11 +15,11 @@ TEST backend only (`vgjehmwcpavflbfhbbrp`). Production is never involved. Linux 
 
 ## Quick path (no Node needed): the ZIP
 
-The ZIP `PlantDex-ios-xcode-<sha>.zip` contains `ios/` (Capacitor project with the built TEST web app already copied in), `node_modules/@capacitor/{camera,haptics}` (the two Swift packages the project references by relative path), `capacitor.config.ts` and `package.json`.
+The ZIP `PlantDex-ios-xcode-v1rc-<sha>.zip` contains `ios/` (Capacitor project with the built TEST web app already copied in), `node_modules/@capacitor/{camera,haptics}` (the two Swift packages the project references by relative path), `capacitor.config.ts` and `package.json`.
 
 ```bash
 cd ~/Downloads
-unzip PlantDex-ios-xcode-*.zip -d PlantDex-ios
+unzip PlantDex-ios-xcode-v1rc-*.zip -d PlantDex-ios
 cd PlantDex-ios/*/
 open ios/App/App.xcodeproj
 ```
@@ -43,7 +43,7 @@ npm ci
 export NEXT_PUBLIC_SUPABASE_URL="https://vgjehmwcpavflbfhbbrp.supabase.co"   # TEST only
 export NEXT_PUBLIC_SUPABASE_ANON_KEY="<TEST anon key from the owner's secure store>"
 NEXT_PUBLIC_CAMERA_CAPTURE=on NEXT_PUBLIC_SCAN_CONSENT=on NEXT_PUBLIC_CONFIRM_SCAN_RPC=on \
-NEXT_PUBLIC_NATIVE_WRAPPER=on npx next build    # writes out/. Do NOT set GITHUB_PAGES or SITE_DOMAIN
+NEXT_PUBLIC_EXPANSION=test NEXT_PUBLIC_NATIVE_WRAPPER=on npx next build    # writes out/ (for expansion art run `npm run stage:expansion` first, then `git clean -fdq public/cards` after; drop EXPANSION=test for the 45-card game only). Do NOT set GITHUB_PAGES or SITE_DOMAIN
 npx cap sync ios                                # copies out/ into ios/App/App/public, refreshes plugins
 npx cap open ios                                # opens Xcode
 ```
@@ -82,11 +82,39 @@ WKWebView storage (localStorage, IndexedDB) lives under the `capacitor://localho
 4. App Store Connect > TestFlight: add yourself as an internal tester, install via the TestFlight app. Internal testing needs no review; external testers need Beta App Review.
 5. A TEST-backend build is for testing only. A store build is a separate build with the production backend, after the production checklist in the submission pack.
 
-## TEST database migrations (coordinator adds the SQL steps from lane B here)
+## TEST database migrations (expansion test mode; TEST project only)
 
+**The 45-card game (and the 9 Field Cards) works without any of this.** This build was made with `NEXT_PUBLIC_EXPANSION=test`, which adds the 85 *draft* expansion cards (banner "Unreviewed draft"). Reading them works with no database change; **confirming a find of an expansion species with an account needs steps 1-3**, because the TEST database only accepts the 54 known card ids until then. Nothing here is applied yet. Never run any of it on production (`vygiamigomwlvnwkryyl`).
+
+Order matters: 0020, then the TEST-only seed, then the edge functions. From a Mac with the repo checked out (`git checkout rc/v1`, `npm ci`) and the Supabase CLI logged in:
+
+```bash
+# 0. Be sure you are on TEST
+supabase link --project-ref vgjehmwcpavflbfhbbrp
+
+# 1. Migration 0020 (eligible_cards table, is_catalogue_herb reads it; seeds the exact 54 old ids, so nothing changes)
+supabase db push            # or paste supabase/migrations/0020_eligible_cards.sql into the TEST SQL editor
+# if 0017-0019 are not on TEST yet, apply them first per docs/release/test-apply-plan-0017-0019.md
+
+# 2. TEST-ONLY seed of the 85 draft ids (SQL editor on TEST: paste the file)
+cat supabase/seeds/test-expansion-85.sql
+
+# 3. Edge functions on TEST with the test switch
+supabase secrets set PLANTDEX_EXPANSION=test --project-ref vgjehmwcpavflbfhbbrp
+supabase functions deploy herbdex-action identify-plant seed-packet --project-ref vgjehmwcpavflbfhbbrp
 ```
-(pending: lane B / coordinator. Do not apply anything to production.)
+
+Verification (run in the TEST SQL editor):
+
+```sql
+select has_function_privilege('authenticated','public.is_catalogue_herb(text)','execute') as auth_ok,
+       has_function_privilege('anon','public.is_catalogue_herb(text)','execute') as anon_ok;   -- expect t, f
+-- if auth_ok is f:  grant execute on function public.is_catalogue_herb(text) to authenticated;
+select count(*) from public.eligible_cards;                                                   -- 54 after step 1, 139 after step 2
+select public.is_catalogue_herb('taraxacum-officinale'), public.is_catalogue_herb('cornus-florida');  -- t, then f after step 1 / t after step 2
 ```
+
+Rollback: step 2 `supabase/seeds/test-expansion-85.rollback.sql`; step 1: re-run the `create or replace function public.is_catalogue_herb` from `0013_leaderboard_integrity.sql`, then `drop table public.eligible_cards;`; step 3: `supabase secrets unset PLANTDEX_EXPANSION --project-ref vgjehmwcpavflbfhbbrp` and redeploy the three functions. Full detail: `docs/release/v1/test-migrations.md`. Verification level so far: AUTOMATED and local Postgres only; REAL-TEST-BACKEND NOT RUN.
 
 ## After it runs
 
