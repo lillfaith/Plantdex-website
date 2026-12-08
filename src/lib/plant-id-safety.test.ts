@@ -227,12 +227,14 @@ describe('Plant ID is reachable', () => {
     }
   });
 
-  it('offers it on the Herbdex before the collection grid', () => {
-    // Ordering is the whole point: below the grid is where it spent two releases being
-    // invisible. A player who cannot name the plant in front of them is not going to scroll
-    // 45 silhouettes to find the thing that would tell them.
+  it('offers it on the Herbdex before the collection grid, through the primary nav', () => {
+    // RESTORE/V1 (owner, lane 1): Scan is the raised central tab on every screen, so the Collection no longer repeats an
+    // "Identify a plant" line above the grid (a second key for the same action). The route is the primary nav, which is
+    // fixed on screen before and beside the grid; the words still appear on the page, below it.
+    expect(source('src/components/SiteNav.tsx')).toContain("href: '/scan'");
     const herbdex = source(HERBDEX);
-    expect(herbdex.indexOf('href="/scan"')).toBeLessThan(herbdex.indexOf('<HerbGrid'));
+    expect(herbdex.indexOf('<CollectionHeader />')).toBeLessThan(herbdex.indexOf('<HerbGrid'));
+    expect(herbdex.indexOf('Identify a plant')).toBeGreaterThan(herbdex.indexOf('<HerbGrid'));
   });
 
   it('names the action in words a person would look for', () => {

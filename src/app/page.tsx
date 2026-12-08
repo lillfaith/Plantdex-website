@@ -206,7 +206,7 @@ export default function HomePage() {
                     A decoration that eats the word it decorates is not a decoration, so on a
                     phone the label goes back to what it was.
                   */}
-                  <span className="home-hero-name mt-2 max-w-full text-center text-[0.8rem] leading-tight font-semibold text-violet-200 sm:mt-2 sm:rounded-full sm:border sm:border-gold-500/35 sm:bg-plum-800/70 sm:px-2.5 sm:py-0.5 sm:text-xs">
+                  <span className="home-hero-name mt-2 max-w-full text-center text-[0.72rem] leading-tight font-semibold text-violet-200 min-[360px]:text-[0.8rem] sm:mt-2 sm:rounded-full sm:border sm:border-gold-500/35 sm:bg-plum-800/70 sm:px-2.5 sm:py-0.5 sm:text-xs">
                     {herb.commonName}
                   </span>
                 </Link>

@@ -48,7 +48,7 @@ export function FirstTimeHome({ deck }: { deck?: ReactNode }) {
       )}
       {actions.note && <p className="mt-1 text-center text-sm text-violet-300">{actions.note}</p>}
 
-      <div className="rh-card mt-6" data-first-home-example="true">
+      <div className="rh-card rh-rise mt-6" data-first-home-example="true">
         <p className="rh-tag text-center">Example: how a companion grows</p>
         <div className="rh-grow mt-2">
           {([

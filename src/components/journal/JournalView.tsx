@@ -7,6 +7,7 @@ import { assetPath } from '@/lib/asset-path';
 import { GROWTH_STAGE_LABEL } from '@/lib/sightings';
 import { useSightingsStore } from '@/lib/sightings-store';
 import { SightingPhoto } from './SightingPhoto';
+import { NextActionButton } from '@/components/ui/NextActionButton';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 
 /**
@@ -36,8 +37,8 @@ export function JournalView() {
   const { sightings } = useSightingsStore();
 
   return (
-    <main id="main" data-ground="midnight" data-shade="journal" className="mx-auto max-w-3xl px-4 py-8">
-      <PageAtmosphere theme="journal" />
+    <main id="main" data-restore="v1" className="mx-auto max-w-3xl px-4 pt-8 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
+      <PageAtmosphere theme="home" />
       <h1 className="font-display text-3xl font-extrabold text-gold-plate">Field Journal</h1>
       <p className="mt-1 text-sm text-violet-300">
         Everything you&apos;ve logged, newest first.
@@ -57,6 +58,8 @@ export function JournalView() {
         score, if you choose to be listed.
       </p>
 
+      {sightings.length > 0 && <NextActionButton className="mx-auto mt-4 max-w-md" />}
+
       {sightings.length === 0 ? (
         <div className="panel mt-6 p-6 text-center">
           <p className="text-sm text-violet-200">Your journal is empty.</p>
@@ -64,12 +67,7 @@ export function JournalView() {
             Open a plant you&apos;ve found and log a sighting — date, place, photo, notes.
             Return to the same patch to watch it change.
           </p>
-          <Link
-            href="/herbdex"
-            className="mt-4 inline-flex min-h-11 items-center rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep hover:bg-gold-400"
-          >
-            Go to my collection
-          </Link>
+          <NextActionButton className="mt-4" />
         </div>
       ) : (
         <ol className="mt-6 space-y-5">

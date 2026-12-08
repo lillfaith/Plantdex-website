@@ -82,7 +82,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
           <span className="rh-lv tabular-nums">Lv. {progress.level}</span>
         </div>
         <div className="rh-xp mt-2" role="progressbar" aria-label="Progress through this level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
-          <i style={{ width: `${pct}%` }} />
+          <i className="path-fill" style={{ '--fill': `${pct}%` } as React.CSSProperties} />
         </div>
         <p className="mt-1 text-sm text-violet-200">
           {progress.nextLevelXp !== null ? `${progress.xp.toLocaleString()} / ${progress.nextLevelXp.toLocaleString()} XP` : `${progress.xp.toLocaleString()} XP`}
@@ -91,7 +91,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
       </div>
 
       {/* ONE contextual next objective, with its card and its companion. */}
-      <div className="rh-card mt-4">
+      <div className="rh-card rh-rise mt-4">
         <p className="rh-tag">{tag}</p>
         {lead ? (
           <div className="mt-2 grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-center gap-3">

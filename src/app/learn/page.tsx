@@ -7,6 +7,7 @@ import { HABITATS, HABITAT_BLURB, HABITAT_LABEL, herbIdsInHabitat } from '@/lib/
 import { GEORGIA } from '@/lib/region-species';
 import { isFindable } from '@/lib/quest-board';
 import { PRINTED_DECK_SIZE } from '@/lib/deck';
+import { NextActionButton } from '@/components/ui/NextActionButton';
 import { ExploreAtlas, type AtlasBand } from '@/components/learn/ExploreAtlas';
 
 /** Real counts: printed cards of each habitat class that are recorded in Georgia (confirmed or likely). */
@@ -57,23 +58,25 @@ const BANDS: AtlasBand[] = ATLAS.map(({ habitat, total }) => ({
 
 export default function LearnPage() {
   return (
-    <main id="main" data-ground="midnight" data-shade="learn" className="env-play d2-explore mx-auto max-w-[520px] pb-8">
-      <PageAtmosphere theme="learn" />
+    <main id="main" data-restore="v1" className="d2-explore mx-auto max-w-[520px] pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
+      <PageAtmosphere theme="home" />
       <div className="px-4 pt-6">
-        <h1 className="d2-display text-violet-50">Explore</h1>
+        <h1 className="font-display text-gold-plate text-3xl font-extrabold">Explore</h1>
         {/* Guides and reference for the deck: the vocabulary on the cards, not a course in identification. */}
         <p className="d2-sr-only sr-only">Guides and reference for the deck.</p>
       </div>
-      <nav aria-label="Explore sections" className="d2-tabs mx-4 mt-2">
-        <a href="#atlas" aria-current="true">Atlas</a>
-        <Link href="/herbdex/research">Research</Link>
-        <a href="#learn">Learn</a>
+      <nav aria-label="Explore sections" className="rc-tabs mx-4 mt-2">
+        <a href="#atlas" aria-current="true" className="rc-tab rc-tab--cur">Atlas</a>
+        <Link href="/herbdex/research" className="rc-tab">Research</Link>
+        <a href="#learn" className="rc-tab">Learn</a>
       </nav>
+
+      <NextActionButton className="mx-4 mt-4" />
 
       <ExploreAtlas bands={BANDS} recordedTotal={RECORDED.size} deckSize={PRINTED_DECK_SIZE} />
 
       <section id="learn" aria-labelledby="learn-heading" className="px-4 pt-8">
-        <h2 id="learn-heading" className="d2-section">Learn</h2>
+        <h2 id="learn-heading" className="font-display text-xl font-extrabold text-violet-50">Learn</h2>
         <ul className="mt-3 grid grid-cols-2 gap-3">
           {SECTIONS.map((section) => (
             <li key={section.href}>
@@ -83,8 +86,8 @@ export default function LearnPage() {
                 className="learn-tile flex h-full min-h-36 flex-col items-center gap-1.5 px-3 pt-3 pb-3.5 text-center"
               >
                 <span aria-hidden="true" className="learn-art block h-[72px] w-[72px]" style={{ backgroundImage: pixelObject(section.object) }} />
-                <h3 className="d2-label d2-label--strong">{section.title}</h3>
-                <p className="d2-cap">{section.body}</p>
+                <h3 className="font-display text-lg leading-tight font-bold text-gold-300">{section.title}</h3>
+                <p className="text-xs leading-snug text-violet-200">{section.body}</p>
               </Link>
             </li>
           ))}

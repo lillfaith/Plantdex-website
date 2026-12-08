@@ -30,10 +30,10 @@ export function ExploreAtlas({ bands, recordedTotal, deckSize }: { bands: AtlasB
   return (
     <section id="atlas" aria-labelledby="atlas-heading" className="d2-atlas">
       <div className="d2-atlas__scope">
-        <h2 id="atlas-heading" className="d2-section">
+        <h2 id="atlas-heading" className="font-display text-xl leading-tight font-extrabold text-violet-50">
           {recordedTotal} of {deckSize} deck plants recorded in Georgia
         </h2>
-        <p className="d2-body mt-1 text-violet-200">
+        <p className="mt-1 text-sm leading-relaxed text-violet-200">
           Statewide records, not what grows near you.
           {ready && (
             <>
@@ -66,7 +66,7 @@ export function ExploreAtlas({ bands, recordedTotal, deckSize }: { bands: AtlasB
                   <img key={f.name} className="d2-band__flora" src={assetPath(`/env/habitats/flora-${f.name}.png`)} alt="" style={{ width: `${(f.width / 390) * 100}%`, left: `${(f.left / 390) * 100}%` }} />
                 ))}
                 <span className="d2-band__fade" />
-                <span className="d2-band__name d2-title" id={`atlas-${band.habitat}`}>{band.label}</span>
+                <span className="d2-band__name font-display text-3xl font-extrabold text-gold-plate" id={`atlas-${band.habitat}`}>{band.label}</span>
               </span>
               <span className="d2-band__txt">
                 <span className="d2-band__count">

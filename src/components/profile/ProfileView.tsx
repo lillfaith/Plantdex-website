@@ -20,6 +20,7 @@ import { FieldCardsHeld } from './FieldCardsHeld';
 import { AchievementsSection } from './AchievementsSection';
 import { PinnedAchievements } from './PinnedAchievements';
 import { ProfileHero } from './ProfileHero';
+import { NextActionButton } from '@/components/ui/NextActionButton';
 import { RecentFinds } from './RecentFinds';
 
 /**
@@ -106,6 +107,9 @@ export function ProfileView() {
           Edit profile
         </button>
       </div>
+
+      {/* ONE next action, from the same selectors as Home. */}
+      <NextActionButton className="mx-auto mt-6 max-w-md" />
 
       {/* Clearance for the sidekick, which stands on the hero's floor and overlaps its
           bottom edge on a phone. Without it the creature would sit on the next section. */}

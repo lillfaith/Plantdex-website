@@ -183,7 +183,7 @@ export function ProfileHero({
         )}
 
         <div className="min-w-0 flex-1 sm:pr-44">
-          <p className={`${EYEBROW} text-mystery-lilac`}>Field naturalist</p>
+          <p className={`${EYEBROW} text-mystery-lilac max-[359px]:pr-16`}>Field naturalist</p>
           <p className="font-display mt-0.5 truncate text-2xl font-extrabold text-gold-plate sm:text-4xl">
             {profile.displayName ?? 'Unnamed'}
           </p>

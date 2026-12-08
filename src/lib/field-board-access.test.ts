@@ -127,10 +127,9 @@ describe('Edit profile and the rankings list', () => {
   const editor = readFileSync('src/components/profile/EditProfilePanel.tsx', 'utf8');
   const board = readFileSync('src/components/leaderboard/BoardScreen.tsx', 'utf8');
 
-  it('puts a Customize pass control on the Field Pass that opens the one existing editor', () => {
-    const pass = readFileSync('src/components/profile/FieldPass.tsx', 'utf8');
-    expect(pass).toContain('Customize pass');
-    expect(view).toContain('onCustomize={openEditor}');
+  it('puts an Edit profile control on the profile hero that opens the one existing editor', () => {
+    expect(view).toContain('Edit profile');
+    expect(view).toContain('onClick={openEditor}');
     expect(view).toContain('editor.open = true');
     // One editor, mounted once: the control reaches it by id and never renders a second.
     expect(editor).toContain('id={EDIT_PROFILE_ID}');
