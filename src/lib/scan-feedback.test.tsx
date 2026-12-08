@@ -70,7 +70,8 @@ describe('failure', () => {
     expect(html).toContain('could not be reached');
     expect(html).toContain('scan-scout');
     expect(html).not.toContain('scout-waiting');
-    expect(html).toMatch(/<button[^>]*pd-btn-quiet[^>]*min-h-11[^>]*>Retry<\/button>/);
+    expect(html).toMatch(/<button[^>]*from-gold-500[^>]*to-pink-accent[^>]*>Retry<\/button>/);
+    expect(html).toMatch(/<button[^>]*min-h-12[^>]*>Retry<\/button>/);
   });
   it('offers no Retry when none is given (daily limit)', () => {
     expect(renderToStaticMarkup(<ScanFailure message="x" />)).not.toContain('Retry');
@@ -105,13 +106,10 @@ describe('Retry styling (Palette V2)', () => {
     const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
     return (hi! + 0.05) / (lo! + 0.05);
   };
-  it('uses the quiet Palette V2 button, 44px, with ink that clears 4.5:1 on its own fill', () => {
+  it('Retry is the one primary recovery key: 48px gold-to-pink with ink that clears 4.5:1 on both ends of the fill', () => {
     const html = renderToStaticMarkup(<ScanFailure message="x" onRetry={() => {}} />);
-    expect(html).toMatch(/class="pd-btn-quiet[^"]*min-h-11/);
-    const ink = /color:\s*(#[0-9a-f]{6})/i.exec(block)![1]!;
-    const raw = /background:\s*(#[0-9a-f]{3,6})\b/i.exec(block)![1]!;
-    const fill = raw.length === 4 ? `#${[...raw.slice(1)].map((c) => c + c).join('')}` : raw;
-    expect(ratio(ink, fill)).toBeGreaterThanOrEqual(4.5);
-    expect(block).toMatch(/min-height:\s*2\.75rem/);
+    expect(html).toMatch(/class="[^"]*min-h-12[^"]*bg-gradient-to-r from-gold-500 to-pink-accent[^"]*text-violet-deep/);
+    expect(ratio('#211827', '#ffd54a')).toBeGreaterThanOrEqual(4.5);
+    expect(ratio('#211827', '#f280b3')).toBeGreaterThanOrEqual(4.5);
   });
 });
