@@ -1,5 +1,6 @@
 import deckJson from '@/data/herbs.json';
 import type { Deck, Herb, Rarity, Season, UseKey } from './types';
+import { EXPANSION_CARDS } from './expansion';
 
 /**
  * THE PRINTED DECK, loaded from generated data.
@@ -32,6 +33,16 @@ export const DECK = deckJson as unknown as Deck;
  */
 export const PRINTED_CARDS: Herb[] = DECK.herbs;
 
+/**
+ * EVERY PROGRESSION-BEARING CARD ("collectible"): Collection 01 plus whichever expansion
+ * cards the activation gate lets in (`expansion.ts`; none in a default build, so this is
+ * then the same 45 objects as `PRINTED_CARDS`). XP, mastery, learning and the knowledge
+ * check resolve ids through here; anything that means "the physical deck" keeps reading
+ * `PRINTED_CARDS`. Field Cards are a different kind and are in neither list.
+ */
+export const COLLECTIBLE_CARDS: readonly Herb[] =
+  EXPANSION_CARDS.length === 0 ? PRINTED_CARDS : [...PRINTED_CARDS, ...EXPANSION_CARDS];
+
 /** Number of plant cards in the PHYSICAL deck. Never hard-code this in a component. */
 export const PRINTED_DECK_SIZE = PRINTED_CARDS.length;
 
@@ -52,6 +63,22 @@ const BY_ID = new Map(PRINTED_CARDS.map((herb) => [herb.id, herb]));
  */
 export function getPrintedCard(id: string): Herb | undefined {
   return BY_ID.get(id);
+}
+
+const COLLECTIBLE_BY_ID = new Map(COLLECTIBLE_CARDS.map((herb) => [herb.id, herb]));
+
+/** A progression-bearing card by id: Collection 01 or an ACTIVE expansion card. */
+export function getCollectibleCard(id: string): Herb | undefined {
+  return COLLECTIBLE_BY_ID.get(id);
+}
+
+export function isCollectibleCardId(id: string): boolean {
+  return COLLECTIBLE_BY_ID.has(id);
+}
+
+/** Card-number order across every collectible card. */
+export function collectibleCardsInDeckOrder(): Herb[] {
+  return [...COLLECTIBLE_CARDS].sort((a, b) => a.cardNumber - b.cardNumber);
 }
 
 export function isPrintedCardId(id: string): boolean {

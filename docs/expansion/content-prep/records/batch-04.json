@@ -1,0 +1,742 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 4,
+ "cards": [
+  {
+   "record": {
+    "id": "agastache-foeniculum",
+    "cardNumber": 72,
+    "commonName": "Anise Hyssop",
+    "scientificName": "Agastache foeniculum",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "summer",
+    "uses": [
+     "tea",
+     "edible"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Wound healing",
+      "Throat soothing",
+      "Antioxidant",
+      "Antimicrob.",
+      "Breath freshening"
+     ],
+     "compounds": [
+      "Rosmarinic acid",
+      "Estragole",
+      "Quercetin"
+     ],
+     "taste": [
+      "Sweet",
+      "Anise-like",
+      "Licorice"
+     ],
+     "aromatic": [
+      "Anise",
+      "Sweet",
+      "Licorice"
+     ],
+     "preparations": [
+      "Tea",
+      "Seasoning",
+      "Syrup",
+      "Garnish"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower",
+      "Seed"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #72, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Agastache Foeniculum",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/072_agastache-foeniculum/front.png",
+    "back": "expansion/cards/072_agastache-foeniculum/back.png",
+    "pdf": "expansion/cards/072_agastache-foeniculum/agastache-foeniculum_72.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Anise Hyssop?",
+      "options": [
+       "Autumn",
+       "Spring",
+       "Summer",
+       "Winter"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Anise Hyssop?",
+      "options": [
+       "Rare",
+       "Epic",
+       "Uncommon",
+       "Common"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Anise Hyssop's card list under Usable Parts?",
+      "options": [
+       "Root",
+       "Hip",
+       "Fruit",
+       "Leaf"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Anise Hyssop's card list?",
+      "options": [
+       "Lactucopicrin",
+       "Tyramine",
+       "Rosmarinic acid",
+       "Polyphenols"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "claytonia-virginica",
+    "cardNumber": 73,
+    "commonName": "Virginia Spring Beauty",
+    "scientificName": "Claytonia virginica",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "edible",
+     "energy"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Antispasmodic",
+      "Nutrient-rich",
+      "Starchy energy"
+     ],
+     "compounds": [
+      "Ascorbic acid",
+      "Carotenoids",
+      "Starch"
+     ],
+     "taste": [
+      "Mild",
+      "Earthy",
+      "Starchy"
+     ],
+     "aromatic": [
+      "Fresh",
+      "Green",
+      "Mild"
+     ],
+     "preparations": [
+      "Salad",
+      "Boiled",
+      "Roasted",
+      "Sautéed"
+     ],
+     "usableParts": [
+      "Corm",
+      "Leaf",
+      "Stem",
+      "Flower"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #73, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Claytonia Virginica",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/073_claytonia-virginica/front.png",
+    "back": "expansion/cards/073_claytonia-virginica/back.png",
+    "pdf": "expansion/cards/073_claytonia-virginica/claytonia-virginica_73.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Virginia Spring Beauty?",
+      "options": [
+       "Summer",
+       "Autumn",
+       "Winter",
+       "Spring"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Virginia Spring Beauty?",
+      "options": [
+       "Common",
+       "Rare",
+       "Uncommon",
+       "Epic"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Virginia Spring Beauty's card list under Usable Parts?",
+      "options": [
+       "Stock",
+       "Stem",
+       "Petal",
+       "Twigs"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Virginia Spring Beauty's card list?",
+      "options": [
+       "Rutin",
+       "Vitamin C",
+       "Starch",
+       "Nepetalactone"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "polygonatum-biflorum",
+    "cardNumber": 74,
+    "commonName": "Smooth Solomon's Seal",
+    "scientificName": "Polygonatum biflorum",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "edible",
+     "bone"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 2,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Joint soothing",
+      "Tissue support",
+      "Glucose reg.",
+      "Metabolic"
+     ],
+     "compounds": [
+      "Saponins",
+      "Polysaccharides",
+      "Flavonoids"
+     ],
+     "taste": [
+      "Asparagus",
+      "Nutty",
+      "Verdant"
+     ],
+     "aromatic": [
+      "Green",
+      "Earthy",
+      "Mild"
+     ],
+     "preparations": [
+      "Cooked Shoot",
+      "Starch",
+      "Salve"
+     ],
+     "usableParts": [
+      "Shoot",
+      "Stem",
+      "Rhizome"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #74, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Polygonatum Biflorum",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 2,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/074_polygonatum-biflorum/front.png",
+    "back": "expansion/cards/074_polygonatum-biflorum/back.png",
+    "pdf": "expansion/cards/074_polygonatum-biflorum/polygonatum-biflorum_74.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Smooth Solomon's Seal?",
+      "options": [
+       "Autumn",
+       "Summer",
+       "Winter",
+       "Spring"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Smooth Solomon's Seal?",
+      "options": [
+       "Uncommon",
+       "Common",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Smooth Solomon's Seal's card list under Usable Parts?",
+      "options": [
+       "Stock",
+       "Cone",
+       "Shoot",
+       "Fruit"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Smooth Solomon's Seal's card list?",
+      "options": [
+       "Gallic acid",
+       "Lactucopicrin",
+       "Quercetin",
+       "Polysaccharides"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "mitchella-repens",
+    "cardNumber": 75,
+    "commonName": "Partridgeberry",
+    "scientificName": "Mitchella repens",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "autumn",
+    "uses": [
+     "tea",
+     "edible"
+    ],
+    "stats": {
+     "water": 4,
+     "sun": 2,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Women's tonic",
+      "Menstrual support",
+      "Astringent",
+      "Urinary aid"
+     ],
+     "compounds": [
+      "Tannins",
+      "Flavonoids",
+      "Glycosides"
+     ],
+     "taste": [
+      "Bland",
+      "Sweet",
+      "Subtle"
+     ],
+     "aromatic": [
+      "Faint",
+      "Green",
+      "Delicate"
+     ],
+     "preparations": [
+      "Raw Fruit",
+      "Jam",
+      "Baking",
+      "Tea"
+     ],
+     "usableParts": [
+      "Berry",
+      "Leaf",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #75, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Mitchella Repens",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 4,
+     "sun": 2,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/075_mitchella-repens/front.png",
+    "back": "expansion/cards/075_mitchella-repens/back.png",
+    "pdf": "expansion/cards/075_mitchella-repens/mitchella-repens_75.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Partridgeberry?",
+      "options": [
+       "Spring",
+       "Summer",
+       "Winter",
+       "Autumn"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Partridgeberry?",
+      "options": [
+       "Epic",
+       "Rare",
+       "Common",
+       "Uncommon"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Partridgeberry's card list under Usable Parts?",
+      "options": [
+       "Stock",
+       "Hip",
+       "Leaf",
+       "Sap"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Partridgeberry's card list?",
+      "options": [
+       "Oxalic acid",
+       "Hypericin",
+       "Tannins",
+       "Anthraquinones"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "apios-americana",
+    "cardNumber": 76,
+    "commonName": "American Groundnut",
+    "scientificName": "Apios americana",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "autumn",
+    "uses": [
+     "edible",
+     "energy"
+    ],
+    "stats": {
+     "water": 5,
+     "sun": 4,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Plant protein",
+      "Dietary fiber",
+      "Mineral source",
+      "Cardiovascular support",
+      "Anti-inflam.",
+      "Glucose reg."
+     ],
+     "compounds": [
+      "Starch",
+      "Protein",
+      "Isoflavones"
+     ],
+     "taste": [
+      "Nutty",
+      "Earthy",
+      "Starchy"
+     ],
+     "aromatic": [
+      "Earthy",
+      "Nutty",
+      "Mild"
+     ],
+     "preparations": [
+      "Boiled",
+      "Roasted",
+      "Mashed",
+      "Stewed Seed"
+     ],
+     "usableParts": [
+      "Tuber",
+      "Seed"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #76, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Apios Americana",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 5,
+     "sun": 4,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/076_apios-americana/front.png",
+    "back": "expansion/cards/076_apios-americana/back.png",
+    "pdf": "expansion/cards/076_apios-americana/apios-americana_76.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find American Groundnut?",
+      "options": [
+       "Spring",
+       "Autumn",
+       "Winter",
+       "Summer"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across American Groundnut?",
+      "options": [
+       "Epic",
+       "Common",
+       "Uncommon",
+       "Rare"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does American Groundnut's card list under Usable Parts?",
+      "options": [
+       "Sap",
+       "Berry",
+       "Leaf",
+       "Seed"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does American Groundnut's card list?",
+      "options": [
+       "Potassium",
+       "Taraxasterol",
+       "Anthocyanins",
+       "Starch"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}

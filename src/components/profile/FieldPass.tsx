@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { assetPath } from '@/lib/asset-path';
 import { getAchievement } from '@/lib/achievements';
-import { getPrintedCard } from '@/lib/deck';
+import { getCollectibleCard } from '@/lib/deck';
 import { stageForState } from '@/lib/garden';
 import { HABITAT_LABEL } from '@/lib/habitat';
 import { MASTERY_STAGE_LABEL, stageFor } from '@/lib/mastery';
@@ -30,9 +30,9 @@ export function FieldPass({
   onCustomize: () => void;
 }) {
   const { progress } = stats;
-  const avatarHerb = profile.avatarHerbId ? getPrintedCard(profile.avatarHerbId) : undefined;
-  const sidekick = profile.sidekickHerbId ? getPrintedCard(profile.sidekickHerbId) : undefined;
-  const featured = profile.featuredHerbId ? getPrintedCard(profile.featuredHerbId) : undefined;
+  const avatarHerb = profile.avatarHerbId ? getCollectibleCard(profile.avatarHerbId) : undefined;
+  const sidekick = profile.sidekickHerbId ? getCollectibleCard(profile.sidekickHerbId) : undefined;
+  const featured = profile.featuredHerbId ? getCollectibleCard(profile.featuredHerbId) : undefined;
   const habitatName = stats.topHabitat ? HABITAT_LABEL[stats.topHabitat.habitat] : undefined;
   const title = profile.title ? titleLabel(profile.title, state, habitatName) : null;
   const featuredStage = featured ? stageFor(state, featured.id) : null;

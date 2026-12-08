@@ -1,4 +1,4 @@
-import { PRINTED_CARDS } from './deck';
+import { COLLECTIBLE_CARDS } from './deck';
 
 /**
  * WHAT EACH PRINTED CARD IS ABOUT, TAXONOMICALLY.
@@ -462,7 +462,7 @@ export const CARD_COVERAGE: Readonly<Record<string, CardScope>> = {
  * itself), then `CARD_COVERAGE` as an override. Anything else is `species`.
  */
 const SCOPES = new Map<string, CardScope>();
-for (const herb of PRINTED_CARDS) {
+for (const herb of COLLECTIBLE_CARDS) {
   const declaredOnCard = /\bspp?\.?$/i.test(herb.scientificName.trim());
   SCOPES.set(
     herb.id,
@@ -477,7 +477,7 @@ export function scopeFor(herbId: string): CardScope | undefined {
 
 /** For tests and reporting: the full classification, in card order. */
 export function allScopes(): { herbId: string; scope: CardScope }[] {
-  return PRINTED_CARDS.map((herb) => ({ herbId: herb.id, scope: SCOPES.get(herb.id)! }));
+  return COLLECTIBLE_CARDS.map((herb) => ({ herbId: herb.id, scope: SCOPES.get(herb.id)! }));
 }
 
 /**
@@ -490,7 +490,7 @@ export function allScopes(): { herbId: string; scope: CardScope }[] {
  * matcher into `_shared/herbdex/` — a cycle is a deploy failure rather than a warning.
  */
 export function broadenedCards(): { herbId: string; scientificName: string; scope: CardScope }[] {
-  return PRINTED_CARDS.filter((herb) => SCOPES.get(herb.id)?.type !== 'species').map((herb) => ({
+  return COLLECTIBLE_CARDS.filter((herb) => SCOPES.get(herb.id)?.type !== 'species').map((herb) => ({
     herbId: herb.id,
     scientificName: herb.scientificName,
     scope: SCOPES.get(herb.id)!,

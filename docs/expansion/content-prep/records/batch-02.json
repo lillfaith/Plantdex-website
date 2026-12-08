@@ -1,0 +1,744 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 2,
+ "cards": [
+  {
+   "record": {
+    "id": "eriogonum-fasciculatum",
+    "cardNumber": 62,
+    "commonName": "California Buckwheat",
+    "scientificName": "Eriogonum fasciculatum",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "summer",
+    "uses": [
+     "tea",
+     "wound"
+    ],
+    "stats": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "back": {
+     "healingTraits": [
+      "Wound wash",
+      "Astringent",
+      "Glucose reg.",
+      "Dietary fiber",
+      "Energy source"
+     ],
+     "compounds": [
+      "Tannins",
+      "Flavonoids",
+      "Phenolics"
+     ],
+     "taste": [
+      "Earthy",
+      "Woody",
+      "Astringent"
+     ],
+     "aromatic": [
+      "Woody",
+      "Dry",
+      "Earthy"
+     ],
+     "preparations": [
+      "Tea",
+      "Flour",
+      "Decoction"
+     ],
+     "usableParts": [
+      "Flower",
+      "Leaf",
+      "Seed",
+      "Root"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #62, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Eriogonum Fasciculatum",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/062_eriogonum-fasciculatum/front.png",
+    "back": "expansion/cards/062_eriogonum-fasciculatum/back.png",
+    "pdf": "expansion/cards/062_eriogonum-fasciculatum/eriogonum-fasciculatum_62.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find California Buckwheat?",
+      "options": [
+       "Spring",
+       "Summer",
+       "Winter",
+       "Autumn"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across California Buckwheat?",
+      "options": [
+       "Uncommon",
+       "Rare",
+       "Common",
+       "Epic"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does California Buckwheat's card list under Usable Parts?",
+      "options": [
+       "Stock",
+       "Root",
+       "Petal",
+       "Nut"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does California Buckwheat's card list?",
+      "options": [
+       "Carotenoids",
+       "Citral",
+       "Phenolics",
+       "Pinene"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "parthenium-integrifolium",
+    "cardNumber": 63,
+    "commonName": "Wild Quinine",
+    "scientificName": "Parthenium integrifolium",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "summer",
+    "uses": [
+     "wound",
+     "topical"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Fever aid",
+      "Burn poultice",
+      "Bitter tonic",
+      "Digestive aid",
+      "Respiratory aid"
+     ],
+     "compounds": [
+      "Sesquiterpenes",
+      "Flavonoids",
+      "Tannins"
+     ],
+     "taste": [
+      "Bitter",
+      "Sharp",
+      "Strong"
+     ],
+     "aromatic": [
+      "Herbal",
+      "Grassy",
+      "Subtle"
+     ],
+     "preparations": [
+      "Decoction",
+      "Poultice",
+      "Wash"
+     ],
+     "usableParts": [
+      "Root",
+      "Leaf",
+      "Flower"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #63, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Parthenium Integrifolium",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/063_parthenium-integrifolium/front.png",
+    "back": "expansion/cards/063_parthenium-integrifolium/back.png",
+    "pdf": "expansion/cards/063_parthenium-integrifolium/parthenium-integrifolium_63.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Wild Quinine?",
+      "options": [
+       "Winter",
+       "Spring",
+       "Summer",
+       "Autumn"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Wild Quinine?",
+      "options": [
+       "Uncommon",
+       "Common",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Wild Quinine's card list under Usable Parts?",
+      "options": [
+       "Flower",
+       "Sap",
+       "Fruit",
+       "Cone"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Wild Quinine's card list?",
+      "options": [
+       "Sinigrin",
+       "Flavonoids",
+       "Polyphenols",
+       "Oxalic Acid"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "pseudognaphalium-obtusifolium",
+    "cardNumber": 64,
+    "commonName": "Sweet Everlasting",
+    "scientificName": "Pseudognaphalium obtusifolium",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "autumn",
+    "uses": [
+     "lungs",
+     "tea"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Cough soothing",
+      "Pain relief",
+      "Cold support",
+      "Aromatic"
+     ],
+     "compounds": [
+      "Quercetin",
+      "Apigenin",
+      "Terpenoids"
+     ],
+     "taste": [
+      "Bitter",
+      "Herbal",
+      "Earthy"
+     ],
+     "aromatic": [
+      "Warm",
+      "Sweet",
+      "Herbal"
+     ],
+     "preparations": [
+      "Tea",
+      "Incense",
+      "Sachet",
+      "Dried Flowers"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #64, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Pseudognaphalium Obtusifolium",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/064_pseudognaphalium-obtusifolium/front.png",
+    "back": "expansion/cards/064_pseudognaphalium-obtusifolium/back.png",
+    "pdf": "expansion/cards/064_pseudognaphalium-obtusifolium/pseudognaphalium-obtusifolium_64.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Sweet Everlasting?",
+      "options": [
+       "Summer",
+       "Winter",
+       "Autumn",
+       "Spring"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Sweet Everlasting?",
+      "options": [
+       "Rare",
+       "Epic",
+       "Uncommon",
+       "Common"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Sweet Everlasting's card list under Usable Parts?",
+      "options": [
+       "Leaf",
+       "Resin",
+       "Seed",
+       "Stem"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Sweet Everlasting's card list?",
+      "options": [
+       "Choline",
+       "Potassium",
+       "Terpenoids",
+       "Flavonoids"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "nelumbo-lutea",
+    "cardNumber": 65,
+    "commonName": "American Lotus",
+    "scientificName": "Nelumbo lutea",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "energy"
+    ],
+    "stats": {
+     "water": 5,
+     "sun": 5,
+     "temperature": 4
+    },
+    "back": {
+     "healingTraits": [
+      "Edible rhizome",
+      "Seed nutrition",
+      "Dietary fiber",
+      "Antioxidant"
+     ],
+     "compounds": [
+      "Nuciferine",
+      "Quercetin",
+      "Starch"
+     ],
+     "taste": [
+      "Sweet",
+      "Starchy",
+      "Bitter"
+     ],
+     "aromatic": [
+      "Fresh",
+      "Floral",
+      "Delicate"
+     ],
+     "preparations": [
+      "Boiled",
+      "Roasted",
+      "Flour",
+      "Tea"
+     ],
+     "usableParts": [
+      "Rhizome",
+      "Seed",
+      "Leaf",
+      "Flower"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #65, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Nelumbo Lutea",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 5,
+     "sun": 5,
+     "temperature": 4
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/065_nelumbo-lutea/front.png",
+    "back": "expansion/cards/065_nelumbo-lutea/back.png",
+    "pdf": "expansion/cards/065_nelumbo-lutea/nelumbo-lutea_65.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find American Lotus?",
+      "options": [
+       "Winter",
+       "Summer",
+       "Autumn",
+       "Spring"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across American Lotus?",
+      "options": [
+       "Uncommon",
+       "Epic",
+       "Common",
+       "Rare"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does American Lotus's card list under Usable Parts?",
+      "options": [
+       "Root",
+       "Bulb",
+       "Flower",
+       "Twigs"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does American Lotus's card list?",
+      "options": [
+       "Isoflavones",
+       "Genistein",
+       "Oxalic acid",
+       "Quercetin"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "erigeron-annuus",
+    "cardNumber": 66,
+    "commonName": "Annual Fleabane",
+    "scientificName": "Erigeron annuus",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "topical"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Skin soothing",
+      "Astringent",
+      "Insect repellent",
+      "Anti-inflam.",
+      "Anti-diabetic",
+      "Antioxidant"
+     ],
+     "compounds": [
+      "Flavonoids",
+      "Tannins",
+      "Terpenoids"
+     ],
+     "taste": [
+      "Peppery",
+      "Bitter",
+      "Resinous"
+     ],
+     "aromatic": [
+      "Herbal",
+      "Green",
+      "Faint"
+     ],
+     "preparations": [
+      "Cooked Greens",
+      "Tea",
+      "Poultice",
+      "Sachet"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #66, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Erigeron Annuus",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/066_erigeron-annuus/front.png",
+    "back": "expansion/cards/066_erigeron-annuus/back.png",
+    "pdf": "expansion/cards/066_erigeron-annuus/erigeron-annuus_66.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Annual Fleabane?",
+      "options": [
+       "Summer",
+       "Spring",
+       "Autumn",
+       "Winter"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Annual Fleabane?",
+      "options": [
+       "Common",
+       "Uncommon",
+       "Epic",
+       "Rare"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Annual Fleabane's card list under Usable Parts?",
+      "options": [
+       "Nut",
+       "Bulb",
+       "Petal",
+       "Flower"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Annual Fleabane's card list?",
+      "options": [
+       "Geraniol",
+       "Terpenoids",
+       "Verbascoside",
+       "Phenolics"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}

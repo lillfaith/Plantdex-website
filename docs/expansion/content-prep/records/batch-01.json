@@ -1,0 +1,811 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 1,
+ "cards": [
+  {
+   "record": {
+    "id": "eupatorium-perfoliatum",
+    "cardNumber": 57,
+    "commonName": "Boneset",
+    "scientificName": "Eupatorium perfoliatum",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "immune",
+     "tea"
+    ],
+    "stats": {
+     "water": 5,
+     "sun": 4,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Fever aid",
+      "Sweat-inducing",
+      "Cold support",
+      "Digestive aid"
+     ],
+     "compounds": [
+      "Sesquiterpenes",
+      "Flavonoids",
+      "Tannins"
+     ],
+     "taste": [
+      "Bitter",
+      "Sharp",
+      "Harsh"
+     ],
+     "aromatic": [
+      "Herbal",
+      "Grassy",
+      "Faint"
+     ],
+     "preparations": [
+      "Dried Herb",
+      "Infusion",
+      "Tincture"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #57, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Eupatorium Perfoliatum",
+    "frontUseIcons": [
+     "shield with cross",
+     "cup"
+    ],
+    "seasonIcon": "wavy heat lines",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 5,
+     "sun": 4,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": false,
+    "conflicts": [
+     "Nomenclature: one source heads this species Eutrochium perfoliatum; card prints Eupatorium (botanist question)"
+    ],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/057_eupatorium-perfoliatum/front.png",
+    "back": "expansion/cards/057_eupatorium-perfoliatum/back.png",
+    "pdf": "expansion/cards/057_eupatorium-perfoliatum/eupatorium-perfoliatum_57.pdf",
+    "main": "expansion/assets/eupatorium-perfoliatum/main.png",
+    "tall": "expansion/assets/eupatorium-perfoliatum/tall.png",
+    "pixel": "expansion/assets/eupatorium-perfoliatum/pixel.png",
+    "sprite": "expansion/sprites/_build/eupatorium-perfoliatum-sheet.png",
+    "webpDerivatives": "NOT BUILT (800/400/112px)",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview of buildKnowledgeCheck output rules: answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Boneset?",
+      "options": [
+       "Winter",
+       "Summer",
+       "Autumn",
+       "Spring"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Boneset?",
+      "options": [
+       "Uncommon",
+       "Epic",
+       "Common",
+       "Rare"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Boneset's card list under Usable Parts?",
+      "options": [
+       "Stem",
+       "Berry",
+       "Sap",
+       "Stock"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Boneset's card list?",
+      "options": [
+       "Sulfur compounds",
+       "Chlorogenic acid",
+       "Sesquiterpenes",
+       "Azulene"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields transcribed from front.png/back.png; assets mapped; learning prepared; validator passes",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "citations need claim matching (3 direct references, none matched to claims)",
+    "no look-alike, identification or habitat content",
+    "compounds not in compounds.ts (render as plain names)",
+    "collection id undeclared; source id unregistered",
+    "web derivatives not built",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "eutrochium-fistulosum",
+    "cardNumber": 58,
+    "commonName": "Hollow Joe-Pye Weed",
+    "scientificName": "Eutrochium fistulosum",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "urinary",
+     "topical"
+    ],
+    "stats": {
+     "water": 5,
+     "sun": 4,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Urinary support",
+      "Kidney aid",
+      "Liver aid",
+      "Diuretic"
+     ],
+     "compounds": [
+      "Flavonoids",
+      "Tannins",
+      "Terpenoids"
+     ],
+     "taste": [
+      "Pungent",
+      "Bitter",
+      "Strong"
+     ],
+     "aromatic": [
+      "Earthy",
+      "Herbaceous",
+      "Faint"
+     ],
+     "preparations": [
+      "Decoction",
+      "Poultice",
+      "Dye"
+     ],
+     "usableParts": [
+      "Root",
+      "Rhizome",
+      "Leaf",
+      "Flower"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #58, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Eutrochium Fistulosum",
+    "frontUseIcons": [
+     "kidneys",
+     "open hand"
+    ],
+    "seasonIcon": "wavy heat lines",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 5,
+     "sun": 4,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": false,
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/058_eutrochium-fistulosum/front.png",
+    "back": "expansion/cards/058_eutrochium-fistulosum/back.png",
+    "pdf": "expansion/cards/058_eutrochium-fistulosum/eutrochium-fistulosum_58.pdf",
+    "main": "expansion/assets/eutrochium-fistulosum/main.png",
+    "tall": "expansion/assets/eutrochium-fistulosum/tall.png",
+    "pixel": "expansion/assets/eutrochium-fistulosum/pixel.png",
+    "sprite": "expansion/sprites/_build/eutrochium-fistulosum-sheet.png",
+    "webpDerivatives": "NOT BUILT (800/400/112px)",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview of buildKnowledgeCheck output rules: answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Hollow Joe-Pye Weed?",
+      "options": [
+       "Winter",
+       "Autumn",
+       "Summer",
+       "Spring"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Hollow Joe-Pye Weed?",
+      "options": [
+       "Epic",
+       "Uncommon",
+       "Rare",
+       "Common"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Hollow Joe-Pye Weed's card list under Usable Parts?",
+      "options": [
+       "Hip",
+       "Nut",
+       "Flower",
+       "Stalk"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Hollow Joe-Pye Weed's card list?",
+      "options": [
+       "Flavonoids",
+       "Achilleine",
+       "Geraniin",
+       "Carotenoids"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields transcribed from front.png/back.png; assets mapped; learning prepared; validator passes",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no direct citations confirmed for claims",
+    "no look-alike, identification or habitat content",
+    "compounds not in compounds.ts (render as plain names)",
+    "collection id undeclared; source id unregistered",
+    "web derivatives not built",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "ceanothus-americanus",
+    "cardNumber": 59,
+    "commonName": "New Jersey Tea",
+    "scientificName": "Ceanothus americanus",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "tea",
+     "topical"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 4,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Astringent",
+      "Fever aid",
+      "Gum soothing",
+      "Expectorant",
+      "Sore throat aid"
+     ],
+     "compounds": [
+      "Ceanothine",
+      "Ceanothic acid",
+      "Catechins"
+     ],
+     "taste": [
+      "Mild",
+      "Gentle",
+      "Tea-like"
+     ],
+     "aromatic": [
+      "Mild",
+      "Leafy",
+      "Earthy"
+     ],
+     "preparations": [
+      "Tea",
+      "Gargle",
+      "Wash",
+      "Dye"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Root Bark",
+      "Flower"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #59, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Ceanothus Americanus",
+    "frontUseIcons": [
+     "cup",
+     "open hand"
+    ],
+    "seasonIcon": "flower",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 4,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": false,
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/059_ceanothus-americanus/front.png",
+    "back": "expansion/cards/059_ceanothus-americanus/back.png",
+    "pdf": "expansion/cards/059_ceanothus-americanus/ceanothus-americanus_59.pdf",
+    "main": "expansion/assets/ceanothus-americanus/main.png",
+    "tall": "expansion/assets/ceanothus-americanus/tall.png",
+    "pixel": "expansion/assets/ceanothus-americanus/pixel.png",
+    "sprite": "expansion/sprites/_build/ceanothus-americanus-sheet.png",
+    "webpDerivatives": "NOT BUILT (800/400/112px)",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview of buildKnowledgeCheck output rules: answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find New Jersey Tea?",
+      "options": [
+       "Autumn",
+       "Summer",
+       "Spring",
+       "Winter"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across New Jersey Tea?",
+      "options": [
+       "Common",
+       "Rare",
+       "Epic",
+       "Uncommon"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does New Jersey Tea's card list under Usable Parts?",
+      "options": [
+       "Fruit",
+       "Berry",
+       "Root Bark",
+       "Nut"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does New Jersey Tea's card list?",
+      "options": [
+       "Saponins",
+       "Omega-3",
+       "Achilleine",
+       "Ceanothic acid"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields transcribed from front.png/back.png; assets mapped; learning prepared; validator passes",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no direct citations confirmed for claims",
+    "no look-alike, identification or habitat content",
+    "compounds not in compounds.ts (render as plain names)",
+    "collection id undeclared; source id unregistered",
+    "web derivatives not built",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "rudbeckia-hirta",
+    "cardNumber": 60,
+    "commonName": "Black-Eyed Susan",
+    "scientificName": "Rudbeckia hirta",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "wound",
+     "topical"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Wound support",
+      "Skin soothing",
+      "Cold support",
+      "Fever aid",
+      "Immune aid",
+      "Snakebite aid"
+     ],
+     "compounds": [
+      "Flavonoids",
+      "Tannins",
+      "Phenolic acid"
+     ],
+     "taste": [
+      "Bitter",
+      "Green",
+      "Earthy"
+     ],
+     "aromatic": [
+      "Green",
+      "Grassy",
+      "Mild"
+     ],
+     "preparations": [
+      "Wash",
+      "Poultice",
+      "Dye"
+     ],
+     "usableParts": [
+      "Root",
+      "Flower",
+      "Leaf"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #60, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Rudbeckia Hirta",
+    "frontUseIcons": [
+     "bandage",
+     "open hand"
+    ],
+    "seasonIcon": "wavy heat lines",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": false,
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/060_rudbeckia-hirta/front.png",
+    "back": "expansion/cards/060_rudbeckia-hirta/back.png",
+    "pdf": "expansion/cards/060_rudbeckia-hirta/rudbeckia-hirta_60.pdf",
+    "main": "expansion/assets/rudbeckia-hirta/main.png",
+    "tall": "expansion/assets/rudbeckia-hirta/tall.png",
+    "pixel": "expansion/assets/rudbeckia-hirta/pixel.png",
+    "sprite": "expansion/sprites/_build/rudbeckia-hirta-sheet.png",
+    "webpDerivatives": "NOT BUILT (800/400/112px)",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview of buildKnowledgeCheck output rules: answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Black-Eyed Susan?",
+      "options": [
+       "Winter",
+       "Summer",
+       "Spring",
+       "Autumn"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Black-Eyed Susan?",
+      "options": [
+       "Common",
+       "Uncommon",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Black-Eyed Susan's card list under Usable Parts?",
+      "options": [
+       "Bark",
+       "Twigs",
+       "Shoot",
+       "Root"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Black-Eyed Susan's card list?",
+      "options": [
+       "Alkaloids",
+       "Geraniin",
+       "Tannins",
+       "Inulin"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields transcribed from front.png/back.png; assets mapped; learning prepared; validator passes",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no direct citations confirmed for claims",
+    "no look-alike, identification or habitat content",
+    "compounds not in compounds.ts (render as plain names)",
+    "collection id undeclared; source id unregistered",
+    "web derivatives not built",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "pycnanthemum-tenuifolium",
+    "cardNumber": 61,
+    "commonName": "Narrowleaf Mountain Mint",
+    "scientificName": "Pycnanthemum tenuifolium",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "digestive",
+     "tea"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Digestive aid",
+      "Breath freshening",
+      "Decongestant",
+      "Insect repellent"
+     ],
+     "compounds": [
+      "Pulegone",
+      "Isomenthone",
+      "Cineole"
+     ],
+     "taste": [
+      "Minty",
+      "Pungent",
+      "Cooling"
+     ],
+     "aromatic": [
+      "Minty",
+      "Fresh",
+      "Pungent"
+     ],
+     "preparations": [
+      "Tea",
+      "Seasoning",
+      "Syrup",
+      "Sachet"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #61, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Pycnanthemum Tenuifolium",
+    "frontUseIcons": [
+     "stomach",
+     "cup"
+    ],
+    "seasonIcon": "wavy heat lines",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": false,
+    "conflicts": [
+     "\"Breath freshening\" is printed in a smaller font than its neighbours (layout only, text unambiguous)"
+    ],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/061_pycnanthemum-tenuifolium/front.png",
+    "back": "expansion/cards/061_pycnanthemum-tenuifolium/back.png",
+    "pdf": "expansion/cards/061_pycnanthemum-tenuifolium/pycnanthemum-tenuifolium_61.pdf",
+    "main": "expansion/assets/pycnanthemum-tenuifolium/main.png",
+    "tall": "expansion/assets/pycnanthemum-tenuifolium/tall.png",
+    "pixel": "expansion/assets/pycnanthemum-tenuifolium/pixel.png",
+    "sprite": "expansion/sprites/_build/pycnanthemum-tenuifolium-sheet.png",
+    "webpDerivatives": "NOT BUILT (800/400/112px)",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview of buildKnowledgeCheck output rules: answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Narrowleaf Mountain Mint?",
+      "options": [
+       "Autumn",
+       "Spring",
+       "Summer",
+       "Winter"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Narrowleaf Mountain Mint?",
+      "options": [
+       "Epic",
+       "Common",
+       "Uncommon",
+       "Rare"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Narrowleaf Mountain Mint's card list under Usable Parts?",
+      "options": [
+       "Petal",
+       "Stem",
+       "Root",
+       "Nut"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Narrowleaf Mountain Mint's card list?",
+      "options": [
+       "Pulegone",
+       "Allicin",
+       "Citronellol",
+       "Volatile oils"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields transcribed from front.png/back.png; assets mapped; learning prepared; validator passes",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no direct citations confirmed for claims",
+    "no look-alike, identification or habitat content",
+    "compounds not in compounds.ts (render as plain names)",
+    "collection id undeclared; source id unregistered",
+    "web derivatives not built",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}

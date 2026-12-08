@@ -31,6 +31,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const PURE_MODULES = [
   'types.ts',
   'herbdex-state.ts',
+  // The expansion gate. `deck.ts` imports it, so it travels; the mode comes from the function's
+  // PLANTDEX_EXPANSION secret (unset = off). TEST-only 'test' needs a redeploy with that secret.
+  'expansion.ts',
   'deck.ts',
   'habitat.ts',
   'achievements.ts',
@@ -125,6 +128,19 @@ export function rewriteForDeno(name, source) {
           "import deckJson from './herbs.json' with { type: 'json' };",
         )
       : source;
+  if (name === 'expansion.ts') {
+    const staticDraft = repointed
+      .replace(
+        "import activeJson from '@/data/active-expansion.json';",
+        "import activeJson from './active-expansion.json' with { type: 'json' };\nimport draftJson from './herbs-expansion.json' with { type: 'json' };",
+      )
+      .replace(
+        /const DRAFT: DraftFile = process\.env\.NEXT_PUBLIC_EXPANSION === 'test' \? \(require\('\.\.\/data\/herbs-expansion\.json'\) as DraftFile\) : EMPTY_DRAFT;/,
+        "const DRAFT: DraftFile = EXPANSION_MODE === 'test' ? (draftJson as unknown as DraftFile) : EMPTY_DRAFT;",
+      )
+      .replace('// eslint-disable-next-line @typescript-eslint/no-require-imports\n', '');
+    return addExplicitExtensions(staticDraft);
+  }
   return addExplicitExtensions(repointed);
 }
 
@@ -140,6 +156,8 @@ export function syncEdgeShared(root) {
   }
 
   copyFileSync(join(root, 'src', 'data', 'herbs.json'), join(destDir, 'herbs.json'));
+  copyFileSync(join(root, 'src', 'data', 'herbs-expansion.json'), join(destDir, 'herbs-expansion.json'));
+  copyFileSync(join(root, 'src', 'data', 'active-expansion.json'), join(destDir, 'active-expansion.json'));
   return destDir;
 }
 

@@ -1,0 +1,732 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 11,
+ "cards": [
+  {
+   "record": {
+    "id": "mahonia-aquifolium",
+    "cardNumber": 107,
+    "commonName": "Oregon Grape",
+    "scientificName": "Mahonia aquifolium",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "autumn",
+    "uses": [
+     "digestive",
+     "topical"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 2,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Skin soothing",
+      "Antimicrob.",
+      "Digestive aid"
+     ],
+     "compounds": [
+      "Berberine",
+      "Oxyacanthine",
+      "Jatrorrhizine"
+     ],
+     "taste": [
+      "Bitter",
+      "Astringent",
+      "Strong"
+     ],
+     "aromatic": [
+      "Earthy",
+      "Rooty",
+      "Bitter"
+     ],
+     "preparations": [
+      "Jam",
+      "Jelly",
+      "Dye",
+      "Bark Extract"
+     ],
+     "usableParts": [
+      "Berry",
+      "Root",
+      "Inner Bark"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #107, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Mahonia Aquifolium",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 3,
+     "sun": 2,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/107_mahonia-aquifolium/front.png",
+    "back": "expansion/cards/107_mahonia-aquifolium/back.png",
+    "pdf": "expansion/cards/107_mahonia-aquifolium/mahonia-aquifolium_107.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Oregon Grape?",
+      "options": [
+       "Autumn",
+       "Spring",
+       "Winter",
+       "Summer"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Oregon Grape?",
+      "options": [
+       "Common",
+       "Rare",
+       "Uncommon",
+       "Epic"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Oregon Grape's card list under Usable Parts?",
+      "options": [
+       "Petal",
+       "Resin",
+       "Seed",
+       "Inner Bark"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Oregon Grape's card list?",
+      "options": [
+       "Phenolics",
+       "Jatrorrhizine",
+       "Hyperforin",
+       "Genistein"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "frangula-purshiana",
+    "cardNumber": 108,
+    "commonName": "Cascara",
+    "scientificName": "Frangula purshiana",
+    "rarity": "Rare",
+    "xp": 300,
+    "season": "summer",
+    "uses": [
+     "digestive",
+     "tea"
+    ],
+    "stats": {
+     "water": 4,
+     "sun": 3,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Laxative",
+      "Constipation aid",
+      "Bitter tonic",
+      "Digestive aid"
+     ],
+     "compounds": [
+      "Cascarosides",
+      "Emodin",
+      "Aloe-emodin"
+     ],
+     "taste": [
+      "Bitter",
+      "Sharp",
+      "Persistent"
+     ],
+     "aromatic": [
+      "Woody",
+      "Earthy",
+      "Subtle"
+     ],
+     "preparations": [
+      "Decoction"
+     ],
+     "usableParts": [
+      "Bark"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #108, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Frangula Purshiana",
+    "encounterRate": "Rare",
+    "pips": {
+     "water": 4,
+     "sun": 3,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/108_frangula-purshiana/front.png",
+    "back": "expansion/cards/108_frangula-purshiana/back.png",
+    "pdf": "expansion/cards/108_frangula-purshiana/frangula-purshiana_108.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Cascara?",
+      "options": [
+       "Spring",
+       "Summer",
+       "Winter",
+       "Autumn"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Cascara?",
+      "options": [
+       "Epic",
+       "Common",
+       "Uncommon",
+       "Rare"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Cascara's card list under Usable Parts?",
+      "options": [
+       "Seed",
+       "Bark",
+       "Flower",
+       "Petal"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Cascara's card list?",
+      "options": [
+       "Saponins",
+       "Aloe-emodin",
+       "Sinigrin",
+       "Hypericin"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "gaultheria-shallon",
+    "cardNumber": 109,
+    "commonName": "Salal",
+    "scientificName": "Gaultheria shallon",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "wound"
+    ],
+    "stats": {
+     "water": 4,
+     "sun": 2,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Burn soothing",
+      "Anti-inflam.",
+      "Diarrhea aid",
+      "Cough soothing"
+     ],
+     "compounds": [
+      "Catechin",
+      "Anthocyanins",
+      "Tannins"
+     ],
+     "taste": [
+      "Sweet",
+      "Earthy",
+      "Fruity"
+     ],
+     "aromatic": [
+      "Fruity",
+      "Sweet",
+      "Mild"
+     ],
+     "preparations": [
+      "Fresh Fruit",
+      "Fruit Leather",
+      "Jam",
+      "Poultice"
+     ],
+     "usableParts": [
+      "Berry",
+      "Leaf"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #109, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Gaultheria Shallon",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 4,
+     "sun": 2,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/109_gaultheria-shallon/front.png",
+    "back": "expansion/cards/109_gaultheria-shallon/back.png",
+    "pdf": "expansion/cards/109_gaultheria-shallon/gaultheria-shallon_109.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Salal?",
+      "options": [
+       "Winter",
+       "Spring",
+       "Autumn",
+       "Summer"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Salal?",
+      "options": [
+       "Rare",
+       "Uncommon",
+       "Common",
+       "Epic"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Salal's card list under Usable Parts?",
+      "options": [
+       "Petal",
+       "Stem",
+       "Fruit",
+       "Berry"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Salal's card list?",
+      "options": [
+       "Taraxasterol",
+       "Alkaloids",
+       "Catechin",
+       "Sallicin"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "scrophularia-californica",
+    "cardNumber": 110,
+    "commonName": "California Figwort",
+    "scientificName": "Scrophularia californica",
+    "rarity": "Epic",
+    "xp": 500,
+    "season": "spring",
+    "uses": [
+     "topical",
+     "wound"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Urine inducing",
+      "Skin soothing",
+      "Lymphatic aid",
+      "Digestive aid"
+     ],
+     "compounds": [
+      "Iridoids",
+      "Flavonoids",
+      "Phenolics"
+     ],
+     "taste": [
+      "Bitter",
+      "Herbal",
+      "Pungent"
+     ],
+     "aromatic": [
+      "Green",
+      "Herbal",
+      "Faint"
+     ],
+     "preparations": [
+      "Poultice",
+      "Skin Wash",
+      "Infused Oil"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Root"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #110, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Scrophularia Californica",
+    "encounterRate": "Epic",
+    "pips": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/110_scrophularia-californica/front.png",
+    "back": "expansion/cards/110_scrophularia-californica/back.png",
+    "pdf": "expansion/cards/110_scrophularia-californica/scrophularia-californica_110.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find California Figwort?",
+      "options": [
+       "Spring",
+       "Summer",
+       "Winter",
+       "Autumn"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across California Figwort?",
+      "options": [
+       "Uncommon",
+       "Rare",
+       "Epic",
+       "Common"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does California Figwort's card list under Usable Parts?",
+      "options": [
+       "Berry",
+       "Stock",
+       "Root",
+       "Sap"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does California Figwort's card list?",
+      "options": [
+       "Flavonoids",
+       "Lawsone",
+       "Inulin",
+       "Vitexin"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "ribes-sanguineum",
+    "cardNumber": 111,
+    "commonName": "Red-Flowering Currant",
+    "scientificName": "Ribes sanguineum",
+    "rarity": "Rare",
+    "xp": 300,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "tea"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 4,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Antioxidant-rich",
+      "Antibacterial",
+      "Antiviral",
+      "Calming"
+     ],
+     "compounds": [
+      "Anthocyanins",
+      "Flavonoids",
+      "Vitamin C"
+     ],
+     "taste": [
+      "Tart",
+      "Sweet",
+      "Fruity"
+     ],
+     "aromatic": [
+      "Floral",
+      "Fruity",
+      "Subtle"
+     ],
+     "preparations": [
+      "Jam",
+      "Jelly",
+      "Syrup",
+      "Flower Vinegar"
+     ],
+     "usableParts": [
+      "Berry",
+      "Flower",
+      "Leaf"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #111, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Ribes Sanguineum",
+    "encounterRate": "Rare",
+    "pips": {
+     "water": 3,
+     "sun": 4,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/111_ribes-sanguineum/front.png",
+    "back": "expansion/cards/111_ribes-sanguineum/back.png",
+    "pdf": "expansion/cards/111_ribes-sanguineum/ribes-sanguineum_111.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Red-Flowering Currant?",
+      "options": [
+       "Autumn",
+       "Spring",
+       "Winter",
+       "Summer"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Red-Flowering Currant?",
+      "options": [
+       "Rare",
+       "Common",
+       "Uncommon",
+       "Epic"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Red-Flowering Currant's card list under Usable Parts?",
+      "options": [
+       "Cone",
+       "Stock",
+       "Nut",
+       "Leaf"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Red-Flowering Currant's card list?",
+      "options": [
+       "Vitamin C",
+       "Thymol",
+       "Vitexin",
+       "Isoflavones"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}

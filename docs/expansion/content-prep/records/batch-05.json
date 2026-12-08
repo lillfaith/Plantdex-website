@@ -1,0 +1,741 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 5,
+ "cards": [
+  {
+   "record": {
+    "id": "dioscorea-villosa",
+    "cardNumber": 77,
+    "commonName": "Wild Yam",
+    "scientificName": "Dioscorea villosa",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "summer",
+    "uses": [
+     "digestive",
+     "topical"
+    ],
+    "stats": {
+     "water": 4,
+     "sun": 3,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Cramp relief",
+      "Muscle soothing",
+      "Expectorant",
+      "Women's health",
+      "Menopause support"
+     ],
+     "compounds": [
+      "Diosgenin",
+      "Dioscin",
+      "Saponins"
+     ],
+     "taste": [
+      "Bitter",
+      "Strong",
+      "Sharp"
+     ],
+     "aromatic": [
+      "Earthy",
+      "Woody",
+      "Faint"
+     ],
+     "preparations": [
+      "Decoction",
+      "Tincture",
+      "Cream"
+     ],
+     "usableParts": [
+      "Rhizome",
+      "Root"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #77, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Dioscorea Villosa",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 4,
+     "sun": 3,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/077_dioscorea-villosa/front.png",
+    "back": "expansion/cards/077_dioscorea-villosa/back.png",
+    "pdf": "expansion/cards/077_dioscorea-villosa/dioscorea-villosa_77.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Wild Yam?",
+      "options": [
+       "Autumn",
+       "Winter",
+       "Spring",
+       "Summer"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Wild Yam?",
+      "options": [
+       "Uncommon",
+       "Epic",
+       "Common",
+       "Rare"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Wild Yam's card list under Usable Parts?",
+      "options": [
+       "Stalk",
+       "Shoot",
+       "Root",
+       "Stock"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Wild Yam's card list?",
+      "options": [
+       "Iron",
+       "Diosgenin",
+       "Betalains",
+       "Ellagic acid"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "lepidium-virginicum",
+    "cardNumber": 78,
+    "commonName": "Virginia Pepperweed",
+    "scientificName": "Lepidium virginicum",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "edible",
+     "energy"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Vitamin-rich",
+      "Antiprotozoal",
+      "Digestive aid",
+      "Antidiabetic"
+     ],
+     "compounds": [
+      "Glucosinolates",
+      "Sinigrin",
+      "Vitamin C"
+     ],
+     "taste": [
+      "Peppery",
+      "Pungent",
+      "Sharp"
+     ],
+     "aromatic": [
+      "Peppery",
+      "Green",
+      "Pungent"
+     ],
+     "preparations": [
+      "Salad",
+      "Cooked Greens",
+      "Pickle",
+      "Seasoning"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Pod",
+      "Seed"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #78, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Lepidium Virginicum",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/078_lepidium-virginicum/front.png",
+    "back": "expansion/cards/078_lepidium-virginicum/back.png",
+    "pdf": "expansion/cards/078_lepidium-virginicum/lepidium-virginicum_78.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Virginia Pepperweed?",
+      "options": [
+       "Winter",
+       "Spring",
+       "Autumn",
+       "Summer"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Virginia Pepperweed?",
+      "options": [
+       "Epic",
+       "Rare",
+       "Common",
+       "Uncommon"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Virginia Pepperweed's card list under Usable Parts?",
+      "options": [
+       "Seed",
+       "Fruit",
+       "Stock",
+       "Shoot"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Virginia Pepperweed's card list?",
+      "options": [
+       "Sinigrin",
+       "Tannins",
+       "Lactucopicrin",
+       "Hyperforin"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "potentilla-simplex",
+    "cardNumber": 79,
+    "commonName": "Common Cinquefoil",
+    "scientificName": "Potentilla simplex",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "tea",
+     "topical"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 4,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Astringent",
+      "Gum soothing",
+      "Digestive aid",
+      "Antioxidant",
+      "Sore throat aid"
+     ],
+     "compounds": [
+      "Tannins",
+      "Flavonoids",
+      "Phenolic acid"
+     ],
+     "taste": [
+      "Astringent",
+      "Drying",
+      "Tart"
+     ],
+     "aromatic": [
+      "Green",
+      "Grassy",
+      "Subtle"
+     ],
+     "preparations": [
+      "Tea",
+      "Decoction",
+      "Gargle",
+      "Compress"
+     ],
+     "usableParts": [
+      "Root",
+      "Leaf"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #79, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Potentilla Simplex",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 4,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/079_potentilla-simplex/front.png",
+    "back": "expansion/cards/079_potentilla-simplex/back.png",
+    "pdf": "expansion/cards/079_potentilla-simplex/potentilla-simplex_79.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Common Cinquefoil?",
+      "options": [
+       "Spring",
+       "Summer",
+       "Autumn",
+       "Winter"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Common Cinquefoil?",
+      "options": [
+       "Epic",
+       "Uncommon",
+       "Rare",
+       "Common"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Common Cinquefoil's card list under Usable Parts?",
+      "options": [
+       "Resin",
+       "Stock",
+       "Needle",
+       "Root"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Common Cinquefoil's card list?",
+      "options": [
+       "Hypericin",
+       "Gallic acid",
+       "Flavonoids",
+       "Emodin"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "trifolium-repens",
+    "cardNumber": 80,
+    "commonName": "White Clover",
+    "scientificName": "Trifolium repens",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "edible",
+     "tea"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Mineral source",
+      "Antioxidant",
+      "Wound aid",
+      "Antitumor"
+     ],
+     "compounds": [
+      "Formononetin",
+      "Genistein",
+      "Coumestrol"
+     ],
+     "taste": [
+      "Mild",
+      "Sweet",
+      "Grassy"
+     ],
+     "aromatic": [
+      "Sweet",
+      "Floral",
+      "Grassy"
+     ],
+     "preparations": [
+      "Salad",
+      "Cooked Greens",
+      "Tea",
+      "Flour"
+     ],
+     "usableParts": [
+      "Flower",
+      "Leaf"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #80, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Trifolium Repens",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/080_trifolium-repens/front.png",
+    "back": "expansion/cards/080_trifolium-repens/back.png",
+    "pdf": "expansion/cards/080_trifolium-repens/trifolium-repens_80.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find White Clover?",
+      "options": [
+       "Spring",
+       "Autumn",
+       "Summer",
+       "Winter"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across White Clover?",
+      "options": [
+       "Epic",
+       "Uncommon",
+       "Rare",
+       "Common"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does White Clover's card list under Usable Parts?",
+      "options": [
+       "Leaf",
+       "Shoot",
+       "Nut",
+       "Sap"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does White Clover's card list?",
+      "options": [
+       "Volatile oils",
+       "Alkaloids",
+       "Coumestrol",
+       "Flavonoids"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "daucus-carota",
+    "cardNumber": 81,
+    "commonName": "Queen Anne's Lace",
+    "scientificName": "Daucus carota",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "digestive"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Digestive aid",
+      "Carminative",
+      "Women's health",
+      "Antitumor",
+      "Antioxidant",
+      "Anti-inflam."
+     ],
+     "compounds": [
+      "Carotenoids",
+      "Limonene",
+      "Pinene"
+     ],
+     "taste": [
+      "Carrot",
+      "Earthy",
+      "Sweet"
+     ],
+     "aromatic": [
+      "Earthy",
+      "Carrot",
+      "Herbal"
+     ],
+     "preparations": [
+      "Cooked Root",
+      "Fritter",
+      "Jelly",
+      "Seasoning"
+     ],
+     "usableParts": [
+      "Root",
+      "Flower",
+      "Seed"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #81, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Daucus Carota",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/081_daucus-carota/front.png",
+    "back": "expansion/cards/081_daucus-carota/back.png",
+    "pdf": "expansion/cards/081_daucus-carota/daucus-carota_81.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Queen Anne's Lace?",
+      "options": [
+       "Spring",
+       "Winter",
+       "Summer",
+       "Autumn"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Queen Anne's Lace?",
+      "options": [
+       "Uncommon",
+       "Rare",
+       "Common",
+       "Epic"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Queen Anne's Lace's card list under Usable Parts?",
+      "options": [
+       "Shoot",
+       "Needle",
+       "Seed",
+       "Nut"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Queen Anne's Lace's card list?",
+      "options": [
+       "Sucrose",
+       "Lactucin",
+       "Lawsone",
+       "Limonene"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}

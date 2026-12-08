@@ -1,5 +1,6 @@
 import type { Herb } from './types';
 import { PRINTED_DECK_SIZE } from './deck';
+import { EXPANSION_CARDS } from './expansion';
 
 /**
  * COLLECTIONS.
@@ -33,6 +34,15 @@ import { PRINTED_DECK_SIZE } from './deck';
  */
 export type CollectionMedium = 'printed' | 'digital';
 
+/**
+ * Physical availability lives on the COLLECTION, never the card. Deliberately only a status:
+ * no dates, prices, stock or preorder fields (commerce rules in CLAUDE.md). Only an `in-print`
+ * collection may show shop/physical-card copy.
+ */
+export interface PhysicalAvailability {
+  status: 'in-print' | 'not-printed';
+}
+
 export interface Collection {
   id: string;
   /** Full name, e.g. "Plantdex Collection 01". */
@@ -49,6 +59,8 @@ export interface Collection {
    * printed sets, and this is how they say so.
    */
   medium: CollectionMedium;
+  /** Whether a physical deck of this collection exists. Field Cards and the draft expansion: not-printed. */
+  physical: PhysicalAvailability;
 }
 
 export const COLLECTION_01: Collection = {
@@ -58,6 +70,7 @@ export const COLLECTION_01: Collection = {
   size: PRINTED_DECK_SIZE,
   current: true,
   medium: 'printed',
+  physical: { status: 'in-print' },
 };
 
 /**
@@ -87,6 +100,7 @@ export const FIELD_CARDS_COLLECTION: Collection = {
   /* Collection 01 is what the Herbdex tracks and what the deck in somebody's hand is. */
   current: false,
   medium: 'digital',
+  physical: { status: 'not-printed' },
 };
 
 /**
@@ -96,7 +110,29 @@ export const FIELD_CARDS_COLLECTION: Collection = {
  * Field Research supply, Seed Shelf eligibility. This wider list exists so a Field Card can
  * resolve its own name and nothing more.
  */
-export const COLLECTIONS: readonly Collection[] = [COLLECTION_01, FIELD_CARDS_COLLECTION];
+/**
+ * PLACEHOLDER COLLECTION ID. The owner has NOT assigned an id or name for cards #57-141.
+ * `collection-02-draft` / "Expansion (draft)" are stand-ins so the architecture can be built
+ * and tested; renaming is one edit here plus scripts/build_deck.py and
+ * scripts/expansion/build_rows.py. It is a DIGITAL collection: not printed, no shop copy.
+ */
+export const EXPANSION_COLLECTION_ID = 'collection-02-draft';
+
+export const EXPANSION_COLLECTION: Collection = {
+  id: EXPANSION_COLLECTION_ID,
+  name: 'Expansion (draft)',
+  shortName: 'Expansion (draft)',
+  size: EXPANSION_CARDS.length,
+  current: false,
+  medium: 'digital',
+  physical: { status: 'not-printed' },
+};
+
+/** The expansion collection exists only while it has active cards: a closed gate is absence. */
+export const COLLECTIONS: readonly Collection[] =
+  EXPANSION_CARDS.length > 0
+    ? [COLLECTION_01, FIELD_CARDS_COLLECTION, EXPANSION_COLLECTION]
+    : [COLLECTION_01, FIELD_CARDS_COLLECTION];
 
 /**
  * Collections that were physically printed. Exactly one, and that is the invariant.

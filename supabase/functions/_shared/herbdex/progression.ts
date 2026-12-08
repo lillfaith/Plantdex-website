@@ -1,5 +1,5 @@
 import type { Herb, HerbdexState, Rarity } from './types.ts';
-import { PRINTED_DECK_SIZE, getPrintedCard, MAX_PRINTED_DECK_XP } from './deck.ts';
+import { PRINTED_DECK_SIZE, getCollectibleCard, MAX_PRINTED_DECK_XP } from './deck.ts';
 
 /**
  * THE SINGLE SOURCE OF TRUTH FOR XP AND LEVELS.
@@ -106,13 +106,13 @@ export interface Progress {
 /**
  * Total XP for a set of discovered ids. Ids that are not printed cards contribute nothing.
  *
- * `getPrintedCard` is the whole guard: a digital-only species carries no XP here even if its
+ * `getCollectibleCard` is the whole guard: a digital-only species carries no XP here even if its
  * id somehow reaches this record, so a digital unlock cannot move a player's level.
  */
 export function xpForDiscoveries(discoveredIds: Iterable<string>): number {
   let total = 0;
   for (const id of discoveredIds) {
-    total += getPrintedCard(id)?.xp ?? 0;
+    total += getCollectibleCard(id)?.xp ?? 0;
   }
   return total;
 }
@@ -124,12 +124,12 @@ export function xpForDiscoveries(discoveredIds: Iterable<string>): number {
  * The behaviour is unchanged and the scope is deliberate twice over: it discards tampered
  * ids, and it is what makes "existing in, or being collected from, the digital catalogue
  * awards zero XP" a property of the arithmetic rather than a rule somebody has to remember.
- * A digital-only id in this record contributes nothing because `getPrintedCard` cannot see
+ * A digital-only id in this record contributes nothing because `getCollectibleCard` cannot see
  * it — the same reason `xpForDiscoveries` below is safe.
  */
 function countPrintedCards(record: Record<string, string>): number {
   let n = 0;
-  for (const id of Object.keys(record)) if (getPrintedCard(id)) n += 1;
+  for (const id of Object.keys(record)) if (getCollectibleCard(id)) n += 1;
   return n;
 }
 

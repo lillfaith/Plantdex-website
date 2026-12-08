@@ -2,7 +2,7 @@
   "name": "plantdex-website",
   "version": "0.2.0",
   "private": true,
-  "description": "Plantdex — storefront and Herbdex companion app for the Plantdex herbalism card deck.",
+  "description": "Plantdex \u2014 storefront and Herbdex companion app for the Plantdex herbalism card deck.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -21,7 +21,8 @@
     "sync:edge-shared": "node scripts/sync-edge-shared.mjs",
     "check:edge": "npx --yes deno@2 check supabase/functions/*/index.ts",
     "verify": "npm run lint && npm run typecheck && npm run check:edge && npm run test && npm run build",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "prepare": "git config core.hooksPath .githooks || true",
+    "stage:expansion": "node scripts/expansion/stage-art.mjs"
   },
   "dependencies": {
     "@capacitor/camera": "8.2.6",

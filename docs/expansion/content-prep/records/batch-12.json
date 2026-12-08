@@ -1,0 +1,739 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 12,
+ "cards": [
+  {
+   "record": {
+    "id": "condea-emoryi",
+    "cardNumber": 112,
+    "commonName": "Desert Lavender",
+    "scientificName": "Condea emoryi",
+    "rarity": "Epic",
+    "xp": 500,
+    "season": "spring",
+    "uses": [
+     "tea",
+     "digestive"
+    ],
+    "stats": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "back": {
+     "healingTraits": [
+      "Aromatic",
+      "Digestive tea",
+      "Calming aroma",
+      "Sleep aid",
+      "Cough support"
+     ],
+     "compounds": [
+      "Terpenoids",
+      "Flavonoids",
+      "Phenolics"
+     ],
+     "taste": [
+      "Earthy",
+      "Herbal",
+      "Minty"
+     ],
+     "aromatic": [
+      "Minty",
+      "Floral",
+      "Aromatic"
+     ],
+     "preparations": [
+      "Herbal Tea",
+      "Seasoning",
+      "Incense"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Flower",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #112, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Condea Emoryi",
+    "encounterRate": "Epic",
+    "pips": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/112_condea-emoryi/front.png",
+    "back": "expansion/cards/112_condea-emoryi/back.png",
+    "pdf": "expansion/cards/112_condea-emoryi/condea-emoryi_112.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Desert Lavender?",
+      "options": [
+       "Spring",
+       "Autumn",
+       "Winter",
+       "Summer"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Desert Lavender?",
+      "options": [
+       "Epic",
+       "Uncommon",
+       "Rare",
+       "Common"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Desert Lavender's card list under Usable Parts?",
+      "options": [
+       "Stock",
+       "Bark",
+       "Leaf",
+       "Nut"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Desert Lavender's card list?",
+      "options": [
+       "Sulfur compounds",
+       "Terpenoids",
+       "Alkaloids",
+       "Lawsone"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "sphaeralcea-ambigua",
+    "cardNumber": 113,
+    "commonName": "Desert Globemallow",
+    "scientificName": "Sphaeralcea ambigua",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "spring",
+    "uses": [
+     "lungs",
+     "topical"
+    ],
+    "stats": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "back": {
+     "healingTraits": [
+      "Throat coating",
+      "Cough soothing",
+      "Digestive aid",
+      "Skin soothing"
+     ],
+     "compounds": [
+      "Mucilage",
+      "Polysaccharides",
+      "Flavonoids"
+     ],
+     "taste": [
+      "Bitter",
+      "Sweet",
+      "Herbal"
+     ],
+     "aromatic": [
+      "Green",
+      "Herbal",
+      "Subtle"
+     ],
+     "preparations": [
+      "Garnish",
+      "Decoction",
+      "Poultice"
+     ],
+     "usableParts": [
+      "Flower",
+      "Root",
+      "Leaf"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #113, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Sphaeralcea Ambigua",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/113_sphaeralcea-ambigua/front.png",
+    "back": "expansion/cards/113_sphaeralcea-ambigua/back.png",
+    "pdf": "expansion/cards/113_sphaeralcea-ambigua/sphaeralcea-ambigua_113.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Desert Globemallow?",
+      "options": [
+       "Spring",
+       "Summer",
+       "Winter",
+       "Autumn"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Desert Globemallow?",
+      "options": [
+       "Rare",
+       "Epic",
+       "Uncommon",
+       "Common"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Desert Globemallow's card list under Usable Parts?",
+      "options": [
+       "Berry",
+       "Shoot",
+       "Flower",
+       "Cone"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Desert Globemallow's card list?",
+      "options": [
+       "Glucosinolates",
+       "Saponins",
+       "Mucilage",
+       "Ellagic acid"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "simmondsia-chinensis",
+    "cardNumber": 114,
+    "commonName": "Jojoba",
+    "scientificName": "Simmondsia chinensis",
+    "rarity": "Rare",
+    "xp": 300,
+    "season": "autumn",
+    "uses": [
+     "topical",
+     "wound"
+    ],
+    "stats": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "back": {
+     "healingTraits": [
+      "Moisturizing",
+      "Conditioner",
+      "Barrier support",
+      "Emollient"
+     ],
+     "compounds": [
+      "Simmondsin",
+      "Wax esters",
+      "Tocopherols"
+     ],
+     "taste": [
+      "Waxy",
+      "Bitter",
+      "Nutty"
+     ],
+     "aromatic": [
+      "Nutty",
+      "Waxy",
+      "Mild"
+     ],
+     "preparations": [
+      "Pressed Oil",
+      "Salve",
+      "Hair Oil"
+     ],
+     "usableParts": [
+      "Seed"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #114, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Simmondsia Chinensis",
+    "encounterRate": "Rare",
+    "pips": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/114_simmondsia-chinensis/front.png",
+    "back": "expansion/cards/114_simmondsia-chinensis/back.png",
+    "pdf": "expansion/cards/114_simmondsia-chinensis/simmondsia-chinensis_114.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Jojoba?",
+      "options": [
+       "Autumn",
+       "Winter",
+       "Spring",
+       "Summer"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Jojoba?",
+      "options": [
+       "Epic",
+       "Common",
+       "Uncommon",
+       "Rare"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Jojoba's card list under Usable Parts?",
+      "options": [
+       "Berry",
+       "Bulb",
+       "Shoot",
+       "Seed"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Jojoba's card list?",
+      "options": [
+       "Resveratrol",
+       "Tocopherols",
+       "Histamine",
+       "Isothiocyanates"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "opuntia-engelmannii",
+    "cardNumber": 115,
+    "commonName": "Engelmann Prickly Pear",
+    "scientificName": "Opuntia engelmannii",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "energy"
+    ],
+    "stats": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "back": {
+     "healingTraits": [
+      "Dietary fiber",
+      "Glucose reg.",
+      "Hydration",
+      "Digestive aid"
+     ],
+     "compounds": [
+      "Betanin",
+      "Indicaxanthin",
+      "Pectin"
+     ],
+     "taste": [
+      "Mild",
+      "Sweet",
+      "Fruity"
+     ],
+     "aromatic": [
+      "Fruity",
+      "Fresh",
+      "Mild"
+     ],
+     "preparations": [
+      "Grilled Pad",
+      "Sautéed Pad",
+      "Fresh Fruit",
+      "Jelly"
+     ],
+     "usableParts": [
+      "Stem",
+      "Fruit",
+      "Flower"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #115, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Opuntia Engelmannii",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/115_opuntia-engelmannii/front.png",
+    "back": "expansion/cards/115_opuntia-engelmannii/back.png",
+    "pdf": "expansion/cards/115_opuntia-engelmannii/opuntia-engelmannii_115.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Engelmann Prickly Pear?",
+      "options": [
+       "Autumn",
+       "Spring",
+       "Summer",
+       "Winter"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Engelmann Prickly Pear?",
+      "options": [
+       "Uncommon",
+       "Rare",
+       "Epic",
+       "Common"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Engelmann Prickly Pear's card list under Usable Parts?",
+      "options": [
+       "Stem",
+       "Needle",
+       "Cone",
+       "Stalk"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Engelmann Prickly Pear's card list?",
+      "options": [
+       "Lactucopicrin",
+       "Gallic acid",
+       "Arctiin",
+       "Pectin"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "prosopis-glandulosa",
+    "cardNumber": 116,
+    "commonName": "Honey Mesquite",
+    "scientificName": "Prosopis glandulosa",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "energy"
+    ],
+    "stats": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "back": {
+     "healingTraits": [
+      "Sore throat aid",
+      "Energy source",
+      "Plant protein",
+      "Antimicrob.",
+      "Digestive aid",
+      "Toothache aid"
+     ],
+     "compounds": [
+      "Galactomannan",
+      "Quercetin",
+      "Catechin"
+     ],
+     "taste": [
+      "Sweet",
+      "Malty",
+      "Earthy"
+     ],
+     "aromatic": [
+      "Sweet",
+      "Toasty",
+      "Malty"
+     ],
+     "preparations": [
+      "Pod Flour",
+      "Sap Candy",
+      "Adhesive",
+      "Smoking"
+     ],
+     "usableParts": [
+      "Pod",
+      "Sap",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #116, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Prosopis Glandulosa",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 1,
+     "sun": 5,
+     "temperature": 5
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/116_prosopis-glandulosa/front.png",
+    "back": "expansion/cards/116_prosopis-glandulosa/back.png",
+    "pdf": "expansion/cards/116_prosopis-glandulosa/prosopis-glandulosa_116.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Honey Mesquite?",
+      "options": [
+       "Autumn",
+       "Spring",
+       "Winter",
+       "Summer"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Honey Mesquite?",
+      "options": [
+       "Epic",
+       "Common",
+       "Rare",
+       "Uncommon"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Honey Mesquite's card list under Usable Parts?",
+      "options": [
+       "Berry",
+       "Sap",
+       "Bulb",
+       "Cone"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Honey Mesquite's card list?",
+      "options": [
+       "Catechin",
+       "Quebecol",
+       "Taraxasterol",
+       "Citronellal"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,750 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 14,
+ "cards": [
+  {
+   "record": {
+    "id": "cleomella-serrulata",
+    "cardNumber": 122,
+    "commonName": "Rocky Mountain Beeplant",
+    "scientificName": "Cleomella serrulata",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "energy"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 4
+    },
+    "back": {
+     "healingTraits": [
+      "Seed protein",
+      "Fever aid",
+      "Digestive aid",
+      "Odor aid"
+     ],
+     "compounds": [
+      "Glucosinolates",
+      "Flavonoids",
+      "Protein"
+     ],
+     "taste": [
+      "Bitter",
+      "Strong",
+      "Pungent"
+     ],
+     "aromatic": [
+      "Herbal",
+      "Green",
+      "Pungent"
+     ],
+     "preparations": [
+      "Cooked Greens",
+      "Seed Flour",
+      "Pottery Paint"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Shoot",
+      "Seed",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #122, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Cleomella Serrulata",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 4
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/122_cleomella-serrulata/front.png",
+    "back": "expansion/cards/122_cleomella-serrulata/back.png",
+    "pdf": "expansion/cards/122_cleomella-serrulata/cleomella-serrulata_122.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Rocky Mountain Beeplant?",
+      "options": [
+       "Autumn",
+       "Summer",
+       "Winter",
+       "Spring"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Rocky Mountain Beeplant?",
+      "options": [
+       "Rare",
+       "Epic",
+       "Common",
+       "Uncommon"
+      ],
+      "answerIndex": 3,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Rocky Mountain Beeplant's card list under Usable Parts?",
+      "options": [
+       "Root",
+       "Stalk",
+       "Stem",
+       "Nut"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Rocky Mountain Beeplant's card list?",
+      "options": [
+       "Glycosides",
+       "Thymol",
+       "Flavonoids",
+       "Mucilage"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "balsamorhiza-sagittata",
+    "cardNumber": 123,
+    "commonName": "Arrowleaf Balsamroot",
+    "scientificName": "Balsamorhiza sagittata",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "edible",
+     "lungs"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Respiratory aid",
+      "Expectorant",
+      "Seed energy",
+      "Immune aid"
+     ],
+     "compounds": [
+      "Sesquiterpenes",
+      "Inulin",
+      "Quercetin"
+     ],
+     "taste": [
+      "Bitter",
+      "Resinous",
+      "Earthy"
+     ],
+     "aromatic": [
+      "Resinous",
+      "Rooty",
+      "Earthy"
+     ],
+     "preparations": [
+      "Roasted Root",
+      "Cooked Shoot",
+      "Seed Flour",
+      "Nut Butter"
+     ],
+     "usableParts": [
+      "Root",
+      "Shoot",
+      "Stem",
+      "Seed"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #123, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Balsamorhiza Sagittata",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [
+     "Taxonomy: card prints Balsamorhiza sagittata; GBIF backbone treats it as a synonym of Wyethia sagittata (see gates/gbif-results.csv). Transcribed as printed; botanist/owner ruling needed (not corrected)."
+    ],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/123_balsamorhiza-sagittata/front.png",
+    "back": "expansion/cards/123_balsamorhiza-sagittata/back.png",
+    "pdf": "expansion/cards/123_balsamorhiza-sagittata/balsamorhiza-sagittata_123.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Arrowleaf Balsamroot?",
+      "options": [
+       "Winter",
+       "Autumn",
+       "Spring",
+       "Summer"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Arrowleaf Balsamroot?",
+      "options": [
+       "Common",
+       "Rare",
+       "Uncommon",
+       "Epic"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Arrowleaf Balsamroot's card list under Usable Parts?",
+      "options": [
+       "Nut",
+       "Stem",
+       "Berry",
+       "Bark"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Arrowleaf Balsamroot's card list?",
+      "options": [
+       "Anthraquinones",
+       "Iridoids",
+       "Sesquiterpenes",
+       "Ellagic acid"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "UNFINISHED",
+   "contentPrepReasons": "see printed.conflicts / printed.missing",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "chamerion-angustifolium",
+    "cardNumber": 124,
+    "commonName": "Fireweed",
+    "scientificName": "Chamerion angustifolium",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "tea"
+    ],
+    "stats": {
+     "water": 4,
+     "sun": 5,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Digestive aid",
+      "Urinary aid",
+      "Anti-inflam.",
+      "Ulcer aid",
+      "Prostate health"
+     ],
+     "compounds": [
+      "Oenothein B",
+      "Quercetin",
+      "Kaempferol",
+      "Mucilage"
+     ],
+     "taste": [
+      "Mild",
+      "Sweet",
+      "Grassy"
+     ],
+     "aromatic": [
+      "Floral",
+      "Honeyed",
+      "Fresh"
+     ],
+     "preparations": [
+      "Cooked Shoot",
+      "Tea",
+      "Flower Jelly",
+      "Raw Pith"
+     ],
+     "usableParts": [
+      "Stem",
+      "Leaf",
+      "Flower",
+      "Pith"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #124, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Chamerion Angustifolium",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 4,
+     "sun": 5,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [
+     "Taxonomy: card prints Chamerion angustifolium; GBIF backbone accepts Chamaenerion angustifolium (see gates/gbif-results.csv). Transcribed as printed; botanist/owner ruling needed (not corrected)."
+    ],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/124_chamerion-angustifolium/front.png",
+    "back": "expansion/cards/124_chamerion-angustifolium/back.png",
+    "pdf": "expansion/cards/124_chamerion-angustifolium/chamerion-angustifolium_124.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Fireweed?",
+      "options": [
+       "Winter",
+       "Spring",
+       "Autumn",
+       "Summer"
+      ],
+      "answerIndex": 3,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Fireweed?",
+      "options": [
+       "Common",
+       "Uncommon",
+       "Epic",
+       "Rare"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Fireweed's card list under Usable Parts?",
+      "options": [
+       "Bulb",
+       "Root",
+       "Leaf",
+       "Hip"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Fireweed's card list?",
+      "options": [
+       "Isothiocyanates",
+       "Kaempferol",
+       "Lawsone",
+       "Lactucopicrin"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "UNFINISHED",
+   "contentPrepReasons": "see printed.conflicts / printed.missing",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "arctostaphylos-uva-ursi",
+    "cardNumber": 125,
+    "commonName": "Kinnikinnick",
+    "scientificName": "Arctostaphylos uva-ursi",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "autumn",
+    "uses": [
+     "urinary",
+     "tea"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 4,
+     "temperature": 2
+    },
+    "back": {
+     "healingTraits": [
+      "Mild astringent",
+      "Bladder tonic",
+      "Antiseptic",
+      "Urinary aid"
+     ],
+     "compounds": [
+      "Arbutin",
+      "Tannins",
+      "Gallic acid"
+     ],
+     "taste": [
+      "Astringent",
+      "Bland",
+      "Drying"
+     ],
+     "aromatic": [
+      "Earthy",
+      "Woody",
+      "Mild"
+     ],
+     "preparations": [
+      "Cooked Berry",
+      "Sauce",
+      "Pemmican",
+      "Infusion"
+     ],
+     "usableParts": [
+      "Leaf",
+      "Berry"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #125, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Arctostaphylos Uva-Ursi",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 4,
+     "temperature": 2
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/125_arctostaphylos-uva-ursi/front.png",
+    "back": "expansion/cards/125_arctostaphylos-uva-ursi/back.png",
+    "pdf": "expansion/cards/125_arctostaphylos-uva-ursi/arctostaphylos-uva-ursi_125.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Kinnikinnick?",
+      "options": [
+       "Winter",
+       "Autumn",
+       "Summer",
+       "Spring"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Kinnikinnick?",
+      "options": [
+       "Uncommon",
+       "Common",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Kinnikinnick's card list under Usable Parts?",
+      "options": [
+       "Berry",
+       "Flower",
+       "Stalk",
+       "Resin"
+      ],
+      "answerIndex": 0,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Kinnikinnick's card list?",
+      "options": [
+       "Tyramine",
+       "Sucrose",
+       "Tannins",
+       "Lactucopicrin"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "hibiscus-moscheutos",
+    "cardNumber": 126,
+    "commonName": "Swamp Rose Mallow",
+    "scientificName": "Hibiscus moscheutos",
+    "rarity": "Uncommon",
+    "xp": 175,
+    "season": "summer",
+    "uses": [
+     "edible",
+     "lungs"
+    ],
+    "stats": {
+     "water": 5,
+     "sun": 5,
+     "temperature": 4
+    },
+    "back": {
+     "healingTraits": [
+      "Throat coating",
+      "Demulcent",
+      "Gut soothing",
+      "Emollient",
+      "Respiratory aid",
+      "Anti-inflam."
+     ],
+     "compounds": [
+      "Mucilage",
+      "Cyanidin",
+      "Quercetin"
+     ],
+     "taste": [
+      "Mild",
+      "Bland",
+      "Earthy"
+     ],
+     "aromatic": [
+      "Floral",
+      "Light",
+      "Soft"
+     ],
+     "preparations": [
+      "Salad",
+      "Cooked Greens",
+      "Flower Tea",
+      "Infusion"
+     ],
+     "usableParts": [
+      "Flower",
+      "Leaf",
+      "Root"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #126, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Hibiscus Moscheutos",
+    "encounterRate": "Uncommon",
+    "pips": {
+     "water": 5,
+     "sun": 5,
+     "temperature": 4
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/126_hibiscus-moscheutos/front.png",
+    "back": "expansion/cards/126_hibiscus-moscheutos/back.png",
+    "pdf": "expansion/cards/126_hibiscus-moscheutos/hibiscus-moscheutos_126.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Swamp Rose Mallow?",
+      "options": [
+       "Autumn",
+       "Winter",
+       "Summer",
+       "Spring"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Swamp Rose Mallow?",
+      "options": [
+       "Rare",
+       "Uncommon",
+       "Epic",
+       "Common"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Swamp Rose Mallow's card list under Usable Parts?",
+      "options": [
+       "Stem",
+       "Stock",
+       "Seed",
+       "Root"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Swamp Rose Mallow's card list?",
+      "options": [
+       "Glucosinolates",
+       "Lactones",
+       "Coumarins",
+       "Mucilage"
+      ],
+      "answerIndex": 3,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}

@@ -1,4 +1,5 @@
-import { PRINTED_CARDS } from './deck';
+import { COLLECTIBLE_CARDS } from './deck';
+import { TAXONOMY_HOLD_IDS } from './expansion';
 import { CATALOGUE } from './catalogue';
 import { scopeFor, type TaxonRank } from './card-coverage';
 import { parseScientificName } from './taxon-name';
@@ -417,6 +418,12 @@ const GENUS_CARDS = new Map<string, string>();
 const SPECIES_BY_GENUS = new Map<string, string[]>();
 
 for (const herb of CATALOGUE) {
+  /*
+   * TAXONOMY HOLD (#107, #116, #123, #124, #126): the printed name and the authorities disagree
+   * and the owner has not ruled, so these cards are never reached by a scan, even in a test
+   * build. Their profile pages still exist; they are simply not scan-matchable.
+   */
+  if (TAXONOMY_HOLD_IDS.includes(herb.id)) continue;
   const key = normalizeName(herb.scientificName);
   const genus = genusOf(herb.scientificName);
   if (/\bspp?\.?$/i.test(herb.scientificName.trim())) {
@@ -446,7 +453,7 @@ function cardsCoveringByScope(name: string, genus: string): string[] {
    * `species` default this loop skips on the next line — so iterating the catalogue here
    * would add a pass over nine entries to reach the identical answer.
    */
-  for (const herb of PRINTED_CARDS) {
+  for (const herb of COLLECTIBLE_CARDS) {
     const scope = scopeFor(herb.id);
     if (!scope || scope.type === 'species') continue;
     if (scope.type === 'genus') {

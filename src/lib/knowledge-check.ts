@@ -1,5 +1,5 @@
 import type { Herb } from './types';
-import { PRINTED_CARDS, RARITY_LABEL, SEASON_LABEL } from './deck';
+import { COLLECTIBLE_CARDS, RARITY_LABEL, SEASON_LABEL } from './deck';
 import { RARITIES, SEASONS } from './types';
 import { hash, seeded, shuffle } from './rng';
 
@@ -81,7 +81,7 @@ function distractorsFrom(
  * seen and cannot own is not a knowledge check, it is a trick. A future digital collection
  * that wants checks should pass its own pool explicitly, which the parameter already allows.
  */
-export const KNOWLEDGE_CHECK_POOL: readonly Herb[] = PRINTED_CARDS;
+export const KNOWLEDGE_CHECK_POOL: readonly Herb[] = COLLECTIBLE_CARDS;
 
 export function buildKnowledgeCheck(
   herb: Herb,

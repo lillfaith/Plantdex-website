@@ -1,0 +1,741 @@
+{
+ "stage": "STAGING - not src/data, not herbs.json, not build_deck.py DECK; nothing activated",
+ "batch": 7,
+ "cards": [
+  {
+   "record": {
+    "id": "juniperus-virginiana",
+    "cardNumber": 87,
+    "commonName": "Eastern Red Cedar",
+    "scientificName": "Juniperus virginiana",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "autumn",
+    "uses": [
+     "lungs",
+     "edible"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 4
+    },
+    "back": {
+     "healingTraits": [
+      "Cold aid",
+      "Cough support",
+      "Expectorant",
+      "Joint health",
+      "Moth repellent"
+     ],
+     "compounds": [
+      "Cedrol",
+      "Cedrene",
+      "Thujopsene"
+     ],
+     "taste": [
+      "Citrusy",
+      "Peppery",
+      "Sweet"
+     ],
+     "aromatic": [
+      "Woody",
+      "Cedar",
+      "Resinous"
+     ],
+     "preparations": [
+      "Seasoning",
+      "Cordage",
+      "Tinder",
+      "Woodcraft"
+     ],
+     "usableParts": [
+      "Cone",
+      "Bark",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #87, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Juniperus Virginiana",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 4
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/087_juniperus-virginiana/front.png",
+    "back": "expansion/cards/087_juniperus-virginiana/back.png",
+    "pdf": "expansion/cards/087_juniperus-virginiana/juniperus-virginiana_87.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Eastern Red Cedar?",
+      "options": [
+       "Spring",
+       "Summer",
+       "Autumn",
+       "Winter"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Eastern Red Cedar?",
+      "options": [
+       "Common",
+       "Uncommon",
+       "Rare",
+       "Epic"
+      ],
+      "answerIndex": 0,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Eastern Red Cedar's card list under Usable Parts?",
+      "options": [
+       "Shoot",
+       "Needle",
+       "Petal",
+       "Stem"
+      ],
+      "answerIndex": 3,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Eastern Red Cedar's card list?",
+      "options": [
+       "Lawsone",
+       "Volatile oils",
+       "Cedrol",
+       "Kaempferol"
+      ],
+      "answerIndex": 2,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "asimina-triloba",
+    "cardNumber": 88,
+    "commonName": "Pawpaw",
+    "scientificName": "Asimina triloba",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "autumn",
+    "uses": [
+     "edible",
+     "energy"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 2,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Energy source",
+      "Vitamin-rich",
+      "Anti-lice",
+      "Anticancer",
+      "Dietary fiber"
+     ],
+     "compounds": [
+      "Acetogenins",
+      "Asimicin",
+      "Annonacin"
+     ],
+     "taste": [
+      "Sweet",
+      "Custardy",
+      "Fruity"
+     ],
+     "aromatic": [
+      "Fruity",
+      "Tropical",
+      "Sweet"
+     ],
+     "preparations": [
+      "Fresh Pulp",
+      "Ice Cream",
+      "Baking",
+      "Cordage"
+     ],
+     "usableParts": [
+      "Fruit",
+      "Inner Bark"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #88, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Asimina Triloba",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 2,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/088_asimina-triloba/front.png",
+    "back": "expansion/cards/088_asimina-triloba/back.png",
+    "pdf": "expansion/cards/088_asimina-triloba/asimina-triloba_88.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Pawpaw?",
+      "options": [
+       "Spring",
+       "Autumn",
+       "Summer",
+       "Winter"
+      ],
+      "answerIndex": 1,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Pawpaw?",
+      "options": [
+       "Uncommon",
+       "Epic",
+       "Common",
+       "Rare"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Pawpaw's card list under Usable Parts?",
+      "options": [
+       "Bark",
+       "Inner Bark",
+       "Twigs",
+       "Cone"
+      ],
+      "answerIndex": 1,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Pawpaw's card list?",
+      "options": [
+       "Betalains",
+       "Asimicin",
+       "Coumarins",
+       "Verbascoside"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "diospyros-virginiana",
+    "cardNumber": 89,
+    "commonName": "American Persimmon",
+    "scientificName": "Diospyros virginiana",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "autumn",
+    "uses": [
+     "edible",
+     "tea"
+    ],
+    "stats": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 4
+    },
+    "back": {
+     "healingTraits": [
+      "Digestive aid",
+      "Antioxidant-rich",
+      "Nutritive fruit",
+      "Energy source"
+     ],
+     "compounds": [
+      "Gallic acid",
+      "Catechin",
+      "Lycopene"
+     ],
+     "taste": [
+      "Sweet",
+      "Honeyed",
+      "Astringent"
+     ],
+     "aromatic": [
+      "Fruity",
+      "Sweet",
+      "Mild"
+     ],
+     "preparations": [
+      "Fresh Fruit",
+      "Dried Fruit",
+      "Tea",
+      "Roasted Seed"
+     ],
+     "usableParts": [
+      "Fruit",
+      "Leaf",
+      "Seed"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #89, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Diospyros Virginiana",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 2,
+     "sun": 5,
+     "temperature": 4
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/089_diospyros-virginiana/front.png",
+    "back": "expansion/cards/089_diospyros-virginiana/back.png",
+    "pdf": "expansion/cards/089_diospyros-virginiana/diospyros-virginiana_89.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find American Persimmon?",
+      "options": [
+       "Autumn",
+       "Winter",
+       "Spring",
+       "Summer"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across American Persimmon?",
+      "options": [
+       "Uncommon",
+       "Epic",
+       "Common",
+       "Rare"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does American Persimmon's card list under Usable Parts?",
+      "options": [
+       "Petal",
+       "Cone",
+       "Fruit",
+       "Hip"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does American Persimmon's card list?",
+      "options": [
+       "Catechin",
+       "Mucilage",
+       "Carotenoids",
+       "Phenolics"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "cornus-florida",
+    "cardNumber": 90,
+    "commonName": "Flowering Dogwood",
+    "scientificName": "Cornus florida",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "topical",
+     "wound"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Fever aid",
+      "Bitter tonic",
+      "Mouth cleaning",
+      "Astringent"
+     ],
+     "compounds": [
+      "Cornin",
+      "Tannins",
+      "Gallic acid"
+     ],
+     "taste": [
+      "Bitter",
+      "Astringent",
+      "Sharp"
+     ],
+     "aromatic": [
+      "Floral",
+      "Green",
+      "Mild"
+     ],
+     "preparations": [
+      "Topical Wash",
+      "Dye",
+      "Chew Stick",
+      "Woodcraft"
+     ],
+     "usableParts": [
+      "Inner Bark",
+      "Twig",
+      "Stem"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #90, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Cornus Florida",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/090_cornus-florida/front.png",
+    "back": "expansion/cards/090_cornus-florida/back.png",
+    "pdf": "expansion/cards/090_cornus-florida/cornus-florida_90.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Flowering Dogwood?",
+      "options": [
+       "Winter",
+       "Summer",
+       "Spring",
+       "Autumn"
+      ],
+      "answerIndex": 2,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Flowering Dogwood?",
+      "options": [
+       "Epic",
+       "Common",
+       "Rare",
+       "Uncommon"
+      ],
+      "answerIndex": 1,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Flowering Dogwood's card list under Usable Parts?",
+      "options": [
+       "Seed",
+       "Shoot",
+       "Inner Bark",
+       "Berry"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Flowering Dogwood's card list?",
+      "options": [
+       "Phenolics",
+       "Cornin",
+       "Chlorogenic acid",
+       "Sesquiterpene lactones"
+      ],
+      "answerIndex": 1,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  },
+  {
+   "record": {
+    "id": "cercis-canadensis",
+    "cardNumber": 91,
+    "commonName": "Eastern Redbud",
+    "scientificName": "Cercis canadensis",
+    "rarity": "Common",
+    "xp": 100,
+    "season": "spring",
+    "uses": [
+     "edible",
+     "energy"
+    ],
+    "stats": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 3
+    },
+    "back": {
+     "healingTraits": [
+      "Nutritive flower",
+      "Astringent",
+      "Antiseptic",
+      "Cold support"
+     ],
+     "compounds": [
+      "Cyanidin",
+      "Quercetin",
+      "Kaempferol"
+     ],
+     "taste": [
+      "Mild",
+      "Tangy",
+      "Fresh"
+     ],
+     "aromatic": [
+      "Floral",
+      "Light",
+      "Sweet"
+     ],
+     "preparations": [
+      "Salad",
+      "Pickle",
+      "Sautéed Pod",
+      "Baking"
+     ],
+     "usableParts": [
+      "Flower",
+      "Pod"
+     ]
+    },
+    "sources": [
+     {
+      "sourceId": "plantdex-expansion-draft",
+      "detail": "Card #91, front and back (assembled art, draft branch)"
+     }
+    ]
+   },
+   "printed": {
+    "scientificName": "Cercis Canadensis",
+    "encounterRate": "Common",
+    "pips": {
+     "water": 3,
+     "sun": 3,
+     "temperature": 3
+    },
+    "warningPrintedOnArt": null,
+    "method": "draft values compared with art by eye; all fields matched",
+    "conflicts": [],
+    "missing": [
+     "identification features",
+     "look-alikes",
+     "habitat",
+     "citations"
+    ]
+   },
+   "assets": {
+    "sourceBranch": "origin/claude/plantdex-v0-3-supabase-verify-iic8pz",
+    "sourceCommit": "26e9deaf",
+    "front": "expansion/cards/091_cercis-canadensis/front.png",
+    "back": "expansion/cards/091_cercis-canadensis/back.png",
+    "pdf": "expansion/cards/091_cercis-canadensis/cercis-canadensis_91.pdf",
+    "copiedIntoRepo": false
+   },
+   "learning": {
+    "note": "Preview; answers from printed fields only; no identification, edibility or safety questions.",
+    "questions": [
+     {
+      "id": "season",
+      "prompt": "Which season does the card give as the best time to find Eastern Redbud?",
+      "options": [
+       "Spring",
+       "Autumn",
+       "Summer",
+       "Winter"
+      ],
+      "answerIndex": 0,
+      "where": "the season icon on the card front"
+     },
+     {
+      "id": "rarity",
+      "prompt": "How often does the deck say you are likely to come across Eastern Redbud?",
+      "options": [
+       "Rare",
+       "Uncommon",
+       "Common",
+       "Epic"
+      ],
+      "answerIndex": 2,
+      "where": "the encounter rate on the card front"
+     },
+     {
+      "id": "usable-part",
+      "prompt": "Which of these does Eastern Redbud's card list under Usable Parts?",
+      "options": [
+       "Stem",
+       "Petal",
+       "Flower",
+       "Root"
+      ],
+      "answerIndex": 2,
+      "where": "Usable Parts, on the card back"
+     },
+     {
+      "id": "compound",
+      "prompt": "Which signature compound does Eastern Redbud's card list?",
+      "options": [
+       "Kaempferol",
+       "Rutin",
+       "Salicortin",
+       "Phenolics"
+      ],
+      "answerIndex": 0,
+      "where": "Signature Compounds, on the card back"
+     }
+    ]
+   },
+   "contentPrepStatus": "COMPLETE",
+   "contentPrepReasons": "printed fields verified against art; assets mapped; learning prepared",
+   "releaseStatus": "BLOCKED",
+   "releaseBlockers": [
+    "final botanical/safety review pending (editorial caution is not printed on the card)",
+    "no look-alike, identification, habitat or confirmed citations",
+    "owner approval to publish"
+   ]
+  }
+ ]
+}
