@@ -1,5 +1,5 @@
 import type { HerbdexState } from './types';
-import { getCollectibleCard } from './deck';
+import { getCollectibleCard, getPrintedCard } from './deck';
 
 /**
  * THE THREE-STAGE CARD MASTERY MODEL.
@@ -132,10 +132,10 @@ export interface MasteryTotals {
   mastered: number;
 }
 
-/** Deck-wide counts. Ids that are not in the deck are not counted. */
+/** Collection 01 counts (the figure every "of 45" surface uses). Ids outside the printed deck are not counted; see collection-progress.ts for the wider picture. */
 export function masteryTotals(state: HerbdexState): MasteryTotals {
   const count = (record: Record<string, string>): number =>
-    Object.keys(record).filter((id) => getCollectibleCard(id)).length;
+    Object.keys(record).filter((id) => getPrintedCard(id)).length;
 
   return {
     discovered: count(state.discoveries),

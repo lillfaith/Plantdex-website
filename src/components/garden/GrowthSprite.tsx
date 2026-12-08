@@ -2,6 +2,7 @@ import { STAGE_SCALE } from '@/lib/garden';
 import type { Herb } from '@/lib/types';
 import { hasStageArt, spriteFor, type SpriteStage } from '@/lib/plant-sprites';
 import { PlantSprite } from '../PlantSprite';
+import { CompanionPlaceholder } from '../CompanionPlaceholder';
 
 /**
  * One plant in the Garden, as its own creature at the stage the player has grown it to.
@@ -61,7 +62,7 @@ export function GrowthSprite({
   className?: string;
 }) {
   const sprite = spriteFor(herb.id, stage);
-  if (!sprite) return null;
+  if (!sprite) return <CompanionPlaceholder alt="" caption="Companion coming soon" className={`h-full w-full ${className}`} />;
 
   // THE BOSS FRAME IS TALLER THAN THE ADULT'S (a crown over the bloom, on the same ground
   // line), so it is drawn at the ratio of the two heights: the creature keeps exactly the

@@ -1,0 +1,62 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { collectionProgress, overallProgress } from '@/lib/collection-progress';
+import { EXPANSION_CARDS } from '@/lib/expansion';
+import { EXPANSION_COLLECTION } from '@/lib/collection';
+import { chipArt } from '@/lib/card-art';
+import { useHerbdex } from '@/state/HerbdexProvider';
+
+/**
+ * The draft expansion collection on the Herbdex, rendered ONLY while the activation gate lets
+ * cards in (test builds; nothing at all otherwise). Its numbers are its own: the Collection 01
+ * header above keeps meaning "of 45". New cards here are found only through the camera scan.
+ */
+export function ExpansionSection() {
+  const { state, ready } = useHerbdex();
+  if (EXPANSION_CARDS.length === 0) return null;
+  const rows = ready ? collectionProgress(state) : [];
+  const own = rows.find((r) => r.collection.id === EXPANSION_COLLECTION.id);
+  const all = ready ? overallProgress(state) : null;
+
+  return (
+    <section aria-labelledby="expansion-heading" className="panel mt-6 space-y-3 p-4" data-testid="expansion-section">
+      <h2 id="expansion-heading" className="font-display text-lg font-bold text-gold-plate">
+        {EXPANSION_COLLECTION.name} · unreviewed draft
+      </h2>
+      <p className="text-xs text-violet-200">
+        Private test cards, not printed and not for release. Found only by scanning the plant with the in-app camera;
+        a photo from your library can help identify a plant but cannot collect a card.
+      </p>
+      {own && all && (
+        <p className="text-sm text-violet-100" data-testid="expansion-progress">
+          {own.discovered} of {own.total} discovered in this collection · {all.discovered} of {all.total} across all
+          collectible cards
+        </p>
+      )}
+      <ul className="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8">
+        {EXPANSION_CARDS.map((herb) => {
+          const found = ready && Boolean(state.discoveries[herb.id]);
+          return (
+            <li key={herb.id}>
+              <Link href={`/herbdex/${herb.id}`} className="block text-center text-xs text-violet-100">
+                <Image
+                  src={chipArt(herb)}
+                  alt=""
+                  width={56}
+                  height={90}
+                  unoptimized
+                  loading="lazy"
+                  className={found ? '' : 'opacity-60'}
+                />
+                <span className="block truncate">#{herb.cardNumber}</span>
+                <span className="block truncate">{found ? herb.commonName : 'Not found'}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}

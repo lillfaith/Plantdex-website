@@ -16,6 +16,7 @@ import { PageAtmosphere } from '@/components/PageAtmosphere';
 import { DeckCta } from '@/components/shop/DeckCta';
 import { CURRENT_COLLECTION } from '@/lib/collection';
 import { FirstUseHint } from '@/components/ui/FirstUseHint';
+import { ExpansionSection } from '@/components/expansion/ExpansionSection';
 
 export const metadata: Metadata = {
   title: 'My Collection',
@@ -51,6 +52,7 @@ export default function HerbdexPage() {
       <div className="mt-2">
         <HerbGrid herbs={herbs} fieldCards={fieldCards} />
       </div>
+      <ExpansionSection />
 
       {/* TWO PLAIN LINES WHERE THREE SHORTCUT TILES WERE. Plant ID has to stay reachable from
           the Collection in words a person would look for (`plant-id-safety.test.ts`), and the

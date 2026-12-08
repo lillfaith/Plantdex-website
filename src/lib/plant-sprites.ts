@@ -112,6 +112,15 @@ export function hasSprite(herbId: string): boolean {
 }
 
 /**
+ * Whether a real companion sprite exists for this species. A card release is DECOUPLED from
+ * sprite production: a card without one shows the shared "Companion coming soon" placeholder,
+ * and the real sprite appears by itself once a manifest entry exists (no migration, no flag).
+ */
+export function companionAvailable(herbId: string): boolean {
+  return hasSprite(herbId);
+}
+
+/**
  * Whether this species has art drawn for this particular stage.
  *
  * Call sites need it to avoid scaling a sprite twice. Staged art is authored at evenly

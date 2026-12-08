@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { ACHIEVEMENTS } from '@/lib/achievements';
-import { printedCardsInDeckOrder } from '@/lib/deck';
+import { collectibleCardsInDeckOrder } from '@/lib/deck';
+import { companionAvailable } from '@/lib/plant-sprites';
 import { FIELD_FRAMES } from '@/lib/field-frames';
 import { FIELD_TITLES, titleLabel } from '@/lib/field-titles';
 import { HABITAT_LABEL } from '@/lib/habitat';
@@ -68,7 +69,7 @@ export function EditProfilePanel({
     if (!saving) setDraft(profile);
   }
 
-  const discovered = printedCardsInDeckOrder().filter((herb) => state.discoveries[herb.id]);
+  const discovered = collectibleCardsInDeckOrder().filter((herb) => state.discoveries[herb.id]);
   const frames = FIELD_FRAMES.filter((frame) => frame.isUnlocked(state));
   const titles = FIELD_TITLES.filter((title) => title.isUnlocked(state));
   const earned = ACHIEVEMENTS.filter((achievement) => state.achievements[achievement.id]);
@@ -109,19 +110,22 @@ export function EditProfilePanel({
     label: string,
     key: 'avatarHerbId' | 'sidekickHerbId' | 'featuredHerbId',
     hint: string,
-  ) => (
+  ) => {
+    // Avatar and sidekick are drawn as sprites: only species with a companion can be chosen.
+    const options = key === 'featuredHerbId' ? discovered : discovered.filter((herb) => companionAvailable(herb.id));
+    return (
     <label className="block">
       <span className={`${MICRO_LABEL} text-violet-300`}>{label}</span>
       <select
         value={draft[key] ?? ''}
         onChange={(event) => set(key, event.target.value || null)}
-        disabled={disabled || discovered.length === 0}
+        disabled={disabled || options.length === 0}
         className="mt-1.5 h-11 w-full rounded-xl border border-violet-600 bg-plum-800 px-3 text-sm text-violet-100 disabled:opacity-50"
       >
         <option value="">
-          {discovered.length === 0 ? 'Discover a plant first' : 'Not chosen'}
+          {options.length === 0 ? 'Discover a plant first' : 'Not chosen'}
         </option>
-        {discovered.map((herb) => (
+        {options.map((herb) => (
           <option key={herb.id} value={herb.id}>
             {herb.commonName}
           </option>
@@ -129,7 +133,8 @@ export function EditProfilePanel({
       </select>
       <span className="mt-1 block text-xs text-violet-400">{hint}</span>
     </label>
-  );
+    );
+  };
 
   return (
     <details id={EDIT_PROFILE_ID} className="field-panel group p-4 sm:p-5">

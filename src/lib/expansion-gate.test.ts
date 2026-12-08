@@ -152,3 +152,21 @@ describe("'test' build (gate open, private owner evaluation)", () => {
     expect({ k: on.kind, e: on.eligibility, h: on.herbId }).toEqual({ k: before.kind, e: before.eligibility, h: before.herbId });
   });
 });
+
+describe("placeholder companion in a 'test' build", () => {
+  it('has no sprite for any expansion card yet, so each is placeholder-pending, never silently absent', async () => {
+    const { expansion } = await load('test');
+    const { companionAvailable } = await import('./plant-sprites');
+    for (const h of expansion.EXPANSION_CARDS) expect(companionAvailable(h.id), h.id).toBe(false);
+  });
+  it('keeps avatar and sidekick off species without a companion', async () => {
+    await load('test');
+    const { resolveProfile } = await import('./player-profile');
+    const state = { version: 1, discoveries: { 'cornus-florida': '2026-01-01T00:00:00.000Z' }, learned: {}, mastered: {}, research: {}, achievements: {} };
+    const stored = { ...(await import('./player-profile')).emptyProfile(), avatarHerbId: 'cornus-florida', sidekickHerbId: 'cornus-florida', featuredHerbId: 'cornus-florida' };
+    const r = resolveProfile(stored as never, state as never);
+    expect(r.avatarHerbId).toBeNull();
+    expect(r.sidekickHerbId).toBeNull();
+    expect(r.featuredHerbId).toBe('cornus-florida'); // a card may be featured; it needs no sprite
+  });
+});

@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { SEASON_LABEL } from '@/lib/deck';
 import { CATALOGUE, getCatalogueEntry } from '@/lib/catalogue';
 import { HerbDetail } from '@/components/herbdex/HerbDetail';
+import { DraftBanner } from '@/components/expansion/DraftBanner';
+import { isDraftCard } from '@/lib/expansion';
 
 /**
  * Every species page is statically generated — small, fast, indexable.
@@ -47,5 +49,10 @@ export default async function HerbPage({ params }: { params: Promise<{ herbId: s
   const herb = getCatalogueEntry(herbId);
   if (!herb) notFound();
 
-  return <HerbDetail herb={herb} />;
+  return (
+    <>
+      {isDraftCard(herb.id) && <DraftBanner />}
+      <HerbDetail herb={herb} />
+    </>
+  );
 }
