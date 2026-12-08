@@ -16,7 +16,7 @@ import { PageAtmosphere } from '@/components/PageAtmosphere';
 import { DeckCta } from '@/components/shop/DeckCta';
 import { CURRENT_COLLECTION } from '@/lib/collection';
 import { FirstUseHint } from '@/components/ui/FirstUseHint';
-import { ExpansionSection } from '@/components/expansion/ExpansionSection';
+import { ExpansionJumpBar, ExpansionSection } from '@/components/expansion/ExpansionSection';
 
 export const metadata: Metadata = {
   title: 'My Collection',
@@ -49,6 +49,7 @@ export default function HerbdexPage() {
           Identify a plant
         </Link>
       </p>
+      <ExpansionJumpBar />
       <div className="mt-2">
         <HerbGrid herbs={herbs} fieldCards={fieldCards} />
       </div>

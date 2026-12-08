@@ -60,3 +60,30 @@ export function ExpansionSection() {
     </section>
   );
 }
+
+/**
+ * A one-line switcher at the TOP of the Collection, test builds only. The draft section used to sit
+ * below the 45 locked rectangles of Collection 01, so on a phone it was effectively undiscoverable
+ * ("0 of 45" and nothing else). Both collections and the overall total are named here; the cards
+ * themselves stay where they are. Renders nothing when the expansion gate is closed.
+ */
+export function ExpansionJumpBar() {
+  const { state, ready } = useHerbdex();
+  if (EXPANSION_CARDS.length === 0 || !ready) return null;
+  const rows = collectionProgress(state);
+  const all = overallProgress(state);
+  return (
+    <nav aria-label="Collections" data-testid="expansion-jump" className="d2-cap mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-violet-100">
+      {rows.map((r) => (
+        <a
+          key={r.collection.id}
+          href={r.collection.id === EXPANSION_COLLECTION.id ? '#expansion-heading' : '#main'}
+          className="font-bold underline underline-offset-4"
+        >
+          {r.collection.name} · {r.discovered}/{r.total}
+        </a>
+      ))}
+      <span>{all.discovered} of {all.total} across all collectible cards</span>
+    </nav>
+  );
+}
