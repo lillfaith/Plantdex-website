@@ -15,6 +15,20 @@ const draft = JSON.parse(readFileSync(join(root, 'src', 'data', 'herbs-expansion
 const rows = (sql: string) => [...sql.matchAll(/^\s+\('([a-z0-9-]+)', '([a-z0-9-]+)'\),?$/gm)].map((m) => [m[1], m[2]] as const);
 const code = (sql: string) => sql.split('\n').filter((l) => !l.trimStart().startsWith('--')).join('\n');
 
+describe('TEST-only approved seed (80 cards)', () => {
+  const APPROVED = readFileSync(join(root, 'supabase', 'seeds', 'test-expansion-approved.sql'), 'utf8');
+  const approved = JSON.parse(readFileSync(join(root, 'src', 'data', 'expansion-approved.json'), 'utf8')) as { ids: string[]; held: Record<string, string> };
+  it('lists exactly the owner-approved ids, none of the held ones, and never lives under migrations/', () => {
+    expect(rows(APPROVED).map(([id]) => id)).toEqual(approved.ids);
+    expect(rows(APPROVED)).toHaveLength(80);
+    for (const id of Object.keys(approved.held)) expect(APPROVED).not.toContain(`'${id}'`);
+    expect(APPROVED).toContain('NEVER run on production');
+    expect(rows(APPROVED).every(([, c]) => c === 'collection-02-draft')).toBe(true);
+    expect(code(APPROVED)).toContain('on conflict (card_id) do nothing');
+    expect(code(APPROVED)).not.toMatch(/delete|update|drop|truncate/i);
+  });
+});
+
 describe('0020 eligible_cards', () => {
   it('seeds exactly the default catalogue (45 + 9), so applying it changes nothing', () => {
     expect(rows(MIG).map(([id]) => id)).toEqual(CATALOGUE.map((h) => h.id));

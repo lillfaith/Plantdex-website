@@ -58,9 +58,12 @@ const nextConfig: NextConfig = {
     // a production build; with the variable merely undefined the dynamic import is still emitted.
     // `challenge-screens.test.ts` builds nothing, but `boss-form-bundle.test.ts` pins this line.
     NEXT_PUBLIC_BOSS_FORMS: process.env.NEXT_PUBLIC_BOSS_FORMS ?? 'off',
-    // Expansion gate: literal 'off' unless exactly 'test', so the bundler drops the draft data file
+    // Expansion gate: literal 'off' unless exactly 'test' or 'active', so the bundler drops the draft data file
     // (src/lib/expansion.ts) from every default build. Pinned by expansion-gate.test.ts.
-    NEXT_PUBLIC_EXPANSION: process.env.NEXT_PUBLIC_EXPANSION === 'test' ? 'test' : 'off',
+    NEXT_PUBLIC_EXPANSION:
+      process.env.NEXT_PUBLIC_EXPANSION === 'test' || process.env.NEXT_PUBLIC_EXPANSION === 'active'
+        ? process.env.NEXT_PUBLIC_EXPANSION
+        : 'off',
     NEXT_PUBLIC_CONFIRM_SCAN_RPC: process.env.NEXT_PUBLIC_CONFIRM_SCAN_RPC ?? 'off',
     NEXT_PUBLIC_CAMERA_CAPTURE: process.env.NEXT_PUBLIC_CAMERA_CAPTURE ?? 'off',
     // iOS wrapper spike. Literal 'off' unless set, so the bundler drops src/lib/native-wrapper's Capacitor

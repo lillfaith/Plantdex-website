@@ -1,6 +1,6 @@
 import type { Herb } from './types';
 import { PRINTED_DECK_SIZE } from './deck';
-import { EXPANSION_CARDS } from './expansion';
+import { EXPANSION_CARDS, EXPANSION_MODE } from './expansion';
 
 /**
  * COLLECTIONS.
@@ -120,8 +120,9 @@ export const EXPANSION_COLLECTION_ID = 'collection-02-draft';
 
 export const EXPANSION_COLLECTION: Collection = {
   id: EXPANSION_COLLECTION_ID,
-  name: 'Expansion (draft)',
-  shortName: 'Expansion (draft)',
+  // `active` = owner-approved cards, no draft wording; `test` keeps the draft label for the review build.
+  name: EXPANSION_MODE === 'active' ? 'Expansion' : 'Expansion (draft)',
+  shortName: EXPANSION_MODE === 'active' ? 'Expansion' : 'Expansion (draft)',
   size: EXPANSION_CARDS.length,
   current: false,
   medium: 'digital',

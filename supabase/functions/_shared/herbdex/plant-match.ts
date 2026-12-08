@@ -1,5 +1,5 @@
 import { COLLECTIBLE_CARDS } from './deck.ts';
-import { TAXONOMY_HOLD_IDS } from './expansion.ts';
+import { EXPANSION_SYNONYMS, TAXONOMY_HOLD_IDS } from './expansion.ts';
 import { CATALOGUE } from './catalogue.ts';
 import { scopeFor, type TaxonRank } from './card-coverage.ts';
 import { parseScientificName } from './taxon-name.ts';
@@ -419,9 +419,11 @@ const SPECIES_BY_GENUS = new Map<string, string[]>();
 
 for (const herb of CATALOGUE) {
   /*
-   * TAXONOMY HOLD (#107, #116, #123, #124, #126): the printed name and the authorities disagree
-   * and the owner has not ruled, so these cards are never reached by a scan, even in a test
-   * build. Their profile pages still exist; they are simply not scan-matchable.
+   * TAXONOMY HOLD (#123, #124): the printed name and the authorities disagree with no single
+   * documented name to anchor on, so these cards are never reached by a scan, even in a test
+   * build. Their profile pages still exist there; they are simply not scan-matchable. #107,
+   * #116 and #126 are resolved: printed binomial, plus the Kew synonym documented for each
+   * (see EXPANSION_SYNONYMS), species scope only.
    */
   if (TAXONOMY_HOLD_IDS.includes(herb.id)) continue;
   const key = normalizeName(herb.scientificName);
@@ -529,7 +531,15 @@ export function matchScientificName(scientificName: string): PlantMatch {
    * return statement rather than anywhere upstream. `observedTaxon` already carried the name
    * the provider used; what was missing was WHY that name reached this card.
    */
-  const synonym = ACCEPTED_NAME_SYNONYMS[name];
+  /*
+   * EXPANSION synonyms (#107, #116, #126) are documented in TAXONOMY-NOTES.md and are species
+   * scope only. They are consulted only when the card they name is in this catalogue, so a
+   * default build resolves none of them; and they are looked up after the exact binomial and
+   * the checked table above, never instead of them.
+   */
+  const expansionTarget = EXPANSION_SYNONYMS[name];
+  const synonym =
+    ACCEPTED_NAME_SYNONYMS[name] ?? (expansionTarget && CATALOGUE.some((h) => h.id === expansionTarget) ? expansionTarget : undefined);
   if (synonym) {
     return withTaxon({ kind: 'exact', eligibility: 'synonym', herbId: synonym, confirmable: true });
   }

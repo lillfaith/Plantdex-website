@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { collectionProgress, overallProgress } from '@/lib/collection-progress';
-import { EXPANSION_CARDS } from '@/lib/expansion';
+import { EXPANSION_CARDS, EXPANSION_MODE } from '@/lib/expansion';
 import { EXPANSION_COLLECTION } from '@/lib/collection';
 import { chipArt } from '@/lib/card-art';
 import { useHerbdex } from '@/state/HerbdexProvider';
@@ -23,11 +23,14 @@ export function ExpansionSection() {
   return (
     <section aria-labelledby="expansion-heading" className="panel mt-6 space-y-3 p-4" data-testid="expansion-section">
       <h2 id="expansion-heading" className="font-display text-lg font-bold text-gold-plate">
-        {EXPANSION_COLLECTION.name} · unreviewed draft
+        {EXPANSION_MODE === 'active' ? `${EXPANSION_COLLECTION.name} collection` : `${EXPANSION_COLLECTION.name} · unreviewed draft`}
       </h2>
       <p className="text-xs text-violet-200">
-        Private test cards, not printed and not for release. Found only by scanning the plant with the in-app camera;
-        a photo from your library can help identify a plant but cannot collect a card.
+        {EXPANSION_MODE === 'active'
+          ? 'Digital cards, not printed. '
+          : 'Private test cards, not printed and not for release. '}
+        Found only by scanning the plant with the in-app camera; a photo from your library can help identify a plant
+        but cannot collect a card.
       </p>
       {own && all && (
         <p className="text-sm text-violet-100" data-testid="expansion-progress">

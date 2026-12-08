@@ -22,7 +22,7 @@ const draft = JSON.parse(readFileSync(join(root, 'src', 'data', 'herbs-expansion
   herbs: { id: string; cardNumber: number; scientificName: string }[];
 };
 
-async function load(mode: 'off' | 'test') {
+async function load(mode: 'off' | 'test' | 'active') {
   vi.resetModules();
   vi.stubEnv('NEXT_PUBLIC_EXPANSION', mode);
   return {
@@ -82,13 +82,16 @@ describe('the draft art and data cannot reach a public build', () => {
   });
   it('is reachable from source only behind a literal build-time condition set to off by next.config', () => {
     const src = readFileSync(join(root, 'src', 'lib', 'expansion.ts'), 'utf8');
-    expect(src).toMatch(/process\.env\.NEXT_PUBLIC_EXPANSION === 'test' \? \(require\('\.\.\/data\/herbs-expansion\.json'\)/);
+    const gate = "process.env.NEXT_PUBLIC_EXPANSION === 'test' || process.env.NEXT_PUBLIC_EXPANSION === 'active' ?";
+    expect(src).toContain(`${gate} (require('../data/herbs-expansion.json')`);
+    expect(src).toContain(`${gate} (require('../data/expansion-approved.json')`);
     expect(src.match(/herbs-expansion\.json/g)).toHaveLength(1); // the single require
+    expect(src.match(/require\('\.\.\/data\/expansion-approved\.json'\)/g)).toHaveLength(1);
     const cfg = readFileSync(join(root, 'next.config.ts'), 'utf8');
-    expect(cfg).toContain("NEXT_PUBLIC_EXPANSION: process.env.NEXT_PUBLIC_EXPANSION === 'test' ? 'test' : 'off'");
+    expect(cfg).toMatch(/NEXT_PUBLIC_EXPANSION:\s*process\.env\.NEXT_PUBLIC_EXPANSION === 'test' \|\| process\.env\.NEXT_PUBLIC_EXPANSION === 'active'\s*\?\s*process\.env\.NEXT_PUBLIC_EXPANSION\s*:\s*'off'/);
   });
   it('is imported by nothing but expansion.ts', () => {
-    const out = execSync(`grep -rln "herbs-expansion" src --include=*.ts --include=*.tsx || true`, { cwd: root, encoding: 'utf8' });
+    const out = execSync(`grep -rlnE "herbs-expansion|expansion-approved" src --include=*.ts --include=*.tsx || true`, { cwd: root, encoding: 'utf8' });
     expect(out.split('\n').filter(Boolean).filter((f) => !f.includes('.test.') && f !== 'src/lib/expansion.ts')).toEqual([]);
   });
 });
@@ -111,9 +114,9 @@ describe("'test' build (gate open, private owner evaluation)", () => {
       expect(h.cardNumber).toBeGreaterThanOrEqual(57);
     }
   });
-  it('never resolves the five taxonomy-hold cards from a scan, but they remain in the catalogue', async () => {
+  it('never resolves the two matcher-hold cards (#123, #124) from a scan, but they remain in the catalogue', async () => {
     const { expansion, match, catalogue } = await load('test');
-    expect(expansion.TAXONOMY_HOLD_IDS).toHaveLength(5);
+    expect(expansion.TAXONOMY_HOLD_IDS).toEqual(['balsamorhiza-sagittata', 'chamerion-angustifolium']);
     for (const id of expansion.TAXONOMY_HOLD_IDS) {
       const herb = catalogue.getCatalogueEntry(id)!;
       expect(herb, id).toBeDefined();
@@ -199,5 +202,75 @@ describe('discovery and learning rules for expansion collectibles', () => {
     const again = applyDiscovery(first.state, 'cornus-florida');
     expect(again.state).toBe(first.state);
     expect(again.result.awarded).toBe(false);
+  });
+});
+
+describe("'active' build (owner-approved cards, TEST backend build)", () => {
+  const approved = JSON.parse(readFileSync(join(root, 'src', 'data', 'expansion-approved.json'), 'utf8')) as {
+    ids: string[];
+    held: Record<string, string>;
+    matcherHold: string[];
+    synonyms: Record<string, { herbId: string; source: string }>;
+  };
+  const HELD = ['eriogonum-fasciculatum', 'amelanchier-canadensis', 'artemisia-frigida', 'balsamorhiza-sagittata', 'chamerion-angustifolium'];
+
+  it('approves 80 cards and holds exactly five, each with a stated reason', () => {
+    expect(approved.ids).toHaveLength(80);
+    expect(Object.keys(approved.held).sort()).toEqual([...HELD].sort());
+    for (const reason of Object.values(approved.held)) expect(reason.length).toBeGreaterThan(20);
+    expect(approved.ids.filter((id) => HELD.includes(id))).toEqual([]);
+    expect(new Set([...approved.ids, ...HELD]).size).toBe(85);
+  });
+  it('includes the approved cards only, with no draft banner state, and leaves the physical deck at 45', async () => {
+    const { expansion, catalogue, deck, collection } = await load('active');
+    expect(expansion.EXPANSION_MODE).toBe('active');
+    expect(expansion.EXPANSION_CARDS.map((h) => h.id)).toEqual(
+      draft.herbs.filter((h) => approved.ids.includes(h.id)).sort((a, b) => a.cardNumber - b.cardNumber).map((h) => h.id),
+    );
+    for (const id of HELD) expect(catalogue.getCatalogueEntry(id), id).toBeUndefined();
+    for (const h of expansion.EXPANSION_CARDS) expect(expansion.isDraftCard(h.id), h.id).toBe(false);
+    expect(deck.PRINTED_CARDS).toHaveLength(45);
+    expect(deck.COLLECTIBLE_CARDS).toHaveLength(125);
+    expect(collection.getCollection('collection-02-draft')!.name).toBe('Expansion');
+    expect(collection.PRINTED_COLLECTIONS.map((x) => x.id)).toEqual(['collection-01']);
+  });
+  it('keeps the draft banner for held/unapproved cards in the review (test) build only', async () => {
+    const { expansion } = await load('test');
+    for (const id of HELD) expect(expansion.isDraftCard(id), id).toBe(true);
+    expect(expansion.isDraftCard('cornus-florida')).toBe(false);
+  });
+  it.each([
+    ['Mahonia aquifolium', 'mahonia-aquifolium', 'exact'],
+    ['Berberis aquifolium Pursh', 'mahonia-aquifolium', 'synonym'],
+    ['Prosopis glandulosa', 'prosopis-glandulosa', 'exact'],
+    ['Neltuma glandulosa (Torr.) Britton & Rose', 'prosopis-glandulosa', 'synonym'],
+    ['Hibiscus moscheutos', 'hibiscus-moscheutos', 'exact'],
+    ['Muenchhusia moscheutos', 'hibiscus-moscheutos', 'synonym'],
+    ['Cornus florida', 'cornus-florida', 'exact'],
+  ])('resolves %s to its own card (%s)', async (name, id, basis) => {
+    const { match } = await load('active');
+    const m = match.matchScientificName(name);
+    expect(m.confirmable).toBe(true);
+    expect(m.herbId).toBe(id);
+    expect(m.eligibility).toBe(basis);
+  });
+  it('is species scope only: a sibling of a resolved species never reaches the card', async () => {
+    const { match } = await load('active');
+    for (const name of ['Berberis thunbergii', 'Berberis vulgaris', 'Prosopis juliflora', 'Neltuma velutina', 'Hibiscus syriacus', 'Hibiscus', 'Mahonia']) {
+      const m = match.matchScientificName(name);
+      expect(m.confirmable && ['mahonia-aquifolium', 'prosopis-glandulosa', 'hibiscus-moscheutos'].includes(m.herbId ?? ''), name).toBe(false);
+    }
+  });
+  it('never resolves the held taxa from a scan', async () => {
+    const { match } = await load('active');
+    for (const name of ['Balsamorhiza sagittata', 'Wyethia sagittata', 'Chamerion angustifolium', 'Epilobium angustifolium', 'Chamaenerion angustifolium', 'Eriogonum fasciculatum', 'Amelanchier canadensis', 'Artemisia frigida']) {
+      expect(match.matchScientificName(name).confirmable, name).toBe(false);
+    }
+  });
+  it('a default build resolves none of the expansion synonyms either', async () => {
+    const { match } = await load('off');
+    for (const name of ['Berberis aquifolium', 'Neltuma glandulosa', 'Muenchhusia moscheutos', 'Mahonia aquifolium']) {
+      expect(match.matchScientificName(name).confirmable, name).toBe(false);
+    }
   });
 });
