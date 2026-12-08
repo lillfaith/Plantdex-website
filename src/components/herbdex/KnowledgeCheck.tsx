@@ -9,6 +9,9 @@ import { useHerbdex } from '@/state/HerbdexProvider';
 import Link from 'next/link';
 import { assetPath } from '@/lib/asset-path';
 import { PlantSprite } from '../PlantSprite';
+import { CountUp } from './CountUp';
+import { PixelIsland } from '../game/PixelIsland';
+import { PlantdexIcon } from '../icons/PlantdexIcon';
 
 /**
  * The card check — the second stage of mastery.
@@ -166,8 +169,8 @@ export function KnowledgeCheck({
                           {String.fromCharCode(65 + optionIndex)}
                         </span>
                         <span className="flex-1">{option}</span>
-                        {state === 'answer' && <span className="pd-learn__tag">On the card</span>}
-                        {state === 'wrong' && <span className="pd-learn__tag">Not this one</span>}
+                        {state === 'answer' && (<span className="pd-learn__tag"><PlantdexIcon name="check" /> On the card</span>)}
+                        {state === 'wrong' && (<span className="pd-learn__tag"><PlantdexIcon name="cross" /> Not this one</span>)}
                       </button>
                     </li>
                   );
@@ -209,17 +212,19 @@ export function KnowledgeCheck({
                   role="group"
                 >
                   <figure>
-                    <div className="w-20">
+                    <div className="relative z-10 -mb-[22%] w-20">
                       <PlantSprite herbId={herb.id} stage="sprout" alt="" fit frozen />
                     </div>
+                    <div className="w-24"><PixelIsland /></div>
                     <figcaption>Sprout</figcaption>
                   </figure>
                   <span aria-hidden="true" className="pd-learn__dia" />
                   <figure>
                     {/* Mounted once, plays once; reduced motion removes the animation and leaves this final state. */}
-                    <div className="stage-grow w-28">
-                      <PlantSprite herbId={herb.id} stage="growing" alt="" fit />
+                    <div className="stage-grow relative z-10 -mb-[22%] w-28">
+                      <PlantSprite herbId={herb.id} stage="growing" alt="" fit once />
                     </div>
+                    <div className="w-32"><PixelIsland /></div>
                     <figcaption data-now>Growing</figcaption>
                   </figure>
                 </div>
@@ -237,11 +242,8 @@ export function KnowledgeCheck({
                   </>
                 )}
               </p>
-              {passed && xpAwarded > 0 && <p className="pd-learn__xp tabular-nums">+{xpAwarded} XP</p>}
+              {passed && xpAwarded > 0 && <p className="pd-learn__xp tabular-nums"><CountUp from={0} to={xpAwarded} prefix="+" durationMs={500} /> XP</p>}
               <p className="pd-learn__safe">Knowing a card is not a statement that a plant is safe to use.</p>
-              <button type="button" className="pd-learn__again" onClick={() => dialogRef.current?.close()}>
-                Read the card again
-              </button>
             </div>
           )}
         </div>
