@@ -26,7 +26,6 @@ import { stageFor } from '@/lib/scan-stage';
 import { assetPath } from '@/lib/asset-path';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { ScanGoal } from './ScanGoal';
-import { pixelForest } from '@/lib/pixel-art';
 import { useScanAllowance } from '@/lib/scan-allowance';
 import { warmIdentifier } from '@/lib/scan-warmup';
 import { track } from '@/lib/analytics';
