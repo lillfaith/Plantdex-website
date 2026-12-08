@@ -697,11 +697,6 @@ export function ScanPanel() {
               ? `Ready with ${photos.length} photo${photos.length === 1 ? '' : 's'}.${photoMinimum === 1 && photos.length < 3 ? ' Extra angles are optional.' : ''}`
               : `Add ${photoMinimum - photos.length} more photo${photoMinimum - photos.length === 1 ? '' : 's'} to identify.`}
         </p>
-        <span
-          aria-hidden="true"
-          className="scan-forest mt-4 block"
-          style={{ ['--scan-forest' as string]: pixelForest() }}
-        />
       </section>
 
       {/*
