@@ -548,6 +548,8 @@ export function ScanPanel() {
   const outOfScans = allowance.left <= 0;
   // A refused receipt cannot be replayed: the old result is hidden, not offered again.
   const staleRefusal = Boolean(confirmBlock) && (confirmKind === 'refused' || confirmKind === 'weak');
+  // The caution moves INTO the result, directly above the candidate actions, only when that list is on screen; every other state keeps it at the top.
+  const cautionInList = Boolean(result) && !staleRefusal && result?.outcome !== 'noMatch' && result?.outcome !== 'relatedOnly';
   const takeNewPhoto = () => {
     // Durable state first: if the card is already held, the "refusal" was not the last word.
     if (refusedHerbId && isDiscovered(refusedHerbId)) {
@@ -724,7 +726,7 @@ export function ScanPanel() {
       */}
       <div ref={answerRef} className="scroll-mt-4 space-y-5">
         {/* Unconditional, and above every result. Never gated on a score. */}
-        <ScanCaution />
+        {!cautionInList && <ScanCaution />}
 
         {/*
           WHAT IS HAPPENING, WHERE THE ANSWER WILL BE.
@@ -947,6 +949,36 @@ export function ScanPanel() {
             ) : (
               <>
                 {/*
+                  D2.3 LABELS, PRESENTATION ONLY: the photograph taken and the card it could unlock,
+                  side by side. A card the player has not collected is NOT drawn (the reveal is held
+                  back, see below), so its place is a locked tile; a collected one shows its thumb.
+                */}
+                {(preview || result.candidates[0]?.match.confirmable) && (
+                  <div data-scan-compare="true" className="pd-compare">
+                    {preview && (
+                      <figure className="pd-compare__fig">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={preview} alt="Your photo of the plant" />
+                        <figcaption>Your photo</figcaption>
+                      </figure>
+                    )}
+                    {(() => {
+                      const lead = result.candidates[0];
+                      const leadHerb = lead?.match.confirmable && lead.match.herbId ? getCatalogueEntry(lead.match.herbId) : null;
+                      if (!leadHerb) return null;
+                      return (
+                        <figure className="pd-compare__fig">
+                          {/* D2.3.1 (approved 40a/40b): the REAL card art beside the photograph, so the player compares like with like. Presentation only: nothing is recorded or awarded by seeing it. */}
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={assetPath(leadHerb.thumb)} alt={`The ${leadHerb.commonName} card`} />
+                          <figcaption>The card</figcaption>
+                        </figure>
+                      );
+                    })()}
+                  </div>
+                )}
+
+                {/*
                   WHAT THE EVIDENCE SUPPORTS, BEFORE THE LIST THAT SUPPORTS IT.
 
                   The heading used to be "Possible matches" or "Not sure about this one" — a
@@ -999,36 +1031,8 @@ export function ScanPanel() {
                   plant outdoors.
                 </p>
 
-                {/*
-                  D2.3 LABELS, PRESENTATION ONLY: the photograph taken and the card it could unlock,
-                  side by side. A card the player has not collected is NOT drawn (the reveal is held
-                  back, see below), so its place is a locked tile; a collected one shows its thumb.
-                */}
-                {(preview || result.candidates[0]?.match.confirmable) && (
-                  <div data-scan-compare="true" className="pd-compare mt-4">
-                    {preview && (
-                      <figure className="pd-compare__fig">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={preview} alt="Your photo of the plant" />
-                        <figcaption>Your photo</figcaption>
-                      </figure>
-                    )}
-                    {(() => {
-                      const lead = result.candidates[0];
-                      const leadHerb = lead?.match.confirmable && lead.match.herbId ? getCatalogueEntry(lead.match.herbId) : null;
-                      if (!leadHerb) return null;
-                      return (
-                        <figure className="pd-compare__fig">
-                          {/* D2.3.1 (approved 40a/40b): the REAL card art beside the photograph, so the player compares like with like. Presentation only: nothing is recorded or awarded by seeing it. */}
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={assetPath(leadHerb.thumb)} alt={`The ${leadHerb.commonName} card`} />
-                          <figcaption>The card</figcaption>
-                        </figure>
-                      );
-                    })()}
-                  </div>
-                )}
-
+                {/* The caution sits immediately above the actions it qualifies; same component, same words, never gated on a score. */}
+                <div className="mt-5"><ScanCaution /></div>
                 <h4
                   className="mt-5 scroll-mt-24 text-[0.72rem] font-bold tracking-[0.1em] text-violet-300 uppercase"
                 >
