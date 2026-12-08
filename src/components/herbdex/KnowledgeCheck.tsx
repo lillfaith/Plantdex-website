@@ -5,7 +5,8 @@ import type { Herb } from '@/lib/types';
 import { buildKnowledgeCheck, MIN_QUESTIONS } from '@/lib/knowledge-check';
 import { XP_FOR_LEARNING } from '@/lib/progression';
 import { useHerbdex } from '@/state/HerbdexProvider';
-import { PlantdexIcon } from '../icons/PlantdexIcon';
+import Link from 'next/link';
+import { assetPath } from '@/lib/asset-path';
 import { PlantSprite } from '../PlantSprite';
 
 /**
@@ -98,152 +99,179 @@ export function KnowledgeCheck({
         <button
           type="button"
           onClick={open}
-          className="min-h-11 w-full rounded-full border border-gold-500/60 bg-gold-500/12 px-5 text-sm font-bold text-gold-300 transition-colors hover:bg-gold-500/20"
+          className="d2-btn d2-btn--primary"
         >
           Take the card check
-          <span className="ml-1.5 text-xs font-extrabold opacity-70">+{XP_FOR_LEARNING} XP</span>
+          <span className="ml-1.5 text-sm font-semibold">+{XP_FOR_LEARNING} XP</span>
         </button>
       )}
 
       <dialog
         ref={dialogRef}
         aria-labelledby="check-title"
-        className="panel m-auto max-h-[90dvh] w-[min(28rem,calc(100vw-2rem))] overflow-y-auto p-5 text-violet-100 backdrop:bg-plum-950/88 backdrop:backdrop-blur-sm"
+        className="pd-learn"
       >
-        <h2 id="check-title" className="font-display text-lg font-bold text-gold-plate">
-          {finished ? (passed ? `${herb.commonName} learned!` : 'Not quite yet') : `Card check — ${herb.commonName}`}
-        </h2>
+        {/* D2.3.1 (approved 70a-70c): an IVORY full screen, not a lavender modal. The sticky foot is plum, the question serif. */}
+        <header className="pd-learn__head">
+          <button type="button" className="pd-learn__leave" onClick={() => dialogRef.current?.close()}>
+            <span aria-hidden="true">&lsaquo;</span> {finished ? 'Back to card' : 'Leave card check'}
+          </button>
+        </header>
 
-        {!finished && question && (
-          <>
-            <p className="mt-1 text-xs text-violet-400 tabular-nums">
-              Question {index + 1} of {total}
-            </p>
-            <p className="mt-3 text-sm font-semibold text-violet-100">{question.prompt}</p>
-
-            <ul className="mt-3 space-y-2">
-              {question.options.map((option, optionIndex) => {
-                const isAnswer = optionIndex === question.answerIndex;
-                const isPicked = optionIndex === picked;
-                const revealed = picked !== null;
-
-                let tone = 'border-violet-600 bg-plum-800/50 text-violet-100 hover:bg-plum-600';
-                if (revealed && isAnswer) {
-                  tone = 'border-gold-500 bg-gold-500/15 text-gold-300';
-                } else if (revealed && isPicked) {
-                  tone = 'border-pink-accent bg-pink-accent/15 text-violet-100';
-                } else if (revealed) {
-                  tone = 'border-violet-700 bg-plum-800/40 text-violet-400';
-                }
-
-                return (
-                  <li key={option}>
-                    <button
-                      type="button"
-                      onClick={() => choose(optionIndex)}
-                      disabled={revealed}
-                      className={`flex min-h-11 w-full items-center gap-2 rounded-xl border px-4 py-2 text-left text-sm font-semibold transition-colors disabled:cursor-default ${tone}`}
-                    >
-                      <span className="flex-1">{option}</span>
-                      {revealed && isAnswer && <PlantdexIcon name="check" />}
-                      {revealed && isPicked && !isAnswer && <PlantdexIcon name="cross" />}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <p aria-live="polite" className="mt-3 min-h-10 text-xs text-violet-300">
-              {picked === null
-                ? ''
-                : picked === question.answerIndex
-                  ? `Correct! It's printed in ${question.where}.`
-                  : `Not this time. The answer is printed in ${question.where}.`}
-            </p>
-
-            <div className="mt-2 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => dialogRef.current?.close()}
-                className="min-h-11 rounded-full border border-violet-500 px-4 text-sm font-semibold text-violet-200 hover:bg-plum-600"
-              >
-                Close
-              </button>
-              <button
-                type="button"
-                onClick={advance}
-                disabled={picked === null}
-                className="min-h-11 rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep hover:bg-gold-400 disabled:opacity-40"
-              >
-                {index + 1 < total ? 'Next question' : 'Finish'}
-              </button>
-            </div>
-          </>
-        )}
-
-        {finished && (
-          <>
-            {passed && (
-              <div
-                data-testid="learn-growth"
-                className="mt-4 flex items-end justify-center gap-3"
-                aria-label={`${herb.commonName} grew from a sprout to growing`}
-                role="group"
-              >
-                <div className="w-20 opacity-70">
-                  <PlantSprite herbId={herb.id} stage="sprout" alt="" fit frozen />
-                </div>
-                <span aria-hidden="true" className="pb-8 text-xl text-gold-300">&rarr;</span>
-                {/* Mounted once, plays once; reduced motion removes the animation and leaves this final state. */}
-                <div className="stage-grow w-28">
-                  <PlantSprite herbId={herb.id} stage="growing" alt="" fit />
+        <div className="pd-learn__body">
+          {!finished && question && (
+            <>
+              <div className="pd-learn__who">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={assetPath(herb.thumb)} alt={`${herb.commonName} card`} width={48} height={78} />
+                <div className="min-w-0">
+                  <p className="pd-eyebrow" style={{ color: 'var(--d2-ink-2)' }}>
+                    Card {String(herb.cardNumber).padStart(2, '0')} &middot; Learn this card
+                  </p>
+                  <h2 id="check-title" className="pd-learn__name">
+                    Card check &mdash; {herb.commonName}
+                  </h2>
+                  <p className="pd-learn__progress" aria-label={`Question ${index + 1} of ${total}`}>
+                    <span className="tabular-nums">
+                      Question {index + 1} of {total}
+                    </span>
+                    <span aria-hidden="true" className="pd-learn__dots">
+                      {Array.from({ length: total }, (_, i) => (
+                        <i key={i} data-done={i < index || undefined} data-now={i === index || undefined} />
+                      ))}
+                    </span>
+                  </p>
                 </div>
               </div>
-            )}
-            <p className="mt-3 text-sm text-violet-200">
-              {passed ? (
-                <>
-                  All {total} right. <strong className="text-gold-300">{herb.commonName}</strong> is
-                  now <strong className="text-gold-300">Learned</strong>.
-                </>
-              ) : (
-                <>
-                  {score} of {total} right. Have another read of the card — everything the check
-                  asks about is printed on it — then try again.
-                </>
-              )}
-            </p>
 
-            {passed && xpAwarded > 0 && (
-              <p className="font-display mt-3 text-2xl font-extrabold text-gold-plate tabular-nums">
-                +{xpAwarded} XP
+              <p className="pd-learn__q">{question.prompt}</p>
+
+              <ul className="pd-learn__opts">
+                {question.options.map((option, optionIndex) => {
+                  const isAnswer = optionIndex === question.answerIndex;
+                  const isPicked = optionIndex === picked;
+                  const revealed = picked !== null;
+                  const state = revealed ? (isAnswer ? 'answer' : isPicked ? 'wrong' : 'other') : 'idle';
+                  return (
+                    <li key={option}>
+                      <button
+                        type="button"
+                        onClick={() => choose(optionIndex)}
+                        disabled={revealed}
+                        data-state={state}
+                        className="pd-learn__opt"
+                      >
+                        <span className="pd-learn__letter" aria-hidden="true">
+                          {String.fromCharCode(65 + optionIndex)}
+                        </span>
+                        <span className="flex-1">{option}</span>
+                        {state === 'answer' && <span className="pd-learn__tag">On the card</span>}
+                        {state === 'wrong' && <span className="pd-learn__tag">Not this one</span>}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div aria-live="polite" className="pd-learn__fb-wrap">
+                {picked !== null && (
+                  <div className="pd-learn__fb" data-correct={picked === question.answerIndex || undefined}>
+                    <p className="pd-learn__fb-h">
+                      {picked === question.answerIndex ? 'That is what the card says.' : 'Not this time.'}
+                    </p>
+                    <p>
+                      {picked === question.answerIndex ? 'Correct! ' : ''}
+                      The card prints &ldquo;{question.options[question.answerIndex]}&rdquo;.
+                    </p>
+                    <p className="pd-learn__where">
+                      {picked === question.answerIndex ? `It's printed in ${question.where}.` : `The answer is printed in ${question.where}.`}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+
+          {finished && (
+            <div className="pd-learn__done">
+              <p className="pd-eyebrow" style={{ color: 'var(--d2-ink-2)' }}>
+                Card {String(herb.cardNumber).padStart(2, '0')} &middot; {passed ? 'Learned' : 'Not yet learned'}
               </p>
-            )}
-
-            <p className="mt-3 text-xs text-violet-400">
-              Knowing a card is not a statement that a plant is safe to use.
-            </p>
-
-            <div className="mt-4 flex justify-end gap-2">
-              {!passed && (
-                <button
-                  type="button"
-                  onClick={restart}
-                  className="min-h-11 rounded-full border border-violet-500 px-4 text-sm font-semibold text-violet-200 hover:bg-plum-600"
+              <h2 id="check-title" className="pd-learn__title">
+                {passed ? `You know your ${herb.commonName} card` : 'Not quite yet'}
+              </h2>
+              {passed && (
+                <div
+                  data-testid="learn-growth"
+                  className="pd-learn__grow"
+                  aria-label={`${herb.commonName} grew from a sprout to growing`}
+                  role="group"
                 >
-                  Try again
-                </button>
+                  <figure>
+                    <div className="w-20">
+                      <PlantSprite herbId={herb.id} stage="sprout" alt="" fit frozen />
+                    </div>
+                    <figcaption>Sprout</figcaption>
+                  </figure>
+                  <span aria-hidden="true" className="pd-learn__dia" />
+                  <figure>
+                    {/* Mounted once, plays once; reduced motion removes the animation and leaves this final state. */}
+                    <div className="stage-grow w-28">
+                      <PlantSprite herbId={herb.id} stage="growing" alt="" fit />
+                    </div>
+                    <figcaption data-now>Growing</figcaption>
+                  </figure>
+                </div>
               )}
-              <button
-                type="button"
-                onClick={() => dialogRef.current?.close()}
-                className="min-h-11 rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep hover:bg-gold-400"
-              >
-                Back to card
+              <p className="pd-learn__copy">
+                {passed ? (
+                  <>
+                    All {total} right. Your {herb.commonName} companion has grown in the Garden. To master the card, find the
+                    plant again outdoors and log a sighting.
+                  </>
+                ) : (
+                  <>
+                    {score} of {total} right. Have another read of the card &mdash; everything the check asks about is printed on
+                    it &mdash; then try again.
+                  </>
+                )}
+              </p>
+              {passed && xpAwarded > 0 && <p className="pd-learn__xp tabular-nums">+{xpAwarded} XP</p>}
+              <p className="pd-learn__safe">Knowing a card is not a statement that a plant is safe to use.</p>
+              <button type="button" className="pd-learn__again" onClick={() => dialogRef.current?.close()}>
+                Read the card again
               </button>
             </div>
-          </>
-        )}
+          )}
+        </div>
+
+        <footer className="pd-learn__foot">
+          {!finished && (
+            <button type="button" onClick={advance} disabled={picked === null} className="d2-btn d2-btn--primary">
+              {index + 1 < total ? 'Next question' : 'See result'}
+            </button>
+          )}
+          {finished && passed && (
+            <>
+              <Link href="/garden" className="d2-btn d2-btn--primary">
+                See it in the Garden
+              </Link>
+              <button type="button" className="pd-learn__back" onClick={() => dialogRef.current?.close()}>
+                Back to the card
+              </button>
+            </>
+          )}
+          {finished && !passed && (
+            <>
+              <button type="button" onClick={restart} className="d2-btn d2-btn--primary">
+                Try again
+              </button>
+              <button type="button" className="pd-learn__back" onClick={() => dialogRef.current?.close()}>
+                Back to the card
+              </button>
+            </>
+          )}
+        </footer>
       </dialog>
     </>
   );

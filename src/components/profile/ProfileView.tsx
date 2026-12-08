@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import { PageAtmosphere } from '@/components/PageAtmosphere';
 import Link from 'next/link';
 import { useAuth } from '@/state/AuthProvider';
 import { useHerbdex } from '@/state/HerbdexProvider';
@@ -20,7 +21,6 @@ import { AchievementsSection } from './AchievementsSection';
 import { PinnedAchievements } from './PinnedAchievements';
 import { FieldPass } from './FieldPass';
 import { RecentFinds } from './RecentFinds';
-import { PageAtmosphere } from '@/components/PageAtmosphere';
 
 /**
  * The profile, assembled.
@@ -76,7 +76,7 @@ export function ProfileView() {
   };
 
   return (
-    <main id="main" data-ground="midnight" data-shade="profile" className="mx-auto max-w-4xl px-4 pt-6 pb-8">
+    <main id="main" data-ground="midnight" data-shade="profile" className="pd-pass-page mx-auto max-w-4xl px-4 pt-6 pb-8">
       <PageAtmosphere theme="home" />
       <nav aria-label="Breadcrumb" className="mb-2">
         <Link

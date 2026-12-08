@@ -234,17 +234,10 @@ export function ProfileTabs({ herb, access }: { herb: Herb; access: ProfileAcces
               /* The card's own use categories, drawn as the card's circular badges. */
               <div className="space-y-2">
                 <HerbalHero herb={herb} />
-                <div className="flex items-start justify-between gap-2 px-1">
-                  <div className="min-w-0">
-                    <p className="font-display text-2xl leading-none font-extrabold text-violet-50">
-                      {herb.commonName}
-                    </p>
-                    <p className="font-botanical mt-1 text-sm text-violet-300 italic">
-                      {herb.scientificName}
-                    </p>
-                  </div>
+                <div className="flex items-start gap-2 px-1">
+                  {/* The name is already the page's heading (D2.3.1): not repeated here. */}
                   <ul
-                    className="flex max-w-[55%] flex-wrap justify-end gap-1.5"
+                    className="flex flex-wrap justify-start gap-1.5"
                     aria-label="Card use categories"
                   >
                     {herb.uses.map((use) => (
