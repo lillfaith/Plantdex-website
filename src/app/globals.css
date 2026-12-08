@@ -4358,11 +4358,11 @@ body:has(.earned-card) .refusal-host {
  * Gold means a primary action or an EARNED milestone and nothing else. Pink is decorative only. Red is destructive only.
  * ================================================================================================ */
 :root {
-  --d2-plum-950: #181224; --d2-plum-900: #221a35; --d2-plum-800: #2d2444; --d2-plum-700: #3d3258; --d2-plum-600: #54467a;
-  --d2-lav-100: #f6ebfd; --d2-lav-200: #ddd0ee; --d2-lav-300: #bfaee0;
+  --d2-plum-950: #1b1228; --d2-plum-900: #281838; --d2-plum-800: #36204a; --d2-plum-700: #4a215c; --d2-plum-600: #62447f;
+  --d2-lav-100: #f6ebfd; --d2-lav-200: #ddd0ee; --d2-lav-300: #b998d9;
   --d2-gold-100: #f0dfae; --d2-gold-300: #e6c566; --d2-gold-500: #d9b45e; --d2-gold-700: #a07c2f;
   --d2-danger-600: #b3261e; --d2-danger-300: #ff8f7a; --d2-danger-100: #ffe4dd; --d2-danger-900: #7a1f17;
-  --d2-ivory: #fbf4e4; --d2-ivory-2: #f3e7cc; --d2-ink: #2a1450; --d2-ink-2: #54417a; --d2-util: #efe8f8;
+  --d2-ivory: #f9f4e8; --d2-ivory-2: #f3e7cc; --d2-ink: #2a1450; --d2-ink-2: #54417a; --d2-util: #efe8f8;
   --d2-serif: var(--font-fraunces), Fraunces, Georgia, serif;
   --d2-sans: var(--font-outfit), Outfit, system-ui, sans-serif;
   --d2-t-display: 34px; --d2-t-title: 26px; --d2-t-section: 20px; --d2-t-body: 16px; --d2-t-label: 15px; --d2-t-cap: 13px;
@@ -4371,7 +4371,7 @@ body:has(.earned-card) .refusal-host {
   --d2-focus: #ffffff;
   /* V12 Enchanted Herbarium accents. Blush and leaf are DECORATIVE and never carry text on their own;
      the reading panel is the ONLY ivory surface and is always a localized block, never a page. */
-  --eh-blush: #d99ab8; --eh-leaf: #8cc79a; --eh-line: color-mix(in srgb, var(--d2-lav-300) 22%, transparent);
+  --eh-blush: #d59aa8; --eh-leaf: #a7b986; --eh-line: color-mix(in srgb, var(--d2-lav-300) 22%, transparent);
   --eh-panel: color-mix(in srgb, var(--d2-plum-800) 88%, var(--d2-lav-300)); --eh-radius: 14px;
   /* Card stage tokens. Gold on a card is an earned milestone ONLY; an undiscovered card never uses it. */
   --d2-stage-undisc-bg: #241446; --d2-stage-undisc-edge: #4a3a70; --d2-stage-learned: var(--d2-lav-300); --d2-stage-mastered: var(--d2-gold-500);
@@ -4728,25 +4728,25 @@ li[data-reached] > .pd-dia::before { display: none; }
 
 .pd-meta span:nth-child(2) { text-transform: capitalize; }
 /* The reading half is ONE ivory sheet: sections are separated by a hairline and a serif heading, not by nested outlined boxes. */
-.pd-rest :is(.panel, .field-panel, .game-panel, .science-panel, .panel-raised) { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
-.pd-rest :is(.field-panel, .game-panel, .science-panel) { border-top: 1px solid #d9c79c; padding-top: 18px; }
-.pd-rest :is(h2, h3, h4)[class*='font-display'], .pd-rest .field-panel :is(h2, h3) { font-family: var(--d2-serif); color: var(--d2-ink); text-shadow: none; background: none; -webkit-text-fill-color: currentColor; }
-.pd-rest [role='tablist'] { border-bottom: 1px solid #d9c79c; gap: 0; }
-.pd-rest [role='tab'] { border-radius: 0; color: var(--d2-ink-2); background: transparent; box-shadow: none; font-size: 0.875rem; }
-.pd-rest [role='tab'][aria-selected='true'] { background: transparent; color: var(--d2-ink); box-shadow: inset 0 -3px 0 var(--d2-ink); }
-.pd-rest [role='tab']:focus-visible { outline: 2px solid var(--d2-ink); outline-offset: -2px; }
-.pd-rest details, .pd-rest :is(.rounded-xl, .rounded-lg)[class*='border-violet-7'] { background: #f5ead0; border: 0; border-radius: 0; box-shadow: none; }
-.pd-rest [class*='bg-plum-8'], .pd-rest [class*='bg-plum-9'] { background-color: #f5ead0; }
-.pd-rest { --color-mystery-pink: #9c2a62; --color-pink-accent: #9c2a62; --color-mystery-orchid: #86307a; --color-mystery-lilac: #54417a; --color-mystery-mauve: #70368a; --color-mystery-violet: #6b3a92; --color-mystery-purple: #5b3a8f; --color-mystery-indigo: #4a35a0; }
-.pd-rest .herbal-frame { background: none; box-shadow: none; padding: 0; margin: 8px 0 0; border-radius: 0; }
-.pd-rest .herbal-panel { background: none; box-shadow: none; border-radius: 0; margin: 0; padding: 18px 0 4px; border-top: 1px solid #d9c79c; }
-.pd-rest .pixel-tile, .pd-rest .herbal-strip { background: #f5ead0; box-shadow: none; border-radius: 0; color: var(--d2-ink); }
-.pd-rest .pixel-tile *, .pd-rest .herbal-strip * { color: var(--d2-ink); }
-.pd-rest .herbal-frame :is(p, li, dd, dt, summary) { color: var(--d2-ink); }
-.pd-rest .herbal-frame a:not(.pd-btn) { color: var(--d2-ink); text-decoration: underline; text-underline-offset: 3px; }
-.pd-rest .panel-pill { display: block; background: none; box-shadow: none; border: 0; padding: 0; border-radius: 0; text-shadow: none; text-transform: none; letter-spacing: 0; color: var(--d2-ink); font: 700 clamp(22px, 6.4vw, 26px)/1.2 var(--d2-serif); }
-.pd-rest .panel-pill * { color: inherit; }
-.pd-rest .herbal-hero { max-width: 15rem; margin: 0 auto 12px; box-shadow: none; border-radius: 6px; overflow: hidden; }
+.pd-rest .eh-reading :is(.panel, .field-panel, .game-panel, .science-panel, .panel-raised) { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+.pd-rest .eh-reading :is(.field-panel, .game-panel, .science-panel) { border-top: 1px solid #d9c79c; padding-top: 18px; }
+.pd-rest .eh-reading :is(h2, h3, h4)[class*='font-display'], .pd-rest .eh-reading .field-panel :is(h2, h3) { font-family: var(--d2-serif); color: var(--d2-ink); text-shadow: none; background: none; -webkit-text-fill-color: currentColor; }
+.pd-rest .eh-reading [role='tablist'] { border-bottom: 1px solid #d9c79c; gap: 0; }
+.pd-rest .eh-reading [role='tab'] { border-radius: 0; color: var(--d2-ink-2); background: transparent; box-shadow: none; font-size: 0.875rem; }
+.pd-rest .eh-reading [role='tab'][aria-selected='true'] { background: transparent; color: var(--d2-ink); box-shadow: inset 0 -3px 0 var(--d2-ink); }
+.pd-rest .eh-reading [role='tab']:focus-visible { outline: 2px solid var(--d2-ink); outline-offset: -2px; }
+.pd-rest .eh-reading details, .pd-rest .eh-reading :is(.rounded-xl, .rounded-lg)[class*='border-violet-7'] { background: #f5ead0; border: 0; border-radius: 0; box-shadow: none; }
+.pd-rest .eh-reading [class*='bg-plum-8'], .pd-rest .eh-reading [class*='bg-plum-9'] { background-color: #f5ead0; }
+.eh-reading { --color-mystery-pink: #9c2a62; --color-pink-accent: #9c2a62; --color-mystery-orchid: #86307a; --color-mystery-lilac: #54417a; --color-mystery-mauve: #70368a; --color-mystery-violet: #6b3a92; --color-mystery-purple: #5b3a8f; --color-mystery-indigo: #4a35a0; }
+.pd-rest .eh-reading .herbal-frame { background: none; box-shadow: none; padding: 0; margin: 8px 0 0; border-radius: 0; }
+.pd-rest .eh-reading .herbal-panel { background: none; box-shadow: none; border-radius: 0; margin: 0; padding: 18px 0 4px; border-top: 1px solid #d9c79c; }
+.pd-rest .eh-reading .pixel-tile, .pd-rest .eh-reading .herbal-strip { background: #f5ead0; box-shadow: none; border-radius: 0; color: var(--d2-ink); }
+.pd-rest .eh-reading .pixel-tile *, .pd-rest .eh-reading .herbal-strip * { color: var(--d2-ink); }
+.pd-rest .eh-reading .herbal-frame :is(p, li, dd, dt, summary) { color: var(--d2-ink); }
+.pd-rest .eh-reading .herbal-frame a:not(.pd-btn) { color: var(--d2-ink); text-decoration: underline; text-underline-offset: 3px; }
+.pd-rest .eh-reading .panel-pill { display: block; background: none; box-shadow: none; border: 0; padding: 0; border-radius: 0; text-shadow: none; text-transform: none; letter-spacing: 0; color: var(--d2-ink); font: 700 clamp(22px, 6.4vw, 26px)/1.2 var(--d2-serif); }
+.pd-rest .eh-reading .panel-pill * { color: inherit; }
+.pd-rest .eh-reading .herbal-hero { max-width: 15rem; margin: 0 auto 12px; box-shadow: none; border-radius: 6px; overflow: hidden; }
 .pd-rest .pd-btn { background: var(--d2-gold-500); color: var(--d2-ink); box-shadow: inset 0 -4px 0 var(--d2-gold-700), inset 0 2px 0 var(--d2-gold-100); border-radius: 0; border: 0; min-height: 44px; padding: 0 16px; font-weight: 700; text-shadow: none; }
 .pd-ident, .pd-rest { display: flow-root; }
 .pd-companion { width: 72px; max-width: 72px; overflow: hidden; }
@@ -4897,14 +4897,16 @@ dialog:has(.ff-celebrate) { padding-top: calc(1rem + env(safe-area-inset-top, 0p
  * The palette itself is the `--d2-*` / `--eh-*` tokens above; this block only softens the shared PRIMITIVES so every page that already
  * uses them follows without a per-page edit. Ivory is a LOCALIZED reading panel (`.eh-reading`), never a page.
  * ======================================================================================================================== */
-.d2-btn { border-radius: 10px; }
+.d2-btn { border-radius: 999px; }
 .d2-btn--primary {
   background: var(--d2-gold-500);
   box-shadow: inset 0 1px 0 var(--d2-gold-100), 0 2px 0 var(--d2-gold-700), 0 6px 14px -8px rgb(0 0 0 / 0.6);
 }
 .d2-btn--secondary { box-shadow: inset 0 0 0 1px var(--d2-lav-300); }
-.d2-btn--danger, .d2-btn--danger-quiet { border-radius: 10px; }
-.pd-btn, .pd-btn-quiet, .pd-rest .pd-btn { border-radius: 10px; }
+.d2-btn--primary { outline: 1px solid color-mix(in srgb, var(--d2-gold-100) 60%, transparent); outline-offset: 2px; }
+.d2-btn--primary:focus-visible { outline: 3px solid var(--d2-focus); outline-offset: 3px; }
+.d2-btn--danger, .d2-btn--danger-quiet { border-radius: 999px; }
+.pd-btn, .pd-btn-quiet, .pd-rest .pd-btn { border-radius: 999px; }
 .pd-btn, .pd-rest .pd-btn { box-shadow: inset 0 1px 0 var(--d2-gold-100), 0 2px 0 var(--d2-gold-700); }
 .d2-field { border-radius: 8px; }
 .panel { border-color: var(--eh-line); border-radius: var(--eh-radius); }
@@ -4919,3 +4921,54 @@ dialog:has(.ff-celebrate) { padding-top: calc(1rem + env(safe-area-inset-top, 0p
 :root { --d2-t-display: 30px; --d2-t-title: 24px; --d2-t-section: 19px; }
 /* A localized reading panel: ivory ink-on-paper for long text, rounded and inset on the plum ground. */
 .eh-reading { background: var(--d2-ivory); color: var(--d2-ink); border-radius: var(--eh-radius); padding: 16px; --d2-focus: var(--d2-plum-950); box-shadow: 0 0 0 1px var(--d2-ivory-2), 0 10px 24px -14px rgb(0 0 0 / 0.7); }
+
+/* ---- V12 B2: card exhibition. One large centred card (about 70% of the content width, aspect preserved, art uncropped), a soft plum
+   backdrop with a hairline frame, a compact Front/Back toggle beneath it, tap to enlarge. ---- */
+.pd-top { background: radial-gradient(90% 60% at 50% 38%, color-mix(in srgb, var(--d2-plum-700) 80%, var(--d2-plum-900)), var(--d2-plum-900) 62%, var(--d2-plum-950)); padding: 4px var(--d2-gutter, 16px) 20px; }
+.pd-stage { flex-direction: column; align-items: center; gap: 12px; }
+.pd-stage .flip-card { border-radius: 8px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--d2-gold-500) 55%, transparent), 0 0 0 5px color-mix(in srgb, var(--d2-plum-950) 70%, transparent), 0 14px 30px -10px rgb(0 0 0 / 0.65); }
+.pd-tapzoom { position: absolute; inset: 0; z-index: 3; background: transparent; border: 0; padding: 0; cursor: zoom-in; border-radius: 8px; }
+.pd-tapzoom:focus-visible { outline: 3px solid var(--d2-focus); outline-offset: 4px; }
+.pd-faces { flex-direction: row; align-items: center; justify-content: center; gap: 0; min-width: 0; margin: 0; }
+.pd-faces button { min-height: 44px; padding: 0 20px; border-radius: 0; box-shadow: inset 0 0 0 1px var(--d2-plum-600); color: var(--d2-lav-200); }
+.pd-faces button:first-child { border-radius: 10px 0 0 10px; }
+.pd-faces button:nth-child(2) { border-radius: 0 10px 10px 0; margin-left: -1px; }
+.pd-faces button[aria-pressed='true'] { background: var(--d2-plum-600); color: var(--d2-lav-100); box-shadow: inset 0 0 0 1px var(--d2-lav-300); }
+.pd-faces .pd-enlarge { margin: 0 0 0 12px; padding: 0 8px; border-radius: 0; }
+@media (max-width: 340px) { .pd-faces button { padding: 0 14px; } }
+
+/* ---- V12 B3: dark plum profile; ivory only in localized reading panels (.eh-reading) ---- */
+.pd-ident { background: transparent; color: var(--d2-lav-100); padding-top: 18px; padding-bottom: 6px; }
+.pd-eyebrow { color: var(--d2-lav-300); }
+.pd-h1 { color: var(--d2-lav-100); font-size: clamp(28px, 8.4vw, 36px); }
+.pd-sci { color: var(--d2-gold-100); }
+.pd-meta { color: var(--d2-lav-200); }
+.pd-meta span:not(.pd-x) { padding: 2px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--eh-line); font-size: 14px; }
+.pd-safety-link { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px; font: 600 14px var(--d2-sans); color: var(--d2-gold-100); box-shadow: inset 0 0 0 1px var(--d2-gold-500); text-decoration: none; }
+.pd-link, a.pd-link, .pd-actions a { color: var(--d2-lav-100); }
+.pd-date { color: var(--d2-lav-200); }
+.pd-stages { border-color: var(--eh-line); }
+.pd-stages li { color: var(--d2-lav-200); }
+.pd-stages li[data-reached] { color: var(--d2-lav-100); }
+.pd-dia { background: var(--d2-lav-300); }
+.pd-dia::before { background: var(--d2-plum-950); }
+.pd-stages li[data-reached] .pd-dia { background: var(--d2-gold-500); }
+.pd-stages li[data-reached] .pd-dia::before { background: var(--d2-gold-500); }
+.pd-uses { margin-top: 16px; padding: 16px; border: 0; border-radius: var(--eh-radius); background: var(--eh-panel); box-shadow: inset 0 0 0 1px var(--eh-line); }
+.pd-uses::before { display: none; }
+.pd-h2 { color: var(--d2-lav-100); font-size: 21px; }
+.pd-note { color: var(--d2-lav-200); font-size: 14px; }
+.pd-traits { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 10px; font: 400 15px/1.35 var(--d2-sans); color: var(--d2-lav-100); }
+.pd-traits li { display: flex; flex-direction: column; padding: 8px 0; border-top: 1px solid var(--eh-line); }
+.pd-traits li:first-child { border-top: 0; }
+.pd-traits li::after { display: none !important; }
+.pd-trait-name { font-weight: 700; font-size: 16px; color: var(--d2-lav-100); }
+.pd-trait-def { font-size: 14px; color: var(--d2-lav-200); }
+@media (min-width: 480px) { .pd-traits { grid-template-columns: 1fr 1fr; column-gap: 20px; } .pd-traits li:nth-child(2) { border-top: 0; } }
+.pd-rest { color: var(--d2-lav-100); }
+.pd-rest [role='tablist'] { border-bottom: 1px solid var(--eh-line); }
+.pd-rest > div > [role='tablist'] > [role='tab'], #profile > [role='tablist'] > [role='tab'] { color: var(--d2-lav-200); background: transparent; border-radius: 999px; box-shadow: none; }
+#profile > [role='tablist'] > [role='tab'][aria-selected='true'] { background: var(--d2-plum-600); color: var(--d2-lav-100); box-shadow: inset 0 0 0 1px var(--d2-gold-500); }
+#profile > [role='tablist'] { gap: 4px; border-bottom: 0; padding-bottom: 4px; }
+.pd-h1 { overflow-wrap: normal !important; word-break: normal; hyphens: manual; }
+@media (max-width: 340px) { .pd-h1 { font-size: 26px; } }

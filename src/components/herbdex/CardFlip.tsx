@@ -51,7 +51,7 @@ export function CardFlip({ herb, size = 'default' }: { herb: Herb; size?: 'defau
         className={`flip-scene mx-auto max-w-full sm:mx-0 ${
           // D2.3.1: the profile card is COMPACT (approved 60a: identity, not the card, is the page). The full-resolution
           // art is one tap away under "Enlarge card".
-          hero ? 'pd-card w-[clamp(7.25rem,34vw,10rem)] sm:w-44' : 'w-56 sm:w-64'
+          hero ? 'pd-card relative w-[clamp(10.5rem,70vw,17rem)]' : 'w-56 sm:w-64'
         }`}
       >
         <div
@@ -95,6 +95,14 @@ export function CardFlip({ herb, size = 'default' }: { herb: Herb; size?: 'defau
             <span className="flip-shade flip-shade-back" aria-hidden="true" />
           </div>
         </div>
+        {hero && (
+          <button
+            type="button"
+            className="pd-tapzoom"
+            aria-label={`Enlarge the ${showBack ? 'back' : 'front'} of the ${herb.commonName} card`}
+            onClick={() => zoomRef.current?.showModal()}
+          />
+        )}
       </div>
 
       {hero ? (
