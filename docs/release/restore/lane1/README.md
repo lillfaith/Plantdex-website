@@ -18,3 +18,11 @@ block, pressed-key feedback on `rh-btn`; the Collection counter keeps its existi
 Shared primitives (`globals.css`, scoped to `[data-restore]`): `rh-btn`, `rh-card`, `rc-*`, original `holo-border` / `holo-fill` / `learn-tile`, and the d2 `pd-*` names
 mapped back to original panels, so other lanes can opt in with the attribute. Test decisions changed: `plant-id-safety` (Scan lives in the primary nav) and
 `field-board-access` (Edit profile on the hero).
+
+## Addendum: Explore habitats and sub-pages
+- Explore now uses `HabitatExplorer` (reuses `habitatsViewModel` and the existing habitat art; no new regional data): five compact habitat chips with collected/total,
+  the habitat band with a completion bar and a Complete mark, a 3-column grid (collected = companion; not found = mystery tile with a generic keyhole and its card number,
+  never its name or silhouette), ONE next action per habitat (Find a ... plant, or See the cards once complete), and a bottom sheet per plant plus "About this data"
+  (statewide records, regions, typical habitats, your sightings). Screens: `explore-habitat-grid*`, `explore-sheet-*`.
+- Seed Shelf (wood identity and "packet is not a card" copy unchanged), Field Research, Plant library, Glossary, Preparations and Seasons share the restored ground: the
+  Learn pages moved from the blue `learn` atmosphere to the same plum ground as Home. No lane-2 requests existed on origin/restore/v1-b (no requests.md).

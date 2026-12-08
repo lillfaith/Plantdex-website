@@ -158,7 +158,10 @@ describe('the screens keep the rules', () => {
     }
   });
   it('uses only inline SVG and CSS for decoration: no new image files, no blur, no filter', () => {
-    const block = css.slice(css.indexOf('/*\n * BOSS FORM CHALLENGES: every motion'));
+    // The boss block ends where the restore/v1 screens begin (their dialog sheet legitimately styles ::backdrop).
+    const start = css.indexOf('/*\n * BOSS FORM CHALLENGES: every motion');
+    const end = css.indexOf('RESTORE/V1 GATE 1');
+    const block = css.slice(start, end > start ? end : undefined);
     expect(block.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/blur|filter:|backdrop/);
     expect(art).not.toMatch(/<img|new Image|\.png|\.webp/);
   });

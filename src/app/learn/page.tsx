@@ -6,9 +6,9 @@ import { PageAtmosphere } from '@/components/PageAtmosphere';
 import { HABITATS, HABITAT_BLURB, HABITAT_LABEL, herbIdsInHabitat } from '@/lib/habitat';
 import { GEORGIA } from '@/lib/region-species';
 import { isFindable } from '@/lib/quest-board';
-import { PRINTED_DECK_SIZE } from '@/lib/deck';
 import { NextActionButton } from '@/components/ui/NextActionButton';
-import { ExploreAtlas, type AtlasBand } from '@/components/learn/ExploreAtlas';
+import type { AtlasBand } from '@/components/learn/ExploreAtlas';
+import { HabitatExplorer } from '@/components/learn/HabitatExplorer';
 
 /** Real counts: printed cards of each habitat class that are recorded in Georgia (confirmed or likely). */
 const RECORDED = new Set(GEORGIA.filter((entry) => isFindable(entry)).map((entry) => entry.herbId));
@@ -73,7 +73,7 @@ export default function LearnPage() {
 
       <NextActionButton className="mx-4 mt-4" />
 
-      <ExploreAtlas bands={BANDS} recordedTotal={RECORDED.size} deckSize={PRINTED_DECK_SIZE} />
+      <HabitatExplorer bands={BANDS} />
 
       <section id="learn" aria-labelledby="learn-heading" className="px-4 pt-8">
         <h2 id="learn-heading" className="font-display text-xl font-extrabold text-violet-50">Learn</h2>

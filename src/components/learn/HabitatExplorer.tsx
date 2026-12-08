@@ -1,0 +1,274 @@
+'use client';
+
+import Link from 'next/link';
+import { useMemo, useRef, useState } from 'react';
+import { assetPath } from '@/lib/asset-path';
+import { PlantSprite } from '@/components/PlantSprite';
+import { PlantdexIcon } from '@/components/icons/PlantdexIcon';
+import { HABITAT_VIEW_COPY, habitatsViewModel, type HabitatTile } from '@/lib/habitat-view-model';
+import { EMPTY_PREFERENCE } from '@/lib/region-preference';
+import { RECORDED_COPY } from '@/lib/regional-nearby';
+import { useHerbdex } from '@/state/HerbdexProvider';
+import type { AtlasBand } from './ExploreAtlas';
+
+/**
+ * EXPLORE HABITATS (restore/v1 lane 1): the approved habitat-explorer structure in the restored plum language.
+ *
+ * Reuses the real `habitatsViewModel` (the same data the habitats pages read) and the existing habitat art; adds no regional data. A compact selector chooses the
+ * habitat, the band shows collected out of the Georgia-recorded total with a completion mark, then a three-column grid: a plant you have collected shows its companion;
+ * one you have not is a MYSTERY card (a generic keyhole and its card number, never its name or silhouette). ONE next action per habitat. A bottom sheet explains
+ * statewide records, regions, typical habitats and your own sightings. Reads discoveries only; writes nothing, awards nothing.
+ */
+
+function Check() {
+  return (
+    <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square">
+      <polyline points="1.5,5.5 4,8 8.5,2" />
+    </svg>
+  );
+}
+
+function Tile({ tile, onOpen }: { tile: HabitatTile; onOpen: (t: HabitatTile) => void }) {
+  const got = tile.status === 'collected';
+  const num = String(tile.cardNumber).padStart(2, '0');
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(tile)}
+      aria-label={got ? `${tile.commonName}, ${HABITAT_VIEW_COPY.collected}` : `Card ${num}, ${HABITAT_VIEW_COPY.notFound}`}
+      className={`hx-tile ${got ? 'hx-tile--got' : 'hx-tile--mystery'} ${tile.recordedOccasionally ? 'hx-tile--rare' : ''}`}
+    >
+      <span className="flex h-16 w-full items-end justify-center">
+        {got ? (
+          <span className="block w-14">
+            <PlantSprite herbId={tile.herbId} alt="" stage="flowering" fit frozen />
+          </span>
+        ) : (
+          <PlantdexIcon name="locked" className="mb-3 text-3xl text-plum-950/40" aria-hidden="true" />
+        )}
+      </span>
+      <span className="mt-1 text-[0.8rem] leading-tight font-bold">{got ? tile.commonName : `No. ${num}`}</span>
+      {!got && <span className="text-[0.72rem] leading-tight font-semibold opacity-80">Not found yet</span>}
+      {got && (
+        <span aria-hidden="true" className="absolute top-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-gold-500 text-violet-deep">
+          <Check />
+        </span>
+      )}
+    </button>
+  );
+}
+
+export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
+  const { state, ready } = useHerbdex();
+  const vm = useMemo(
+    () => habitatsViewModel({ discoveries: state.discoveries, enabled: false, preference: EMPTY_PREFERENCE, membership: {}, stateId: null, legacyRegionId: 'us-ga' }),
+    [state.discoveries],
+  );
+  const [idx, setIdx] = useState(0);
+  const [sheet, setSheet] = useState<HabitatTile | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const open = (t: HabitatTile | null, aboutOpen = false) => {
+    setSheet(t);
+    if (t || aboutOpen) dialogRef.current?.showModal();
+    else dialogRef.current?.close();
+  };
+
+  const sections = vm.habitats;
+  const sec = sections[idx];
+  const band = sec ? bands.find((b) => b.habitat === sec.habitat) : undefined;
+  if (!sec) return null;
+  const done = sec.count.collected;
+  const total = sec.count.total;
+  const complete = ready && total > 0 && done >= total;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const regular = sec.tiles.filter((t) => !t.recordedOccasionally);
+  const occasional = sec.tiles.filter((t) => t.recordedOccasionally);
+  const note = RECORDED_COPY.sourceNote('us-ga');
+
+  return (
+    <section id="atlas" aria-labelledby="atlas-heading" className="px-4 pt-5" data-habitat-explorer>
+      <h2 id="atlas-heading" className="font-display text-xl leading-tight font-extrabold text-violet-50">Explore habitats</h2>
+      <p className="mt-1 text-sm leading-relaxed text-violet-200">
+        Plants recorded across Georgia, by where they usually grow.{' '}
+        <button type="button" onClick={() => open(null, true)} className="tap-44 inline-flex items-center font-bold text-gold-300 underline underline-offset-2">
+          About this data
+        </button>
+      </p>
+
+      {/* Compact habitat selection: five chips, each with its own collected / total. */}
+      <div role="tablist" aria-label="Habitats" className="mt-3 grid grid-cols-5 gap-1.5">
+        {sections.map((s, i) => {
+          const full = s.count.total > 0 && s.count.collected >= s.count.total;
+          return (
+            <button
+              key={s.habitat}
+              type="button"
+              role="tab"
+              aria-selected={i === idx}
+              onClick={() => setIdx(i)}
+              className={`hx-chip ${i === idx ? 'hx-chip--on' : ''}`}
+            >
+              <span className="text-[0.72rem] leading-tight font-bold">{s.label}</span>
+              <span className="text-[0.72rem] leading-none tabular-nums opacity-90">
+                {full && <Check />}{' '}
+                {s.count.collected}/{s.count.total}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* The selected habitat: the existing art, then collected out of recorded with a completion mark. */}
+      <div className="mt-3 overflow-hidden rounded-2xl border border-violet-500/40">
+        {band && (
+          <span className="d2-band__art block" style={{ ['--crop' as string]: band.crop }} aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, pixel art, sized by CSS */}
+            <img className="d2-band__pano" src={assetPath(`/env/habitats/habitat-${band.habitat}.png`)} alt="" />
+            {band.flora.map((f) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={f.name} className="d2-band__flora" src={assetPath(`/env/habitats/flora-${f.name}.png`)} alt="" style={{ width: `${(f.width / 390) * 100}%`, left: `${(f.left / 390) * 100}%` }} />
+            ))}
+            <span className="d2-band__fade" />
+            <span className="d2-band__name font-display text-3xl font-extrabold text-gold-plate">{sec.label}</span>
+          </span>
+        )}
+        <div className="bg-plum-900/90 px-3 pt-2 pb-3">
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="text-sm font-extrabold text-violet-50">
+              {ready ? HABITAT_VIEW_COPY.count(done, total) : `${total} recorded`}
+            </p>
+            {complete ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-gold-500 px-2.5 py-0.5 text-xs font-extrabold text-violet-deep">
+                <Check /> Complete
+              </span>
+            ) : (
+              <span className="text-sm font-bold text-violet-200 tabular-nums">{pct}%</span>
+            )}
+          </div>
+          <div role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={total} aria-label={HABITAT_VIEW_COPY.count(done, total)} className="rh-xp mt-1.5">
+            <i className="path-fill" style={{ ['--fill' as string]: `${pct}%` }} />
+          </div>
+          <p className="mt-1 text-xs text-violet-300">{sec.count.scopeLabel}</p>
+        </div>
+      </div>
+
+      <ul className="mt-3 grid grid-cols-3 gap-2" aria-label={`${sec.label} plants`}>
+        {regular.map((t) => (
+          <li key={t.herbId}><Tile tile={t} onOpen={(x) => open(x)} /></li>
+        ))}
+      </ul>
+      {occasional.length > 0 && (
+        <>
+          <h3 className="mt-4 text-[0.72rem] font-extrabold tracking-[0.12em] text-violet-100 uppercase">{RECORDED_COPY.occasionalLabel('Georgia')}</h3>
+          <ul className="mt-2 grid grid-cols-3 gap-2">
+            {occasional.map((t) => (
+              <li key={t.herbId}><Tile tile={t} onOpen={(x) => open(x)} /></li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {/* ONE next action for this habitat. */}
+      <Link
+        href={complete ? '/herbdex' : '/scan'}
+        onClick={() => {
+          if (!complete) return;
+          try {
+            sessionStorage.setItem('plantdex.collection.view', JSON.stringify({ habitat: sec.habitat }));
+          } catch {
+            /* the Collection simply opens unfiltered */
+          }
+        }}
+        className="rh-btn mt-4"
+      >
+        {complete ? `See ${sec.label} cards in your Collection` : `Find a ${sec.label.toLowerCase()} plant`}
+      </Link>
+      {!complete && (
+        <p className="mt-1 text-center text-sm text-violet-200">
+          <Link
+            href="/herbdex"
+            onClick={() => {
+              try {
+                sessionStorage.setItem('plantdex.collection.view', JSON.stringify({ habitat: sec.habitat }));
+              } catch {
+                /* storage unavailable */
+              }
+            }}
+            className="tap-44 inline-flex items-center font-bold text-gold-300 underline underline-offset-2"
+          >
+            See {sec.label} cards in your Collection
+          </Link>
+        </p>
+      )}
+
+      <dialog
+        ref={dialogRef}
+        aria-label={sheet ? (sheet.status === 'collected' ? sheet.commonName : `Card ${sheet.cardNumber}`) : 'About this data'}
+        onClose={() => setSheet(null)}
+        onClick={(e) => { if (e.target === e.currentTarget) open(null); }}
+        className="hx-sheet"
+      >
+        <div className="px-5 pt-3 pb-8 text-violet-100">
+          <span aria-hidden="true" className="mx-auto mb-3 block h-1.5 w-12 rounded-full bg-violet-400/50" />
+          {sheet ? (
+            <>
+              <div className="flex gap-3">
+                <span className="flex h-24 w-24 shrink-0 items-end justify-center rounded-2xl border-2 border-violet-500/50 bg-plum-950/50 pb-1">
+                  {sheet.status === 'collected' ? (
+                    <span className="block w-20"><PlantSprite herbId={sheet.herbId} alt="" stage="flowering" fit frozen /></span>
+                  ) : (
+                    <PlantdexIcon name="locked" className="mb-6 text-4xl text-violet-300" aria-hidden="true" />
+                  )}
+                </span>
+                <div className="min-w-0">
+                  <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-extrabold ${sheet.status === 'collected' ? 'bg-gold-500 text-violet-deep' : 'bg-violet-700 text-white'}`}>
+                    {sheet.status === 'collected' ? HABITAT_VIEW_COPY.collected : HABITAT_VIEW_COPY.notFound}
+                  </span>
+                  {sheet.status === 'collected' ? (
+                    <>
+                      <h3 className="font-display mt-1 text-2xl font-extrabold text-violet-50">{sheet.commonName}</h3>
+                      <p className="font-botanical text-base text-violet-200 italic">{sheet.info.scientificName}</p>
+                    </>
+                  ) : (
+                    <h3 className="font-display mt-1 text-2xl font-extrabold text-violet-50">Card {String(sheet.cardNumber).padStart(2, '0')}</h3>
+                  )}
+                </div>
+              </div>
+              <h4 className="mt-4 text-[0.72rem] font-extrabold tracking-[0.12em] uppercase">Usually found in</h4>
+              <div className="mt-1 flex flex-wrap gap-2">
+                {sheet.info.habitats.map((h) => (
+                  <span key={h.id} className="rounded-full border border-violet-500/50 bg-plum-950/40 px-3 py-1 text-sm font-bold">{h.label}</span>
+                ))}
+              </div>
+              <p className="mt-3 font-bold">{sheet.recordedOccasionally ? HABITAT_VIEW_COPY.recordedOccasionally : HABITAT_VIEW_COPY.recorded}</p>
+              {note && (
+                <p className="mt-2 rounded-xl border border-violet-500/40 bg-plum-950/40 px-3 py-2 text-xs leading-snug">
+                  {RECORDED_COPY.sheetNotice}{' '}
+                  <button type="button" onClick={() => setSheet(null)} className="tap-44 font-bold underline">About this data</button>
+                </p>
+              )}
+              {sheet.status === 'collected' ? (
+                <Link href={sheet.info.cardHref} className="rh-btn mt-4">Open card</Link>
+              ) : (
+                <Link href="/scan" className="rh-btn mt-4">Scan a plant to find it</Link>
+              )}
+            </>
+          ) : (
+            <>
+              <h3 className="font-display text-2xl font-extrabold text-violet-50">About this data</h3>
+              <dl className="mt-3 space-y-2 text-sm leading-snug">
+                <div><dt className="font-extrabold text-gold-300">Statewide records</dt><dd>Plants recorded somewhere in Georgia. A record is not a promise a plant grows where you stand.</dd></div>
+                <div><dt className="font-extrabold text-gold-300">Regions</dt><dd>Regional lists are still being built, so Georgia is shown meanwhile.</dd></div>
+                <div><dt className="font-extrabold text-gold-300">Typical habitats</dt><dd>Where a plant usually grows, from Plantdex&apos;s habitat classes for the deck. A plant can fit more than one.</dd></div>
+                <div><dt className="font-extrabold text-gold-300">Your sightings</dt><dd>Collected means you found that card yourself. It is the only part of this screen that comes from you.</dd></div>
+              </dl>
+              {note && <p className="mt-3 rounded-xl border border-violet-500/40 bg-plum-950/40 px-3 py-2 text-xs leading-snug">{note}</p>}
+              <button type="button" onClick={() => open(null)} className="rh-btn rh-btn--ghost mt-4">Got it</button>
+            </>
+          )}
+        </div>
+      </dialog>
+    </section>
+  );
+}

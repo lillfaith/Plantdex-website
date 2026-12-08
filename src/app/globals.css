@@ -5251,3 +5251,14 @@ main[data-restore]:has([data-returning-home]) .home-hero-comp { margin-top: 0.5r
 [data-restore] .d2-band__count, [data-restore] .d2-band__note { color: var(--color-violet-100); }
 [data-restore] .d2-band__count b { color: var(--color-violet-50); }
 [data-restore] .d2-band__mine { color: var(--color-gold-300); }
+
+/* -- Explore habitats (lane 1): selector chips, tiles, mystery tiles and the bottom sheet, on the restored plum ground. -- */
+.hx-chip { display: flex; min-height: 3rem; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 0.75rem; border: 1px solid color-mix(in srgb, var(--color-violet-500) 50%, transparent); background: color-mix(in srgb, var(--color-plum-800) 70%, transparent); padding: 4px 2px; color: var(--color-violet-100); }
+.hx-chip--on { border-color: var(--color-gold-500); background: color-mix(in srgb, var(--color-gold-500) 16%, var(--color-plum-800)); color: var(--color-gold-300); box-shadow: 0 0 0 1px var(--color-gold-500); }
+.hx-tile { position: relative; display: flex; min-height: 7.5rem; width: 100%; flex-direction: column; align-items: center; justify-content: flex-end; border-radius: 0.75rem; padding: 1.25rem 0.25rem 0.5rem; text-align: center; }
+.hx-tile--got { border: 2px solid color-mix(in srgb, var(--color-violet-400) 60%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--color-violet-700) 55%, var(--color-plum-800)), var(--color-plum-800)); color: var(--color-violet-50); }
+.hx-tile--mystery { border: 2px solid color-mix(in srgb, var(--color-violet-500) 40%, transparent); background: linear-gradient(180deg, #e9a8d8, #9b6fcf 55%, #5b3a8f); color: var(--color-plum-950); }
+.hx-tile--rare { border-style: dashed; }
+.hx-tile:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.hx-sheet { margin: auto 0 0; width: 100%; max-width: 28rem; margin-inline: auto; border: 0; border-radius: 1.5rem 1.5rem 0 0; background: linear-gradient(180deg, var(--color-plum-700), var(--color-plum-900)); padding: 0; max-height: 85dvh; overflow-y: auto; }
+.hx-sheet::backdrop { background: rgb(15 8 30 / 0.7); }

@@ -122,7 +122,7 @@ const GUIDES: Guide[] = [
 export default function PreparationsPage() {
   return (
     <main id="main" data-ground="midnight" data-shade="learn" className="mx-auto max-w-3xl px-4 py-8">
-      <PageAtmosphere theme="learn" />
+      <PageAtmosphere theme="home" />
       <nav aria-label="Breadcrumb" className="mb-4">
         <Link href="/learn" className="text-xs font-semibold text-violet-300 hover:text-gold-400">
           ← Learn
