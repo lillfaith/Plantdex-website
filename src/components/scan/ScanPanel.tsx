@@ -614,7 +614,7 @@ export function ScanPanel() {
       */}
 
       <section aria-label="Identify a plant">
-        <ScanCollectGate signedIn={!!user} compact />
+        {scanStage !== 'consent' && <ScanCollectGate signedIn={!!user} compact />}
         <div hidden={!showCapture}>
           <ScanStageCapture
             key={cameraKey}
@@ -666,7 +666,7 @@ export function ScanPanel() {
             onBack={() => setConsentRequested(false)}
           />
         )}
-        <p className="mt-2 text-center text-xs text-violet-300" aria-live="polite">
+        <p hidden={scanStage === 'consent' || scanStage === 'review'} className="mt-2 text-center text-xs text-violet-300" aria-live="polite">
           {outOfScans
             ? 'You have used all of today\u2019s scans. They reset at midnight UTC.'
             : consentPending
@@ -677,7 +677,7 @@ export function ScanPanel() {
         </p>
       </section>
 
-      <ScanGoal progress={progress} ready={ready} allowance={allowance} />
+      {scanStage !== 'consent' && <ScanGoal progress={progress} ready={ready} allowance={allowance} />}
 
       {/*
         THE ANSWER REGION, AND WHY IT IS ONE ELEMENT.
@@ -697,7 +697,7 @@ export function ScanPanel() {
       */}
       <div ref={answerRef} className="scroll-mt-4 space-y-5">
         {/* Unconditional, and above every result. Never gated on a score. */}
-        {!cautionInList && <ScanCaution />}
+        {!cautionInList && scanStage !== 'consent' && <ScanCaution />}
 
         {/*
           WHAT IS HAPPENING, WHERE THE ANSWER WILL BE.

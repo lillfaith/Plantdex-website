@@ -84,21 +84,22 @@ export function ProviderConsent({
     <section
       aria-labelledby="scan-consent-heading"
       data-ui-placeholder="provider-consent"
-      className="panel space-y-3 p-4 pr-5"
+      data-consent-sheet="true"
+      className="space-y-3 rounded-3xl border border-violet-500/60 bg-gradient-to-b from-violet-900/80 to-plum-900 p-5 text-violet-100 shadow-[0_0_0_3px_var(--color-plum-950)]"
     >
       <h3
         id="scan-consent-heading"
-        className="font-display text-lg leading-snug font-bold text-gold-plate [overflow-wrap:anywhere]"
+        className="font-display text-xl leading-snug font-extrabold text-violet-50 [overflow-wrap:anywhere]"
       >
         {CONSENT_COPY.heading}
       </h3>
-      <p className="text-sm leading-relaxed text-violet-200">{consentBodyFor(process.env.NEXT_PUBLIC_IDENTIFICATION_PROVIDER)}</p>
-      {photoCount !== undefined && (
-        <p className="text-sm font-semibold text-violet-100" data-consent-count="true">
-          {photoCount} {photoCount === 1 ? 'photo' : 'photos'} will be sent.
-        </p>
-      )}
-      <p className="text-sm">
+      <p className="text-sm leading-relaxed text-violet-100">{consentBodyFor(process.env.NEXT_PUBLIC_IDENTIFICATION_PROVIDER)}</p>
+      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+        {photoCount !== undefined && (
+          <span className="font-bold text-violet-50" data-consent-count="true">
+            {photoCount} {photoCount === 1 ? 'photo' : 'photos'} will be sent.
+          </span>
+        )}
         <Link
           href={CONSENT_PRIVACY_HREF}
           className="font-semibold text-gold-400 underline underline-offset-2 hover:text-gold-300"
@@ -106,26 +107,29 @@ export function ProviderConsent({
           {CONSENT_COPY.privacyLink}
         </Link>
       </p>
-      <div className="flex flex-col gap-2 min-[400px]:flex-row">
+      <div className="flex flex-col gap-2 pt-1">
         <button
           type="button"
           onClick={onAccept}
-          className="min-h-11 rounded-full border border-gold-500 bg-gold-500/15 px-5 text-sm font-bold text-gold-300 hover:bg-gold-500/25"
+          data-consent-primary="true"
+          className="arcade-key min-h-12 rounded-full bg-gold-400 px-5 text-base font-extrabold text-plum-950 hover:bg-gold-300"
         >
           {CONSENT_COPY.accept}
         </button>
-        <button
-          type="button"
-          onClick={onDecline}
-          className="min-h-11 rounded-full border border-violet-500 px-5 text-sm font-bold text-violet-100 hover:bg-violet-600/30"
-        >
-          {CONSENT_COPY.decline}
-        </button>
-        {onBack && (
-          <button type="button" onClick={onBack} className="min-h-11 rounded-full px-5 text-sm font-semibold text-violet-300 underline underline-offset-2">
-            Back to photos
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={onDecline}
+            className="min-h-11 rounded-full border border-violet-400/70 px-5 text-sm font-bold text-violet-100 hover:bg-violet-600/30"
+          >
+            {CONSENT_COPY.decline}
           </button>
-        )}
+          {onBack && (
+            <button type="button" onClick={onBack} className="min-h-11 rounded-full px-4 text-sm font-semibold text-violet-200 underline underline-offset-2">
+              Back to photos
+            </button>
+          )}
+        </div>
       </div>
       {/* ONLY after the player pressed "Not now". It used to be able to appear before any decision. */}
       {declined && (

@@ -207,6 +207,12 @@ export function ObservationPhotos({
   const showAngles = !cameraOn || count > 0 || anglesOpen;
   const slotHidden = (index: number): boolean => index > 0 && !showAngles;
 
+  const identifyBadge = isIdentifyOnly(mode) && (
+    <span data-identify-only="true" className="pd-badge mr-2 !min-h-0 !px-2 !py-0.5 !text-[0.72rem]">
+      {IDENTIFY_ONLY_LABEL}
+    </span>
+  );
+
   return (
     <div className="space-y-3">
       {/*
@@ -219,11 +225,7 @@ export function ObservationPhotos({
           <div className="min-w-0">
             <h2 className="font-display text-xl leading-tight font-extrabold text-violet-50">Your discovery</h2>
             <p className="mt-0.5 text-xs leading-snug font-semibold text-violet-200">
-              {isIdentifyOnly(mode) && (
-                <span data-identify-only="true" className="pd-badge mr-2 !min-h-0 !px-2 !py-0.5 !text-[0.72rem]">
-                  {IDENTIFY_ONLY_LABEL}
-                </span>
-              )}
+              {identifyBadge}
               One photo is enough. Extra angles are optional.
             </p>
           </div>
@@ -244,11 +246,7 @@ export function ObservationPhotos({
           <PlantdexIcon name="scan" />
         </span>
         <span>
-          {isIdentifyOnly(mode) && (
-            <span data-identify-only="true" className="pd-badge mr-2 !min-h-0 !px-2 !py-0.5 !text-[0.72rem]">
-              {IDENTIFY_ONLY_LABEL}
-            </span>
-          )}
+          {identifyBadge}
           {captureInstruction(mode)}
         </span>
       </p>
