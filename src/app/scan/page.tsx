@@ -4,6 +4,7 @@ import { ScanScout } from '@/components/scan/ScanScout';
 import { CollectFlow } from '@/components/scan/CollectFlow';
 import { PlantdexIcon } from '@/components/icons/PlantdexIcon';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
+import { ScanIntroGate } from '@/components/scan/ScanIntroGate';
 import { ContaminationNote, SafetyNotice } from '@/components/SafetyNotice';
 
 export const metadata: Metadata = {
@@ -42,6 +43,7 @@ export default function ScanPage() {
         `shrink-0` because a flex sibling with an intrinsic aspect ratio gives up its width
         first and squashes to a sliver the moment the heading wants more room.
       */}
+      <ScanIntroGate>
       <div className="relative flex flex-col items-center text-center">
         <span
           aria-hidden="true"
@@ -77,10 +79,13 @@ export default function ScanPage() {
         The answer is a suggestion to check, not a verdict.
       </p>
 
+      </ScanIntroGate>
+
       <div className="mt-4">
         <ScanPanel />
       </div>
 
+      <ScanIntroGate>
       {/* The explainer is expandable and BELOW the camera, so the first thing on a phone is the shutter. */}
       <details className="mx-auto mt-6 w-full max-w-md rounded-2xl border border-violet-500/40 px-3 py-2" data-scan-tutorial="true">
         <summary className="min-h-11 cursor-pointer py-2 text-sm font-bold text-violet-100">How collecting works</summary>
@@ -101,6 +106,7 @@ export default function ScanPage() {
         */}
         <ContaminationNote />
       </div>
+      </ScanIntroGate>
     </main>
   );
 }

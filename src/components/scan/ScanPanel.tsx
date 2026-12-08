@@ -23,6 +23,7 @@ import { localDateKey } from '@/lib/research';
 import { ScanStageCapture } from './ScanStageCapture';
 import { ScanStageConsent } from './ScanStageConsent';
 import { stageFor } from '@/lib/scan-stage';
+import { publishScanStage } from '@/lib/scan-stage-store';
 import { assetPath } from '@/lib/asset-path';
 import { ScanGoal } from './ScanGoal';
 import { useScanAllowance } from '@/lib/scan-allowance';
@@ -587,6 +588,10 @@ export function ScanPanel() {
     confirmed: !!confirmed,
   });
   const showCapture = scanStage === 'capture' || scanStage === 'review';
+  useEffect(() => {
+    publishScanStage({ stage: scanStage, photoCount: photos.length });
+  }, [scanStage, photos.length]);
+  useEffect(() => () => publishScanStage({ stage: 'capture', photoCount: 0 }), []);
 
   /*
    * DERIVED ON RENDER, FROM THE RESULT ITSELF. No state and nothing stored: the summary is a
@@ -642,7 +647,7 @@ export function ScanPanel() {
           anything is the instant before the tap, which is here. Short enough to be REMEMBERED
           through that handoff.
         */}
-        <p className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-mystery-pink">
+        <p hidden={scanStage === 'review'} className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-mystery-pink">
           <span aria-hidden="true" className="pixel-rule w-4 shrink-0" />
           Fill the frame with one plant
         </p>

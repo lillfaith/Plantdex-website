@@ -4874,7 +4874,9 @@ body {
   width: 100%;
   max-width: 100%;
   position: relative;
-  overflow-x: hidden;
+  /* V12: `hidden` here made <body> a scroll container (overflow-y computes to auto), so every `position: sticky`
+     bar in the app stuck to a box that never scrolls and never stuck. `html` keeps the width lock; body only clips. */
+  overflow-x: clip;
   padding-top: env(safe-area-inset-top, 0px);
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
@@ -4906,7 +4908,7 @@ body::before {
   position: fixed;
   inset: 0 0 auto 0;
   height: var(--pd-sat);
-  background: var(--color-plum-950);
+  background: #170d2b; /* the app ground = capacitor.config backgroundColor, so the scrim is invisible at rest */
   z-index: 55; /* over page content and the fixed nav/marks (z-40), under the walkthrough card and dialogs */
   pointer-events: auto; /* nothing is tappable under the clock, and it makes the scrim hit-testable for the QA audit */
 }

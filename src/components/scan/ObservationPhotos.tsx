@@ -178,6 +178,19 @@ export function ObservationPhotos({
   );
 
   const count = SLOTS.filter((slot) => held[slot.key]).length;
+  /** The focused review stage: something is held and the live camera path is on. */
+  const reviewing = cameraOn && count > 0;
+  const clearAll = () => {
+    setHeld((current) => {
+      for (const one of Object.values(current)) if (one) URL.revokeObjectURL(one.url);
+      return {};
+    });
+    setDuplicate(null);
+    setDuplicateKey(null);
+    setCapturingSlot(null);
+    setAnglesOpen(false);
+    onChange([]);
+  };
   /*
    * THE FLOOR FOLLOWS THE CHANNEL. Every photograph from the in-app camera is a collect
    * observation, which needs ONE; add a library photo and it is a lookup, which keeps two.
@@ -201,6 +214,31 @@ export function ObservationPhotos({
         into a single answer, so photographs of two different plants produce a confident
         result about neither. It sits above the slots because it governs all of them.
       */}
+      {reviewing ? (
+        <div data-review-header="true" className="flex items-start justify-between gap-3" data-capture-mode={mode}>
+          <div className="min-w-0">
+            <h2 className="font-display text-xl leading-tight font-extrabold text-violet-50">Your discovery</h2>
+            <p className="mt-0.5 text-xs leading-snug font-semibold text-violet-200">
+              {isIdentifyOnly(mode) && (
+                <span data-identify-only="true" className="pd-badge mr-2 !min-h-0 !px-2 !py-0.5 !text-[0.72rem]">
+                  {IDENTIFY_ONLY_LABEL}
+                </span>
+              )}
+              One photo is enough. Extra angles are optional.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={clearAll}
+            disabled={disabled}
+            aria-label="Cancel and discard these photos"
+            data-scan-cancel="true"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-violet-500/70 text-lg font-extrabold text-violet-100 hover:bg-violet-600/30 disabled:opacity-60"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      ) : (
       <p className="flex items-center gap-3 holo-border rounded-full px-4 py-2.5 text-sm leading-snug text-violet-100" data-capture-mode={mode}>
         <span aria-hidden="true" className="shrink-0 text-2xl text-violet-300">
           <PlantdexIcon name="scan" />
@@ -214,6 +252,7 @@ export function ObservationPhotos({
           {captureInstruction(mode)}
         </span>
       </p>
+      )}
 
       <ol className="grid grid-cols-2 gap-3">
         {SLOTS.map((slot, index) => {
@@ -234,12 +273,19 @@ export function ObservationPhotos({
                   data-slot-role={index === 0 ? 'primary' : 'optional'}
                   data-held={one ? 'true' : 'false'}
                   className={`photo-slot relative block w-full overflow-hidden transition-colors disabled:opacity-60 ${
-                    index === 0 ? 'min-h-[9.5rem] sm:min-h-[11rem]' : 'aspect-[4/3]'
+                    index === 0 ? (reviewing ? 'h-[min(34dvh,17rem)]' : 'min-h-[9.5rem] sm:min-h-[11rem]') : reviewing ? 'aspect-[16/10]' : 'aspect-[4/3]'
                   } ${active ? 'photo-slot-next' : ''}`}
                 >
                   {one ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={one.url} alt="" className={`w-full object-cover ${index === 0 ? "h-[9.5rem] sm:h-[11rem]" : "h-full"}`} />
+                    <>
+                    <img src={one.url} alt="" className={`w-full object-cover ${index === 0 ? (reviewing ? 'h-full' : 'h-[9.5rem] sm:h-[11rem]') : 'h-full'}`} />
+                    {reviewing && (
+                      <span aria-hidden="true" className="absolute right-2 bottom-2 rounded-full bg-plum-950/85 px-2.5 py-1 text-[0.72rem] font-extrabold text-violet-50">
+                        Retake
+                      </span>
+                    )}
+                    </>
                   ) : (
                     <span aria-hidden="true" className="photo-slot-empty flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 text-center">
                       <CameraGlyph large={index === 0} />
