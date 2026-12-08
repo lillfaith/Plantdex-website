@@ -38,14 +38,15 @@ import { ScanCollectGate } from './ScanCollectGate';
 import { ScanOutcomeNotice, ScanReviewActions } from './ScanReviewActions';
 import { confirmFlight, confirmKey, confirmOutcomeKind, withReturnTo, type ScanOutcomeKind } from '@/lib/scan-first-find';
 import { meetsReceiptFloor } from '@/lib/observation-capture-receipt';
+import { haptic } from '@/lib/haptics';
 import { SaveToSeedShelf } from '../seedshelf/SaveToSeedShelf';
 import { useProviderConsent } from './ProviderConsent';
 import {
   CAMERA_OFF_NOTICE,
-  COLLECT_NOTE,
   FLOW_STEPS,
   LOOKUP_NOTICE,
   SIGNED_OUT_NOTICE,
+  captureChannelNote,
   channelForPhotos,
   collectAllowed,
   currentStep,
@@ -409,6 +410,7 @@ export function ScanPanel() {
       }
 
       setResult(answer);
+      if (answer.outcome === 'matched') haptic('match');
       // The server's own count, kept so the page can show what is left before the next tap.
       if (typeof answer.remaining === 'number') recordAllowance(answer.remaining, answer.limit);
       // Bare outcome counts. No species and no score travel — "how often does a scan find
@@ -654,13 +656,7 @@ export function ScanPanel() {
             data-ui-placeholder="capture-channel"
             className="mt-3 text-center text-xs font-semibold text-violet-200"
           >
-            {channelForPhotos(photos) === 'collect'
-              ? COLLECT_NOTE
-              : photos.length > 0
-                ? null
-                : user
-                  ? 'Camera preview (test). Photos taken with the in-app camera can collect a new card; library photos identify only.'
-                  : 'Camera preview (test). Sign in to collect a new card from an in-app camera photo; signed out, scans identify only.'}
+            {captureChannelNote({ channel: channelForPhotos(photos), photoCount: photos.length, signedIn: !!user })}
           </p>
         )}
 

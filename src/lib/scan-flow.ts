@@ -65,3 +65,15 @@ export const SIGNED_OUT_NOTICE = {
 
 export const COLLECT_NOTE =
   'Taken with the in-app camera. That makes it eligible to collect; it is not proof of where the plant was.';
+
+/**
+ * The one line under the capture controls that says what a photograph can do. Presentation reads this
+ * and never composes its own: no word here is a test label and none may reappear in a shipped build.
+ */
+export function captureChannelNote(opts: { channel: ObservationChannel; photoCount: number; signedIn: boolean }): string | null {
+  if (opts.channel === 'collect') return COLLECT_NOTE;
+  if (opts.photoCount > 0) return null;
+  return opts.signedIn
+    ? 'Photos taken with the in-app camera can collect a new card; library photos identify only.'
+    : 'Sign in to collect a new card from an in-app camera photo; signed out, scans identify only.';
+}

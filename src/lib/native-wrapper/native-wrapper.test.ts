@@ -152,3 +152,24 @@ describe('the wrapper stays out of the static export', () => {
     expect(found).toEqual([]);
   });
 });
+
+describe('V1.1 scan copy and haptics', () => {
+  it('no shipped scan copy carries a test label', async () => {
+    const { captureChannelNote } = await import('../scan-flow');
+    for (const signedIn of [true, false]) {
+      for (const channel of ['collect', 'lookup', 'unspecified'] as const) {
+        expect(captureChannelNote({ channel, photoCount: 0, signedIn }) ?? '').not.toMatch(/\(test\)|preview/i);
+      }
+    }
+  });
+  it('haptic is a no-op without a native shell, for every kind', async () => {
+    const { haptic } = await import('../haptics');
+    for (const kind of ['tap', 'success', 'capture', 'match'] as const) expect(haptic(kind, {})).toBe('none');
+    expect(haptic('capture', { nativeImpact: () => undefined })).toBe('native');
+    expect(haptic('capture', { nativeImpact: () => undefined, reducedMotion: true })).toBe('none');
+  });
+  it('a native camera failure never falls back to the web preview', async () => {
+    const { captureStateCopy } = await import('../scan-capture-copy');
+    expect(captureStateCopy('error', { native: true }).message).toMatch(/could not take a photo/);
+  });
+});
