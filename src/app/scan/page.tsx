@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { ScanPanel } from '@/components/scan/ScanPanel';
 import { CollectFlow } from '@/components/scan/CollectFlow';
-import { PlantdexIcon } from '@/components/icons/PlantdexIcon';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 import { ScanIntroGate } from '@/components/scan/ScanIntroGate';
 import { SafetyNotice } from '@/components/SafetyNotice';
@@ -54,7 +53,6 @@ export default function ScanPage() {
           <span className="scan-title-text">Identify a Plant</span>
           <span aria-hidden="true" className="scan-pip" />
         </h1>
-      </div>
       </div>
       {/*
         WHAT THIS SCANNER ACTUALLY ACCEPTS, WHICH IS NOT WHAT IT SAID. "see which cards it might

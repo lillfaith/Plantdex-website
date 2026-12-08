@@ -1,5 +1,6 @@
 'use client';
 
+import { countCountableSightings } from './sighting-dates';
 import { useSyncExternalStore } from 'react';
 import { supabase } from './supabase-client';
 import type { GrowthStage, NewSighting, Sighting } from './sightings';
@@ -173,9 +174,7 @@ export function useRemoteSightings(userId: string | undefined, herbId?: string):
 
 export function useRemoteSightingCounts(userId: string | undefined): Record<string, number> {
   const all = useRemoteSightings(userId);
-  const counts: Record<string, number> = {};
-  for (const sighting of all) counts[sighting.herbId] = (counts[sighting.herbId] ?? 0) + 1;
-  return counts;
+  return countCountableSightings(all);
 }
 
 /**

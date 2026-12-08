@@ -1,5 +1,6 @@
 'use client';
 
+import { countCountableSightings } from './sighting-dates';
 import { useMemo, useSyncExternalStore } from 'react';
 import { deletePhoto } from './photo-store';
 import type { Eligibility, SpeciesConfidence } from './plant-match';
@@ -245,8 +246,6 @@ export function useSightings(herbId?: string): Sighting[] {
 export function useSightingCounts(): Record<string, number> {
   const all = useSightings();
   return useMemo(() => {
-    const counts: Record<string, number> = {};
-    for (const sighting of all) counts[sighting.herbId] = (counts[sighting.herbId] ?? 0) + 1;
-    return counts;
+    return countCountableSightings(all);
   }, [all]);
 }
