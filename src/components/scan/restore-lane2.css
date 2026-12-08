@@ -154,7 +154,7 @@ dialog.pd-learn {
 }
 
 /* ---- Mastery: the final-form moment ---- */
-.earned-card.earned-card--final { max-height: min(30rem, calc(100dvh - 8rem)); max-width: 22rem; border-radius: 1.5rem; border: 1px solid color-mix(in srgb, var(--color-gold-500) 65%, transparent); color: var(--color-violet-100);
+.earned-card.earned-card--final { max-height: min(36rem, calc(100dvh - 5.75rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); max-width: 22rem; border-radius: 1.5rem; border: 1px solid color-mix(in srgb, var(--color-gold-500) 65%, transparent); color: var(--color-violet-100);
   background: radial-gradient(ellipse at 50% 30%, #4a2487 0%, #2a1252 62%, #1b0e33 100%); box-shadow: 0 0 30px rgb(255 213 74 / 0.28), 0 14px 34px -10px rgb(0 0 0 / 0.75); animation: earned-final-rise 420ms cubic-bezier(0.2, 0.8, 0.3, 1) both; }
 .earned-card.earned-card--final .earned-head { background: transparent; }
 .earned-card.earned-card--final .earned-kicker { display: none; }
@@ -163,7 +163,7 @@ dialog.pd-learn {
 .earned-card.earned-card--final .earned-rows { padding: 0 1rem 1rem; }
 .earned-row[data-earned-final] { flex-direction: column; align-items: center; text-align: center; gap: 0.25rem; padding-block: 0; position: relative; }
 .earned-ribbon { position: relative; padding: 0.15rem 1.1rem; border-radius: 9999px; background: linear-gradient(to right, #ffd54a, #ffb347); color: #3a2a00; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; box-shadow: 0 2px 0 rgb(0 0 0 / 0.3); }
-.earned-final-art { position: relative; width: min(14rem, 62vw); margin-top: 0.5rem; }
+.earned-final-art { position: relative; width: min(13rem, 56vw, 27dvh); margin-top: 0.5rem; }
 .earned-final-glow { position: absolute; inset: -10% -14% 6% -14%; background: radial-gradient(closest-side, rgb(255 226 140 / 0.55), rgb(255 159 207 / 0.16) 62%, transparent 76%); animation: pd-cel-glow-in 700ms ease-out 1 both; }
 .earned-final-sprite { position: relative; z-index: 10; width: 118%; margin: 0 -9% -22%; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45)); animation: earned-final-grow 700ms cubic-bezier(0.2, 0.8, 0.3, 1) 1 both; }
 .earned-card.earned-card--final .earned-title { color: var(--color-gold-300); font-size: 1.35rem; margin-top: 0.4rem; }
@@ -225,3 +225,5 @@ a.welcome-key.arcade-key, button.welcome-key.arcade-key {
 [data-l2='scan'] [data-scan-add-angle] { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; min-height: 2.75rem; }
 /* Once a photo is held the set is being REVIEWED: the continue key dominates, so the capture alternatives step aside. */
 [data-l2='scan'] [data-scan-stage='review'] [data-scan-library], [data-l2='scan'] [data-scan-stage='review'] [data-scan-add-angle] { display: none; }
+.earned-note { margin: 0.35rem 0 0; font-size: 0.8rem; font-weight: 700; color: var(--color-violet-200); }
+.earned-sub { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; font-size: 0.85rem; font-weight: 700; color: var(--color-gold-300); text-decoration: underline; text-underline-offset: 3px; }

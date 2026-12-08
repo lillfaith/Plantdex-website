@@ -118,7 +118,9 @@ const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 const MAX_ROWS = 3;
 
-function Row({ moment, labelled, settled, onDismiss }: { moment: EarnedMoment; labelled: boolean; settled: boolean; onDismiss: () => void }) {
+export interface Adventure { href: string; label: string; note: string }
+
+function Row({ moment, labelled, settled, onDismiss, adventure }: { moment: EarnedMoment; labelled: boolean; settled: boolean; onDismiss: () => void; adventure?: Adventure }) {
   const copy = describeMoment(moment);
   const showSprite = moment.kind === 'mastery' && hasSprite(moment.herbId);
   if (moment.kind === 'mastery' && showSprite) {
@@ -139,9 +141,15 @@ function Row({ moment, labelled, settled, onDismiss }: { moment: EarnedMoment; l
           {copy.detail}
           {tracksMastery(moment.herbId) && <span className="earned-xp"> +{XP_FOR_MASTERY} XP</span>}
         </p>
-        <Link href={gardenPlantHref(moment.herbId)} onClick={onDismiss} className="earned-cta">
-          See it in the Garden
+        {adventure && <p className="earned-note">{adventure.note}</p>}
+        <Link href={adventure?.href ?? gardenPlantHref(moment.herbId)} onClick={onDismiss} className="earned-cta">
+          {adventure?.label ?? 'See it in the Garden'}
         </Link>
+        {adventure && (
+          <Link href={gardenPlantHref(moment.herbId)} onClick={onDismiss} className="earned-sub">
+            See it in the Garden
+          </Link>
+        )}
       </li>
     );
   }
@@ -191,10 +199,12 @@ function MomentCard({
   moments,
   hidden,
   onDismiss,
+  adventure,
 }: {
   moments: EarnedMoment[];
   hidden: number;
   onDismiss: () => void;
+  adventure?: Adventure;
 }) {
   // Reduced motion starts at the end state. Safe on the server: the host renders nothing
   // there because the pending list is empty until the provider is ready.
@@ -266,7 +276,7 @@ function MomentCard({
       </div>
       <ul className="earned-rows">
         {moments.map((moment) => (
-          <Row key={moment.id} moment={moment} labelled={labelled} settled={settled} onDismiss={() => { touched.current = true; onDismiss(); }} />
+          <Row key={moment.id} moment={moment} labelled={labelled} settled={settled} adventure={adventure} onDismiss={() => { touched.current = true; onDismiss(); }} />
         ))}
       </ul>
       {hidden > 0 && <p className="earned-more">+{hidden} more</p>}
@@ -286,9 +296,12 @@ function MomentCard({
 export function EarnedMomentHost({
   moments,
   onAcknowledge,
+  adventure,
 }: {
   moments: EarnedMoment[];
   onAcknowledge: (id: string) => void;
+  /** Where mastery points next, from the committed collection. Optional: without it the one action is the Garden. */
+  adventure?: Adventure;
 }) {
   const first = moments[0];
   const blocked = useSyncExternalStore(subscribeDialogs, dialogOpen, () => false);
@@ -311,7 +324,7 @@ export function EarnedMomentHost({
   const shown = moments.slice(0, MAX_ROWS);
   return (
     <div className="earned-host">
-      <MomentCard key={first.id} moments={shown} hidden={moments.length - shown.length} onDismiss={dismiss} />
+      <MomentCard key={first.id} moments={shown} hidden={moments.length - shown.length} onDismiss={dismiss} adventure={adventure} />
     </div>
   );
 }

@@ -212,20 +212,20 @@ export function KnowledgeCheck({
                   role="group"
                 >
                   <figure>
-                    <div className="relative z-10 -mb-[22%] w-20">
+                    <div className="relative z-10 -mb-[22%] w-[clamp(5rem,24vw,7rem)]">
                       <PlantSprite herbId={herb.id} stage="sprout" alt="" fit frozen />
                     </div>
-                    <div className="w-24"><PixelIsland /></div>
-                    <figcaption>Sprout</figcaption>
+                    <div className="w-[clamp(5.5rem,27vw,8rem)]"><PixelIsland /></div>
+                    <figcaption>Before &middot; Sprout</figcaption>
                   </figure>
                   <span aria-hidden="true" className="pd-learn__dia" />
                   <figure>
                     {/* Mounted once, plays once; reduced motion removes the animation and leaves this final state. */}
-                    <div className="stage-grow relative z-10 -mb-[22%] w-28">
+                    <div className="stage-grow relative z-10 -mb-[22%] w-[clamp(8rem,40vw,12rem)]">
                       <PlantSprite herbId={herb.id} stage="growing" alt="" fit once />
                     </div>
-                    <div className="w-32"><PixelIsland /></div>
-                    <figcaption data-now>Growing</figcaption>
+                    <div className="w-[clamp(8rem,40vw,12rem)]"><PixelIsland /></div>
+                    <figcaption data-now>Now &middot; Growing</figcaption>
                   </figure>
                 </div>
               )}
@@ -256,7 +256,10 @@ export function KnowledgeCheck({
           )}
           {finished && passed && (
             <>
-              <Link href="/garden" className="d2-btn d2-btn--primary">
+              <Link href="/scan" className="d2-btn d2-btn--primary" data-learn-next="master">
+                Find it again to master it
+              </Link>
+              <Link href="/garden" className="pd-learn__back" data-learn-garden="true">
                 See it in the Garden
               </Link>
               <button type="button" className="pd-learn__back" onClick={() => dialogRef.current?.close()}>
