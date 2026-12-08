@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useAuth } from '@/state/AuthProvider';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { getCatalogueEntry } from '@/lib/catalogue';
+import { COLLECTIBLE_CARDS } from '@/lib/deck';
 import type { DiscoveryResult } from '@/lib/types';
 import { genusOf, type ScanCandidate } from '@/lib/plant-match';
 import { genusLabel, improvementHint, summariseScan } from '@/lib/scan-summary';
@@ -810,14 +811,14 @@ export function ScanPanel() {
                 <h3 className="font-display text-lg font-bold text-gold-plate">
                   {result.outcome === 'relatedOnly'
                     ? `A ${relatedGenus(result.candidates)}, but not the one on the card`
-                    : 'Not one of the 45 cards'}
+                    : `Not one of the ${COLLECTIBLE_CARDS.length} cards`}
                 </h3>
                 <div aria-hidden="true" className="pixel-rule mt-2 w-16" />
                 <p className="mt-2 text-sm leading-relaxed text-violet-200">
                   {result.outcome === 'relatedOnly'
                     ? 'The deck has a card for this group of plants, but it names a different species — so this cannot be logged as that card. Open it and compare for yourself.'
                     : result.candidates.length > 0
-                      ? 'We recognised the plant, but it is not in this collection. Plantdex covers 45 common wild species — most plants you photograph will not be among them.'
+                      ? `We recognised the plant, but it is not in this collection. Plantdex covers ${COLLECTIBLE_CARDS.length} common wild species — most plants you photograph will not be among them.`
                       : 'Nothing was recognised in that photograph. A closer shot of a single leaf or flower usually works better.'}
                 </p>
 

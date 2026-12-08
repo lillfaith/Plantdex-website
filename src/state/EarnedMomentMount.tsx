@@ -2,18 +2,20 @@
 
 import { EarnedMomentHost } from '@/components/ui/EarnedMomentHost';
 import { useHerbdex } from './HerbdexProvider';
-import { PRINTED_DECK_SIZE } from '@/lib/deck';
+import { overallProgress } from '@/lib/collection-progress';
 
 /**
  * Connects the provider's authoritative earned-moment queue to the host. Mount once in the shell,
  * inside `HerbdexProvider`. It renders nothing when the queue is empty.
  */
 export function EarnedMomentMount() {
-  const { earnedMoments, acknowledgeMoment, discoveredCount, masteredCount } = useHerbdex();
+  const { earnedMoments, acknowledgeMoment, state } = useHerbdex();
+  // Whole collectible catalogue (equals Collection 01's 45 in a default build); Field Cards are not camera-discoverable and are not counted.
+  const { discovered: discoveredCount, mastered: masteredCount, total: collectibleTotal } = overallProgress(state);
   // The next adventure comes from the committed collection, not from a script: more to find, or (the whole deck found) the habitats.
   const adventure =
-    discoveredCount < PRINTED_DECK_SIZE
-      ? { href: '/scan', label: 'Find your next plant', note: `${masteredCount} mastered \u00b7 ${discoveredCount} of ${PRINTED_DECK_SIZE} found` }
-      : { href: '/learn', label: 'Explore the habitats', note: `${masteredCount} of ${PRINTED_DECK_SIZE} mastered` };
+    discoveredCount < collectibleTotal
+      ? { href: '/scan', label: 'Find your next plant', note: `${masteredCount} mastered \u00b7 ${discoveredCount} of ${collectibleTotal} found` }
+      : { href: '/learn', label: 'Explore the habitats', note: `${masteredCount} of ${collectibleTotal} mastered` };
   return <EarnedMomentHost moments={earnedMoments} onAcknowledge={acknowledgeMoment} adventure={adventure} />;
 }

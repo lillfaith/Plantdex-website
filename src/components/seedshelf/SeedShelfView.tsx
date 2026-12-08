@@ -12,6 +12,7 @@ import {
   type SeedShelfEntry,
 } from '@/lib/seed-shelf';
 import { track } from '@/lib/analytics';
+import { COLLECTIBLE_CARDS } from '@/lib/deck';
 import { planShelfRows, type ShelfRow } from '@/lib/shelf-layout';
 import type { HerbdexState } from '@/lib/types';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
@@ -120,7 +121,7 @@ export function SeedShelfView() {
               </p>
               <p className="mt-3 text-sm text-violet-200">Your shelf is empty.</p>
               <p className="mt-1 text-sm leading-relaxed text-violet-300">
-                Identify a plant that isn&apos;t one of the 45 cards and you can keep it here.
+                Identify a plant that isn&apos;t one of the {COLLECTIBLE_CARDS.length} cards and you can keep it here.
               </p>
               <Link
                 href="/scan"

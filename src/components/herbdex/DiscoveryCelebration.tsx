@@ -23,7 +23,7 @@ import { consumeJustUnlocked } from '@/lib/unlocked-field-cards';
 import { levelUpId } from '@/lib/earned-moments';
 import { markAnnounced } from '@/lib/earned-moments-store';
 import { useHerbdex } from '@/state/HerbdexProvider';
-import { PRINTED_DECK_SIZE } from '@/lib/deck';
+import { overallProgress } from '@/lib/collection-progress';
 import { REVEAL_BEATS, gardenPlantHref, type RevealPhase } from '@/lib/card-reveal-beats';
 
 /**
@@ -229,7 +229,9 @@ export function DiscoveryCelebration({
     return () => timers.forEach(clearTimeout);
   }, [leveledUp, skipped]);
 
-  const { discoveredCount, stageOf, ready } = useHerbdex();
+  const { state: herbdexState, stageOf, ready } = useHerbdex();
+  // Across every collectible card, so finding an expansion card moves the count it is shown against.
+  const { discovered: discoveredCount, total: collectibleTotal } = overallProgress(herbdexState);
   const inGarden = tracksMastery(herb.id);
   const companion = inGarden ? (hasSprite(herb.id) ? 'sprite' : 'soon') : null;
   const currentStage = ready ? stageOf(herb.id) : null;
@@ -511,7 +513,7 @@ export function DiscoveryCelebration({
             {companion === 'sprite' && ready && (
               <p className="mt-1 text-xs font-semibold text-violet-200 tabular-nums">
                 {/* A card that "joined your Garden" is planted by definition: never print a count that excludes it. */}
-                {Math.max(discoveredCount, 1)} of {PRINTED_DECK_SIZE} planted
+                {Math.max(discoveredCount, 1)} of {collectibleTotal} planted
               </p>
             )}
           </section>
@@ -591,7 +593,7 @@ export function DiscoveryCelebration({
             </p>
             {inGarden && (
               <p className="mt-1 text-xs font-semibold text-violet-200" data-celebration-changed="true">
-                Collection {discoveredCount} of {PRINTED_DECK_SIZE} · {companion === 'sprite' ? 'a new seedling in your Garden' : 'companion coming soon'}
+                Collection {discoveredCount} of {collectibleTotal} · {companion === 'sprite' ? 'a new seedling in your Garden' : 'companion coming soon'}
               </p>
             )}
             {inGarden && (

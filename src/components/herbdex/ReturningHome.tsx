@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useHerbdex } from '@/state/HerbdexProvider';
-import { PRINTED_DECK_SIZE } from '@/lib/deck';
+import { overallProgress } from '@/lib/collection-progress';
 import { ACHIEVEMENTS } from '@/lib/achievements';
 import { progressForTask } from '@/lib/research';
 import { fieldCardProgress } from '@/lib/field-cards';
@@ -42,7 +42,9 @@ const WAITING_HREF: Record<HomeStateId, string> = {
 };
 
 export function ReturningHome({ deck }: { deck?: ReactNode }) {
-  const { state, progress, dailyTasks, standingTasks, world, discoveredCount } = useHerbdex();
+  const { state, progress, dailyTasks, standingTasks, world } = useHerbdex();
+  // Every collectible card (Collection 01 plus any active expansion); equals the printed 45 in a default build.
+  const found = overallProgress(state);
 
   const activeTask = [...dailyTasks, ...standingTasks]
     .map((task) => progressForTask(task, world))
@@ -86,7 +88,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
         </div>
         <p className="rh-xptext mt-1 text-sm text-violet-200">
           {progress.nextLevelXp !== null ? `${progress.xp.toLocaleString()} / ${progress.nextLevelXp.toLocaleString()} XP` : `${progress.xp.toLocaleString()} XP`}
-          {' \u00b7 '}{discoveredCount} of {PRINTED_DECK_SIZE} cards found
+          {' \u00b7 '}{found.discovered} of {found.total} cards found
         </p>
       </div>
 

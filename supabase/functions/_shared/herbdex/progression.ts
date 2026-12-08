@@ -1,5 +1,6 @@
 import type { Herb, HerbdexState, Rarity } from './types.ts';
-import { PRINTED_DECK_SIZE, getCollectibleCard, MAX_PRINTED_DECK_XP } from './deck.ts';
+import { COLLECTIBLE_CARDS, getCollectibleCard } from './deck.ts';
+import { EXPANSION_CARDS } from './expansion.ts';
 
 /**
  * THE SINGLE SOURCE OF TRUTH FOR XP AND LEVELS.
@@ -71,7 +72,7 @@ export interface LevelDefinition {
  *
  * The top level is reachable just short of a fully mastered deck (15,500 XP).
  */
-export const LEVELS: readonly LevelDefinition[] = [
+const BASE_LEVELS: readonly LevelDefinition[] = [
   { level: 1, name: 'Seedling', minXp: 0 },
   { level: 2, name: 'Sprout', minXp: 250 },
   { level: 3, name: 'Backyard Forager', minXp: 600 },
@@ -84,6 +85,28 @@ export const LEVELS: readonly LevelDefinition[] = [
   { level: 10, name: 'Deck Sage', minXp: 12_500 },
   { level: 11, name: 'Plantdex Grandmaster', minXp: 15_000 },
 ] as const;
+
+/**
+ * UPWARD EXTENSION FOR THE EXPANSION. PROPOSED VALUES, FLAGGED FOR THE OWNER - not a ruling.
+ *
+ * With the owner-approved expansion cards active, the collection alone can earn about 41,000 XP
+ * (8,750 + 13,500 face value, plus 150 per card for learning and mastery) against a ladder that
+ * tops out at 15,000, so the top level would be reached with well over half of the collectible
+ * cards still unfound. These levels sit above every existing threshold; nothing existing is
+ * re-tuned, so no player is demoted and every Field Card threshold (600-14,000) stays where it is.
+ *
+ * They exist ONLY while expansion cards are in the catalogue. A default (public) build keeps the
+ * 11-level ladder exactly, so a player there at 15,500+ XP (Field Research has no ceiling) does
+ * not change level on activation day of anything.
+ */
+export const EXPANSION_LEVELS: readonly LevelDefinition[] = [
+  { level: 12, name: 'Meadow Warden', minXp: 20_000 },
+  { level: 13, name: 'Forest Sage', minXp: 26_000 },
+  { level: 14, name: 'Plantdex Luminary', minXp: 33_000 },
+] as const;
+
+export const LEVELS: readonly LevelDefinition[] =
+  EXPANSION_CARDS.length > 0 ? [...BASE_LEVELS, ...EXPANSION_LEVELS] : BASE_LEVELS;
 
 export const MAX_LEVEL = LEVELS[LEVELS.length - 1]!.level;
 
@@ -224,4 +247,6 @@ export function xpForHerb(herb: Herb): number {
  * the level ladder is anchored to, because the ladder should be climbable by collecting,
  * without research being mandatory.
  */
-export const MAX_COLLECTION_XP = MAX_PRINTED_DECK_XP + PRINTED_DECK_SIZE * (XP_FOR_LEARNING + XP_FOR_MASTERY);
+export const MAX_COLLECTION_XP =
+  COLLECTIBLE_CARDS.reduce((sum, herb) => sum + herb.xp, 0) +
+  COLLECTIBLE_CARDS.length * (XP_FOR_LEARNING + XP_FOR_MASTERY);
