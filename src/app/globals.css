@@ -4972,3 +4972,23 @@ dialog:has(.ff-celebrate) { padding-top: calc(1rem + env(safe-area-inset-top, 0p
 #profile > [role='tablist'] { gap: 4px; border-bottom: 0; padding-bottom: 4px; }
 .pd-h1 { overflow-wrap: normal !important; word-break: normal; hyphens: manual; }
 @media (max-width: 340px) { .pd-h1 { font-size: 26px; } }
+
+/* ---- V12 B4: learning moment. The dialog ground is plum; the question and feedback sit on a localized ivory card. ---- */
+dialog.pd-learn { background: var(--d2-plum-950); color: var(--d2-lav-100); --d2-focus: #fff; }
+.pd-learn__leave { color: var(--d2-lav-100); }
+.pd-learn__body { background: var(--d2-ivory); color: var(--d2-ink); border-radius: var(--eh-radius); margin: 8px var(--d2-gutter, 16px) 8px; width: auto; max-width: none; padding: 14px 16px 24px; box-shadow: 0 0 0 1px var(--d2-gold-700); --d2-focus: var(--d2-plum-950); }
+@media (min-width: 640px) { .pd-learn__body { max-width: 40rem; width: 100%; margin: 8px auto; } }
+.pd-learn__opt { border-radius: 12px; }
+.pd-learn__fb { border-radius: 0 10px 10px 0; }
+
+/* ---- V12 pixel framing: soft surfaces keep a stepped, 8-bit edge so the app reads as a collecting GAME. The card and companion stay the stars. ---- */
+.eh-reading, .pd-uses, .pd-learn__body {
+  --px: 4px;
+  clip-path: polygon(0 var(--px), var(--px) var(--px), var(--px) 0, calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px), 100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px)) 100%, var(--px) 100%, var(--px) calc(100% - var(--px)), 0 calc(100% - var(--px)));
+  border-radius: 0;
+}
+.pd-card::before, .pd-card::after { content: ''; position: absolute; z-index: 4; width: 8px; height: 8px; background: var(--d2-gold-300); pointer-events: none; box-shadow: 8px 0 0 -2px var(--d2-gold-700); }
+.pd-card::before { left: -12px; top: -12px; }
+.pd-card::after { right: -12px; bottom: -12px; transform: rotate(180deg); }
+.pd-eyebrow::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--d2-gold-300); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); vertical-align: 0; }
+.d2-btn, .pd-btn { image-rendering: pixelated; }
