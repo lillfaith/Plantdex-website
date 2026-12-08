@@ -17,6 +17,7 @@
     "build:product": "python3 scripts/build_product_photos.py",
     "build:deck": "python3 scripts/build_deck.py",
     "build:sprites": "python3 scripts/build_sprites.py",
+    "build:regions": "python3 -I scripts/regions/build_species_regions.py",
     "build:structures": "python3 scripts/chemistry/build_structures.py",
     "sync:edge-shared": "node scripts/sync-edge-shared.mjs",
     "check:edge": "npx --yes deno@2 check supabase/functions/*/index.ts",
