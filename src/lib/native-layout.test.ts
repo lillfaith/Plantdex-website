@@ -17,4 +17,10 @@ describe('native layout root (V1.1)', () => {
     expect(v11).toMatch(/touch-action: pan-y/);
     expect(v11).toMatch(/body \{[^}]*width: 100%/);
   });
+  it('V12: a non-scrolling scrim owns the status-bar inset, and dialogs never draw into the insets', () => {
+    const v12 = css.slice(css.indexOf('V12 STATUS-BAR SCRIM'));
+    expect(v12).toMatch(/body::before \{[^}]*position: fixed[^}]*height: var\(--pd-sat\)/);
+    expect(v12).toMatch(/--pd-sat: env\(safe-area-inset-top/);
+    expect(v12).toMatch(/dialog:modal[^{]*\{[^}]*safe|dialog:modal[^{]*\{[^}]*--pd-sat/);
+  });
 });

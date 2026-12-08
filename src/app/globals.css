@@ -4887,3 +4887,36 @@ body {
 dialog.pd-learn, dialog:has(.ff-celebrate) { padding-top: max(env(safe-area-inset-top, 0px), 0px); box-sizing: border-box; }
 dialog:has(.ff-celebrate) { padding-top: calc(1rem + env(safe-area-inset-top, 0px)); }
 .nav-bar { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+
+/* ================= V12 STATUS-BAR SCRIM + DIALOG INSETS (lane A) =================
+   ROOT CAUSE of "content drawn under the status bar" in the v11 build: the WKWebView draws edge to edge
+   (contentInset 'never', viewport-fit=cover) and the only top-inset handling was `body { padding-top }`.
+   Padding lives in the DOCUMENT, so it is correct at scroll 0 and scrolls away with everything else: any
+   scrolled page puts headings and buttons straight under the clock. The inset therefore needs a layer that
+   does NOT scroll: a fixed scrim exactly as tall as the inset, in the plum ground, above page content and
+   below every dialog (dialogs are in the top layer and carry their own inset, below). The body padding
+   stays: it is what puts the first line below the scrim at scroll 0.
+   --pd-sat is the one name for the inset; nothing else hardcodes a top offset. */
+:root {
+  --pd-sat: env(safe-area-inset-top, 0px);
+  --pd-sab: env(safe-area-inset-bottom, 0px);
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--pd-sat);
+  background: var(--color-plum-950);
+  z-index: 55; /* over page content and the fixed nav/marks (z-40), under the walkthrough card and dialogs */
+  pointer-events: auto; /* nothing is tappable under the clock, and it makes the scrim hit-testable for the QA audit */
+}
+/* A modal never draws into either inset: capped to the safe height, centred by the UA margins. Full-screen
+   sheets that need the whole height use `.pd-fullscreen`, which pads by the insets instead. */
+dialog:modal:not(.pd-fullscreen):not(.pd-learn):not(:has(.ff-celebrate)) {
+  max-height: calc(100dvh - var(--pd-sat) - var(--pd-sab) - 0.5rem);
+}
+dialog.pd-fullscreen {
+  box-sizing: border-box;
+  padding-top: var(--pd-sat);
+  padding-bottom: var(--pd-sab);
+}

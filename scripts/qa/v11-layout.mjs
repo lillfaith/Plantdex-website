@@ -6,8 +6,8 @@
  *  - the document may not be wider than the viewport, MEASURED WITH THE ROOT CLIP REMOVED so a hidden
  *    offender still fails (the clip is a safety net, not the fix);
  *  - the bottom nav must end inside the viewport and every nav item must be inside the width.
- * Safe-area insets cannot be faked through env() in Chromium; the CSS is checked for the env() terms in
- * the unit test instead (src/lib/native-layout.test.ts). Exit code 1 on any failure.
+ * V12: env() safe-area terms are rewritten to fixed pixel insets (47 top / 34 bottom) in served CSS, and the
+ * page is scrolled while hit-testing the top inset: only the status-bar scrim may be there. Exit code 1 on any failure.
  */
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -25,11 +25,14 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/
 const routes = [];
 for (const e of await readdir(OUT, { withFileTypes: true })) if (e.isDirectory() && !e.name.startsWith('_') && !e.name.startsWith('__')) { try { await stat(join(OUT, e.name, 'index.html')); routes.push('/' + e.name + '/'); } catch {} }
 routes.unshift('/');
+const SAT = 47, SAB = 34; // iPhone 14/15 insets
 const sizes = [[390, 844, 1], [320, 568, 1], [320, 568, 2]];
 let failures = 0; if (shotsAt) await mkdir(shotsAt, { recursive: true });
 for (const [w, h, zoom] of sizes) {
   const c = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
   await c.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' }, body: '[]' }));
+  // V12: Chromium cannot fake env(); rewrite the inset terms in served CSS so the real rules run with real-device insets.
+  await c.route(/^http:\/\/127\.0\.0\.1.*\.css(\?.*)?$/, async (r) => { const resp = await r.fetch(); let t = await resp.text(); t = t.replace(/env\(safe-area-inset-top(?:,\s*0px)?\)/g, `${SAT}px`).replace(/env\(safe-area-inset-bottom(?:,\s*0px)?\)/g, `${SAB}px`); await r.fulfill({ response: resp, body: t }); });
   await c.addInitScript(() => { try { localStorage.setItem('plantdex.welcome.v1:device', 'seen'); localStorage.setItem('plantdex.walkthrough.v1:device', 'done'); } catch {} });
   const page = await c.newPage();
   for (const r of routes) {
@@ -49,6 +52,19 @@ for (const [w, h, zoom] of sizes) {
       const items = [...document.querySelectorAll('.nav-bar a')].map((a) => a.getBoundingClientRect());
       return { vw, sw, wide, navBottom: nb ? Math.round(nb.bottom) : null, navVisible: !!nb && getComputedStyle(nav).display !== 'none', itemsOut: items.filter((b) => b.right > vw + 1 || b.left < -1).length, vh: innerHeight, top: document.body.getBoundingClientRect().top };
     });
+    // V12: scroll down and assert nothing but the scrim (body/html) is hit-testable inside the top inset.
+    const under = await page.evaluate(async (sat) => {
+      const bad = []; const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+      for (const y of [0, 120, 400, 900, max]) {
+        window.scrollTo(0, Math.min(y, max)); await new Promise((r) => setTimeout(r, 60));
+        for (let py = 1; py < sat; py += 8) for (const px of [8, innerWidth / 2, innerWidth - 8]) {
+          const el = document.elementFromPoint(px, py);
+          if (el && el !== document.body && el !== document.documentElement) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).slice(0, 30)}@scroll${Math.round(scrollY)},${Math.round(px)}x${py}`);
+        }
+      }
+      window.scrollTo(0, 0); return bad.slice(0, 3);
+    }, SAT);
+    if (under.length) { failures++; console.log(`FAIL under-status-bar ${w}x${h} ${r} ${under.join(' | ')}`); }
     const bad = m.sw > m.vw + 1 || (m.navVisible && (m.navBottom > m.vh + 1 || m.itemsOut > 0));
     // 200% root text is ADVISORY (reported, not failing): Capacitor does not scale rem, only Safari text zoom does.
     const advisory = zoom === 2;
