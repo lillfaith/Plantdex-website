@@ -119,6 +119,8 @@
         "src/components/expansion/**",
         "src/lib/expansion.ts",
         "src/lib/expansion-gate.test.ts",
+        "src/lib/expansion-test-ops.test.ts",
+        "src/lib/research-expansion.test.ts",
         "supabase/functions/identify-plant/capture.ts",
         "src/lib/observation-capture-receipt.ts",
         "src/lib/observation-capture-receipt.test.ts",
