@@ -431,7 +431,7 @@ export function DiscoveryCelebration({
             <li key={name} aria-current={index === stepIndex ? 'step' : undefined} data-done={index <= stepIndex ? 'true' : 'false'} />
           ))}
         </ol>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           {!last && (
             <button
               type="button"
@@ -637,13 +637,13 @@ export function DiscoveryCelebration({
                 Keep looking around
               </button>
             )}
-            <div className="flex items-center justify-center gap-2">
+            <div className="pd-cel-secondary">
               {inGarden && (
-                <Link href={gardenHref} onClick={onClose} className="ff-btn ff-btn--secondary flex-1">
+                <Link href={gardenHref} onClick={onClose} className="ff-btn ff-btn--secondary">
                   Visit my Garden
                 </Link>
               )}
-              <button type="button" onClick={onClose} className="ff-btn ff-btn--tertiary flex-1">
+              <button type="button" onClick={onClose} className="ff-btn ff-btn--tertiary">
                 {next ? next.dismissLabel : 'Keep exploring'}
               </button>
             </div>
