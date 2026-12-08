@@ -9,16 +9,16 @@ A lower-case `*` after the letter marks a region the owner's provisional list na
 
 | Region | Established | Occasional | Insufficient | Pending |
 |---|---:|---:|---:|---:|
-| NF | 44 | 0 | 1 | 85 |
-| NE | 44 | 1 | 0 | 85 |
-| AP | 45 | 0 | 0 | 85 |
-| SE | 86 | 9 | 0 | 35 |
-| GC | 34 | 61 | 0 | 35 |
-| MW | 45 | 0 | 0 | 85 |
-| GP | 44 | 1 | 0 | 85 |
-| RM | 42 | 1 | 2 | 85 |
-| SW | 34 | 10 | 1 | 85 |
-| PC | 42 | 1 | 2 | 85 |
+| NF | 93 | 18 | 19 | 0 |
+| NE | 89 | 26 | 15 | 0 |
+| AP | 92 | 25 | 13 | 0 |
+| SE | 90 | 27 | 13 | 0 |
+| GC | 79 | 37 | 14 | 0 |
+| MW | 99 | 17 | 14 | 0 |
+| GP | 109 | 13 | 8 | 0 |
+| RM | 93 | 28 | 9 | 0 |
+| SW | 73 | 54 | 3 | 0 |
+| PC | 99 | 23 | 8 | 0 |
 
 ## Printed deck (45)
 
@@ -74,88 +74,88 @@ A lower-case `*` after the letter marks a region the owner's provisional list na
 
 | # | Species | NF | NE | AP | SE | GC | MW | GP | RM | SW | PC |
 |---:|---|---|---|---|---|---|---|---|---|---|---|
-| 57 | Eupatorium perfoliatum | P | P* | P* | E* | O* | P* | P | P | P | P |
-| 58 | Eutrochium fistulosum | P | P* | P* | E* | O* | P* | P | P | P | P |
-| 59 | Ceanothus americanus | P | P* | P* | E* | O | P* | P* | P | P | P |
-| 60 | Rudbeckia hirta | P | P* | P* | E* | O* | P* | P* | P* | P | P |
-| 61 | Pycnanthemum tenuifolium | P | P* | P* | E* | O* | P* | P | P | P | P |
-| 62 | Eriogonum fasciculatum | P | P | P | P | P | P | P | P | P* | P* |
-| 63 | Parthenium integrifolium | P | P* | P* | E* | O | P* | P* | P | P | P |
-| 64 | Pseudognaphalium obtusifolium | P | P* | P* | E* | O* | P* | P | P | P | P |
-| 65 | Nelumbo lutea | P | P* | P | E* | O* | P* | P* | P | P | P |
-| 66 | Erigeron annuus | P | P* | P* | E* | O* | P* | P* | P* | P | P* |
-| 67 | Rumex crispus | P | P* | P* | E* | O* | P* | P* | P* | P* | P* |
-| 68 | Plantago lanceolata | P | P* | P* | E* | O* | P* | P* | P* | P* | P* |
-| 69 | Artemisia vulgaris | P | P* | P* | O* | O | P* | P* | P* | P | P* |
-| 70 | Leonurus cardiaca | P | P* | P* | O* | O | P* | P* | P* | P | P* |
-| 71 | Vernonia noveboracensis | P | P* | P* | E* | O* | P* | P | P | P | P |
-| 72 | Agastache foeniculum | P* | P | P | O | O | P* | P* | P* | P | P |
-| 73 | Claytonia virginica | P | P* | P* | E* | O | P* | P | P | P | P |
-| 74 | Polygonatum biflorum | P | P* | P* | E* | O | P* | P | P | P | P |
-| 75 | Mitchella repens | P* | P* | P* | E* | O | P* | P | P | P | P |
-| 76 | Apios americana | P | P* | P* | E* | O* | P* | P | P | P | P |
-| 77 | Dioscorea villosa | P | P* | P* | E* | O* | P* | P | P | P | P |
-| 78 | Lepidium virginicum | P | P* | P* | E* | O* | P* | P* | P | P | P |
-| 79 | Potentilla simplex | P | P* | P* | E* | O* | P* | P* | P | P* | P |
-| 80 | Trifolium repens | P | P* | P* | E* | O | P* | P | P | P | P |
-| 81 | Daucus carota | P | P* | P* | E* | O* | P* | P* | P* | P* | P* |
-| 82 | Scutellaria lateriflora | P | P* | P* | E* | O* | P* | P | P | P | P |
-| 83 | Monardella odoratissima | P | P | P | P | P | P | P | P* | P | P* |
-| 84 | Ulmus rubra | P | P* | P* | E* | O | P* | P | P | P | P |
-| 85 | Prunus serotina | P* | P* | P* | E* | O* | P* | P | P | P | P |
-| 86 | Juglans nigra | P | P* | P* | E* | O* | P* | P* | P | P | P |
-| 87 | Juniperus virginiana | P | P* | P* | E* | O* | P* | P* | P | P | P |
-| 88 | Asimina triloba | P | P* | P* | E* | O* | P* | P | P | P | P |
-| 89 | Diospyros virginiana | P | P* | P* | E* | O* | P* | P* | P | P | P |
-| 90 | Cornus florida | P | P* | P* | E* | O* | P* | P | P | P | P |
-| 91 | Cercis canadensis | P | P* | P* | E* | O* | P* | P | P | P | P |
-| 92 | Liquidambar styraciflua | P | P* | P* | E* | O* | P* | P | P | P | P |
-| 93 | Platanus occidentalis | P | P* | P* | E* | O* | P* | P* | P | P | P |
-| 94 | Comptonia peregrina | P* | P* | P* | O | O | P* | P | P | P | P |
-| 95 | Fagus grandifolia | P* | P* | P* | E | O | P* | P | P | P | P |
-| 96 | Tilia americana | P* | P* | P* | E* | O | P* | P | P | P | P |
-| 97 | Ilex vomitoria | P | P | P | E* | O* | P | P | P | P | P |
-| 98 | Morella cerifera | P | P | P | E* | O* | P | P | P | P | P |
-| 99 | Aralia spinosa | P | P | P* | E* | O* | P | P | P | P | P |
-| 100 | Amelanchier canadensis | P | P* | P | E | O* | P | P | P | P | P |
-| 101 | Vitis rotundifolia | P | P | P | E* | O* | P | P | P | P | P |
-| 102 | Eschscholzia californica | P | P | P | O | O | P | P | P | P* | P* |
-| 103 | Eriodictyon californicum | P | P | P | P | P | P | P | P | P | P* |
-| 104 | Aralia californica | P | P | P | P | P | P | P | P | P | P* |
-| 105 | Artemisia douglasiana | P | P | P | P | P | P | P | P | P | P* |
-| 106 | Umbellularia californica | P | P | P | P | P | P | P | P | P | P* |
-| 107 | Mahonia aquifolium | P | P | P | P | P | P | P | P* | P | P* |
-| 108 | Frangula purshiana | P | P | P | P | P | P | P | P* | P | P* |
-| 109 | Gaultheria shallon | P | P | P | P | P | P | P | P | P | P* |
-| 110 | Scrophularia californica | P | P | P | P | P | P | P | P | P | P* |
-| 111 | Ribes sanguineum | P | P | P | P | P | P | P | P | P | P* |
-| 112 | Condea emoryi | P | P | P | P | P | P | P | P | P* | P |
-| 113 | Sphaeralcea ambigua | P | P | P | P | P | P | P | P | P* | P |
-| 114 | Simmondsia chinensis | P | P | P | P | P | P | P | P | P* | P |
-| 115 | Opuntia engelmannii | P | P | P | P | P | P | P | P | P* | P |
-| 116 | Prosopis glandulosa | P | P | P | P | P | P | P* | P | P* | P |
-| 117 | Chilopsis linearis | P | P | P | P | P | P | P | P | P* | P |
-| 118 | Anemopsis californica | P | P | P | P | P | P | P | P | P* | P* |
-| 119 | Salvia columbariae | P | P | P | P | P | P | P | P | P* | P* |
-| 120 | Encelia farinosa | P | P | P | P | P | P | P | P | P* | P |
-| 121 | Ephedra trifurca | P | P | P | P | P | P | P | P | P* | P |
-| 122 | Cleomella serrulata | P | P | P | P | P | P | P* | P* | P* | P |
-| 123 | Balsamorhiza sagittata | P | P | P | P | P | P | P* | P* | P | P |
-| 124 | Chamerion angustifolium | P* | P | P | P | P | P* | P | P* | P | P* |
-| 125 | Arctostaphylos uva-ursi | P* | P* | P | P | P | P | P | P* | P | P* |
-| 126 | Hibiscus moscheutos | P | P* | P* | E* | O* | P* | P | P | P | P |
-| 127 | Populus tremuloides | P* | P | P | P | P | P* | P* | P* | P | P* |
-| 128 | Artemisia tridentata | P | P | P | P | P | P | P* | P* | P* | P |
-| 129 | Shepherdia canadensis | P* | P | P | P | P | P* | P* | P* | P | P |
-| 130 | Glycyrrhiza lepidota | P | P | P | P | P | P* | P* | P* | P* | P |
-| 131 | Grindelia squarrosa | P | P | P | P | P | P | P* | P* | P* | P |
-| 132 | Amorpha canescens | P | P | P | P | P | P | P* | P | P | P |
-| 133 | Dalea purpurea | P | P | P | O | O | P | P* | P | P | P |
-| 134 | Echinacea angustifolia | P | P | P | P | P | P | P* | P* | P | P |
-| 135 | Artemisia frigida | P | P | P | P | P | P | P* | P* | P | P |
-| 136 | Serenoa repens | P | P | P | E* | O* | P | P | P | P | P |
-| 137 | Bidens alba | P | P | P | E* | O* | P | P | P | P | P |
-| 138 | Bacopa monnieri | P | P | P | E | O* | P | P | P | P | P |
-| 139 | Smilax bona-nox | P | P | P | E* | O* | P | P | P | P | P |
-| 140 | Rhododendron groenlandicum | P* | P* | P | P | P | P* | P | P | P | P |
-| 141 | Vaccinium vitis-idaea | P* | P* | P | P | P | P* | P | P | P | P |
+| 57 | Eupatorium perfoliatum | E | E* | E* | E* | E* | E* | E | O | O | O |
+| 58 | Eutrochium fistulosum | O | E* | E* | E* | E* | E* | E | O | O | I |
+| 59 | Ceanothus americanus | E | E* | E* | E* | E | E* | E* | O | O | E |
+| 60 | Rudbeckia hirta | E | E* | E* | E* | E* | E* | E* | E* | E | E |
+| 61 | Pycnanthemum tenuifolium | E | E* | E* | E* | E* | E* | E | I | O | I |
+| 62 | Eriogonum fasciculatum | I | I | I | I | I | I | O | E | E* | E* |
+| 63 | Parthenium integrifolium | E | O* | E* | E* | O | E* | E* | O | O | O |
+| 64 | Pseudognaphalium obtusifolium | E | E* | E* | E* | E* | E* | E | O | O | O |
+| 65 | Nelumbo lutea | E | E* | E | E* | E* | E* | E* | O | O | E |
+| 66 | Erigeron annuus | E | E* | E* | E* | E* | E* | E* | E* | O | E* |
+| 67 | Rumex crispus | E | E* | E* | E* | E* | E* | E* | E* | E* | E* |
+| 68 | Plantago lanceolata | E | E* | E* | E* | E* | E* | E* | E* | E* | E* |
+| 69 | Artemisia vulgaris | E | E* | E* | E* | O | E* | E* | E* | O | E* |
+| 70 | Leonurus cardiaca | E | E* | E* | E* | O | E* | E* | E* | E | E* |
+| 71 | Vernonia noveboracensis | O | E* | E* | E* | E* | O* | O | I | O | I |
+| 72 | Agastache foeniculum | O* | E | E | O | O | E* | E* | E* | O | O |
+| 73 | Claytonia virginica | E | E* | E* | E* | E | E* | E | O | O | I |
+| 74 | Polygonatum biflorum | E | E* | E* | E* | E | E* | E | E | E | O |
+| 75 | Mitchella repens | E* | E* | E* | E* | E | E* | E | O | O | O |
+| 76 | Apios americana | E | E* | E* | E* | E* | E* | E | O | O | O |
+| 77 | Dioscorea villosa | E | E* | E* | E* | E* | E* | E | O | O | O |
+| 78 | Lepidium virginicum | E | E* | E* | E* | E* | E* | E* | E | E | E |
+| 79 | Potentilla simplex | E | E* | E* | E* | E* | E* | E* | O | O* | I |
+| 80 | Trifolium repens | E | E* | E* | E* | E | E* | E | E | E | E |
+| 81 | Daucus carota | E | E* | E* | E* | E* | E* | E* | E* | E* | E* |
+| 82 | Scutellaria lateriflora | E | E* | E* | E* | E* | E* | E | E | E | E |
+| 83 | Monardella odoratissima | I | I | O | I | I | I | O | E* | E | E* |
+| 84 | Ulmus rubra | E | E* | E* | E* | E | E* | E | O | O | O |
+| 85 | Prunus serotina | E* | E* | E* | E* | E* | E* | E | E | E | E |
+| 86 | Juglans nigra | E | E* | E* | E* | E* | E* | E* | E | O | E |
+| 87 | Juniperus virginiana | E | E* | E* | E* | E* | E* | E* | E | O | E |
+| 88 | Asimina triloba | E | O* | E* | E* | E* | E* | E | O | O | E |
+| 89 | Diospyros virginiana | O | E* | E* | E* | E* | E* | E* | O | E | E |
+| 90 | Cornus florida | E | E* | E* | E* | E* | E* | E | O | O | E |
+| 91 | Cercis canadensis | E | E* | E* | E* | E* | E* | E | O | E | E |
+| 92 | Liquidambar styraciflua | E | E* | E* | E* | E* | E* | E | O | O | E |
+| 93 | Platanus occidentalis | E | E* | E* | E* | E* | E* | E* | E | O | E |
+| 94 | Comptonia peregrina | E* | E* | E* | O | O | E* | I | I | O | O |
+| 95 | Fagus grandifolia | E* | E* | E* | E | E | E* | E | O | O | O |
+| 96 | Tilia americana | E* | E* | E* | E* | E | E* | E | E | O | E |
+| 97 | Ilex vomitoria | O | O | O | E* | E* | O | E | I | O | O |
+| 98 | Morella cerifera | O | E | O | E* | E* | O | E | O | O | O |
+| 99 | Aralia spinosa | E | E | E* | E* | E* | E | E | O | O | O |
+| 100 | Amelanchier canadensis | E | E* | E | E | O* | E | O | O | O | O |
+| 101 | Vitis rotundifolia | O | O | O | E* | E* | O | E | I | O | E |
+| 102 | Eschscholzia californica | E | O | E | O | O | O | E | E | E* | E* |
+| 103 | Eriodictyon californicum | I | I | I | I | I | I | O | E | O | E* |
+| 104 | Aralia californica | I | I | I | I | I | I | I | E | O | E* |
+| 105 | Artemisia douglasiana | I | I | I | I | I | O | O | E | O | E* |
+| 106 | Umbellularia californica | O | O | O | I | I | O | I | E | O | E* |
+| 107 | Mahonia aquifolium | E | O | O | O | O | E | E | E* | E | E* |
+| 108 | Frangula purshiana | O | O | O | O | O | O | E | E* | O | E* |
+| 109 | Gaultheria shallon | I | O | I | O | O | I | I | E | O | E* |
+| 110 | Scrophularia californica | I | I | I | I | I | I | O | E | E | E* |
+| 111 | Ribes sanguineum | I | O | I | I | I | I | O | E | O | E* |
+| 112 | Condea emoryi | I | I | I | I | I | I | I | E | E* | E |
+| 113 | Sphaeralcea ambigua | I | I | O | O | O | O | O | E | E* | E |
+| 114 | Simmondsia chinensis | O | O | O | O | O | O | I | I | E* | E |
+| 115 | Opuntia engelmannii | I | O | O | E | E | O | E | E | E* | E |
+| 116 | Prosopis glandulosa | I | I | O | O | E | O | E* | E | E* | E |
+| 117 | Chilopsis linearis | O | O | O | O | O | O | E | E | E* | E |
+| 118 | Anemopsis californica | I | I | I | O | O | O | E | E | E* | E* |
+| 119 | Salvia columbariae | I | I | I | I | I | I | O | E | E* | E* |
+| 120 | Encelia farinosa | I | I | I | O | O | I | O | E | E* | E |
+| 121 | Ephedra trifurca | I | I | I | O | O | I | E | O | E* | E |
+| 122 | Cleomella serrulata | E | I | O | O | O | O | E* | E* | E* | E |
+| 123 | Balsamorhiza sagittata | I | I | I | I | I | I | E* | E* | O | E |
+| 124 | Chamerion angustifolium | E* | E | E | O | O | E* | E | E* | E | E* |
+| 125 | Arctostaphylos uva-ursi | E* | E* | O | O | O | E | E | E* | E | E* |
+| 126 | Hibiscus moscheutos | E | E* | E* | E* | E* | E* | E | O | O | E |
+| 127 | Populus tremuloides | E* | E | E | O | O | E* | E* | E* | E | E* |
+| 128 | Artemisia tridentata | O | O | O | I | I | I | E* | E* | E* | E |
+| 129 | Shepherdia canadensis | E* | O | O | I | I | E* | E* | E* | E | E |
+| 130 | Glycyrrhiza lepidota | O | O | E | O | O | E* | E* | E* | E* | E |
+| 131 | Grindelia squarrosa | E | E | E | O | O | E | E* | E* | E* | E |
+| 132 | Amorpha canescens | E | O | O | O | O | E | E* | E | E | O |
+| 133 | Dalea purpurea | E | O | O | E | E | E | E* | E | E | O |
+| 134 | Echinacea angustifolia | O | O | O | O | O | E | E* | E* | O | O |
+| 135 | Artemisia frigida | O | O | O | O | O | E | E* | E* | E | O |
+| 136 | Serenoa repens | O | O | O | E* | E* | O | O | O | O | O |
+| 137 | Bidens alba | O | O | O | E* | E* | O | E | O | O | O |
+| 138 | Bacopa monnieri | O | O | O | E | E* | I | E | I | E | E |
+| 139 | Smilax bona-nox | I | O | O | E* | E* | E | E | O | O | I |
+| 140 | Rhododendron groenlandicum | E* | E* | E | O | O | E* | I | E | I | E |
+| 141 | Vaccinium vitis-idaea | E* | O* | O | O | I | E* | I | O | I | O |

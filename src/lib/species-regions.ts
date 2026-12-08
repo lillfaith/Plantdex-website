@@ -68,7 +68,7 @@ export interface SpeciesState {
   name: string;
   /** Regions holding a meaningful share of this state's land. Informational: a state is never a region. */
   regions: readonly EcoRegionCode[];
-  basis: 'georgia-survey' | 'state-evidence-printed-only';
+  basis: 'georgia-survey' | 'state-evidence';
   confirmed: readonly string[];
   occasional: readonly string[];
 }

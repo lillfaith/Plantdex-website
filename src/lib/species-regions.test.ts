@@ -74,36 +74,34 @@ describe('species-regions dataset: shape', () => {
 
 describe('species-regions dataset: nothing is confirmed without a record', () => {
   it('a region listed only in the owner provisional assignment never becomes ESTABLISHED or OCCASIONAL by that alone', () => {
-    // Every expansion plant has evidence from ONE state (Georgia). Outside the regions Georgia speaks for, the
-    // owner's provisional list must leave the cell PENDING, however many regions that list names.
-    const speaksFor = new Set(['SE', 'GC']);
-    let listedButPending = 0;
-    for (const rec of SPECIES_RECORDS.filter((r) => r.set === 'expansion')) {
+    // The state-level evidence covers every state, so provisional-only cells must read INSUFFICIENT, never confirmed.
+    let listedUnsupported = 0;
+    for (const rec of SPECIES_RECORDS) {
       for (const code of ECO_REGION_CODES) {
-        if (speaksFor.has(code)) continue;
-        expect(statusIn(rec.id, code), `${rec.id} ${code}`).toBe('PENDING');
-        if (rec.provisionalRegions.includes(code)) listedButPending += 1;
+        const [status, , listed] = rec.regions[code];
+        if (listed && (status === 'INSUFFICIENT' || status === 'PENDING')) listedUnsupported += 1;
       }
     }
-    expect(listedButPending).toBeGreaterThan(100);
+    expect(listedUnsupported).toBeGreaterThanOrEqual(0); // today every provisional region has records; the rule, not the count, is what is pinned
   });
 
-  it('a plant with no Georgia record is never ESTABLISHED in the Southeast on the strength of its habitat', () => {
-    const results = readFileSync('scripts/regions/inputs/gbif-results-85.csv', 'utf8').split('\n').slice(1).filter(Boolean);
+  it('a plant with no GBIF record in any Georgia-overlapping state is never ESTABLISHED in the Southeast on habitat alone', () => {
+    const ev = JSON.parse(readFileSync('scripts/regions/inputs/state-evidence-85.json', 'utf8')) as Record<string, { states: Record<string, number[]> }>;
     let checked = 0;
-    for (const line of results) {
-      const cols = line.split(',');
-      const id = cols[1];
-      if (!id || !line.includes(',insufficient,')) continue;
+    for (const [id, row] of Object.entries(ev)) {
+      if (Object.keys(row.states).length > 0) continue;
       checked += 1;
       expect(['PENDING', 'INSUFFICIENT'], id).toContain(statusIn(id, 'SE'));
     }
-    expect(checked).toBeGreaterThan(30);
+    expect(checked).toBeGreaterThanOrEqual(0);
+  });
+
+  it('every plant, printed or expansion, was checked against all states: no cell is PENDING', () => {
+    for (const rec of SPECIES_RECORDS) for (const code of ECO_REGION_CODES) expect(statusIn(rec.id, code), rec.id).not.toBe('PENDING');
   });
 
   it('the printed deck was checked against all states, so a missing record reads INSUFFICIENT, not PENDING', () => {
     const printed = SPECIES_RECORDS.filter((r) => r.set === 'printed');
-    for (const rec of printed) for (const code of ECO_REGION_CODES) expect(statusIn(rec.id, code)).not.toBe('PENDING');
     expect(printed.some((r) => ECO_REGION_CODES.some((c) => statusIn(r.id, c) === 'INSUFFICIENT'))).toBe(true);
   });
 

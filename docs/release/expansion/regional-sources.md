@@ -21,7 +21,8 @@ much of each state's land lies in each region (`state_region_overlap.py`, pure s
 |---|---|---|---|
 | `gbif-state-occurrence` | GBIF preserved-specimen and human-observation counts by US state; **strong** = at least 5 specimens or 100 observations (the Georgia survey's own rule) | 45 printed cards, all 48 states + DC | 2026-11-24 |
 | `wcvp-via-gbif` | WCVP checklist state distributions as hosted by GBIF (POWO itself answered 403) | 36 species cards | 2026-11-24 |
-| `gbif-georgia-survey` | The Georgia survey result for each expansion card (`gbif-results.csv`, rule as above) | 85 expansion cards, **Georgia only** | 2026-12-07 |
+| `gbif-state-occurrence-85` | GBIF counts by state for the 85 expansion cards, collected by `scripts/regions/collect_state_evidence_85.py` in a read-only GitHub Actions run (`.github/workflows/region-evidence.yml`, GBIF only, no secret, no Supabase); same basis and strong rule | 85 expansion cards, all states | 2026-12-08 |
+| `gbif-georgia-survey` | The Georgia survey result for each expansion card (`gbif-results.csv`); now used for the Georgia state list and the synonym flag | 85 expansion cards | 2026-12-07 |
 | `epa-l3-region-grid` | EPA Level III to ten-region proposed grid, measured against state outlines | geometry | 2026-11-25 |
 | `owner-regions-139` | The owner's per-card region codes, "Provisional ecology-based; confirm range before quest release" | all 139 cards | 2026-11-25 |
 | `habitat-classes-confirmed` / `-profile` | Habitat class(es): the confirmed `habitat.ts` table for the printed deck; the reviewed profile's class and secondary for the expansion (content/expansion-85 @ b9f12870) | 45 / 81 of 85 | 2026-12-08 |
@@ -43,19 +44,15 @@ a small or marginal state cannot establish a region.
 
 | | Printed deck (45) | Expansion draft (85) |
 |---|---|---|
-| ESTABLISHED / OCCASIONAL somewhere | all 45 | 50 (the Georgia survey's confirmed or likely) |
-| Regions the evidence speaks for | all ten | Southeast and Gulf & Atlantic Coastal Plains only (Georgia) |
-| Every other region | decided (E / O / I) | **PENDING** |
+| ESTABLISHED / OCCASIONAL somewhere | all 45 | see the per-region table in the matrix |
+| Regions the evidence speaks for | all ten | all ten |
+| Every cell | decided (E / O / I) | decided (E / O / I); none PENDING |
 
 Per-region totals are the first table in `regional-coverage-matrix.md`.
 
 ## Gaps, stated plainly
 
-1. **The 85 expansion plants have one state of evidence (Georgia).** Eight of the ten regions are PENDING for every one of them, and
-   the Southeast is ESTABLISHED on a single state. A multi-state pass is the fix: `scripts/regions/membership/collect_evidence.py`
-   on `coord/region-membership-research` already does it for the 45 and needs only the 85 ids. This session's network blocks
-   `api.gbif.org`, so it was not run, and nothing was filled from memory. Drop the new CSV beside `occurrence-evidence-45.csv`,
-   extend `evidence_for()`, and re-run the generator.
+1. **The 85 expansion evidence is recording effort by state**, collected 2026-12-08 on GitHub Actions because this sandbox cannot reach GBIF. PENDING now appears only if a future rule change leaves a region unchecked; none do today.
 2. **Four expansion plants have no habitat class** (`artemisia-tridentata`, `balsamorhiza-sagittata`, `chamerion-angustifolium`,
    `populus-tremuloides`): the reviewed profiles hold none. They carry an empty habitat list rather than a guess and cannot appear under a habitat band.
 3. **Five expansion plants are on taxonomy hold** (`TAXONOMY-NOTES.md`); their region cells follow the same evidence rule and add nothing to it.
@@ -65,7 +62,7 @@ Per-region totals are the first table in `regional-coverage-matrix.md`.
    genus-level evidence and say so (`evidenceScope: genus`).
 6. **Canada, Alaska, Hawaii and territories are outside the state evidence.** The Northern Forests region reaches into Canada; its
    status here rests on the US states only.
-7. **The state filter has real lists only for Georgia (printed + expansion) and the printed deck elsewhere.**
+7. **State filter lists**: Georgia is the Georgia survey; every other state is from the state-level evidence for all 130 plants.
 
 ## What the app may and may not say from this data
 
