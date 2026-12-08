@@ -55,17 +55,17 @@ export function CollectionHeader() {
           />
         </Link>
         <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
+          <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
+            <div className="min-w-[min(100%,8rem)] flex-1">
               <p className="font-display text-lg leading-tight font-extrabold text-violet-50">
                 {profile.displayName ?? 'Field Naturalist'}
               </p>
               <p className="mt-0.5 flex items-center gap-1 text-sm font-semibold text-gold-300">
                 <PlantdexIcon name="laurel" className="text-sm" aria-hidden="true" />
-                <span className="truncate">{title}</span>
+                <span className="min-w-0 break-words">{title}</span>
               </p>
             </div>
-            <span className="rounded-full border-2 border-gold-500/80 bg-plum-900/70 px-2.5 py-0.5 text-sm font-extrabold text-gold-200 tabular-nums">
+            <span className="shrink-0 rounded-full border-2 border-gold-500/80 bg-plum-900/70 px-2.5 py-0.5 text-sm font-extrabold text-gold-200 tabular-nums">
               Lv. {progress.level}
             </span>
           </div>

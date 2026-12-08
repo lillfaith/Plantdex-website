@@ -64,10 +64,13 @@ export function ProfileHero({
   profile,
   stats,
   state,
+  action,
 }: {
   profile: ResolvedProfile;
   stats: ProfileStats;
   state: HerbdexState;
+  /** A control shown on the eyebrow line (Edit profile). In the flow, never absolutely positioned, so it can wrap clear of the avatar at large text sizes. */
+  action?: React.ReactNode;
 }) {
   const { progress } = stats;
   const avatarHerb = profile.avatarHerbId ? getCollectibleCard(profile.avatarHerbId) : undefined;
@@ -183,7 +186,10 @@ export function ProfileHero({
         )}
 
         <div className="min-w-[min(100%,9rem)] flex-1 sm:pr-44">
-          <p className={`${EYEBROW} text-mystery-lilac break-words max-[359px]:pr-16`}>Field naturalist</p>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <p className={`${EYEBROW} text-mystery-lilac break-words`}>Field naturalist</p>
+            {action}
+          </div>
           <p className="font-display mt-0.5 truncate text-2xl font-extrabold text-gold-plate sm:text-4xl">
             {profile.displayName ?? 'Unnamed'}
           </p>

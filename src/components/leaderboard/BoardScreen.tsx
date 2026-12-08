@@ -95,7 +95,7 @@ export function BoardScreen(props: BoardScreenProps) {
       {/* ── Header: the trophy sits ON the title plate, not beside an empty page ── */}
       <header className="flex flex-wrap items-center gap-3">
         <PixelIcon uri={illustration('trophy')} size={40} />
-        <h1 className="font-display min-w-0 text-3xl leading-none font-extrabold break-words text-gold-plate">
+        <h1 className="font-display max-w-full text-3xl leading-none font-extrabold break-words text-gold-plate">
           Field Board
         </h1>
       </header>

@@ -5279,6 +5279,8 @@ main[data-restore]:has([data-returning-home]) .home-hero-comp { max-width: 17rem
   [data-returning-home] .rh-card { padding: 0.75rem; margin-top: 0.5rem; }
   [data-returning-home] .rh-card > .rh-tag, [data-returning-home] .rh-xptext, [data-returning-home] .rh-ach { display: none; }
   .rh-art { max-width: 6.5rem; }
+  [data-returning-home] .rh-card h2 { font-size: 1.125rem; margin-top: 0.25rem; }
+  [data-returning-home] .rh-card .rh-btn { min-height: 2.75rem !important; margin-top: 0.5rem; }
   [data-returning-home] .rh-body { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
@@ -5289,3 +5291,14 @@ main[data-restore]:has([data-returning-home]) .home-hero-comp { max-width: 17rem
 .rc-tab { white-space: normal; }
 @media (max-width: 639px) { .rc-tabs .rc-tab { padding: 0 0.7rem; } }
 .d2-band__name { font-size: min(1.875rem, 9vw); max-width: calc(100% - 2rem); line-height: 1.1; }
+
+/* Nav at large text: the bar holds fixed pixel sizes (as native tab bars do) so a 200% root cannot grow the Scan key over the page. */
+.rn-tab { min-height: 52px; }
+.rn-tab .rn-ico { font-size: 22px; }
+.rn-key { width: 54px; height: 54px; font-size: 27px; margin-top: -18px; }
+@media (min-width: 640px) { .rn-key { width: 32px; height: 32px; font-size: 18px; margin-top: 0; } }
+/* A long unbreakable token (an address, a URL) wraps instead of pushing the page wider at large text. */
+main { overflow-wrap: break-word; }
+/* Page titles scale with the screen as well as the root, so a 200% root never stacks a title one letter per line. */
+main h1[class*='text-3xl'], main h1[class*='text-4xl'] { font-size: min(1.875rem, 12.5vw); overflow-wrap: normal; }
+main [class*='text-gold-plate'][class*='text-4xl'], main p[class*='text-2xl'][class*='text-gold-plate'] { font-size: min(1.5rem, 11vw); }
