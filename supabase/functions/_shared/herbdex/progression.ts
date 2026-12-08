@@ -95,7 +95,7 @@ const BASE_LEVELS: readonly LevelDefinition[] = [
  * cards still unfound. These levels sit above every existing threshold; nothing existing is
  * re-tuned, so no player is demoted and every Field Card threshold (600-14,000) stays where it is.
  *
- * The values live in src/data/expansion-approved.json (`levels`), behind the build gate, so a default bundle does not
+ * The values live in the gated approval data file (`levels`), so a default bundle does not
  * contain them. They exist ONLY while expansion cards are in the catalogue. A default (public) build keeps the
  * 11-level ladder exactly, so a player there at 15,500+ XP (Field Research has no ceiling) does
  * not change level on activation day of anything.
