@@ -12,4 +12,4 @@ Shots: `shots-m1/after-390.png`, `after-320.png` (home mastery, collection, prof
 | f Saved-on-device notice | FIXED. Compact inline notice, same warning and actions. |
 | g Scan micro-labels | CHECKED. Computed-contrast sweep of /scan (idle and explainer open, 390 and 320) finds no text under AA. |
 | h Dandelion boss sprite frame 0 | DEFERRED (owner priority). |
-| Scan comparison labels | NOT CHANGED here; labelling "Card artwork" vs "Your photo" is pending. |
+| Scan comparison labels | FIXED. Captions "Your photo" / "Card artwork" plus a note that card artwork is an illustration, not a photograph, and does not confirm the plant (`ScanPanel.tsx`, pinned in `scan-result-ui.test.ts`; `shots-m1/scan-compare-*.png`, mocked network). |

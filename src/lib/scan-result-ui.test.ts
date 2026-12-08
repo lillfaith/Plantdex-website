@@ -253,3 +253,12 @@ describe('the card is stated as a relation, never as the identification', () => 
     expect(PANEL).toMatch(/one covers the whole \$\{genusLabel\(herb\.scientificName\)\} genus/);
   });
 });
+
+describe('scan comparison labels card art as card art', () => {
+  it('captions the pair "Your photo" and "Card artwork" and says the art is not a photograph', () => {
+    expect(PANEL).toContain('<figcaption>Your photo</figcaption>');
+    expect(PANEL).toContain('<figcaption>Card artwork</figcaption>');
+    expect(PANEL).toContain('is not a photograph and does not confirm what your photo shows');
+    expect(PANEL).not.toContain('<figcaption>The card</figcaption>');
+  });
+});

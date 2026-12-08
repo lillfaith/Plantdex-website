@@ -970,12 +970,17 @@ export function ScanPanel() {
                         <figure className="pd-compare__fig">
                           {/* D2.3.1 (approved 40a/40b): the REAL card art beside the photograph, so the player compares like with like. Presentation only: nothing is recorded or awarded by seeing it. */}
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={assetPath(leadHerb.thumb)} alt={`The ${leadHerb.commonName} card`} />
-                          <figcaption>The card</figcaption>
+                          <img src={assetPath(leadHerb.thumb)} alt={`Card artwork: the ${leadHerb.commonName} card (an illustration, not a photograph of your plant)`} />
+                          <figcaption>Card artwork</figcaption>
                         </figure>
                       );
                     })()}
                   </div>
+                )}
+                {preview && result.candidates[0]?.match.confirmable && (
+                  <p data-scan-compare-note="true" className="mt-1 mb-3 text-center text-xs text-violet-300">
+                    Card artwork is an illustration to compare against. It is not a photograph and does not confirm what your photo shows.
+                  </p>
                 )}
 
                 {/*

@@ -26,7 +26,7 @@ for (const [w, h] of [[390, 844], [320, 568]]) {
   await p.screenshot({ path: '/tmp/consent.png' });
   await p.getByRole('button', { name: /identify|continue|send/i }).first().click({ timeout: 5000 }).catch((e) => console.log('noidentify', String(e).slice(0, 80)));
   await p.waitForTimeout(2500);
-  console.log(w, 'compare', await p.locator('[data-scan-compare]').count(), /Your photo/.test(await p.evaluate(() => document.body.innerText)), /The card/.test(await p.evaluate(() => document.body.innerText)));
+  console.log(w, 'compare', await p.locator('[data-scan-compare]').count(), /Your photo/.test(await p.evaluate(() => document.body.innerText)), /Card artwork/.test(await p.evaluate(() => document.body.innerText)));
   await p.locator('[data-scan-compare], [aria-label*="dentification result"], h4').first().scrollIntoViewIfNeeded().catch(() => {});
   await p.screenshot({ path: join(SHOTS, `real-build-mocked-network_scan-result_${w}x${h}.png`) });
   await c.close();
