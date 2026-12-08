@@ -155,7 +155,7 @@ export function ProfileHero({
       </h2>
 
       {/* ── Identity row ─────────────────────────────────────────────────── */}
-      <div className="flex items-start gap-3 sm:gap-5">
+      <div className="flex flex-wrap items-start gap-3 sm:gap-5">
         <span className="relative shrink-0">
           <ProfileAvatar
             herbId={profile.avatarHerbId}
@@ -182,8 +182,8 @@ export function ProfileHero({
           <span className="hidden h-24 w-24 shrink-0 self-end sm:block">{sidekickSprite}</span>
         )}
 
-        <div className="min-w-0 flex-1 sm:pr-44">
-          <p className={`${EYEBROW} text-mystery-lilac max-[359px]:pr-16`}>Field naturalist</p>
+        <div className="min-w-[min(100%,9rem)] flex-1 sm:pr-44">
+          <p className={`${EYEBROW} text-mystery-lilac break-words max-[359px]:pr-16`}>Field naturalist</p>
           <p className="font-display mt-0.5 truncate text-2xl font-extrabold text-gold-plate sm:text-4xl">
             {profile.displayName ?? 'Unnamed'}
           </p>

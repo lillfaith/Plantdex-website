@@ -5281,3 +5281,11 @@ main[data-restore]:has([data-returning-home]) .home-hero-comp { max-width: 17rem
   .rh-art { max-width: 6.5rem; }
   [data-returning-home] .rh-body { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* ===== POLISH/B item 3: 200% text reflow ===== */
+/* Native tab bars hold a fixed label size; the labels are the nav's own words and must never push the bar wider than the screen. */
+.rn-tab .rn-label { font-size: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.rc-tabs { flex-wrap: wrap; }
+.rc-tab { white-space: normal; }
+@media (max-width: 639px) { .rc-tabs .rc-tab { padding: 0 0.7rem; } }
+.d2-band__name { font-size: min(1.875rem, 9vw); max-width: calc(100% - 2rem); line-height: 1.1; }

@@ -258,7 +258,7 @@ function WarningList({ items }: { items: { herb: Herb; text: string }[] }) {
             className="panel flex items-start gap-3 p-4 transition-colors hover:bg-plum-600/50"
           >
             <PlantdexIcon name="safety" className="mt-0.5 shrink-0 text-lg text-stat-temp" />
-            <span>
+            <span className="min-w-0 break-words">
               <span className="block text-sm font-bold text-violet-100">
                 {herb.commonName}{' '}
                 <span className="font-normal text-violet-400 tabular-nums">

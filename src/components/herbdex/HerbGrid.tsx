@@ -317,8 +317,8 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
         })}
       </div>
 
-      <div className="mt-3 flex items-stretch gap-2">
-        <label className="rc-search min-w-0 flex-1">
+      <div className="mt-3 flex flex-wrap items-stretch gap-2">
+        <label className="rc-search min-w-[9rem] flex-1">
           <span className="sr-only">Search your discovered herbs by name or card number</span>
           <SearchIcon />
           <input
