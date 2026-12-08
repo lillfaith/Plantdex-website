@@ -21,7 +21,9 @@ for (const [w, h, zoom] of [[390, 844, 1], [320, 568, 1], [320, 568, 2]]) {
     const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
     await c.route(/^https?:\/\/(?!127)/, (r) => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' }, body: '[]' }));
     await c.route(/^http:\/\/127\.0\.0\.1.*\.css(\?.*)?$/, async (r) => { const resp = await r.fetch(); let t = await resp.text(); t = t.replace(/env\(safe-area-inset-top(?:,\s*0px)?\)/g, '47px').replace(/env\(safe-area-inset-bottom(?:,\s*0px)?\)/g, '34px'); await r.fulfill({ response: resp, body: t }); });
-    await c.addInitScript(() => { try { localStorage.setItem('plantdex.welcome.v1:device', 'seen'); localStorage.setItem('plantdex.walkthrough.v1:device', 'done'); } catch {} });
+    // The harness mounts the REAL celebration, so the COMMITTED collection must match what the preset claims was just found (a real confirm commits first).
+    const FOUND = { first: ['taraxacum-officinale'], later: ['taraxacum-officinale', 'plantago-major'], heavy: ['taraxacum-officinale', 'plantago-major'], field: ['taraxacum-officinale'] }[preset];
+    await c.addInitScript((found) => { try { localStorage.setItem('plantdex.welcome.v1:device', 'seen'); localStorage.setItem('plantdex.walkthrough.v1:device', 'done'); const t = '2026-11-01T10:00:00.000Z'; localStorage.setItem('plantdex.herbdex.v1', JSON.stringify({ version: 1, discoveries: Object.fromEntries(found.map((k) => [k, t])), learned: {}, mastered: {}, research: {}, achievements: {} })); } catch {} }, FOUND);
     const p = await c.newPage();
     await p.goto(`http://127.0.0.1:8822/qa-celebration/?p=${preset}`); await p.waitForTimeout(1800);
     if (zoom === 2) await p.addStyleTag({ content: 'html{font-size:200% !important}' });

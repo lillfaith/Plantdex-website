@@ -62,7 +62,12 @@ dialog.pd-cel-dialog:has(.ff-celebrate), dialog:has(.pd-cel) {
   color: var(--color-violet-deep); border-radius: 9999px;
   box-shadow: 0 8px 22px -6px rgb(242 128 179 / 0.45), 0 2px 0 rgb(0 0 0 / 0.25); transition: transform 0.12s;
 }
-.pd-cel .ff-btn--primary:hover, .pd-cel .ff-btn--reward:hover { background-color: transparent; filter: brightness(1.06); }
+.pd-cel .ff-btn--primary:hover, .pd-cel .ff-btn--reward:hover { filter: brightness(1.06); }
+/* THE BLANK NEXT BUTTON: globals' `.ff-btn--primary:hover { background: gold-300 }` is a SHORTHAND, so after a tap (a phone keeps :hover on the tapped control) it reset the gradient to none and left dark text on the dark dialog. Every state of a gradient key re-states the image. */
+.pd-cel .ff-btn--primary:is(:hover, :active, :focus, :focus-visible), .pd-cel .ff-btn--reward:is(:hover, :active, :focus, :focus-visible),
+[data-restore] .d2-btn--primary:is(:hover, :active, :focus, :focus-visible), dialog.pd-learn .pd-learn__foot .d2-btn--primary:is(:hover, :active, :focus, :focus-visible):not(:disabled) {
+  background-image: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)) !important; background-color: transparent !important; color: var(--color-violet-deep);
+}
 .pd-cel .ff-btn--primary:active, .pd-cel .ff-btn--reward:active { transform: scale(0.97); }
 .pd-cel .ff-btn--secondary { border-radius: 9999px; background: color-mix(in srgb, var(--color-violet-600) 22%, transparent); color: var(--color-violet-50); box-shadow: inset 0 0 0 1.5px var(--color-violet-400); }
 .pd-cel .ff-btn--secondary:active { transform: scale(0.97); }
@@ -200,3 +205,10 @@ a.welcome-key.arcade-key, button.welcome-key.arcade-key {
   background: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)); color: var(--color-violet-deep); border-radius: 9999px;
   box-shadow: 0 8px 22px -6px rgb(242 128 179 / 0.45), 0 2px 0 rgb(0 0 0 / 0.25); outline: 0;
 }
+
+/* 200% text on a 320x568 phone: the footer keys and the header never take more than their share of the screen, so the stage above stays readable. */
+.pd-cel .ff-btn--primary, .pd-cel .ff-btn--reward { min-height: min(3.25rem, 9.5vh); }
+.pd-cel .ff-btn--secondary { min-height: min(2.75rem, 8.5vh); }
+.pd-cel-head { flex-wrap: nowrap; }
+.pd-cel-head button { min-height: min(2.75rem, 8vh); }
+.pd-cel-head .pd-cel-dots { flex-wrap: nowrap; gap: 0.4rem; }

@@ -262,7 +262,7 @@ export function DiscoveryCelebration({
   useEffect(() => {
     // `skipped` and `direct` have already written the end state (the initial state, or skipToEnd / advance).
     if (!rewardsOnScreen || barPhase === finalBarPhase || skipped) return;
-    const timer = setTimeout(() => setBarPhase(finalBarPhase), 350);
+    const timer = setTimeout(() => setBarPhase(finalBarPhase), 60);
     return () => clearTimeout(timer);
   }, [rewardsOnScreen, barPhase, finalBarPhase, skipped]);
 
@@ -321,7 +321,7 @@ export function DiscoveryCelebration({
     root.setAttribute('data-reveal-open', 'true');
     return () => root.removeAttribute('data-reveal-open');
   }, []);
-  const barPct =
+  const rawBarPct =
     barPhase === 'start'
       ? before.fraction * 100
       : leveledUp
@@ -329,6 +329,8 @@ export function DiscoveryCelebration({
           ? 100
           : after.fraction * 100
         : after.fraction * 100;
+  // A bar that has just paid out never reads as empty: a find that lands exactly on a level floor shows a sliver, same as the scan page's bar.
+  const barPct = xpAfter > 0 ? Math.max(rawBarPct, 3) : rawBarPct;
 
   /* ---- the pieces each stage is made of ---- */
   const levelBar = (
