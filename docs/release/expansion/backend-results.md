@@ -14,7 +14,7 @@ Row counts before: discoveries 33, learned 3, mastered 2, sightings 31, scans 11
 | 0020 eligible_cards | 48155194436 | success; 54 rows (45 + 9), function now STABLE SECURITY DEFINER, anon revoked, authenticated + service_role keep execute |
 | seed test-expansion-approved.sql | 48155569377 | success; 134 rows (80 collection-02-draft); held ids and invented ids are false |
 | 0021 sighting date | 48155720463 | success |
-| Probe after | 48155xxxxx series | all existing row counts identical to the checkpoint |
+| Probe after (runs 48155389236, final probe in the 0021 batch) | see logs | all existing row counts identical to the checkpoint |
 | Deploy herbdex-action / identify-plant / seed-packet (mode baked active) | 48156959707 / 48157294766 / 48157572135 | success. First attempt (secret route) failed 403 `edge_functions_secrets_write`: nothing changed |
 
 Note: later commits only moved the proposed level values behind the build gate (client-side); the deployed functions predate that sync and are behaviourally identical for server logic. Redeploy once before relying on byte equality.
