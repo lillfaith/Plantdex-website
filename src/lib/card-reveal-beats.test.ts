@@ -96,7 +96,7 @@ describe('haptics and announcement', () => {
     const code = strip(CELEBRATION);
     expect(code.match(/role="status"/g)).toHaveLength(1);
     expect(code).not.toMatch(/aria-live/);
-    expect(code).toMatch(/<div className="mt-3" aria-hidden="true">/);
+    expect(code).toMatch(/pd-cel-ground pd-cel-ground--small mt-3" aria-hidden="true"/);
   });
 
   it('is the SAME result surface: no second dialog is created', () => {
@@ -111,8 +111,10 @@ describe('destination', () => {
     expect(plantIdFromHash('#plant-<script>')).toBeNull();
     expect(plantIdFromHash('#other')).toBeNull();
     const code = strip(CELEBRATION);
-    expect(code).toContain('View in garden');
-    expect(code).toContain('Scan again');
+    expect(code).toContain('Visit my Garden');
+    expect(code).toContain('gardenPlantHref(herb.id)');
+    // "Scan again" is the scan caller's own dismiss label (`next.dismissLabel`), shown on the last stage.
+    expect(code).toContain('next.dismissLabel');
   });
 
   it('the Amber Ring is a link, never an automatic equip', () => {

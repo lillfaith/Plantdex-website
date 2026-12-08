@@ -5,7 +5,7 @@ import { ACCEPT_ATTRIBUTE } from '@/lib/photo-input';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { isCameraCaptureEnabled } from '@/lib/scan-capture';
 import { CameraCapturePanel } from './CameraCapturePanel';
-import { IDENTIFY_ONLY_LABEL, captureCounter, captureInstruction, isIdentifyOnly, modeFor, rulesFor, slotRequired } from '@/lib/scan-stage';
+import { IDENTIFY_ONLY_LABEL, captureCounter, captureInstruction, isIdentifyOnly, modeFor, slotRequired } from '@/lib/scan-stage';
 import { ADD_ANGLE, LIBRARY_PATH } from '@/lib/scan-first-find';
 import { type ObservationPhoto } from '@/lib/scans';
 import { loadNativeCameraDeps, nativeCaptureEnabled, pickLibraryWithNativePicker } from '@/lib/native-wrapper/native-camera';
@@ -275,8 +275,8 @@ export function ObservationPhotos({
                   } ${active ? 'photo-slot-next' : ''}`}
                 >
                   {one ? (
-                    // eslint-disable-next-line @next/next/no-img-element
                     <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={one.url} alt="" className={`w-full object-cover ${index === 0 ? (reviewing ? 'h-full' : 'h-[9.5rem] sm:h-[11rem]') : 'h-full'}`} />
                     {reviewing && (
                       <span aria-hidden="true" className="absolute right-2 bottom-2 rounded-full bg-plum-950/85 px-2.5 py-1 text-[0.72rem] font-extrabold text-violet-50">

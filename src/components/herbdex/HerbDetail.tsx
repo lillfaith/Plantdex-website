@@ -108,7 +108,7 @@ export function HerbDetail({ herb }: { herb: Herb }) {
       // every one of the 45 pages the reference dangled at nothing while the dialog sat
       // closed. A static label cannot dangle.
       aria-label={`${herb.commonName} discovered`}
-      className="panel m-auto max-h-[90dvh] w-[min(24rem,calc(100vw-2rem))] overflow-y-auto p-5 text-violet-100 backdrop:bg-plum-950/92"
+      className="pd-cel-dialog"
     >
       {celebration && (
         <DiscoveryCelebration

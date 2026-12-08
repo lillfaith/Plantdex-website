@@ -60,8 +60,9 @@ describe('the discovery reveal can be skipped', () => {
 
   // A control that does nothing teaches a player not to trust the next one.
   it('hides itself once there is nothing left to skip', () => {
-    expect(CELEBRATION).toMatch(/const settled = revealed && barPhase === finalBarPhase;/);
-    expect(CELEBRATION).toMatch(/\{!settled && \(/);
+    // V12: the control belongs to the stages BEFORE the last one; on the last there is nothing left to skip.
+    expect(CELEBRATION).toMatch(/const last = step === 'continue';/);
+    expect(CELEBRATION).toMatch(/\{!last && \(/);
   });
 
   /*
@@ -71,9 +72,9 @@ describe('the discovery reveal can be skipped', () => {
    * waits out 700ms and 1500ms and is arguably the one who most wants a way past them.
    */
   it('keeps the control available under reduced motion', () => {
-    // The control's visibility is gated on `settled` and on nothing else.
-    expect(code(CELEBRATION)).not.toMatch(/reduced[\s\S]{0,80}settled/);
-    expect(code(CELEBRATION)).toMatch(/\{!settled && \(/);
+    // The control's visibility is gated on `last` and on nothing else.
+    expect(code(CELEBRATION)).not.toMatch(/reduced[\s\S]{0,80}\blast\b/);
+    expect(code(CELEBRATION)).toMatch(/\{!last && \(/);
   });
 });
 
@@ -99,5 +100,27 @@ describe('the sprite reveal comes before the card turn', () => {
     expect(src).toContain('const direct = prefersReducedMotion()');
     expect(src).toMatch(/useState\(direct\)/);
     expect(src).toMatch(/setPhase\('done'\);\s*setRevealed\(true\)/);
+  });
+});
+
+describe('V12 sequential celebration', () => {
+  const src = code(CELEBRATION);
+  it('is derived from the award, builds no empty stage and re-awards nothing', () => {
+    expect(src).toContain("firstDiscovery");
+    expect(src).toMatch(/const steps: Step\[\] = firstDiscovery/);
+    // Only the reducer-computed result is read; nothing here can award, so back / skip / close / reopen are inert.
+    expect(src).not.toMatch(/\bdiscover\(|applyDiscovery|applyLearned|reconcile\(|saveProfile|localStorage/);
+    // Stages only exist with something real to show.
+    expect(src).toMatch(/\(hasRewards \? \(\['rewards'\]/);
+    expect(src).toMatch(/companion \? \(\['companion'\]/);
+  });
+  it('is a full-screen, safe-area aware dialog with progress dots, Skip and Close', () => {
+    expect(src).toContain('pd-cel-dots');
+    expect(src).toContain('data-celebration-close');
+    expect(CSS).toMatch(/dialog\.pd-cel-dialog \{[^}]*height: 100dvh/);
+    expect(CSS).toMatch(/\.pd-cel \{[^}]*var\(--pd-sat\)[^}]*var\(--pd-sab\)/);
+  });
+  it('lists its animations in the reduced-motion block', () => {
+    expect(CSS).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.pd-cel-stage, \.pd-cel-companion \{ animation: none/);
   });
 });

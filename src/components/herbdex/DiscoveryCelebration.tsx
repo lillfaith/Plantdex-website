@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { DiscoveryResult, Herb } from '@/lib/types';
@@ -11,7 +11,7 @@ import { assetPath } from '@/lib/asset-path';
 import { MysteryCard } from './MysteryCard';
 import { PlantSprite } from '../PlantSprite';
 import { hasSprite } from '@/lib/plant-sprites';
-import { Insignia } from "../ui/Insignia";
+import { Insignia } from '../ui/Insignia';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { CountUp } from './CountUp';
 import { haptic } from '@/lib/haptics';
@@ -20,7 +20,6 @@ import { FIELD_FRAMES } from '@/lib/field-frames';
 import { consumeJustUnlocked } from '@/lib/unlocked-field-cards';
 import { levelUpId } from '@/lib/earned-moments';
 import { markAnnounced } from '@/lib/earned-moments-store';
-import { WhatsNextPanel } from '../ui/WhatsNextPanel';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { PRINTED_DECK_SIZE } from '@/lib/deck';
 import { REVEAL_BEATS, gardenPlantHref, type RevealPhase } from '@/lib/card-reveal-beats';
@@ -48,31 +47,8 @@ export interface CelebrationNext {
   onNavigate?: () => void;
 }
 
-/**
- * THE SPRITE REVEAL, BEFORE THE CARD TURNS.
- *
- * The card in the grid is a grey silhouette; here the mystery is paid off. The face-down card
- * steps aside for a beat, the greyed sprite is left alone on the dark, then it lights up into
- * its real colours and plays its own animation. Only then does the card return and take its
- * ordinary spin. All of it is timers and a one-shot filter transition, so Skip and reduced
- * motion jump straight past it to the card, exactly as the old sequence began.
- */
-type Intro = 'card' | 'grey' | 'lit' | 'out' | 'done';
-
 function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-/** One half of the shooting star's orbit: `back` sits behind the sprite, `front` in front. */
-function StarOrbit({ side }: { side: 'back' | 'front' }) {
-  return (
-    <span className={`star-orbit star-orbit-${side}`}>
-      <span className="star-orbit-ring" />
-      <span className="star-orbit-head">
-        <span className="star-orbit-dot" />
-      </span>
-    </span>
-  );
 }
 
 export function DiscoveryCelebration({
@@ -104,15 +80,11 @@ export function DiscoveryCelebration({
   next?: CelebrationNext;
 }) {
   /*
-   * THE REVEAL IS `card-reveal-beats.ts`'s FOUR BEATS (0-180 focus, 180-550 turn, 550-900 pop,
-   * 900-1200 settle). Reduced motion lands DIRECTLY on the end state at mount, which is the
-   * identical result a Skip produces: same card face up, same patch, same figures, same actions.
-   * This component only mounts after an authoritative award, so nothing here can play for a
-   * refusal, a held card or a library lookup. The old grey-sprite intro is retired (`hasIntro`
-   * is constant false) because it alone took 2.3s and no beat of the new rhythm has room for it.
+   * THE REVEAL IS `card-reveal-beats.ts`'s FOUR BEATS. Reduced motion lands DIRECTLY on the end state at mount,
+   * the identical result a Skip produces. This component only mounts after an authoritative award, so nothing
+   * here can play for a refusal, a held card or a library lookup.
    */
   const direct = prefersReducedMotion();
-  const [intro, setIntro] = useState<Intro>('done');
   const [phase, setPhase] = useState<RevealPhase>(direct ? 'done' : 'focus');
   const [revealed, setRevealed] = useState(direct);
 
@@ -224,11 +196,12 @@ export function DiscoveryCelebration({
     return () => clearTimeout(timer);
   }, [unlockedKey]);
 
-  // On a level-up the bar would otherwise animate *backwards* (say 92% -> 8%). Fill the
-  // old level to 100% first, then swap to the new level and fill from empty.
-  const [barPhase, setBarPhase] = useState<'start' | 'filling' | 'newLevel'>(
-    direct ? (leveledUp ? 'newLevel' : 'filling') : 'start',
-  );
+
+  // On a level-up the bar would otherwise animate *backwards* (say 92% -> 8%). Fill the old level to 100%
+  // first, then swap to the new level and fill from empty. It starts when the rewards are ON SCREEN, not
+  // when the dialog mounts, because the rewards are no longer on the first stage.
+  const finalBarPhase = leveledUp ? 'newLevel' : 'filling';
+  const [barPhase, setBarPhase] = useState<'start' | 'filling' | 'newLevel'>(direct ? finalBarPhase : 'start');
 
   useEffect(() => {
     // Skipping has already written every end state, so re-arming the timers would animate
@@ -237,18 +210,9 @@ export function DiscoveryCelebration({
     const timers: ReturnType<typeof setTimeout>[] = [];
     /*
        HAPTICS RIDE THE BEATS THAT ALREADY EXIST — the turn, and the level-up — rather than
-       adding any of their own. Two in a celebration is the ceiling: a third would make the
-       phone the loudest thing in the room at the moment somebody is trying to read a card.
-
-       `haptic()` is a no-op wherever there is no engine, which includes iOS Safari; see
-       `src/lib/haptics.ts` for why that is an abstraction and not a `navigator.vibrate`
-       call. Nothing here branches on the result, because there is nothing a UI should do
-       differently because a phone cannot buzz.
-
-       Deliberately NOT fired on skip: somebody who asked to cut the sequence short has not
-       asked to be buzzed twice in the same instant as it collapses.
+       adding any of their own. Two in a celebration is the ceiling. `haptic()` is a no-op wherever
+       there is no engine. Deliberately NOT fired on skip.
     */
-    // One haptic per reveal, on the turn: the success pulse when the level changed, a tap otherwise.
     timers.push(
       setTimeout(() => {
         setPhase('turn');
@@ -258,45 +222,91 @@ export function DiscoveryCelebration({
       }, REVEAL_BEATS.turn.from),
     );
     timers.push(setTimeout(() => setPhase('pop'), REVEAL_BEATS.pop.from));
-    timers.push(
-      setTimeout(() => {
-        setPhase('settle');
-        setBarPhase(leveledUp ? 'newLevel' : 'filling');
-      }, REVEAL_BEATS.settle.from),
-    );
+    timers.push(setTimeout(() => setPhase('settle'), REVEAL_BEATS.settle.from));
     timers.push(setTimeout(() => setPhase('done'), REVEAL_BEATS.settle.to));
     return () => timers.forEach(clearTimeout);
   }, [leveledUp, skipped]);
 
+  const { discoveredCount, stageOf, ready } = useHerbdex();
+  const inGarden = tracksMastery(herb.id);
+  const companion = inGarden ? (hasSprite(herb.id) ? 'sprite' : 'soon') : null;
+  const currentStage = ready ? stageOf(herb.id) : null;
+  const unlearned = inGarden && (currentStage === null || currentStage === 'discovered');
+
   /*
-   * The final beat, named once. `barPhase` settles on 'newLevel' only when the level
-   * actually changed — otherwise 'filling' IS the end — so this cannot be written as a
-   * single constant and must not be guessed at in two places.
+   * THE SEQUENCE IS DERIVED FROM WHAT WAS REALLY RECORDED. A stage exists only if it has something true
+   * to show; there are no empty pages. `result` is the reducer's own answer, handed in already computed,
+   * and nothing below calls a store or a reducer, so going back, skipping, closing and reopening can
+   * never award anything a second time.
+   *
+   *   FIRST EVER find  -> card, companion, rewards, continue  (the full, memorable sequence)
+   *   later finds      -> card (companion and a compact reward line beneath it), continue; the
+   *                       rewards get their own stage only when there is a lot of them
    */
-  const finalBarPhase = leveledUp ? 'newLevel' : 'filling';
-  const settled = revealed && barPhase === finalBarPhase;
+  const hasRewards =
+    result.xpAwarded > 0 || achievementIds.length > 0 || unlockedNow.length > 0 || !!firstFrame || leveledUp;
+  const heavyRewards = achievementIds.length > 0 || unlockedNow.length > 0 || !!firstFrame;
+  type Step = 'card' | 'companion' | 'rewards' | 'continue';
+  const steps: Step[] = firstDiscovery
+    ? ['card', ...(companion ? (['companion'] as Step[]) : []), ...(hasRewards ? (['rewards'] as Step[]) : []), 'continue']
+    : ['card', ...(hasRewards && heavyRewards ? (['rewards'] as Step[]) : []), 'continue'];
+  const [stepIndex, setStepIndex] = useState(0);
+  const step = steps[Math.min(stepIndex, steps.length - 1)]!;
+  const last = step === 'continue';
+  const compactRewards = !firstDiscovery && hasRewards && !heavyRewards;
+  const compactCompanion = !firstDiscovery && !!companion;
+  const rewardsOnScreen = step === 'rewards' || (step === 'card' && compactRewards);
+
+  useEffect(() => {
+    // `skipped` and `direct` have already written the end state (the initial state, or skipToEnd / advance).
+    if (!rewardsOnScreen || barPhase === finalBarPhase || skipped) return;
+    const timer = setTimeout(() => setBarPhase(finalBarPhase), 350);
+    return () => clearTimeout(timer);
+  }, [rewardsOnScreen, barPhase, finalBarPhase, skipped]);
+
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    // Entering a new stage starts at the top and moves focus to its heading (not on the very first mount,
+    // so the dialog's own initial focus is left alone).
+    bodyRef.current?.scrollTo?.(0, 0);
+    if (firstRender.current) {
+      firstRender.current = false;
+      // Opening focus goes to the one primary action rather than to Skip, which is first in reading order.
+      document.querySelector<HTMLElement>('[data-celebration-primary]')?.focus({ preventScroll: true });
+      return;
+    }
+    headingRef.current?.focus({ preventScroll: true });
+  }, [step]);
+
+  const atSettle = phase === 'settle' || phase === 'done';
 
   function skipToEnd() {
     setSkipped(true);
-    setIntro('done');
     setPhase('done');
     setRevealed(true);
     setBarPhase(finalBarPhase);
+    setStepIndex(steps.length - 1);
   }
-
-  // XP figures start counting only once the settle beat is reached (or at once on skip/reduced).
-  const atSettle = phase === 'settle' || phase === 'done';
-  const { discoveredCount } = useHerbdex();
-  const inGarden = tracksMastery(herb.id);
+  function advance() {
+    // Moving on from the card before it has turned lands it face up rather than leaving it half-flipped.
+    if (step === 'card' && !revealed) {
+      setSkipped(true);
+      setPhase('done');
+      setRevealed(true);
+      setBarPhase(finalBarPhase);
+    }
+    setStepIndex((index) => Math.min(index + 1, steps.length - 1));
+  }
 
   const shownLevel = leveledUp && barPhase !== 'newLevel' ? before : after;
 
   /*
    * THE SHARED EARNED-MOMENT CARD MUST NOT REPEAT A LEVEL THIS DIALOG ALREADY SAID.
-   * The dialog shows the live level (and the dialog's own aria text names `after.level` from
-   * the first render), so both are written to the announced ledger on mount and whenever the
-   * displayed level changes, including a level reached after reconciliation updates the
-   * progress. `markAnnounced` also drops a matching moment that is already queued.
+   * The dialog's own aria text names `after.level` from the first render, so both are written to the
+   * announced ledger on mount and whenever the displayed level changes. `markAnnounced` also drops a
+   * matching moment that is already queued.
    */
   const shownLevelNumber = shownLevel.level;
   const afterLevelNumber = after.level;
@@ -318,456 +328,327 @@ export function DiscoveryCelebration({
           : after.fraction * 100
         : after.fraction * 100;
 
-  return (
-    <div className="ff-celebrate d2-reveal text-center">
-      <span aria-hidden="true" className="d2-spark" style={{ top: '16%', left: '14%' }} />
-      <span aria-hidden="true" className="d2-spark" style={{ top: '30%', right: '10%' }} />
-      <span aria-hidden="true" className="d2-spark" style={{ top: '46%', left: '8%' }} />
-      <span aria-hidden="true" className="d2-spark" style={{ top: '12%', right: '28%' }} />
-      {/*
-        IN THE FLOW AND RIGHT-ALIGNED, not absolutely positioned in the corner. This body is
-        mounted inside a <dialog> owned by the CALLER — two of them, on two routes — and an
-        absolute control here would be placed against whatever padding and close affordance
-        that particular dialog happens to have. A flow row cannot collide with either.
-
-        IT DISAPPEARS WHEN THERE IS NOTHING LEFT TO SKIP, rather than sitting there inert:
-        once the sequence has settled the button would do nothing, and a control that does
-        nothing teaches a player not to trust the next one. It is replaced by an equally
-        tall spacer so the card below does not jump up at the moment the reward lands.
-      */}
-      <div className="flex h-6 justify-end">
-        {!settled && (
-          <button
-            type="button"
-            onClick={skipToEnd}
-            className="rounded px-1.5 text-xs font-bold tracking-[0.1em] text-violet-300 uppercase transition-colors hover:text-violet-100 focus-visible:text-violet-100"
-          >
-            Skip
-            {/* The button says "Skip"; a screen reader is told what is skipped and that
-                nothing is lost by it, which the four letters cannot carry on their own. */}
-            <span className="sr-only"> the reveal animation and show the rewards now</span>
-          </button>
-        )}
-      </div>
-
-      {/*
-        THE FIRST DISCOVERY GETS ITS OWN HEADLINE, IN THE SAME DIALOG.
-
-        Not a second modal, and not a bigger one: the brief's rule against stacking
-        full-screen rewards is also just right, because a player who has found their first
-        plant has had ONE moment. What marks it out is the line, the gold bloom behind the
-        card, and the two reward rows below — all inside the sequence that already exists,
-        and all still governed by the Skip control and the reduced-motion rules.
-      */}
-      {firstDiscovery ? (
-        <p className="font-display text-xl leading-tight font-bold text-gold-plate">
-          Your Herbalist Journey Begins!
+  /* ---- the pieces each stage is made of ---- */
+  const levelBar = (
+    <div className="pd-cel-level text-left" data-celebration-level="true">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <p className="text-sm font-bold text-gold-300">
+          Level {shownLevel.level} — {shownLevel.levelName}
         </p>
-      ) : (
-        <p className="text-xs font-bold tracking-[0.2em] text-violet-300 uppercase">
-          New card collected
+        <p aria-hidden="true" className="text-xs font-semibold text-violet-200 tabular-nums">
+          {rewardsOnScreen && atSettle ? <CountUp from={xpBefore} to={xpAfter} durationMs={skipped ? 0 : 300} /> : xpBefore.toLocaleString()}
+          {after.nextLevelXp !== null && <span className="text-violet-400"> / {after.nextLevelXp.toLocaleString()}</span>} XP
         </p>
-      )}
-      <div className="mt-1 flex items-end justify-center gap-2">
-        {inGarden && hasSprite(herb.id) && (
-          <span aria-hidden="true" className="d2-reveal-companion">
-            <PlantSprite herbId={herb.id} stage="sprout" alt="" fit frozen />
-          </span>
-        )}
-        <h2 id="celebrate-title" className="font-display text-2xl font-bold text-gold-plate">
-          {herb.commonName}
-        </h2>
       </div>
-      <p className="font-botanical text-sm text-violet-300 italic">{herb.scientificName}</p>
-
-      {/*
-        The reveal, and the one place the deck's own object-ness has to be felt: the card
-        the player was looking at a second ago was face down, and it turns over to become
-        the printed card. Mystery back → real front, one object, ~560ms.
-
-        The faces are absolutely positioned, so an invisible sizer establishes the box —
-        the same structure as `CardFlip`, for the same reason.
-      */}
-      <div className="flip-scene relative mx-auto mt-4 w-[min(250px,64vw)]">
-        {/* The sprite alone on the dark: grey at first, then lit into its colours and playing
-            its own animation. Decorative; the plant is named in the heading above. */}
-        {(intro === 'grey' || intro === 'lit' || intro === 'out') && (
-          <div
-            aria-hidden="true"
-            className={`absolute inset-0 z-10 flex items-center justify-center transition-opacity duration-300 [animation:reveal-fade_300ms_ease-out_backwards] ${
-              intro === 'out' ? 'opacity-0' : 'opacity-100'
-            }`}
-          >
-            {(intro === 'lit' || intro === 'out') && <StarOrbit side="back" />}
-            {/* Mounted only when needed, so at most one sprite is animating at a time: the
-                card's own silhouette during the hold, then the lit sprite. The grey copy is
-                a held frame. A radial wash rather than a blur, which would repaint each frame. */}
-            {(intro === 'lit' || intro === 'out') && (
-              <span className="absolute inset-0 bg-[radial-gradient(circle,rgb(255_212_92/0.3)_0%,transparent_62%)] [animation:reveal-fade_600ms_ease-out_backwards]" />
-            )}
-            <span className="relative block w-full">
-              <span className="block w-full opacity-60 [filter:brightness(0)_saturate(0)]">
-                <PlantSprite herbId={herb.id} alt="" fit frozen />
-              </span>
-              {(intro === 'lit' || intro === 'out') && (
-                <span className="absolute inset-0 block w-full [animation:reveal-fade_600ms_ease-out_backwards]">
-                  <PlantSprite herbId={herb.id} alt="" fit />
-                </span>
-              )}
-            </span>
-            {(intro === 'lit' || intro === 'out') && <StarOrbit side="front" />}
-          </div>
-        )}
-        {/*
-          A FULL REVOLUTION HERE, A HALF TURN EVERYWHERE ELSE. `flip-card-spin` takes the card
-          round once before it lands face up (540deg), which is the flourish this one moment
-          earns; the plant page's `CardFlip` is a toggle and keeps the ordinary 180deg turn.
-          See the utility in globals.css for why it is scoped rather than global.
-        */}
-        {/* `flip-card-instant` zeroes the 900ms turn. Setting `revealed` alone would start
-            the spin rather than skip it, so the card would still take nearly a second to
-            arrive — the one beat a skip most obviously has to cut. */}
+      <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-plum-950/70 ring-1 ring-violet-700/60">
         <div
-          className={`flip-card flip-card-spin ${skipped ? 'flip-card-instant' : ''} ${
-            revealed ? 'flip-card-revealed' : ''
-          } [&>.flip-face]:transition-opacity [&>.flip-face]:duration-500 ${
-            intro === 'card' || intro === 'done' || intro === 'out'
-              ? ''
-              : '[&>.flip-face]:opacity-0'
-          }`}
-        >
-          <div className="aspect-[356/576] w-full" />
-
-          <div className="flip-face shadow-card">
-            {/*
-              THE SILHOUETTE PERFORMS DURING THE HOLD, AND THAT IS WHAT THE HOLD IS FOR.
-
-              Frozen — which is every other face-down card in the app — the half second
-              before the turn is a still picture, and a still picture held for half a second
-              is indistinguishable from a dialog that has not finished loading. Moving, the
-              same pause says there is a creature under there: the plant's own trademark
-              gesture, in shadow, with no name and no artwork given away.
-
-              It is the SAME sprite the card already showed, not a second element laid over
-              it, so nothing about the composition, the number or the keyhole moves. Left
-              playing through the turn rather than snapped back at `revealed`: freezing
-              resets to frame 0, and the reset would land exactly as the card starts
-              rotating, with the front face square to the viewer. Once past a quarter turn
-              the face is `backface-visibility: hidden` and there is nothing to paint.
-            */}
-            <MysteryCard herb={herb} animated />
-            <span className="flip-shade flip-shade-front" aria-hidden="true" />
-          </div>
-
-          <div className="flip-face flip-face-back animate-sheen shadow-card-lift">
-            <Image
-              src={assetPath(herb.image)}
-              alt={`Plantdex card ${herb.cardNumber}: ${herb.commonName} (${herb.scientificName})`}
-              width={800}
-              height={1295}
-              priority
-              className="h-full w-full object-cover"
-            />
-          </div>
-        </div>
+          className="h-full rounded-full bg-gradient-to-r from-gold-500 to-pink-accent transition-[width] duration-700 ease-out motion-reduce:transition-none"
+          style={{ width: `${barPct}%` }}
+        />
       </div>
-
-      {/*
-        THE MINIATURE GARDEN PATCH. The plant's own sprite (its resting 'sprout' stage, which is
-        what a discovery plants) pops toward a patch of soil at 550-900ms and the Garden counter
-        settles with the XP. Decorative: the same facts are in the one status line below. A
-        Field Card has no Garden tile, so it gets no patch.
-      */}
-      {inGarden && hasSprite(herb.id) && (
-        <div className="mt-3" aria-hidden="true">
-          <div
-            className={`find-patch ${phase === 'pop' || phase === 'settle' ? 'find-glint' : ''}`}
-            data-phase={phase}
-          >
-            <span className="find-patch-soil" />
-            {(phase === 'pop' || phase === 'settle' || phase === 'done') && (
-              <span className="find-patch-sprite">
-                <PlantSprite herbId={herb.id} stage="sprout" alt="" fit frozen={phase === 'done'} />
-              </span>
-            )}
-          </div>
-          <p className="mt-1 text-xs font-semibold text-violet-200 tabular-nums">
-            {atSettle ? discoveredCount : Math.max(0, discoveredCount - 1)} of {PRINTED_DECK_SIZE} planted
-          </p>
-        </div>
+      {leveledUp && barPhase === 'newLevel' && (
+        <p className="animate-rise-in mt-2 text-xs font-bold text-gold-400">
+          <PlantdexIcon name="sprout" className="text-xs" /> Level up — you are now {after.levelName}
+        </p>
       )}
+    </div>
+  );
 
-      {/* One polite announcement covering the whole outcome, rather than three. */}
-      <p className="sr-only" role="status">
-        {herb.commonName} discovered. {result.xpAwarded} XP earned. Level {after.level},{' '}
-        {after.levelName}.
-        {leveledUp ? ` Level up from ${before.level}.` : ''}
-        {result.newAchievementIds.length > 0
-          ? ` Achievement unlocked: ${result.newAchievementIds
-              .map((id) => getAchievement(id)?.name ?? id)
-              .join(', ')}.`
-          : ''}
-        {/* Folded into the one existing announcement rather than given a second live
-            region, which would interrupt the first mid-sentence. */}
-        {firstFrame ? ` Card frame unlocked: ${firstFrame.name}.` : ''}
-        {unlockedNow.length > 0
-          ? ` ${FIELD_CARDS_NAME} unlocked: ${unlockedNow
-              .map((slot) => slot.card?.commonName ?? `Field Card ${slot.ordinal}`)
-              .join(', ')}.`
-          : ''}
-      </p>
-
-      <p aria-hidden="true" className="mt-4 text-2xl font-bold text-gold-400 tabular-nums">
-        {atSettle ? (
+  const xpFigure =
+    result.xpAwarded > 0 ? (
+      <p aria-hidden="true" className="text-2xl font-bold text-gold-400 tabular-nums">
+        {rewardsOnScreen && atSettle ? (
           <CountUp from={0} to={result.xpAwarded} prefix="+" durationMs={skipped ? 0 : 300} />
         ) : (
           <span className="invisible">+{result.xpAwarded}</span>
         )}{' '}
         XP
       </p>
+    ) : null;
 
-      {/* Updated progress */}
-      <div className="panel mt-4 p-3 text-left">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-          <p className="text-sm font-bold text-gold-300">
-            Level {shownLevel.level} — {shownLevel.levelName}
-          </p>
-          <p aria-hidden="true" className="text-xs font-semibold text-violet-200 tabular-nums">
-            {atSettle ? (
-              <CountUp from={xpBefore} to={xpAfter} durationMs={skipped ? 0 : 300} />
-            ) : (
-              xpBefore.toLocaleString()
-            )}
-            {after.nextLevelXp !== null && (
-              <span className="text-violet-400"> / {after.nextLevelXp.toLocaleString()}</span>
-            )}{' '}
-            XP
-          </p>
+  const cardFlip = (
+    <div className="flip-scene pd-cel-card relative mx-auto" data-celebration-card="true">
+      {/*
+        A FULL REVOLUTION HERE, A HALF TURN EVERYWHERE ELSE. `flip-card-spin` takes the card round once
+        before it lands face up (540deg), which is the flourish this one moment earns. `flip-card-instant`
+        zeroes the turn on a skip.
+      */}
+      <div className={`flip-card flip-card-spin ${skipped ? 'flip-card-instant' : ''} ${revealed ? 'flip-card-revealed' : ''}`}>
+        <div className="aspect-[356/576] w-full" />
+        <div className="flip-face shadow-card">
+          {/* The silhouette performs during the hold: the plant's own gesture, in shadow, nothing given away. */}
+          <MysteryCard herb={herb} animated />
+          <span className="flip-shade flip-shade-front" aria-hidden="true" />
         </div>
-        <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-plum-950/70 ring-1 ring-violet-700/60">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-gold-500 to-pink-accent transition-[width] duration-700 ease-out motion-reduce:transition-none"
-            style={{ width: `${barPct}%` }}
+        <div className="flip-face flip-face-back animate-sheen shadow-card-lift">
+          <Image
+            src={assetPath(herb.image)}
+            alt={`Plantdex card ${herb.cardNumber}: ${herb.commonName} (${herb.scientificName})`}
+            width={800}
+            height={1295}
+            priority
+            className="h-full w-full object-cover"
           />
         </div>
-        {leveledUp && (
-          <p className="animate-rise-in mt-2 text-xs font-bold text-gold-400">
-            <PlantdexIcon name="sprout" className="text-xs" /> Level up — you are now {after.levelName}
-          </p>
-        )}
       </div>
+    </div>
+  );
 
-      {achievementIds.length > 0 && (
-        <ul className="mt-3 space-y-2">
-          {achievementIds.map((id) => {
-            const achievement = getAchievement(id);
-            if (!achievement) return null;
-            return (
-              <li
-                key={id}
-                className="animate-toast-in ff-notice ff-notice--earned text-left"
-              >
-                <p className="text-sm font-bold text-gold-300">
-                  <Insignia id={achievement.id} earned size="sm" /> Achievement unlocked —{' '}
-                  {achievement.name}
-                </p>
-                <p className="text-xs text-violet-200">{achievement.description}</p>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+  const companionArt =
+    companion === 'sprite' ? (
+      <PlantSprite herbId={herb.id} stage="sprout" alt="" fit frozen={false} />
+    ) : (
+      <span aria-hidden="true" className="pd-cel-soon">?</span>
+    );
 
-      {/* THE QUEST THIS FIND ADVANCED, BEFORE AND AFTER, FROM THE SAME AWARD. `first-find` is in
-          `newAchievementIds` exactly once per account, so this row cannot reappear on a repeat. */}
+  const gardenHref = gardenPlantHref(herb.id);
+  const primaryHref = next ? (unlearned ? `${next.href}#card-mastery` : next.href) : null;
 
-      {/*
-        THE FIELD CARD REWARD, INSIDE THIS SEQUENCE RATHER THAN ON TOP OF IT.
+  return (
+    <div className="ff-celebrate d2-reveal pd-cel text-center" data-celebration-step={step} data-celebration-first={firstDiscovery ? 'true' : 'false'}>
+      <span aria-hidden="true" className="d2-spark" style={{ top: '16%', left: '14%' }} />
+      <span aria-hidden="true" className="d2-spark" style={{ top: '30%', right: '10%' }} />
+      <span aria-hidden="true" className="d2-spark" style={{ top: '46%', left: '8%' }} />
+      <span aria-hidden="true" className="d2-spark" style={{ top: '12%', right: '28%' }} />
 
-        No second dialog. The brief's own rule — do not stack full-screen reward popups — is
-        the reason this is a row in the celebration beside the achievements, and it is also
-        just correct: a player who crosses a threshold by finding a plant has had ONE
-        moment, not two, and two modals would make them dismiss the same event twice.
+      {/* One polite announcement covering the whole outcome, rather than one per stage. */}
+      <p className="sr-only" role="status">
+        {herb.commonName} discovered. {result.xpAwarded} XP earned. Level {after.level}, {after.levelName}.
+        {leveledUp ? ` Level up from ${before.level}.` : ''}
+        {result.newAchievementIds.length > 0
+          ? ` Achievement unlocked: ${achievementIds.map((id) => getAchievement(id)?.name ?? id).join(', ')}.`
+          : ''}
+        {firstFrame ? ` Card frame unlocked: ${firstFrame.name}.` : ''}
+        {unlockedNow.length > 0
+          ? ` ${FIELD_CARDS_NAME} unlocked: ${unlockedNow.map((slot) => slot.card?.commonName ?? `Field Card ${slot.ordinal}`).join(', ')}.`
+          : ''}
+      </p>
 
-        TWO THRESHOLDS AT ONCE IS A LIST, NOT A QUEUE. 600 and 1,200 XP can both fall inside
-        one gain, and `slotsCrossedBetween` returns both; they render as two rows in one
-        block. That matches the store's own rule, which treats crossing two thresholds in one
-        go as a single event announcing both.
-
-        It borrows the achievements' own treatment deliberately — same gold border, same
-        `animate-toast-in` — because these are two kinds of the same thing (a reward that is
-        not a discovery) and giving the newer one louder styling would say it mattered more.
-
-        A SLOT WITH NO CARD IS A REAL STATE and is named by ordinal. All nine are drawn
-        today, so nothing renders this branch; a tenth would start here, and inventing a
-        species name to fill the gap is the one thing this repo may never do.
-      */}
-      {unlockedNow.length > 0 && (
-        <ul className="mt-3 space-y-2">
-          {unlockedNow.map((slot) => (
-            <li
-              key={slot.ordinal}
-              className="animate-toast-in flex items-center gap-3 ff-notice ff-notice--earned text-left"
-            >
-              {slot.card && (
-                <span className="card-frame block w-12 shrink-0 overflow-hidden rounded-lg shadow-card">
-                  <Image
-                    src={assetPath(slot.card.thumb)}
-                    alt=""
-                    width={400}
-                    height={648}
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-              )}
-              <span className="min-w-0">
-                <p className="text-sm font-bold text-gold-300">
-                  <PlantdexIcon name="mastered" className="text-sm" /> {FIELD_CARDS_NAME}{' '}
-                  unlocked — {slot.card?.commonName ?? `Field Card ${slot.ordinal}`}
-                </p>
-                {/* Earned with XP, not found outdoors — the profile's own phrasing. Those
-                    are two different records and the dialog must not blur them, least of
-                    all in the same breath as a real discovery. */}
-                <p className="text-xs text-violet-200">
-                  Earned with XP, not found outdoors.
-                </p>
-              </span>
-            </li>
+      {/* Header: progress dots, Skip, Close. In the flow, so it can never collide with the dialog's own padding. */}
+      <div className="pd-cel-head">
+        <ol className="pd-cel-dots" aria-label={`Step ${Math.min(stepIndex, steps.length - 1) + 1} of ${steps.length}`}>
+          {steps.map((name, index) => (
+            <li key={name} aria-current={index === stepIndex ? 'step' : undefined} data-done={index <= stepIndex ? 'true' : 'false'} />
           ))}
-        </ul>
-      )}
-
-      {/*
-        THE CARD FRAME THE FIRST FIND UNLOCKS.
-
-        The badge is already announced by the achievement rows above — `first-find` arrives in
-        `newAchievementIds` like any other — so this adds only the cosmetic, which has no row
-        of its own anywhere else in the app. The swatch is the frame's REAL `ring` classes, so
-        what the player sees here is what the profile will draw.
-      */}
-      {firstFrame && (
-        <div className="animate-toast-in mt-3 flex items-center gap-3 ff-notice ff-notice--earned text-left">
-          <span aria-hidden="true" className={`h-8 w-8 shrink-0 rounded-full ${firstFrame.ring}`} />
-          <span className="min-w-0">
-            <p className="text-sm font-bold text-gold-300">
-              Card frame unlocked — {firstFrame.name}
-            </p>
-            {/* A profile cosmetic. It changes nothing about the plant or its rarity. */}
-            <p className="text-xs text-violet-200">
-              Wear it on your profile. It changes no card&rsquo;s rarity.
-            </p>
-            {/* A link, never an automatic equip: choosing a frame is the player's own act. */}
-            <Link
-              href="/profile"
-              className="tap-44 inline-flex items-center text-xs font-bold text-gold-300 underline underline-offset-2 hover:text-gold-200"
-            >
-              Wear {firstFrame.name}
-            </Link>
-          </span>
-        </div>
-      )}
-
-      {/*
-        THE NEXT STEP, NOT JUST A DISMISS.
-
-        Discovering is stage 1 of 3, and the control that advances to stage 2 — "Take the
-        card check" — sits about 83% of the way down a long profile page. So the celebration
-        used to end the loop rather than continue it: congratulations, then a closed dialog
-        and no visible next action.
-
-        This closes the dialog and scrolls the mastery track into view. Deliberately a
-        SCROLL and not an "open the check for me": the check is its own <dialog>, and opening
-        one from inside another that is mid-close is exactly the kind of coupling that has
-        already broken twice here. Reading the card before answering questions about it is
-        also the intended order.
-      */}
-      {/*
-        AND ONLY WHERE STAGE 2 EXISTS. A Field Card can be discovered — finding one outdoors
-        is a real find — but learning and mastery are the printed deck's track, so this
-        button would have scrolled to a panel that (rightly) no longer draws itself, from a
-        dialog whose loudest control promised a stage the reducer refuses. Where there is no
-        next stage, dismissing IS the next step, so it becomes the primary control rather
-        than sitting as a quiet second choice under a button that does nothing.
-      */}
-      {/*
-        A CALLER-SUPPLIED ONWARD STEP, WHERE THERE IS ONE. On /scan the next thing to do is
-        open the card just collected, so the primary is a real navigation rather than a
-        scroll — there is no mastery track on that page to scroll to. A `<Link>` and not a
-        close-then-push: the dialog goes away with the page, and nothing has to sequence a
-        route change against a closing modal.
-      */}
-      {next ? (
-        <>
-          <Link
-            href={next.href}
-            onClick={next.onNavigate}
-            className={inGarden ? 'ff-btn ff-btn--secondary ff-btn--block mt-5' : 'ff-btn ff-btn--primary ff-btn--block mt-5'}
-          >
-            {next.label} &rarr;
-          </Link>
-          <button
-            type="button"
-            onClick={onClose}
-            className="ff-btn ff-btn--tertiary ff-btn--block mt-1"
-          >
-            {next.dismissLabel}
-          </button>
-        </>
-      ) : (
-        <>
-          {tracksMastery(herb.id) && (
+        </ol>
+        <div className="flex items-center gap-1">
+          {!last && (
             <button
               type="button"
-              onClick={() => {
-                onClose();
-                // After the dialog has actually closed, or the scroll happens under a modal.
-                requestAnimationFrame(() => {
-                  document
-                    .getElementById('card-mastery')
-                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
-              }}
-              className="ff-btn ff-btn--secondary ff-btn--block mt-5"
+              onClick={skipToEnd}
+              className="min-h-11 rounded px-2 text-xs font-bold tracking-[0.1em] text-violet-300 uppercase transition-colors hover:text-violet-100 focus-visible:text-violet-100"
             >
-              Learn this card &rarr;
+              Skip
+              <span className="sr-only"> to the end and keep everything you earned</span>
             </button>
           )}
           <button
             type="button"
             onClick={onClose}
-            className="ff-btn ff-btn--tertiary ff-btn--block mt-1"
+            aria-label="Close"
+            data-celebration-close="true"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-lg font-extrabold text-violet-200 hover:bg-violet-600/30"
           >
-            Keep looking around
+            <span aria-hidden="true">&times;</span>
           </button>
-        </>
-      )}
-
-      {/*
-        DESTINATION. Both are plain links, available the instant the dialog opens (never gated on a
-        beat): "See <Plant> grow" opens that exact tile in the Garden, and "Scan another" is always
-        there. Where the caller's own dismiss already says "scan", it is not repeated.
-      */}
-      {/*
-        STICKY, SO THE DESTINATIONS NEVER SCROLL AWAY. The dialog is taller than a phone once the
-        card, XP, level and achievements are down, which used to put "See <Plant> grow" about a
-        thousand pixels below the fold. Both destinations now sit in one row pinned to the
-        bottom of the dialog's scrollport (44px targets), so they are visible the moment the
-        reveal settles and with Skip or reduced motion identically: nothing here depends on a beat.
-      */}
-      <div data-celebration-destinations="true" className="ff-actionbar ff-celebrate-bar mt-3">
-        {inGarden && (
-          <Link href={gardenPlantHref(herb.id)} onClick={onClose} className="ff-btn ff-btn--reward ff-btn--block">
-            View in garden
-          </Link>
-        )}
-        <Link href="/scan" onClick={onClose} className={`ff-btn ff-btn--block ${inGarden ? 'ff-btn--secondary' : 'ff-btn--primary'}`}>
-          Scan again
-        </Link>
+        </div>
       </div>
 
-      {/* Last on purpose: the controls above never wait for it. It mounts once the reveal has
-          finished (or been skipped) so its one-shot arrival is actually seen. */}
-      {(intro === 'done' || skipped) && <WhatsNextPanel herbId={herb.id} />}
+      <div ref={bodyRef} className="pd-cel-body" key={step}>
+        {step === 'card' && (
+          <section className="pd-cel-stage" aria-labelledby="celebrate-title">
+            {firstDiscovery ? (
+              <p className="font-display text-xl leading-tight font-bold text-gold-plate">Your Herbalist Journey Begins!</p>
+            ) : (
+              <p className="text-xs font-bold tracking-[0.2em] text-violet-300 uppercase">
+                {inGarden ? 'New card collected' : 'New card found'}
+              </p>
+            )}
+            <h2 id="celebrate-title" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold text-gold-plate outline-none">
+              {herb.commonName}
+              <span className="ml-2 text-sm font-semibold text-violet-300">#{String(herb.cardNumber).padStart(2, '0')}</span>
+            </h2>
+            <p className="font-botanical text-sm text-violet-300 italic">{herb.scientificName}</p>
+            <div className="mt-3">{cardFlip}</div>
+            {!inGarden && (
+              <p className="mt-2 text-xs text-violet-200">A Field Card pays no XP. The record is that you found it.</p>
+            )}
+            {compactCompanion && (
+              <p className="pd-cel-chip mt-3" data-celebration-companion-line="true">
+                <span aria-hidden="true" className="pd-cel-chip-art">{companionArt}</span>
+                {companion === 'sprite' ? `${herb.commonName} joined your Garden` : 'Companion coming soon'}
+              </p>
+            )}
+            {compactRewards && (
+              <div className="mt-2 space-y-2">
+                {xpFigure}
+                {levelBar}
+              </div>
+            )}
+          </section>
+        )}
+
+        {step === 'companion' && (
+          <section className="pd-cel-stage" aria-labelledby="celebrate-companion">
+            <p className="text-xs font-bold tracking-[0.2em] text-violet-300 uppercase">New friend</p>
+            <h2 id="celebrate-companion" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold text-gold-plate outline-none">
+              Meet your companion
+            </h2>
+            <div className="pd-cel-ground mt-4" data-celebration-companion="true">
+              <span className="pd-cel-companion">{companionArt}</span>
+              <span aria-hidden="true" className="pd-cel-patch" />
+            </div>
+            <p className="mt-3 text-sm font-semibold text-violet-100">
+              {companion === 'sprite'
+                ? `${herb.commonName} joined your Garden.`
+                : `${herb.commonName} is in your collection. Its companion is coming soon.`}
+            </p>
+            {companion === 'sprite' && (
+              <p className="mt-1 text-xs font-semibold text-violet-200 tabular-nums">
+                {discoveredCount} of {PRINTED_DECK_SIZE} planted
+              </p>
+            )}
+          </section>
+        )}
+
+        {step === 'rewards' && (
+          <section className="pd-cel-stage" aria-labelledby="celebrate-rewards">
+            <h2 id="celebrate-rewards" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold text-gold-plate outline-none">
+              What you earned
+            </h2>
+            <div className="mt-3 space-y-3">
+              {xpFigure}
+              {levelBar}
+            </div>
+
+            {achievementIds.length > 0 && (
+              <ul className="pd-cel-insignia mt-4" aria-label="Achievements unlocked">
+                {achievementIds.map((id) => {
+                  const achievement = getAchievement(id);
+                  if (!achievement) return null;
+                  return (
+                    <li key={id} className="animate-toast-in">
+                      <Insignia id={achievement.id} earned size="sm" />
+                      <span className="mt-1 block text-xs leading-tight font-bold text-gold-300">{achievement.name}</span>
+                      <span className="sr-only">Achievement unlocked — {achievement.name}. {achievement.description}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
+            {/* Field Cards a threshold just opened: one moment with the rest, never a second dialog. A slot with no card is named by ordinal. */}
+            {unlockedNow.length > 0 && (
+              <ul className="mt-3 space-y-2">
+                {unlockedNow.map((slot) => (
+                  <li key={slot.ordinal} className="animate-toast-in ff-notice ff-notice--earned flex items-center gap-3 text-left">
+                    {slot.card && (
+                      <span className="card-frame block w-10 shrink-0 overflow-hidden rounded-lg shadow-card">
+                        <Image src={assetPath(slot.card.thumb)} alt="" width={400} height={648} className="h-full w-full object-cover" />
+                      </span>
+                    )}
+                    <span className="min-w-0">
+                      <p className="text-sm font-bold text-gold-300">
+                        <PlantdexIcon name="mastered" className="text-sm" /> {FIELD_CARDS_NAME} unlocked — {slot.card?.commonName ?? `Field Card ${slot.ordinal}`}
+                      </p>
+                      <p className="text-xs text-violet-200">Earned with XP, not found outdoors.</p>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {/* A profile cosmetic with the existing equip action; never equipped automatically. */}
+            {firstFrame && (
+              <div className="animate-toast-in ff-notice ff-notice--earned mt-3 flex items-center gap-3 text-left">
+                <span aria-hidden="true" className={`h-8 w-8 shrink-0 rounded-full ${firstFrame.ring}`} />
+                <span className="min-w-0">
+                  <p className="text-sm font-bold text-gold-300">Card frame unlocked — {firstFrame.name}</p>
+                  <p className="text-xs text-violet-200">Wear it on your profile. It changes no card&rsquo;s rarity.</p>
+                  <Link href="/profile" className="tap-44 inline-flex items-center text-xs font-bold text-gold-300 underline underline-offset-2 hover:text-gold-200">
+                    Wear {firstFrame.name}
+                  </Link>
+                </span>
+              </div>
+            )}
+          </section>
+        )}
+
+        {step === 'continue' && (
+          <section className="pd-cel-stage" aria-labelledby="celebrate-continue">
+            <h2 id="celebrate-continue" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold text-gold-plate outline-none">
+              {herb.commonName} is yours
+            </h2>
+            <p className="mt-2 text-sm text-violet-100" data-celebration-recap="true">
+              {result.xpAwarded > 0 ? `+${result.xpAwarded} XP · ` : ''}Level {after.level}, {after.levelName}
+              {leveledUp ? ' · level up' : ''}
+            </p>
+            {inGarden && (
+              <div className="pd-cel-ground pd-cel-ground--small mt-3" aria-hidden="true">
+                <span className="pd-cel-companion">{companionArt}</span>
+                <span className="pd-cel-patch" />
+              </div>
+            )}
+            <p className="mt-3 text-sm leading-relaxed text-violet-200">
+              {unlearned
+                ? 'Read its card and take the short check to learn it.'
+                : 'Keep finding plants outdoors to fill your collection.'}
+            </p>
+          </section>
+        )}
+      </div>
+
+      {/* Footer: exactly one primary per stage. */}
+      <div className="pd-cel-foot" data-celebration-destinations="true">
+        {!last && (
+          <button type="button" onClick={advance} data-celebration-primary="next" className="ff-btn ff-btn--primary ff-btn--block">
+            Next
+          </button>
+        )}
+        {last && (
+          <>
+            {next ? (
+              <Link
+                href={primaryHref ?? next.href}
+                onClick={next.onNavigate}
+                data-celebration-primary="continue"
+                className="ff-btn ff-btn--reward ff-btn--block"
+              >
+                {unlearned ? 'Learn my new card' : next.label} &rarr;
+              </Link>
+            ) : unlearned ? (
+              <button
+                type="button"
+                data-celebration-primary="continue"
+                onClick={() => {
+                  onClose();
+                  // After the dialog has actually closed, or the scroll happens under a modal.
+                  requestAnimationFrame(() => {
+                    document.getElementById('card-mastery')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  });
+                }}
+                className="ff-btn ff-btn--reward ff-btn--block"
+              >
+                Learn my new card &rarr;
+              </button>
+            ) : (
+              <button type="button" data-celebration-primary="continue" onClick={onClose} className="ff-btn ff-btn--reward ff-btn--block">
+                Keep looking around
+              </button>
+            )}
+            <div className="flex items-center justify-center gap-2">
+              {inGarden && (
+                <Link href={gardenHref} onClick={onClose} className="ff-btn ff-btn--secondary flex-1">
+                  Visit my Garden
+                </Link>
+              )}
+              <button type="button" onClick={onClose} className="ff-btn ff-btn--tertiary flex-1">
+                {next ? next.dismissLabel : 'Keep exploring'}
+              </button>
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }

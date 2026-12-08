@@ -625,11 +625,12 @@ describe('a discovered Field Card is never offered a stage it cannot reach', () 
 
   it('does not offer "Learn this card" from the discovery celebration', () => {
     const celebration = readFileSync('src/components/herbdex/DiscoveryCelebration.tsx', 'utf8');
-    const cta = celebration.indexOf('Learn this card');
+    const cta = celebration.indexOf('Learn my new card');
     expect(cta, 'the celebration lost its learn CTA entirely').toBeGreaterThan(-1);
     // The gate must sit ABOVE the button, so the scroll target cannot be promised for a
-    // card whose mastery panel deliberately does not render.
-    const gate = celebration.indexOf('{tracksMastery(herb.id) && (');
+    // card whose mastery panel deliberately does not render. `unlearned` is built on `inGarden`.
+    expect(celebration).toContain('const inGarden = tracksMastery(herb.id);');
+    const gate = celebration.indexOf('const unlearned = inGarden &&');
     expect(gate, 'the celebration offers the learn CTA unconditionally').toBeGreaterThan(-1);
     expect(gate).toBeLessThan(cta);
   });

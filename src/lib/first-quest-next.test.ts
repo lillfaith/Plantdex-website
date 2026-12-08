@@ -137,7 +137,10 @@ describe('what\'s-next source rules', () => {
     expect(lib + panel).not.toMatch(/localStorage|discover\(|markLearned\(|reconcile\(/);
   });
 
-  it('mounts last in the celebration, after both control sets', () => {
-    expect(celebration.lastIndexOf('<WhatsNextPanel')).toBeGreaterThan(celebration.lastIndexOf('Keep looking around'));
+  // V12: the celebration's final stage IS the "what next": one primary derived from state, so the panel's
+  // second list of tiles is no longer stacked under it. The panel itself is untouched and still used elsewhere.
+  it('the celebration does not stack a second what-next list under its own continue stage', () => {
+    expect(celebration).not.toContain('<WhatsNextPanel');
+    expect(celebration).toContain("data-celebration-primary=\"continue\"");
   });
 });

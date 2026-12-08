@@ -65,7 +65,9 @@ describe('tailwind can see every class that is written', () => {
   // The class this actually cost us, asserted directly so the reveal cannot lose it again.
   it('keeps the reveal card at a fixed width', () => {
     const reveal = readFileSync('src/components/herbdex/DiscoveryCelebration.tsx', 'utf8');
-    expect(reveal).toMatch(/className="flip-scene[^"]*\bw-\[min\(250px,64vw\)\]/);
+    // V12: the width is a token-driven rule (`.pd-cel-card`), sized from the dynamic viewport height so it fits a 568px screen.
+    expect(reveal).toMatch(/className="flip-scene pd-cel-card/);
+    expect(readFileSync('src/app/globals.css', 'utf8')).toMatch(/\.pd-cel-card \{ width: min\(17\.5rem, 68vw, calc\(\(100dvh - 20rem\) \* 0\.618\)\)/);
   });
 });
 
