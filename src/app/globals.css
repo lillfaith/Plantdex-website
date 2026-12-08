@@ -4845,3 +4845,42 @@ main[data-shade='scan'] .pd-compare { margin-bottom: 8px; }
 .pd-sci { margin-top: 4px; font-size: clamp(17px, 5vw, 20px); }
 .pd-meta { margin-top: 8px; }
 .pd-uses { margin-top: 12px; padding-top: 12px; scroll-margin-block: 16px var(--d2-clear-b, 96px); }
+
+/* ================= V1.1 NATIVE LAYOUT ROOT (Capacitor WKWebView, contentInset 'never') =================
+   Measured on the owner's iPhone: headings under the status bar, the whole page panned sideways with the
+   fixed nav cut off at the right ("Explor"), and the nav sitting on the Home indicator.
+   1. TOP: the web view draws edge to edge, so the body owns the top inset. Everything fixed or absolute at
+      the top (header marks, the sm+ pill nav, full-screen dialogs) adds the same inset.
+   2. SIDEWAYS: `overflow-x: clip` on html/body does not stop WKWebView widening its layout viewport when
+      any descendant is wider than the screen, which also drags every `fixed inset-x-0` bar off-screen. The
+      root is therefore width-locked and `hidden`, and horizontal panning is switched off at the root
+      (`touch-action: pan-y`, `overscroll-behavior-x: none`). Intentional galleries are their own scrollers.
+   3. BOTTOM: the nav already pads by env(safe-area-inset-bottom); the floor below keeps a minimum so a
+      device reporting 0 in a transient frame never lets the labels touch the indicator.
+   4. TEXT: iOS must not inflate text on rotation; dynamic type is honoured through rem, not by this. */
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y pinch-zoom;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  overflow-x: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+[data-header-marks] { top: calc(0.5rem + env(safe-area-inset-top, 0px)) !important; right: calc(0.5rem + env(safe-area-inset-right, 0px)) !important; }
+@media (min-width: 640px) {
+  [data-header-marks] { top: calc(0.75rem + env(safe-area-inset-top, 0px)) !important; }
+  .nav-bar { margin-top: 0.75rem; }
+}
+dialog.pd-learn, dialog:has(.ff-celebrate) { padding-top: max(env(safe-area-inset-top, 0px), 0px); box-sizing: border-box; }
+dialog:has(.ff-celebrate) { padding-top: calc(1rem + env(safe-area-inset-top, 0px)); }
+.nav-bar { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }

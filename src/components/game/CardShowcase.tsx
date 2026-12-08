@@ -161,7 +161,7 @@ export function CardShowcase({ cards }: { cards: readonly Herb[] }) {
         At 390px the outermost card's far edge lands inside the page gutter; at `sm` and up
         there is room for a wider circle.
       */
-      className="[--card-w:9.5rem] [--ring-r:7.5rem] sm:[--card-w:12rem] sm:[--ring-r:13rem]"
+      className="overflow-x-clip [--card-w:9.5rem] [--ring-r:7.5rem] sm:[--card-w:12rem] sm:[--ring-r:13rem]"
     >
       {/*
         `select-none` IS PART OF THE DRAG, NOT TIDYING. Without it a mouse drag across the
