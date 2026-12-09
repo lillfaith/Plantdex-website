@@ -69,6 +69,7 @@ def main() -> None:
             errors.append(f"#{n}: duplicate"); continue
         out[hid] = {
             "cardNumber": n,
+            "emoji": e["emoji"].strip() if isinstance(e.get("emoji"), str) else "",
             "fact": e["fun_fact"].strip(),
             "notificationTitle": e["notification_title"].strip(),
             "notificationBody": e["notification_body"].strip(),

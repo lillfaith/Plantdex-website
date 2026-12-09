@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { formatCountdown, parseCardOfTheDay } from './coins';
+import { formatCountdown, formatCountdownShort, parseCardOfTheDay } from './coins';
 import { shouldClaim, shouldClaimRepeat } from './scan-receipt';
 
 const sql = readFileSync('supabase/migrations/0022_coins_card_of_the_day.sql', 'utf8');
@@ -50,5 +50,7 @@ describe('client helpers', () => {
   it('formats a countdown and never goes negative', () => {
     expect(formatCountdown(3_723_000)).toBe('1h 02m 03s');
     expect(formatCountdown(-5)).toBe('0h 00m 00s');
+    expect(formatCountdownShort(80_640_000)).toBe('22h 24m');
+    expect(formatCountdownShort(-5)).toBe('0h 00m');
   });
 });

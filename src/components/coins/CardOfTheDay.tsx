@@ -6,20 +6,18 @@ import { useEffect, useState } from 'react';
 import { assetPath } from '@/lib/asset-path';
 import { getCatalogueEntry } from '@/lib/catalogue';
 import { companionAvailable } from '@/lib/plant-sprites';
-import { fetchCardOfTheDay, formatCountdown, type CardOfTheDayInfo } from '@/lib/coins';
+import { fetchCardOfTheDay, formatCountdownShort, type CardOfTheDayInfo } from '@/lib/coins';
 import { PlantSprite } from '../PlantSprite';
 import { CompanionPlaceholder } from '../CompanionPlaceholder';
 import { funFactFor } from '@/lib/notifications/fun-facts';
 import { PixelCoin } from './PixelCoin';
 
-/** A tiny pixel sparkle (decorative): five hard-edged squares in a plus shape. */
-function PixelSparkle() {
+/** A tiny four-point pixel star (decorative). */
+function PixelStar({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 5 5" aria-hidden="true" focusable="false" shapeRendering="crispEdges" className="h-3 w-3 shrink-0 text-gold-300" fill="currentColor">
+    <svg viewBox="0 0 5 5" aria-hidden="true" focusable="false" shapeRendering="crispEdges" className={className} fill="currentColor">
       <rect x="2" y="0" width="1" height="5" />
       <rect x="0" y="2" width="5" height="1" />
-      <rect x="1" y="1" width="1" height="1" opacity=".6" />
-      <rect x="3" y="3" width="1" height="1" opacity=".6" />
     </svg>
   );
 }
@@ -94,8 +92,8 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
           ) : (
             <p className="mt-2 text-xs text-violet-300">Coin rewards are coming soon.</p>
           )}
-          <p className="mt-1 text-xs text-violet-300" data-testid="cotd-countdown">
-            New card in {formatCountdown(info.resetsAt - now)}
+          <p className="mt-1 text-xs whitespace-nowrap text-violet-300" data-testid="cotd-countdown">
+            New card in {formatCountdownShort(info.resetsAt - now)}
           </p>
         </div>
         <div className="w-14 shrink-0" aria-hidden={!companionAvailable(herb.id)}>
@@ -106,25 +104,6 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
           )}
         </div>
       </div>
-      {fact && (
-        <div data-testid="cotd-fact" className="mt-2 rounded-lg bg-plum-950/50 px-2.5 py-2 ring-1 ring-gold-400/20">
-          <p className="flex items-center gap-1.5 text-xs font-bold text-gold-300">
-            <PixelSparkle /> Did you know?
-          </p>
-          <p className="mt-1 text-xs leading-relaxed text-violet-200">
-            {fact.fact}{' '}
-            <a
-              href={fact.source.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={fact.source.title}
-              className="whitespace-nowrap text-violet-300 underline underline-offset-2 hover:text-violet-100"
-            >
-              Source
-            </a>
-          </p>
-        </div>
-      )}
       {!info.completed && (
         <p className="mt-2 text-xs text-violet-200">
           Photograph it with the in-app camera.{' '}
@@ -132,6 +111,31 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
             Open the scanner
           </Link>
         </p>
+      )}
+      {fact && (
+        <div
+          data-testid="cotd-fact"
+          className="relative mt-2 rounded-xl bg-gradient-to-r from-violet-300/10 via-pink-accent/10 to-violet-300/10 px-3 py-1.5 ring-1 ring-gold-400/25"
+        >
+          <PixelStar className="absolute top-1 right-2 h-2 w-2 text-gold-400/70" />
+          <PixelStar className="absolute right-5 bottom-1.5 h-1.5 w-1.5 text-pink-accent/70" />
+          <p className="flex items-center gap-1 text-xs font-bold text-gold-400">
+            <PixelStar className="h-2 w-2" /> A little botanical secret <PixelStar className="h-1.5 w-1.5 text-pink-accent" />
+          </p>
+          <p className="mt-0.5 text-xs leading-snug text-gold-300">
+            {fact.emoji && <span aria-hidden="true">{fact.emoji} </span>}
+            {fact.fact}{' '}
+            <a
+              href={fact.source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={fact.source.title}
+              className="whitespace-nowrap text-pink-accent underline underline-offset-2 hover:text-gold-300"
+            >
+              Source
+            </a>
+          </p>
+        </div>
       )}
     </section>
   );

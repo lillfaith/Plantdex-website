@@ -61,3 +61,9 @@ export function formatCountdown(msLeft: number): string {
   const s = total % 60;
   return `${h}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
 }
+
+/** "22h 24m": no seconds, so it fits one line at 320px. Never negative. */
+export function formatCountdownShort(msLeft: number): string {
+  const total = Math.max(0, Math.floor(msLeft / 60000));
+  return `${Math.floor(total / 60)}h ${String(total % 60).padStart(2, '0')}m`;
+}

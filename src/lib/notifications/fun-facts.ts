@@ -9,6 +9,7 @@ import { getCatalogueEntry } from '../catalogue';
 export interface FunFact {
   readonly herbId: string;
   readonly cardNumber: number;
+  readonly emoji: string;
   readonly fact: string;
   readonly notificationTitle: string;
   readonly notificationBody: string;

@@ -4,6 +4,7 @@
  "facts": {
   "taraxacum-officinale": {
    "cardNumber": 1,
+   "emoji": "🌼",
    "fact": "A dandelion's fluffy globe is a collection of tiny fruits, each equipped with its own miniature parachute.",
    "notificationTitle": "🌼 Dandelion: Did you know?",
    "notificationBody": "A dandelion's fluffy globe is a collection of tiny fruits, each equipped with its own miniature parachute.",
@@ -14,6 +15,7 @@
   },
   "rumex-obtusifolius": {
    "cardNumber": 2,
+   "emoji": "🌱",
    "fact": "One large broadleaf dock plant can produce as many as 60,000 ripe seeds in a year.",
    "notificationTitle": "🌱 Broadleaf Dock: Did you know?",
    "notificationBody": "One large broadleaf dock plant can produce as many as 60,000 ripe seeds in a year.",
@@ -24,6 +26,7 @@
   },
   "solidago-canadensis": {
    "cardNumber": 3,
+   "emoji": "✨",
    "fact": "Canada goldenrod builds its golden display from tiny flower heads arranged into a broad, branching pyramid.",
    "notificationTitle": "✨ Goldenrod: Did you know?",
    "notificationBody": "Canada goldenrod builds its golden display from tiny flower heads arranged into a broad, branching pyramid.",
@@ -34,6 +37,7 @@
   },
   "ambrosia-artemisiifolia": {
    "cardNumber": 4,
+   "emoji": "💨",
    "fact": "Ragweed relies on the wind to move its pollen rather than recruiting bees to do the job.",
    "notificationTitle": "💨 Ragweed: Did you know?",
    "notificationBody": "Ragweed relies on the wind to move its pollen rather than recruiting bees to do the job.",
@@ -44,6 +48,7 @@
   },
   "chenopodium-album": {
    "cardNumber": 5,
+   "emoji": "🐛",
    "fact": "Lamb's quarters feeds caterpillars of several moths and butterflies, including the common sootywing.",
    "notificationTitle": "🐛 Lamb's Quarters: Did you know?",
    "notificationBody": "Lamb's quarters feeds caterpillars of several moths and butterflies, including the common sootywing.",
@@ -54,6 +59,7 @@
   },
   "portulaca-oleracea": {
    "cardNumber": 6,
+   "emoji": "🐝",
    "fact": "Purslane has its own tiny insect guests, including a sawfly and a leaf-mining weevil that use it as a host.",
    "notificationTitle": "🐝 Purslane: Did you know?",
    "notificationBody": "Purslane has its own tiny insect guests, including a sawfly and a leaf-mining weevil that use it as a host.",
@@ -64,6 +70,7 @@
   },
   "alliaria-petiolata": {
    "cardNumber": 7,
+   "emoji": "💥",
    "fact": "Garlic mustard launches seeds from bursting pods, sometimes sending them as far as ten feet.",
    "notificationTitle": "💥 Garlic Mustard: Did you know?",
    "notificationBody": "Garlic mustard launches seeds from bursting pods, sometimes sending them as far as ten feet.",
@@ -74,6 +81,7 @@
   },
   "urtica-dioica": {
    "cardNumber": 8,
+   "emoji": "🔬",
    "fact": "Stinging nettle's hollow hairs have silica-rich walls, making them resemble microscopic glass needles.",
    "notificationTitle": "🔬 Stinging Nettle: Did you know?",
    "notificationBody": "Stinging nettle's hollow hairs have silica-rich walls, making them resemble microscopic glass needles.",
@@ -84,6 +92,7 @@
   },
   "oxalis-stricta": {
    "cardNumber": 9,
+   "emoji": "💥",
    "fact": "Wood sorrel has tiny seed capsules that burst open when ripe, flinging their seeds away.",
    "notificationTitle": "💥 Wood Sorrel: Did you know?",
    "notificationBody": "Wood sorrel has tiny seed capsules that burst open when ripe, flinging their seeds away.",
@@ -94,6 +103,7 @@
   },
   "trifolium-pratense": {
    "cardNumber": 10,
+   "emoji": "🌸",
    "fact": "A single red clover flower head can contain 60 to 125 individual florets packed together.",
    "notificationTitle": "🌸 Red Clover: Did you know?",
    "notificationBody": "A single red clover flower head can contain 60 to 125 individual florets packed together.",
@@ -104,6 +114,7 @@
   },
   "lamium-purpureum": {
    "cardNumber": 11,
+   "emoji": "💜",
    "fact": "Despite its name, purple dead nettle does not sting and belongs to the mint family, not the nettle family.",
    "notificationTitle": "💜 Purple Dead Nettle: Did you know?",
    "notificationBody": "Despite its name, purple dead nettle does not sting and belongs to the mint family, not the nettle family.",
@@ -114,6 +125,7 @@
   },
   "viola-sororia": {
    "cardNumber": 12,
+   "emoji": "🤫",
    "fact": "Wild violet produces secret little flowers that never open, yet can pollinate themselves and make seeds.",
    "notificationTitle": "🤫 Wild Violet: Did you know?",
    "notificationBody": "Wild violet produces secret little flowers that never open, yet can pollinate themselves and make seeds.",
@@ -124,6 +136,7 @@
   },
   "stellaria-media": {
    "cardNumber": 13,
+   "emoji": "⭐",
    "fact": "Chickweed's tiny white blossoms have five deeply split petals, making them look like ten-pointed stars.",
    "notificationTitle": "⭐ Chickweed: Did you know?",
    "notificationBody": "Chickweed's tiny white blossoms have five deeply split petals, making them look like ten-pointed stars.",
@@ -134,6 +147,7 @@
   },
   "plantago-major": {
    "cardNumber": 14,
+   "emoji": "🧳",
    "fact": "Broad leaf plantain seeds get sticky when wet, allowing them to hitch rides on fur, feathers and even vehicles.",
    "notificationTitle": "🧳 Broad Leaf Plantain: Did you know?",
    "notificationBody": "Broad leaf plantain seeds get sticky when wet, allowing them to hitch rides on fur, feathers and even vehicles.",
@@ -144,6 +158,7 @@
   },
   "galium-aparine": {
    "cardNumber": 15,
+   "emoji": "🪝",
    "fact": "Cleavers is like botanical Velcro: its miniature hooked hairs help its stems cling to neighboring plants.",
    "notificationTitle": "🪝 Cleavers: Did you know?",
    "notificationBody": "Cleavers is like botanical Velcro: its miniature hooked hairs help its stems cling to neighboring plants.",
@@ -154,6 +169,7 @@
   },
   "glechoma-hederacea": {
    "cardNumber": 16,
+   "emoji": "🌱",
    "fact": "Ground ivy travels across the ground on creeping stems that can grow new roots where they touch the soil.",
    "notificationTitle": "🌱 Ground Ivy: Did you know?",
    "notificationBody": "Ground ivy travels across the ground on creeping stems that can grow new roots where they touch the soil.",
@@ -164,6 +180,7 @@
   },
   "acer-spp": {
    "cardNumber": 17,
+   "emoji": "🚁",
    "fact": "Red maple produces paired winged fruits, called samaras, that resemble little helicopters.",
    "notificationTitle": "🚁 Maple: Did you know?",
    "notificationBody": "Red maple produces paired winged fruits, called samaras, that resemble little helicopters.",
@@ -174,6 +191,7 @@
   },
   "rubus-spp": {
    "cardNumber": 18,
+   "emoji": "🫐",
    "fact": "Many blackberry plants flower and fruit on canes that grew the previous year, rather than their newest shoots.",
    "notificationTitle": "🫐 Blackberry: Did you know?",
    "notificationBody": "Many blackberry plants flower and fruit on canes that grew the previous year, rather than their newest shoots.",
@@ -184,6 +202,7 @@
   },
   "rumex-acetosella": {
    "cardNumber": 19,
+   "emoji": "🏹",
    "fact": "Sheep's sorrel has particularly distinctive arrowhead-shaped leaves, like tiny green arrow tips.",
    "notificationTitle": "🏹 Sheep's Sorrel: Did you know?",
    "notificationBody": "Sheep's sorrel has particularly distinctive arrowhead-shaped leaves, like tiny green arrow tips.",
@@ -194,6 +213,7 @@
   },
   "rhus-spp": {
    "cardNumber": 20,
+   "emoji": "🐦",
    "fact": "Some sumacs, such as staghorn sumac, keep their fruit through winter, offering birds emergency food in early spring.",
    "notificationTitle": "🐦 Sumac: Did you know?",
    "notificationBody": "Some sumacs, such as staghorn sumac, keep their fruit through winter, offering birds emergency food in early spring.",
@@ -204,6 +224,7 @@
   },
   "cichorium-intybus": {
    "cardNumber": 21,
+   "emoji": "☀️",
    "fact": "On sunny days, chicory's blue flowers often open in the morning and close by noon.",
    "notificationTitle": "☀️ Chicory: Did you know?",
    "notificationBody": "On sunny days, chicory's blue flowers often open in the morning and close by noon.",
@@ -214,6 +235,7 @@
   },
   "arctium-lappa": {
    "cardNumber": 22,
+   "emoji": "🪝",
    "fact": "Burdock burrs are equipped with little hooks that catch fabric and animal fur, giving the seeds a free ride.",
    "notificationTitle": "🪝 Burdock: Did you know?",
    "notificationBody": "Burdock burrs are equipped with little hooks that catch fabric and animal fur, giving the seeds a free ride.",
@@ -224,6 +246,7 @@
   },
   "mentha-canadensis": {
    "cardNumber": 23,
+   "emoji": "💜",
    "fact": "Wild mint's purple flowers cluster where its leaves meet the stem, rather than forming one big terminal flower spike.",
    "notificationTitle": "💜 Wild Mint: Did you know?",
    "notificationBody": "Wild mint's purple flowers cluster where its leaves meet the stem, rather than forming one big terminal flower spike.",
@@ -234,6 +257,7 @@
   },
   "nepeta-cataria": {
    "cardNumber": 24,
+   "emoji": "🐱",
    "fact": "Cats often rub their faces against catnip and roll around in response to its distinctive scent.",
    "notificationTitle": "🐱 Catnip: Did you know?",
    "notificationBody": "Cats often rub their faces against catnip and roll around in response to its distinctive scent.",
@@ -244,6 +268,7 @@
   },
   "capsella-bursa-pastoris": {
    "cardNumber": 25,
+   "emoji": "💚",
    "fact": "Shepherd's purse makes flattened, heart-shaped seed pods that look like tiny purses.",
    "notificationTitle": "💚 Shepherd's Purse: Did you know?",
    "notificationBody": "Shepherd's purse makes flattened, heart-shaped seed pods that look like tiny purses.",
@@ -254,6 +279,7 @@
   },
   "prunella-vulgaris": {
    "cardNumber": 26,
+   "emoji": "🐝",
    "fact": "Self-heal welcomes a whole cast of pollinators, from tiny sweat bees to butterflies and hoverflies.",
    "notificationTitle": "🐝 Self-Heal: Did you know?",
    "notificationBody": "Self-heal welcomes a whole cast of pollinators, from tiny sweat bees to butterflies and hoverflies.",
@@ -264,6 +290,7 @@
   },
   "verbascum-thapsus": {
    "cardNumber": 27,
+   "emoji": "🧥",
    "fact": "Mullein's thick, woolly coat helps slow moisture loss by shielding the leaves from wind.",
    "notificationTitle": "🧥 Mullein: Did you know?",
    "notificationBody": "Mullein's thick, woolly coat helps slow moisture loss by shielding the leaves from wind.",
@@ -274,6 +301,7 @@
   },
   "equisetum-arvense": {
    "cardNumber": 28,
+   "emoji": "🦕",
    "fact": "Horsetail produces two kinds of shoots: green shoots that collect sunlight and separate fertile shoots that carry spores.",
    "notificationTitle": "🦕 Horsetail: Did you know?",
    "notificationBody": "Horsetail produces two kinds of shoots: green shoots that collect sunlight and separate fertile shoots that carry spores.",
@@ -284,6 +312,7 @@
   },
   "allium-vineale": {
    "cardNumber": 29,
+   "emoji": "🧅",
    "fact": "Field garlic can produce miniature bulbs high up on its flower stalk instead of only growing bulbs underground.",
    "notificationTitle": "🧅 Field Garlic: Did you know?",
    "notificationBody": "Field garlic can produce miniature bulbs high up on its flower stalk instead of only growing bulbs underground.",
@@ -294,6 +323,7 @@
   },
   "fragaria-virginiana": {
    "cardNumber": 30,
+   "emoji": "🍓",
    "fact": "Wild strawberry is one of the ancestors of the modern cultivated strawberry.",
    "notificationTitle": "🍓 Wild Strawberry: Did you know?",
    "notificationBody": "Wild strawberry is one of the ancestors of the modern cultivated strawberry.",
@@ -304,6 +334,7 @@
   },
   "sambucus-spp": {
    "cardNumber": 31,
+   "emoji": "🌸",
    "fact": "Elderberry's broad flower clusters are assembled from many tiny, individually five-parted blossoms.",
    "notificationTitle": "🌸 Elderberry: Did you know?",
    "notificationBody": "Elderberry's broad flower clusters are assembled from many tiny, individually five-parted blossoms.",
@@ -314,6 +345,7 @@
   },
   "hypericum-perforatum": {
    "cardNumber": 32,
+   "emoji": "✨",
    "fact": "St. John's wort leaves are dotted with tiny translucent spots that look like pinpricks when backlit.",
    "notificationTitle": "✨ St. John's Wort: Did you know?",
    "notificationBody": "St. John's wort leaves are dotted with tiny translucent spots that look like pinpricks when backlit.",
@@ -324,6 +356,7 @@
   },
   "achillea-millefolium": {
    "cardNumber": 33,
+   "emoji": "🌿",
    "fact": "Yarrow's leaves are so finely divided that they resemble miniature fern fronds.",
    "notificationTitle": "🌿 Yarrow: Did you know?",
    "notificationBody": "Yarrow's leaves are so finely divided that they resemble miniature fern fronds.",
@@ -334,6 +367,7 @@
   },
   "impatiens-capensis": {
    "cardNumber": 34,
+   "emoji": "💥",
    "fact": "Jewelweed is nicknamed touch-me-not because its ripe seed capsules can suddenly spring apart and scatter seeds.",
    "notificationTitle": "💥 Jewelweed: Did you know?",
    "notificationBody": "Jewelweed is nicknamed touch-me-not because its ripe seed capsules can suddenly spring apart and scatter seeds.",
@@ -344,6 +378,7 @@
   },
   "melissa-officinalis": {
    "cardNumber": 35,
+   "emoji": "🐝",
    "fact": "Lemon balm's genus name, Melissa, is Greek for honeybee—a fitting name for a plant that attracts bees.",
    "notificationTitle": "🐝 Lemon Balm: Did you know?",
    "notificationBody": "Lemon balm's genus name, Melissa, is Greek for honeybee—a fitting name for a plant that attracts bees.",
@@ -354,6 +389,7 @@
   },
   "monarda-fistulosa": {
    "cardNumber": 36,
+   "emoji": "🦋",
    "fact": "Bee balm's ball-shaped flower clusters are especially attractive to butterflies and long-tongued bees.",
    "notificationTitle": "🦋 Bee Balm: Did you know?",
    "notificationBody": "Bee balm's ball-shaped flower clusters are especially attractive to butterflies and long-tongued bees.",
@@ -364,6 +400,7 @@
   },
   "rosa-spp": {
    "cardNumber": 37,
+   "emoji": "🌹",
    "fact": "Wild roses typically have five petals, and their stems often carry prickles rather than true thorns.",
    "notificationTitle": "🌹 Wild Rose: Did you know?",
    "notificationBody": "Wild roses typically have five petals, and their stems often carry prickles rather than true thorns.",
@@ -374,6 +411,7 @@
   },
   "salix-spp": {
    "cardNumber": 38,
+   "emoji": "🐝",
    "fact": "Willows grow their flowers in catkins, and male and female flowers generally occur on separate plants.",
    "notificationTitle": "🐝 Willow: Did you know?",
    "notificationBody": "Willows grow their flowers in catkins, and male and female flowers generally occur on separate plants.",
@@ -384,6 +422,7 @@
   },
   "geranium-maculatum": {
    "cardNumber": 39,
+   "emoji": "🐦",
    "fact": "Wild geranium is also called crane's bill because its pointed seed capsule resembles a bird's beak.",
    "notificationTitle": "🐦 Wild Geranium: Did you know?",
    "notificationBody": "Wild geranium is also called crane's bill because its pointed seed capsule resembles a bird's beak.",
@@ -394,6 +433,7 @@
   },
   "lonicera-japonica": {
    "cardNumber": 40,
+   "emoji": "🌏",
    "fact": "Japanese honeysuckle is native to East Asia and was introduced to Florida in 1875, where it later became invasive.",
    "notificationTitle": "🌏 Honeysuckle: Did you know?",
    "notificationBody": "Japanese honeysuckle is native to East Asia and was introduced to Florida in 1875, where it later became invasive.",
@@ -404,6 +444,7 @@
   },
   "pinus-spp": {
    "cardNumber": 41,
+   "emoji": "🌲",
    "fact": "A pine cone's woody scales shelter the developing seeds; pines do not make fruits like flowering trees do.",
    "notificationTitle": "🌲 Pine: Did you know?",
    "notificationBody": "A pine cone's woody scales shelter the developing seeds; pines do not make fruits like flowering trees do.",
@@ -414,6 +455,7 @@
   },
   "morus-spp": {
    "cardNumber": 42,
+   "emoji": "🐦",
    "fact": "Mulberry fruits do not ripen all at once, and the trees can attract large gatherings of hungry birds.",
    "notificationTitle": "🐦 Mulberry: Did you know?",
    "notificationBody": "Mulberry fruits do not ripen all at once, and the trees can attract large gatherings of hungry birds.",
@@ -424,6 +466,7 @@
   },
   "passiflora-incarnata": {
    "cardNumber": 43,
+   "emoji": "🦋",
    "fact": "Passion flower is a nursery for zebra longwing, gulf fritillary and variegated fritillary butterfly caterpillars.",
    "notificationTitle": "🦋 Passion Flower: Did you know?",
    "notificationBody": "Passion flower is a nursery for zebra longwing, gulf fritillary and variegated fritillary butterfly caterpillars.",
@@ -434,6 +477,7 @@
   },
   "lactuca-serriola": {
    "cardNumber": 44,
+   "emoji": "🧭",
    "fact": "Prickly lettuce is called a compass plant because its upright stem leaves often align roughly north to south.",
    "notificationTitle": "🧭 Prickly Lettuce: Did you know?",
    "notificationBody": "Prickly lettuce is called a compass plant because its upright stem leaves often align roughly north to south.",
@@ -444,6 +488,7 @@
   },
   "quercus-spp": {
    "cardNumber": 45,
+   "emoji": "🌰",
    "fact": "An oak's acorn is a true botanical nut, with a distinctive cup that cradles its base.",
    "notificationTitle": "🌰 Oak: Did you know?",
    "notificationBody": "An oak's acorn is a true botanical nut, with a distinctive cup that cradles its base.",
@@ -454,6 +499,7 @@
   },
   "echinacea-purpurea": {
    "cardNumber": 48,
+   "emoji": "🐦",
    "fact": "Purple coneflower's seed heads can remain standing long after flowering, providing food for birds.",
    "notificationTitle": "🐦 Purple Coneflower: Did you know?",
    "notificationBody": "Purple coneflower's seed heads can remain standing long after flowering, providing food for birds.",
@@ -464,6 +510,7 @@
   },
   "typha-latifolia": {
    "cardNumber": 49,
+   "emoji": "☁️",
    "fact": "A cattail's brown spike holds a dense crowd of tiny seeds, each with silky hairs that help it ride the breeze.",
    "notificationTitle": "☁️ Broadleaf Cattail: Did you know?",
    "notificationBody": "A cattail's brown spike holds a dense crowd of tiny seeds, each with silky hairs that help it ride the breeze.",
@@ -474,6 +521,7 @@
   },
   "oenothera-biennis": {
    "cardNumber": 50,
+   "emoji": "🌙",
    "fact": "Evening primrose opens its yellow flowers around dusk, welcoming night-flying moths before closing the following morning.",
    "notificationTitle": "🌙 Evening Primrose: Did you know?",
    "notificationBody": "Evening primrose opens its yellow flowers around dusk, welcoming night-flying moths before closing the following morning.",
@@ -484,6 +532,7 @@
   },
   "lindera-benzoin": {
    "cardNumber": 51,
+   "emoji": "🐛",
    "fact": "Spicebush is a host for spicebush swallowtail caterpillars, whose large false eyespots give them a remarkable disguise.",
    "notificationTitle": "🐛 Spicebush: Did you know?",
    "notificationBody": "Spicebush is a host for spicebush swallowtail caterpillars, whose large false eyespots give them a remarkable disguise.",
@@ -494,6 +543,7 @@
   },
   "hamamelis-virginiana": {
    "cardNumber": 52,
+   "emoji": "🎯",
    "fact": "Witch hazel's dried seed capsules can catapult their seeds up to 30 feet away.",
    "notificationTitle": "🎯 Witch Hazel: Did you know?",
    "notificationBody": "Witch hazel's dried seed capsules can catapult their seeds up to 30 feet away.",
@@ -504,6 +554,7 @@
   },
   "malva-neglecta": {
    "cardNumber": 53,
+   "emoji": "🧀",
    "fact": "Common mallow is nicknamed 'cheeses' because its round seed pods resemble miniature wheels of cheese.",
    "notificationTitle": "🧀 Common Mallow: Did you know?",
    "notificationBody": "Common mallow is nicknamed 'cheeses' because its round seed pods resemble miniature wheels of cheese.",
@@ -514,6 +565,7 @@
   },
   "silybum-marianum": {
    "cardNumber": 54,
+   "emoji": "🥛",
    "fact": "Milk thistle's dark leaves are patterned with white markings that look like splashes of milk along the veins.",
    "notificationTitle": "🥛 Milk Thistle: Did you know?",
    "notificationBody": "Milk thistle's dark leaves are patterned with white markings that look like splashes of milk along the veins.",
@@ -524,6 +576,7 @@
   },
   "verbena-hastata": {
    "cardNumber": 55,
+   "emoji": "💧",
    "fact": "Blue vervain can tolerate shallow flooding, making wet meadows and marshy edges natural homes for it.",
    "notificationTitle": "💧 Blue Vervain: Did you know?",
    "notificationBody": "Blue vervain can tolerate shallow flooding, making wet meadows and marshy edges natural homes for it.",
@@ -534,6 +587,7 @@
   },
   "callicarpa-americana": {
    "cardNumber": 56,
+   "emoji": "💜",
    "fact": "American beautyberry's striking purple fruits crowd together in tight clusters along its branches.",
    "notificationTitle": "💜 Beautyberry: Did you know?",
    "notificationBody": "American beautyberry's striking purple fruits crowd together in tight clusters along its branches.",
@@ -544,6 +598,7 @@
   },
   "eupatorium-perfoliatum": {
    "cardNumber": 57,
+   "emoji": "🌿",
    "fact": "Boneset's opposite leaves join around the stem, giving the impression that the stem passes right through a leaf.",
    "notificationTitle": "🌿 Boneset: Did you know?",
    "notificationBody": "Boneset's opposite leaves join around the stem, giving the impression that the stem passes right through a leaf.",
@@ -554,6 +609,7 @@
   },
   "eutrochium-fistulosum": {
    "cardNumber": 58,
+   "emoji": "🏗️",
    "fact": "Hollow Joe-Pye weed really does have hollow stems, except at leaf joints and near the top.",
    "notificationTitle": "🏗️ Hollow Joe-Pye Weed: Did you know?",
    "notificationBody": "Hollow Joe-Pye weed really does have hollow stems, except at leaf joints and near the top.",
@@ -564,6 +620,7 @@
   },
   "ceanothus-americanus": {
    "cardNumber": 59,
+   "emoji": "🦋",
    "fact": "New Jersey tea supports summer azure and mottled duskywing caterpillars, which feed on its flowers, buds or fruits.",
    "notificationTitle": "🦋 New Jersey Tea: Did you know?",
    "notificationBody": "New Jersey tea supports summer azure and mottled duskywing caterpillars, which feed on its flowers, buds or fruits.",
@@ -574,6 +631,7 @@
   },
   "rudbeckia-hirta": {
    "cardNumber": 60,
+   "emoji": "🌻",
    "fact": "Black-eyed Susan's dark center is not a single spot: it is made up of many tiny disk flowers.",
    "notificationTitle": "🌻 Black-Eyed Susan: Did you know?",
    "notificationBody": "Black-eyed Susan's dark center is not a single spot: it is made up of many tiny disk flowers.",
@@ -584,6 +642,7 @@
   },
   "pycnanthemum-tenuifolium": {
    "cardNumber": 61,
+   "emoji": "🐝",
    "fact": "Narrowleaf mountain mint serves an astonishing variety of pollinators, including bees, beetles, butterflies, flies and wasps.",
    "notificationTitle": "🐝 Narrowleaf Mountain Mint: Did you know?",
    "notificationBody": "Narrowleaf mountain mint serves an astonishing variety of pollinators, including bees, beetles, butterflies, flies and wasps.",
@@ -594,6 +653,7 @@
   },
   "parthenium-integrifolium": {
    "cardNumber": 63,
+   "emoji": "☁️",
    "fact": "Wild quinine's clusters of tiny white flowers look remarkably like little heads of cauliflower.",
    "notificationTitle": "☁️ Wild Quinine: Did you know?",
    "notificationBody": "Wild quinine's clusters of tiny white flowers look remarkably like little heads of cauliflower.",
@@ -604,6 +664,7 @@
   },
   "pseudognaphalium-obtusifolium": {
    "cardNumber": 64,
+   "emoji": "🌾",
    "fact": "Sweet everlasting’s silvery foliage releases a sweet fragrance when crushed.",
    "notificationTitle": "🌾 Sweet Everlasting: Did you know?",
    "notificationBody": "Sweet everlasting’s silvery foliage releases a sweet fragrance when crushed.",
@@ -614,6 +675,7 @@
   },
   "nelumbo-lutea": {
    "cardNumber": 65,
+   "emoji": "🪷",
    "fact": "American lotus produces a distinctive flat-topped, cone-shaped fruit studded with large seeds.",
    "notificationTitle": "🪷 American Lotus: Did you know?",
    "notificationBody": "American lotus produces a distinctive flat-topped, cone-shaped fruit studded with large seeds.",
@@ -624,6 +686,7 @@
   },
   "erigeron-annuus": {
    "cardNumber": 66,
+   "emoji": "🌼",
    "fact": "An annual fleabane flower head can contain more than 150 slender ray flowers around its yellow center.",
    "notificationTitle": "🌼 Annual Fleabane: Did you know?",
    "notificationBody": "An annual fleabane flower head can contain more than 150 slender ray flowers around its yellow center.",
@@ -634,6 +697,7 @@
   },
   "rumex-crispus": {
    "cardNumber": 67,
+   "emoji": "🦆",
    "fact": "Curly dock is a food source for waterfowl, linking a common roadside plant to wetland wildlife.",
    "notificationTitle": "🦆 Curly Dock: Did you know?",
    "notificationBody": "Curly dock is a food source for waterfowl, linking a common roadside plant to wetland wildlife.",
@@ -644,6 +708,7 @@
   },
   "plantago-lanceolata": {
    "cardNumber": 68,
+   "emoji": "🌸",
    "fact": "Narrowleaf plantain flowers open progressively up their spikes, creating a moving ring of blossoms.",
    "notificationTitle": "🌸 Narrowleaf Plantain: Did you know?",
    "notificationBody": "Narrowleaf plantain flowers open progressively up their spikes, creating a moving ring of blossoms.",
@@ -654,6 +719,7 @@
   },
   "artemisia-vulgaris": {
    "cardNumber": 69,
+   "emoji": "🌿",
    "fact": "Common mugwort belongs to the sunflower family, although its tiny flowers have no showy petals.",
    "notificationTitle": "🌿 Common Mugwort: Did you know?",
    "notificationBody": "Common mugwort belongs to the sunflower family, although its tiny flowers have no showy petals.",
@@ -664,6 +730,7 @@
   },
   "leonurus-cardiaca": {
    "cardNumber": 70,
+   "emoji": "🔲",
    "fact": "Motherwort has square stems, a characteristic shared with many members of the mint family.",
    "notificationTitle": "🔲 Motherwort: Did you know?",
    "notificationBody": "Motherwort has square stems, a characteristic shared with many members of the mint family.",
@@ -674,6 +741,7 @@
   },
   "vernonia-noveboracensis": {
    "cardNumber": 71,
+   "emoji": "💪",
    "fact": "Ironweed's name has been linked to its famously tough stems and the rusty colors of its fading flowers.",
    "notificationTitle": "💪 New York Ironweed: Did you know?",
    "notificationBody": "Ironweed's name has been linked to its famously tough stems and the rusty colors of its fading flowers.",
@@ -684,6 +752,7 @@
   },
   "agastache-foeniculum": {
    "cardNumber": 72,
+   "emoji": "✨",
    "fact": "Anise hyssop's scientific name refers to fennel, a plant with which it shares a distinctive anise-like scent.",
    "notificationTitle": "✨ Anise Hyssop: Did you know?",
    "notificationBody": "Anise hyssop's scientific name refers to fennel, a plant with which it shares a distinctive anise-like scent.",
@@ -694,6 +763,7 @@
   },
   "claytonia-virginica": {
    "cardNumber": 73,
+   "emoji": "🐝",
    "fact": "Virginia spring beauty has a specialist mining bee, Andrena erigeniae, that visits its early spring flowers.",
    "notificationTitle": "🐝 Virginia Spring Beauty: Did you know?",
    "notificationBody": "Virginia spring beauty has a specialist mining bee, Andrena erigeniae, that visits its early spring flowers.",
@@ -704,6 +774,7 @@
   },
   "polygonatum-biflorum": {
    "cardNumber": 74,
+   "emoji": "🌱",
    "fact": "Smooth Solomon's seal grows arching, zigzag stems, with small hanging blossoms tucked beneath its leaves.",
    "notificationTitle": "🌱 Smooth Solomon's Seal: Did you know?",
    "notificationBody": "Smooth Solomon's seal grows arching, zigzag stems, with small hanging blossoms tucked beneath its leaves.",
@@ -714,6 +785,7 @@
   },
   "mitchella-repens": {
    "cardNumber": 75,
+   "emoji": "🍒",
    "fact": "Partridgeberry makes one fruit from two joined flowers, leaving a pair of tiny 'eyes' at its tip.",
    "notificationTitle": "🍒 Partridgeberry: Did you know?",
    "notificationBody": "Partridgeberry makes one fruit from two joined flowers, leaving a pair of tiny 'eyes' at its tip.",
@@ -724,6 +796,7 @@
   },
   "apios-americana": {
    "cardNumber": 76,
+   "emoji": "📿",
    "fact": "American groundnut grows underground tubers connected in a string, almost like beads on a necklace.",
    "notificationTitle": "📿 American Groundnut: Did you know?",
    "notificationBody": "American groundnut grows underground tubers connected in a string, almost like beads on a necklace.",
@@ -734,6 +807,7 @@
   },
   "dioscorea-villosa": {
    "cardNumber": 77,
+   "emoji": "🏛️",
    "fact": "Wild yam's genus honors Dioscorides, an ancient Greek physician and botanist.",
    "notificationTitle": "🏛️ Wild Yam: Did you know?",
    "notificationBody": "Wild yam's genus honors Dioscorides, an ancient Greek physician and botanist.",
@@ -744,6 +818,7 @@
   },
   "lepidium-virginicum": {
    "cardNumber": 78,
+   "emoji": "🦋",
    "fact": "Virginia pepperweed is a host plant for the caterpillars of cabbage white butterflies.",
    "notificationTitle": "🦋 Virginia Pepperweed: Did you know?",
    "notificationBody": "Virginia pepperweed is a host plant for the caterpillars of cabbage white butterflies.",
@@ -754,6 +829,7 @@
   },
   "potentilla-simplex": {
    "cardNumber": 79,
+   "emoji": "🖐️",
    "fact": "Common cinquefoil has five leaflets arranged like fingers on a hand, and its flowers also have five petals.",
    "notificationTitle": "🖐️ Common Cinquefoil: Did you know?",
    "notificationBody": "Common cinquefoil has five leaflets arranged like fingers on a hand, and its flowers also have five petals.",
@@ -764,6 +840,7 @@
   },
   "trifolium-repens": {
    "cardNumber": 80,
+   "emoji": "🍀",
    "fact": "White clover creeps across the ground on stems that develop roots at their joints, helping it form a living carpet.",
    "notificationTitle": "🍀 White Clover: Did you know?",
    "notificationBody": "White clover creeps across the ground on stems that develop roots at their joints, helping it form a living carpet.",
@@ -774,6 +851,7 @@
   },
   "daucus-carota": {
    "cardNumber": 81,
+   "emoji": "🌼",
    "fact": "Queen Anne's lace sometimes has a tiny purple flower at the center of its otherwise white flower cluster.",
    "notificationTitle": "🌼 Queen Anne's Lace: Did you know?",
    "notificationBody": "Queen Anne's lace sometimes has a tiny purple flower at the center of its otherwise white flower cluster.",
@@ -784,6 +862,7 @@
   },
   "scutellaria-lateriflora": {
    "cardNumber": 82,
+   "emoji": "🛡️",
    "fact": "The skullcap genus name comes from a Latin word meaning a small dish, referring to the distinctive flower calyx.",
    "notificationTitle": "🛡️ American Skullcap: Did you know?",
    "notificationBody": "The skullcap genus name comes from a Latin word meaning a small dish, referring to the distinctive flower calyx.",
@@ -794,6 +873,7 @@
   },
   "monardella-odoratissima": {
    "cardNumber": 83,
+   "emoji": "💜",
    "fact": "Mountain monardella produces rounded heads of lavender-to-rose flowers that resemble miniature bouquets.",
    "notificationTitle": "💜 Mountain Monardella: Did you know?",
    "notificationBody": "Mountain monardella produces rounded heads of lavender-to-rose flowers that resemble miniature bouquets.",
@@ -804,6 +884,7 @@
   },
   "ulmus-rubra": {
    "cardNumber": 84,
+   "emoji": "🌳",
    "fact": "Slippery elm gets its descriptive name from the slick texture of its inner bark.",
    "notificationTitle": "🌳 Slippery Elm: Did you know?",
    "notificationBody": "Slippery elm gets its descriptive name from the slick texture of its inner bark.",
@@ -814,6 +895,7 @@
   },
   "prunus-serotina": {
    "cardNumber": 85,
+   "emoji": "🥔",
    "fact": "Mature black cherry bark can look like a mosaic of scorched potato chips.",
    "notificationTitle": "🥔 Black Cherry: Did you know?",
    "notificationBody": "Mature black cherry bark can look like a mosaic of scorched potato chips.",
@@ -824,6 +906,7 @@
   },
   "juglans-nigra": {
    "cardNumber": 86,
+   "emoji": "🌰",
    "fact": "Black walnut makes a compound called juglone that can interfere with the growth of some neighboring plants.",
    "notificationTitle": "🌰 Black Walnut: Did you know?",
    "notificationBody": "Black walnut makes a compound called juglone that can interfere with the growth of some neighboring plants.",
@@ -834,6 +917,7 @@
   },
   "juniperus-virginiana": {
    "cardNumber": 87,
+   "emoji": "🫐",
    "fact": "Eastern red cedar is actually a juniper, and its little blue 'berries' are fleshy seed cones.",
    "notificationTitle": "🫐 Eastern Red Cedar: Did you know?",
    "notificationBody": "Eastern red cedar is actually a juniper, and its little blue 'berries' are fleshy seed cones.",
@@ -844,6 +928,7 @@
   },
   "asimina-triloba": {
    "cardNumber": 88,
+   "emoji": "🦋",
    "fact": "Pawpaw is a host for zebra swallowtail butterflies and pawpaw sphinx moths.",
    "notificationTitle": "🦋 Pawpaw: Did you know?",
    "notificationBody": "Pawpaw is a host for zebra swallowtail butterflies and pawpaw sphinx moths.",
@@ -854,6 +939,7 @@
   },
   "diospyros-virginiana": {
    "cardNumber": 89,
+   "emoji": "🐊",
    "fact": "An old American persimmon tree develops deeply ridged, blocky bark that resembles alligator skin.",
    "notificationTitle": "🐊 American Persimmon: Did you know?",
    "notificationBody": "An old American persimmon tree develops deeply ridged, blocky bark that resembles alligator skin.",
@@ -864,6 +950,7 @@
   },
   "cornus-florida": {
    "cardNumber": 90,
+   "emoji": "🌸",
    "fact": "Flowering dogwood's four large white 'petals' are actually modified leaves surrounding its tiny true flowers.",
    "notificationTitle": "🌸 Flowering Dogwood: Did you know?",
    "notificationBody": "Flowering dogwood's four large white 'petals' are actually modified leaves surrounding its tiny true flowers.",
@@ -874,6 +961,7 @@
   },
   "cercis-canadensis": {
    "cardNumber": 91,
+   "emoji": "🌸",
    "fact": "Eastern redbud can bloom directly from its branches and trunk, decorating bare wood with pink flowers.",
    "notificationTitle": "🌸 Eastern Redbud: Did you know?",
    "notificationBody": "Eastern redbud can bloom directly from its branches and trunk, decorating bare wood with pink flowers.",
@@ -884,6 +972,7 @@
   },
   "liquidambar-styraciflua": {
    "cardNumber": 92,
+   "emoji": "⭐",
    "fact": "Sweetgum's spiky 'gumballs' are seed-bearing fruits, not the tree's flowers.",
    "notificationTitle": "⭐ American Sweetgum: Did you know?",
    "notificationBody": "Sweetgum's spiky 'gumballs' are seed-bearing fruits, not the tree's flowers.",
@@ -894,6 +983,7 @@
   },
   "platanus-occidentalis": {
    "cardNumber": 93,
+   "emoji": "🎨",
    "fact": "American sycamore sheds its bark in patches, creating a beautiful, naturally mottled trunk.",
    "notificationTitle": "🎨 American Sycamore: Did you know?",
    "notificationBody": "American sycamore sheds its bark in patches, creating a beautiful, naturally mottled trunk.",
@@ -904,6 +994,7 @@
   },
   "comptonia-peregrina": {
    "cardNumber": 94,
+   "emoji": "🌿",
    "fact": "Sweetfern isn't a fern at all: it's a woody shrub that can partner with microbes to fix nitrogen.",
    "notificationTitle": "🌿 Sweetfern: Did you know?",
    "notificationBody": "Sweetfern isn't a fern at all: it's a woody shrub that can partner with microbes to fix nitrogen.",
@@ -914,6 +1005,7 @@
   },
   "fagus-grandifolia": {
    "cardNumber": 95,
+   "emoji": "🍂",
    "fact": "American beech can hold onto dried leaves through winter, a phenomenon called marcescence.",
    "notificationTitle": "🍂 American Beech: Did you know?",
    "notificationBody": "American beech can hold onto dried leaves through winter, a phenomenon called marcescence.",
@@ -924,6 +1016,7 @@
   },
   "tilia-americana": {
    "cardNumber": 96,
+   "emoji": "🪽",
    "fact": "American basswood's small, fragrant blossoms hang beneath a large pale-green, wing-shaped bract.",
    "notificationTitle": "🪽 American Basswood: Did you know?",
    "notificationBody": "American basswood's small, fragrant blossoms hang beneath a large pale-green, wing-shaped bract.",
@@ -934,6 +1027,7 @@
   },
   "ilex-vomitoria": {
    "cardNumber": 97,
+   "emoji": "✨",
    "fact": "Yaupon holly naturally contains caffeine, an unusual trait among native North American plants.",
    "notificationTitle": "✨ Yaupon Holly: Did you know?",
    "notificationBody": "Yaupon holly naturally contains caffeine, an unusual trait among native North American plants.",
@@ -944,6 +1038,7 @@
   },
   "morella-cerifera": {
    "cardNumber": 98,
+   "emoji": "🕯️",
    "fact": "Southern wax myrtle fruits wear a visible coating of pale blue wax, which gives them a frosted appearance.",
    "notificationTitle": "🕯️ Southern Wax Myrtle: Did you know?",
    "notificationBody": "Southern wax myrtle fruits wear a visible coating of pale blue wax, which gives them a frosted appearance.",
@@ -954,6 +1049,7 @@
   },
   "aralia-spinosa": {
    "cardNumber": 99,
+   "emoji": "🌴",
    "fact": "Devil's walkingstick can grow enormous compound leaves up to five feet long, each divided into many leaflets.",
    "notificationTitle": "🌴 Devil's Walkingstick: Did you know?",
    "notificationBody": "Devil's walkingstick can grow enormous compound leaves up to five feet long, each divided into many leaflets.",
@@ -964,6 +1060,7 @@
   },
   "vitis-rotundifolia": {
    "cardNumber": 101,
+   "emoji": "🍇",
    "fact": "Muscadine grape climbs with unbranched tendrils that grow opposite its leaves.",
    "notificationTitle": "🍇 Muscadine Grape: Did you know?",
    "notificationBody": "Muscadine grape climbs with unbranched tendrils that grow opposite its leaves.",
@@ -974,6 +1071,7 @@
   },
   "eschscholzia-californica": {
    "cardNumber": 102,
+   "emoji": "☀️",
    "fact": "California poppy, California's state flower, opens in sunshine and closes at night.",
    "notificationTitle": "☀️ California Poppy: Did you know?",
    "notificationBody": "California poppy, California's state flower, opens in sunshine and closes at night.",
@@ -984,6 +1082,7 @@
   },
   "eriodictyon-californicum": {
    "cardNumber": 103,
+   "emoji": "🌿",
    "fact": "California yerba santa naturally coats the upper surface of its leaves with a sticky resin.",
    "notificationTitle": "🌿 California Yerba Santa: Did you know?",
    "notificationBody": "California yerba santa naturally coats the upper surface of its leaves with a sticky resin.",
@@ -994,6 +1093,7 @@
   },
   "aralia-californica": {
    "cardNumber": 104,
+   "emoji": "🌿",
    "fact": "California spikenard is nicknamed elk clover, but it belongs to the ginseng family rather than the clover family.",
    "notificationTitle": "🌿 California Spikenard: Did you know?",
    "notificationBody": "California spikenard is nicknamed elk clover, but it belongs to the ginseng family rather than the clover family.",
@@ -1004,6 +1104,7 @@
   },
   "artemisia-douglasiana": {
    "cardNumber": 105,
+   "emoji": "🌙",
    "fact": "California mugwort's green leaves have a contrasting silvery-white underside covered with dense hairs.",
    "notificationTitle": "🌙 California Mugwort: Did you know?",
    "notificationBody": "California mugwort's green leaves have a contrasting silvery-white underside covered with dense hairs.",
@@ -1014,6 +1115,7 @@
   },
   "umbellularia-californica": {
    "cardNumber": 106,
+   "emoji": "🌳",
    "fact": "California bay laurel can change its silhouette with light: open-grown trees may have rounded crowns, while shaded ones are looser.",
    "notificationTitle": "🌳 California Bay Laurel: Did you know?",
    "notificationBody": "California bay laurel can change its silhouette with light: open-grown trees may have rounded crowns, while shaded ones are looser.",
@@ -1024,6 +1126,7 @@
   },
   "mahonia-aquifolium": {
    "cardNumber": 107,
+   "emoji": "💛",
    "fact": "Oregon grape is Oregon's state flower, with bright yellow blossoms and holly-like evergreen leaves.",
    "notificationTitle": "💛 Oregon Grape: Did you know?",
    "notificationBody": "Oregon grape is Oregon's state flower, with bright yellow blossoms and holly-like evergreen leaves.",
@@ -1034,6 +1137,7 @@
   },
   "frangula-purshiana": {
    "cardNumber": 108,
+   "emoji": "🍂",
    "fact": "Cascara's autumn colors can vary with sunlight, from yellow in shade to mixtures of orange, red and purple.",
    "notificationTitle": "🍂 Cascara: Did you know?",
    "notificationBody": "Cascara's autumn colors can vary with sunlight, from yellow in shade to mixtures of orange, red and purple.",
@@ -1044,6 +1148,7 @@
   },
   "gaultheria-shallon": {
    "cardNumber": 109,
+   "emoji": "📜",
    "fact": "Botanist David Douglas brought salal seeds to Britain in 1828 as a potential ornamental garden plant.",
    "notificationTitle": "📜 Salal: Did you know?",
    "notificationBody": "Botanist David Douglas brought salal seeds to Britain in 1828 as a potential ornamental garden plant.",
@@ -1054,6 +1159,7 @@
   },
   "scrophularia-californica": {
    "cardNumber": 110,
+   "emoji": "🔥",
    "fact": "California figwort can become especially abundant following fire, when new openings appear in its habitat.",
    "notificationTitle": "🔥 California Figwort: Did you know?",
    "notificationBody": "California figwort can become especially abundant following fire, when new openings appear in its habitat.",
@@ -1064,6 +1170,7 @@
   },
   "ribes-sanguineum": {
    "cardNumber": 111,
+   "emoji": "🐦",
    "fact": "Red-flowering currant's blossoms attract hummingbirds and butterflies, bringing movement to early-season gardens.",
    "notificationTitle": "🐦 Red-Flowering Currant: Did you know?",
    "notificationBody": "Red-flowering currant's blossoms attract hummingbirds and butterflies, bringing movement to early-season gardens.",
@@ -1074,6 +1181,7 @@
   },
   "condea-emoryi": {
    "cardNumber": 112,
+   "emoji": "💜",
    "fact": "Desert lavender is a member of the mint family and has fragrant branches and leaves.",
    "notificationTitle": "💜 Desert Lavender: Did you know?",
    "notificationBody": "Desert lavender is a member of the mint family and has fragrant branches and leaves.",
@@ -1084,6 +1192,7 @@
   },
   "sphaeralcea-ambigua": {
    "cardNumber": 113,
+   "emoji": "🏜️",
    "fact": "Desert globemallow changes its leaf form with conditions: leaves tend to be smaller and thicker in dry weather.",
    "notificationTitle": "🏜️ Desert Globemallow: Did you know?",
    "notificationBody": "Desert globemallow changes its leaf form with conditions: leaves tend to be smaller and thicker in dry weather.",
@@ -1094,6 +1203,7 @@
   },
   "simmondsia-chinensis": {
    "cardNumber": 114,
+   "emoji": "🔬",
    "fact": "Jojoba seeds store an unusual liquid wax rather than the ordinary seed oils found in most plants.",
    "notificationTitle": "🔬 Jojoba: Did you know?",
    "notificationBody": "Jojoba seeds store an unusual liquid wax rather than the ordinary seed oils found in most plants.",
@@ -1104,6 +1214,7 @@
   },
   "opuntia-engelmannii": {
    "cardNumber": 115,
+   "emoji": "🌵",
    "fact": "A prickly pear's flat green pads are modified stems rather than leaves, and they carry out photosynthesis.",
    "notificationTitle": "🌵 Engelmann Prickly Pear: Did you know?",
    "notificationBody": "A prickly pear's flat green pads are modified stems rather than leaves, and they carry out photosynthesis.",
@@ -1114,6 +1225,7 @@
   },
   "prosopis-glandulosa": {
    "cardNumber": 116,
+   "emoji": "💧",
    "fact": "Honey mesquite's deep roots help it reach water below the surface, especially in floodplains and along waterways.",
    "notificationTitle": "💧 Honey Mesquite: Did you know?",
    "notificationBody": "Honey mesquite's deep roots help it reach water below the surface, especially in floodplains and along waterways.",
@@ -1124,6 +1236,7 @@
   },
   "chilopsis-linearis": {
    "cardNumber": 117,
+   "emoji": "🏜️",
    "fact": "Desert willow isn't a true willow; unlike many willows, it prefers dry, well-drained ground.",
    "notificationTitle": "🏜️ Desert Willow: Did you know?",
    "notificationBody": "Desert willow isn't a true willow; unlike many willows, it prefers dry, well-drained ground.",
@@ -1134,6 +1247,7 @@
   },
   "anemopsis-californica": {
    "cardNumber": 118,
+   "emoji": "🌼",
    "fact": "Yerba mansa's showy white display surrounds a spike of many tiny flowers, creating the illusion of one big bloom.",
    "notificationTitle": "🌼 Yerba Mansa: Did you know?",
    "notificationBody": "Yerba mansa's showy white display surrounds a spike of many tiny flowers, creating the illusion of one big bloom.",
@@ -1144,6 +1258,7 @@
   },
   "salvia-columbariae": {
    "cardNumber": 119,
+   "emoji": "💜",
    "fact": "Desert chia produces little rounded whorls of blue flowers, each forming a compact ring around its stem.",
    "notificationTitle": "💜 Desert Chia: Did you know?",
    "notificationBody": "Desert chia produces little rounded whorls of blue flowers, each forming a compact ring around its stem.",
@@ -1154,6 +1269,7 @@
   },
   "encelia-farinosa": {
    "cardNumber": 120,
+   "emoji": "☁️",
    "fact": "Brittlebush's fine white hairs give its stems a soft, pale appearance against the desert landscape.",
    "notificationTitle": "☁️ Brittlebush: Did you know?",
    "notificationBody": "Brittlebush's fine white hairs give its stems a soft, pale appearance against the desert landscape.",
@@ -1164,6 +1280,7 @@
   },
   "ephedra-trifurca": {
    "cardNumber": 121,
+   "emoji": "🌲",
    "fact": "Mormon tea produces small greenish cones instead of flowers and has tiny scale-like leaves along its broom-shaped branches.",
    "notificationTitle": "🌲 Mormon Tea: Did you know?",
    "notificationBody": "Mormon tea produces small greenish cones instead of flowers and has tiny scale-like leaves along its broom-shaped branches.",
@@ -1174,6 +1291,7 @@
   },
   "cleomella-serrulata": {
    "cardNumber": 122,
+   "emoji": "🕷️",
    "fact": "Rocky Mountain beeplant has long stamens extending beyond its purple petals, giving the flowers a spider-like silhouette.",
    "notificationTitle": "🕷️ Rocky Mountain Beeplant: Did you know?",
    "notificationBody": "Rocky Mountain beeplant has long stamens extending beyond its purple petals, giving the flowers a spider-like silhouette.",
@@ -1184,6 +1302,7 @@
   },
   "arctostaphylos-uva-ursi": {
    "cardNumber": 125,
+   "emoji": "🔔",
    "fact": "Kinnikinnick produces tiny pink-tinged, urn-shaped flowers that hang downward like delicate little bells.",
    "notificationTitle": "🔔 Kinnikinnick: Did you know?",
    "notificationBody": "Kinnikinnick produces tiny pink-tinged, urn-shaped flowers that hang downward like delicate little bells.",
@@ -1194,6 +1313,7 @@
   },
   "hibiscus-moscheutos": {
    "cardNumber": 126,
+   "emoji": "🌺",
    "fact": "A large swamp rose mallow may display 20 to 30 open flowers in one day during peak blooming season.",
    "notificationTitle": "🌺 Swamp Rose Mallow: Did you know?",
    "notificationBody": "A large swamp rose mallow may display 20 to 30 open flowers in one day during peak blooming season.",
@@ -1204,6 +1324,7 @@
   },
   "populus-tremuloides": {
    "cardNumber": 127,
+   "emoji": "🌳",
    "fact": "Quaking aspens can grow new trunks from their roots, creating groups of genetically identical trees.",
    "notificationTitle": "🌳 Quaking Aspen: Did you know?",
    "notificationBody": "Quaking aspens can grow new trunks from their roots, creating groups of genetically identical trees.",
@@ -1214,6 +1335,7 @@
   },
   "artemisia-tridentata": {
    "cardNumber": 128,
+   "emoji": "🌿",
    "fact": "Many big sagebrush leaves have three little lobes at their tips, giving them a miniature trident shape.",
    "notificationTitle": "🌿 Big Sagebrush: Did you know?",
    "notificationBody": "Many big sagebrush leaves have three little lobes at their tips, giving them a miniature trident shape.",
@@ -1224,6 +1346,7 @@
   },
   "shepherdia-canadensis": {
    "cardNumber": 129,
+   "emoji": "🫧",
    "fact": "Canada buffaloberry is also called soapberry because its fruits contain saponins that can create foam.",
    "notificationTitle": "🫧 Canada Buffaloberry: Did you know?",
    "notificationBody": "Canada buffaloberry is also called soapberry because its fruits contain saponins that can create foam.",
@@ -1234,6 +1357,7 @@
   },
   "glycyrrhiza-lepidota": {
    "cardNumber": 130,
+   "emoji": "🧳",
    "fact": "American licorice pods have hooked prickles that attach to passing animals, helping scatter their seeds.",
    "notificationTitle": "🧳 American Licorice: Did you know?",
    "notificationBody": "American licorice pods have hooked prickles that attach to passing animals, helping scatter their seeds.",
@@ -1244,6 +1368,7 @@
   },
   "grindelia-squarrosa": {
    "cardNumber": 131,
+   "emoji": "🍯",
    "fact": "Curlycup gumweed's flower heads have curved bracts that release a sticky substance around the blossom.",
    "notificationTitle": "🍯 Curlycup Gumweed: Did you know?",
    "notificationBody": "Curlycup gumweed's flower heads have curved bracts that release a sticky substance around the blossom.",
@@ -1254,6 +1379,7 @@
   },
   "amorpha-canescens": {
    "cardNumber": 132,
+   "emoji": "💜",
    "fact": "Leadplant's purple blossoms are unusual among pea-family flowers because they have just one petal.",
    "notificationTitle": "💜 Leadplant: Did you know?",
    "notificationBody": "Leadplant's purple blossoms are unusual among pea-family flowers because they have just one petal.",
@@ -1264,6 +1390,7 @@
   },
   "dalea-purpurea": {
    "cardNumber": 133,
+   "emoji": "💍",
    "fact": "Purple prairie clover blooms in a colorful ring that travels upward along its flower spike as the season progresses.",
    "notificationTitle": "💍 Purple Prairie Clover: Did you know?",
    "notificationBody": "Purple prairie clover blooms in a colorful ring that travels upward along its flower spike as the season progresses.",
@@ -1274,6 +1401,7 @@
   },
   "echinacea-angustifolia": {
    "cardNumber": 134,
+   "emoji": "🌸",
    "fact": "Narrowleaf purple coneflower's dark central cone is dotted with stiff, spine-like projections.",
    "notificationTitle": "🌸 Narrowleaf Purple Coneflower: Did you know?",
    "notificationBody": "Narrowleaf purple coneflower's dark central cone is dotted with stiff, spine-like projections.",
@@ -1284,6 +1412,7 @@
   },
   "serenoa-repens": {
    "cardNumber": 136,
+   "emoji": "🪚",
    "fact": "Saw palmetto is named for the sharp, curved teeth lining the stalks of its fan-shaped leaves.",
    "notificationTitle": "🪚 Saw Palmetto: Did you know?",
    "notificationBody": "Saw palmetto is named for the sharp, curved teeth lining the stalks of its fan-shaped leaves.",
@@ -1294,6 +1423,7 @@
   },
   "bidens-alba": {
    "cardNumber": 137,
+   "emoji": "🧳",
    "fact": "Spanish needles has seeds with tiny barbed tips that help them catch onto passing animals or clothing.",
    "notificationTitle": "🧳 Spanish Needles: Did you know?",
    "notificationBody": "Spanish needles has seeds with tiny barbed tips that help them catch onto passing animals or clothing.",
@@ -1304,6 +1434,7 @@
   },
   "bacopa-monnieri": {
    "cardNumber": 138,
+   "emoji": "💧",
    "fact": "Water hyssop grows in both fresh and slightly salty waters and has thick, succulent little leaves.",
    "notificationTitle": "💧 Water Hyssop (Brahmi): Did you know?",
    "notificationBody": "Water hyssop grows in both fresh and slightly salty waters and has thick, succulent little leaves.",
@@ -1314,6 +1445,7 @@
   },
   "smilax-bona-nox": {
    "cardNumber": 139,
+   "emoji": "🌿",
    "fact": "Saw greenbrier climbs with tendrils, letting its tough, prickly vines scramble over other vegetation.",
    "notificationTitle": "🌿 Saw Greenbrier: Did you know?",
    "notificationBody": "Saw greenbrier climbs with tendrils, letting its tough, prickly vines scramble over other vegetation.",
@@ -1324,6 +1456,7 @@
   },
   "rhododendron-groenlandicum": {
    "cardNumber": 140,
+   "emoji": "🍂",
    "fact": "Bog Labrador tea has woolly leaf undersides that change from pale white to rusty orange as they age.",
    "notificationTitle": "🍂 Bog Labrador Tea: Did you know?",
    "notificationBody": "Bog Labrador tea has woolly leaf undersides that change from pale white to rusty orange as they age.",
@@ -1334,6 +1467,7 @@
   },
   "vaccinium-vitis-idaea": {
    "cardNumber": 141,
+   "emoji": "❄️",
    "fact": "Lingonberry is a tiny evergreen shrub that creeps across the ground and retains its green leaves year-round.",
    "notificationTitle": "❄️ Lingonberry: Did you know?",
    "notificationBody": "Lingonberry is a tiny evergreen shrub that creeps across the ground and retains its green leaves year-round.",

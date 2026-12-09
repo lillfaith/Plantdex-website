@@ -81,5 +81,8 @@ describe('Card of the Day fun fact row', () => {
     expect(src).toContain('funFactFor(herb.id)');
     expect(src).toMatch(/target="_blank"[\s\S]*noopener/);
     expect(src.match(/<section/g)).toHaveLength(1); // no second panel
+    // The note is the LAST thing in the panel, after the scanner action.
+    expect(src.indexOf('Open the scanner')).toBeLessThan(src.indexOf('A little botanical secret'));
+    expect(src).toContain('fact.emoji');
   });
 });
