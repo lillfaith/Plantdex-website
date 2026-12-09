@@ -91,7 +91,7 @@ export default function PrivacyPage() {
             {
               term: 'Local storage',
               detail:
-                'Which plants you have discovered, learned and mastered; Field Research completions and achievements; your sightings; which cards you have revealed for reading; the current research board; your Seed Shelf — species you identified that have no card yet, with the dates you found them; and your profile settings — a display name you choose, and which plants, frame, title and achievements you have picked for it.',
+                'Which plants you have discovered, learned and mastered; Field Research completions and achievements; your sightings; which cards you have revealed for reading; the current research board; your Seed Shelf — species you identified that have no card yet, with the dates you found them; and your profile settings — a display name you choose, and which plants, frame, title and achievements you have picked for it; and, in the iOS app, your reminder settings (which kinds you want, how many a day, what time, quiet hours) with a short list of reminders already sent so none repeats. Reminders are scheduled on your device by the operating system; no reminder setting, and no device token, is sent to us.',
             },
             {
               term: 'IndexedDB',
@@ -162,6 +162,16 @@ export default function PrivacyPage() {
               term: 'Field Board listing',
               detail:
                 'Only if you join it: a row saying that you asked to be ranked, and the region you picked. It holds no score — a standing is added up at the moment the board is read, from the rows above. Leaving the board deletes the row.',
+            },
+            {
+              term: 'Name reports',
+              detail:
+                'Only if you report another player\u2019s display name on the Field Board: which account reported which, the reason you picked from a list, and the day. A report holds no free text, no score and nothing about your device. Reports are readable only by the owner of this service, for review, and are never shown to the player reported. Blocking a player is stored only on your own device. Reports you made are part of your data download and are deleted with your account.',
+            },
+            {
+              term: 'Coins',
+              detail:
+                'Only if you have an account: a ledger of the coins the server awarded you (the amount, the reason, the day it was for). Your balance is added up from it, never stored. Coins are virtual: they have no monetary value, cannot be bought, sold, transferred or redeemed for money or goods, and the rules for earning and using them may change. Coins are not XP and count for nothing on the Field Board. The ledger is part of your data download and is deleted with your account.',
             },
             {
               term: 'Profile settings',
