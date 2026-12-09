@@ -88,7 +88,7 @@ describe('Card of the Day fun fact row', () => {
     expect(src).toContain('w-[4.375rem]');
     expect(src).toContain('w-[4.75rem]');
     expect(src).toMatch(/before:-inset-y-2\.5/);
-    expect(src).toContain('text-[0.6875rem]');
+    expect(src).toContain('text-[0.72rem]');
     // No box of its own: the note carries no background, ring or padding classes.
     const noteStart = src.indexOf('data-testid="cotd-fact"');
     expect(src.slice(noteStart, noteStart + 120)).not.toMatch(/\b(bg-|ring-|border|px-|py-|p-\d)/);

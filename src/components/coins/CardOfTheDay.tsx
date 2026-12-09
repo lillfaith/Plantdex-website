@@ -127,7 +127,7 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
           Photograph it with the in-app camera.
           <Link
             href="/scan"
-            className="relative inline-flex h-6 items-center rounded-full bg-violet-500/30 px-2.5 text-[0.6875rem] font-bold before:absolute before:-inset-x-2 before:-inset-y-2.5 before:content-[''] text-violet-100 ring-1 ring-violet-400/60 transition hover:bg-violet-500/40 focus-visible:ring-2 focus-visible:ring-violet-100 focus-visible:outline-none"
+            className="relative inline-flex h-6 items-center rounded-full bg-violet-500/30 px-2.5 text-[0.72rem] font-bold before:absolute before:-inset-x-2 before:-inset-y-2.5 before:content-[''] text-violet-100 ring-1 ring-violet-400/60 transition hover:bg-violet-500/40 focus-visible:ring-2 focus-visible:ring-violet-100 focus-visible:outline-none"
           >
             Open the scanner
           </Link>
@@ -145,8 +145,8 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
             <PixelStar className="h-1.5 w-1.5" />
             <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold-400/40" />
           </div>
-          <p className="mt-1 text-[0.6875rem] leading-tight font-bold text-pink-accent">&#10023; A little botanical secret</p>
-          <p className="text-[0.6875rem] leading-snug text-gold-300">
+          <p className="mt-1 text-[0.72rem] leading-tight font-bold text-pink-accent">&#10023; A little botanical secret</p>
+          <p className="text-[0.72rem] leading-snug text-gold-300">
             {fact.emoji && <span aria-hidden="true">{fact.emoji} </span>}
             {fact.fact}{' '}
             <a
