@@ -1,5 +1,9 @@
 # PlantDex V1: production deployment plan
 
+**PRODUCTION STATE: UNKNOWN.** The repo's Supabase token cannot see production (probes returned 403 / "not visible"). Until the owner pastes the
+output of `docs/release/v1-rc/prod-probe.sql` (SELECT-only, production SQL editor) into section 1b, every assumption below about what production
+holds is unverified. Owner click-paths: `OWNER-ACTIONS.md`.
+
 **STATUS: PLAN ONLY. EVERY STEP BELOW IS NOT EXECUTED.** Written 2026-12-09 on `release/v1-rc` (`1f88a4c8` + release config). No production read, no
 migration, no deploy, no secret, no variable, no workflow dispatch, no Pages deploy and no push to `claude/planning-session-61zwro` or `integration`
 happened. Every command is an instruction for the owner, who runs it and approves it. Production = `vygiamigomwlvnwkryyl`; TEST = `vgjehmwcpavflbfhbbrp`.
@@ -40,7 +44,7 @@ Do NOT dispatch `run-migration.yml`, `deploy-function.yml`, `deploy.yml`, `live-
 
 1. `docs/release/production-promotion-plan.md` section 3b (0001-0015 presence) and 3c (policies, definer functions, RLS, paywall, bucket, counts).
 2. `docs/release/production-security-posture-check.sql` (0016 piece by piece, enforcement flag, triggers, grants).
-3. This probe for the migrations this build adds (read-only):
+3. `docs/release/v1-rc/prod-probe.sql` (adds 0024, data-compatibility counts and constraints), or this shorter probe (read-only):
 
 ```sql
 with probes(mig, ok) as (values
@@ -106,11 +110,12 @@ gh workflow run "Run a Supabase migration" --ref release/v1-rc \
 | M10 | `0021_sighting_date_not_future.sql` | 0001 | probe `0021 sighting date` | `alter table public.sightings drop constraint sightings_date_not_future` |
 | M11 | `0022_coins_card_of_the_day.sql` | 0016, 0018 | probe `0022 coins`; `select enabled from public.coin_payout_switch` = `false` | `docs/release/engage/coins-cotd.md` rollback (payout off first) |
 | M12 | `0023_scan_suspicion.sql` | 0016, 0018, 0022 | probe `0023 suspicion` | `alter table public.scans drop column capture_suspicion;` then re-apply 0022's `claim_discovery` |
+| M13 | `0024_field_board_moderation.sql` (after M12) | 0011, 0013 | probe `0024 moderation` | `drop table public.board_name_reports`; re-apply 0013's `is_safe_display_name` |
 
 Never dispatch: `0010` (not needed), `0015` (not in this tree; never for production), anything with `directory=seeds` (the workflow refuses production, correctly).
 0006-0009 are documented applied; if probe 3b shows any missing, apply it first in numeric order.
 
-After M12, re-run 1b: all 12 `true`, `enforce = false`, payout switch `false`, row counts equal to the BEFORE. **Go/no-go G-DB.**
+After M13, re-run 1b: all 13 `true`, `enforce = false`, payout switch `false`, row counts equal to the BEFORE. **Go/no-go G-DB.**
 
 ## 4. Expansion eligibility seed. NOT EXECUTED. OWNER (D1)
 
