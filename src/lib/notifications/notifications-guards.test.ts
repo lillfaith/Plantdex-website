@@ -31,29 +31,32 @@ describe('notification guards', () => {
     expect(src.indexOf("import('@capacitor/local-notifications')")).toBeGreaterThan(guard);
   });
 
-  it('the OS permission is requested from exactly two places: the post-discovery ask and the settings switch', () => {
+  it('the OS permission is requested from exactly two places: the first-find onboarding and the settings switch', () => {
     const callers = sources.filter((p) => /\.request\(\)/.test(text(p)) && /notifications/i.test(p));
     expect(callers.sort()).toEqual([
-      'src/components/notifications/NotificationAsk.tsx',
+      'src/components/notifications/NotificationOnboarding.tsx',
       'src/components/notifications/NotificationSettings.tsx',
     ]);
     // Never on launch: the bridge only reads the permission.
     expect(text('src/components/notifications/NotificationBridge.tsx')).not.toMatch(/\.request\(/);
-    // The ask requires a saved find and is spent by either answer.
-    const ask = text('src/components/notifications/NotificationAsk.tsx');
-    expect(ask).toMatch(/discoveredCount > 0/);
-    expect(ask).toMatch(/wasAsked\(scope\)/);
-    expect(ask).toMatch(/markAsked\(scope\)/);
   });
 
-  it('the ask never appears inside the reward sequence: only when no outcome is on screen, or on Home', () => {
-    const panel = text('src/components/scan/ScanPanel.tsx');
-    // Exactly one mount, guarded so it cannot render while a confirmed outcome (and its celebration) is open.
-    expect(panel.match(/<NotificationAsk \/>/g)).toHaveLength(1);
-    expect(panel).toMatch(/!confirmed && !result && !busy && <NotificationAsk \/>/);
-    expect(text('src/app/page.tsx')).toMatch(/<NotificationAsk \/>/);
-    // And it holds off while any dialog (the celebration is one) is open.
-    expect(text('src/components/notifications/NotificationAsk.tsx')).toMatch(/dialog\[open\]/);
+  it('onboarding runs only when a discovery celebration CLOSES, once, and has no "Yes, remind me" step', () => {
+    const o = text('src/components/notifications/NotificationOnboarding.tsx');
+    expect(o).toMatch(/addEventListener\('close', onClose, true\)/);
+    expect(o).toMatch(/classList\.contains\('pd-cel-dialog'\)/);
+    expect(o).toMatch(/wasAsked\(scope\)/);
+    expect(o).toMatch(/markAsked\(scope\)/);
+    expect(o).not.toMatch(/Yes, remind me/);
+    expect(o).not.toMatch(/useEffect\(\(\) => \{\s*void run\(\)/);
+    // The old ask card is gone from every page.
+    expect(text('src/components/scan/ScanPanel.tsx')).not.toMatch(/NotificationAsk/);
+    expect(text('src/app/page.tsx')).not.toMatch(/NotificationAsk/);
+    // Mounted once, in the shell next to the bridge.
+    expect(text('src/app/layout.tsx')).toMatch(/<NotificationOnboarding \/>/);
+    // The dialog classes are the celebration's: both hosts use them.
+    expect(text('src/components/herbdex/HerbDetail.tsx')).toMatch(/pd-cel-dialog/);
+    expect(text('src/components/scan/ScanPanel.tsx')).toMatch(/pd-cel-dialog/);
   });
 
   it('the scheduler modules read no clock, storage or network', () => {

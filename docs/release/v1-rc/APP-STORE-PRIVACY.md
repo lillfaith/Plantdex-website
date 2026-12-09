@@ -50,7 +50,7 @@ Not validated by Xcode (no Mac here): run Product > Archive > Validate App and r
 |---|---|---|
 | `NSCameraUsageDescription` | yes | "Plantdex uses the camera so you can photograph a plant you are looking at and get an identification suggestion. Photos are not kept unless you save a sighting." Optional improvement: add that the photo is sent to an identification service when the player agrees. |
 | `NSPhotoLibraryUsageDescription` | yes | "Plantdex reads a photo you choose from your library so it can suggest what plant it shows. It reads only the photo you pick." |
-| Notifications | none needed | Local notifications need no Info.plist key; the OS asks at runtime and the app asks only after a first find. |
+| Notifications | none needed | Local notifications need no Info.plist key; the OS asks at runtime and the app asks right after the first discovery celebration closes (one line, then the OS prompt; no in-app confirm step). |
 | Location, microphone, contacts, tracking, Face ID | none | not used |
 | `ITSAppUsesNonExemptEncryption` | `false` | HTTPS only (exempt) |
 

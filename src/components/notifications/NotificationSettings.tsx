@@ -1,5 +1,6 @@
 'use client';
 
+import { DENIED_HELP } from '@/lib/notifications/onboarding';
 import { useEffect, useMemo, useState } from 'react';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { useRegionScope } from '@/lib/region-scope';
@@ -76,7 +77,7 @@ function Settings() {
         </p>
 
         {permission === 'denied' && (
-          <p className="text-xs leading-relaxed text-mystery-pink">Notifications are turned off for Plantdex in iOS Settings.</p>
+          <p className="text-xs leading-relaxed text-mystery-pink">{DENIED_HELP}</p>
         )}
         {!native && (
           <p className="text-xs leading-relaxed text-violet-300">Reminders are delivered by the Plantdex iOS app. Here is what they would look like.</p>

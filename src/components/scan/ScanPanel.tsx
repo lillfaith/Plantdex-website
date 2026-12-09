@@ -1,6 +1,5 @@
 'use client';
 
-import { NotificationAsk } from '@/components/notifications/NotificationAsk';
 import '@/components/scan/restore-lane2.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -640,8 +639,6 @@ export function ScanPanel() {
       */}
 
       <section aria-label="Identify a plant">
-        {/* Asked on a return to the scanner, never while an outcome or its celebration is on screen. */}
-        {!confirmed && !result && !busy && <NotificationAsk />}
         {scanStage !== 'consent' && scanStage !== 'review' && <ScanCollectGate signedIn={!!user} compact />}
         {integrity === 'ask-another' && (
           <p role="status" data-integrity-ask="true" className="rounded-2xl border border-violet-500/60 bg-plum-900 p-3 text-sm text-violet-100">

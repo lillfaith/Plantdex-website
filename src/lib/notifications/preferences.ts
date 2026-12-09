@@ -14,6 +14,7 @@ export const NOTIFICATION_PREFS_KEY = 'plantdex.notifications.v1';
 export const NOTIFICATION_HISTORY_KEY = 'plantdex.notifications-history.v1';
 export const NOTIFICATION_PLANNED_KEY = 'plantdex.notifications-planned.v1';
 export const NOTIFICATION_ASKED_KEY = 'plantdex.notifications-asked.v1';
+export const NOTIFICATION_ONBOARDING_KEY = 'plantdex.notifications-onboarding.v1';
 
 const MAX_HISTORY = 60;
 
@@ -66,6 +67,36 @@ export function writePrefs(scope: string, prefs: NotificationPrefs, store: Store
     store?.setItem(k(NOTIFICATION_PREFS_KEY, scope), JSON.stringify(parsePrefs(prefs)));
   } catch {
     // A setting that cannot be saved must not break the page that changed it.
+  }
+}
+
+/**
+ * True when the player has EVER saved a reminder preference in this scope (the settings screen is the only writer).
+ * Onboarding treats that as "already decided" and never overrides or re-asks. The empty-string case cannot happen:
+ * `writePrefs` always stores a JSON object.
+ */
+export function hasStoredPrefs(scope: string, store: Store | null = defaultStore()): boolean {
+  try {
+    return store?.getItem(k(NOTIFICATION_PREFS_KEY, scope)) != null;
+  } catch {
+    return true; // cannot tell => assume they chose something and leave it alone
+  }
+}
+
+/** Records how first-find onboarding ended, so a denial is on file and is never asked about again. */
+export function writeOnboarding(scope: string, outcome: 'granted' | 'denied' | 'prompt', at: Date, store: Store | null = defaultStore()): void {
+  try {
+    store?.setItem(k(NOTIFICATION_ONBOARDING_KEY, scope), JSON.stringify({ at: at.toISOString(), outcome }));
+  } catch {
+    // ignore
+  }
+}
+
+export function readOnboarding(scope: string, store: Store | null = defaultStore()): string | null {
+  try {
+    return store?.getItem(k(NOTIFICATION_ONBOARDING_KEY, scope)) ?? null;
+  } catch {
+    return null;
   }
 }
 

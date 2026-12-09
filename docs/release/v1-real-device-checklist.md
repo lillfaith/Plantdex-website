@@ -51,3 +51,26 @@ These are TWO SEPARATE checks. They can pass or fail independently: a link can c
 
 ## Accessibility and polish
 - [ ] Dynamic Type large, VoiceOver reads the collect button and result, reduced-motion respected, 320px width has no clipping, bottom nav not covered.
+
+## V1 fixes (release/v1-fixes): notification onboarding, Field Board moderation, agreement, quota
+Run on a TEST build on a real iPhone, signed in, fresh install (delete the app first so the permission and agreement are clean).
+
+Notification onboarding (first find)
+- [ ] Launch, browse, open Profile > Reminders: no iOS notification prompt appeared at launch or while browsing.
+- [ ] Make a first find. Close the celebration. One line appears ("Reminders come at most once a day ...") and the iOS permission prompt appears at once. There is NO in-app "Yes, remind me" step.
+- [ ] Tap Allow. Profile > Reminders shows reminders ON with Companion, Seasonal, Regional, Fun facts on; Collection and Leaderboard OFF; Card of the Day off (it is a subscription, default off). Quiet hours and the one-a-day cap unchanged.
+- [ ] Make a second find: no second prompt, no second line.
+- [ ] Fresh install again: tap Don't Allow on the first prompt. Make another find: no prompt. Profile > Reminders says to open iOS Settings > Plantdex > Notifications, and the switch is disabled.
+- [ ] Fresh install, but open Profile > Reminders and change a setting BEFORE the first find. Make the first find: no prompt, your setting is unchanged.
+- [ ] Tap a delivered reminder: it opens the same screen it always did.
+
+Field Board moderation (two accounts)
+- [ ] Profile: try the display names `fuck`, `fern.com`, `555 123 4567`: each is refused with a message. `Fern` saves.
+- [ ] /leaderboard: another player's row shows "Report or block". Report name > pick a reason > "Your report was sent". Report the same player again: "already reported today".
+- [ ] Block player: the row disappears; relaunch: still hidden; sign in as the other account on the same phone: not hidden (blocks are per account, on this device only). The page says so.
+- [ ] /leaderboard and /privacy show "Contact support (bboymont@gmail.com)"; the mail link opens Mail.
+- [ ] Profile > download my data includes the report; delete the account: succeeds.
+
+Agreement and limits
+- [ ] First scan shows "Coins are virtual" (no monetary value, cannot be bought, sold, transferred or exchanged, may change). An account that accepted version 1 is asked again.
+- [ ] Hit the daily identification limit (or have the shared limit reached): the message says to try again tomorrow and your allowance, cards and coins are unaffected.
