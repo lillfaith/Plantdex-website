@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -41,7 +41,6 @@ describe('TEST-only seeds and probes', () => {
     expect(probe).not.toMatch(/\b(insert|update|delete|drop|alter|create|truncate|grant|revoke)\b/i);
   });
   it('keeps the 85-card and 80-card seeds out of supabase/migrations', () => {
-    const { readdirSync } = require('node:fs') as typeof import('node:fs');
     for (const f of readdirSync(join(root, 'supabase', 'migrations'))) {
       expect(read(`supabase/migrations/${f}`), f).not.toContain('collection-02-draft');
     }
