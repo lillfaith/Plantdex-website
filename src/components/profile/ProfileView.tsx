@@ -25,6 +25,7 @@ import { RecentFinds } from './RecentFinds';
 import { RegionPreferenceSection } from './RegionPreferenceSection';
 import { CoinBalance } from '@/components/coins/CoinBalance';
 import { CommunityInvite } from '@/components/community/CommunityInvite';
+import { NotificationSettings } from '@/components/notifications/NotificationSettings';
 
 /**
  * The profile, assembled.
@@ -124,6 +125,7 @@ export function ProfileView() {
         <FieldRecord stats={stats} />
         <HabitatIdentity stats={stats} />
         <RegionPreferenceSection />
+        <NotificationSettings />
         <FieldCardsHeld />
         <CoinBalance />
         <CommunityInvite />

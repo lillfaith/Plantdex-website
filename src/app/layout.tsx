@@ -9,6 +9,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { PlausibleScript } from '@/components/analytics/PlausibleScript';
 import { AccountBadge } from '@/components/auth/AccountBadge';
 import { AppWalkthrough } from '@/components/start/AppWalkthrough';
+import { NotificationBridge } from '@/components/notifications/NotificationBridge';
 import { EarnedMomentMount } from '@/state/EarnedMomentMount';
 import { CollectionRefusalNotice } from '@/components/ui/CollectionRefusalNotice';
 import { BoardTrophyLink } from '@/components/leaderboard/BoardTrophyLink';
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <WelcomeIntro />
             {/* The guided walkthrough that follows the intro. Renders nothing until asked. */}
             <AppWalkthrough />
+            <NotificationBridge />
             <EarnedMomentMount />
             <CollectionRefusalNotice />
             {/*
