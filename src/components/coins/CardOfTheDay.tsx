@@ -31,6 +31,20 @@ function PixelStar({ className = '' }: { className?: string }) {
  * in-app camera sighting of it earns Coins once per day. Renders nothing until the backend answers, so a
  * build without the migration shows no section. The companion plays its gesture ONCE.
  */
+/** A tiny pixel leaf (decorative). */
+function PixelLeaf({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 7 5" aria-hidden="true" focusable="false" shapeRendering="crispEdges" className={className} fill="currentColor">
+      <rect x="0" y="3" width="2" height="1" />
+      <rect x="2" y="2" width="2" height="1" />
+      <rect x="3" y="1" width="3" height="1" />
+      <rect x="5" y="0" width="2" height="1" />
+      <rect x="3" y="3" width="2" height="1" opacity=".6" />
+      <rect x="4" y="2" width="2" height="1" opacity=".6" />
+    </svg>
+  );
+}
+
 export function CardOfTheDay({ className = '' }: { className?: string }) {
   const [info, setInfo] = useState<CardOfTheDayInfo | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -109,23 +123,29 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
         </div>
       </div>
       {!info.completed && (
-        <p className="mt-2 text-xs text-violet-200">
-          Photograph it with the in-app camera.{' '}
-          <Link href="/scan" className="font-semibold text-violet-100 underline">
+        <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-violet-200">
+          Photograph it with the in-app camera.
+          <Link
+            href="/scan"
+            className="inline-flex min-h-8 items-center rounded-full bg-violet-500/30 px-3 text-xs font-bold text-violet-100 ring-1 ring-violet-400/60 transition hover:bg-violet-500/40 focus-visible:ring-2 focus-visible:ring-violet-100 focus-visible:outline-none"
+          >
             Open the scanner
           </Link>
         </p>
       )}
       {fact && (
-        <div
-          data-testid="cotd-fact"
-          className="relative mt-2 rounded-xl bg-gradient-to-r from-violet-300/10 via-pink-accent/10 to-violet-300/10 px-3 py-1.5 ring-1 ring-gold-400/25"
-        >
-          <PixelStar className="absolute top-1 right-2 h-2.5 w-2.5 text-gold-400/70" />
-          <PixelStar className="absolute right-5 bottom-1.5 h-2 w-2 text-pink-accent/70" />
-          <p className="flex items-center gap-1 text-xs font-bold text-gold-400">
-            <PixelStar className="h-2.5 w-2.5" /> A little botanical secret <PixelStar className="h-2 w-2 text-pink-accent" />
-          </p>
+        <div data-testid="cotd-fact" className="mt-2.5">
+          {/* A hairline with pixel sparkles and a tiny leaf, like a flourish under a printed card's text. */}
+          <div aria-hidden="true" className="flex items-center gap-1.5 text-gold-400/70">
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold-400/40" />
+            <PixelStar className="h-2 w-2" />
+            <PixelLeaf className="h-2 w-3 text-pink-accent/80" />
+            <PixelStar className="h-2.5 w-2.5" />
+            <PixelLeaf className="h-2 w-3 -scale-x-100 text-pink-accent/80" />
+            <PixelStar className="h-2 w-2" />
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold-400/40" />
+          </div>
+          <p className="mt-1.5 text-xs font-bold text-pink-accent">&#10023; A little botanical secret</p>
           <p className="mt-0.5 text-xs leading-snug text-gold-300">
             {fact.emoji && <span aria-hidden="true">{fact.emoji} </span>}
             {fact.fact}{' '}

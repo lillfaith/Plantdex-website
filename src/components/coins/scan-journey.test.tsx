@@ -84,5 +84,8 @@ describe('Card of the Day fun fact row', () => {
     // The note is the LAST thing in the panel, after the scanner action.
     expect(src.indexOf('Open the scanner')).toBeLessThan(src.indexOf('A little botanical secret'));
     expect(src).toContain('fact.emoji');
+    // No box of its own: the note carries no background, ring or padding classes.
+    const noteStart = src.indexOf('data-testid="cotd-fact"');
+    expect(src.slice(noteStart, noteStart + 120)).not.toMatch(/\b(bg-|ring-|border|px-|py-|p-\d)/);
   });
 });
