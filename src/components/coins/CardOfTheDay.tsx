@@ -12,12 +12,16 @@ import { CompanionPlaceholder } from '../CompanionPlaceholder';
 import { funFactFor } from '@/lib/notifications/fun-facts';
 import { PixelCoin } from './PixelCoin';
 
-/** A tiny four-point pixel star (decorative). */
+/** A tiny pixel sparkle (decorative): a tall four-point star with faint diagonal glints, not a plus sign. */
 function PixelStar({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 5 5" aria-hidden="true" focusable="false" shapeRendering="crispEdges" className={className} fill="currentColor">
-      <rect x="2" y="0" width="1" height="5" />
-      <rect x="0" y="2" width="5" height="1" />
+    <svg viewBox="0 0 7 7" aria-hidden="true" focusable="false" shapeRendering="crispEdges" className={className} fill="currentColor">
+      <rect x="3" y="0" width="1" height="7" />
+      <rect x="2" y="3" width="3" height="1" />
+      <rect x="1" y="1" width="1" height="1" opacity=".45" />
+      <rect x="5" y="1" width="1" height="1" opacity=".45" />
+      <rect x="1" y="5" width="1" height="1" opacity=".45" />
+      <rect x="5" y="5" width="1" height="1" opacity=".45" />
     </svg>
   );
 }
@@ -117,10 +121,10 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
           data-testid="cotd-fact"
           className="relative mt-2 rounded-xl bg-gradient-to-r from-violet-300/10 via-pink-accent/10 to-violet-300/10 px-3 py-1.5 ring-1 ring-gold-400/25"
         >
-          <PixelStar className="absolute top-1 right-2 h-2 w-2 text-gold-400/70" />
-          <PixelStar className="absolute right-5 bottom-1.5 h-1.5 w-1.5 text-pink-accent/70" />
+          <PixelStar className="absolute top-1 right-2 h-2.5 w-2.5 text-gold-400/70" />
+          <PixelStar className="absolute right-5 bottom-1.5 h-2 w-2 text-pink-accent/70" />
           <p className="flex items-center gap-1 text-xs font-bold text-gold-400">
-            <PixelStar className="h-2 w-2" /> A little botanical secret <PixelStar className="h-1.5 w-1.5 text-pink-accent" />
+            <PixelStar className="h-2.5 w-2.5" /> A little botanical secret <PixelStar className="h-2 w-2 text-pink-accent" />
           </p>
           <p className="mt-0.5 text-xs leading-snug text-gold-300">
             {fact.emoji && <span aria-hidden="true">{fact.emoji} </span>}
