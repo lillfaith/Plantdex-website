@@ -1,5 +1,6 @@
 'use client';
 
+import { isAllowedDisplayName } from './leaderboard-names';
 import { useSyncExternalStore } from 'react';
 import { getAchievement } from './achievements';
 import { getCollectibleCard } from './deck';
@@ -101,7 +102,11 @@ export const UNSAFE_NAME_CHARS =
 
 export function isSafeDisplayName(name: string): boolean {
   const lower = name.toLowerCase();
-  return name.search(UNSAFE_NAME_CHARS) === -1 && !RESERVED_NAME_WORDS.some((word) => lower.includes(word));
+  return (
+    name.search(UNSAFE_NAME_CHARS) === -1 &&
+    !RESERVED_NAME_WORDS.some((word) => lower.includes(word)) &&
+    isAllowedDisplayName(name)
+  );
 }
 
 function cleanName(value: unknown): string | null {

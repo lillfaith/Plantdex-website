@@ -109,6 +109,9 @@ const USER_TABLES = [
   'research_daily_offers',
   // Added with Coins (0022): the append-only ledger of this account's coin awards. The balance is derived from it.
   'coin_ledger',
+  // Added with Field Board moderation (0024): the name reports THIS account filed (the column is `user_id`, the
+  // reporter). Reports ABOUT an account go with it through ON DELETE CASCADE on `reported_user_id`.
+  'board_name_reports',
 ] as const;
 
 const CORS_HEADERS: Record<string, string> = {

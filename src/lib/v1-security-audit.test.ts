@@ -139,7 +139,7 @@ describe('SECURITY DEFINER functions', () => {
     // (write-once confirmation of the caller's OWN scan). Each is caller-scoped through auth.uid(); the writers
     // (consume/issue/release/refund/set/prune) are service_role only.
     expect([...new Set(toAuthenticated)].sort()).toEqual(
-      ['card_of_the_day', 'claim_discovery', 'coin_balance', 'confirm_scan', 'discovery_rules', 'leaderboard_standings', 'open_capture_session'].sort(),
+      ['card_of_the_day', 'claim_discovery', 'coin_balance', 'confirm_scan', 'discovery_rules', 'export_my_board_reports', 'leaderboard_standings', 'open_capture_session', 'report_board_name'].sort(),
     );
     const toService = granted.filter((g) => g[2] === 'service_role').map((g) => g[1]);
     expect(toService).toContain('award_challenge');

@@ -7,6 +7,7 @@ import { companionAvailable } from '@/lib/plant-sprites';
 import { FIELD_FRAMES } from '@/lib/field-frames';
 import { FIELD_TITLES, titleLabel } from '@/lib/field-titles';
 import { HABITAT_LABEL } from '@/lib/habitat';
+import { nameProblem, nameProblemMessage } from '@/lib/leaderboard-names';
 import { MAX_DISPLAY_NAME, MAX_PINNED, type StoredProfile } from '@/lib/player-profile';
 import type { ProfileStats } from '@/lib/profile-stats';
 import type { HerbdexState } from '@/lib/types';
@@ -56,6 +57,7 @@ export function EditProfilePanel({
   const [draft, setDraft] = useState<StoredProfile>(profile);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [nameError, setNameError] = useState<string | null>(null);
 
   /*
    * Re-seed when the stored profile changes underneath us — hydration finishing, a sign-in
@@ -94,6 +96,15 @@ export function EditProfilePanel({
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    // Screen the name BEFORE saving, and say why. The database refuses the same names (migration 0024), but its
+    // refusal would arrive as a generic failure after the fact.
+    const trimmed = (draft.displayName ?? '').replace(/\s+/g, ' ').trim();
+    const problem = trimmed ? nameProblem(trimmed) : null;
+    if (problem) {
+      setNameError(nameProblemMessage(problem));
+      return;
+    }
+    setNameError(null);
     setSaving(true);
     setSaved(false);
     try {
@@ -162,7 +173,11 @@ export function EditProfilePanel({
             type="text"
             value={draft.displayName ?? ''}
             maxLength={MAX_DISPLAY_NAME}
-            onChange={(event) => set('displayName', event.target.value || null)}
+            onChange={(event) => {
+              setNameError(null);
+              set('displayName', event.target.value || null);
+            }}
+            aria-invalid={nameError ? true : undefined}
             disabled={disabled}
             placeholder="Unnamed"
             className="mt-1.5 h-11 w-full rounded-xl border border-violet-600 bg-plum-800 px-3 text-sm text-violet-100 placeholder:text-violet-400 disabled:opacity-50"
@@ -170,6 +185,11 @@ export function EditProfilePanel({
           <span className="mt-1 block text-xs text-violet-400">
             Only you can see this profile. Up to {MAX_DISPLAY_NAME} characters.
           </span>
+          {nameError && (
+            <span role="alert" className="mt-1 block text-xs font-semibold text-stat-temp">
+              {nameError}
+            </span>
+          )}
         </label>
 
         <div className="grid gap-4 sm:grid-cols-3">

@@ -3,6 +3,7 @@
 import { supabase } from './supabase-client';
 import { PROVISIONAL, type LeaderboardScore } from './leaderboard';
 import { regionById } from './regions';
+import type { ReportReason } from './leaderboard-moderation';
 
 /**
  * Reading the board, and asking to be on it.
@@ -36,6 +37,8 @@ export interface Standing extends Omit<LeaderboardScore, 'verification'> {
   photoBackedEntries: number;
   /** True for the row belonging to whoever is asking. */
   isSelf: boolean;
+  /** Opaque and one-way: what "Report name" and "Block" use. It is not a user id. Absent on an older deployment. */
+  handle?: string | null;
   /**
    * Present only if the standings function ever publishes them. It does not today, so these are
    * always undefined and nothing renders; see docs/leaderboard-showcase-proposal.md.
@@ -59,6 +62,7 @@ interface StandingRow {
   challenges: number;
   photo_backed_entries: number;
   is_self: boolean;
+  handle?: string | null;
   avatar_herb_id?: string | null;
   frame_id?: string | null;
 }
@@ -85,6 +89,7 @@ function rowToStanding(row: StandingRow): Standing {
     challenges: row.challenges,
     photoBackedEntries: row.photo_backed_entries,
     isSelf: row.is_self,
+    handle: row.handle ?? null,
     avatarHerbId: row.avatar_herb_id ?? null,
     frameId: row.frame_id ?? null,
     verification: PROVISIONAL,
@@ -156,4 +161,18 @@ export async function leaveLeaderboard(userId: string): Promise<void> {
     .delete()
     .eq('user_id', userId);
   if (error) throw new Error(error.message);
+}
+
+export type ReportOutcome = 'reported' | 'already_reported' | 'not_found' | 'self' | 'limit' | 'not_signed_in' | 'error';
+
+/**
+ * Report a player's NAME. Sends only the opaque handle from the standings and a reason from a fixed list; the answer says
+ * whether it was filed. No name, score or free text travels. The reasons are the CHECK constraint in migration 0024.
+ */
+export async function reportBoardName(handle: string, reason: ReportReason): Promise<ReportOutcome> {
+  if (!supabase) return 'error';
+  const { data, error } = await supabase.rpc('report_board_name', { p_handle: handle, p_reason: reason });
+  if (error || typeof data !== 'string') return 'error';
+  const known: ReportOutcome[] = ['reported', 'already_reported', 'not_found', 'self', 'limit', 'not_signed_in'];
+  return (known as string[]).includes(data) ? (data as ReportOutcome) : 'error';
 }

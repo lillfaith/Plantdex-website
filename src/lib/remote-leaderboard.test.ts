@@ -86,7 +86,7 @@ describe('reading the standings', () => {
     expect(keys).toEqual(
       [
         'avatarHerbId', 'challengePoints', 'challenges', 'discoveries', 'discoveryPoints',
-        'displayName', 'frameId', 'isSelf', 'journalEntries', 'journalPoints', 'photoBackedEntries',
+        'displayName', 'frameId', 'handle', 'isSelf', 'journalEntries', 'journalPoints', 'photoBackedEntries',
         'points', 'regionId', 'standing', 'verification',
       ].sort(),
     );

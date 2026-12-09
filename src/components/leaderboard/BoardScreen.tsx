@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { SCORING_RULES } from '@/lib/leaderboard';
-import type { Standing } from '@/lib/remote-leaderboard';
+import type { ReportOutcome, Standing } from '@/lib/remote-leaderboard';
 import {
   BOARD_PAGE_SIZE,
   PODIUM_PLANTS,
@@ -24,6 +24,8 @@ import { DEFAULT_FRAME_ID, getFrame, type FieldFrame } from '@/lib/field-frames'
 import { hasSprite } from '@/lib/plant-sprites';
 import type { GardenStage } from '@/lib/garden';
 import { PlantSprite } from '../PlantSprite';
+import { RowModeration } from './RowModeration';
+import { withoutBlocked, type ReportReason } from '@/lib/leaderboard-moderation';
 import { ProfileAvatar } from '../profile/ProfileAvatar';
 import { pixelObject } from '@/lib/pixel-art';
 import { regionById } from '@/lib/regions';
@@ -61,6 +63,10 @@ export interface BoardScreenProps {
   onJoin: (regionId: string | null) => void;
   onLeave: () => void;
   onRetry: () => void;
+  /** Handles this device has blocked (their rows are hidden). Optional: absent means no moderation controls. */
+  blocked?: readonly string[];
+  onReport?: (handle: string, reason: ReportReason) => Promise<ReportOutcome>;
+  onBlock?: (handle: string) => void;
 }
 
 const STEP: Record<1 | 2 | 3, { height: string; tone: string; label: string }> = {
@@ -87,6 +93,7 @@ export function BoardScreen(props: BoardScreenProps) {
   const { access, own, membership, standings, error, scope, regions } = props;
   const [shown, setShown] = useState(BOARD_PAGE_SIZE);
   const listed = Boolean(membership);
+  const visibleStandings = withoutBlocked(standings ?? [], props.blocked ?? []);
   const shownOwn = ownDisplay(own, selfOf(standings ?? []));
   const ownReady = own.ready || shownOwn.source === 'board';
 
@@ -224,11 +231,13 @@ export function BoardScreen(props: BoardScreenProps) {
               </div>
             ) : standings === null ? (
               <Skeleton />
-            ) : standings.length === 0 ? (
+            ) : visibleStandings.length === 0 ? (
               <Empty listed={listed} />
             ) : (
               <Standings
-                rows={standings}
+                rows={visibleStandings}
+                onReport={props.onReport}
+                onBlock={props.onBlock}
                 listed={listed}
                 shown={shown}
                 onMore={() => setShown((count) => count + BOARD_PAGE_SIZE)}
@@ -482,7 +491,11 @@ function Standings({
   scope,
   memberRegion,
   me,
+  onReport,
+  onBlock,
 }: {
+  onReport?: (handle: string, reason: ReportReason) => Promise<ReportOutcome>;
+  onBlock?: (handle: string) => void;
   rows: Standing[];
   listed: boolean;
   shown: number;
@@ -541,6 +554,9 @@ function Standings({
             <p className="mt-0.5 text-sm font-extrabold text-gold-300 tabular-nums">
               {row.points.toLocaleString()} pts
             </p>
+            {!row.isSelf && row.handle && onReport && onBlock && (
+              <RowModeration handle={row.handle} onReport={onReport} onBlock={onBlock} />
+              )}
             <div
               className={`mt-1.5 flex w-full flex-col items-center rounded-t-md pt-1 font-display leading-none font-extrabold ${STEP[place].tone}`}
               style={{ height: STEP[place].height }}
@@ -586,6 +602,9 @@ function Standings({
                   {row.regionId ? `${regionById(row.regionId)?.name} \u00b7 ` : ''}
                   {countsLine(row)}
                 </span>
+                {!row.isSelf && row.handle && onReport && onBlock && (
+                <RowModeration handle={row.handle} onReport={onReport} onBlock={onBlock} />
+              )}
               </span>
               <span className="shrink-0 rounded-lg bg-[var(--card-violet-900)] px-2 py-1 text-base font-extrabold text-[var(--card-gold-500)] tabular-nums shadow-[inset_0_0_0_2px_var(--card-violet-700)]">
                 {row.points.toLocaleString()}

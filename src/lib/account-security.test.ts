@@ -180,9 +180,12 @@ describe('what is exported and what is deleted are the same set', () => {
   const exportSource = readFileSync('src/lib/export-account-data.ts', 'utf8');
   const deleteSource = readFileSync(DELETE_FN, 'utf8');
 
-  const exportedTables = new Set(
-    [...exportSource.matchAll(/\.from\('(\w+)'\)/g)].map(([, table]) => table!),
-  );
+  // A table clients cannot SELECT is exported through a definer function scoped to auth.uid(); name the pairs here.
+  const RPC_EXPORTS: Record<string, string> = { export_my_board_reports: 'board_name_reports' };
+  const exportedTables = new Set([
+    ...[...exportSource.matchAll(/\.from\('(\w+)'\)/g)].map(([, table]) => table!),
+    ...[...exportSource.matchAll(/\.rpc\('(\w+)'\)/g)].map(([, fn]) => RPC_EXPORTS[fn!]).filter((t): t is string => Boolean(t)),
+  ]);
   const deletedTables = new Set(
     (/const USER_TABLES = \[([\s\S]*?)\] as const;/.exec(deleteSource)?.[1] ?? '')
       .split('\n')

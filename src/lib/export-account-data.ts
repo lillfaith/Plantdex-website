@@ -117,6 +117,8 @@ export interface AccountExport {
   /** Daily Field Research offers the server recorded for this account (migration 0017). */
   researchDailyOffers: Record<string, unknown>[];
   coinLedger: Record<string, unknown>[];
+  /** Name reports this account filed on the Field Board (migration 0024). The reported player appears only as an opaque handle. */
+  boardNameReports: Record<string, unknown>[];
   photos: {
     included: ExportedPhoto[];
     omitted: { sightingId: string; reference: string; reason: string }[];
@@ -289,6 +291,7 @@ export async function exportLocalData(): Promise<AccountExport> {
     grandfatheredDiscoveries: [],
     researchDailyOffers: [],
     coinLedger: [],
+    boardNameReports: [],
     // The shelf, however, is kept on the device when signed out — so it is here.
     seedShelf: mergeFinds(getLocalFinds()),
     seedShelfFinds: getLocalFinds(),
@@ -325,6 +328,7 @@ export async function exportAccountData(userId: string, email?: string): Promise
     captureReceiptRows,
     grandfatheredRows,
     offerRows,
+    boardReportRows,
     coinRows,
   ] = await Promise.all([
       client.from('discoveries').select('herb_id, discovered_at').eq('user_id', userId),
@@ -381,6 +385,9 @@ export async function exportAccountData(userId: string, email?: string): Promise
       client.from('capture_receipts').select('*').eq('user_id', userId),
       client.from('discovery_grandfathered').select('*').eq('user_id', userId),
       client.from('research_daily_offers').select('*').eq('user_id', userId),
+      // The reports table is deliberately NOT readable by clients (no select policy), so the player's own rows come
+      // back through a definer function scoped to auth.uid(). Deleted with the account as table `board_name_reports`.
+      client.rpc('export_my_board_reports'),
       client.from('coin_ledger').select('*').eq('user_id', userId),
     ]);
 
@@ -403,6 +410,7 @@ export async function exportAccountData(userId: string, email?: string): Promise
     'grandfathered discoveries': grandfatheredRows,
     'research daily offers': offerRows,
     'coin ledger': coinRows,
+    'board name reports': boardReportRows,
   })) {
     // A partial export presented as complete is worse than a failed one: somebody deleting
     // their account afterwards would believe they had kept a copy.
@@ -500,6 +508,7 @@ export async function exportAccountData(userId: string, email?: string): Promise
     bossForms: (bossFormRows.data ?? []) as Record<string, unknown>[],
     captureReceipts: (captureReceiptRows.error ? [] : captureReceiptRows.data ?? []) as Record<string, unknown>[],
     coinLedger: (coinRows.error ? [] : coinRows.data ?? []) as Record<string, unknown>[],
+    boardNameReports: (boardReportRows.data ?? []) as Record<string, unknown>[],
     researchDailyOffers: (offerRows.error ? [] : offerRows.data ?? []) as Record<string, unknown>[],
     grandfatheredDiscoveries: (grandfatheredRows.error ? [] : grandfatheredRows.data ?? []) as Record<string, unknown>[],
     photos: await collectPhotos(sightings, async (path) => {

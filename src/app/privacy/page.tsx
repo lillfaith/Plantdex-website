@@ -1,3 +1,4 @@
+import { SupportContactLink } from '@/components/leaderboard/SupportContactLink';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage, LegalSection, LegalTable, OwnerGap } from '@/components/legal/LegalPage';
@@ -162,6 +163,11 @@ export default function PrivacyPage() {
               term: 'Field Board listing',
               detail:
                 'Only if you join it: a row saying that you asked to be ranked, and the region you picked. It holds no score — a standing is added up at the moment the board is read, from the rows above. Leaving the board deletes the row.',
+            },
+            {
+              term: 'Name reports',
+              detail:
+                'Only if you report another player\u2019s display name on the Field Board: which account reported which, the reason you picked from a list, and the day. A report holds no free text, no score and nothing about your device. Reports are readable only by the owner of this service, for review, and are never shown to the player reported. Blocking a player is stored only on your own device. Reports you made are part of your data download and are deleted with your account.',
             },
             {
               term: 'Coins',
@@ -527,6 +533,7 @@ export default function PrivacyPage() {
           See also the <Link href="/terms" className="underline underline-offset-2 hover:text-gold-400">Terms of Use</Link>.
         </p>
       </LegalSection>
+    <SupportContactLink subject="Plantdex privacy" lead="Privacy or Field Board questions:" />
     </LegalPage>
   );
 }

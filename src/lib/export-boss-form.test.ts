@@ -28,7 +28,7 @@ const { tables, queried, fake } = vi.hoisted(() => {
     };
     return chain;
   };
-  return { tables, queried, fake: { from: builder, storage: { from: () => ({ download: vi.fn() }) } } };
+  return { tables, queried, fake: { from: builder, rpc: () => Promise.resolve({ data: [], error: null }), storage: { from: () => ({ download: vi.fn() }) } } };
 });
 
 vi.mock('./supabase-client', () => ({ supabase: fake }));

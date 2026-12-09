@@ -13,6 +13,8 @@ import {
 import { launchedRegions } from '@/lib/regions';
 import { useSightingsStore } from '@/lib/sightings-store';
 import { useAuth } from '@/state/AuthProvider';
+import { blockHandle, readBlocked, type ReportReason } from '@/lib/leaderboard-moderation';
+import { reportBoardName } from '@/lib/remote-leaderboard';
 import { BoardScreen, type BoardMe, type BoardScope } from './BoardScreen';
 import { useProfileStore } from '@/lib/profile-store';
 import { resolveProfile } from '@/lib/player-profile';
@@ -60,6 +62,28 @@ export function FieldBoardView() {
     undefined,
   );
   const [busy, setBusy] = useState(false);
+  // Blocks are LOCAL to this device and this account (leaderboard-moderation.ts). Read after mount: localStorage does not exist during the static export.
+  const blockScope = user?.id ?? 'device';
+  const [blocked, setBlocked] = useState<string[]>([]);
+  /* eslint-disable react-hooks/set-state-in-effect -- localStorage exists only on the client; restoring after mount avoids a hydration mismatch */
+  useEffect(() => {
+    try {
+      setBlocked(readBlocked(window.localStorage, blockScope));
+    } catch {
+      setBlocked([]);
+    }
+  }, [blockScope]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+  const block = useCallback(
+    (handle: string) => {
+      try {
+        setBlocked(blockHandle(window.localStorage, blockScope, handle));
+      } catch {
+        /* storage unavailable: nothing is hidden, and nothing claims it was */
+      }
+    },
+    [blockScope],
+  );
   const [error, setError] = useState<string | null>(null);
 
   // Added up from the player's own records on this device; nothing stores a score.
@@ -152,6 +176,9 @@ export function FieldBoardView() {
       }}
       membership={authReady ? membership : undefined}
       standings={standings}
+      blocked={blocked}
+      onBlock={block}
+      onReport={(handle: string, reason: ReportReason) => reportBoardName(handle, reason)}
       error={error}
       scope={scope}
       regions={regions}
