@@ -5,13 +5,10 @@ import { PixelCoin } from './PixelCoin';
 
 /** "+50 coins" counting up once, in under a second. Reduced motion shows the final number at once. */
 export function CoinCountUp({ amount }: { amount: number }) {
-  const [shown, setShown] = useState(0);
+  const reduce = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [shown, setShown] = useState(() => (reduce() ? amount : 0));
   useEffect(() => {
-    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
-      setShown(amount);
-      return;
-    }
+    if (reduce()) return;
     const start = performance.now();
     const DURATION = 900;
     let raf = 0;

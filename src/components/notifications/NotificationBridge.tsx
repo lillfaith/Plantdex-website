@@ -61,10 +61,7 @@ function Bridge() {
 
   // Card of the Day: the server's pick, read only for a subscribed, signed-in player.
   useEffect(() => {
-    if (!wantsCotd) {
-      setCotd(null);
-      return;
-    }
+    if (!wantsCotd) return;
     let live = true;
     const load = () => void fetchCardOfTheDay().then((r) => live && setCotd(r));
     load();
@@ -111,7 +108,7 @@ function Bridge() {
       const pending = await n.pendingIds();
       const granted = (await n.permission()) === 'granted';
       const planned = prefs.enabled && granted
-        ? plan({ now, prefs, state, regions: selection.regions, board: activeBoard, cardOfTheDay: cardOfTheDaySourceFor(cotd), recentKeys: history })
+        ? plan({ now, prefs, state, regions: selection.regions, board: activeBoard, cardOfTheDay: cardOfTheDaySourceFor(wantsCotd ? cotd : null), recentKeys: history })
         : [];
       writePlanned(scope, planned.map((p) => [p.key, p.fireAt.getTime()]));
       const { cancel, schedule } = diffPlan(pending, planned);
