@@ -17,7 +17,7 @@
  *
  * ALL LEGAL TEXT BELOW REQUIRES PROFESSIONAL LEGAL REVIEW (docs/release/legal/REVIEW-NEEDED.md).
  */
-export const AGREEMENT_VERSION = 1;
+export const AGREEMENT_VERSION = 2; // 2: coins now exist, so the currency section describes them (V1 fixes)
 export const AGREEMENT_STORAGE_KEY = 'plantdex.first-scan-agreement.v1';
 
 export const AGREEMENT_LINKS = [
@@ -61,8 +61,8 @@ export const AGREEMENT_COPY = {
     },
     {
       id: 'currency',
-      title: 'Virtual currency',
-      body: 'PlantDex has no virtual currency today. If one is ever added, separate rules will apply and you will be asked again.',
+      title: 'Coins are virtual',
+      body: 'PlantDex coins are a virtual reward with no monetary value. They cannot be bought, sold, transferred or exchanged for money or anything else, and the rules for earning and using them may change.',
     },
   ],
 } as const;

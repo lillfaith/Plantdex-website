@@ -37,10 +37,20 @@ describe('first-scan agreement', () => {
     expect(hasAgreed(null, 'u1')).toBe(false);
     expect(recordAgreement(null, 'u1')).toBe(false);
   });
-  it('covers the six required topics, links the three pages, and states no currency is live', () => {
+  it('covers the six required topics, links the three pages, and describes coins as virtual', () => {
     expect(AGREEMENT_COPY.sections.map((x) => x.id)).toEqual(['identification', 'medicinal', 'exploration', 'encounters', 'fair-play', 'currency']);
     expect(AGREEMENT_LINKS.map((l) => l.href)).toEqual(['/terms', '/privacy', '/safety']);
-    expect(AGREEMENT_COPY.sections.find((x) => x.id === 'currency')!.body).toMatch(/no virtual currency today/i);
+    expect(AGREEMENT_COPY.sections.find((x) => x.id === 'currency')!.body).toMatch(/virtual reward with no monetary value/i);
+    const body = AGREEMENT_COPY.sections.find((x) => x.id === 'currency')!.body;
+    expect(body).toMatch(/cannot be bought/i);
+    expect(body).toMatch(/transferred or exchanged/i);
+    expect(body).toMatch(/may change/i);
+    expect(body).not.toMatch(/no virtual currency/i);
+  });
+  it('is version 2, so everyone who accepted the old "no currency" wording is asked again', () => {
+    expect(AGREEMENT_VERSION).toBe(2);
+    const v1 = store({ [`${AGREEMENT_STORAGE_KEY}:u1`]: JSON.stringify({ version: 1, acceptedAt: 'x' }) });
+    expect(hasAgreed(v1, 'u1')).toBe(false);
   });
   it('is inert unless the flag family is on', () => {
     expect(isAgreementEnforced(false)).toBe(false);
@@ -70,5 +80,16 @@ describe('first-scan agreement', () => {
     const doc = readFileSync('docs/release/legal/REVIEW-NEEDED.md', 'utf8');
     expect(doc).toMatch(/professional legal review/);
     expect(doc).toMatch(/Virtual currency/);
+  });
+  it('/terms and /privacy describe coins the same way the agreement does', () => {
+    const terms = readFileSync('src/app/terms/page.tsx', 'utf8');
+    const privacy = readFileSync('src/app/privacy/page.tsx', 'utf8');
+    for (const doc of [terms, privacy]) {
+      expect(doc).toMatch(/no monetary value/i);
+      expect(doc).toMatch(/transferred/i);
+      expect(doc).toMatch(/may change/i);
+    }
+    expect(terms).toMatch(/cannot be\s+purchased/i);
+    expect(privacy).toMatch(/cannot be bought/i);
   });
 });

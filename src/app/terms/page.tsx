@@ -145,6 +145,15 @@ export default function TermsPage() {
         />
       </LegalSection>
 
+      <LegalSection id="coins" heading="Coins">
+        <p>
+          Coins in Plantdex are a virtual reward. They have no monetary value, cannot be
+          purchased, and cannot be transferred to another person or redeemed for money, goods or
+          anything outside the app. How they are earned and what they are used for may change,
+          and an account&rsquo;s coins are removed when the account is deleted.
+        </p>
+      </LegalSection>
+
       <LegalSection id="availability" heading="Availability">
         <p>
           Plantdex is provided as it is, free of charge, with no promise that it will be

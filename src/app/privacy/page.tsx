@@ -166,7 +166,7 @@ export default function PrivacyPage() {
             {
               term: 'Coins',
               detail:
-                'Only if you have an account: a ledger of the coins the server awarded you (the amount, the reason, the day it was for). Your balance is added up from it, never stored. Coins are not XP, count for nothing on the Field Board and have no cash value. The ledger is part of your data download and is deleted with your account.',
+                'Only if you have an account: a ledger of the coins the server awarded you (the amount, the reason, the day it was for). Your balance is added up from it, never stored. Coins are virtual: they have no monetary value, cannot be bought, sold, transferred or redeemed for money or goods, and the rules for earning and using them may change. Coins are not XP and count for nothing on the Field Board. The ledger is part of your data download and is deleted with your account.',
             },
             {
               term: 'Profile settings',
