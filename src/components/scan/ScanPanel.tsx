@@ -409,8 +409,9 @@ export function ScanPanel() {
 
       if (isScanFailure(answer)) {
         if (answer.kind === 'rateLimited') {
-          setRateLimited({ signedIn: answer.signedIn });
-          recordAllowance(0);
+          // The shared pool running out says nothing about THIS player's own allowance, so it is not recorded as 0.
+          setRateLimited({ signedIn: answer.signedIn || Boolean(answer.shared) });
+          if (!answer.shared) recordAllowance(0);
         }
         setProblem(answer.message);
         // Never for a spent/refused camera session: resending it cannot work, and the message says to retake.

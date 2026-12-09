@@ -18,7 +18,7 @@ vi.mock('./image-prepare', () => ({
   }),
 }));
 
-import { identifyPlant, isScanFailure, providerFailureMessage, type ObservationPhoto } from './scans';
+import { identifyPlant, OWN_LIMIT_MESSAGE, SHARED_LIMIT_MESSAGE, isScanFailure, providerFailureMessage, type ObservationPhoto } from './scans';
 
 const photos: ObservationPhoto[] = [
   { file: new File(['a'], 'a.jpg', { type: 'image/jpeg' }), organ: 'leaf' },
@@ -170,6 +170,19 @@ describe('identifyPlant: four honest outcomes, exact words', () => {
       state.error = { context: new Response(JSON.stringify({ code, error: 'x' }), { status: 429 }) };
       expect(await identifyPlant(photos, undefined, cap)).not.toHaveProperty('captureSpent');
     }
+  });
+  it('a daily limit says so specifically, says try tomorrow, and a shared-pool limit is not the player\'s own', async () => {
+    for (const [code, shared] of [['rateLimited', false], ['globalLimit', true]] as const) {
+      state.data = null;
+      state.error = { context: new Response(JSON.stringify({ code, error: 'x' }), { status: 429 }) };
+      const a = await identifyPlant(photos, undefined, cap);
+      expect(a).toMatchObject({ kind: 'rateLimited' });
+      if (a && 'message' in a) expect(a.message).toMatch(/tomorrow/i);
+      expect(Boolean((a as { shared?: boolean }).shared)).toBe(shared);
+      expect(a).not.toHaveProperty('captureSpent');
+    }
+    expect(SHARED_LIMIT_MESSAGE).toMatch(/not about your account/i);
+    expect(OWN_LIMIT_MESSAGE).toMatch(/no card or award/i);
   });
   it('a dropped connection says the photos are still there and keeps the session', async () => {
     state.data = null;

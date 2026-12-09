@@ -94,7 +94,7 @@ export function providerFailureMessage(released: boolean, refunded: boolean, isC
 }
 
 export type ScanFailure =
-  | { kind: 'rateLimited'; message: string; signedIn: boolean }
+  | { kind: 'rateLimited'; message: string; signedIn: boolean; /** The SHARED daily pool ran out, not this player's own allowance. */ shared?: boolean }
   | { kind: 'unconfigured'; message: string }
   | { kind: 'error'; message: string; /** The same photographs may be sent again; nothing was spent. */ retryable?: boolean; /** The backend consumed the camera session and did not hand it back: it cannot be sent again. */ captureSpent?: boolean };
 
@@ -164,6 +164,23 @@ export const MIN_CAPTURE_PHOTOS = 1;
 /** The minimum for a channel: collect = 1, anything else keeps the lookup floor of two. */
 export function minPhotosFor(channel: 'collect' | 'lookup' | 'unspecified'): number {
   return channel === 'collect' ? MIN_CAPTURE_PHOTOS : MIN_OBSERVATION_PHOTOS;
+}
+
+/**
+ * THE DAILY-LIMIT ANSWERS, worded here and keyed on the function's `code` rather than on its sentence, so an older
+ * deployed function (or an empty body) still gives the player something specific. Both end at "try again tomorrow".
+ * Neither consumes anything: the server refuses before any capture session, receipt or award is touched
+ * (`scan-edge-refuse.test.ts`), so the copy may say so.
+ */
+export const OWN_LIMIT_MESSAGE =
+  'You have used all of your plant identifications for today. They reset at midnight UTC, so please try again tomorrow. Nothing was lost: your photos were not used and no card or award was affected.';
+export const SHARED_LIMIT_MESSAGE =
+  'PlantDex has reached its shared identification limit for today. This is not about your account and none of your own identifications were used. Please try again tomorrow; the limit resets at midnight UTC.';
+
+export function rateLimitedAnswer(code: 'rateLimited' | 'globalLimit', signedIn: boolean): ScanFailure & { kind: 'rateLimited' } {
+  return code === 'globalLimit'
+    ? { kind: 'rateLimited', message: SHARED_LIMIT_MESSAGE, signedIn, shared: true }
+    : { kind: 'rateLimited', message: OWN_LIMIT_MESSAGE, signedIn };
 }
 
 export async function identifyPlant(
@@ -288,11 +305,7 @@ export async function identifyPlant(
       /* fall through to the generic message */
     }
     if (payload.code === 'rateLimited' || payload.code === 'globalLimit') {
-      return {
-        kind: 'rateLimited',
-        message: payload.error ?? 'You have used your identifications for today.',
-        signedIn: Boolean(payload.signedIn),
-      };
+      return rateLimitedAnswer(payload.code, Boolean(payload.signedIn));
     }
     if (payload.code === 'unconfigured') {
       return {
