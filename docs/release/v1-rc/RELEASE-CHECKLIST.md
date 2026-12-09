@@ -7,7 +7,7 @@ Nothing in this list has been done unless it says so. Owner steps are marked **O
 - [ ] D2 Field Board in V1 (name filter / report path, or leave unlisted)
 - [ ] D3 enforcement ON at launch or after TestFlight
 - [ ] D4 replace the "no virtual currency" agreement clause, bump `AGREEMENT_VERSION`; legal review of agreement and privacy copy
-- [ ] D5 remove `@capacitor/push-notifications` before the first archive
+- [x] D5 `@capacitor/push-notifications` removed (release/v1-fixes)
 - [ ] D6 provider plan for the 450/day global cap
 - [ ] D7 backup posture (PITR or a manual dump)
 

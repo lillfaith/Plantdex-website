@@ -5,8 +5,8 @@
  * with the flag unset the body and every `@capacitor/*` import are removed from the static export. Outside a
  * native shell `isNativePlatform()` is false and `loadNativeNotifications()` resolves null.
  *
- * LOCAL ONLY. `@capacitor/push-notifications` is installed and synced but NOT imported anywhere: remote push
- * needs an APNs key, an entitlement and a device-token table, none of which exist (docs/release/engage/push-plan.md).
+ * LOCAL ONLY. The remote-push plugin was removed from the project entirely (V1 fixes): no package, no Swift
+ * dependency, no entitlement. Remote push would need an APNs key and a device-token table (docs/release/engage/push-plan.md).
  * The OS permission is requested only through `request()`, which the app calls from one contextual place.
  */
 import { ID_FLOOR } from '../notifications/schedule';
