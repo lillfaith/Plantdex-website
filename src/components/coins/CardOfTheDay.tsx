@@ -86,8 +86,8 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
       <h2 id="cotd-heading" className="text-xs font-extrabold tracking-wide text-gold-400 uppercase">
         Card of the Day
       </h2>
-      <div className="mt-2 flex items-center gap-3">
-        <Link href={`/herbdex/${herb.id}`} aria-label={`Open ${herb.commonName} card`} className="block w-14 shrink-0">
+      <div className="mt-2 flex items-center gap-2">
+        <Link href={`/herbdex/${herb.id}`} aria-label={`Open ${herb.commonName} card`} className="block w-[4.375rem] shrink-0">
           <Image
             src={assetPath(herb.thumb)}
             alt={`The ${herb.commonName} card`}
@@ -114,7 +114,7 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
             New card in {formatCountdownShort(info.resetsAt - now)}
           </p>
         </div>
-        <div className="w-14 shrink-0" aria-hidden={!companionAvailable(herb.id)}>
+        <div className="-mr-3 -ml-2 w-[4.75rem] shrink-0" aria-hidden={!companionAvailable(herb.id)}>
           {companionAvailable(herb.id) ? (
             <PlantSprite herbId={herb.id} stage="flowering" fit once alt={`Pixel-art portrait of ${herb.commonName}`} />
           ) : (
@@ -127,26 +127,26 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
           Photograph it with the in-app camera.
           <Link
             href="/scan"
-            className="inline-flex min-h-8 items-center rounded-full bg-violet-500/30 px-3 text-xs font-bold text-violet-100 ring-1 ring-violet-400/60 transition hover:bg-violet-500/40 focus-visible:ring-2 focus-visible:ring-violet-100 focus-visible:outline-none"
+            className="relative inline-flex h-6 items-center rounded-full bg-violet-500/30 px-2.5 text-[0.6875rem] font-bold before:absolute before:-inset-x-2 before:-inset-y-2.5 before:content-[''] text-violet-100 ring-1 ring-violet-400/60 transition hover:bg-violet-500/40 focus-visible:ring-2 focus-visible:ring-violet-100 focus-visible:outline-none"
           >
             Open the scanner
           </Link>
         </p>
       )}
       {fact && (
-        <div data-testid="cotd-fact" className="mt-2.5">
+        <div data-testid="cotd-fact" className="mt-1.5">
           {/* A hairline with pixel sparkles and a tiny leaf, like a flourish under a printed card's text. */}
           <div aria-hidden="true" className="flex items-center gap-1.5 text-gold-400/70">
             <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold-400/40" />
+            <PixelStar className="h-1.5 w-1.5" />
+            <PixelLeaf className="h-1.5 w-2 text-pink-accent/80" />
             <PixelStar className="h-2 w-2" />
-            <PixelLeaf className="h-2 w-3 text-pink-accent/80" />
-            <PixelStar className="h-2.5 w-2.5" />
-            <PixelLeaf className="h-2 w-3 -scale-x-100 text-pink-accent/80" />
-            <PixelStar className="h-2 w-2" />
+            <PixelLeaf className="h-1.5 w-2 -scale-x-100 text-pink-accent/80" />
+            <PixelStar className="h-1.5 w-1.5" />
             <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold-400/40" />
           </div>
-          <p className="mt-1.5 text-xs font-bold text-pink-accent">&#10023; A little botanical secret</p>
-          <p className="mt-0.5 text-xs leading-snug text-gold-300">
+          <p className="mt-1 text-[0.6875rem] leading-tight font-bold text-pink-accent">&#10023; A little botanical secret</p>
+          <p className="text-[0.6875rem] leading-snug text-gold-300">
             {fact.emoji && <span aria-hidden="true">{fact.emoji} </span>}
             {fact.fact}{' '}
             <a
