@@ -91,7 +91,7 @@ export default function PrivacyPage() {
             {
               term: 'Local storage',
               detail:
-                'Which plants you have discovered, learned and mastered; Field Research completions and achievements; your sightings; which cards you have revealed for reading; the current research board; your Seed Shelf — species you identified that have no card yet, with the dates you found them; and your profile settings — a display name you choose, and which plants, frame, title and achievements you have picked for it.',
+                'Which plants you have discovered, learned and mastered; Field Research completions and achievements; your sightings; which cards you have revealed for reading; the current research board; your Seed Shelf — species you identified that have no card yet, with the dates you found them; and your profile settings — a display name you choose, and which plants, frame, title and achievements you have picked for it; and, in the iOS app, your reminder settings (which kinds you want, how many a day, what time, quiet hours) with a short list of reminders already sent so none repeats. Reminders are scheduled on your device by the operating system; no reminder setting, and no device token, is sent to us.',
             },
             {
               term: 'IndexedDB',

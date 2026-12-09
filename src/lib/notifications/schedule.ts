@@ -30,7 +30,6 @@ import {
 export const PLAN_DAYS = 7;
 /** Spacing between same-day notifications when the cap is above one. */
 export const SLOT_GAP_MINUTES = 180;
-const MS_DAY = 86_400_000;
 /** Notification ids live above this floor so cancelling ours can never touch anybody else's. */
 export const ID_FLOOR = 1_000_000;
 
@@ -100,7 +99,6 @@ export function plan(input: PlanInput): PlannedNotification[] {
 
   for (let i = 0; i < days; i++) {
     const day = new Date(startDay.getFullYear(), startDay.getMonth(), startDay.getDate() + i);
-    const epochDay = Math.floor(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / MS_DAY);
 
     // Card of the Day: its own slot, outside the cap, only when subscribed AND a pick exists.
     if (prefs.categories.cardOfTheDay) {
@@ -116,7 +114,7 @@ export function plan(input: PlanInput): PlannedNotification[] {
             key,
             category: 'cardOfTheDay',
             title: `\u{1F3B4} Card of the Day: ${herb.commonName}`,
-            body: "Today's card is ready for you. Come take a look! ✨",
+            body: "Today's card is ready for you. Come take a look! \u{2728}",
             route: routeForCard(herb.id),
             evidence: `cardOfTheDay(${dayKey(day)})`,
             id: 0,

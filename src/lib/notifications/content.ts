@@ -108,7 +108,7 @@ export function factCandidates(state: HerbdexState): Candidate[] {
         key: `fact:${id}:aromatic`,
         category: 'funFact',
         title: '\u{1F443} Did you know?',
-        body: `${herb.commonName}'s card describes the aroma as ${list(herb.back.aromatic)}. Tap to open the card. ✨`,
+        body: `${herb.commonName}'s card describes the aroma as ${list(herb.back.aromatic)}. Tap to open the card. \u{2728}`,
         route: routeForCard(id),
         evidence: `herbs.json ${id}.back.aromatic`,
       });

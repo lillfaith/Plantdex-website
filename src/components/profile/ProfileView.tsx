@@ -23,6 +23,7 @@ import { ProfileHero } from './ProfileHero';
 import { NextActionButton } from '@/components/ui/NextActionButton';
 import { RecentFinds } from './RecentFinds';
 import { RegionPreferenceSection } from './RegionPreferenceSection';
+import { NotificationSettings } from '@/components/notifications/NotificationSettings';
 
 /**
  * The profile, assembled.
@@ -122,6 +123,7 @@ export function ProfileView() {
         <FieldRecord stats={stats} />
         <HabitatIdentity stats={stats} />
         <RegionPreferenceSection />
+        <NotificationSettings />
         <FieldCardsHeld />
       </div>
 

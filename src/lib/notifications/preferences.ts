@@ -12,6 +12,7 @@ import { DEFAULT_PREFS, NOTIFICATION_CATEGORIES, type NotificationPrefs } from '
  */
 export const NOTIFICATION_PREFS_KEY = 'plantdex.notifications.v1';
 export const NOTIFICATION_HISTORY_KEY = 'plantdex.notifications-history.v1';
+export const NOTIFICATION_PLANNED_KEY = 'plantdex.notifications-planned.v1';
 export const NOTIFICATION_ASKED_KEY = 'plantdex.notifications-asked.v1';
 
 const MAX_HISTORY = 60;
@@ -100,4 +101,31 @@ export function markAsked(scope: string, store: Store | null = defaultStore()): 
   } catch {
     // ignore
   }
+}
+
+/** The last plan as `[key, fireAtMs]`, so keys whose time has passed can be counted as sent. */
+export function readPlanned(scope: string, store: Store | null = defaultStore()): [string, number][] {
+  try {
+    const v = JSON.parse(store?.getItem(k(NOTIFICATION_PLANNED_KEY, scope)) ?? '[]');
+    return Array.isArray(v)
+      ? v.filter((x): x is [string, number] => Array.isArray(x) && typeof x[0] === 'string' && typeof x[1] === 'number')
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+export function writePlanned(scope: string, planned: readonly [string, number][], store: Store | null = defaultStore()): void {
+  try {
+    store?.setItem(k(NOTIFICATION_PLANNED_KEY, scope), JSON.stringify(planned.slice(0, 40)));
+  } catch {
+    // ignore
+  }
+}
+
+/** Fold plan entries whose time has passed into history. Returns the new history. */
+export function deliveredKeys(history: readonly string[], planned: readonly [string, number][], nowMs: number): string[] {
+  const out = [...history];
+  for (const [key, at] of planned) if (at <= nowMs && !out.includes(key)) out.push(key);
+  return out.slice(-MAX_HISTORY);
 }

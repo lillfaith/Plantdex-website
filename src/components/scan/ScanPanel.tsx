@@ -1,5 +1,6 @@
 'use client';
 
+import { NotificationAsk } from '@/components/notifications/NotificationAsk';
 import '@/components/scan/restore-lane2.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -1425,6 +1426,7 @@ export function ScanPanel() {
                   "saved to your journal" after every single find is noise that teaches people
                   to stop reading the place a real failure would appear.
                 */}
+                <NotificationAsk />
                 {receiptNote && (
                   <p data-ui-placeholder="scan-receipt" className="mt-3 text-xs leading-relaxed text-violet-300">
                     {receiptNote}
