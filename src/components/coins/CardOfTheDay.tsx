@@ -9,7 +9,7 @@ import { companionAvailable } from '@/lib/plant-sprites';
 import { fetchCardOfTheDay, formatCountdown, type CardOfTheDayInfo } from '@/lib/coins';
 import { PlantSprite } from '../PlantSprite';
 import { CompanionPlaceholder } from '../CompanionPlaceholder';
-import { funFactFor } from '@/lib/fun-facts';
+import { funFactFor } from '@/lib/notifications/fun-facts';
 import { PixelCoin } from './PixelCoin';
 
 /** A tiny pixel sparkle (decorative): five hard-edged squares in a plus shape. */

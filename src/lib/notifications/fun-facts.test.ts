@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CATALOGUE, getCatalogueEntry } from '../catalogue';
 import { FIELD_CARD_SLOTS, isFieldCard } from '../field-cards';
-import { allFunFacts, funFactFor } from '../fun-facts';
+import { allFunFacts, funFactFor } from './fun-facts';
 import { emptyState } from '../herbdex-state';
 import { applyDiscovery } from '../herbdex-reducer';
 import { funFactCandidates } from './content';

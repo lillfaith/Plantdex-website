@@ -1,7 +1,7 @@
 import { getCatalogueEntry } from '../catalogue';
 import { PRINTED_CARDS, PRINTED_DECK_SIZE } from '../deck';
 import { fieldCardProgress, isFieldCard, slotsUnlockedAt } from '../field-cards';
-import { allFunFacts } from '../fun-facts';
+import { allFunFacts } from './fun-facts';
 import { nextStageHint, stageForState } from '../garden';
 import { progressFromState } from '../progression';
 import { siteCautionFor } from '../card-cautions';
