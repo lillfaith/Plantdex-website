@@ -4,7 +4,7 @@ import type { EcoRegionCode } from '../species-regions';
 import {
   collectionCandidates,
   companionCandidates,
-  factCandidates,
+  funFactCandidates,
   leaderboardCandidates,
   regionalCandidates,
   seasonalCandidates,
@@ -86,6 +86,13 @@ function hash31(text: string): number {
   return ID_FLOOR + (h % (0x7fffffff - ID_FLOOR));
 }
 
+/** Start the pool at a day-dependent point so consecutive days differ even with no history. */
+function rotated<T>(pool: T[], day: string): T[] {
+  if (pool.length < 2) return pool;
+  const start = hash31(day) % pool.length;
+  return [...pool.slice(start), ...pool.slice(0, start)];
+}
+
 export function plan(input: PlanInput): PlannedNotification[] {
   const { now, prefs, state } = input;
   if (!prefs.enabled) return [];
@@ -133,7 +140,7 @@ export function plan(input: PlanInput): PlannedNotification[] {
           c === 'regional' ? regionalCandidates(state, input.regions)
           : c === 'seasonal' ? seasonalCandidates(state, day)
           : c === 'leaderboard' ? leaderboardCandidates(input.board)
-          : c === 'funFact' ? factCandidates(state)
+          : c === 'funFact' ? rotated(funFactCandidates(state), dayKey(day))
           : c === 'companion' ? companionCandidates(state)
           : collectionCandidates(state);
         pools.set(c, p);
@@ -150,8 +157,14 @@ export function plan(input: PlanInput): PlannedNotification[] {
       const ranked = [...order.filter((c) => !todaysCategories.has(c)), ...order.filter((c) => todaysCategories.has(c))];
       let chosen: Candidate | undefined;
       for (const category of ranked) {
-        chosen = poolFor(category).find(
-          (c) => !used.has(c.key) && !recent.has(c.key) && (c.validUntil === undefined || c.validUntil >= fireAt.getTime()),
+        const pool = poolFor(category);
+        // Fun facts do not repeat until the whole pool has been used; then the cycle starts again.
+        const exhausted = category === 'funFact' && pool.length > 0 && pool.every((c) => recent.has(c.key) || used.has(c.key));
+        chosen = pool.find(
+          (c) =>
+            !used.has(c.key) &&
+            (exhausted || !recent.has(c.key)) &&
+            (c.validUntil === undefined || c.validUntil >= fireAt.getTime()),
         );
         if (chosen) break;
       }

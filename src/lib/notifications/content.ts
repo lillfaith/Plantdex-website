@@ -1,6 +1,7 @@
 import { getCatalogueEntry } from '../catalogue';
 import { PRINTED_CARDS, PRINTED_DECK_SIZE } from '../deck';
-import { fieldCardProgress } from '../field-cards';
+import { fieldCardProgress, isFieldCard, slotsUnlockedAt } from '../field-cards';
+import { allFunFacts } from '../fun-facts';
 import { nextStageHint, stageForState } from '../garden';
 import { progressFromState } from '../progression';
 import { siteCautionFor } from '../card-cautions';
@@ -123,6 +124,31 @@ export function factCandidates(state: HerbdexState): Candidate[] {
         evidence: `herbs.json ${id}.back.compounds`,
       });
     }
+  }
+  return out;
+}
+
+/**
+ * Owner-supplied fun facts, one per plant, from `fun-facts.json`. Any plant the catalogue holds is eligible
+ * regardless of discovery (the expansion gate already decides what the catalogue holds, and held cards are not
+ * in the data), except a Field Card, which only appears once the player has unlocked it with XP. The tap goes to
+ * that plant's profile. Wording is the owner's, shown unchanged.
+ */
+export function funFactCandidates(state: HerbdexState): Candidate[] {
+  const unlocked = new Set(
+    slotsUnlockedAt(progressFromState(state).xp).flatMap((slot) => (slot.card ? [slot.card.id] : [])),
+  );
+  const out: Candidate[] = [];
+  for (const f of allFunFacts()) {
+    if (isFieldCard(f.herbId) && !unlocked.has(f.herbId)) continue;
+    out.push({
+      key: `funfact:${f.herbId}`,
+      category: 'funFact',
+      title: f.notificationTitle,
+      body: f.notificationBody,
+      route: routeForCard(f.herbId),
+      evidence: `fun-facts.json ${f.herbId}`,
+    });
   }
   return out;
 }

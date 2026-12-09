@@ -9,7 +9,20 @@ import { companionAvailable } from '@/lib/plant-sprites';
 import { fetchCardOfTheDay, formatCountdown, type CardOfTheDayInfo } from '@/lib/coins';
 import { PlantSprite } from '../PlantSprite';
 import { CompanionPlaceholder } from '../CompanionPlaceholder';
+import { funFactFor } from '@/lib/fun-facts';
 import { PixelCoin } from './PixelCoin';
+
+/** A tiny pixel sparkle (decorative): five hard-edged squares in a plus shape. */
+function PixelSparkle() {
+  return (
+    <svg viewBox="0 0 5 5" aria-hidden="true" focusable="false" shapeRendering="crispEdges" className="h-3 w-3 shrink-0 text-gold-300" fill="currentColor">
+      <rect x="2" y="0" width="1" height="5" />
+      <rect x="0" y="2" width="5" height="1" />
+      <rect x="1" y="1" width="1" height="1" opacity=".6" />
+      <rect x="3" y="3" width="1" height="1" opacity=".6" />
+    </svg>
+  );
+}
 
 /**
  * Today's featured card, the same for every player (server-picked, fixed 00:00 UTC reset). A real
@@ -45,6 +58,7 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
 
   const herb = info ? getCatalogueEntry(info.herbId) : undefined;
   if (!info || !herb) return null;
+  const fact = funFactFor(herb.id);
 
   return (
     <section
@@ -92,6 +106,25 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
           )}
         </div>
       </div>
+      {fact && (
+        <div data-testid="cotd-fact" className="mt-2 rounded-lg bg-plum-950/50 px-2.5 py-2 ring-1 ring-gold-400/20">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-gold-300">
+            <PixelSparkle /> Did you know?
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-violet-200">
+            {fact.fact}{' '}
+            <a
+              href={fact.source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={fact.source.title}
+              className="whitespace-nowrap text-violet-300 underline underline-offset-2 hover:text-violet-100"
+            >
+              Source
+            </a>
+          </p>
+        </div>
+      )}
       {!info.completed && (
         <p className="mt-2 text-xs text-violet-200">
           Photograph it with the in-app camera.{' '}

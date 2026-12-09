@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FirstScanAgreement } from '../scan/FirstScanAgreement';
 import { CoinCountUp } from './CoinCountUp';
@@ -71,5 +72,14 @@ describe('scan journey, mocked browser', () => {
     act(() => root.render(<CoinCountUp amount={50} />));
     expect(host.textContent).toContain('+50 coins');
     vi.unstubAllGlobals();
+  });
+});
+
+describe('Card of the Day fun fact row', () => {
+  it('is in the existing panel, external and discreet, and follows the featured plant', () => {
+    const src = readFileSync('src/components/coins/CardOfTheDay.tsx', 'utf8');
+    expect(src).toContain('funFactFor(herb.id)');
+    expect(src).toMatch(/target="_blank"[\s\S]*noopener/);
+    expect(src.match(/<section/g)).toHaveLength(1); // no second panel
   });
 });
