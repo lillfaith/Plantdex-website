@@ -64,8 +64,9 @@ begin
   begin
     insert into public.board_name_reports (user_id, reported_user_id, reason) values (a, a, 'offensive');
     st := 'none';
-  exception when check_violation then st := '23514'; end;
-  r := r || jsonb_build_object('test', 'cannot_report_yourself', 'pass', st = '23514');
+  exception when others then st := sqlstate; end;
+  -- Refused by the RLS policy (42501) before the table CHECK (23514) is reached; either is a refusal.
+  r := r || jsonb_build_object('test', 'cannot_report_yourself', 'pass', st in ('42501', '23514'), 'state', st);
 
   begin
     insert into public.board_name_reports (user_id, reported_user_id, reason) values (a, d, 'offensive');
