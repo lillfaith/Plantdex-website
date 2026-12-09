@@ -147,6 +147,8 @@ export interface ObservationPhoto {
    * (`scan-flow.ts`); it is never sent to the provider and never stored.
    */
   readonly source?: 'camera' | 'import';
+  /** On-device reproduced-imagery flag (`screen-signal.ts`). Advisory and spoofable; never sent, never stored. */
+  readonly suspect?: boolean;
 }
 
 /** Two required, three allowed. The server enforces the same bounds. */

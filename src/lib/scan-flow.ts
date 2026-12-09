@@ -15,6 +15,7 @@
  * identification only: nothing can be proved to have come from the camera, so nothing collects.
  */
 import { isCameraCaptureEnabled } from './scan-capture';
+import { integrityVerdict } from './screen-signal';
 
 export type PhotoSource = 'camera' | 'import';
 export type ObservationChannel = 'collect' | 'lookup' | 'unspecified';
@@ -23,9 +24,11 @@ export type ObservationChannel = 'collect' | 'lookup' | 'unspecified';
  * Collect only when EVERY photo came from the live camera. One imported photo makes the whole
  * observation a lookup: mixing must never be a way to launder an import into a collect.
  */
-export function channelForPhotos(photos: readonly { source?: PhotoSource }[]): ObservationChannel {
+export function channelForPhotos(photos: readonly { source?: PhotoSource; suspect?: boolean }[]): ObservationChannel {
   if (!isCameraCaptureEnabled()) return 'unspecified';
   if (photos.length === 0) return 'lookup';
+  // Still suspicious after the extra angle: identification only (no card, mastery, points or coins).
+  if (integrityVerdict(photos) === 'identification-only') return 'lookup';
   return photos.every((photo) => photo.source === 'camera') ? 'collect' : 'lookup';
 }
 
@@ -51,6 +54,16 @@ export function currentStep(input: {
 export const LOOKUP_NOTICE = {
   heading: 'Identification only - not eligible to collect',
   body: 'This observation includes a photo from your library, so it can tell you what a plant might be but cannot unlock a new card. To collect, take every photo with the in-app camera.',
+} as const;
+
+export const SUSPECT_ASK_NOTICE = {
+  heading: 'One more angle, please',
+  body: 'This photo looks like it may show a screen, a print or a card. Take one more photo of the plant with the in-app camera. This is a check, not a refusal.',
+} as const;
+
+export const SUSPECT_LOOKUP_NOTICE = {
+  heading: 'Identification only - not eligible to collect',
+  body: 'These photos look like a screen, a print or a card, so they can tell you what a plant might be but cannot unlock a new card. This check is not proof either way.',
 } as const;
 
 export const CAMERA_OFF_NOTICE = {

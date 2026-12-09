@@ -1,5 +1,7 @@
 'use client';
 
+import { isFileSuspect } from '@/lib/screen-signal-browser';
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ACCEPT_ATTRIBUTE } from '@/lib/photo-input';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
@@ -74,6 +76,7 @@ interface Held {
   readonly file: File;
   readonly url: string;
   readonly source: 'camera' | 'import';
+  readonly suspect?: boolean;
 }
 
 /** Cheap identity, at pick time. Catches the real case: the same file chosen twice. */
@@ -135,7 +138,7 @@ export function ObservationPhotos({
     (next: Record<string, Held | undefined>) => {
       const photos = SLOTS.flatMap((slot) => {
         const one = next[slot.key];
-        return one ? [{ file: one.file, organ: slot.organ, source: cameraOn ? one.source : undefined }] : [];
+        return one ? [{ file: one.file, organ: slot.organ, source: cameraOn ? one.source : undefined, suspect: cameraOn && one.source === 'camera' ? one.suspect : undefined }] : [];
       });
       onChange(photos);
     },
@@ -173,6 +176,20 @@ export function ObservationPhotos({
         publish(next);
         return next;
       });
+      // ADVISORY, OFF THE HOT PATH: the photograph is already held and published; a suspicious result
+      // republishes it flagged. A failure leaves it unflagged. See src/lib/screen-signal.ts.
+      if (file && source === 'camera') {
+        void isFileSuspect(file).then((suspect) => {
+          if (!suspect) return;
+          setHeld((current) => {
+            const one = current[slot.key];
+            if (!one || one.file !== file) return current;
+            const next = { ...current, [slot.key]: { ...one, suspect: true } };
+            queueMicrotask(() => publish(next));
+            return next;
+          });
+        });
+      }
     },
     [publish],
   );

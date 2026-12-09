@@ -470,6 +470,18 @@
       ]
     },
     {
+      "owner": "scan",
+      "tier": 2,
+      "why": "DISCOVERY INTEGRITY (owner-approved 2026-12-09 in session): reproduced-image screen/print/card signal for in-app captures, its fixtures and generator. Scan lane owns capture eligibility. SCR: agents/requests/scan-integrity-screen-signal.md.",
+      "globs": [
+        "src/lib/screen-signal.ts",
+        "src/lib/screen-signal-browser.ts",
+        "src/lib/screen-signal.test.ts",
+        "src/lib/fixtures/screen-signal/**",
+        "scripts/build_screen_fixtures.py"
+      ]
+    },
+    {
       "owner": "coordinator",
       "tier": 1,
       "catchAll": true,
