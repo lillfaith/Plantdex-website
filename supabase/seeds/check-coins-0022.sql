@@ -71,9 +71,10 @@ begin
   insert into public.capture_receipts (id, user_id, session_id, observation_id, herb_id, observed_taxon_key, observed_taxon_rank, eligibility, rank_position, species_confidence, score, expires_at)
     select 'rcpt_' || repeat('e', 32), a, sa, 'obs_a1', other, 'k', 'species', 'exact', 'listed', 'high', 0.9, now() + interval '1 day';
 
-  -- 2. Switch is OFF by default: nothing is paid.
+  -- 2. Switch OFF: nothing is paid. (Set explicitly so the probe does not depend on TEST's current state.)
+  perform public.set_coin_payouts(false);
   select enabled into ok from public.coin_payout_switch where singleton;
-  r := r || jsonb_build_object('test', 'switch_defaults_off', 'pass', ok = false);
+  r := r || jsonb_build_object('test', 'switch_off_when_set_off', 'pass', ok = false);
   perform set_config('request.jwt.claims', jsonb_build_object('sub', a, 'role', 'authenticated')::text, true);
   perform set_config('request.jwt.claim.sub', a::text, true);
   set local role authenticated;
