@@ -93,7 +93,7 @@ export function ProviderConsent({
       >
         {CONSENT_COPY.heading}
       </h3>
-      <p className="text-sm leading-relaxed text-violet-100">{consentBodyFor(process.env.NEXT_PUBLIC_IDENTIFICATION_PROVIDER)}</p>
+      <p className="fine-print leading-relaxed text-violet-100">{consentBodyFor(process.env.NEXT_PUBLIC_IDENTIFICATION_PROVIDER)}</p>
       <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
         {photoCount !== undefined && (
           <span className="font-bold text-violet-50" data-consent-count="true">

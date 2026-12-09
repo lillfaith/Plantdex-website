@@ -29,7 +29,7 @@ export function ScanCaution() {
       <p className="text-[0.72rem] font-bold tracking-[0.1em] text-gold-300 uppercase">
         A suggestion, not an identification
       </p>
-      <p className="mt-2 text-sm leading-relaxed text-violet-100">
+      <p className="fine-print mt-2 leading-relaxed text-violet-100">
         A photo can suggest which plant this might be. It is <strong>not</strong> confirmation, and it
         says nothing about whether the plant can be eaten, drunk, applied or handled without harm. Check
         it against the card and a second source, and never consume or apply a wild plant on a phone&rsquo;s

@@ -5302,3 +5302,16 @@ main { overflow-wrap: break-word; }
 /* Page titles scale with the screen as well as the root, so a 200% root never stacks a title one letter per line. */
 main h1[class*='text-3xl'], main h1[class*='text-4xl'] { font-size: min(1.875rem, 12.5vw); overflow-wrap: normal; }
 main [class*='text-gold-plate'][class*='text-4xl'], main p[class*='text-2xl'][class*='text-gold-plate'] { font-size: min(1.5rem, 11vw); }
+
+/* Disclaimer / fine print: 0.8x of the usual body (0.875rem) and caption (0.75rem) sizes, floored at 11px.
+   rem-based so browser text zoom and 200% still scale and reflow. Not for printed-card warnings (herb.warning). */
+:root {
+  --text-fine: 0.7rem;
+  --text-fine-small: 0.6875rem;
+}
+.fine-print {
+  font-size: var(--text-fine);
+}
+.fine-print-xs {
+  font-size: var(--text-fine-small);
+}

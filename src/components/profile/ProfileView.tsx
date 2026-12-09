@@ -23,7 +23,6 @@ import { ProfileHero } from './ProfileHero';
 import { NextActionButton } from '@/components/ui/NextActionButton';
 import { RecentFinds } from './RecentFinds';
 import { RegionPreferenceSection } from './RegionPreferenceSection';
-import { CoinBalance } from '@/components/coins/CoinBalance';
 import { CommunityInvite } from '@/components/community/CommunityInvite';
 import { NotificationSettings } from '@/components/notifications/NotificationSettings';
 
@@ -127,7 +126,6 @@ export function ProfileView() {
         <RegionPreferenceSection />
         <NotificationSettings />
         <FieldCardsHeld />
-        <CoinBalance />
         <CommunityInvite />
       </div>
 

@@ -218,7 +218,7 @@ export default function HomePage() {
           })}
         </ul>
 
-        <HomeFirstTimeGate first={<FirstTimeHome deck={<DeckCta placement="home" />} />} returning={<ReturningHome deck={<DeckCta placement="home" />} />}>
+        <HomeFirstTimeGate first={<><FirstTimeHome deck={<DeckCta placement="home" />} /><CardOfTheDay className="mx-auto mt-4 max-w-md" /></>} returning={<ReturningHome deck={<DeckCta placement="home" />} />}>
         {/* FIRST FIND LEADS. The existing starter objective (the `first-find` achievement and its Amber Ring frame),
             shown to a player with no discoveries and nobody else: it renders nothing once a find exists. It links to /scan
             and pays nothing itself; no new progression. */}
@@ -478,8 +478,6 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto mt-10 max-w-md"><NotificationAsk /></div>
-
-      <CardOfTheDay className="mx-auto mt-6 max-w-md" />
 
       <CommunityInvite className="mx-auto mt-6 max-w-md" />
 

@@ -24,7 +24,7 @@ export function FirstScanAgreement({ onAccept, onDecline, declined }: { onAccept
         {AGREEMENT_COPY.sections.map((section) => (
           <li key={section.id} className="text-sm leading-relaxed">
             <span className="font-bold text-violet-50">{section.title}. </span>
-            {section.body}
+            <span className="fine-print">{section.body}</span>
           </li>
         ))}
       </ul>

@@ -47,7 +47,7 @@ export function SafetyNotice({
         <span id="safety-heading" className="font-bold tracking-wide text-gold-400 uppercase">
           <PlantdexIcon name="safety" className="text-sm" /> Herbal safety
         </span>
-        <span>For education only. Always verify identification before use.</span>
+        <span className="fine-print-xs">For education only. Always verify identification before use.</span>
         <SafetyLink />
       </aside>
     );
@@ -64,8 +64,8 @@ export function SafetyNotice({
       >
         <PlantdexIcon name="safety" className="text-sm" /> Herbal safety
       </h2>
-      <p className="mt-1.5 text-sm leading-relaxed text-violet-200">{context}</p>
-      <p className="mt-2 text-xs text-violet-400">
+      <p className="fine-print mt-1.5 leading-relaxed text-violet-200">{context}</p>
+      <p className="fine-print-xs mt-2 text-violet-400">
         For education only — not medical advice.
       </p>
       <p className="mt-1">

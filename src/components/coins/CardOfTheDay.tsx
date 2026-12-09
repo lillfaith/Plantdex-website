@@ -51,13 +51,13 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
       id="card-of-the-day"
       aria-labelledby="cotd-heading"
       data-testid="card-of-the-day"
-      className={`relative overflow-hidden rounded-[var(--radius-card)] border border-gold-400/50 bg-gradient-to-br from-gold-400/25 via-plum-800 to-pink-300/25 p-4 ${className}`}
+      className={`relative overflow-hidden rounded-[var(--radius-card)] border border-gold-400/50 bg-gradient-to-br from-gold-400/25 via-plum-800 to-pink-300/25 p-3 ${className}`}
     >
       <h2 id="cotd-heading" className="text-xs font-extrabold tracking-wide text-gold-400 uppercase">
         Card of the Day
       </h2>
-      <div className="mt-3 flex items-center gap-4">
-        <Link href={`/herbdex/${herb.id}`} aria-label={`Open ${herb.commonName} card`} className="block w-24 shrink-0">
+      <div className="mt-2 flex items-center gap-3">
+        <Link href={`/herbdex/${herb.id}`} aria-label={`Open ${herb.commonName} card`} className="block w-14 shrink-0">
           <Image
             src={assetPath(herb.thumb)}
             alt={`The ${herb.commonName} card`}
@@ -67,7 +67,7 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
           />
         </Link>
         <div className="min-w-0 flex-1">
-          <p className="text-lg leading-tight font-extrabold text-violet-50">{herb.commonName}</p>
+          <p className="text-base leading-tight font-extrabold text-violet-50">{herb.commonName}</p>
           <p className="mt-0.5 text-xs text-violet-200">{herb.rarity}</p>
           {info.completed ? (
             <p data-testid="cotd-completed" className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-gold-400">
@@ -84,17 +84,17 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
             New card in {formatCountdown(info.resetsAt - now)}
           </p>
         </div>
-        <div className="w-20 shrink-0" aria-hidden={!companionAvailable(herb.id)}>
+        <div className="w-14 shrink-0" aria-hidden={!companionAvailable(herb.id)}>
           {companionAvailable(herb.id) ? (
             <PlantSprite herbId={herb.id} stage="flowering" fit once alt={`Pixel-art portrait of ${herb.commonName}`} />
           ) : (
-            <CompanionPlaceholder className="h-16 w-full" />
+            <CompanionPlaceholder className="h-12 w-full" />
           )}
         </div>
       </div>
       {!info.completed && (
-        <p className="mt-3 text-xs text-violet-200">
-          Photograph it with the in-app camera to earn the day&rsquo;s reward, once a day.{' '}
+        <p className="mt-2 text-xs text-violet-200">
+          Photograph it with the in-app camera.{' '}
           <Link href="/scan" className="font-semibold text-violet-100 underline">
             Open the scanner
           </Link>

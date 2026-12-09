@@ -1,3 +1,4 @@
+import { CoinPill } from '@/components/coins/CoinPill';
 import Link from 'next/link';
 import Image from 'next/image';
 import { assetPath } from '@/lib/asset-path';
@@ -201,10 +202,13 @@ export function ProfileHero({
             "Level 1 · Seedling" under "Seedling" says the same word twice. The rank line
             drops the name in that case and keeps only the number the title cannot carry.
           */}
-          <p className={`${MICRO_LABEL} mt-1 truncate text-violet-400`}>
-            Level {progress.level}
-            {profile.title ? ` · ${progress.levelName}` : ''}
-          </p>
+          <div className="mt-1 flex items-center gap-2">
+            <p className={`${MICRO_LABEL} truncate text-violet-400`}>
+              Level {progress.level}
+              {profile.title ? ` · ${progress.levelName}` : ''}
+            </p>
+            <CoinPill />
+          </div>
 
           {sidekick && sidekickStage && (
             <p className="mt-2 hidden text-xs text-violet-300 sm:block">

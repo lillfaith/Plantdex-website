@@ -63,7 +63,7 @@ export function SiteFooter() {
             </li>
           </ul>
         </nav>
-        <p className="text-xs leading-relaxed text-violet-400">
+        <p className="fine-print-xs leading-relaxed text-violet-400">
           {CURRENT_COLLECTION.name} &middot; Educational use only. Always confirm a plant
           independently before using it.
         </p>

@@ -16,6 +16,7 @@ import { stageForState } from '@/lib/garden';
 import { Insignia } from '../ui/Insignia';
 import { PlantSprite } from '../PlantSprite';
 import { recentFinds } from '@/lib/profile-stats';
+import { CardOfTheDay } from '@/components/coins/CardOfTheDay';
 import { getCollectibleCard } from '@/lib/deck';
 import { GARDEN_STAGE_BY_MASTERY } from '@/lib/garden';
 
@@ -175,6 +176,9 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
           {primary.label}
         </Link>
       </div>
+
+      {/* Secondary to the objective above: compact, directly beneath it. */}
+      <CardOfTheDay className="mt-4" />
 
       {recent.length > 0 && (
         <div className="mt-5" data-home-companions="true">
