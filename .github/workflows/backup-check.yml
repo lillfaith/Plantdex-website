@@ -1,0 +1,17 @@
+# READ-ONLY: reports production backup / PITR availability via the Supabase Management API (GET only).
+name: Backup check (read-only)
+on:
+  push:
+    branches: [ops/backup-check]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: GET backups (production)
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          REF: vygiamigomwlvnwkryyl
+        run: |
+          code=$(curl -s -o b.json -w '%{http_code}' -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" "https://api.supabase.com/v1/projects/$REF/database/backups")
+          echo "HTTP $code"
+          python3 -c "import json;d=json.load(open('b.json'));print('pitr_enabled=',d.get('pitr_enabled'),'walg_enabled=',d.get('walg_enabled'),'region=',d.get('region'));bs=d.get('backups',[]);print('backups=',len(bs));[print(b.get('inserted_at'),b.get('status'),b.get('is_physical_backup')) for b in bs[:5]]" || cat b.json | head -c 400
