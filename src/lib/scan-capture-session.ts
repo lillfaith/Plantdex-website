@@ -32,7 +32,7 @@ export interface CandidateReceipt {
 }
 
 export type ClaimResult =
-  | { ok: true; status: 'claimed' | 'already_claimed' | 'already_held' }
+  | { ok: true; status: 'claimed' | 'already_claimed' | 'already_held'; coinsAwarded?: number }
   | { ok: false; code: 'not_signed_in' | 'receipt_unknown' | 'receipt_expired' | 'receipt_ineligible' | 'not-deployed' | 'network' };
 
 export type RulesResult = { kind: 'known'; enforcing: boolean } | { kind: 'not-deployed' } | { kind: 'unknown' };
@@ -78,7 +78,10 @@ export async function claimDiscovery(receiptId: string): Promise<ClaimResult> {
     if (!isObject(data)) return { ok: false, code: 'network' };
     if (data.ok === true) {
       const s = data.status;
-      if (s === 'claimed' || s === 'already_claimed' || s === 'already_held') return { ok: true, status: s };
+      if (s === 'claimed' || s === 'already_claimed' || s === 'already_held') {
+        const coins = typeof data.coins_awarded === 'number' && data.coins_awarded > 0 ? data.coins_awarded : 0;
+        return coins > 0 ? { ok: true, status: s, coinsAwarded: coins } : { ok: true, status: s };
+      }
       return { ok: false, code: 'network' };
     }
     const code = data.code;

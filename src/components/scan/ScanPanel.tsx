@@ -52,7 +52,8 @@ import {
   collectAllowed,
   type ObservationChannel,
 } from '@/lib/scan-flow';
-import { decideConfirm, shouldClaim } from '@/lib/scan-receipt';
+import { decideConfirm, shouldClaim, shouldClaimRepeat } from '@/lib/scan-receipt';
+import { CoinCountUp } from '@/components/coins/CoinCountUp';
 import { claimDiscovery } from '@/lib/scan-capture-session';
 import {
   captureSessionFailure,
@@ -177,6 +178,7 @@ export function ScanPanel() {
    * takes, was the one place in the app where finding your first plant unlocked "First Find"
    * and nothing said so. The card page has celebrated it since the beginning.
    */
+  const [coinsAwarded, setCoinsAwarded] = useState(0);
   const [confirmed, setConfirmed] = useState<{
     herbId: string;
     /*
@@ -375,6 +377,7 @@ export function ScanPanel() {
       setRateLimited(null);
       setResult(null);
       setConfirmed(null);
+      setCoinsAwarded(0);
       setScanId(null);
       setShelved(false);
       track('scan_started');
@@ -463,6 +466,12 @@ export function ScanPanel() {
       const receipt = result?.receipts?.[candidate.scientificName];
       const gate = { channel: sentChannel, signedIn: Boolean(user), wasHeld, receipt, score: floorScore };
       const claim = shouldClaim(gate) ? await claimDiscovery(receipt!.id) : null;
+      // Coins are the server's answer and nothing here computes them. A repeat of a held card claims only for this.
+      let coins = claim && claim.ok ? (claim.coinsAwarded ?? 0) : 0;
+      if (shouldClaimRepeat(gate)) {
+        const repeat = await claimDiscovery(receipt!.id);
+        if (repeat.ok) coins = repeat.coinsAwarded ?? 0;
+      }
       const decision = decideConfirm({ ...gate, claim });
       setConfirmBlock(decision.allow ? null : decision.line);
       setConfirmKind(
@@ -483,6 +492,7 @@ export function ScanPanel() {
       // call the plant page makes, so a repeat awards nothing — idempotency is the reducer's.
       const outcome = discover(herb);
       track('scan_confirmed');
+      setCoinsAwarded(coins);
       setConfirmed({
         herbId: herb.id,
         equivalentObservedName:
@@ -1420,6 +1430,7 @@ export function ScanPanel() {
                   confirmedAt={confirmed.at}
                   celebrated={confirmed.celebrated}
                 />
+                {coinsAwarded > 0 && <CoinCountUp amount={coinsAwarded} />}
                 {/*
                   ONLY WHEN IT FAILED, and never as reassurance when it worked. A line saying
                   "saved to your journal" after every single find is noise that teaches people

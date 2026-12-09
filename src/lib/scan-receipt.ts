@@ -64,6 +64,16 @@ export function shouldClaim(input: Pick<ConfirmInput, 'channel' | 'signedIn' | '
   return input.channel === 'collect' && input.signedIn && !input.wasHeld && !!input.receipt;
 }
 
+/**
+ * A card already held never needs a claim to be KEPT, but a legitimate repeat camera capture can still
+ * earn the day's Card of the Day coins, so the claim is attempted for that alone. Its answer never blocks
+ * or changes the confirm: it is read only for `coinsAwarded`.
+ */
+export function shouldClaimRepeat(input: Pick<ConfirmInput, 'channel' | 'signedIn' | 'wasHeld' | 'receipt' | 'score'>): boolean {
+  if (input.score !== undefined && !meetsReceiptFloor(input.score)) return false;
+  return input.channel === 'collect' && input.signedIn && input.wasHeld && !!input.receipt;
+}
+
 function blocked(line: string): ConfirmDecision {
   return { allow: false, kind: 'blocked', line };
 }
