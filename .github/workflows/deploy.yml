@@ -100,7 +100,6 @@ jobs:
           NEXT_PUBLIC_STRIPE_PAYMENT_LINK: ${{ vars.NEXT_PUBLIC_STRIPE_PAYMENT_LINK }}
           NEXT_PUBLIC_DECK_PRICE: ${{ vars.NEXT_PUBLIC_DECK_PRICE }}
           NEXT_PUBLIC_DONATE_URL: ${{ vars.NEXT_PUBLIC_DONATE_URL }}
-          NEXT_PUBLIC_DISCORD_INVITE_URL: ${{ vars.NEXT_PUBLIC_DISCORD_INVITE_URL }}
           # PINNED OFF, NOT READ FROM A VARIABLE. Boss Forms are not released: a repo variable
           # must not be able to switch them on in a deploy, and the guard below is only
           # meaningful against a build made with the flag off. Enabling them is a deliberate

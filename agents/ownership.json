@@ -484,6 +484,20 @@
     {
       "owner": "coordinator",
       "tier": 1,
+      "why": "ENGAGEMENT (owner-approved 2026-12-09 in session, exact listed paths): coin ledger client + Card of the Day UI, community invite, local notifications. Coins/progression-adjacent economy rules belong to the coordinator. SCRs: agents/requests/coord-engage-a-ownership.md, agents/requests/coord-engage-b-ownership.md.",
+      "globs": [
+        "src/components/coins/**",
+        "src/components/community/**",
+        "src/lib/coins.ts",
+        "src/lib/community.ts",
+        "src/lib/coins-schema.test.ts",
+        "src/lib/notifications/**",
+        "src/components/notifications/**"
+      ]
+    },
+    {
+      "owner": "coordinator",
+      "tier": 1,
       "catchAll": true,
       "why": "Anything not named above is a shared file until somebody decides otherwise.",
       "globs": [
