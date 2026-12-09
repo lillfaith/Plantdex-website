@@ -68,6 +68,7 @@ The earlier version of this script used psql-only commands (`\gset`, `\if`, a `:
 
 - **TEST edge-function secrets:** nothing new. 0016 adds no secret. The provider key, `SPECIES_ATTESTATION_SECRET` and the quota salt already used by `identify-plant` must be set on TEST (they are, if `verify-plant-id` has ever passed there; step F fails loudly on a missing provider key, not silently).
 - **Repository variable** `TEST_SUPABASE_ANON_KEY`: the TEST project's *public* anon/publishable key (a variable, not a secret). "Confirm email" must be **OFF** on TEST **only for the duration of the live suite** (see "Temporary TEST authentication change").
+- **Community button**: build with `NEXT_PUBLIC_DISCORD_INVITE_URL=https://discord.gg/WyTgVDgRH` (public, not a secret; set it as the repository variable of the same name for the deployed build). Unset hides the button.
 - **App feature flags** are build-time and stay `'off'` on every deployed build (`NEXT_PUBLIC_CAMERA_CAPTURE`, `NEXT_PUBLIC_SCAN_CONSENT`, `NEXT_PUBLIC_CONFIRM_SCAN_RPC`, `NEXT_PUBLIC_MULTI_REGION`, `NEXT_PUBLIC_EXPANSION_PILOT`, `NEXT_PUBLIC_BOSS_FORMS`). They are turned on only in a **local** build for a browser demonstration (below); nothing in this procedure changes the deployed site.
 - **Database switch:** `discovery_enforcement.enforce` defaults `false` and the migration never turns it on.
 

@@ -107,6 +107,8 @@ const USER_TABLES = [
   'discovery_grandfathered',
   // Added with server-recorded daily research offers (0017): which dailies this account was offered.
   'research_daily_offers',
+  // Added with Coins (0022): the append-only ledger of this account's coin awards. The balance is derived from it.
+  'coin_ledger',
 ] as const;
 
 const CORS_HEADERS: Record<string, string> = {

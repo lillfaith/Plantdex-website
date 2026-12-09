@@ -164,6 +164,11 @@ export default function PrivacyPage() {
                 'Only if you join it: a row saying that you asked to be ranked, and the region you picked. It holds no score — a standing is added up at the moment the board is read, from the rows above. Leaving the board deletes the row.',
             },
             {
+              term: 'Coins',
+              detail:
+                'Only if you have an account: a ledger of the coins the server awarded you (the amount, the reason, the day it was for). Your balance is added up from it, never stored. Coins are not XP, count for nothing on the Field Board and have no cash value. The ledger is part of your data download and is deleted with your account.',
+            },
+            {
               term: 'Profile settings',
               detail:
                 'Only the choices you make: an optional display name, and the ids of the plants, frame, title and achievements you have picked. It holds no level, XP or counts — those are recalculated from the rows above, the same as everywhere else.',

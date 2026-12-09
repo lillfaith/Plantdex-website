@@ -116,6 +116,7 @@ export interface AccountExport {
   grandfatheredDiscoveries: Record<string, unknown>[];
   /** Daily Field Research offers the server recorded for this account (migration 0017). */
   researchDailyOffers: Record<string, unknown>[];
+  coinLedger: Record<string, unknown>[];
   photos: {
     included: ExportedPhoto[];
     omitted: { sightingId: string; reference: string; reason: string }[];
@@ -123,7 +124,7 @@ export interface AccountExport {
 }
 
 /** Tables created by migrations that are applied project by project. */
-const OPTIONAL_TABLES = new Set(['capture receipts', 'grandfathered discoveries', 'research daily offers']);
+const OPTIONAL_TABLES = new Set(['capture receipts', 'grandfathered discoveries', 'research daily offers', 'coin ledger']);
 
 function isMissingRelation(error: { code?: string; message?: string }): boolean {
   return error.code === 'PGRST205' || error.code === '42P01' || /does not exist|schema cache/i.test(error.message ?? '');
@@ -287,6 +288,7 @@ export async function exportLocalData(): Promise<AccountExport> {
     captureReceipts: [],
     grandfatheredDiscoveries: [],
     researchDailyOffers: [],
+    coinLedger: [],
     // The shelf, however, is kept on the device when signed out — so it is here.
     seedShelf: mergeFinds(getLocalFinds()),
     seedShelfFinds: getLocalFinds(),
@@ -323,6 +325,7 @@ export async function exportAccountData(userId: string, email?: string): Promise
     captureReceiptRows,
     grandfatheredRows,
     offerRows,
+    coinRows,
   ] = await Promise.all([
       client.from('discoveries').select('herb_id, discovered_at').eq('user_id', userId),
       client.from('learned').select('herb_id, learned_at').eq('user_id', userId),
@@ -378,6 +381,7 @@ export async function exportAccountData(userId: string, email?: string): Promise
       client.from('capture_receipts').select('*').eq('user_id', userId),
       client.from('discovery_grandfathered').select('*').eq('user_id', userId),
       client.from('research_daily_offers').select('*').eq('user_id', userId),
+      client.from('coin_ledger').select('*').eq('user_id', userId),
     ]);
 
   for (const [name, result] of Object.entries({
@@ -398,6 +402,7 @@ export async function exportAccountData(userId: string, email?: string): Promise
     'capture receipts': captureReceiptRows,
     'grandfathered discoveries': grandfatheredRows,
     'research daily offers': offerRows,
+    'coin ledger': coinRows,
   })) {
     // A partial export presented as complete is worse than a failed one: somebody deleting
     // their account afterwards would believe they had kept a copy.
@@ -494,6 +499,7 @@ export async function exportAccountData(userId: string, email?: string): Promise
     challengeCompletions: (challengeRows.data ?? []) as Record<string, unknown>[],
     bossForms: (bossFormRows.data ?? []) as Record<string, unknown>[],
     captureReceipts: (captureReceiptRows.error ? [] : captureReceiptRows.data ?? []) as Record<string, unknown>[],
+    coinLedger: (coinRows.error ? [] : coinRows.data ?? []) as Record<string, unknown>[],
     researchDailyOffers: (offerRows.error ? [] : offerRows.data ?? []) as Record<string, unknown>[],
     grandfatheredDiscoveries: (grandfatheredRows.error ? [] : grandfatheredRows.data ?? []) as Record<string, unknown>[],
     photos: await collectPhotos(sightings, async (path) => {

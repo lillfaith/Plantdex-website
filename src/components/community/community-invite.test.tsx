@@ -34,6 +34,13 @@ describe('CommunityInvite', () => {
     expect(html).toContain('noopener');
     expect(html).toContain('<svg');
   });
+  it('renders the owner\u2019s official invite exactly', () => {
+    const OFFICIAL = 'https://discord.gg/WyTgVDgRH';
+    expect(parseDiscordInvite(OFFICIAL)).toBe(OFFICIAL);
+    vi.stubEnv('NEXT_PUBLIC_DISCORD_INVITE_URL', OFFICIAL);
+    expect(renderToStaticMarkup(<CommunityInvite />)).toContain(`href="${OFFICIAL}"`);
+    expect(readFileSync('.env.example', 'utf8')).toContain(`NEXT_PUBLIC_DISCORD_INVITE_URL=${OFFICIAL}`);
+  });
   it('is the one component used on Home, the profile and its settings area', () => {
     const home = readFileSync('src/app/page.tsx', 'utf8');
     const profile = readFileSync('src/components/profile/ProfileView.tsx', 'utf8');

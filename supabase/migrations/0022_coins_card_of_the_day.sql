@@ -123,8 +123,8 @@ begin
     'resets_at', ((v_day + 1)::timestamp at time zone 'utc'),
     'payouts_enabled', coalesce((select w.enabled from public.coin_payout_switch w where w.singleton), false));
 end $$;
-revoke all on function public.card_of_the_day(date) from public;
-grant execute on function public.card_of_the_day(date) to anon, authenticated;
+revoke all on function public.card_of_the_day(date) from public, anon;
+grant execute on function public.card_of_the_day(date) to authenticated;
 
 create or replace function public.coin_balance()
 returns bigint language sql stable security invoker set search_path = '' as $$
