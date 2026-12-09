@@ -217,7 +217,6 @@ export function ProfileView() {
       <div className="mt-8 space-y-3">
         <h2 className={`${EYEBROW} px-1 text-mystery-purple`}>Your account</h2>
 
-        <CommunityInvite />
 
         {configured && authReady && user && (
           <section className="science-panel p-4 sm:p-5">

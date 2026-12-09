@@ -639,6 +639,8 @@ export function ScanPanel() {
       */}
 
       <section aria-label="Identify a plant">
+        {/* Asked on a return to the scanner, never while an outcome or its celebration is on screen. */}
+        {!confirmed && !result && !busy && <NotificationAsk />}
         {scanStage !== 'consent' && scanStage !== 'review' && <ScanCollectGate signedIn={!!user} compact />}
         {integrity === 'ask-another' && (
           <p role="status" data-integrity-ask="true" className="rounded-2xl border border-violet-500/60 bg-plum-900 p-3 text-sm text-violet-100">
@@ -1470,7 +1472,6 @@ export function ScanPanel() {
                   "saved to your journal" after every single find is noise that teaches people
                   to stop reading the place a real failure would appear.
                 */}
-                <NotificationAsk />
                 {receiptNote && (
                   <p data-ui-placeholder="scan-receipt" className="mt-3 text-xs leading-relaxed text-violet-300">
                     {receiptNote}

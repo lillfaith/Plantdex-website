@@ -8,10 +8,11 @@ import { markAsked, wasAsked } from '@/lib/notifications/preferences';
 import { useNotificationPrefs } from '@/lib/notifications/prefs-store';
 
 /**
- * THE ONE PLACE THE OS PERMISSION IS ASKED FOR, and only after a find has actually been saved.
+ * THE ONE PLACE THE OS PERMISSION IS ASKED FOR, and only AFTER a find has been saved AND its celebration
+ * is over.
  *
- * Rendered in the scan's "continue" stage, below the outcome of a confirmed discovery, so the question arrives
- * at the moment the reason for it is obvious. Never on launch. Asked once per account scope: either answer
+ * Rendered on Home and on the scanner's idle stage (not while a scan outcome or celebration is on screen), so
+ * the question arrives on the next return, never inside the reward sequence. Never on launch. Asked once per account scope: either answer
  * (and a dismissal) spends it, so a "not now" is never followed by a second prompt; the profile's Reminders
  * setting remains for anyone who changes their mind.
  */
@@ -30,6 +31,8 @@ function Ask() {
   useEffect(() => {
     void loadNativeNotifications().then(async (n) => {
       setNative(n);
+      // Never while a celebration (or any other dialog) is open: the reward sequence is not interrupted.
+      if (document.querySelector('dialog[open]')) return;
       if (n && discoveredCount > 0 && !wasAsked(scope) && (await n.permission()) === 'prompt') setShow(true);
     });
   }, [scope, discoveredCount]);

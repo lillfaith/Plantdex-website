@@ -46,9 +46,14 @@ describe('notification guards', () => {
     expect(ask).toMatch(/markAsked\(scope\)/);
   });
 
-  it('the scan panel mounts the ask inside the confirmed outcome, not on launch', () => {
+  it('the ask never appears inside the reward sequence: only when no outcome is on screen, or on Home', () => {
     const panel = text('src/components/scan/ScanPanel.tsx');
-    expect(panel.indexOf('<NotificationAsk />')).toBeGreaterThan(panel.indexOf('<ScanOutcome'));
+    // Exactly one mount, guarded so it cannot render while a confirmed outcome (and its celebration) is open.
+    expect(panel.match(/<NotificationAsk \/>/g)).toHaveLength(1);
+    expect(panel).toMatch(/!confirmed && !result && !busy && <NotificationAsk \/>/);
+    expect(text('src/app/page.tsx')).toMatch(/<NotificationAsk \/>/);
+    // And it holds off while any dialog (the celebration is one) is open.
+    expect(text('src/components/notifications/NotificationAsk.tsx')).toMatch(/dialog\[open\]/);
   });
 
   it('the scheduler modules read no clock, storage or network', () => {

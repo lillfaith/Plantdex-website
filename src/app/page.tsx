@@ -14,6 +14,7 @@ import { ReturningHome } from '@/components/herbdex/ReturningHome';
 import { FirstQuestCard } from '@/components/herbdex/FirstQuestCard';
 import { FirstTimeHome, HomeFirstTimeGate } from '@/components/herbdex/FirstTimeHome';
 import { EYEBROW } from '@/components/ui/accents';
+import { NotificationAsk } from '@/components/notifications/NotificationAsk';
 import { CardOfTheDay } from '@/components/coins/CardOfTheDay';
 import { CommunityInvite } from '@/components/community/CommunityInvite';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
@@ -476,7 +477,9 @@ export default function HomePage() {
         <DonateButton />
       </section>
 
-      <CardOfTheDay className="mx-auto mt-10 max-w-md" />
+      <div className="mx-auto mt-10 max-w-md"><NotificationAsk /></div>
+
+      <CardOfTheDay className="mx-auto mt-6 max-w-md" />
 
       <CommunityInvite className="mx-auto mt-6 max-w-md" />
 

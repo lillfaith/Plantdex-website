@@ -41,10 +41,10 @@ describe('CommunityInvite', () => {
     expect(renderToStaticMarkup(<CommunityInvite />)).toContain(`href="${OFFICIAL}"`);
     expect(readFileSync('.env.example', 'utf8')).toContain(`NEXT_PUBLIC_DISCORD_INVITE_URL=${OFFICIAL}`);
   });
-  it('is the one component used on Home, the profile and its settings area', () => {
+  it('is the one component used once on Home and once on the profile (never twice on one page)', () => {
     const home = readFileSync('src/app/page.tsx', 'utf8');
     const profile = readFileSync('src/components/profile/ProfileView.tsx', 'utf8');
     expect(home.match(/<CommunityInvite/g)).toHaveLength(1);
-    expect(profile.match(/<CommunityInvite/g)).toHaveLength(2);
+    expect(profile.match(/<CommunityInvite/g)).toHaveLength(1);
   });
 });
