@@ -23,6 +23,7 @@ import { ProfileHero } from './ProfileHero';
 import { NextActionButton } from '@/components/ui/NextActionButton';
 import { RecentFinds } from './RecentFinds';
 import { RegionPreferenceSection } from './RegionPreferenceSection';
+import { CommunityInvite } from '@/components/community/CommunityInvite';
 
 /**
  * The profile, assembled.
@@ -123,6 +124,7 @@ export function ProfileView() {
         <HabitatIdentity stats={stats} />
         <RegionPreferenceSection />
         <FieldCardsHeld />
+        <CommunityInvite />
       </div>
 
       {/*
@@ -210,6 +212,8 @@ export function ProfileView() {
       */}
       <div className="mt-8 space-y-3">
         <h2 className={`${EYEBROW} px-1 text-mystery-purple`}>Your account</h2>
+
+        <CommunityInvite />
 
         {configured && authReady && user && (
           <section className="science-panel p-4 sm:p-5">
