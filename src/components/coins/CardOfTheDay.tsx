@@ -48,6 +48,7 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
 
   return (
     <section
+      id="card-of-the-day"
       aria-labelledby="cotd-heading"
       data-testid="card-of-the-day"
       className={`relative overflow-hidden rounded-[var(--radius-card)] border border-gold-400/50 bg-gradient-to-br from-gold-400/25 via-plum-800 to-pink-300/25 p-4 ${className}`}

@@ -9,7 +9,7 @@ import {
   regionalCandidates,
   seasonalCandidates,
 } from './content';
-import { routeForCard } from './deep-link';
+import { CARD_OF_THE_DAY_ROUTE } from './deep-link';
 import {
   NOTIFICATION_CATEGORIES,
   type BoardSnapshot,
@@ -34,7 +34,7 @@ export const SLOT_GAP_MINUTES = 180;
 export const ID_FLOOR = 1_000_000;
 
 /** What Card of the Day gives us. Agent A's `cardOfTheDay()` plugs in here; null means "no pick". */
-export type CardOfTheDaySource = (dayKey: string) => { herbId: string } | null;
+export type CardOfTheDaySource = (dayKey: string, fireAt: Date) => { herbId: string } | null;
 export const NO_CARD_OF_THE_DAY: CardOfTheDaySource = () => null;
 
 export interface PlanInput {
@@ -102,11 +102,11 @@ export function plan(input: PlanInput): PlannedNotification[] {
 
     // Card of the Day: its own slot, outside the cap, only when subscribed AND a pick exists.
     if (prefs.categories.cardOfTheDay) {
-      const pick = cotd(dayKey(day));
-      const herb = pick ? getCatalogueEntry(pick.herbId) : undefined;
       const minutes = respectQuietHours(prefs.cardOfTheDayMinutes, prefs);
-      if (pick && herb && minutes !== null) {
-        const fireAt = atMinutes(day, minutes);
+      const fireAt = minutes === null ? null : atMinutes(day, minutes);
+      const pick = fireAt ? cotd(dayKey(day), fireAt) : null;
+      const herb = pick ? getCatalogueEntry(pick.herbId) : undefined;
+      if (pick && herb && fireAt) {
         const key = `cotd:${dayKey(day)}`;
         if (fireAt.getTime() > now.getTime() && !used.has(key)) {
           used.add(key);
@@ -115,7 +115,7 @@ export function plan(input: PlanInput): PlannedNotification[] {
             category: 'cardOfTheDay',
             title: `\u{1F3B4} Card of the Day: ${herb.commonName}`,
             body: "Today's card is ready for you. Come take a look! \u{2728}",
-            route: routeForCard(herb.id),
+            route: CARD_OF_THE_DAY_ROUTE,
             evidence: `cardOfTheDay(${dayKey(day)})`,
             id: 0,
             fireAt,

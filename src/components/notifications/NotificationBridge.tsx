@@ -10,7 +10,8 @@ import { fetchMembership, fetchStandings } from '@/lib/remote-leaderboard';
 import { gapToNext } from '@/lib/board-view';
 import { isNotificationWrapperBuild, loadNativeNotifications } from '@/lib/native-wrapper/native-notifications';
 import { isAllowedRoute } from '@/lib/notifications/deep-link';
-import { cardOfTheDaySource } from '@/lib/notifications/card-of-the-day-source';
+import { cardOfTheDaySourceFor } from '@/lib/notifications/card-of-the-day-source';
+import { fetchCardOfTheDay, type CardOfTheDayInfo } from '@/lib/coins';
 import { deliveredKeys, readHistory, readPlanned, writeHistory, writePlanned } from '@/lib/notifications/preferences';
 import { useNotificationPrefs } from '@/lib/notifications/prefs-store';
 import { diffPlan, plan } from '@/lib/notifications/schedule';
@@ -40,6 +41,8 @@ function Bridge() {
   const [board, setBoard] = useState<BoardSnapshot | null>(null);
   const activeBoard = user?.id && prefs.enabled && prefs.categories.leaderboard ? board : null;
   const running = useRef(Promise.resolve());
+  const [cotd, setCotd] = useState<CardOfTheDayInfo | null>(null);
+  const wantsCotd = Boolean(user?.id && prefs.enabled && prefs.categories.cardOfTheDay);
 
   useEffect(() => {
     let off: (() => void) | undefined;
@@ -55,6 +58,23 @@ function Bridge() {
       off?.();
     };
   }, [router]);
+
+  // Card of the Day: the server's pick, read only for a subscribed, signed-in player.
+  useEffect(() => {
+    if (!wantsCotd) {
+      setCotd(null);
+      return;
+    }
+    let live = true;
+    const load = () => void fetchCardOfTheDay().then((r) => live && setCotd(r));
+    load();
+    // Earning the day's coins completes it: refetch so the pending reminder is cancelled.
+    window.addEventListener('plantdex:coins-awarded', load);
+    return () => {
+      live = false;
+      window.removeEventListener('plantdex:coins-awarded', load);
+    };
+  }, [wantsCotd, user?.id]);
 
   // The board is opt-in: no membership row, no snapshot, no leaderboard notification.
   useEffect(() => {
@@ -91,14 +111,14 @@ function Bridge() {
       const pending = await n.pendingIds();
       const granted = (await n.permission()) === 'granted';
       const planned = prefs.enabled && granted
-        ? plan({ now, prefs, state, regions: selection.regions, board: activeBoard, cardOfTheDay: cardOfTheDaySource, recentKeys: history })
+        ? plan({ now, prefs, state, regions: selection.regions, board: activeBoard, cardOfTheDay: cardOfTheDaySourceFor(cotd), recentKeys: history })
         : [];
       writePlanned(scope, planned.map((p) => [p.key, p.fireAt.getTime()]));
       const { cancel, schedule } = diffPlan(pending, planned);
       await n.cancel(cancel);
       await n.schedule(schedule);
     }).catch(() => undefined);
-  }, [ready, prefs, state, selection.regions, activeBoard, scope]);
+  }, [ready, prefs, state, selection.regions, activeBoard, scope, cotd]);
 
   return null;
 }

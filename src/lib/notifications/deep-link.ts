@@ -12,6 +12,7 @@ const STATIC_ROUTES = new Set([
   '/herbdex/research',
   '/seed-shelf',
   '/profile',
+  '/#card-of-the-day',
 ]);
 
 export function isAllowedRoute(route: unknown): route is string {
@@ -21,3 +22,6 @@ export function isAllowedRoute(route: unknown): route is string {
 }
 
 export const routeForCard = (herbId: string) => `/herbdex/${herbId}`;
+
+/** The Card of the Day section on Home. */
+export const CARD_OF_THE_DAY_ROUTE = '/#card-of-the-day';

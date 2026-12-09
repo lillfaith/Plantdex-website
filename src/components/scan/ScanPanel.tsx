@@ -500,6 +500,7 @@ export function ScanPanel() {
       const outcome = discover(herb);
       track('scan_confirmed');
       setCoinsAwarded(coins);
+      if (coins > 0) window.dispatchEvent(new Event('plantdex:coins-awarded'));
       setConfirmed({
         herbId: herb.id,
         equivalentObservedName:
