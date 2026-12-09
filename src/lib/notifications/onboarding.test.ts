@@ -68,7 +68,7 @@ describe('first-find notification onboarding', () => {
 
   it('grant: the existing planner then schedules those categories (caps and quiet hours apply) and none that are off', () => {
     const prefs = grantedPrefs(parsePrefs(null));
-    const planned = plan({ now: new Date('2026-12-09T12:00:00'), prefs, state: { discoveries: { 'taraxacum-officinale': '2026-12-09T10:00:00Z' }, learned: {}, mastered: {}, research: {}, achievements: {} } as never, regions: [], board: null, cardOfTheDay: null, recentKeys: [] });
+    const planned = plan({ now: new Date('2026-12-09T12:00:00'), prefs, state: { discoveries: { 'taraxacum-officinale': '2026-12-09T10:00:00Z' }, learned: {}, mastered: {}, research: {}, achievements: {} } as never, regions: [], board: null, cardOfTheDay: undefined, recentKeys: [] });
     expect(planned.length).toBeGreaterThan(0);
     expect(planned.length).toBeLessThanOrEqual(prefs.maxPerDay * 7);
     for (const p of planned) {
