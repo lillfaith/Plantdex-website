@@ -437,7 +437,7 @@ export function ScanPanel() {
       );
       // History is account data; signed out there is nowhere to keep it, and saying so is
       // better than silently discarding it. A failed write never costs the player the answer.
-      if (user) void recordScan(user.id, answer).then(setScanId);
+      if (user) void recordScan(user.id, answer, undefined, integrityVerdict(photos)).then(setScanId);
       setStage('idle');
     },
     [user, recordAllowance, consent.scope],

@@ -440,6 +440,8 @@ export async function recordScan(
   userId: string,
   result: ScanResult,
   photoPath?: string,
+  /** On-device reproduced-imagery verdict (advisory, spoofable). Only a non-'ok' verdict is written (0023). */
+  suspicion?: 'ok' | 'ask-another' | 'identification-only',
 ): Promise<string | null> {
   if (!supabase) return null;
   const top = result.candidates[0];
@@ -457,6 +459,8 @@ export async function recordScan(
     // not say — not a row claiming a provider it cannot know.
     provider: result.provider ?? null,
     identification_observation_id: result.observationId ?? null,
+    // Omitted when clean, so a database without 0023 is unaffected for every ordinary scan.
+    ...(suspicion && suspicion !== 'ok' ? { capture_suspicion: suspicion } : {}),
   });
   return error ? null : id;
 }
