@@ -1,12 +1,18 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/state/AuthProvider';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import {
   ANONYMOUS_SCOPE,
+  honourWelcomeCancel,
   markWelcomeSeen,
+  readWelcomeDebugLog,
+  WELCOME_DEBUG_ON,
+  WELCOME_STORAGE_KEY,
+  welcomeBlocker,
+  welcomeDebugLog,
   shouldShowWelcome,
   useWelcomeSeen,
   welcomeLanding,
@@ -98,12 +104,26 @@ export function WelcomeIntro() {
    * The element stays mounted whatever `open` says: a <dialog> that unmounts underneath
    * itself is the bug this repo has recorded fixing twice.
    */
+  // When the dialog last opened, for the launch-time cancel guard (see `honourWelcomeCancel`).
+  const openedAt = useRef<number | null>(null);
+  const debug = useWelcomeDebug({ ready, discoveredCount, seen, pathname, open });
+
   useEffect(() => {
     const node = frame.current;
     if (!node) return;
-    if (open && !node.open) node.showModal();
+    if (open && !node.open) {
+      openedAt.current = Date.now();
+      try {
+        node.showModal();
+        debug.note('showModal ok');
+      } catch (error) {
+        // A WebView that refuses `showModal` still gets the welcome, without the modal trap.
+        node.setAttribute('open', '');
+        debug.note(`showModal threw: ${String(error)}`);
+      }
+    }
     if (!open && node.open) node.close();
-  }, [open]);
+  }, [open, debug]);
 
   /*
    * THE FIRST-FRAME COVER COMES OFF HERE, AFTER THE DECISION AND NEVER BEFORE IT. The head script
@@ -123,11 +143,15 @@ export function WelcomeIntro() {
     frame.current?.querySelector<HTMLElement>('#welcome-title')?.focus();
   }, [index]);
 
+  const dismissing = useRef(false);
   function dismiss(exit: 'skip' | 'escape' | 'find' | 'explore' = 'skip') {
     // Every exit writes the flag; only the two explicit actions navigate (their own links).
+    debug.note(`dismissed via ${exit}`);
     if (welcomeLanding(exit).markSeen) markWelcomeSeen(scope);
     setRequested(false);
+    dismissing.current = true;
     frame.current?.close();
+    dismissing.current = false;
   }
 
   const last = index === SCENES.length - 1;
@@ -136,13 +160,31 @@ export function WelcomeIntro() {
   return (
     <>
     <div aria-hidden="true" className="welcome-cover" />
+    {debug.panel}
     <dialog
       ref={frame}
       aria-labelledby="welcome-title"
       /* `onCancel` covers Escape, so every route out writes the flag. */
       onCancel={(event) => {
         event.preventDefault();
+        if (!honourWelcomeCancel(openedAt.current, Date.now())) {
+          debug.note('cancel ignored (launch grace)');
+          return;
+        }
         dismiss('escape');
+      }}
+      onClose={() => {
+        // Closed by something other than our own dismiss while the gate still says open (a
+        // platform close request at launch): reopen it rather than lose the welcome.
+        const node = frame.current;
+        if (node && open && !dismissing.current && !honourWelcomeCancel(openedAt.current, Date.now())) {
+          debug.note('closed by platform, reopened');
+          try {
+            node.showModal();
+          } catch {
+            node.setAttribute('open', '');
+          }
+        }
       }}
       className="welcome-sheet"
     >
@@ -220,4 +262,64 @@ export function WelcomeIntro() {
     </dialog>
     </>
   );
+}
+
+/**
+ * ON-DEVICE DIAGNOSTIC, OFF IN EVERY NORMAL BUILD.
+ *
+ * Only when the build sets `NEXT_PUBLIC_WELCOME_DEBUG=on` (a labelled diagnostic package for a
+ * physical iPhone, never a store build) does this print the welcome gate: every condition, the one
+ * blocking it, the raw and normalised paths, the stored flags and a log of dialog events that
+ * survives relaunches. Otherwise it renders nothing and `note` does nothing.
+ */
+function useWelcomeDebug(state: {
+  ready: boolean;
+  discoveredCount: number;
+  seen: boolean;
+  pathname: string | null;
+  open: boolean;
+}) {
+  const [, setTick] = useState(0);
+  const note = useCallback((line: string) => {
+    if (!WELCOME_DEBUG_ON) return;
+    welcomeDebugLog(line);
+    setTick((tick) => tick + 1);
+  }, []);
+  const api = useMemo(() => ({ note }), [note]);
+  if (!WELCOME_DEBUG_ON) return { ...api, panel: null };
+  const browser = typeof window !== 'undefined';
+  const href = browser ? window.location.href : '';
+  const raw = browser ? window.location.pathname : '';
+  const cover = browser ? document.documentElement.getAttribute('data-welcome') : null;
+  const flags: string[] = [];
+  if (browser) {
+    try {
+      for (let index = 0; index < window.localStorage.length; index += 1) {
+        const key = window.localStorage.key(index);
+        if (key && key.startsWith(WELCOME_STORAGE_KEY)) flags.push(`${key}=${window.localStorage.getItem(key)}`);
+      }
+    } catch {
+      flags.push('localStorage unreadable');
+    }
+  }
+  const blocker = welcomeBlocker(state);
+  const mark = (ok: boolean) => (ok ? 'ok' : 'NO');
+  const lines = [
+    'WELCOME DIAGNOSTIC (test build only)',
+    `RESULT: ${blocker ? `BLOCKED - ${blocker}` : state.open ? 'should be OPEN' : 'gate passes'}`,
+    `ready=${mark(state.ready)} empty=${mark(state.discoveredCount === 0)} notSeen=${mark(!state.seen)} home=${mark(!blocker || !blocker.startsWith('route'))}`,
+    `href=${JSON.stringify(href)}`,
+    `location.pathname=${JSON.stringify(raw)} usePathname=${JSON.stringify(state.pathname)}`,
+    `cover=${cover} flags=${flags.length ? flags.join(' ') : 'none'}`,
+    ...readWelcomeDebugLog(),
+  ];
+  const panel = (
+    <pre
+      data-welcome-debug
+      className="fixed top-14 left-2 z-[95] max-w-[92vw] rounded bg-black/85 p-2 text-[0.72rem] leading-snug whitespace-pre-wrap text-white"
+    >
+      {lines.join('\n')}
+    </pre>
+  );
+  return { ...api, panel };
 }

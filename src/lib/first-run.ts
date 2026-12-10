@@ -47,6 +47,45 @@ import { ANONYMOUS_SCOPE } from './unlocked-field-cards';
 export const WELCOME_STORAGE_KEY = 'plantdex.welcome.v1';
 
 /**
+ * DIAGNOSTIC LOG, ONLY IN A BUILD WITH `NEXT_PUBLIC_WELCOME_DEBUG=on`.
+ *
+ * Kept in storage so it survives relaunches: if a later launch finds the welcome already "seen",
+ * the log says which write did it and when. In every other build this is a no-op and nothing is
+ * written. The key does not start with `WELCOME_STORAGE_KEY`, so it can never read as a dismissal.
+ */
+export const WELCOME_DEBUG_ON = process.env.NEXT_PUBLIC_WELCOME_DEBUG === 'on';
+export const WELCOME_DEBUG_LOG_KEY = 'plantdex.welcome-debug-log';
+
+export function welcomeDebugLog(line: string): void {
+  if (!WELCOME_DEBUG_ON || typeof window === 'undefined') return;
+  try {
+    const previous = JSON.parse(window.localStorage.getItem(WELCOME_DEBUG_LOG_KEY) ?? '[]') as string[];
+    const stamp = new Date().toISOString().slice(5, 19).replace('T', ' ');
+    window.localStorage.setItem(WELCOME_DEBUG_LOG_KEY, JSON.stringify([...previous, `${stamp} ${line}`].slice(-12)));
+  } catch {
+    /* diagnostic only */
+  }
+}
+
+export function readWelcomeDebugLog(): string[] {
+  if (!WELCOME_DEBUG_ON || typeof window === 'undefined') return [];
+  try {
+    return JSON.parse(window.localStorage.getItem(WELCOME_DEBUG_LOG_KEY) ?? '[]') as string[];
+  } catch {
+    return [];
+  }
+}
+
+/** Which single gate condition keeps the welcome closed, or null when it should be open. */
+export function welcomeBlocker(state: FirstRunState): string | null {
+  if (!state.ready) return 'collection not loaded yet (ready=false)';
+  if (state.seen) return 'welcome already marked seen on this device';
+  if (state.discoveredCount !== 0) return `collection is not empty (found=${state.discoveredCount})`;
+  if (!isWelcomeRoute(state.pathname)) return `route is not Home (pathname=${JSON.stringify(state.pathname)})`;
+  return null;
+}
+
+/**
  * Imported rather than re-declared. Two spellings of the signed-out scope is two things free
  * to drift, and a drift here reads one player's flag under another player's name.
  */
@@ -89,6 +128,7 @@ export function welcomeSeen(scope: string = ANONYMOUS_SCOPE): boolean {
 /** Write it down. Idempotent: dismissing twice is the same as dismissing once. */
 export function markWelcomeSeen(scope: string = ANONYMOUS_SCOPE): void {
   if (read(scope)) return;
+  welcomeDebugLog(`flag WRITTEN seen for scope ${scope === ANONYMOUS_SCOPE ? 'device' : 'account'}`);
   cachedScope = scope;
   cache = true;
   try {
@@ -166,9 +206,37 @@ export const WELCOME_ROUTES: readonly string[] = ['/'];
  * page is reachable as `/herbdex` and `/herbdex/` depending on how it was linked.
  */
 export function isWelcomeRoute(pathname: string | null | undefined): boolean {
-  if (!pathname) return false;
-  const trimmed = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
-  return WELCOME_ROUTES.includes(trimmed);
+  if (pathname === null || pathname === undefined) return false;
+  return WELCOME_ROUTES.includes(homeNormalisedPath(pathname));
+}
+
+/**
+ * THE NATIVE APP STARTS AT AN EMPTY PATH, AND THAT EMPTY PATH IS HOME.
+ *
+ * Capacitor loads `capacitor://localhost` with no trailing slash. `capacitor:` is not a special
+ * scheme, so under the URL standard its path is "" rather than "/", and Next passes that straight
+ * through `usePathname()`. Reading "" as "not Home" meant the welcome could never open on a first
+ * launch of the iOS app. A missing route (null/undefined) is still closed; an EMPTY one is the
+ * app's start page. `/index.html` is the same document served by name.
+ */
+export function homeNormalisedPath(pathname: string): string {
+  if (pathname === '' || pathname === '/index.html') return '/';
+  return pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
+}
+
+/**
+ * A `cancel` the player did not ask for must not count as "seen".
+ *
+ * Every exit from the welcome writes the dismissal flag, and `cancel` is one of them (Escape). If a
+ * platform fires `cancel` as the dialog opens (a WebView close request during launch), that write
+ * would silently remove the welcome for good. A cancel inside the first `WELCOME_CANCEL_GRACE_MS`
+ * after opening is therefore refused, and the dialog stays open; a later Escape works as before.
+ */
+export const WELCOME_CANCEL_GRACE_MS = 1500;
+
+export function honourWelcomeCancel(openedAt: number | null, now: number): boolean {
+  if (openedAt === null) return false;
+  return now - openedAt >= WELCOME_CANCEL_GRACE_MS;
 }
 
 /** Everything the decision depends on. Taken as data so the rule is testable on its own. */
@@ -271,7 +339,7 @@ export function welcomeLanding(exit: WelcomeExit): WelcomeLanding {
  */
 export function welcomeHeadScript(basePath: string = ''): string {
   return (
-    '(function(){try{var d=document.documentElement;var p=location.pathname.replace(/\\/+$/,"");' +
+    '(function(){try{var d=document.documentElement;var p=location.pathname.replace(/\\/index\\.html$/,"").replace(/\\/+$/,"");' +
     `var b=${JSON.stringify(basePath.replace(/\/+$/, ''))};var home=(p===b);var seen=false;` +
     'for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);' +
     `if(k&&(k.indexOf(${JSON.stringify(WELCOME_STORAGE_KEY)})===0||k===${JSON.stringify('plantdex.herbdex.v1')})){seen=true;break}}` +

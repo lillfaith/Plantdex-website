@@ -164,7 +164,7 @@ describe('which routes the welcome may open on', () => {
   it('is closed when the route is unknown or missing', () => {
     expect(isWelcomeRoute(null)).toBe(false);
     expect(isWelcomeRoute(undefined)).toBe(false);
-    expect(isWelcomeRoute('')).toBe(false);
+    // '' is NOT unknown: it is the iOS app's start page (welcome-native-launch.test.ts).
     expect(isWelcomeRoute('/nope')).toBe(false);
   });
 
