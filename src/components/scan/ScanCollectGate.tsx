@@ -1,3 +1,4 @@
+import { PENDING_CONFIRMATION_NOTE, usePendingConfirmation } from '@/lib/pending-confirmation';
 import Link from 'next/link';
 import { collectGate } from '@/lib/scan-first-find';
 
@@ -17,6 +18,7 @@ export function ScanCollectGate({
   compact?: boolean;
 }) {
   const gate = collectGate({ signedIn, target });
+  const pending = usePendingConfirmation();
   if (!gate.signInHref) return null;
   if (compact) {
     return (
@@ -33,6 +35,7 @@ export function ScanCollectGate({
           {gate.primary}
         </Link>
         <span className="text-xs font-semibold text-violet-100">Identify only without an account</span>
+        {pending && <p data-pending-confirmation className="w-full text-xs text-gold-300">{PENDING_CONFIRMATION_NOTE}</p>}
         <Link href={gate.browseHref} className="text-xs font-semibold text-gold-400 underline underline-offset-2">
           {gate.browseLabel}
         </Link>
@@ -47,6 +50,7 @@ export function ScanCollectGate({
       >
         {gate.primary}
       </Link>
+      {pending && <p data-pending-confirmation className="text-sm text-gold-300">{PENDING_CONFIRMATION_NOTE}</p>}
       <p className="text-sm font-semibold text-violet-100">Identify only</p>
       <p className="text-xs text-violet-300">Library photos can identify a plant but cannot collect a card.</p>
       <Link href={gate.browseHref} className="inline-block text-sm font-semibold text-gold-400 underline underline-offset-2">

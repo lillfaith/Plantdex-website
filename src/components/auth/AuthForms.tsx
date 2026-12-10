@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuthModeParam } from '@/components/auth/useReturnTo';
 import { returnLabel } from '@/lib/return-to';
 import { getCatalogueEntry } from '@/lib/catalogue';
+import { isUnconfirmedEmailError, UNCONFIRMED_SIGN_IN_MESSAGE } from '@/lib/pending-confirmation';
 import { useAuth } from '@/state/AuthProvider';
 import { track } from '@/lib/analytics';
 
@@ -157,11 +158,13 @@ function SentNotice({
 }
 
 export function SignInForm({ onForgotPassword }: { onForgotPassword: () => void }) {
-  const { signIn } = useAuth();
+  const { signIn, resendConfirmation } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [unconfirmed, setUnconfirmed] = useState(false);
+  const [resent, setResent] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
 
   const onSubmit = useCallback(
     async (event: React.FormEvent) => {
@@ -170,7 +173,10 @@ export function SignInForm({ onForgotPassword }: { onForgotPassword: () => void 
       setError(null);
       const result = await signIn(email, password);
       setSaving(false);
-      if (result.error) setError(result.error);
+      const notConfirmed = isUnconfirmedEmailError(result.error);
+      setUnconfirmed(notConfirmed);
+      setResent('idle');
+      if (result.error) setError(notConfirmed ? UNCONFIRMED_SIGN_IN_MESSAGE : result.error);
       else track('login_completed');
     },
     [email, password, signIn],
@@ -201,6 +207,20 @@ export function SignInForm({ onForgotPassword }: { onForgotPassword: () => void 
         />
       </label>
       {error && <p role="alert" className="text-sm text-stat-temp">{error}</p>}
+      {unconfirmed && (
+        <button
+          type="button"
+          disabled={resent === 'sending' || !email}
+          onClick={async () => {
+            setResent('sending');
+            const result = await resendConfirmation(email);
+            setResent(result.error ? 'failed' : 'sent');
+          }}
+          className="min-h-11 text-sm font-semibold text-gold-400 underline underline-offset-2 hover:text-gold-300 disabled:opacity-60"
+        >
+          {resent === 'sent' ? 'Link sent again. Check your email.' : resent === 'failed' ? 'Could not send. Try again.' : 'Resend the link'}
+        </button>
+      )}
       <button type="submit" disabled={saving} className={submitClass}>
         {saving ? 'Signing in…' : 'Sign in'}
       </button>

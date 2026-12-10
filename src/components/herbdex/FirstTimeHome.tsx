@@ -1,5 +1,6 @@
 'use client';
 
+import { PENDING_CONFIRMATION_NOTE, usePendingConfirmation } from '@/lib/pending-confirmation';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useHerbdex } from '@/state/HerbdexProvider';
@@ -25,6 +26,7 @@ const EXAMPLE = 'taraxacum-officinale';
 export function FirstTimeHome({ deck }: { deck?: ReactNode }) {
   const { user, configured } = useAuth();
   const actions = firstQuestActions({ signedIn: !!user, accountsConfigured: configured });
+  const pending = usePendingConfirmation() && !user;
 
   return (
     <section aria-labelledby="first-home-heading" data-first-time-home="true" className="mx-auto mt-6 max-w-md text-left">
@@ -39,6 +41,11 @@ export function FirstTimeHome({ deck }: { deck?: ReactNode }) {
         <PlantdexIcon name="scan" className="text-xl" />
         {actions.primary.href === '/scan' ? 'Find my first plant' : actions.primary.label}
       </Link>
+      {pending && (
+        <p data-pending-confirmation className="mt-2 text-center text-sm text-gold-300">
+          {PENDING_CONFIRMATION_NOTE}
+        </p>
+      )}
       {actions.secondary && (
         <p className="mt-1 text-center">
           <Link href={actions.secondary.href} className="tap-44 inline-flex items-center font-bold text-gold-300 underline underline-offset-2">

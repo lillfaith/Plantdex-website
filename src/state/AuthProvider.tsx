@@ -4,6 +4,7 @@ import type { Session, User } from '@supabase/supabase-js';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabase-client';
 import { welcomeDebugLog } from '@/lib/first-run';
+import { clearPendingConfirmation, markPendingConfirmation } from '@/lib/pending-confirmation';
 import {
   passwordResetRedirectUrl,
   signupConfirmRedirectUrl, emailLinkOrigin } from '@/lib/auth-redirect';
@@ -37,6 +38,8 @@ interface AuthContextValue {
   user: User | null;
   signUp: (email: string, password: string, returnTo?: string | null) => Promise<SignUpResult>;
   signIn: (email: string, password: string) => Promise<AuthResult>;
+  /** Send the signup confirmation link again. */
+  resendConfirmation: (email: string) => Promise<AuthResult>;
   signOut: () => Promise<void>;
   /** Email a recovery link. Resolves without error even when no such account exists. */
   requestPasswordReset: (email: string, returnTo?: string | null) => Promise<AuthResult>;
@@ -84,6 +87,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const { data: subscription } = supabase.auth.onAuthStateChange((event, next) => {
       welcomeDebugLog(`auth ${event} user=${next?.user ? 'yes' : 'no'}`);
+      if (next?.user) clearPendingConfirmation();
       setSession(next);
       // Landing on the reset page with a recovery link in the URL fragment makes
       // supabase-js exchange it for a session and emit this event. It is the only signal
@@ -116,6 +120,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           password,
           options: { emailRedirectTo: signupConfirmRedirectUrl(emailLinkOrigin(window.location.origin), returnTo) },
         });
+        if (!error && data.session === null) markPendingConfirmation();
         return {
           error: error?.message ?? null,
           // No session on a successful signup means Supabase is waiting for the visitor to
@@ -124,6 +129,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           // the two.)
           needsConfirmation: !error && data.session === null,
         };
+      },
+      async resendConfirmation(email) {
+        if (!supabase) return { error: NOT_CONFIGURED };
+        const { error } = await supabase.auth.resend({
+          type: 'signup',
+          email,
+          options: { emailRedirectTo: signupConfirmRedirectUrl(emailLinkOrigin(window.location.origin)) },
+        });
+        return { error: error?.message ?? null };
       },
       async signIn(email, password) {
         if (!supabase) return { error: NOT_CONFIGURED };
