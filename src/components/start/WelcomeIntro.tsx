@@ -106,7 +106,7 @@ export function WelcomeIntro() {
    */
   // When the dialog last opened, for the launch-time cancel guard (see `honourWelcomeCancel`).
   const openedAt = useRef<number | null>(null);
-  const debug = useWelcomeDebug({ ready, discoveredCount, seen, pathname, open });
+  const debug = useWelcomeDebug({ ready, discoveredCount, seen, pathname, open, signedIn: !!user });
 
   useEffect(() => {
     const node = frame.current;
@@ -274,12 +274,22 @@ export function WelcomeIntro() {
  */
 const noSubscription = () => () => {};
 
+function sessionKeys(browser: boolean): string {
+  if (!browser) return 'n/a';
+  try {
+    return Object.keys(window.localStorage).some((key) => key.startsWith('sb-') && key.endsWith('-auth-token')) ? 'yes' : 'no';
+  } catch {
+    return 'unreadable';
+  }
+}
+
 function useWelcomeDebug(state: {
   ready: boolean;
   discoveredCount: number;
   seen: boolean;
   pathname: string | null;
   open: boolean;
+  signedIn: boolean;
 }) {
   const [, setTick] = useState(0);
   const note = useCallback((line: string) => {
@@ -315,6 +325,7 @@ function useWelcomeDebug(state: {
     `href=${JSON.stringify(href)}`,
     `location.pathname=${JSON.stringify(raw)} usePathname=${JSON.stringify(state.pathname)}`,
     `cover=${cover} flags=${flags.length ? flags.join(' ') : 'none'}`,
+    `auth: user=${state.signedIn ? 'yes' : 'no'} storedSession=${sessionKeys(browser)}`,
     ...readWelcomeDebugLog(),
   ];
   const panel = (

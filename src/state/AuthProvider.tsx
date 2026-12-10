@@ -3,6 +3,7 @@
 import type { Session, User } from '@supabase/supabase-js';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabase-client';
+import { welcomeDebugLog } from '@/lib/first-run';
 import {
   passwordResetRedirectUrl,
   signupConfirmRedirectUrl, emailLinkOrigin } from '@/lib/auth-redirect';
@@ -82,6 +83,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
 
     const { data: subscription } = supabase.auth.onAuthStateChange((event, next) => {
+      welcomeDebugLog(`auth ${event} user=${next?.user ? 'yes' : 'no'}`);
       setSession(next);
       // Landing on the reset page with a recovery link in the URL fragment makes
       // supabase-js exchange it for a session and emit this event. It is the only signal
@@ -126,6 +128,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       async signIn(email, password) {
         if (!supabase) return { error: NOT_CONFIGURED };
         const { error } = await supabase.auth.signInWithPassword({ email, password });
+        welcomeDebugLog(error ? `signIn FAILED: ${error.message}${error.status ? ` [${error.status}]` : ''}` : 'signIn ok');
         return { error: error?.message ?? null };
       },
       async signOut() {
