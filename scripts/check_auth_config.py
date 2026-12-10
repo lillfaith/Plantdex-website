@@ -54,6 +54,11 @@ def main() -> int:
     if not allow:
         print("  (empty — every redirect falls back to site_url)")
     print(f"confirm email: {'OFF — signups auto-confirm' if autoconfirm else 'ON'}")
+    # Email delivery and rate limits: numbers and a yes/no only. Never the SMTP host, user or pass.
+    print(f"custom SMTP configured: {'yes' if config.get('smtp_host') else 'no (Supabase built-in email)'}")
+    for key in ("rate_limit_email_sent", "rate_limit_otp", "rate_limit_verify", "rate_limit_token_refresh", "smtp_max_frequency"):
+        if key in config:
+            print(f"{key}: {config.get(key)}")
 
     reachable = any(covered_by(entry, ACCOUNT_URL) for entry in allow)
     print()
