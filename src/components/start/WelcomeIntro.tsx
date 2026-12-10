@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/state/AuthProvider';
 import { useHerbdex } from '@/state/HerbdexProvider';
@@ -272,6 +272,8 @@ export function WelcomeIntro() {
  * blocking it, the raw and normalised paths, the stored flags and a log of dialog events that
  * survives relaunches. Otherwise it renders nothing and `note` does nothing.
  */
+const noSubscription = () => () => {};
+
 function useWelcomeDebug(state: {
   ready: boolean;
   discoveredCount: number;
@@ -286,7 +288,9 @@ function useWelcomeDebug(state: {
     setTick((tick) => tick + 1);
   }, []);
   const api = useMemo(() => ({ note }), [note]);
-  if (!WELCOME_DEBUG_ON) return { ...api, panel: null };
+  // Client-only: rendered after mount, so the static HTML is untouched and hydration cannot differ.
+  const mounted = useSyncExternalStore(noSubscription, () => true, () => false);
+  if (!WELCOME_DEBUG_ON || !mounted) return { ...api, panel: null };
   const browser = typeof window !== 'undefined';
   const href = browser ? window.location.href : '';
   const raw = browser ? window.location.pathname : '';

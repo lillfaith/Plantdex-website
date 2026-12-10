@@ -121,7 +121,7 @@ describe('the dialog wiring', () => {
 
   it('keeps the diagnostic strip behind an explicit build flag', () => {
     expect(readFileSync(join(process.cwd(), 'src/lib/first-run.ts'), 'utf8')).toContain("process.env.NEXT_PUBLIC_WELCOME_DEBUG === 'on'");
-    expect(WELCOME).toMatch(/if \(!WELCOME_DEBUG_ON\) return \{ \.\.\.api, panel: null \}/);
+    expect(WELCOME).toMatch(/if \(!WELCOME_DEBUG_ON \|\| !mounted\) return \{ \.\.\.api, panel: null \}/);
   });
 });
 
