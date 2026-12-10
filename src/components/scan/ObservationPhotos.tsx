@@ -10,7 +10,7 @@ import { CameraCapturePanel } from './CameraCapturePanel';
 import { IDENTIFY_ONLY_LABEL, captureCounter, captureInstruction, isIdentifyOnly, modeFor, slotRequired } from '@/lib/scan-stage';
 import { ADD_ANGLE, LIBRARY_PATH } from '@/lib/scan-first-find';
 import { type ObservationPhoto } from '@/lib/scans';
-import { loadNativeCameraDeps, nativeCaptureEnabled, pickLibraryWithNativePicker } from '@/lib/native-wrapper/native-camera';
+import { loadNativeCameraDeps, nativeCaptureEnabled, pickLibraryWithNativePicker, NATIVE_DEBUG_ON } from '@/lib/native-wrapper/native-camera';
 
 /**
  * TWO TO THREE PHOTOGRAPHS OF ONE INDIVIDUAL PLANT.
@@ -399,6 +399,7 @@ export function ObservationPhotos({
                 if (picked.kind === 'photo') {
                   put(target, new File([picked.image.blob], `library-${Date.now()}.${picked.image.extension}`, { type: picked.image.contentType }), 'import');
                 } else if (picked.kind === 'unavailable') fallback();
+                else if (picked.kind === 'failed' && NATIVE_DEBUG_ON) window.alert(`DIAGNOSTIC: ${picked.detail ?? 'no detail'}`);
               })();
             }}
             data-scan-library="true"

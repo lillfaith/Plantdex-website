@@ -5,8 +5,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabase-client';
 import {
   passwordResetRedirectUrl,
-  signupConfirmRedirectUrl,
-} from '@/lib/auth-redirect';
+  signupConfirmRedirectUrl, emailLinkOrigin } from '@/lib/auth-redirect';
 
 /**
  * Session/user context for V0.3 accounts, wrapping Supabase Auth.
@@ -113,7 +112,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: signupConfirmRedirectUrl(window.location.origin, returnTo) },
+          options: { emailRedirectTo: signupConfirmRedirectUrl(emailLinkOrigin(window.location.origin), returnTo) },
         });
         return {
           error: error?.message ?? null,
@@ -137,7 +136,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       async requestPasswordReset(email, returnTo) {
         if (!supabase) return { error: NOT_CONFIGURED };
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: passwordResetRedirectUrl(window.location.origin, returnTo),
+          redirectTo: passwordResetRedirectUrl(emailLinkOrigin(window.location.origin), returnTo),
         });
         return { error: error?.message ?? null };
       },

@@ -11,7 +11,7 @@ import { ANONYMOUS_CAPTURE_SCOPE, type CaptureState } from '@/lib/scan-capture';
 import { captureStateCopy, isAppleWebKit } from '@/lib/scan-capture-copy';
 import { haptic } from '@/lib/haptics';
 import { SHUTTER_MS, shutterPlan } from '@/lib/scan-shutter';
-import { captureWithNativeCamera, loadNativeCameraDeps, nativeCaptureEnabled } from '@/lib/native-wrapper/native-camera';
+import { captureWithNativeCamera, NATIVE_DEBUG_ON, loadNativeCameraDeps, nativeCaptureEnabled } from '@/lib/native-wrapper/native-camera';
 
 /**
  * TEST/SANDBOX PREVIEW of live in-app capture, for ONE photo slot at a time. Functional markup
@@ -52,6 +52,7 @@ export function CameraCapturePanel({
   const cameraRef = useRef<CameraCapture>(camera);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [state, setState] = useState<CaptureState>(camera.state);
+  const [nativeDetail, setNativeDetail] = useState<string | null>(null);
   const [shutter, setShutter] = useState<{ flash: boolean; brackets: boolean } | null>(null);
   const shutterTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const shutterActive = useRef(false);
@@ -181,6 +182,7 @@ export function CameraCapturePanel({
     }
     if (result?.kind === 'failed') {
       // On a device the system camera is the only camera; the web path would show a wrong, empty preview.
+      setNativeDetail(result.detail ?? null);
       setNative(true);
       setState('error');
       return true;
@@ -256,6 +258,11 @@ export function CameraCapturePanel({
       <p role="status" aria-live="polite" className="text-sm leading-relaxed text-violet-200">
         {copy.message}
       </p>
+      {NATIVE_DEBUG_ON && nativeDetail && state === 'error' && (
+        <p data-native-debug className="rounded bg-black/80 p-2 font-mono text-[0.72rem] break-words text-white">
+          DIAGNOSTIC: {nativeDetail}
+        </p>
+      )}
       {copy.steps && (
         <ol className="list-decimal space-y-1 pl-5 text-sm leading-relaxed text-violet-200" data-camera-recovery-steps="true">
           {copy.steps.map((step) => (

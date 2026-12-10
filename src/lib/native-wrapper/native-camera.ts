@@ -22,7 +22,17 @@ export type NativeCaptureResult =
   | { kind: 'cancelled' }
   | { kind: 'denied' }
   | { kind: 'unavailable' }
-  | { kind: 'failed' };
+  | { kind: 'failed'; detail?: string };
+
+/** The native error as text, with its plugin code when Capacitor gives one. Diagnostic builds print it. */
+export function nativeErrorDetail(stage: string, error: unknown): string {
+  const message = error instanceof Error ? error.message : String(error);
+  const code = (error as { code?: unknown } | null)?.code;
+  return `${stage}: ${message}${typeof code === 'string' && code ? ` [${code}]` : ''}`;
+}
+
+/** Diagnostic builds only (`NEXT_PUBLIC_NATIVE_DEBUG=on`): show the hidden native error under the message. */
+export const NATIVE_DEBUG_ON = process.env.NEXT_PUBLIC_NATIVE_DEBUG === 'on';
 
 export interface NativeCameraDeps {
   isNative(): boolean;
@@ -58,6 +68,7 @@ export async function captureWithNativeCamera(
   profile: PrepareProfile = IDENTIFY_PROFILE,
 ): Promise<NativeCaptureResult> {
   if (!nativeCaptureEnabled() || !deps.isNative()) return { kind: 'unavailable' };
+  let stage = 'permission';
   try {
     let permission = await deps.checkPermission();
     if (permission === 'prompt') permission = await deps.requestPermission();
@@ -69,13 +80,15 @@ export async function captureWithNativeCamera(
     } catch (error) {
       if (isCancel(error)) return { kind: 'cancelled' };
       if (isDenied(error)) return { kind: 'denied' };
-      return { kind: 'failed' };
+      return { kind: 'failed', detail: nativeErrorDetail('getPhoto', error) };
     }
+    stage = 'read photo file';
     const blob = await deps.fetchBlob(photo.url);
+    stage = 'prepare image';
     const image = await deps.prepare(new File([blob], 'native-capture.jpg', { type: blob.type || 'image/jpeg' }), profile);
     return { kind: 'photo', frame: { image, channel, source: 'live-camera' } };
-  } catch {
-    return { kind: 'failed' };
+  } catch (error) {
+    return { kind: 'failed', detail: nativeErrorDetail(stage, error) };
   }
 }
 
@@ -84,7 +97,7 @@ export type NativeLibraryResult =
   | { kind: 'cancelled' }
   | { kind: 'denied' }
   | { kind: 'unavailable' }
-  | { kind: 'failed' };
+  | { kind: 'failed'; detail?: string };
 
 /**
  * ONE LIBRARY PHOTO, IDENTIFY-ONLY. It returns the prepared image and NOTHING that says "live camera":
@@ -96,6 +109,7 @@ export async function pickLibraryWithNativePicker(
   profile: PrepareProfile = IDENTIFY_PROFILE,
 ): Promise<NativeLibraryResult> {
   if (!nativeCaptureEnabled() || !deps.isNative() || !deps.pickLibraryPhoto) return { kind: 'unavailable' };
+  let stage = 'getPhoto (library)';
   try {
     let photo: { url: string };
     try {
@@ -103,13 +117,15 @@ export async function pickLibraryWithNativePicker(
     } catch (error) {
       if (isCancel(error)) return { kind: 'cancelled' };
       if (isDenied(error)) return { kind: 'denied' };
-      return { kind: 'failed' };
+      return { kind: 'failed', detail: nativeErrorDetail(stage, error) };
     }
+    stage = 'read photo file';
     const blob = await deps.fetchBlob(photo.url);
+    stage = 'prepare image';
     const image = await deps.prepare(new File([blob], 'native-library.jpg', { type: blob.type || 'image/jpeg' }), profile);
     return { kind: 'photo', image };
-  } catch {
-    return { kind: 'failed' };
+  } catch (error) {
+    return { kind: 'failed', detail: nativeErrorDetail(stage, error) };
   }
 }
 

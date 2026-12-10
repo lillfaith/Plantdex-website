@@ -55,6 +55,8 @@
 	<false/>
 	<key>NSCameraUsageDescription</key>
 	<string>Plantdex uses the camera so you can photograph a plant you are looking at and get an identification suggestion. Photos are not kept unless you save a sighting.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Plantdex never saves photos to your photo library.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Plantdex reads a photo you choose from your library so it can suggest what plant it shows. It reads only the photo you pick.</string>
 	<key>UISupportedInterfaceOrientations</key>

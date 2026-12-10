@@ -43,6 +43,22 @@ export const PASSWORD_RESET_PATH = '/account/reset/';
  */
 export const SIGNUP_CONFIRM_PATH = '/account/';
 
+/**
+ * WHERE AN EMAIL LINK MAY POINT FROM THE iOS APP.
+ *
+ * Inside the native wrapper the page origin is `capacitor://localhost`, which only the app's own
+ * WebView can load: a link to it from Mail opens Safari, which cannot open it. Signup still
+ * confirmed (Supabase confirms before redirecting), but a password-reset link was a dead end, so
+ * nobody could recover an account from the app. Native builds therefore send email links to the
+ * website, whose `/account/` and `/account/reset/` pages finish the job; the player then signs in
+ * in the app. Web builds are unchanged and keep their own origin.
+ */
+export const NATIVE_EMAIL_LINK_ORIGIN = 'https://plantdex.online';
+
+export function emailLinkOrigin(pageOrigin: string): string {
+  return process.env.NEXT_PUBLIC_NATIVE_WRAPPER === 'on' ? NATIVE_EMAIL_LINK_ORIGIN : pageOrigin;
+}
+
 function absoluteUrl(origin: string, path: string): string {
   return `${origin.replace(/\/$/, '')}${BASE_PATH}${path}`;
 }
