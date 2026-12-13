@@ -121,6 +121,8 @@ export function GardenView() {
     window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`);
     const entry = garden.find((e) => e.herbId === id);
     if (!entry) return; // not collected: there is nothing to plant
+    // A one-shot read of the URL (an external system) at arrival, guarded by `handled`; it cannot cascade.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPicked(id);
     setPage(null);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) afterPlanting(id, entry.stage);

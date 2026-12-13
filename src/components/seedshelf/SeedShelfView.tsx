@@ -12,7 +12,6 @@ import {
   shelfStatus,
   type SeedShelfEntry,
 } from '@/lib/seed-shelf';
-import { track } from '@/lib/analytics';
 import { COLLECTIBLE_CARDS } from '@/lib/deck';
 import { planShelfRows, type ShelfRow } from '@/lib/shelf-layout';
 import type { HerbdexState } from '@/lib/types';
