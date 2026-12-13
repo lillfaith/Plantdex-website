@@ -28,6 +28,7 @@ import { herbalismHref, plantingFromSearch, revealFromSearch } from '@/lib/plant
 import { CompanionPlaceholder } from '../CompanionPlaceholder';
 import { PlantingAnimation } from './PlantingAnimation';
 import { useGardenLight, useGardenSky } from './useGardenSky';
+import { useGardenWeather } from './useGardenWeather';
 import { SKY_PHASES } from '@/lib/garden-sky';
 import './garden-sky.css';
 import { PlantingCardReveal } from './PlantingCardReveal';
@@ -115,6 +116,7 @@ export function GardenView() {
   const [prompt, setPrompt] = useState<string | null>(null);
   const sky = useGardenSky();
   const light = useGardenLight();
+  const weather = useGardenWeather();
   // From the Seed Shelf the plant's card pops up first; planting begins when it is dismissed or its hold ends.
   const [revealing, setRevealing] = useState<string | null>(null);
   const handled = useRef(false);
@@ -178,6 +180,7 @@ export function GardenView() {
         data-tour="garden-bed"
         className="d2-gscene"
         data-sky={sky}
+        data-weather={weather ?? undefined}
         style={{ ['--garden-art' as string]: `url(${assetPath(`/env/garden22-${art.art}-sky.png`)})`, ['--garden-light' as string]: light }}
       >
         {/* The sky, behind the scenery: one layer per phase, only the current one showing. Then the scenery art with its sky cut out. */}
@@ -190,6 +193,18 @@ export function GardenView() {
             style={{ ['--skyfx' as string]: `url(${assetPath(`/env/garden22-skyfx-${phase}.png`)})` }}
           />
         ))}
+        {/* Weather over the time-of-day sky, behind the scenery: clouds (and rain) per phase, only when a fresh, reliable observation says so. Art only. */}
+        {weather && weather !== 'clear' && SKY_PHASES.map((phase) => (
+          <span
+            key={`wx-${weather}-${phase}`}
+            aria-hidden="true"
+            className="d2-gscene__wx"
+            data-phase={phase}
+            data-wx={weather}
+            style={{ ['--wx' as string]: `url(${assetPath(`/env/garden22-wx-${weather}-${phase}.png`)})` }}
+          />
+        ))}
+        {weather === 'rain' && <span aria-hidden="true" className="d2-gscene__rain" style={{ ['--drops' as string]: `url(${assetPath('/env/garden22-wx-drops.png')})` }} />}
         <span aria-hidden="true" className="d2-gscene__art" />
         <div className="d2-gscene__title">
           <h2 className="d2-display">Your Garden</h2>
@@ -248,7 +263,6 @@ export function GardenView() {
                 aria-pressed={selected}
                 aria-label={`${herb.commonName}, ${word}`}
                 data-selected={selected ? 'true' : undefined}
-                data-mastered={stage === 'flowering' ? 'true' : undefined}
                 data-planting={planting === herbId ? 'true' : undefined}
                 onClick={() => select(herbId)}
                 style={{

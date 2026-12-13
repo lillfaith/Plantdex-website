@@ -31,6 +31,25 @@
 /* A mastered plant carries a slight lavender glow in its bed. Static (nothing loops), following the sprite's own silhouette, and lavender from the deck palette. */
 .d2-gscene__plant[data-mastered='true'] { filter: drop-shadow(0 0 2px rgb(204 182 238 / 0.9)) drop-shadow(0 0 7px rgb(171 138 196 / 0.6)); }
 
+/* WEATHER over the sky. Same four phases as the sky (only the current phase's art shows, crossfaded), behind the scenery. Clouds drift a little; raindrops step
+   down the sky strip. Under reduced motion every one of them is still. Art only: nothing here is read by the plants, the notes or the progression. */
+.d2-gscene__wx { position: absolute; inset: 0; z-index: 0; pointer-events: none; image-rendering: pixelated; background: var(--wx) top / 100% 100% no-repeat; opacity: 0; transition: opacity 1500ms ease; }
+.d2-gscene[data-sky='dawn'] .d2-gscene__wx[data-phase='dawn'], .d2-gscene[data-sky='day'] .d2-gscene__wx[data-phase='day'],
+.d2-gscene[data-sky='dusk'] .d2-gscene__wx[data-phase='dusk'], .d2-gscene[data-sky='night'] .d2-gscene__wx[data-phase='night'] { opacity: 1; }
+.d2-gscene__wx[data-wx='partly'] { animation: wx-drift 48s steps(24) infinite alternate; }
+@keyframes wx-drift { from { transform: translateX(0); } to { transform: translateX(-6%); } }
+/* The drop tile is 13 art pixels tall and repeats down the 26-pixel strip; stepping it one tile down loops it without a seam. */
+.d2-gscene__rain { position: absolute; left: 0; right: 0; top: 0; height: calc(100% * 26 / 206); z-index: 0; pointer-events: none; image-rendering: pixelated; background: var(--drops) 0 0 / 100% 50% repeat-y; animation: wx-rain 1300ms steps(6) infinite; }
+@keyframes wx-rain { from { background-position: 0 0; } to { background-position: 0 100%; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .d2-gscene__wx, .d2-gscene__rain { animation: none; transition: none; }
   .d2-gscene[data-sky], .d2-gscene__skyfx { transition: none; }
 }
+
+/* TITLE SCRIM. The title and plant count sit on the sky, which is pale by day and has stars at night. A soft plum wash behind just those two lines keeps them readable on
+   every sky and under every weather, without changing the sky's own colours anywhere else. */
+.d2-gscene[data-sky] .d2-gscene__title { isolation: isolate; }
+.d2-gscene[data-sky] .d2-gscene__title::before { content: ''; position: absolute; z-index: -1; inset: -12px -24px -10px calc(var(--d2-gutter) * -1); pointer-events: none;
+  background: linear-gradient(90deg, rgb(42 26 69 / 0.5) 0%, rgb(42 26 69 / 0.42) 62%, rgb(42 26 69 / 0) 100%); }
+.d2-gscene[data-sky='day'] .d2-gscene__title::before { background: linear-gradient(90deg, rgb(42 26 69 / 0.74) 0%, rgb(42 26 69 / 0.62) 62%, rgb(42 26 69 / 0) 100%); }

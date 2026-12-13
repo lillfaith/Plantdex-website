@@ -98,7 +98,69 @@ def skyfx(stars) -> None:
         v.save(ENV / f'garden22-skyfx-{k}.png', optimize=True)
 
 
+# ---- WEATHER LAYERS -------------------------------------------------------------------------------------------------------------------------
+# Small pixel clouds and rain drawn OVER the sky (behind the scenery art), one file per weather and phase, plus one rain-drop tile. Integer-only and
+# deterministic: no libm, no random, the same bytes on every machine.
+TINT = {
+    #            partly cloud, its shade   overcast band, highlight   rain band, highlight
+    'dawn':  {'cloud': ((255, 226, 232, 235), (240, 200, 220, 235)), 'over': ((112, 100, 130, 255), (134, 122, 152, 255)), 'rain': ((82, 70, 102, 255), (100, 88, 120, 255))},
+    'day':   {'cloud': ((255, 255, 255, 240), (221, 236, 245, 240)), 'over': ((98, 107, 135, 255), (122, 131, 158, 255)), 'rain': ((70, 77, 102, 255), (88, 96, 122, 255))},
+    'dusk':  {'cloud': ((214, 180, 224, 235), (176, 140, 200, 235)), 'over': ((104, 88, 128, 255), (126, 110, 150, 255)), 'rain': ((68, 54, 94, 255), (86, 72, 112, 255))},
+    'night': {'cloud': ((112, 102, 152, 235), (84, 76, 122, 235)), 'over': ((60, 54, 86, 255), (78, 70, 106, 255)), 'rain': ((42, 36, 66, 255), (58, 50, 84, 255))},
+}
+DROP = (176, 208, 240, 255)
+STRIP = 30  # rows of sky the weather bands may cover; the scenery art draws over everything below the ridge
+
+
+PUFFS = [(8, 5, 16), (30, 11, 18), (55, 4, 20), (78, 12, 16), (100, 6, 18), (118, 13, 14), (16, 17, 16), (46, 19, 18), (72, 21, 16), (98, 18, 18), (120, 22, 12)]
+
+
+def band(w, h, base, hi, ragged):
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    px = im.load()
+    for x in range(w):
+        # the band's lower edge sits behind the ridge; a blocky scallop keeps it a cloud rather than a rectangle
+        bottom = STRIP - 1 + ((x // 4) % 3 if ragged else 0)
+        for y in range(0, bottom + 1):
+            px[x, y] = base
+    # lighter puffs on a fixed lattice, each a two-row dome, so the band reads as stacked cloud and not as stripes
+    for cx, cy, wd in PUFFS:
+        for i, (dx, rw) in enumerate([(3, wd - 6), (0, wd)]):
+            for x in range(cx + dx, min(w, cx + dx + rw)):
+                px[x, cy + i] = hi
+    return im
+
+
+def small_cloud(px, x0, y0, rows, col, shade):
+    for i, (dx, wd) in enumerate(rows):
+        for x in range(x0 + dx, x0 + dx + wd):
+            px[x, y0 + i] = shade if i == len(rows) - 1 else col
+
+
+def weather_layers() -> None:
+    w, h = 130, 206
+    for phase, t in TINT.items():
+        # PARTLY CLOUDY: one or two small clouds on the right
+        im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        px = im.load()
+        small_cloud(px, 86, 10, [(3, 6), (0, 12), (-1, 14)], t['cloud'][0], t['cloud'][1])
+        small_cloud(px, 108, 4, [(2, 4), (0, 8)], t['cloud'][0], t['cloud'][1])
+        im.save(ENV / f'garden22-wx-partly-{phase}.png', optimize=True)
+        # OVERCAST: a muted band over the whole sky strip, hiding the sun, moon and stars
+        band(w, h, t['over'][0], t['over'][1], False).save(ENV / f'garden22-wx-overcast-{phase}.png', optimize=True)
+        # RAIN: a darker band with a ragged underside
+        band(w, h, t['rain'][0], t['rain'][1], True).save(ENV / f'garden22-wx-rain-{phase}.png', optimize=True)
+    # the rain-drop tile: 13 rows, repeated down the strip and stepped down one tile to loop; a few sparse drops, never a curtain
+    tile = Image.new('RGBA', (w, 13), (0, 0, 0, 0))
+    tp = tile.load()
+    for x, y in [(12, 1), (41, 7), (66, 3), (93, 9), (118, 5)]:
+        for dy in range(3):
+            tp[x, y + dy] = DROP
+    tile.save(ENV / 'garden22-wx-drops.png', optimize=True)
+
+
 if __name__ == '__main__':
+    weather_layers()
     for i, a in enumerate(ART):
         build(a, i == 0)
     sys.exit(0)

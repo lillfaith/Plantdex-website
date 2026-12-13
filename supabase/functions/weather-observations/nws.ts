@@ -87,6 +87,8 @@ export interface SkyReading {
   /** Epoch milliseconds of the observation. */
   t: number;
   sky: Sky;
+  /** Present only (and only true) when the observation itself reports liquid rain at the station. */
+  rain?: true;
 }
 
 const RANK: Readonly<Record<string, number>> = { CLR: 0, SKC: 0, FEW: 1, SCT: 2, BKN: 3, OVC: 4, VV: 4 };
@@ -108,21 +110,35 @@ export function skyFromLayers(layers: unknown): Sky | null {
   return best < 0 ? null : NAME[best]!;
 }
 
+/** NWS `presentWeather` kinds that mean liquid rain falling at the station now. Snow, ice, freezing rain, fog and haze are NOT rain, and "in the vicinity" is not at the station. */
+const RAIN_KINDS: ReadonlySet<string> = new Set(['rain', 'rain_showers', 'drizzle', 'thunderstorms']);
+
+/** True only when the observation itself reports liquid rain at the station. Silence is never rain. */
+export function rainFromPresentWeather(present: unknown): boolean {
+  if (!Array.isArray(present)) return false;
+  return present.some((p) => {
+    const item = p as { weather?: unknown; modifier?: unknown } | null;
+    return typeof item?.weather === 'string' && RAIN_KINDS.has(item.weather) && item.modifier !== 'in_vicinity';
+  });
+}
+
 /** Usable readings inside the 72-hour window, oldest first, one per timestamp. Anything else is dropped, not guessed at. */
 export function normalizeObservations(raw: unknown, now: number): SkyReading[] {
   const features = (raw as { features?: unknown } | null)?.features;
   if (!Array.isArray(features)) return [];
-  const byTime = new Map<number, Sky>();
+  const byTime = new Map<number, SkyReading>();
   for (const feature of features) {
     const props = (feature as { properties?: Record<string, unknown> } | null)?.properties;
     if (!props || typeof props.timestamp !== 'string') continue;
     const t = Date.parse(props.timestamp);
     if (!Number.isFinite(t) || t > now + 5 * 60_000 || t < now - WINDOW_MS) continue;
-    const sky = skyFromLayers(props.cloudLayers);
+    const rain = rainFromPresentWeather(props.presentWeather);
+    // A reading with no cloud data is dropped, unless it reports rain: rain falls from cloud, so it is overcast rather than unknown.
+    const sky = skyFromLayers(props.cloudLayers) ?? (rain ? 'overcast' : null);
     if (sky === null) continue;
-    byTime.set(t, sky);
+    byTime.set(t, rain ? { t, sky, rain: true } : { t, sky });
   }
-  return [...byTime.entries()].sort((a, b) => a[0] - b[0]).map(([t, sky]) => ({ t, sky }));
+  return [...byTime.values()].sort((a, b) => a.t - b.t);
 }
 
 /** A feed whose newest reading is older than this is skipped by the app, so the server prefers a station that is not. Mirrors the client's limit. */

@@ -11,7 +11,7 @@ import { useStationContext } from './useStationContext';
  */
 export function StationDiagnosticsLoader() {
   const nowMs = useCallback(() => scenarioFromSearch(window.location.search).now ?? Date.now(), []);
-  const { feed } = useStationContext(true, nowMs);
+  const { feed, stateCode } = useStationContext(true, nowMs);
   if (!feed) return null;
-  return <StationDiagnostics feed={feed} now={nowMs()} rules="draft pilot rules (TEST only)" stages="FIXTURE stages (no real field-stage source exists)" />;
+  return <StationDiagnostics feed={feed} now={nowMs()} rules="draft pilot rules (TEST only)" stages="FIXTURE stages (no real field-stage source exists)" stateCode={stateCode} />;
 }
