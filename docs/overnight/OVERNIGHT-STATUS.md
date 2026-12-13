@@ -38,3 +38,11 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 ## Pending on a physical iPhone
 - Force-quit then reopen: same rows and timestamp. (Store-level and browser reload tests pass; iOS delivering `visibilitychange` before termination is unverified.)
 - The panel at default and enlarged text on the device; the "See all" control and the primary button position relative to the real safe area.
+
+## Update: Home compaction (flag-gated)
+- With the flag on, the Ready-to-Master card is tightened (card 306px, was 408) so "Find it again" clears the nav by 29px in the first 390x844 viewport at default text; shorter description; card art and sprite stay visible.
+- At 150%/200% text and with the feed expanded Home scrolls naturally; button clears nav + 34px inset; header controls wrap to a second line.
+- Flag off: markup restored to the original branch, seeded Returning Home pixel-identical to base (also welcome, home, collection, scan, garden).
+- Pre-existing, unmodified on base: last footer line sits 4px behind the nav (footer pb-24 vs 99px nav). Not fixed here.
+- Checks: ui-check, cta-check pass in Chromium (fixture data); 149 focused tests pass; tsc clean; eslint 0 errors.
+- Next: Garden foliage on ui/garden-foliage-test.

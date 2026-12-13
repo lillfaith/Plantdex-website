@@ -16,6 +16,7 @@ import { stageForState } from '@/lib/garden';
 import { Insignia } from '../ui/Insignia';
 import { PlantSprite } from '../PlantSprite';
 import { WhileAwayPanel } from '../while-away/WhileAwayPanel';
+import { whileAwayMode } from '@/lib/while-away/flag';
 import { recentFinds } from '@/lib/profile-stats';
 import { CardOfTheDay } from '@/components/coins/CardOfTheDay';
 import { getCollectibleCard } from '@/lib/deck';
@@ -45,6 +46,8 @@ const WAITING_HREF: Record<HomeStateId, string> = {
 
 export function ReturningHome({ deck }: { deck?: ReactNode }) {
   const { state, progress, dailyTasks, standingTasks, world } = useHerbdex();
+  // TEST: with the While You Were Away feed on, the objective card is tightened so "Find it again" stays above the nav.
+  const compact = whileAwayMode() !== 'off';
   // Every collectible card (Collection 01 plus any active expansion); equals the printed 45 in a default build.
   const found = overallProgress(state);
 
@@ -98,10 +101,10 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
       <WhileAwayPanel />
 
       {/* ONE contextual next objective, with its card and its companion. */}
-      <div className="rh-card rh-rise mt-3">
+      <div className={`rh-card rh-rise mt-3${compact ? ' !p-3' : ''}`}>
         <p className="rh-tag">{tag}</p>
         {lead ? (
-          <div className="rh-thumbrow mt-2 grid items-center gap-3">
+          <div className={`rh-thumbrow grid items-center ${compact ? 'mt-1 !gap-2 !grid-cols-[5.5rem_minmax(0,1fr)]' : 'mt-2 gap-3'}`}>
 {which === 'firstDiscovery' || which === 'learning' ? (
               <Link href={`/herbdex/${lead.id}`} aria-label={`Open ${lead.commonName} card`} className="block rounded-[var(--radius-card)]">
                             <Image src={assetPath(lead.thumb)} alt={`The ${lead.commonName} card`} width={400} height={560} className="card-frame h-auto w-full -rotate-2 overflow-hidden rounded-[var(--radius-card)] shadow-card-lift" />
@@ -109,7 +112,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
             ) : (
                           <Image src={assetPath(lead.thumb)} alt={`The ${lead.commonName} card`} width={400} height={560} className="card-frame h-auto w-full -rotate-2 overflow-hidden rounded-[var(--radius-card)] shadow-card-lift" />
             )}
-            <div className="rh-art relative min-w-0">
+            <div className={`rh-art relative min-w-0${compact ? ' !max-w-[7.25rem]' : ''}`}>
               <span aria-hidden="true" className="pointer-events-none absolute -inset-x-3 -top-3 bottom-4 bg-[radial-gradient(closest-side,rgba(255,226,140,0.45),rgba(255,159,207,0.14)_62%,transparent_76%)]" />
               <div className="relative z-10 -mb-[20%] w-[120%] -translate-x-[8%] drop-shadow-[0_6px_10px_rgba(0,0,0,0.45)]">
                 <PlantSprite herbId={lead.id} stage={GARDEN_STAGE_BY_MASTERY[which === 'mastery' ? 'learned' : 'discovered']} fit alt={`Pixel-art portrait of ${lead.commonName}`} />
@@ -137,8 +140,17 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
         )}
         {which === 'mastery' && lead && (
           <>
-            <h2 id="home-heading" className="font-display mt-2 text-xl leading-tight font-extrabold text-violet-50">Master {lead.commonName}</h2>
-            <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('learned')} Mastery needs a sighting you log yourself.</p>
+            {compact ? (
+              <>
+                <h2 id="home-heading" className="font-display mt-1 text-xl leading-tight font-extrabold text-violet-50">Master {lead.commonName}</h2>
+                <p className="rh-body mt-0.5 text-sm leading-relaxed text-violet-200">Find and log {lead.commonName} again to master this card.</p>
+              </>
+            ) : (
+              <>
+                <h2 id="home-heading" className="font-display mt-2 text-xl leading-tight font-extrabold text-violet-50">Master {lead.commonName}</h2>
+                <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('learned')} Mastery needs a sighting you log yourself.</p>
+              </>
+            )}
           </>
         )}
         {which === 'research' && activeTask && (
@@ -176,7 +188,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
           </>
         )}
 
-        <Link href={primary.href} className="rh-btn mt-3 !min-h-12">
+        <Link href={primary.href} className={`rh-btn !min-h-12 ${compact ? 'mt-2' : 'mt-3'}`}>
           {primary.label}
         </Link>
       </div>

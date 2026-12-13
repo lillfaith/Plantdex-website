@@ -139,7 +139,7 @@ function Panel({ mode }: { mode: 'fixture' | 'on' }) {
 
   return (
     <section aria-labelledby="while-away-heading" data-while-away={mode} data-expanded={expanded ? 'true' : 'false'} className="mt-3">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2">
         <h2 id="while-away-heading" className="text-[0.72rem] font-bold tracking-[0.12em] text-violet-300/80 uppercase">
           While you were away
         </h2>
@@ -151,7 +151,7 @@ function Panel({ mode }: { mode: 'fixture' | 'on' }) {
               aria-expanded={expanded}
               aria-controls="while-away-feed"
               data-while-away-toggle="true"
-              className="tap-44 px-2 text-xs font-semibold text-violet-100 underline decoration-violet-300/40 underline-offset-2 hover:decoration-violet-100"
+              className="tap-44 px-2 text-xs font-semibold whitespace-nowrap text-violet-100 underline decoration-violet-300/40 underline-offset-2 hover:decoration-violet-100"
             >
               {expanded ? 'Show less' : total === 2 ? 'See both' : `See all ${total}`}
             </button>
