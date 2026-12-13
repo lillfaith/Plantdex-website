@@ -443,7 +443,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
       ) : (
         <ul className={`mt-3 grid ${gridCols} gap-3 lg:grid-cols-4 xl:grid-cols-6`}>
           {visible.map((herb, index) => (
-            <li key={herb.id} data-tour={index === 0 ? 'first-card' : undefined}>
+            <li key={herb.id} data-tour={index === 0 ? 'first-card' : undefined} className={index < 8 ? undefined : 'hx-offscreen'}>
               <HerbCard
                 herb={herb}
                 discovered={ready && isDiscovered(herb.id)}

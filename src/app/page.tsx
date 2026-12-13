@@ -132,7 +132,7 @@ export default function HomePage() {
             className="absolute top-1/2 left-1/2 -z-10 h-33 w-33 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-500/15 blur-2xl sm:h-42 sm:w-42"
           />
           <Image
-            src={assetPath('/plantdex-logo.png')}
+            src={assetPath('/plantdex-logo.webp')}
             alt=""
             aria-hidden="true"
             width={640}

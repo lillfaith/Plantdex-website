@@ -5331,3 +5331,6 @@ main [class*='text-gold-plate'][class*='text-4xl'], main p[class*='text-2xl'][cl
 .fine-print-xs {
   font-size: var(--text-fine-small);
 }
+
+/* Collection grid: tiles below the first screenful are not laid out or painted until they scroll near the viewport. The remembered size (`auto`) keeps the scrollbar steady once seen. */
+.hx-offscreen { content-visibility: auto; contain-intrinsic-size: auto 17rem; }
