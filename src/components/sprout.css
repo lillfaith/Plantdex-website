@@ -16,3 +16,10 @@
     calc(var(--u) * 2) calc(var(--u) * -5) 0 #7be05a,
     calc(var(--u) * 3) calc(var(--u) * -5) 0 #7be05a,
     calc(var(--u) * 1) calc(var(--u) * -3) 0 #3fae3a; }
+
+/* The shared placeholder: a centred sprout on a small brown mound, scaled to its box (3 px pixels at the smallest, larger on the hero). Where an island sits
+   under it, the base stands a little above the box's bottom edge, which is where the real sprites' feet are. */
+.companion-sprout { container-type: size; --u: max(3px, 3.4cqw); }
+.companion-sprout__mound { position: absolute; left: 50%; bottom: 14%; width: calc(var(--u) * 7); height: calc(var(--u) * 2.5); transform: translateX(-50%); border-radius: 999px 999px 0 0;
+  background: #6e4528; box-shadow: inset 0 calc(var(--u) * -0.6) 0 #553419, inset 0 calc(var(--u) * 0.5) 0 #8a5a3c; }
+.companion-sprout__plant { left: 50%; bottom: calc(14% + var(--u) * 2); }
