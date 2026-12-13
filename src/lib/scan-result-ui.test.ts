@@ -242,7 +242,8 @@ describe('the list shows names only, and only the top three', () => {
 
 describe('the card is stated as a relation, never as the identification', () => {
   it('says an entry exists without saying which one', () => {
-    expect(PANEL).toContain("'Plantdex entry available'");
+    // The "Plantdex entry available" row was removed by owner decision; nothing names the card either way.
+    expect(PANEL).not.toContain("'Plantdex entry available'");
     expect(PANEL).not.toMatch(/This is your \$\{herb\.commonName\}/);
     expect(PANEL).not.toMatch(/You found \$\{candidate\.scientificName\}/);
   });
@@ -250,7 +251,7 @@ describe('the card is stated as a relation, never as the identification', () => 
   it('still says WHY a genus card matched, which is about the taxon', () => {
     // The genus is already printed on the row; withholding it would hide the reason two
     // rows can offer the same entry while protecting nothing.
-    expect(PANEL).toMatch(/one covers the whole \$\{genusLabel\(herb\.scientificName\)\} genus/);
+    expect(PANEL).toMatch(/One card covers the whole \$\{genusLabel\(herb\.scientificName\)\} genus/);
   });
 });
 

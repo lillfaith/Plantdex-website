@@ -78,7 +78,8 @@ describe('2. the card name is withheld until it is earned', () => {
   });
 
   it('says an entry exists without naming it', () => {
-    expect(PANEL).toContain("'Plantdex entry available'");
+    // The "Plantdex entry available" row was removed by owner decision.
+    expect(PANEL).not.toContain("'Plantdex entry available'");
     expect(PANEL_CODE, 'the old spoiler badge is back').not.toContain('Has a Plantdex card:');
     expect(PANEL_CODE, 'the old spoiler confirm is back').not.toContain(
       'Yes, I found ${herb.commonName}',
@@ -311,8 +312,6 @@ describe('the result list was compacted without losing the distinctions', () => 
      * a card wore the identifier-leader accent. Rank and collection stop competing for one
      * colour here.
      */
-    const badge = PANEL.slice(PANEL.indexOf('PLANTDEX STATUS IS VIOLET'));
-    expect(badge.slice(0, 900)).toMatch(/border-violet-400 bg-violet-400/);
     const action = PANEL.slice(PANEL.indexOf('INSPECT, THEN DECIDE'));
     const button = action.slice(0, action.indexOf('</button>'));
     expect(button, 'the traits button competes with the leader accent').not.toMatch(/gold/);

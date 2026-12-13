@@ -39,7 +39,6 @@ import { IdentifyTraitsPanel } from './IdentifyTraitsPanel';
 import { ScanCaution } from './ScanCaution';
 import { ScanOutcome } from './ScanOutcome';
 import { ScanCollectGate } from './ScanCollectGate';
-import { CheckBeforeLog } from './CheckBeforeLog';
 import { ScanOutcomeNotice, ScanReviewActions } from './ScanReviewActions';
 import { confirmFlight, confirmKey, confirmOutcomeKind, withReturnTo, type ScanOutcomeKind } from '@/lib/scan-first-find';
 import { meetsReceiptFloor } from '@/lib/observation-capture-receipt';
@@ -988,7 +987,7 @@ export function ScanPanel() {
                   {summary.headline}
                   {summary.level !== 'none' ? '?' : ''}
                 </h3>
-                <p className="mt-1 text-center text-sm font-semibold text-violet-200">{summary.qualifier}</p>
+                <p className="mt-1 text-center text-sm font-semibold text-violet-200 italic">{summary.qualifier}</p>
                 {summary.level !== 'none' && result.candidates[0] && (
                   <p data-match-pct="true" className="mt-1 text-center text-xs font-bold text-violet-100">
                     Match {Math.round(result.candidates[0].score * 100)}%
@@ -1173,26 +1172,13 @@ export function ScanPanel() {
                           reason the sprites exist: this interface is pixel art, and a font's
                           idea of a card is neither drawn by us nor the same on two platforms.
                         */}
-                        {herb && candidate.match.confirmable && (
-                          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-relaxed text-violet-300">
-                            {/*
-                              PLANTDEX STATUS IS VIOLET; GOLD IS THE IDENTIFIER'S LEADER AND
-                              THE COMMIT. This chip was gold, so a 23% relative carrying a card
-                              wore the same accent as the 45% answer above it — the ranking
-                              competing with the collection for one colour. Violet says
-                              "Plantdex has something here" without claiming rank.
-                            */}
-                            <span
-                              aria-hidden="true"
-                              className="inline-block h-2.5 w-2.5 shrink-0 border-2 border-violet-400 bg-violet-400"
-                            />
-                            <span className="font-semibold text-violet-200">
-                              {candidate.match.kind === 'genusCard'
-                                ? `Plantdex entry available \u2014 one covers the whole ${genusLabel(herb.scientificName)} genus`
-                                : candidate.match.kind === 'acceptedScope'
-                                  ? `Plantdex entry available \u2014 it covers this ${genusLabel(herb.scientificName)} species`
-                                  : 'Plantdex entry available'}
-                            </span>
+
+                        {/* The "Plantdex entry available" row was removed (owner decision). What stays is the TAXON fact it carried when a card covers a whole group. */}
+                        {herb && candidate.match.confirmable && (candidate.match.kind === 'genusCard' || candidate.match.kind === 'acceptedScope') && (
+                          <p className="mt-2 text-center text-xs leading-relaxed font-semibold text-violet-200">
+                            {candidate.match.kind === 'genusCard'
+                              ? `One card covers the whole ${genusLabel(herb.scientificName)} genus`
+                              : `The card covers this ${genusLabel(herb.scientificName)} species`}
                           </p>
                         )}
 
@@ -1317,7 +1303,6 @@ export function ScanPanel() {
                            * deliberate tap comes AFTER the comparison rather than instead of it.
                            */
                           <>
-                          {index === 0 && candidate.match.confirmable && <CheckBeforeLog herb={herb} />}
                           <button
                             type="button"
                             onClick={() => {

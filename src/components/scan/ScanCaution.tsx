@@ -30,11 +30,18 @@ export function ScanCaution() {
         Identification tools can make mistakes
       </p>
       <p className="fine-print mt-2 leading-relaxed text-violet-100">
-        A photo can suggest which plant this might be. It is <strong>not</strong> confirmation, and it
-        says nothing about whether the plant can be eaten, drunk, applied or handled without harm. Check
-        it against the card and a second source, and never consume or apply a wild plant on a phone&rsquo;s
-        identification.
+        A photo can suggest which plant this might be. It is <strong>not</strong> confirmation.
       </p>
+      <details className="scan-caution__full mt-1">
+        <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-bold text-violet-100 underline underline-offset-2">Read the full caution</summary>
+        <p className="fine-print leading-relaxed text-violet-100">
+          It says nothing about whether the plant can be eaten, drunk, applied or handled without harm. Check it against the card and a second
+          source, and never consume or apply a wild plant on a phone&rsquo;s identification.
+        </p>
+      </details>
+      <a href="/safety/" className="inline-flex min-h-11 items-center text-sm font-bold text-gold-300 underline underline-offset-2" data-caution-safety-link>
+        Herbal Safety &rarr;
+      </a>
     </aside>
   );
 }

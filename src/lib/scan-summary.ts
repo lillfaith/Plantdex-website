@@ -157,7 +157,7 @@ export function summariseScan(
     return {
       level: 'species',
       headline: `Could this be ${top.commonName ?? top.scientificName}`,
-      qualifier: `${top.scientificName} · strongest single match`,
+      qualifier: top.scientificName,
       detail: '',
       genus: genus || undefined,
     };

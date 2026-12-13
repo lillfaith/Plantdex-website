@@ -336,7 +336,7 @@ export function ObservationPhotos({
                     disabled={disabled}
                     onClick={() => put(slot, undefined)}
                     aria-label={`Remove photo: ${slot.label}`}
-                    className="absolute -top-2 -right-2 flex h-11 w-11 items-start justify-end"
+                    className="absolute top-0 right-0 z-10 flex h-11 w-11 items-start justify-end p-1.5"
                   >
                     <span
                       aria-hidden="true"
