@@ -6,9 +6,9 @@ import { packetForSpecies, PLANTING_MS, SEED_COUNT, SOIL_COUNT, seedStartMs, PLA
 import './planting.css';
 
 /**
- * The planting animation, drawn directly over one bed. 1.5 s, pixel art, once: packet, seeds, soil, one gold sparkle (`planting.css` holds the timing).
+ * The planting animation, drawn directly over one bed. 2.2 s, pixel art, once: packet, seeds, soil, one gold sparkle (`planting.css` holds the timing).
  * It is decoration (`aria-hidden`); the Garden announces the result separately. The caller does not mount it under reduced motion, so the saved result
- * shows at once, and `onDone` fires when the 1.5 s are up so the caller can reveal its prompt.
+ * shows at once, and `onDone` fires when the 2.2 s are up so the caller can reveal its prompt.
  *
  * When the species' art is pending, `artPending` swaps the final beat: the sparkle lands on a planted seed mound instead of a sprite.
  */

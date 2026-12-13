@@ -24,8 +24,9 @@ import { FirstUseHint } from '../ui/FirstUseHint';
 import { StickyAction } from '../ui/StickyAction';
 import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
-import { herbalismHref, plantingFromSearch } from '@/lib/planting';
+import { herbalismHref, plantingFromSearch, revealFromSearch } from '@/lib/planting';
 import { PlantingAnimation } from './PlantingAnimation';
+import { PlantingCardReveal } from './PlantingCardReveal';
 
 /**
  * My Garden — every species the player has discovered, growing as they engage with it.
@@ -103,11 +104,13 @@ export function GardenView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, stageSignature]);
 
-  // PLANT IN GARDEN. `?planting=<id>` is a one-shot: it opens the plant's own bed page (the selection below does that), plays the 1.5 s animation over the
+  // PLANT IN GARDEN. `?planting=<id>` is a one-shot: it opens the plant's own bed page (the selection below does that), plays the 2.2 s animation over the
   // bed once, then leaves the plant selected with an optional "Learn my new card" prompt. The parameter is removed at once, so a reload or a later visit
   // shows the finished garden. Nothing is saved or awarded: the plant is in the bed because its card is in the collection.
   const [planting, setPlanting] = useState<string | null>(null);
   const [prompt, setPrompt] = useState<string | null>(null);
+  // From the Seed Shelf the plant's card pops up first; planting begins when it is dismissed or its hold ends.
+  const [revealing, setRevealing] = useState<string | null>(null);
   const handled = useRef(false);
   const afterPlanting = useCallback((id: string, stage: string | undefined) => {
     setPlanting(null);
@@ -117,6 +120,7 @@ export function GardenView() {
     if (!ready || handled.current) return;
     const id = plantingFromSearch(window.location.search);
     if (!id) return;
+    const withReveal = revealFromSearch(window.location.search);
     handled.current = true;
     window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`);
     const entry = garden.find((e) => e.herbId === id);
@@ -126,6 +130,7 @@ export function GardenView() {
     setPicked(id);
     setPage(null);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) afterPlanting(id, entry.stage);
+    else if (withReveal) setRevealing(id);
     else setPlanting(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, plantedKey]);
@@ -267,6 +272,15 @@ export function GardenView() {
             );
           })}
       </div>
+      {revealing && getCollectibleCard(revealing) && (
+        <PlantingCardReveal
+          herb={getCollectibleCard(revealing)!}
+          onContinue={() => {
+            setPlanting(revealing);
+            setRevealing(null);
+          }}
+        />
+      )}
       <p className="sr-only" role="status">
         {planting && selectedHerb ? `Planting ${selectedHerb.commonName}.` : prompt && selectedHerb ? `${selectedHerb.commonName} is planted.` : ''}
       </p>

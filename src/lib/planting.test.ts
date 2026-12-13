@@ -5,25 +5,25 @@ import { buildGarden } from './garden';
 import { collectibleCardsInDeckOrder } from './deck';
 import { getCatalogueEntry } from './catalogue';
 import { emptyState } from './herbdex-state';
-import { herbalismHref, packetForSpecies, phaseAt, PLANTING_MS, PLANTING_TIMELINE, plantingFromSearch, plantingHref, SEED_COUNT, seedStartMs } from './planting';
+import { herbalismHref, packetForSpecies, phaseAt, PLANTING_MS, PLANTING_TIMELINE, plantingFromSearch, plantingHref, SEED_COUNT, SEED_FALL_MS, seedStartMs, revealFromSearch, REVEAL_MS } from './planting';
 import { normalizeName } from './plant-match';
 import { packetRecipe } from './seed-packet';
 import { mintablePacketInput } from './species-identity';
 
 const read = (p: string) => readFileSync(p, 'utf8');
 
-describe('the 1.5 s timeline', () => {
-  it('runs packet 0-300, seeds 300-800, soil 800-1100, sparkle 1100-1500', () => {
-    expect(PLANTING_MS).toBe(1500);
+describe('the 2.2 s timeline', () => {
+  it('runs packet 0-600, seeds 600-1400, soil 1400-1800, sparkle 1800-2200', () => {
+    expect(PLANTING_MS).toBe(2200);
     expect(phaseAt(0)).toBe('packet');
-    expect(phaseAt(299)).toBe('packet');
-    expect(phaseAt(300)).toBe('seeds');
-    expect(phaseAt(799)).toBe('seeds');
-    expect(phaseAt(800)).toBe('soil');
-    expect(phaseAt(1099)).toBe('soil');
-    expect(phaseAt(1100)).toBe('sparkle');
-    expect(phaseAt(1499)).toBe('sparkle');
-    expect(phaseAt(1500)).toBe('done');
+    expect(phaseAt(599)).toBe('packet');
+    expect(phaseAt(600)).toBe('seeds');
+    expect(phaseAt(1399)).toBe('seeds');
+    expect(phaseAt(1400)).toBe('soil');
+    expect(phaseAt(1799)).toBe('soil');
+    expect(phaseAt(1800)).toBe('sparkle');
+    expect(phaseAt(2199)).toBe('sparkle');
+    expect(phaseAt(2200)).toBe('done');
   });
 
   it('tumbles three or four seeds out one at a time, each inside the seeds beat', () => {
@@ -32,15 +32,16 @@ describe('the 1.5 s timeline', () => {
     const starts = Array.from({ length: SEED_COUNT }, (_, i) => seedStartMs(i));
     expect(starts[0]).toBe(PLANTING_TIMELINE.seedsStart);
     expect(starts.every((t, i) => i === 0 || t > starts[i - 1]!)).toBe(true);
-    expect(Math.max(...starts) + 200).toBeLessThanOrEqual(PLANTING_TIMELINE.seedsEnd); // the last seed lands before the soil beat
+    expect(Math.max(...starts) + SEED_FALL_MS).toBeLessThanOrEqual(PLANTING_TIMELINE.seedsEnd); // the last seed lands before the soil beat
   });
 
   it('the CSS uses the same numbers', () => {
     const css = read('src/components/garden/planting.css');
-    expect(css).toContain('1500ms');
-    expect(css).toContain('1100ms'); // the mound and the sparkle start with the soil's end
-    expect(css).toMatch(/plant-reveal 1500ms steps\(1, end\)/);
-    expect(css).toMatch(/0%, 73% \{ opacity: 0; \}/); // 73% of 1500 ms is 1100 ms: the plant appears with the sparkle
+    expect(css).toContain('2200ms');
+    expect(css).toContain('1800ms'); // the mound, sprout and sparkle start with the soil's end
+    expect(css).toMatch(/plant-reveal 2200ms steps\(1, end\)/);
+    expect(css).toMatch(/0%, 81.8% \{ opacity: 0; \}/); // 81.8% of 2200 ms is 1800 ms: the plant appears with the sparkle
+    expect(css).toContain('plant-seed 400ms'); // the pour is slow: each seed takes SEED_FALL_MS
   });
 });
 
@@ -107,10 +108,23 @@ describe('it saves and awards nothing, and cannot plant twice', () => {
   it('the Seed Shelf offers ONLY Plant on a collected packet, and no button at all otherwise (no rescan)', () => {
     const shelf = read('src/components/seedshelf/SeedShelfView.tsx');
     const grown = shelf.slice(shelf.indexOf("status === 'grown' && herb"));
-    expect(grown).toContain('plantingHref(herb.id)');
+    expect(grown).toContain('plantingHref(herb.id, true)');
     expect(shelf).not.toContain("status === 'sprouted' && herb");
     expect(shelf).not.toContain('Scan it to collect');
     expect(shelf).not.toContain('In your collection');
+  });
+
+  it('a Seed Shelf planting shows the plant\'s card first, then plants; the discovery reveal does not repeat it', () => {
+    expect(plantingHref('portulaca-oleracea', true)).toBe('/garden/?planting=portulaca-oleracea&reveal=card#plant-portulaca-oleracea');
+    expect(plantingHref('portulaca-oleracea')).not.toContain('reveal');
+    expect(revealFromSearch('?planting=x&reveal=card')).toBe(true);
+    expect(revealFromSearch('?planting=x')).toBe(false);
+    expect(REVEAL_MS).toBeGreaterThanOrEqual(1500);
+    expect(garden).toContain('PlantingCardReveal');
+    expect(garden).toContain('else if (withReveal) setRevealing(id)'); // reduced motion is checked first and skips it
+    const shelf = read('src/components/seedshelf/SeedShelfView.tsx');
+    expect(shelf).toContain('plantingHref(herb.id, true)');
+    expect(read('src/components/herbdex/DiscoveryCelebration.tsx')).toContain('plantingHref(herb.id)');
   });
 
   it('a plant with pending art keeps a planted seed in its bed', () => {

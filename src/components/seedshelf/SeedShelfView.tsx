@@ -356,7 +356,7 @@ function Packet({
         <div className="mt-1 flex w-full flex-col items-center gap-0.5">
           {/* A collected packet can be planted: the Garden opens on this plant's bed and plays the planting moment. It records and awards nothing. */}
           <Link
-            href={plantingHref(herb.id)}
+            href={plantingHref(herb.id, true)}
             data-shelf-plant="true"
             aria-label={`Plant ${herb.commonName} in your garden`}
             className="arcade-key flex min-h-11 w-full items-center justify-center rounded-full border border-gold-500/60 bg-gold-500/15 px-2 text-center text-[0.72rem] leading-tight font-bold text-gold-300"

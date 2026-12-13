@@ -18,6 +18,15 @@
     {
       "owner": "coordinator",
       "tier": 1,
+      "why": "PLANT IN GARDEN (owner-requested on TEST, 2026-12-13, exact listed paths): the one planting moment shared by the discovery reveal and the Seed Shelf. It saves and awards nothing.",
+      "globs": [
+        "src/lib/planting.ts",
+        "src/lib/planting.test.ts"
+      ]
+    },
+    {
+      "owner": "coordinator",
+      "tier": 1,
       "why": "QUEST ENTRY (owner-approved 2026-12-13 in session, exact listed paths): the active-quest chip on Home, the quest-first Explore, and the Scan return path cross the quests, ui and scan lanes, so the coordinator carries them as one TEST change. Nothing else in those lanes moves.",
       "globs": [
         "src/lib/quest-entry.ts",
