@@ -16,7 +16,7 @@ import { useActiveQuest } from './useActiveQuest';
 export function ExploreQuestSection() {
   const quest = useActiveQuest();
   return (
-    <section id="quests" aria-labelledby="explore-quests-heading" data-explore-quest={quest ? 'active' : 'entry'} className="mx-4 mt-4">
+    <section id="quests" aria-labelledby="explore-quests-heading" data-explore-quest={quest ? 'active' : 'entry'} className="mx-4">
       {quest ? (
         <div className="rounded-2xl border border-violet-600/45 bg-violet-900/40 p-3">
           <p className="text-xs font-bold tracking-[0.14em] text-violet-300 uppercase">Active quest</p>

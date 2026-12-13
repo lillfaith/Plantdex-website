@@ -1,5 +1,6 @@
 'use client';
 
+import { WorldHeader } from '../world/WorldHeader';
 import { GardenFoliage } from '../ui/GardenFoliage';
 import '@/components/scan/restore-lane2.css';
 import { useEffect, useState } from 'react';
@@ -115,12 +116,13 @@ export function GardenView() {
       ? { href: `/herbdex/${selectedHerb.id}#card-mastery`, label: `Learn ${selectedHerb.commonName}` }
       : selectedEntry.stage === 'growing'
         ? { href: '/scan', label: `Find ${selectedHerb.commonName} again` }
-        : { href: '/learn', label: 'Explore habitats' }
+        : { href: '/habitats/', label: 'Explore habitats' }
     : { href: '/scan', label: 'Scan a plant' };
   const stageIdx = selectedEntry ? (selectedEntry.stage === 'sprout' ? 0 : selectedEntry.stage === 'growing' ? 1 : 2) : -1;
 
   return (
     <main id="main" data-ground="midnight" data-restore="v1" data-l2="garden" className="env-play d2-garden mx-auto max-w-[520px]" style={{ paddingBottom: 'var(--d2-clear-b)' }}>
+      <WorldHeader active="garden" />
       {/* THE ENVIRONMENT IS THE PAGE. The approved scene is a single 130x206 pixel painting with six beds; plants stand in
           the beds at the approved sprite scale, and the title sits in its sky. */}
       <div
@@ -129,7 +131,7 @@ export function GardenView() {
         style={{ ['--garden-art' as string]: `url(${assetPath(`/env/garden22-${art.art}.png`)})` }}
       >
         <div className="d2-gscene__title">
-          <h1 className="d2-display">Your Garden</h1>
+          <h2 className="d2-display">Your Garden</h2>
           <p aria-live="polite" className="d2-body">
             {ready ? (total === 0 ? 'Nothing planted yet' : `${total} ${total === 1 ? 'plant' : 'plants'} growing`) : 'Loading your garden'}
             <span className="sr-only">

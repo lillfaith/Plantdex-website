@@ -1,5 +1,6 @@
 'use client';
 
+import { WorldHeader } from '../world/WorldHeader';
 import Link from 'next/link';
 import { getCatalogueEntry } from '@/lib/catalogue';
 import { useHerbdex } from '@/state/HerbdexProvider';
@@ -71,8 +72,10 @@ export function SeedShelfView() {
       {/* Deeper bottom padding than the site default: the wall stops with the page, so
           the last line of text sitting a few pixels off its bottom edge reads as a
           clipped background rather than as the floor of a room. */}
-      <main id="main" className="relative mx-auto max-w-5xl px-4 pt-8 pb-16">
-        <h1 className="font-display text-3xl font-extrabold text-gold-plate">Seed Shelf</h1>
+      <main id="main" className="relative mx-auto max-w-5xl pb-16">
+        <WorldHeader active="seed-shelf" />
+        <div className="px-4">
+        <h2 className="font-display text-2xl font-extrabold text-gold-plate">Seed Shelf</h2>
         <p className="mt-1 text-sm text-violet-300">
           Plants you&apos;ve found that aren&apos;t Plantdex cards — yet.
         </p>
@@ -174,6 +177,7 @@ export function SeedShelfView() {
           </Link>
           .
         </p>
+        </div>
       </main>
     </div>
   );

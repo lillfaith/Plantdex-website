@@ -99,3 +99,9 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 - Fifth tab renamed World (route /learn, icon, selected-state logic and deep links unchanged; SiteNav change carried via ui/world-nav-label because SiteNav is UI-owned). Landing heading World; controls 8px apart, 16px above the quest entry, wrapped rows 8px; blank band after Learn removed (pixel floor instead of a rem floor).
 - Home: mastery card is titled with the plant ("Wood Sorrel") and its button is "Master Wood Sorrel" (still /scan); a card to learn with no mastery target shows the learning card with "Learn {plant}"; trail-only and neither states as specified; the trail chip is a secondary link whenever a card action is featured.
 - World: "Browse quests / Find a trail near you." row; active card unchanged; region control reads "Georgia ›" (aria "Change habitat region"); habitat tiles 80px min, 12px padding, 8px gaps, scenery on the right with a plum fade, "Current trail stop" under the count on the recommended habitat only.
+
+## Update: World replaces Garden in slot four (correction)
+- Nav: Home · Collection · Scan · World · Explore. World opens /garden; its header (Garden · Seed Shelf · Habitats) sits under the World title on all three views, each an existing route (/garden, /seed-shelf, new /habitats). World stays lit on all three, on /seasons and on the Georgia trail pages; Explore keeps Research, Learn, Quests and Journal.
+- Explore's Habitats tab links to /habitats/ (same page, same progress); the habitat browse and quest entry moved there from Explore. "Visit my Garden" still goes to /garden#plant-<id>; the Garden's "Explore habitats" action and the earned-moment habitat link now open /habitats/.
+- No earlier World branch existed with extra tabs (D2.3 "world" meant Garden + Explore); Seasons stays reachable from Explore's Learn grid and keeps World lit.
+- SiteNav (UI-owned) change carried via ui/world-nav-label.

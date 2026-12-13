@@ -4,19 +4,6 @@ import Link from 'next/link';
 import { SafetyNotice } from '@/components/SafetyNotice';
 import { pixelObject } from '@/lib/pixel-art';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
-import { HABITATS, HABITAT_BLURB, HABITAT_LABEL, herbIdsInHabitat } from '@/lib/habitat';
-import { GEORGIA } from '@/lib/region-species';
-import { isFindable } from '@/lib/quest-board';
-import { ExploreQuestSection } from '@/components/quests/ExploreQuestSection';
-import type { AtlasBand } from '@/components/learn/ExploreAtlas';
-import { HabitatExplorer } from '@/components/learn/HabitatExplorer';
-
-/** Real counts: printed cards of each habitat class that are recorded in Georgia (confirmed or likely). */
-const RECORDED = new Set(GEORGIA.filter((entry) => isFindable(entry)).map((entry) => entry.herbId));
-const ATLAS = HABITATS.map((habitat) => {
-  const ids = herbIdsInHabitat(habitat);
-  return { habitat, total: ids.length, recorded: ids.filter((id) => RECORDED.has(id)).length };
-});
 
 export const metadata: Metadata = {
   title: 'Learn',
@@ -41,41 +28,21 @@ const SECTIONS: {
   { href: '/safety', object: 'emblem', accent: '#ffd45c', title: 'Herbal safety', body: 'Warnings and how to stay careful.' },
 ];
 
-const CROPS: Record<string, { crop: number; flora: { name: string; width: number; left: number }[] }> = {
-  woodland: { crop: 42, flora: [{ name: 'fern', width: 150, left: 244 }, { name: 'foxglove', width: 66, left: 276 }] },
-  meadow: { crop: 66, flora: [{ name: 'coneflower', width: 96, left: 264 }, { name: 'rudbeckia', width: 96, left: 296 }] },
-  wetland: { crop: 48, flora: [] },
-  wayside: { crop: 66, flora: [] },
-  garden: { crop: 66, flora: [{ name: 'phlox', width: 96, left: 268 }, { name: 'lavender', width: 90, left: 302 }] },
-};
-const BANDS: AtlasBand[] = ATLAS.map(({ habitat, total }) => ({
-  habitat,
-  label: HABITAT_LABEL[habitat],
-  blurb: HABITAT_BLURB[habitat],
-  total,
-  recordedIds: herbIdsInHabitat(habitat).filter((id) => RECORDED.has(id)),
-  ...(CROPS[habitat] ?? { crop: 48, flora: [] }),
-}));
-
 export default function LearnPage() {
   return (
     <main id="main" data-restore="v1" className="d2-explore mx-auto max-w-[520px] pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
       <PageAtmosphere theme="home" />
       <div className="px-4 pt-6">
-        <h1 className="font-display text-gold-plate text-3xl font-extrabold">World</h1>
+        <h1 className="font-display text-gold-plate text-3xl font-extrabold">Explore</h1>
         {/* Guides and reference for the deck: the vocabulary on the cards, not a course in identification. */}
         <p className="d2-sr-only sr-only">Guides and reference for the deck.</p>
       </div>
       <nav aria-label="Explore sections" className="rc-tabs mx-4 mt-2">
-        <a href="#atlas" aria-current="true" className="rc-tab rc-tab--cur">Habitats</a>
+        {/* Habitats live in World now: this opens the same page and the same progress. */}
+        <Link href="/habitats/" className="rc-tab" data-explore-habitats>Habitats</Link>
         <Link href="/herbdex/research" className="rc-tab">Research</Link>
-        <a href="#learn" className="rc-tab">Learn</a>
+        <a href="#learn" aria-current="true" className="rc-tab rc-tab--cur">Learn</a>
       </nav>
-
-      {/* One quest entry above the habitat browse area. Mastery and Field Research are not offered on this screen (Research is its own tab). */}
-      <ExploreQuestSection />
-
-      <HabitatExplorer bands={BANDS} />
 
       <section id="learn" aria-labelledby="learn-heading" className="px-4 pt-8">
         <h2 id="learn-heading" className="font-display text-xl font-extrabold text-violet-50">Learn</h2>

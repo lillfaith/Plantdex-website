@@ -41,12 +41,12 @@ describe('Explore carries no mastery or Field Research action', () => {
   it('the quest section has no NextActionButton', () => {
     expect(section).not.toMatch(/NextActionButton|Field Research/);
   });
-  it('the Habitats tab replaces Atlas and Research and Learn remain', () => {
+  it('Explore keeps Research and Learn; its Habitats tab opens World > Habitats', () => {
     const page = readFileSync(join(__dirname, '../app/learn/page.tsx'), 'utf8');
-    expect(page).toMatch(/rc-tab--cur">Habitats</);
+    expect(page).toMatch(/href="\/habitats\/"/);
     expect(page).toMatch(/>Research</);
     expect(page).toMatch(/>Learn</);
-    expect(page).not.toMatch(/rc-tab--cur">Atlas</);
+    expect(page).not.toMatch(/Atlas/);
   });
   it('the browse tiles carry no "Find your first" directive', () => {
     expect(explorer).not.toMatch(/objective\.next/);

@@ -1,0 +1,7 @@
+/* The World header: title, then Garden / Seed Shelf / Habitats. 8px between controls, wrapped rows 8px apart, 16px below.
+   The row height is a pixel floor so text scaling does not turn each wrapped row into a tall blank band. */
+.world-header { padding-inline: 1rem; padding-top: 0.5rem; }
+.world-header .rc-tabs { gap: 8px; margin: 8px 0 16px; flex-wrap: wrap; }
+.world-header .rc-tabs .rc-tab { min-height: 44px; }
+/* The Garden scene keeps its own caption in its sky; it is a section heading now, so it carries the colour the page title rule gave it. */
+.d2-gscene__title h2 { color: var(--d2-ivory); }

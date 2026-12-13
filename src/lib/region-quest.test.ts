@@ -163,8 +163,10 @@ describe('it awards nothing (structurally)', () => {
     ]);
   });
 
-  it('adds no navigation: SiteNav is untouched by this lane', () => {
-    expect(readFileSync('src/components/SiteNav.tsx', 'utf8')).not.toMatch(/quests\/habitats|Habitat Trail/);
+  it('adds no navigation item: the trail has no tab or label of its own (it only keeps World lit, which owner direction asked for)', () => {
+    const nav = readFileSync('src/components/SiteNav.tsx', 'utf8');
+    expect(nav).not.toMatch(/Habitat Trail/);
+    expect(nav).not.toMatch(/href: '\/quests\/habitats'/);
   });
 });
 

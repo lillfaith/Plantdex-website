@@ -16,6 +16,6 @@ export function EarnedMomentMount() {
   const adventure =
     discoveredCount < collectibleTotal
       ? { href: '/scan', label: 'Find your next plant', note: `${masteredCount} mastered \u00b7 ${discoveredCount} of ${collectibleTotal} found` }
-      : { href: '/learn', label: 'Explore the habitats', note: `${masteredCount} of ${collectibleTotal} mastered` };
+      : { href: '/habitats/', label: 'Explore the habitats', note: `${masteredCount} of ${collectibleTotal} mastered` };
   return <EarnedMomentHost moments={earnedMoments} onAcknowledge={acknowledgeMoment} adventure={adventure} />;
 }
