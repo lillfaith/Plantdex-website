@@ -16,6 +16,7 @@ import { glyphFor, type GlyphKind } from '@/lib/while-away/glyph';
 import { homePreviewForRule } from '@/lib/while-away/rules';
 import { attachAwayTracking } from '@/lib/while-away/session';
 import { loadFeed, type FeedResult } from '@/lib/while-away/store';
+import { StationPanel } from './StationPanel';
 
 /**
  * WHILE YOU WERE AWAY: one quiet panel on Home, below the main objective.
@@ -31,6 +32,7 @@ import { loadFeed, type FeedResult } from '@/lib/while-away/store';
 export function WhileAwayPanel() {
   const mode = whileAwayMode();
   if (mode === 'off') return null;
+  if (mode === 'station' || mode === 'station-preview') return <StationPanel preview={mode === 'station-preview'} />;
   return <Panel mode={mode} />;
 }
 

@@ -79,7 +79,8 @@ describe('the pilot allowlist', () => {
 
 describe('the feature is off, inert and self-contained', () => {
   const sources = [
-    ...readdirSync(join(root, 'src/lib/while-away')).filter((f) => /\.ts$/.test(f) && !f.includes('.test.')).map((f) => read(`src/lib/while-away/${f}`)),
+    // `station-client.ts` is the ONE module allowed to reach the network (through the weather-observations edge function); see station-client.test.ts.
+    ...readdirSync(join(root, 'src/lib/while-away')).filter((f) => /\.ts$/.test(f) && !f.includes('.test.') && f !== 'station-client.ts').map((f) => read(`src/lib/while-away/${f}`)),
     read('src/components/while-away/WhileAwayPanel.tsx'),
   ].join('\n');
   const code = sources.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');

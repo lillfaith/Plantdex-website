@@ -152,11 +152,24 @@ describe('edge functions', () => {
     .map((d) => d.name);
   const source = (name: string) => readFileSync(join(FUNCTIONS, name, 'index.ts'), 'utf8');
 
-  it('lists the five known functions plus identify-plant', () => {
-    expect(dirs.sort()).toEqual(['challenge-submit', 'delete-account', 'herbdex-action', 'identify-plant', 'redeem-deck-code', 'seed-packet']);
+  // `weather-observations` is the ONE deliberately anonymous function: it serves sky readings of a PLACE (an allow-list of one NWS station) from a
+  // shared hourly cache, so a signed-out player can have the same note. It reads no identity at all, which is checked below in place of the token rules.
+  const PUBLIC_READ = ['weather-observations'];
+  const identified = dirs.filter((d) => !PUBLIC_READ.includes(d));
+
+  it('lists the five known functions plus identify-plant, plus the one public weather read', () => {
+    expect(dirs.sort()).toEqual(['challenge-submit', 'delete-account', 'herbdex-action', 'identify-plant', 'redeem-deck-code', 'seed-packet', 'weather-observations']);
   });
 
-  it.each(dirs)('%s takes identity from the verified token, not from the request body', (name) => {
+  it('weather-observations reads no identity, takes only an allow-listed station, and stores nothing about the caller', () => {
+    const src = source('weather-observations');
+    expect(src).not.toMatch(/auth\.getUser|getUser\(|user_id|userId|Authorization|authorization\)/);
+    expect(src).toContain('const station = STATIONS[requested]');
+    expect(src).toContain("error: 'unknown_station'");
+    expect(src).not.toMatch(/req\.headers\.get\(/); // no caller header is read or stored
+  });
+
+  it.each(identified)('%s takes identity from the verified token, not from the request body', (name) => {
     const src = source(name);
     expect(src).toMatch(/auth\.getUser\(/);
     expect(src, 'identity read from the body').not.toMatch(/body\.(userId|user_id)|json\(\)\)\.(userId|user_id)/);
@@ -166,7 +179,7 @@ describe('edge functions', () => {
     expect(source('delete-account')).not.toMatch(/req\.json\(|req\.text\(|req\.formData\(/);
   });
 
-  it.each(dirs.filter((d) => d !== 'identify-plant'))('%s answers 401 when the token does not resolve to a user', (name) => {
+  it.each(identified.filter((d) => d !== 'identify-plant'))('%s answers 401 when the token does not resolve to a user', (name) => {
     expect(source(name)).toMatch(/401/);
     expect(source(name)).toMatch(/!userData|userError/);
   });
