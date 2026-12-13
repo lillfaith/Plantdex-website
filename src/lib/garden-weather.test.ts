@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { GARDEN_WEATHER_MAX_AGE_MS, gardenWeatherDecision, reliableAreaFor, weatherFromReading } from './garden-weather';
-import { normalizeObservations, rainFromPresentWeather, stationInfo } from '../../supabase/functions/weather-observations/nws';
+import { conditionsFromPresentWeather, normalizeObservations, rainFromPresentWeather, stationInfo, windyFromObservation } from '../../supabase/functions/weather-observations/nws';
 import type { StationFeed } from './while-away/station-weather';
 
 const NOW = Date.parse('2026-12-13T18:00:00Z');
@@ -59,10 +59,30 @@ describe('what each observation looks like', () => {
     for (const sky of ['few', 'scattered', 'broken'] as const) expect(weatherFromReading({ t: 1, sky })).toBe('partly');
     expect(weatherFromReading({ t: 1, sky: 'overcast' })).toBe('overcast');
   });
-  it('shows rain only when the observation reports it, and cloud alone never does', () => {
+  it('shows rain, snow, thunder and wind only when the observation reports them, and cloud alone never does', () => {
     expect(weatherFromReading({ t: 1, sky: 'overcast', rain: true })).toBe('rain');
     expect(weatherFromReading({ t: 1, sky: 'overcast' })).toBe('overcast');
     expect(weatherFromReading({ t: 1, sky: 'clear', rain: true })).toBe('rain');
+    expect(weatherFromReading({ t: 1, sky: 'overcast', snow: true })).toBe('snow');
+    expect(weatherFromReading({ t: 1, sky: 'overcast', thunder: true })).toBe('thunder');
+    expect(weatherFromReading({ t: 1, sky: 'clear', windy: true })).toBe('windy');
+  });
+  it('ranks them: thunder over snow over rain over wind over cloud cover', () => {
+    expect(weatherFromReading({ t: 1, sky: 'overcast', rain: true, thunder: true })).toBe('thunder');
+    expect(weatherFromReading({ t: 1, sky: 'overcast', rain: true, snow: true })).toBe('snow');
+    expect(weatherFromReading({ t: 1, sky: 'overcast', rain: true, windy: true })).toBe('rain');
+    expect(weatherFromReading({ t: 1, sky: 'overcast', windy: true })).toBe('windy');
+  });
+  it('reads snow, thunder and wind from the NWS observation, and nothing from silence or vicinity', () => {
+    expect(conditionsFromPresentWeather([{ weather: 'snow' }, { weather: 'snow_showers' }])).toEqual({ snow: true });
+    expect(conditionsFromPresentWeather([{ weather: 'thunderstorms' }])).toEqual({ thunder: true });
+    expect(conditionsFromPresentWeather([{ weather: 'snow', modifier: 'in_vicinity' }, { weather: 'freezing_rain' }, { weather: 'blowing_snow' }])).toEqual({});
+    expect(windyFromObservation({ windSpeed: { value: 31.9, unitCode: 'wmoUnit:km_h-1' } })).toBe(false);
+    expect(windyFromObservation({ windSpeed: { value: 32, unitCode: 'wmoUnit:km_h-1' } })).toBe(true);
+    expect(windyFromObservation({ windSpeed: { value: 10, unitCode: 'wmoUnit:km_h-1' }, windGust: { value: 48, unitCode: 'wmoUnit:km_h-1' } })).toBe(true);
+    expect(windyFromObservation({ windSpeed: { value: 9, unitCode: 'wmoUnit:m_s-1' } })).toBe(true); // 32.4 km/h
+    expect(windyFromObservation({ windSpeed: { value: null }, windGust: { value: null } })).toBe(false);
+    expect(windyFromObservation({})).toBe(false);
   });
   it('reads rain from NWS present weather: liquid at the station, not snow, ice or vicinity', () => {
     expect(rainFromPresentWeather([{ weather: 'rain', intensity: 'light' }])).toBe(true);
@@ -120,6 +140,8 @@ describe('the Garden weather layer stays art and stays off by default', () => {
   });
   it('is still under reduced motion', () => {
     const css = readFileSync('src/components/garden/garden-sky.css', 'utf8');
-    expect(css).toMatch(/prefers-reduced-motion: reduce[\s\S]*\.d2-gscene__wx, \.d2-gscene__rain \{ animation: none/);
+    const reduced = css.slice(css.indexOf('prefers-reduced-motion: reduce'));
+    for (const cls of ['.d2-gscene__wx', '.d2-gscene__rain', '.d2-gscene__flakes', '.d2-gscene__streaks', '.d2-gscene__bolt']) expect(reduced).toContain(cls);
+    expect(reduced).toMatch(/animation: none/);
   });
 });

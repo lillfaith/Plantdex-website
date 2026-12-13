@@ -66,6 +66,34 @@ def cloud(px, x0, y, widths, col, shade):
             px[x, y + i] = shade if i == len(widths) - 1 else col
 
 
+# THE TIME-OF-DAY SKY, AS PIXELS. Six flat bands of four rows with a one-row checker dither between them, top to bottom; the phase colour from `garden-sky.ts` is the
+# third band. Drawn into the artwork, not left to a smooth CSS gradient, so the sky is made of the same pixels as everything else on the scene.
+BANDS = {
+    'dawn': ['#b583b6', '#cc9fc4', '#e2bdd3', '#eab9c0', '#f1b7ab', '#f8b697'],
+    'day': ['#6aa0ca', '#8dbbd8', '#adcee0', '#bfdbe8', '#cde5ef', '#d4eaf3'],
+    'dusk': ['#6a4792', '#8a69ab', '#ab8ac4', '#c98fb5', '#e096aa', '#ec9aa4'],
+    'night': ['#211a3a', '#302848', '#40375f', '#4a4070', '#54487b', '#5b4d86'],
+}
+
+
+def _rgb(h):
+    return (int(h[1:3], 16), int(h[3:5], 16), int(h[5:7], 16), 255)
+
+
+def sky_bands(phase, w, h):
+    im = Image.new('RGBA', (w, h), _rgb(BANDS[phase][-1]))
+    px = im.load()
+    cols = [_rgb(c) for c in BANDS[phase]]
+    for y in range(30):
+        k, r = divmod(y, 5)
+        for x in range(w):
+            if r < 4:
+                px[x, y] = cols[k]
+            else:
+                px[x, y] = cols[k + 1] if k + 1 < len(cols) and (x + y) % 2 == 0 else cols[k]
+    return im
+
+
 def skyfx(stars) -> None:
     w, h = stars.size
     star_px = stars.load()
@@ -75,8 +103,12 @@ def skyfx(stars) -> None:
     # DAY: a high sun with a pale ring, two clouds
     disc(px['day'], 111, 7, 6, (255, 243, 176, 120), w, h)
     disc(px['day'], 111, 7, 4, (255, 243, 176, 255), w, h)
-    cloud(px['day'], 74, 10, [(3, 7), (0, 13), (-1, 15)], (255, 255, 255, 255), (221, 236, 245, 255))
-    cloud(px['day'], 93, 5, [(2, 4), (0, 8)], (255, 255, 255, 255), (221, 236, 245, 255))
+    # the day's two decorative clouds live on their own layer, so a real weather report (sunny, windy...) can replace them
+    clouds_day = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    cp = clouds_day.load()
+    cloud(cp, 74, 10, [(3, 7), (0, 13), (-1, 15)], (255, 255, 255, 255), (221, 236, 245, 255))
+    cloud(cp, 93, 5, [(2, 4), (0, 8)], (255, 255, 255, 255), (221, 236, 245, 255))
+    clouds_day.save(ENV / 'garden22-skyfx-clouds-day.png', optimize=True)
     # DAWN: a low sun rising behind the ridge, a thin wisp
     disc(px['dawn'], 113, 25, 8, (255, 214, 140, 110), w, h)
     disc(px['dawn'], 113, 25, 5, (255, 179, 92, 255), w, h)
@@ -95,7 +127,9 @@ def skyfx(stars) -> None:
     for x, y in [(60, 6), (82, 9), (98, 14), (120, 15), (40, 3), (70, 15)]:
         px['night'][x, y] = (255, 247, 224, 255)
     for k, v in layers.items():
-        v.save(ENV / f'garden22-skyfx-{k}.png', optimize=True)
+        base = sky_bands(k, w, h)
+        base.alpha_composite(v)
+        base.save(ENV / f'garden22-skyfx-{k}.png', optimize=True)
 
 
 # ---- WEATHER LAYERS -------------------------------------------------------------------------------------------------------------------------
@@ -157,6 +191,62 @@ def weather_layers() -> None:
         for dy in range(3):
             tp[x, y + dy] = DROP
     tile.save(ENV / 'garden22-wx-drops.png', optimize=True)
+    extra_layers(w, h)
+
+
+THUNDER = {'dawn': ((62, 50, 84, 255), (80, 68, 102, 255)), 'day': ((52, 58, 82, 255), (68, 75, 100, 255)), 'dusk': ((52, 40, 78, 255), (70, 56, 96, 255)), 'night': ((32, 27, 54, 255), (46, 40, 72, 255))}
+SNOWBAND = {'dawn': ((140, 124, 160, 255), (162, 148, 182, 255)), 'day': ((136, 148, 174, 255), (160, 172, 198, 255)), 'dusk': ((126, 108, 154, 255), (148, 130, 176, 255)), 'night': ((86, 80, 116, 255), (106, 100, 136, 255))}
+WINDCLOUD = {'dawn': ((255, 226, 232, 235), (240, 200, 220, 235)), 'day': ((255, 255, 255, 240), (221, 236, 245, 240)), 'dusk': ((214, 180, 224, 235), (176, 140, 200, 235)), 'night': ((112, 102, 152, 235), (84, 76, 122, 235))}
+
+
+def extra_layers(w, h):
+    # SUNNY: pixel rays round the day sun (the sun itself is already in the sky art)
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    px = im.load()
+    for dx, dy in [(0, -9), (0, 9), (-9, 0), (9, 0), (-7, -7), (7, -7), (-7, 7), (7, 7)]:
+        for k in range(3):
+            x, y = 111 + dx + (k * (1 if dx > 0 else -1 if dx < 0 else 0)), 7 + dy + (k * (1 if dy > 0 else -1 if dy < 0 else 0))
+            if 0 <= x < w and 0 <= y < 30:
+                px[x, y] = (255, 233, 150, 255)
+    im.save(ENV / 'garden22-wx-clear-day.png', optimize=True)
+    # THUNDERSTORM: the darkest band with a ragged underside, then rain, plus a separate bolt layer that flashes
+    for phase, (base, hi) in THUNDER.items():
+        band(w, h, base, hi, True).save(ENV / f'garden22-wx-thunder-{phase}.png', optimize=True)
+    bolt = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    bp = bolt.load()
+    pts = [(88, 14), (87, 15), (86, 16), (87, 16), (88, 16), (87, 17), (86, 18), (85, 19), (86, 19), (87, 19), (85, 20), (84, 21), (84, 22), (85, 22)]
+    for x, y in pts:
+        bp[x, y] = (255, 247, 190, 255)
+    for x, y in [(89, 14), (88, 15), (87, 18), (86, 20)]:
+        bp[x, y] = (255, 214, 90, 255)
+    bolt.save(ENV / 'garden22-wx-bolt.png', optimize=True)
+    # SNOW: a pale, muted band; flakes are a drifting tile
+    for phase, (base, hi) in SNOWBAND.items():
+        band(w, h, base, hi, False).save(ENV / f'garden22-wx-snow-{phase}.png', optimize=True)
+    flakes = Image.new('RGBA', (w, 13), (0, 0, 0, 0))
+    fp = flakes.load()
+    for x, y in [(8, 2), (27, 9), (38, 4), (58, 11), (74, 1), (90, 7), (107, 3), (121, 10)]:
+        fp[x, y] = (255, 255, 255, 255)
+        if x % 2 == 0:
+            for ax, ay in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if 0 <= x + ax < w and 0 <= y + ay < 13:
+                    fp[x + ax, y + ay] = (226, 238, 250, 255)
+    flakes.save(ENV / 'garden22-wx-flakes.png', optimize=True)
+    # WINDY: long thin stretched clouds; the streaks are a wide tile that slides
+    for phase, (c, sh) in WINDCLOUD.items():
+        wc = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        wp = wc.load()
+        small_cloud(wp, 60, 6, [(0, 26), (3, 20)], c, sh)
+        small_cloud(wp, 92, 13, [(0, 30), (2, 22)], c, sh)
+        wc.save(ENV / f'garden22-wx-windy-{phase}.png', optimize=True)
+    streaks = Image.new('RGBA', (w, 26), (0, 0, 0, 0))
+    sp = streaks.load()
+    for x0, y, ln in [(6, 5, 18), (52, 11, 24), (88, 3, 20), (30, 17, 16), (100, 20, 22)]:
+        for x in range(x0, min(w, x0 + ln)):
+            sp[x, y] = (236, 244, 255, 255)
+        sp[min(w - 1, x0 + ln), y - 1] = (236, 244, 255, 255)  # the curl at the leading end
+        sp[min(w - 1, x0 + ln + 1), y - 2] = (236, 244, 255, 255)
+    streaks.save(ENV / 'garden22-wx-streaks.png', optimize=True)
 
 
 if __name__ == '__main__':

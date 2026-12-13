@@ -14,14 +14,14 @@
 .d2-gscene[data-sky='dusk'] { --garden-sky: #ab8ac4; }
 .d2-gscene[data-sky='night'] { --garden-sky: #40375f; }
 
+/* The day's two decorative clouds: shown only while no weather is reported, because a real report draws its own (or none). */
+.d2-gscene__skyclouds { position: absolute; inset: 0; z-index: 0; pointer-events: none; image-rendering: pixelated; background: var(--skyclouds) top / 100% 100% no-repeat; opacity: 0; transition: opacity 1500ms ease; }
+.d2-gscene[data-sky='day']:not([data-weather]) .d2-gscene__skyclouds { opacity: 1; }
 .d2-gscene__skyfx, .d2-gscene__art { position: absolute; inset: 0; pointer-events: none; image-rendering: pixelated; }
 .d2-gscene__skyfx { z-index: 0; opacity: 0; transition: opacity 1500ms ease; background-repeat: no-repeat; background-size: 100% 100%; }
 .d2-gscene__art { z-index: 0; background: var(--garden-art) top / 100% 100% no-repeat; }
-/* Gradient stops: darker at the top, the phase colour at 6.5% of the scene height, a lighter or warmer band at the horizon (13%). */
-.d2-gscene__skyfx[data-phase='dawn'] { background-image: var(--skyfx), linear-gradient(180deg, #b583b6 0%, #e2bdd3 6.5%, #f8b697 13%, #f8b697 100%); }
-.d2-gscene__skyfx[data-phase='day'] { background-image: var(--skyfx), linear-gradient(180deg, #6aa0ca 0%, #adcee0 6.5%, #d4eaf3 13%, #d4eaf3 100%); }
-.d2-gscene__skyfx[data-phase='dusk'] { background-image: var(--skyfx), linear-gradient(180deg, #6a4792 0%, #ab8ac4 6.5%, #ec9aa4 13%, #ec9aa4 100%); }
-.d2-gscene__skyfx[data-phase='night'] { background-image: var(--skyfx), linear-gradient(180deg, #211a3a 0%, #40375f 6.5%, #5b4d86 13%, #5b4d86 100%); }
+/* The sky's colour bands, their dither rows, the sun, moon and stars are all drawn into `garden22-skyfx-*.png` (see `scripts/build_garden_sky.py`), so the time-of-day sky is made of pixels like the rest of the scene. */
+.d2-gscene__skyfx { background-image: var(--skyfx); }
 .d2-gscene[data-sky='dawn'] .d2-gscene__skyfx[data-phase='dawn'], .d2-gscene[data-sky='day'] .d2-gscene__skyfx[data-phase='day'],
 .d2-gscene[data-sky='dusk'] .d2-gscene__skyfx[data-phase='dusk'], .d2-gscene[data-sky='night'] .d2-gscene__skyfx[data-phase='night'] { opacity: 1; }
 
@@ -41,15 +41,26 @@
 /* The drop tile is 13 art pixels tall and repeats down the 26-pixel strip; stepping it one tile down loops it without a seam. */
 .d2-gscene__rain { position: absolute; left: 0; right: 0; top: 0; height: calc(100% * 26 / 206); z-index: 0; pointer-events: none; image-rendering: pixelated; background: var(--drops) 0 0 / 100% 50% repeat-y; animation: wx-rain 1300ms steps(6) infinite; }
 @keyframes wx-rain { from { background-position: 0 0; } to { background-position: 0 100%; } }
+/* Snow: sparse flakes drift down the same strip, slower and softer than rain. */
+.d2-gscene__flakes { position: absolute; left: 0; right: 0; top: 0; height: calc(100% * 26 / 206); z-index: 0; pointer-events: none; image-rendering: pixelated; background: var(--flakes) 0 0 / 100% 50% repeat-y; animation: wx-rain 4200ms steps(13) infinite; }
+/* Wind: streaks with a curl at their leading edge slide across the strip. The layer is two tiles wide and slides exactly one tile, so the loop has no seam. */
+.d2-gscene__streaks { position: absolute; left: 0; top: 0; width: 200%; height: calc(100% * 26 / 206); z-index: 0; pointer-events: none; image-rendering: pixelated; background: var(--streaks) 0 0 / 50% 100% repeat-x; animation: wx-wind 7s steps(26) infinite; }
+@keyframes wx-wind { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* Thunder: the bolt flashes twice in a seven-second cycle. */
+.d2-gscene__bolt { position: absolute; inset: 0; z-index: 0; pointer-events: none; image-rendering: pixelated; background: var(--bolt) top / 100% 100% no-repeat; opacity: 0; animation: wx-bolt 7s steps(1) infinite; }
+@keyframes wx-bolt { 0%, 40% { opacity: 0; } 40.5%, 42% { opacity: 1; } 42.5%, 45% { opacity: 0; } 45.5%, 47% { opacity: 1; } 47.5%, 100% { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .d2-gscene__wx, .d2-gscene__rain { animation: none; transition: none; }
+  .d2-gscene__wx, .d2-gscene__rain, .d2-gscene__flakes, .d2-gscene__streaks { animation: none; transition: none; }
+  .d2-gscene__bolt { animation: none; opacity: 1; }
+  .d2-gscene__skyclouds { transition: none; }
   .d2-gscene[data-sky], .d2-gscene__skyfx { transition: none; }
 }
 
 /* TITLE SCRIM. The title and plant count sit on the sky, which is pale by day and has stars at night. A soft plum wash behind just those two lines keeps them readable on
    every sky and under every weather, without changing the sky's own colours anywhere else. */
 .d2-gscene[data-sky] .d2-gscene__title { isolation: isolate; }
+/* The wash steps down in four hard bands, like the rest of the art, rather than fading smoothly. */
 .d2-gscene[data-sky] .d2-gscene__title::before { content: ''; position: absolute; z-index: -1; inset: -12px -24px -10px calc(var(--d2-gutter) * -1); pointer-events: none;
-  background: linear-gradient(90deg, rgb(42 26 69 / 0.5) 0%, rgb(42 26 69 / 0.42) 62%, rgb(42 26 69 / 0) 100%); }
-.d2-gscene[data-sky='day'] .d2-gscene__title::before { background: linear-gradient(90deg, rgb(42 26 69 / 0.74) 0%, rgb(42 26 69 / 0.62) 62%, rgb(42 26 69 / 0) 100%); }
+  background: linear-gradient(90deg, rgb(42 26 69 / 0.5) 0 38%, rgb(42 26 69 / 0.42) 38% 62%, rgb(42 26 69 / 0.24) 62% 80%, rgb(42 26 69 / 0.1) 80% 92%, rgb(42 26 69 / 0) 92% 100%); }
+.d2-gscene[data-sky='day'] .d2-gscene__title::before { background: linear-gradient(90deg, rgb(42 26 69 / 0.74) 0 38%, rgb(42 26 69 / 0.62) 38% 62%, rgb(42 26 69 / 0.34) 62% 80%, rgb(42 26 69 / 0.12) 80% 92%, rgb(42 26 69 / 0) 92% 100%); }

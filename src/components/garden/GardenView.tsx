@@ -193,8 +193,10 @@ export function GardenView() {
             style={{ ['--skyfx' as string]: `url(${assetPath(`/env/garden22-skyfx-${phase}.png`)})` }}
           />
         ))}
-        {/* Weather over the time-of-day sky, behind the scenery: clouds (and rain) per phase, only when a fresh, reliable observation says so. Art only. */}
-        {weather && weather !== 'clear' && SKY_PHASES.map((phase) => (
+        <span aria-hidden="true" className="d2-gscene__skyclouds" style={{ ['--skyclouds' as string]: `url(${assetPath('/env/garden22-skyfx-clouds-day.png')})` }} />
+        {/* Weather over the time-of-day sky, behind the scenery: clouds, rain, snow, wind or storm per phase, only when a fresh, reliable observation says so. Art only.
+            Clear is the sun's rays by day and nothing else (the sky already holds the sun, moon and stars). */}
+        {weather && SKY_PHASES.filter((phase) => weather !== 'clear' || phase === 'day').map((phase) => (
           <span
             key={`wx-${weather}-${phase}`}
             aria-hidden="true"
@@ -204,7 +206,10 @@ export function GardenView() {
             style={{ ['--wx' as string]: `url(${assetPath(`/env/garden22-wx-${weather}-${phase}.png`)})` }}
           />
         ))}
-        {weather === 'rain' && <span aria-hidden="true" className="d2-gscene__rain" style={{ ['--drops' as string]: `url(${assetPath('/env/garden22-wx-drops.png')})` }} />}
+        {(weather === 'rain' || weather === 'thunder') && <span aria-hidden="true" className="d2-gscene__rain" style={{ ['--drops' as string]: `url(${assetPath('/env/garden22-wx-drops.png')})` }} />}
+        {weather === 'thunder' && <span aria-hidden="true" className="d2-gscene__bolt" style={{ ['--bolt' as string]: `url(${assetPath('/env/garden22-wx-bolt.png')})` }} />}
+        {weather === 'snow' && <span aria-hidden="true" className="d2-gscene__flakes" style={{ ['--flakes' as string]: `url(${assetPath('/env/garden22-wx-flakes.png')})` }} />}
+        {weather === 'windy' && <span aria-hidden="true" className="d2-gscene__streaks" style={{ ['--streaks' as string]: `url(${assetPath('/env/garden22-wx-streaks.png')})` }} />}
         <span aria-hidden="true" className="d2-gscene__art" />
         <div className="d2-gscene__title">
           <h2 className="d2-display">Your Garden</h2>

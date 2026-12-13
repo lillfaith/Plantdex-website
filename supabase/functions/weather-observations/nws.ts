@@ -87,8 +87,11 @@ export interface SkyReading {
   /** Epoch milliseconds of the observation. */
   t: number;
   sky: Sky;
-  /** Present only (and only true) when the observation itself reports liquid rain at the station. */
+  /** Each is present only (and only true) when the observation itself reports it at the station. */
   rain?: true;
+  thunder?: true;
+  snow?: true;
+  windy?: true;
 }
 
 const RANK: Readonly<Record<string, number>> = { CLR: 0, SKC: 0, FEW: 1, SCT: 2, BKN: 3, OVC: 4, VV: 4 };
@@ -110,16 +113,54 @@ export function skyFromLayers(layers: unknown): Sky | null {
   return best < 0 ? null : NAME[best]!;
 }
 
-/** NWS `presentWeather` kinds that mean liquid rain falling at the station now. Snow, ice, freezing rain, fog and haze are NOT rain, and "in the vicinity" is not at the station. */
-const RAIN_KINDS: ReadonlySet<string> = new Set(['rain', 'rain_showers', 'drizzle', 'thunderstorms']);
+/** NWS `presentWeather` kinds, grouped. Only what falls at the station counts: "in the vicinity" is not here, and fog, haze, hail and freezing rain are not drawn. */
+const RAIN_KINDS: ReadonlySet<string> = new Set(['rain', 'rain_showers', 'drizzle']);
+const THUNDER_KINDS: ReadonlySet<string> = new Set(['thunderstorms']);
+const SNOW_KINDS: ReadonlySet<string> = new Set(['snow', 'snow_showers', 'snow_grains']);
 
-/** True only when the observation itself reports liquid rain at the station. Silence is never rain. */
-export function rainFromPresentWeather(present: unknown): boolean {
-  if (!Array.isArray(present)) return false;
-  return present.some((p) => {
+export interface Conditions {
+  rain?: true;
+  thunder?: true;
+  snow?: true;
+}
+
+/** What the observation itself reports falling at the station now. Silence is never precipitation. */
+export function conditionsFromPresentWeather(present: unknown): Conditions {
+  const out: Conditions = {};
+  if (!Array.isArray(present)) return out;
+  for (const p of present) {
     const item = p as { weather?: unknown; modifier?: unknown } | null;
-    return typeof item?.weather === 'string' && RAIN_KINDS.has(item.weather) && item.modifier !== 'in_vicinity';
-  });
+    if (typeof item?.weather !== 'string' || item.modifier === 'in_vicinity') continue;
+    if (RAIN_KINDS.has(item.weather)) out.rain = true;
+    if (THUNDER_KINDS.has(item.weather)) out.thunder = true;
+    if (SNOW_KINDS.has(item.weather)) out.snow = true;
+  }
+  return out;
+}
+
+/** True only when the observation reports liquid rain (including a thunderstorm) at the station. */
+export function rainFromPresentWeather(present: unknown): boolean {
+  const c = conditionsFromPresentWeather(present);
+  return c.rain === true || c.thunder === true;
+}
+
+/** Sustained wind at or above 32 km/h (20 mph), or a gust at or above 48 km/h (30 mph), counts as windy. */
+export const WINDY_SUSTAINED_KMH = 32;
+export const WINDY_GUST_KMH = 48;
+
+function kmh(q: unknown): number | null {
+  const v = (q as { value?: unknown; unitCode?: unknown } | null)?.value;
+  if (typeof v !== 'number' || !Number.isFinite(v)) return null;
+  const unit = String((q as { unitCode?: unknown }).unitCode ?? '');
+  if (unit.includes('m_s')) return v * 3.6;
+  if (unit.includes('mi_h')) return v * 1.609344;
+  return v; // wmoUnit:km_h-1, the NWS default
+}
+
+export function windyFromObservation(props: Record<string, unknown>): boolean {
+  const sustained = kmh(props.windSpeed);
+  const gust = kmh(props.windGust);
+  return (sustained !== null && sustained >= WINDY_SUSTAINED_KMH) || (gust !== null && gust >= WINDY_GUST_KMH);
 }
 
 /** Usable readings inside the 72-hour window, oldest first, one per timestamp. Anything else is dropped, not guessed at. */
@@ -132,11 +173,12 @@ export function normalizeObservations(raw: unknown, now: number): SkyReading[] {
     if (!props || typeof props.timestamp !== 'string') continue;
     const t = Date.parse(props.timestamp);
     if (!Number.isFinite(t) || t > now + 5 * 60_000 || t < now - WINDOW_MS) continue;
-    const rain = rainFromPresentWeather(props.presentWeather);
-    // A reading with no cloud data is dropped, unless it reports rain: rain falls from cloud, so it is overcast rather than unknown.
-    const sky = skyFromLayers(props.cloudLayers) ?? (rain ? 'overcast' : null);
+    const cond = conditionsFromPresentWeather(props.presentWeather);
+    const falling = cond.rain === true || cond.thunder === true || cond.snow === true;
+    // A reading with no cloud data is dropped, unless it reports precipitation: that falls from cloud, so it is overcast rather than unknown.
+    const sky = skyFromLayers(props.cloudLayers) ?? (falling ? 'overcast' : null);
     if (sky === null) continue;
-    byTime.set(t, rain ? { t, sky, rain: true } : { t, sky });
+    byTime.set(t, { t, sky, ...cond, ...(windyFromObservation(props) ? { windy: true as const } : {}) });
   }
   return [...byTime.values()].sort((a, b) => a.t - b.t);
 }

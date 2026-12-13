@@ -16,11 +16,12 @@ import type { SkyReading, StationFeed } from './while-away/station-weather';
  *      one station near its capital to stand in for it, so it gets no weather at all, however fresh the reading.
  * The selection is a state the player CHOSE; no location is read.
  *
- * RAIN ONLY WHEN THE OBSERVATION SAYS SO. Cloud cover alone never produces rain, however thick.
+ * PRECIPITATION AND WIND ONLY WHEN THE OBSERVATION SAYS SO. Cloud cover alone never produces rain, snow or a storm, however thick, and calm is never assumed to be wind.
  */
 export const GARDEN_WEATHER_MAX_AGE_MS = 90 * 60_000;
 
-export type GardenWeather = 'clear' | 'partly' | 'overcast' | 'rain';
+/** What the sky shows: clear (sunny by day), partly cloudy, overcast (cloudy), rain, thunder, snow or windy. */
+export type GardenWeather = 'clear' | 'partly' | 'overcast' | 'rain' | 'thunder' | 'snow' | 'windy';
 
 export type WeatherDecision =
   | { used: true; weather: GardenWeather; observedAt: number; ageMs: number }
@@ -33,8 +34,12 @@ export function reliableAreaFor(stateCode: string | null | undefined): 'ok' | 'n
   return state.regions.length === 1 ? 'ok' : 'broad-area';
 }
 
+/** Falling weather outranks wind, and wind outranks cloud cover; thunder outranks snow outranks rain. */
 export function weatherFromReading(reading: SkyReading): GardenWeather {
+  if (reading.thunder === true) return 'thunder';
+  if (reading.snow === true) return 'snow';
   if (reading.rain === true) return 'rain';
+  if (reading.windy === true) return 'windy';
   switch (reading.sky) {
     case 'clear':
       return 'clear';

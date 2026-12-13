@@ -27,8 +27,11 @@ export type Sky = 'clear' | 'few' | 'scattered' | 'broken' | 'overcast';
 export interface SkyReading {
   t: number;
   sky: Sky;
-  /** Only ever `true`: the observation itself reported liquid rain. Absent means "not reported", never "it is dry". */
+  /** Each is only ever `true`: the observation itself reported it. Absent means "not reported", never "it is dry" or "it is calm". */
   rain?: true;
+  thunder?: true;
+  snow?: true;
+  windy?: true;
 }
 
 export interface StationMeta {
@@ -61,9 +64,16 @@ export function parseFeed(value: unknown): StationFeed | null {
   if (!v || !s || typeof s.id !== 'string' || typeof s.name !== 'string' || typeof s.area !== 'string' || typeof s.regionId !== 'string') return null;
   if (typeof v.fetchedAt !== 'number' || !Number.isFinite(v.fetchedAt) || !Array.isArray(v.readings)) return null;
   const readings: SkyReading[] = [];
-  for (const r of v.readings as Array<{ t?: unknown; sky?: unknown; rain?: unknown }>) {
+  for (const r of v.readings as Array<{ t?: unknown; sky?: unknown; rain?: unknown; thunder?: unknown; snow?: unknown; windy?: unknown }>) {
     if (typeof r?.t === 'number' && Number.isFinite(r.t) && typeof r.sky === 'string' && SKIES.includes(r.sky)) {
-      readings.push(r.rain === true ? { t: r.t, sky: r.sky as Sky, rain: true } : { t: r.t, sky: r.sky as Sky });
+      readings.push({
+        t: r.t,
+        sky: r.sky as Sky,
+        ...(r.rain === true ? { rain: true as const } : {}),
+        ...(r.thunder === true ? { thunder: true as const } : {}),
+        ...(r.snow === true ? { snow: true as const } : {}),
+        ...(r.windy === true ? { windy: true as const } : {}),
+      });
     }
   }
   readings.sort((a, b) => a.t - b.t);
