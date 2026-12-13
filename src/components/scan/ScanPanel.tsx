@@ -29,6 +29,7 @@ import { ScanSteps } from './ScanSteps';
 import { publishScanStage } from '@/lib/scan-stage-store';
 import { assetPath } from '@/lib/asset-path';
 import { ScanGoal } from './ScanGoal';
+import { ScanHero } from './ScanHero';
 import { useScanAllowance } from '@/lib/scan-allowance';
 import { warmIdentifier } from '@/lib/scan-warmup';
 import { track } from '@/lib/analytics';
@@ -633,7 +634,11 @@ export function ScanPanel() {
 
   return (
     <div className="space-y-5">
-      <ScanSteps stage={scanStage} />
+      {scanStage !== 'capture' && scanStage !== 'review' && (
+        <div className="flex justify-center" data-scan-steps-slot>
+          <ScanSteps stage={scanStage} />
+        </div>
+      )}
       {/*
         The capture panel is the one thing on this site that behaves like a device, so it is
         dressed as one: a hot-pink pixel reticle at its four corners and a gold key you press.
@@ -642,7 +647,7 @@ export function ScanPanel() {
       */}
 
       <section aria-label="Identify a plant">
-        {scanStage !== 'consent' && scanStage !== 'review' && <ScanCollectGate signedIn={!!user} compact />}
+        {showCapture && scanStage === 'capture' && photos.length === 0 && <ScanHero />}
         {integrity === 'ask-another' && (
           <p role="status" data-integrity-ask="true" className="rounded-2xl border border-violet-500/60 bg-plum-900 p-3 text-sm text-violet-100">
             <span className="font-semibold text-violet-50">{SUSPECT_ASK_NOTICE.heading}.</span> {SUSPECT_ASK_NOTICE.body}
@@ -661,6 +666,7 @@ export function ScanPanel() {
             onCameraOpen={openSession}
             onContinue={() => setConsentRequested(true)}
             onIdentify={() => void run(photos)}
+            footer={scanStage !== 'consent' ? <ScanGoal progress={progress} ready={ready} allowance={allowance} attached /> : undefined}
           />
         {isCameraCaptureEnabled() && (
           <p
@@ -671,19 +677,13 @@ export function ScanPanel() {
           </p>
         )}
 
-        {/*
-          THE ONE PIECE OF FRAMING ADVICE, BESIDE THE CONTROL IT IS ABOUT.
-
-          It cannot go where it belongs, over the viewfinder, because there is no viewfinder to
-          put it on: `capture="environment"` hands off to the OS camera app, and the page is
-          backgrounded for the whole of the capture. So the last moment Plantdex can say
-          anything is the instant before the tap, which is here. Short enough to be REMEMBERED
-          through that handoff.
-        */}
-        <p hidden={scanStage === 'review'} className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-mystery-pink">
-          <span aria-hidden="true" className="pixel-rule w-4 shrink-0" />
-          Fill the frame with one plant
-        </p>
+        {/* The one framing tip ("Fit one whole plant in the frame.") now sits inside the camera panel itself. */}
+        {scanStage !== 'review' && !user && <ScanCollectGate signedIn={false} compact />}
+        {scanStage !== 'review' && (
+          <a href="#scan-safety" className="scan-row" data-scan-safety-row>
+            <span className="scan-row__main"><span>Herbal Safety</span><span className="scan-row__note">A suggestion, not an identification</span></span>
+          </a>
+        )}
 
         </div>
         {scanStage === 'consent' && agreementPending && (
@@ -725,7 +725,7 @@ export function ScanPanel() {
         </p>
       </section>
 
-      {scanStage !== 'consent' && <ScanGoal progress={progress} ready={ready} allowance={allowance} />}
+      {!showCapture && scanStage !== 'consent' && <ScanGoal progress={progress} ready={ready} allowance={allowance} />}
 
       {/*
         THE ANSWER REGION, AND WHY IT IS ONE ELEMENT.

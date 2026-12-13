@@ -20,7 +20,7 @@ describe('scan steps follow the real stage', () => {
     expect(status('confirm')).toEqual(['done', 'done', 'done']);
   });
   it('is the three words the player sees, driven by `stageFor` in the panel and by nothing timed', () => {
-    expect(scanStepsFor('capture').map((s) => s.label)).toEqual(['Take a photo', 'Identifying', 'Review match']);
+    expect(scanStepsFor('capture').map((s) => s.label)).toEqual(['Photo', 'Identify', 'Review']);
     const panel = readFileSync(join(process.cwd(), 'src/components/scan/ScanPanel.tsx'), 'utf8');
     expect(panel).toMatch(/<ScanSteps stage=\{scanStage\} \/>/);
     expect(readFileSync(join(process.cwd(), 'src/components/scan/ScanSteps.tsx'), 'utf8')).not.toMatch(/setTimeout|setInterval|Date\.now/);

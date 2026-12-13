@@ -1,7 +1,7 @@
 /**
  * THE THREE STEPS A PLAYER SEES, derived from the stage the scan is ACTUALLY in (`scan-stage.ts`), never from a timer.
  *
- *   Take a photo -> Identifying -> Review match
+ *   Photo -> Identify -> Review
  *
  * Capture, review and consent are all "still getting the photo ready", so they share the first step. Results is the review step. Once a
  * find is confirmed all three are done. Only the identifying step is indeterminate: the provider call reports no percentage, so none is shown.
@@ -9,9 +9,9 @@
 import type { ScanStage } from './scan-stage';
 
 export const SCAN_STEPS = [
-  { id: 'photo', label: 'Take a photo' },
-  { id: 'identify', label: 'Identifying' },
-  { id: 'review', label: 'Review match' },
+  { id: 'photo', label: 'Photo' },
+  { id: 'identify', label: 'Identify' },
+  { id: 'review', label: 'Review' },
 ] as const;
 
 export type ScanStepId = (typeof SCAN_STEPS)[number]['id'];

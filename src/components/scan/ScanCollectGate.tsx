@@ -22,23 +22,15 @@ export function ScanCollectGate({
   if (!gate.signInHref) return null;
   if (compact) {
     return (
-      <section
-        aria-label="Collecting"
-        data-scan-collect-gate="signed-out"
-        data-compact="true"
-        className="mb-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center"
-      >
-        <Link
-          href={gate.signInHref}
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-gold-500 bg-gold-500/15 px-4 text-sm font-bold text-gold-300 hover:bg-gold-500/25"
-        >
-          {gate.primary}
+      <section aria-label="Collecting" data-scan-collect-gate="signed-out" data-compact="true" className="scan-row scan-row--split">
+        <Link href={gate.signInHref} className="scan-row__main">
+          <span>{gate.primary}</span>
+          <span className="scan-row__note">Identify only as a guest</span>
         </Link>
-        <span className="text-xs font-semibold text-violet-100">Identify only without an account</span>
-        {pending && <p data-pending-confirmation className="w-full text-xs text-gold-300">{PENDING_CONFIRMATION_NOTE}</p>}
-        <Link href={gate.browseHref} className="text-xs font-semibold text-gold-400 underline underline-offset-2">
+        <Link href={gate.browseHref} className="scan-row__aside">
           {gate.browseLabel}
         </Link>
+        {pending && <p data-pending-confirmation className="w-full basis-full px-3 pb-2 text-xs text-gold-300">{PENDING_CONFIRMATION_NOTE}</p>}
       </section>
     );
   }

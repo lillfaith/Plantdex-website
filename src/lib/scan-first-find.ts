@@ -19,7 +19,7 @@ export function allowanceLine(a: Pick<ScanAllowance, 'left' | 'limit'>): string 
 }
 
 export const LIBRARY_PATH = {
-  label: 'Identify from library (identify only)',
+  label: 'Identify from library \u00b7 Identify only',
   note: 'A photo from your library can suggest what a plant is. It cannot collect a card.',
 } as const;
 

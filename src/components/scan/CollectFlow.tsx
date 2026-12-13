@@ -28,7 +28,8 @@ const STEPS: { label: string; hint: string }[] = [
   { label: 'Collect', hint: 'it' },
 ];
 
-export function CollectFlow() {
+/** `hero`: the panel above the camera. Same scenes and the same facts; `scan-hero.css` shows them one at a time at twice the size (the strip is the fallback under reduced motion). */
+export function CollectFlow({ hero = false }: { hero?: boolean } = {}) {
   /*
    * REPLAY IS A REMOUNT, NOT A TIMER. The scenes play one iteration (`.cf-once`) and rest on
    * their final frame; bumping the key gives React fresh elements, so the CSS animations
@@ -39,7 +40,7 @@ export function CollectFlow() {
   if (!herb) return null;
   const cardArt = assetPath(herb.thumb);
   return (
-    <section aria-label="How collecting works" className="cf cf-once mx-auto mt-4 w-full max-w-md" data-ui-placeholder="collect-flow">
+    <section aria-label="How collecting works" className={`cf cf-once mx-auto w-full max-w-md ${hero ? 'cf-heroed' : 'mt-4'}`} data-ui-placeholder="collect-flow">
       <Fragment key={run}>
         <ol className="cf-strip grid grid-cols-4 gap-2">
           {STEPS.map((step, i) => (
@@ -96,7 +97,7 @@ export function CollectFlow() {
             </li>
           ))}
         </ol>
-        <p className="cf-rule mt-2 text-center text-xs leading-snug font-semibold">
+        <p className={hero ? 'cf-rule sr-only' : 'cf-rule mt-2 text-center text-xs leading-snug font-semibold'}>
           A photo from the in-app camera can unlock a card. A photo from your library only identifies a plant.
         </p>
       </Fragment>
@@ -104,9 +105,9 @@ export function CollectFlow() {
         type="button"
         aria-label="Replay the explainer"
         onClick={() => setRun((n) => n + 1)}
-        className="mx-auto mt-2 flex min-h-11 min-w-11 items-center justify-center rounded-full border border-violet-500 px-5 text-sm font-bold text-violet-100 hover:bg-violet-600/30"
+        className={hero ? 'cf-replay' : 'mx-auto mt-2 flex min-h-11 min-w-11 items-center justify-center rounded-full border border-violet-500 px-5 text-sm font-bold text-violet-100 hover:bg-violet-600/30'}
       >
-        Replay
+        {hero ? <span aria-hidden="true">&#8635;</span> : 'Replay'}
       </button>
     </section>
   );

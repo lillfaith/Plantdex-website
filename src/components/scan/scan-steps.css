@@ -1,15 +1,17 @@
-/* The scan's three-step line. Compact: one row, no card. The one animation is the indeterminate bar while a photo is being identified. */
-.scan-steps { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 6px; padding: 0 52px 0 0; /* clear of the fixed trophy control at the top right */ list-style: none; }
-.scan-steps > li { position: relative; display: flex; flex: 1 1 0; min-width: 0; flex-direction: column; gap: 4px; padding-top: 2px; font-size: 0.78rem; line-height: 1.2; font-weight: 700; color: var(--color-violet-300); }
-.scan-steps__mark { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 9999px; border: 2px solid currentColor; font-size: 0.72rem; font-weight: 800; }
-.scan-steps > li { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; }
-.scan-steps__label { min-width: 0; overflow-wrap: anywhere; }
+/* The scan's three-step line, as small as it can be and still read: Photo > Identify > Review. One row, no card. The one animation is the indeterminate bar while a photo is being identified. */
+.scan-steps { display: flex; align-items: center; justify-content: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.scan-steps > li { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px 5px; font-size: 0.72rem; line-height: 1.1; font-weight: 800; color: var(--color-violet-200); }
+.scan-steps > li + li::before { content: '\203A'; position: absolute; left: -5px; top: 50%; margin-top: -0.55em; font-size: 0.9rem; color: var(--color-violet-300); }
+.scan-steps__mark { display: inline-flex; width: 16px; height: 16px; align-items: center; justify-content: center; border-radius: 9999px; border: 1.5px solid currentColor; font-size: 0.72rem; line-height: 1; font-weight: 800; }
+.scan-steps__label { min-width: 0; white-space: nowrap; }
 .scan-steps > li[data-status='current'] { color: var(--color-gold-300); }
 .scan-steps > li[data-status='current'] .scan-steps__mark { background: var(--color-gold-500); border-color: var(--color-gold-500); color: var(--color-violet-deep); }
 .scan-steps > li[data-status='done'] { color: var(--color-violet-100); }
 .scan-steps > li[data-status='done'] .scan-steps__mark { border-color: var(--color-gold-500); color: var(--color-gold-300); }
-.scan-steps__bar { position: relative; display: block; flex-basis: 100%; height: 4px; overflow: hidden; border-radius: 9999px; background: var(--color-plum-800); }
+.scan-steps__bar { position: absolute; left: 6px; right: 6px; bottom: 0; display: block; height: 3px; overflow: hidden; border-radius: 9999px; background: var(--color-plum-800); }
 .scan-steps__bar::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: inherit; background: var(--color-gold-500); }
+/* Sitting on a photograph: a dark pill so it reads on any picture. */
+.scan-steps--overlay { display: inline-flex; padding: 1px 4px; border-radius: 9999px; background: rgb(22 10 38 / 0.82); }
 @media (prefers-reduced-motion: no-preference) {
   .scan-steps__bar::after { width: 38%; animation: scan-steps-slide 1.3s ease-in-out infinite; }
 }

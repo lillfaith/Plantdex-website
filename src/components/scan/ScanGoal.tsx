@@ -14,14 +14,17 @@ export function ScanGoal({
   progress,
   ready,
   allowance,
+  attached = false,
 }: {
   progress: Progress;
   ready: boolean;
   allowance: ScanAllowance;
+  /** Tucked directly under the camera panel, as its footer. */
+  attached?: boolean;
 }) {
   const pct = Math.round(progress.fraction * 100);
   return (
-    <section aria-label="Your progress" className="holo-border space-y-2 rounded-2xl px-3 py-2.5">
+    <section aria-label="Your progress" className={`holo-border space-y-2 px-3 py-2.5 ${attached ? 'scan-goal--attached' : 'rounded-2xl'}`}>
       <div className="flex items-baseline justify-between gap-2">
         <p className="text-sm font-bold text-violet-50">
           Level {progress.level} <span className="font-semibold text-gold-300">{progress.levelName}</span>

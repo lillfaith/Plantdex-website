@@ -2,7 +2,8 @@
 
 import { isFileSuspect } from '@/lib/screen-signal-browser';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { ScanSteps } from './ScanSteps';
 import { ACCEPT_ATTRIBUTE } from '@/lib/photo-input';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { isCameraCaptureEnabled } from '@/lib/scan-capture';
@@ -100,6 +101,7 @@ export function ObservationPhotos({
   disabled = false,
   scope = null,
   onCameraOpen,
+  footer,
 }: {
   onChange: (photos: ObservationPhoto[]) => void;
   disabled?: boolean;
@@ -107,6 +109,8 @@ export function ObservationPhotos({
   scope?: string | null;
   /** Called when the live-camera screen opens (the capture session is opened then). */
   onCameraOpen?: () => void;
+  /** Rendered directly under the primary camera panel, attached to it (the XP bar and the daily limit). */
+  footer?: ReactNode;
 }) {
   /*
    * LIVE CAMERA PREVIEW, OFF BY DEFAULT. `cameraOn` is a build-time literal, so with the flag off
@@ -222,7 +226,8 @@ export function ObservationPhotos({
   const firstEmpty = SLOTS.find((slot) => !held[slot.key]);
   /* PROGRESSIVE DISCLOSURE (camera on): one required whole-plant shot first; the optional angles appear after the first shot or on request. Hidden slots stay mounted so their inputs and state survive. */
   const showAngles = !cameraOn || count > 0 || anglesOpen;
-  const slotHidden = (index: number): boolean => index > 0 && !showAngles;
+  /* With the live camera on, an EMPTY extra slot stays mounted but out of sight once a photo is held: the add-angle pill inside the preview is the way to fill it. */
+  const slotHidden = (index: number): boolean => index > 0 && (!showAngles || (cameraOn && !held[SLOTS[index]!.key]));
 
   const identifyBadge = isIdentifyOnly(mode) && (
     <span data-identify-only="true" className="pd-badge mr-2 !min-h-0 !px-2 !py-0.5 !text-[0.72rem]">
@@ -258,7 +263,7 @@ export function ObservationPhotos({
           </button>
         </div>
       ) : (
-      <p className="flex items-center gap-3 holo-border rounded-full px-4 py-2.5 text-sm leading-snug text-violet-100" data-capture-mode={mode}>
+      <p className={`${count === 0 ? 'sr-only' : 'flex'} items-center gap-3 holo-border rounded-full px-4 py-2.5 text-sm leading-snug text-violet-100`} data-capture-mode={mode}>
         <span aria-hidden="true" className="shrink-0 text-2xl text-violet-300">
           <PlantdexIcon name="scan" />
         </span>
@@ -275,7 +280,7 @@ export function ObservationPhotos({
           const active = !one && firstEmpty?.key === slot.key;
           return (
             <li key={slot.key} hidden={slotHidden(index)} className={`${slotHidden(index) ? 'hidden' : 'flex'} flex-col items-center ${index === 0 ? 'col-span-2' : ''}`}>
-              <div className={`relative w-full ${reviewing && index === 0 ? 'pd-px-corners' : ''}`}>
+              <div className={`relative w-full ${index === 0 ? 'z-[1]' : ''} ${reviewing && index === 0 ? 'pd-px-corners' : ''}`}>
                 <button
                   type="button"
                   disabled={disabled}
@@ -303,11 +308,17 @@ export function ObservationPhotos({
                     </>
                   ) : (
                     <span aria-hidden="true" className="photo-slot-empty flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 text-center">
-                      <CameraGlyph large={index === 0} />
+                      {index === 0 ? (
+                        <span className="scan-viewfinder">
+                          <CameraGlyph large />
+                        </span>
+                      ) : (
+                        <CameraGlyph large={false} />
+                      )}
                       {index === 0 ? (
                         <>
                           <span className="text-base font-extrabold">{cameraOn ? 'Take a photo' : 'Add a photo'}</span>
-                          <span className="text-xs font-semibold">{slot.instruction}</span>
+                          <span className="text-xs font-semibold">Fit one whole plant in the frame.</span>
                         </>
                       ) : (
                         <span className="text-xs font-bold">Add photo</span>
@@ -331,8 +342,28 @@ export function ObservationPhotos({
                     </span>
                   </button>
                 )}
+                {one && index === 0 && (
+                  <span className="pointer-events-none absolute top-2 left-2 z-10">
+                    <ScanSteps stage="capture" overlay />
+                  </span>
+                )}
+                {one && index === 0 && cameraOn && firstEmpty && (
+                  <button
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => {
+                      setCapturingSlot(firstEmpty.key);
+                      onCameraOpen?.();
+                    }}
+                    data-scan-add-angle="true"
+                    className="absolute bottom-2 left-2 z-10 inline-flex min-h-11 items-center rounded-full border border-violet-300/70 bg-plum-950/85 px-4 text-sm font-extrabold text-violet-50 hover:bg-plum-900 disabled:opacity-60"
+                  >
+                    + {ADD_ANGLE}
+                  </button>
+                )}
               </div>
-              <p className="mt-2 flex items-center gap-1.5 text-center text-xs leading-tight font-bold text-violet-100">
+              {index === 0 && footer}
+              <p className={`mt-2 items-center gap-1.5 text-center text-xs leading-tight font-bold text-violet-100 ${index === 0 ? 'sr-only' : 'flex'}`}>
                 <span
                   aria-hidden="true"
                   className={`inline-block h-2.5 w-2.5 shrink-0 border-2 ${
@@ -371,18 +402,7 @@ export function ObservationPhotos({
       </ol>
 
       {cameraOn && (
-        <div className="flex flex-col items-center gap-2">
-          {!showAngles && (
-            <button
-              type="button"
-              disabled={disabled}
-              onClick={() => setAnglesOpen(true)}
-              data-scan-add-angle="true"
-              className="min-h-11 rounded-full border border-violet-500 px-5 text-sm font-bold text-violet-100 hover:bg-violet-600/30 disabled:opacity-60"
-            >
-              {ADD_ANGLE}
-            </button>
-          )}
+        <div className="scan-rows">
           {/* A DISTINCT PATH, never a collect one: a library photo is source 'import', which `channelForPhotos` reads as a lookup. */}
           <button
             type="button"
@@ -403,7 +423,7 @@ export function ObservationPhotos({
               })();
             }}
             data-scan-library="true"
-            className="min-h-11 text-sm font-semibold text-gold-400 underline underline-offset-2 hover:text-gold-300 disabled:opacity-60"
+            className="scan-row w-full disabled:opacity-60"
           >
             {LIBRARY_PATH.label}
           </button>

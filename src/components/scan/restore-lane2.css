@@ -219,12 +219,13 @@ a.welcome-key.arcade-key, button.welcome-key.arcade-key {
 }
 /* Camera (collects) and library (identifies only) are two different kinds of control: a filled primary tile above, an outlined secondary key below. */
 [data-l2='scan'] [data-scan-library] {
-  display: flex; align-items: center; justify-content: center; width: 100%; max-width: 22rem; min-height: 3rem; padding: 0 1rem; border-radius: 9999px; text-decoration: none;
-  border: 1.5px solid var(--color-violet-400); background: color-mix(in srgb, var(--color-violet-600) 18%, transparent); color: var(--color-violet-50); font-weight: 700; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: none; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 12px; text-decoration: none;
+  border: 1px solid var(--color-plum-700); background: rgb(35 18 58 / 0.7); color: var(--color-violet-50); font-weight: 700; font-size: 0.875rem;
 }
-[data-l2='scan'] [data-scan-add-angle] { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; min-height: 2.75rem; }
-/* Once a photo is held the set is being REVIEWED: the continue key dominates, so the capture alternatives step aside. */
-[data-l2='scan'] [data-scan-stage='review'] [data-scan-library], [data-l2='scan'] [data-scan-stage='review'] [data-scan-add-angle] { display: none; }
+/* "Add another angle" lives INSIDE the photo preview (see ObservationPhotos), over the picture: a dark pill, not an underlined link. */
+[data-l2='scan'] [data-scan-add-angle] { min-height: 2.75rem; text-decoration: none; }
+/* Once a photo is held the set is being REVIEWED: the continue key dominates, so the library alternative steps aside. The add-angle pill stays: it is part of the preview. */
+[data-l2='scan'] [data-scan-stage='review'] [data-scan-library] { display: none; }
 .earned-note { margin: 0.35rem 0 0; font-size: 0.8rem; font-weight: 700; color: var(--color-violet-200); }
 .earned-sub { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; font-size: 0.85rem; font-weight: 700; color: var(--color-gold-300); text-decoration: underline; text-underline-offset: 3px; }
 

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { ScanPanel } from '@/components/scan/ScanPanel';
-import { CollectFlow } from '@/components/scan/CollectFlow';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 import { ScanIntroGate } from '@/components/scan/ScanIntroGate';
 import { SafetyNotice } from '@/components/SafetyNotice';
@@ -27,63 +26,24 @@ export default function ScanPage() {
   return (
     <main id="main" data-restore="v1" data-l2="scan" className="mx-auto max-w-2xl px-4 pt-3 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
       <PageAtmosphere theme="scan" />
-      {/*
-        THE SCOUT SITS BESIDE THE HEADING, AND ON ITS LEFT.
+      {/* The header only: the title with room reserved for the fixed trophy and avatar. The longer intro now sits with the notices below the camera. */}
+      <h1 className="font-display text-gold-plate min-h-11 pr-[6.5rem] text-left text-2xl font-extrabold">Identify a Plant</h1>
 
-        Above the heading it would be the first thing on the page and would push the title, the
-        three explanatory lines and the caution down a whole creature's height on a 390px
-        screen — buying personality with the words that tell somebody what this page does.
-
-        LEFT rather than right because `AccountBadge` is `fixed top-2 right-2` on every page,
-        44px of tap target in exactly the corner a right-aligned scout reaches into. Nothing on
-        this page could have told me that; it took a screenshot. The heading is one line at
-        390px and the scout takes 64px of the 358px available, so neither wraps.
-
-        `shrink-0` because a flex sibling with an intrinsic aspect ratio gives up its width
-        first and squashes to a sliver the moment the heading wants more room.
-      */}
-      <ScanIntroGate>
-      <div className="relative flex flex-col items-center text-center">
-        <h1 className="font-display text-gold-plate relative flex flex-wrap items-center justify-center gap-x-3 text-center text-2xl font-extrabold min-[360px]:text-3xl">
-          <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-gold-300" />
-          Identify a Plant
-          <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-gold-300" />
-        </h1>
-      </div>
-      {/*
-        WHAT THIS SCANNER ACTUALLY ACCEPTS, WHICH IS NOT WHAT IT SAID. "see which cards it might
-        be" described the deck, and the deck is a few dozen species out of a world of them, so the
-        line quietly told a first-time visitor that photographing anything else was pointless.
-        Both outcomes are real and the second is the ORDINARY one. It names no count: the matcher
-        indexes the whole catalogue and a number here goes stale the moment either list moves.
-
-        THE LAST SENTENCE STAYS ITS OWN LINE, brighter than the rest and directly above the
-        caution, so the safety framing reads as a statement and not as the tail of a feature
-        description. Its wording is unchanged.
-      */}
-      <p className="mx-auto mt-1.5 max-w-sm text-center text-sm leading-relaxed text-violet-100">
-        Photograph something growing. The answer is a suggestion to check, not a verdict.
-      </p>
-
-      </ScanIntroGate>
-
-      <div className="mt-3">
+      <div className="mt-2">
         <ScanPanel />
       </div>
 
       <ScanIntroGate>
-      {/* The explainer is expandable and BELOW the camera, so the first thing on a phone is the shutter. */}
-      <details className="mx-auto mt-6 w-full max-w-md rounded-2xl border border-violet-500/40 px-3 py-2" data-scan-tutorial="true">
-        <summary className="min-h-11 cursor-pointer py-2 text-sm font-bold text-violet-100">How collecting works</summary>
-        <CollectFlow />
-      </details>
+      <p className="mx-auto mt-6 max-w-sm text-center text-sm leading-relaxed text-violet-100">
+        Photograph something growing. The answer is a suggestion to check, not a verdict.
+      </p>
 
       {/*
         ONE safety notice, standard weight, linking to /safety. It carries both questions the two
         old panels answered: the photograph might be wrong, and a right identification does not
         make the ground safe. A scan cannot see either.
       */}
-      <div className="mt-6">
+      <div id="scan-safety" className="mt-6 scroll-mt-4">
         <SafetyNotice
           variant="standard"
           context={`An identification from a photograph is a starting point, not proof. ${CONTAMINATION_LABEL}: ${CONTAMINATION_WARNING}`}

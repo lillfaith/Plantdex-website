@@ -72,7 +72,7 @@ describe('camera versus library', () => {
   it('library photos are identify-only and never lead to collect', () => {
     expect(collectAllowed(channelForPhotos([{ source: 'import' }]))).toBe(false);
     expect(collectAllowed(channelForPhotos([{ source: 'import' }, { source: 'camera' }]))).toBe(false);
-    expect(LIBRARY_PATH.label).toBe('Identify from library (identify only)');
+    expect(LIBRARY_PATH.label).toBe('Identify from library \u00b7 Identify only');
   });
   it('photo UI: one required whole-plant shot first, optional angles disclosed, library path distinct', () => {
     const ui = read('src/components/scan/ObservationPhotos.tsx');
@@ -82,10 +82,14 @@ describe('camera versus library', () => {
     expect(ui).toContain('data-scan-library');
     expect(ui).toMatch(/!cameraOn \|\| count > 0 \|\| anglesOpen/);
   });
-  it('the tutorial is expandable and below the panel', () => {
+  it('the collecting animation is the panel ABOVE the camera, and the page no longer hides it in a fold', () => {
     const page = read('src/app/scan/page.tsx');
-    expect(page.indexOf('<ScanPanel />')).toBeLessThan(page.indexOf('<CollectFlow />'));
-    expect(page).toContain('<details');
+    const panel = read('src/components/scan/ScanPanel.tsx');
+    expect(page).not.toContain('<CollectFlow');
+    expect(page).not.toContain('<details');
+    expect(panel.indexOf('<ScanHero />')).toBeGreaterThan(-1);
+    expect(panel.indexOf('<ScanHero />')).toBeLessThan(panel.indexOf('<ScanStageCapture'));
+    expect(read('src/components/scan/ScanHero.tsx')).toContain('<CollectFlow hero />');
   });
 });
 
