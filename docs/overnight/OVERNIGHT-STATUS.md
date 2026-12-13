@@ -137,3 +137,7 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 
 ## Five tiny scenery plants drawn into the trail map
 - Drawn into `trail_map.py` (no reference to the species sprites; the later instruction asked for new 8-bit drawings): woodland violet under the canopy by the path entrance, wetland jewelweed on the north pond bank, two meadow black-eyed-Susan blooms near the front of the clearing, a wayside dandelion beside the first fence post, lemon-balm leaves in the garden's right bed. In the base artwork only: no icons, labels or hit areas; circles, marks, outline, animations unchanged. "One to look for" skipped as asked.
+
+## Trail audit, iPhone checklist, owner review pack
+- Audit: existing flag `NEXT_PUBLIC_GEORGIA_QUEST_PREVIEW` reused (no new flag). Habitats quest row now follows it; state phrase no longer names ecological regions. Flag-off 7/7 and flag-on find checks 5/5 in a browser; `trail-availability.test.ts` pins one availability check.
+- iPhone check: https://claude.ai/artifact/Kb6YKyC6cMqy3gWRSZsj3x. Owner review pack: https://claude.ai/artifact/SoMBKvb3P7Pf6oJUyWX9zr (both private).
