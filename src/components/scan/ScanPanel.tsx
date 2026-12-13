@@ -32,6 +32,7 @@ import { useScanAllowance } from '@/lib/scan-allowance';
 import { warmIdentifier } from '@/lib/scan-warmup';
 import { track } from '@/lib/analytics';
 import { DiscoveryCelebration } from '../herbdex/DiscoveryCelebration';
+import { QuestScanReturn } from '../quests/QuestScanReturn';
 import { IdentifyTraitsPanel } from './IdentifyTraitsPanel';
 import { ScanCaution } from './ScanCaution';
 import { ScanOutcome } from './ScanOutcome';
@@ -1484,6 +1485,8 @@ export function ScanPanel() {
               </div>
             );
           })()}
+        {/* Opened from the Georgia trail: a quiet way back for every kind of result. Display-only; it reads nothing the scan uses. */}
+        {(result || confirmed || confirmBlock) && <QuestScanReturn />}
       </div>
 
 

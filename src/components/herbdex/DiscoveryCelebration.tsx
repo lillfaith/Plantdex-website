@@ -14,6 +14,8 @@ import { PlantSprite } from '../PlantSprite';
 import { PixelIsland } from '../game/PixelIsland';
 import { hasSprite } from '@/lib/plant-sprites';
 import { Insignia } from '../ui/Insignia';
+import { useQuestOrigin } from '../quests/useActiveQuest';
+import { backToTrailHref, questAdvance } from '@/lib/quest-entry';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { CountUp } from './CountUp';
 import { haptic } from '@/lib/haptics';
@@ -232,6 +234,9 @@ export function DiscoveryCelebration({
   const { state: herbdexState, stageOf, ready, lastResearch } = useHerbdex();
   // Field Research that THIS find completed: what the provider's reconcile recorded after the celebration mounted (a few seconds' grace
   // for the discovery that opened it). Read, never recomputed; zero when nothing moved.
+  // Opened from the Georgia trail? Then the reward may say what the trail gained (only when it did) and offers the way back.
+  const questOrigin = useQuestOrigin();
+  const questLine = questOrigin && result.awarded ? questAdvance(herbdexState.discoveries, herb.id)?.line ?? null : null;
   const [openedAt] = useState(() => Date.now());
   const researchMoved = lastResearch && lastResearch.at >= openedAt - 5000 ? lastResearch.completedResearchIds.length : 0;
   // Across every collectible card, so finding an expansion card moves the count it is shown against.
@@ -466,17 +471,23 @@ export function DiscoveryCelebration({
               </button>
             )}
             {/* Only destinations that are not the primary: with "Keep exploring" as the primary there is no second "Keep exploring". */}
-            {(inGarden || next || unlearned) && (
+            {(inGarden || next || unlearned || questOrigin) && (
               <div className="pd-cel-secondary" data-celebration-secondary="true">
                 {inGarden && (
                   <Link href={gardenHref} onClick={onClose} className="pd-cel-quiet">
                     Visit my Garden
                   </Link>
                 )}
-                {(next || unlearned) && (
-                  <button type="button" onClick={onClose} className="pd-cel-quiet">
-                    {next ? next.dismissLabel : 'Keep exploring'}
-                  </button>
+                {questOrigin ? (
+                  <Link href={backToTrailHref(questOrigin)} onClick={onClose} className="pd-cel-quiet" data-celebration-quest-back="true">
+                    Back to the trail
+                  </Link>
+                ) : (
+                  (next || unlearned) && (
+                    <button type="button" onClick={onClose} className="pd-cel-quiet">
+                      {next ? next.dismissLabel : 'Keep exploring'}
+                    </button>
+                  )
                 )}
               </div>
             )}
@@ -702,6 +713,11 @@ export function DiscoveryCelebration({
                 <span data-celebration-changed="true">Field sighting logged.</span>
               )}
             </p>
+            {questLine && (
+              <p className="mt-1 text-xs font-semibold text-violet-200" data-celebration-quest="true">
+                Georgia Habitat Trail: <b className="text-[#FFE45C]">{questLine}</b>
+              </p>
+            )}
             {!inGarden && researchMoved > 0 && (
               <p className="mt-1 text-xs font-semibold text-violet-200" data-celebration-research="true">
                 Field Research advanced: {researchMoved === 1 ? 'a task' : `${researchMoved} tasks`} completed

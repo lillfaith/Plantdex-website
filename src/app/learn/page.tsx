@@ -6,7 +6,7 @@ import { PageAtmosphere } from '@/components/PageAtmosphere';
 import { HABITATS, HABITAT_BLURB, HABITAT_LABEL, herbIdsInHabitat } from '@/lib/habitat';
 import { GEORGIA } from '@/lib/region-species';
 import { isFindable } from '@/lib/quest-board';
-import { NextActionButton } from '@/components/ui/NextActionButton';
+import { ExploreQuestSection } from '@/components/quests/ExploreQuestSection';
 import type { AtlasBand } from '@/components/learn/ExploreAtlas';
 import { HabitatExplorer } from '@/components/learn/HabitatExplorer';
 
@@ -71,7 +71,8 @@ export default function LearnPage() {
         <a href="#learn" className="rc-tab">Learn</a>
       </nav>
 
-      <NextActionButton className="mx-4 mt-4" />
+      {/* Quests lead the Atlas; the mastery action yields the gradient key to an active quest. */}
+      <ExploreQuestSection />
 
       <HabitatExplorer bands={BANDS} />
 

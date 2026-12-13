@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * THE CELEBRATION READS COMMITTED STATE. The scan confirm (ScanPanel) and the card page (HerbDetail) both do the same two
- * things in one handler: `discover(herb)` and then mount `DiscoveryCelebration` with `xpAfter={progress.xp}`. This drives that exact
+ * things in one handler: the discovery call and then mount `DiscoveryCelebration` with `xpAfter={progress.xp}`. This drives that exact
  * sequence through the real provider and the real celebration, so a harness that fakes the numbers cannot hide a stale read:
  * the recap must say the collection holds the card, the XP figure must be the award, and the level bar must start from the XP
  * the player had BEFORE the find.
@@ -35,7 +35,7 @@ afterEach(async () => {
 });
 
 function Flow({ herbId }: { herbId: string }) {
-  const { discover, progress, ready } = useHerbdex();
+  const { discover: record, progress, ready } = useHerbdex();
   const [celebrating, setCelebrating] = useState<DiscoveryResult | null>(null);
   const herb = getCatalogueEntry(herbId)!;
   return (
@@ -45,7 +45,7 @@ function Flow({ herbId }: { herbId: string }) {
         disabled={!ready}
         onClick={() => {
           // The same two statements as ScanPanel's confirm and HerbDetail's onDiscovered.
-          const result = discover(herb);
+          const result = record(herb);
           if (result.awarded) setCelebrating(result);
         }}
       />

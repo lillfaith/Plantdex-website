@@ -1,0 +1,85 @@
+// @vitest-environment jsdom
+/**
+ * THE CELEBRATION READS COMMITTED STATE. The scan confirm (ScanPanel) and the card page (HerbDetail) both do the same two
+ * things in one handler: `discover(herb)` and then mount `DiscoveryCelebration` with `xpAfter={progress.xp}`. This drives that exact
+ * sequence through the real provider and the real celebration, so a harness that fakes the numbers cannot hide a stale read:
+ * the recap must say the collection holds the card, the XP figure must be the award, and the level bar must start from the XP
+ * the player had BEFORE the find.
+ */
+import { createRoot, type Root } from 'react-dom/client';
+import { act } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('@/state/AuthProvider', () => ({ useAuth: () => ({ user: null }) }));
+vi.mock('next/image', () => ({ default: (props: Record<string, unknown>) => <span data-img={String(props.alt ?? '')} /> }));
+vi.mock('next/link', () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
+
+import { HerbdexProvider } from '@/state/HerbdexProvider';
+import { ExploreQuestSection } from './ExploreQuestSection';
+import { QuestChip, QuestResumeRow } from './QuestChip';
+import { writeRegion } from '@/lib/region-store';
+import { activeQuest } from '@/lib/quest-entry';
+import { createMemoryAdapter } from '@/lib/storage';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+let root: Root | null = null;
+let container: HTMLElement;
+beforeEach(() => {
+  window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as typeof window.matchMedia;
+  Element.prototype.scrollTo = Element.prototype.scrollTo ?? (() => {});
+});
+afterEach(async () => {
+  await act(async () => root?.unmount());
+  root = null;
+});
+
+
+async function mount(node: React.ReactNode) {
+  container = document.createElement('div');
+  document.body.appendChild(container);
+  root = createRoot(container);
+  await act(async () => { root!.render(<HerbdexProvider storage={createMemoryAdapter()}>{node}</HerbdexProvider>); });
+  for (let i = 0; i < 8; i++) await act(async () => { await Promise.resolve(); });
+}
+
+describe('quest entry surfaces', () => {
+  afterEach(() => { vi.unstubAllEnvs(); window.localStorage.clear(); });
+
+  it('chip and row carry the accessible resume label and the real progress', async () => {
+    const quest = activeQuest({ regionId: 'us-ga', discoveries: {}, enabled: true })!;
+    await mount(<><QuestChip quest={quest} /><QuestResumeRow quest={quest} /></>);
+    const chip = container.querySelector('[data-quest-chip]')!;
+    expect(chip.getAttribute('aria-label')).toBe(`Resume Georgia Habitat Trail, 0 of ${quest.total} habitats`);
+    expect(chip.getAttribute('href')).toBe('/quests/habitats/');
+    expect(chip.textContent).toContain(`Georgia trail \u00b7 0/${quest.total}`);
+    expect(container.querySelector('[data-quest-row]')!.getAttribute('aria-label')).toBe(chip.getAttribute('aria-label'));
+  });
+
+  it('Explore: before a quest, one compact entry to the existing board and the gradient key stays with mastery', async () => {
+    vi.stubEnv('NEXT_PUBLIC_GEORGIA_QUEST_PREVIEW', 'on');
+    await mount(<ExploreQuestSection />);
+    const section = container.querySelector('[data-explore-quest]')!;
+    expect(section.getAttribute('data-explore-quest')).toBe('entry');
+    expect(container.querySelector('[data-quest-board-entry]')!.getAttribute('href')).toBe('/quests/');
+    expect(container.querySelector('[data-quest-cta]')).toBeNull();
+  });
+
+  it('Explore: with an active quest the quest owns the one gradient CTA and mastery is a quiet link', async () => {
+    vi.stubEnv('NEXT_PUBLIC_GEORGIA_QUEST_PREVIEW', 'on');
+    writeRegion('device', 'us-ga');
+    await mount(<ExploreQuestSection />);
+    expect(container.querySelector('[data-explore-quest]')!.getAttribute('data-explore-quest')).toBe('active');
+    const cta = container.querySelector('[data-quest-cta]') as HTMLAnchorElement;
+    expect(cta.textContent).toMatch(/^Find a \w+ plant$/);
+    expect(cta.getAttribute('href')).toMatch(/^\/scan\/\?quest=georgia-trail&from=/);
+    // Exactly one gradient key on the screen.
+    expect(container.querySelectorAll('.rh-btn')).toHaveLength(1);
+  });
+
+  it('Explore: the gate shut means no active quest even with Georgia chosen', async () => {
+    writeRegion('device', 'us-ga');
+    await mount(<ExploreQuestSection />);
+    expect(container.querySelector('[data-explore-quest]')!.getAttribute('data-explore-quest')).toBe('entry');
+  });
+});

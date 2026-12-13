@@ -18,6 +18,27 @@
     {
       "owner": "coordinator",
       "tier": 1,
+      "why": "QUEST ENTRY (owner-approved 2026-12-13 in session, exact listed paths): the active-quest chip on Home, the quest-first Explore, and the Scan return path cross the quests, ui and scan lanes, so the coordinator carries them as one TEST change. Nothing else in those lanes moves.",
+      "globs": [
+        "src/lib/quest-entry.ts",
+        "src/lib/quest-entry.test.ts",
+        "src/lib/region-quest.test.ts",
+        "src/components/herbdex/DiscoveryCelebration.a11y.test.tsx",
+        "src/components/quests/useActiveQuest.ts",
+        "src/components/quests/QuestChip.tsx",
+        "src/components/quests/ExploreQuestSection.tsx",
+        "src/components/quests/QuestScanReturn.tsx",
+        "src/components/quests/GeorgiaHabitatQuest.tsx",
+        "src/components/quests/quest-entry.integration.test.tsx",
+        "src/components/herbdex/DiscoveryCelebration.tsx",
+        "src/components/ui/NextActionButton.tsx",
+        "src/components/scan/ScanPanel.tsx",
+        "src/app/learn/page.tsx"
+      ]
+    },
+    {
+      "owner": "coordinator",
+      "tier": 1,
       "why": "D2.3 TEST implementation shared change requests, listed in agents/requests/d23-impl.md: exact paths only, owner-approved D2.3 implementation 2026-12-07. Remove once landed on the production branch.",
       "globs": [
         "public/insignia/backyard-collection-locked.png",

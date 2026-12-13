@@ -12,6 +12,7 @@ import {
   emitCompletions, parseCompletions, QUEST_COMPLETION_KEY, readCompletions,
   recordCompletion, subscribeCompletions, writeCompletions,
 } from '@/lib/region-quest-store';
+import { questScanHref, stepAnchor } from '@/lib/quest-entry';
 import { useRegionScope } from '@/lib/region-scope';
 import { useRegion } from '@/lib/region-store';
 import { useHerbdex } from '@/state/HerbdexProvider';
@@ -55,6 +56,16 @@ export function GeorgiaHabitatQuest() {
     () => (chosen && ready ? trailProgress(state.discoveries, 'us-ga') : null),
     [chosen, ready, state.discoveries],
   );
+
+  // A way back from Scan lands on `#step-<habitat>`. The sections render after hydration, so the browser's own hash scroll has nothing
+  // to find yet; scroll once, when the trail first has its sections.
+  const hasTrail = Boolean(progress);
+  useEffect(() => {
+    if (!hasTrail) return;
+    const id = window.location.hash.slice(1);
+    if (!id.startsWith('step-')) return;
+    document.getElementById(id)?.scrollIntoView({ block: 'start' });
+  }, [hasTrail]);
 
   const complete = progress?.complete ?? false;
   useEffect(() => {
@@ -140,7 +151,7 @@ export function GeorgiaHabitatQuest() {
         )}
         <p className="mt-4">
           <Link
-            href="/scan"
+            href={questScanHref(null)}
             className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-300 underline underline-offset-2 hover:text-gold-400"
           >
             {TRAIL_COPY.scan}
@@ -151,7 +162,8 @@ export function GeorgiaHabitatQuest() {
       {progress.steps.map((step) => (
         <section
           key={step.habitat}
-          className="panel p-5"
+          id={stepAnchor(step.habitat)}
+          className="panel scroll-mt-4 p-5"
           aria-labelledby={`trail-${step.habitat}`}
           data-testid={`trail-step-${step.habitat}`}
           data-done={step.done}
@@ -182,6 +194,15 @@ export function GeorgiaHabitatQuest() {
               </li>
             ))}
           </ul>
+          <p className="mt-3">
+            <Link
+              href={questScanHref(step.habitat)}
+              data-trail-step-scan={step.habitat}
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-300 underline underline-offset-2 hover:text-gold-400"
+            >
+              Scan for a {step.label} plant
+            </Link>
+          </p>
         </section>
       ))}
 

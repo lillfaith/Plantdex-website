@@ -17,6 +17,8 @@ import { Insignia } from '../ui/Insignia';
 import { PlantSprite } from '../PlantSprite';
 import { WhileAwayPanel } from '../while-away/WhileAwayPanel';
 import { whileAwayMode } from '@/lib/while-away/flag';
+import { useActiveQuest } from '@/components/quests/useActiveQuest';
+import { QuestChip, QuestResumeRow } from '@/components/quests/QuestChip';
 import { recentFinds } from '@/lib/profile-stats';
 import { CardOfTheDay } from '@/components/coins/CardOfTheDay';
 import { getCollectibleCard } from '@/lib/deck';
@@ -48,6 +50,8 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
   const { state, progress, dailyTasks, standingTasks, world } = useHerbdex();
   // TEST: with the While You Were Away feed on, the objective card is tightened so "Find it again" stays above the nav.
   const compact = whileAwayMode() !== 'off';
+  // The active quest (flag-gated by the Georgia preview gate): a chip in the Ready to Master header, or a compact row when there is no mastery card.
+  const quest = useActiveQuest();
   // Every collectible card (Collection 01 plus any active expansion); equals the printed 45 in a default build.
   const found = overallProgress(state);
 
@@ -101,8 +105,16 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
       <WhileAwayPanel />
 
       {/* ONE contextual next objective, with its card and its companion. */}
+      {quest && which !== 'mastery' && <QuestResumeRow quest={quest} />}
       <div className={compact ? 'rh-card rh-rise mt-3 !p-3' : 'rh-card rh-rise mt-3'}>
-        <p className="rh-tag">{tag}</p>
+        {quest && which === 'mastery' ? (
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <p className="rh-tag">{tag}</p>
+            <QuestChip quest={quest} />
+          </div>
+        ) : (
+          <p className="rh-tag">{tag}</p>
+        )}
         {lead ? (
           <div className={`rh-thumbrow grid items-center ${compact ? 'mt-1 !gap-2 !grid-cols-[5.5rem_minmax(0,1fr)]' : 'mt-2 gap-3'}`}>
 {which === 'firstDiscovery' || which === 'learning' ? (

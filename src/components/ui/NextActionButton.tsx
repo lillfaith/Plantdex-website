@@ -11,7 +11,7 @@ import { homeCandidates, homeStateFor } from '@/lib/profile-home-state';
  * It reads the same selectors Home uses (`homeStateFor` / `homeCandidates` / `progressForTask`), so it can never offer a step that
  * Home would not, and it writes nothing. One gradient key and one quiet line; nothing else on the screen should compete with it.
  */
-export function NextActionButton({ className = '' }: { className?: string }) {
+export function NextActionButton({ className = '', variant = 'primary' }: { className?: string; variant?: 'primary' | 'link' }) {
   const { state, ready, dailyTasks, standingTasks, world } = useHerbdex();
   if (!ready) return null;
   const researchActive = [...dailyTasks, ...standingTasks].map((t) => progressForTask(t, world)).some((p) => !p.done && p.current > 0);
@@ -45,10 +45,22 @@ export function NextActionButton({ className = '' }: { className?: string }) {
 
   return (
     <div className={`rh-rise ${className}`} data-next-action={which}>
-      <Link href={href} className="rh-btn">
-        {label}
-      </Link>
-      <p className="mt-1 text-center text-sm text-violet-200">{hint}</p>
+      {variant === 'link' ? (
+        // Another action owns this screen's gradient key: this one becomes a quiet link with its hint beside it.
+        <p className="text-center text-sm text-violet-200">
+          <Link href={href} className="font-semibold text-violet-50 underline underline-offset-4">
+            {label}
+          </Link>
+          <span className="block text-xs text-violet-300">{hint}</span>
+        </p>
+      ) : (
+        <>
+          <Link href={href} className="rh-btn">
+            {label}
+          </Link>
+          <p className="mt-1 text-center text-sm text-violet-200">{hint}</p>
+        </>
+      )}
     </div>
   );
 }

@@ -125,7 +125,7 @@ describe('it awards nothing (structurally)', () => {
   });
 
   it('has no camera-free route: the screen links to cards and the scanner and writes no discovery', () => {
-    expect(component).toMatch(/href="\/scan"/);
+    expect(component).toMatch(/href=\{questScanHref\(|href="\/scan"/);
     expect(component).toMatch(/cardHref/);
     expect(component.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/\bdiscover\b/);
   });
