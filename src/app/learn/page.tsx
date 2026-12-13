@@ -11,21 +11,32 @@ export const metadata: Metadata = {
     'Background reading for the Plantdex deck — a glossary of herbal terminology and general guides to traditional preparation methods.',
 };
 
-const SECTIONS: {
-  href: string;
-  object: 'book' | 'magnifier' | 'mortar' | 'emblem';
-  accent: string;
-  title: string;
-  body: string;
-}[] = [
-  { href: '/learn/plants', object: 'book', accent: '#6fcf7e', title: 'Plant library', body: 'Every plant, field guide first.' },
-  { href: '/learn/glossary', object: 'magnifier', accent: '#c9a4ff', title: 'Glossary', body: 'What the words mean.' },
-  { href: '/learn/preparations', object: 'mortar', accent: '#f0a95a', title: 'Preparations', body: 'How teas, tinctures and salves are made.' },
-  { href: '/quests', object: 'magnifier', accent: '#80b889', title: 'Quests', body: 'Challenges to take outdoors.' },
-  { href: '/journal', object: 'book', accent: '#f2a7cf', title: 'Journal', body: 'Your own field notes.' },
-  { href: '/herbdex/research', object: 'emblem', accent: '#ffd45c', title: 'Research', body: 'Field research and challenges.' },
-  { href: '/seasons', object: 'book', accent: '#80b889', title: 'Seasons', body: 'What is in season.' },
-  { href: '/safety', object: 'emblem', accent: '#ffd45c', title: 'Herbal safety', body: 'Warnings and how to stay careful.' },
+type TileArt = 'book' | 'magnifier' | 'mortar' | 'emblem' | 'journal' | 'seasons';
+type Tile = { href: string; object: TileArt; accent: string; title: string };
+
+/** Three rows of two, each row with one line that says what the pair is for. */
+const ROWS: { caption: string; tiles: [Tile, Tile] }[] = [
+  {
+    caption: 'Learn what you found and keep a personal record of it.',
+    tiles: [
+      { href: '/learn/plants', object: 'book', accent: '#6fcf7e', title: 'Plant Library' },
+      { href: '/journal', object: 'journal', accent: '#f2a7cf', title: 'Journal' },
+    ],
+  },
+  {
+    caption: 'See what to look for next and explore the herbalism behind your cards.',
+    tiles: [
+      { href: '/seasons', object: 'seasons', accent: '#ffd45c', title: 'Seasons' },
+      { href: '/learn/preparations', object: 'mortar', accent: '#f0a95a', title: 'Preparations' },
+    ],
+  },
+  {
+    caption: 'Look up a term or open the full safety guide.',
+    tiles: [
+      { href: '/learn/glossary', object: 'magnifier', accent: '#c9a4ff', title: 'Glossary' },
+      { href: '/safety', object: 'emblem', accent: '#ff9f9f', title: 'Herbal Safety' },
+    ],
+  },
 ];
 
 export default function LearnPage() {
@@ -46,21 +57,27 @@ export default function LearnPage() {
 
       <section id="learn" aria-labelledby="learn-heading" className="px-4 pt-8">
         <h2 id="learn-heading" className="font-display text-xl font-extrabold text-violet-50">Learn</h2>
-        <ul className="mt-3 grid grid-cols-2 gap-3">
-          {SECTIONS.map((section) => (
-            <li key={section.href}>
-              <Link
-                href={section.href}
-                style={{ ['--accent' as string]: section.accent }}
-                className="learn-tile flex h-full min-h-36 flex-col items-center gap-1.5 px-3 pt-3 pb-3.5 text-center"
-              >
-                <span aria-hidden="true" className="learn-art block h-[72px] w-[72px]" style={{ backgroundImage: pixelObject(section.object) }} />
-                <h3 className="font-display text-lg leading-tight font-bold text-gold-300">{section.title}</h3>
-                <p className="text-xs leading-snug text-violet-200">{section.body}</p>
-              </Link>
-            </li>
+        <div className="mt-3 space-y-5">
+          {ROWS.map((row) => (
+            <div key={row.caption}>
+              <ul className="grid grid-cols-2 gap-3">
+                {row.tiles.map((tile) => (
+                  <li key={tile.href}>
+                    <Link
+                      href={tile.href}
+                      style={{ ['--accent' as string]: tile.accent }}
+                      className="learn-tile flex h-full min-h-36 flex-col items-center gap-1.5 px-3 pt-3 pb-3.5 text-center"
+                    >
+                      <span aria-hidden="true" className="learn-art block h-[72px] w-[72px]" style={{ backgroundImage: pixelObject(tile.object) }} />
+                      <h3 className="font-display text-lg leading-tight font-bold text-gold-300">{tile.title}</h3>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-center text-xs leading-snug text-violet-200">{row.caption}</p>
+            </div>
           ))}
-        </ul>
+        </div>
         {/* An index page: the warning belongs on the page that actually describes methods,
             and /safety is listed above as a destination in its own right. */}
         <div className="mt-8">

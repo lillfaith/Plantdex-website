@@ -230,11 +230,67 @@ function emblemGrid(): Grid {
   return g;
 }
 
-const OBJECTS: Record<'book' | 'magnifier' | 'mortar' | 'emblem', () => Grid> = {
+function journalGrid(): Grid {
+  const g = blank();
+  rect(g, 3, 2, 18, 22, INK); // outline
+  rect(g, 4, 3, 17, 21, '#d9588f'); // rose cover
+  rect(g, 4, 3, 6, 21, '#a93a6b'); // spine
+  for (const y of [5, 8, 11, 14, 17, 20]) {
+    rect(g, 2, y, 6, y, INK); // binding rings
+    rect(g, 3, y, 5, y, '#f6ecd0');
+  }
+  rect(g, 8, 5, 15, 11, '#f6ecd0'); // label
+  rect(g, 8, 5, 15, 5, INK);
+  rect(g, 8, 11, 15, 11, INK);
+  rect(g, 8, 5, 8, 11, INK);
+  rect(g, 15, 5, 15, 11, INK);
+  for (const y of [7, 9]) rect(g, 10, y, 13, y, '#b9a77a'); // written lines
+  leaf(g, 10, 13, '#bff09a', '#1f5a37');
+  rect(g, 16, 14, 17, 23, '#f0c15a'); // ribbon bookmark
+  dot(g, 16, 23, INK);
+  line(g, 17, 20, 22, 8, INK, 3); // pencil
+  line(g, 18, 19, 22, 8, '#f0c15a', 1);
+  line(g, 17, 20, 18, 22, '#f1d3b0', 1);
+  dot(g, 17, 22, INK);
+  rect(g, 21, 6, 23, 7, '#d9588f'); // eraser
+  return g;
+}
+function seasonsGrid(): Grid {
+  const g = blank();
+  const c = 11.5;
+  for (let y = 0; y < N; y += 1)
+    for (let x = 0; x < N; x += 1) {
+      const d = Math.hypot(x - c, y - c);
+      if (d > 10.8) continue;
+      if (d > 9.6) {
+        dot(g, x, y, INK);
+        continue;
+      }
+      const left = x < c;
+      const top = y < c;
+      dot(g, x, y, top ? (left ? '#9bdc66' : '#ffd45c') : left ? '#e8873a' : '#cfe9f7');
+    }
+  rect(g, 11, 2, 12, 21, INK); // quarter dividers
+  rect(g, 2, 11, 21, 12, INK);
+  dot(g, 5, 5, '#6fcf7e'); // spring sprout
+  dot(g, 6, 4, '#6fcf7e');
+  rect(g, 16, 5, 17, 6, '#fff3a0'); // summer sun
+  rect(g, 5, 17, 6, 18, '#b85a1f'); // autumn leaf
+  dot(g, 7, 16, '#b85a1f');
+  dot(g, 17, 17, '#ffffff'); // winter flakes
+  dot(g, 16, 18, '#ffffff');
+  dot(g, 18, 18, '#ffffff');
+  dot(g, 17, 19, '#ffffff');
+  return g;
+}
+
+const OBJECTS: Record<'book' | 'magnifier' | 'mortar' | 'emblem' | 'journal' | 'seasons', () => Grid> = {
   book: bookGrid,
   magnifier: magnifierGrid,
   mortar: mortarGrid,
   emblem: emblemGrid,
+  journal: journalGrid,
+  seasons: seasonsGrid,
 };
 const objectCache = new Map<string, string>();
 /** A 24x24 hand-drawn object for the Learn menu. Built once per object. */

@@ -21,7 +21,9 @@ describe('primary navigation (D2.3: five tabs)', () => {
   it('Explore stays lit for Quests and Journal, which lost their own tabs, and World for its three views and the trail', () => {
     expect(code).toMatch(/also: \['\/quests', '\/journal'\]/);
     expect(code).toMatch(/label: 'World', icon: 'garden', also: \['\/seasons', '\/seed-shelf', '\/habitats', '\/quests\/habitats'\]/);
-    expect(readFileSync('src/app/learn/page.tsx', 'utf8')).toMatch(/href: '\/quests'[\s\S]*href: '\/journal'/);
+    // Explore lists six tiles in three rows; Quests is reached from Home, so it has no tile here.
+    const hrefs = [...readFileSync('src/app/learn/page.tsx', 'utf8').matchAll(/href: '([^']+)'/g)].map((m) => m[1]);
+    expect(hrefs).toEqual(['/learn/plants', '/journal', '/seasons', '/learn/preparations', '/learn/glossary', '/safety']);
   });
 
   it('Scan has a resting state and a DISTINCT selected state', () => {
