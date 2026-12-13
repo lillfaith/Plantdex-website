@@ -2,6 +2,7 @@
 
 import type { Progress } from '@/lib/progression';
 import type { ScanAllowance } from '@/lib/scan-allowance';
+import { ScanAccent } from './ScanAccents';
 import { allowanceLine } from '@/lib/scan-first-find';
 
 /**
@@ -24,7 +25,7 @@ export function ScanGoal({
 }) {
   const pct = Math.round(progress.fraction * 100);
   return (
-    <section aria-label="Your progress" className={`holo-border space-y-2 px-3 py-2.5 ${attached ? 'scan-goal--attached' : 'rounded-2xl'}`}>
+    <section aria-label="Your progress" className={`holo-border space-y-2 px-3 py-2.5 ${attached ? 'scan-xp--attached' : 'rounded-2xl'}`}>
       <div className="flex items-baseline justify-between gap-2">
         <p className="text-sm font-bold text-violet-50">
           Level {progress.level} <span className="font-semibold text-gold-300">{progress.levelName}</span>
@@ -34,9 +35,9 @@ export function ScanGoal({
           {progress.nextLevelXp !== null && ` / ${progress.nextLevelXp.toLocaleString()}`} XP
         </p>
       </div>
-      <div className="h-2.5 overflow-hidden rounded-full bg-plum-950/80 ring-2 ring-violet-400/50" aria-hidden="true">
+      <div className="scan-xp__track h-2.5 overflow-hidden rounded-full bg-plum-950/80 ring-2 ring-violet-400/50" aria-hidden="true">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-gold-500 to-pink-accent"
+          className="scan-xp__fill h-full rounded-full bg-gradient-to-r from-gold-500 to-pink-accent"
           style={{ width: `${Math.max(pct, progress.xp > 0 ? 3 : 0)}%` }}
         />
       </div>
@@ -50,6 +51,12 @@ export function ScanGoal({
           ))}
         </ul>
       </div>
+      {attached && (
+        <>
+          <ScanAccent name="tuft" scale={3} className="scan-accent--foot-l" />
+          <ScanAccent name="bloomLilac" scale={3} className="scan-accent--foot-r" />
+        </>
+      )}
       {allowance.left === 0 && (
         <p className="text-xs text-violet-300">That is today&rsquo;s limit. Scans reset at midnight UTC.</p>
       )}

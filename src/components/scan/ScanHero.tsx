@@ -1,6 +1,7 @@
 'use client';
 
 import { CollectFlow } from './CollectFlow';
+import { ScanAccent } from './ScanAccents';
 import { useActiveQuest, useQuestOrigin } from '../quests/useActiveQuest';
 import './scan-hero.css';
 
@@ -22,6 +23,11 @@ export function ScanHero() {
         </p>
       )}
       <CollectFlow hero />
+      {/* Flowers and grass growing from the top edge of the camera panel that follows. */}
+      <ScanAccent name="tuft" className="scan-accent--tuft-l" />
+      <ScanAccent name="bloomPink" className="scan-accent--bloom-l" />
+      <ScanAccent name="bloomGold" className="scan-accent--bloom-r" />
+      <ScanAccent name="tuft" className="scan-accent--tuft-r" />
     </div>
   );
 }

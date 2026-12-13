@@ -346,3 +346,33 @@ export function pixelForest(): string {
   mushroom(29, 9, 2);
   return gridToUri(grid);
 }
+
+// ── Little garden accents for the Identify page: flowers and grass, hand-drawn on a tiny grid ──────────────────────────
+//
+// Decoration only: archetypes (a bloom on a stem, a tuft of grass), not species, for the same reason the Seed Shelf's pots are not real plants.
+
+const BLOOM_ROWS = ['  ppp  ', ' ppcpp ', '  ppp  ', '   g   ', '  lg   ', '   gl  ', '   g   '];
+const TUFT_ROWS = [' g   g   ', ' gg  gG  ', 'g g gg g ', 'gGgggGggg'];
+
+const DECOR = {
+  bloomPink: () => fromRows(BLOOM_ROWS, { p: '#ff9fcf', c: '#fff3a0', g: '#4a9a48', l: '#6fcf7e' }),
+  bloomGold: () => fromRows(BLOOM_ROWS, { p: '#ffd54a', c: '#b8641c', g: '#4a9a48', l: '#6fcf7e' }),
+  bloomLilac: () => fromRows(BLOOM_ROWS, { p: '#c9a4ff', c: '#fff3a0', g: '#4a9a48', l: '#6fcf7e' }),
+  tuft: () => fromRows(TUFT_ROWS, { g: '#4a9a48', G: '#9bdc66' }),
+} as const;
+export type DecorName = keyof typeof DECOR;
+export const DECOR_SIZE: Record<DecorName, readonly [number, number]> = {
+  bloomPink: [7, 7],
+  bloomGold: [7, 7],
+  bloomLilac: [7, 7],
+  tuft: [9, 4],
+};
+const decorCache = new Map<string, string>();
+export function pixelDecor(name: DecorName): string {
+  let uri = decorCache.get(name);
+  if (!uri) {
+    uri = gridToUri(DECOR[name]());
+    decorCache.set(name, uri);
+  }
+  return uri;
+}

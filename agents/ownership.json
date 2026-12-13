@@ -95,6 +95,7 @@
         "src/components/ui/NextActionButton.tsx",
         "src/components/scan/ScanPanel.tsx",
         "src/components/scan/ScanHero.tsx",
+        "src/components/scan/ScanAccents.tsx",
         "src/components/scan/scan-hero.css",
         "src/components/scan/restore-lane2.css",
         "src/components/scan/ObservationPhotos.tsx",

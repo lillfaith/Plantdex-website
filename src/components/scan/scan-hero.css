@@ -32,7 +32,7 @@
     linear-gradient(var(--vf) 0 0) bottom right / 14px 3px no-repeat, linear-gradient(var(--vf) 0 0) bottom right / 3px 14px no-repeat; }
 
 /* ── The footer attached under the camera panel: XP bar and the daily limit, as a drawer tucked beneath it. ── */
-.scan-goal--attached { margin: -16px 10px 0; padding-top: 24px !important; border-radius: 0 0 16px 16px; }
+.scan-xp--attached { margin: -16px 10px 0; padding-top: 24px !important; border-radius: 0 0 16px 16px; }
 
 /* ── Compact rows under the footer: library, guest sign-in, Herbal Safety. One shape, quiet, 44px tall. ── */
 .scan-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
@@ -72,9 +72,9 @@ html [data-page-theme='scan']::before, html [data-page-theme='scan']::after { di
 [data-l2='scan'] .photo-slot .photo-glyph { color: #ffd54a; }
 [data-l2='scan'] .photo-slot[data-held='true'] { background: #321b49; border: 1px solid #b49ad7; }
 [data-l2='scan'] .photo-slot-next:not([data-slot-role='primary']):not([data-held='true']) { border: 1px solid #b49ad7; }
-.scan-goal--attached { margin: -16px 10px 0; padding-top: 24px !important; border-radius: 0 0 16px 16px; }
+.scan-xp--attached { margin: -16px 10px 0; padding-top: 24px !important; border-radius: 0 0 16px 16px; }
 [data-l2='scan'] .holo-border { background: #2a1840; border: 1px solid #b49ad7; box-shadow: none; }
-[data-l2='scan'] .scan-goal--attached { margin: -14px 12px 0; }
+[data-l2='scan'] .scan-xp--attached { margin: -14px 12px 0; }
 [data-l2='scan'] .scan-rows .scan-row, [data-l2='scan'] .scan-row { background: transparent; border: 1px solid rgb(180 154 215 / 0.45); color: #f1e6ff; }
 [data-l2='scan'] [data-scan-library] { background: transparent; border: 1px solid rgb(180 154 215 / 0.45); color: #f1e6ff; }
 .scan-row--split .scan-row__main { color: #ffd54a; }
@@ -122,3 +122,28 @@ html [data-page-theme='scan']::before, html [data-page-theme='scan']::after { di
 /* Check traits stays above the fixed nav while the review is on screen (the same idea as the Continue bar): the lead row dissolves into the panel so the button can stick within it. */
 [data-l2='scan'] [data-lead-match], [data-l2='scan'] [data-lead-match] > li { display: contents; }
 [data-l2='scan'] [data-lead-match] .scan-cta { position: sticky; bottom: calc(5rem + env(safe-area-inset-bottom)); z-index: 25; margin-top: 12px; box-shadow: inset 0 -3px 0 #d9ac1c, 0 0 0 8px #321b49; }
+
+/* ============================================================================================================================
+ * COLOUR AND WIDTH, ROUND TWO: the animation card is slightly turquoise and exactly as wide as the XP card; the camera panel between them is the wide one.
+ * The XP card is magenta, like the XP bars elsewhere (gold running into magenta). Little flowers and grass grow along the stack.
+ * ========================================================================================================================== */
+.scan-hero { margin-left: 12px; margin-right: 12px; margin-bottom: -11px; background: #1f3d4c; border: 1px solid rgb(94 214 200 / 0.6); }
+.scan-hero .cf-step { background: #1f3d4c; }
+.scan-hero .cf-scene { background: #23495a; border: 1px solid rgb(94 214 200 / 0.7); }
+.scan-hero .cf-scene-card { background: linear-gradient(180deg, #2a5667 0%, #1c3a48 100%); }
+.scan-hero .cf-arrow { color: #7be3d3; }
+[data-l2='scan'] .scan-xp--attached { margin: -14px 12px 0; position: relative; background: linear-gradient(180deg, #55205f 0%, #3f1550 100%); border: 1px solid #e46bc2; }
+[data-l2='scan'] .scan-xp--attached .scan-xp__track { background: #2a0e38; box-shadow: 0 0 0 2px rgb(228 107 194 / 0.55); }
+.scan-xp__fill { background: linear-gradient(90deg, #ffd54a 0%, #ff5fc8 100%) !important; }
+[data-l2='scan'] .scan-xp--attached [data-scan-limit], [data-l2='scan'] .scan-xp--attached p { color: #fbe4f5; }
+
+.scan-accent { position: absolute; display: block; margin: 0 !important; background-repeat: no-repeat; background-size: 100% 100%; image-rendering: pixelated; pointer-events: none; z-index: 3; }
+.scan-accent--tuft-l { left: 8px; bottom: -13px; }
+.scan-accent--bloom-l { left: 40px; bottom: -13px; }
+.scan-accent--bloom-r { right: 38px; bottom: -13px; }
+.scan-accent--tuft-r { right: 8px; bottom: -13px; }
+.scan-accent--foot-l { left: 10px; bottom: -3px; }
+.scan-accent--foot-r { right: 12px; bottom: -3px; }
+
+/* The animation card and the XP card are the SAME width (the camera panel between them is the full-width one). */
+[data-l2='scan'] .scan-xp--attached { width: calc(100% - 24px); margin-left: auto; margin-right: auto; }
