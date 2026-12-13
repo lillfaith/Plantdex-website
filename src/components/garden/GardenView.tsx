@@ -25,6 +25,8 @@ import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
 import { herbalismHref, plantingFromSearch, revealFromSearch } from '@/lib/planting';
 import { PlantingAnimation } from './PlantingAnimation';
+import { useGardenSky } from './useGardenSky';
+import './garden-sky.css';
 import { PlantingCardReveal } from './PlantingCardReveal';
 
 /**
@@ -108,6 +110,7 @@ export function GardenView() {
   // shows the finished garden. Nothing is saved or awarded: the plant is in the bed because its card is in the collection.
   const [planting, setPlanting] = useState<string | null>(null);
   const [prompt, setPrompt] = useState<string | null>(null);
+  const sky = useGardenSky();
   // From the Seed Shelf the plant's card pops up first; planting begins when it is dismissed or its hold ends.
   const [revealing, setRevealing] = useState<string | null>(null);
   const handled = useRef(false);
@@ -161,8 +164,10 @@ export function GardenView() {
       <div
         data-tour="garden-bed"
         className="d2-gscene"
-        style={{ ['--garden-art' as string]: `url(${assetPath(`/env/garden22-${art.art}.png`)})` }}
+        data-sky={sky}
+        style={{ ['--garden-art' as string]: `url(${assetPath(`/env/garden22-${art.art}-sky.png`)})`, ['--garden-stars' as string]: `url(${assetPath('/env/garden22-stars.png')})` }}
       >
+        <span aria-hidden="true" className="d2-gscene__stars" />
         <div className="d2-gscene__title">
           <h2 className="d2-display">Your Garden</h2>
           <p aria-live="polite" className="d2-body">
@@ -330,7 +335,7 @@ export function GardenView() {
         ) : (
           <>
             <div className="d2-gsel">
-              <div className="d2-gsel__art" aria-hidden="true">
+              <Link href={`/herbdex/${selectedHerb.id}`} className="d2-gsel__art" aria-label={`Open the ${selectedHerb.commonName} card`}>
                 {companionAvailable(selectedHerb.id) ? (
                   <>
                     <div className="d2-gsel__sprite">
@@ -341,7 +346,7 @@ export function GardenView() {
                 ) : (
                   <span className="d2-gsel__soon">?</span>
                 )}
-              </div>
+              </Link>
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-3">
                   <h2 className="d2-title min-w-0 break-words">

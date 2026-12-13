@@ -1,0 +1,23 @@
+/*
+ * THE GARDEN SKY. The scene art (`garden22-*-sky.png`) has its baked night sky cut out, so this colour shows through it: nothing but the sky changes.
+ * The phase colour is the scene's own background colour, which paints beneath the art; a one-and-a-half-second crossfade between phases, none under
+ * reduced motion. The stars and the moon are a second layer, shown at night only. The title that sits in the sky switches to dark plum on the three light
+ * skies so it stays legible; at night it keeps its existing ivory.
+ */
+.d2-gscene[data-sky] { background-color: var(--garden-sky, #40375f); transition: background-color 1500ms ease; }
+.d2-gscene[data-sky='dawn'] { --garden-sky: #e2bdd3; }
+.d2-gscene[data-sky='day'] { --garden-sky: #adcee0; }
+.d2-gscene[data-sky='dusk'] { --garden-sky: #ab8ac4; }
+.d2-gscene[data-sky='night'] { --garden-sky: #40375f; }
+
+.d2-gscene__stars { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--garden-stars) top / 100% 100% no-repeat; image-rendering: pixelated; opacity: 0; transition: opacity 1500ms ease; }
+.d2-gscene[data-sky='night'] .d2-gscene__stars { opacity: 1; }
+
+.d2-gscene[data-sky='dawn'] .d2-gscene__title, .d2-gscene[data-sky='day'] .d2-gscene__title, .d2-gscene[data-sky='dusk'] .d2-gscene__title { text-shadow: 0 1px 0 rgb(255 255 255 / 0.35); }
+.d2-gscene[data-sky='dawn'] .d2-gscene__title h2, .d2-gscene[data-sky='day'] .d2-gscene__title h2, .d2-gscene[data-sky='dusk'] .d2-gscene__title h2,
+.d2-gscene[data-sky='dawn'] .d2-gscene__title p, .d2-gscene[data-sky='day'] .d2-gscene__title p, .d2-gscene[data-sky='dusk'] .d2-gscene__title p { color: #2a1a45; }
+.d2-gscene__title h2, .d2-gscene__title p { transition: color 1500ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .d2-gscene[data-sky], .d2-gscene__stars, .d2-gscene__title h2, .d2-gscene__title p { transition: none; }
+}
