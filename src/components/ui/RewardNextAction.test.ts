@@ -8,12 +8,10 @@ const a = (kind: NextAction['kind'], href: string): NextAction => ({ kind, title
 
 describe('reward next action', () => {
   const actions = [a('learn', '/herbdex/x#card-mastery'), a('research', '/herbdex/research'), a('garden', '/garden')];
-  it('skips the step the primary button already offers (ignoring the hash)', () => {
+  it('offers only Field Research: learn, explore, scan and garden are already on the reward', () => {
     expect(pickNextAction(actions, '/herbdex/x#card-mastery')?.kind).toBe('research');
-    expect(pickNextAction(actions, '/herbdex/x')?.kind).toBe('research');
-  });
-  it('takes the first step when the primary is elsewhere, and null when there is none', () => {
-    expect(pickNextAction(actions, '/scan')?.kind).toBe('learn');
+    expect(pickNextAction([a('learn', '/herbdex/x#card-mastery'), a('explore', '/scan'), a('garden', '/garden')], null)).toBeNull();
+    expect(pickNextAction([a('research', '/herbdex/research')], '/herbdex/research')).toBeNull();
     expect(pickNextAction([], null)).toBeNull();
   });
   it('is flag-gated, read-only and mounted once in the celebration', () => {

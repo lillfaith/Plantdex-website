@@ -1,4 +1,4 @@
-import { PILOT_RULES, type WhileAwayRule } from '@/lib/while-away/rules';
+import { PILOT_RULES, ruleStage, type WhileAwayRule } from '@/lib/while-away/rules';
 import { whileAwayMode } from '@/lib/while-away/flag';
 
 /** The field-note rules (and so the citations) behind a card. Pure; the card number is how rules name a card. */
@@ -7,11 +7,17 @@ export function fieldNotesForCard(cardNumber: number, rules: readonly WhileAwayR
 }
 
 const WHEN: Record<WhileAwayRule['trigger'], string> = {
-  sunset: 'After sunset',
-  local_morning: 'In the morning',
-  rain_onset: 'When rain starts',
-  overcast_onset: 'When clouds close in',
+  sunset: 'after sunset',
+  local_morning: 'in the morning',
+  rain_onset: 'in rain',
+  overcast_onset: 'under clouds',
 };
+const PART: Record<string, string> = { flower: 'Flowers', leaf: 'Leaves', mature_seed: 'Seed heads' };
+
+/** A label that tells two notes for one plant apart at a glance: what part, and when ("Seed heads in rain"). */
+export function noteLabel(rule: WhileAwayRule): string {
+  return `${PART[ruleStage(rule)]} ${WHEN[rule.trigger]}`;
+}
 
 /** True when a URL is safe to link: https only. A malformed or other-scheme value renders as plain text. */
 export function isHttps(url: string): boolean {
@@ -43,7 +49,7 @@ export function FieldNoteSources({ cardNumber }: { cardNumber: number }) {
       <ul className="mt-2 space-y-3">
         {notes.map((rule) => (
           <li key={rule.rule_id} className="text-sm text-violet-100">
-            <p className="text-xs font-semibold text-violet-300">{WHEN[rule.trigger]}</p>
+            <p className="text-xs font-semibold text-violet-300">{noteLabel(rule)}</p>
             <p className="mt-0.5">{rule.notification}</p>
             <p className="mt-0.5 text-xs text-violet-200">
               Source:{' '}

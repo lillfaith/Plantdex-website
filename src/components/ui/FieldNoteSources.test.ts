@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fieldNotesForCard, isHttps } from './FieldNoteSources';
+import { fieldNotesForCard, isHttps, noteLabel } from './FieldNoteSources';
 import { PILOT_RULES } from '@/lib/while-away/rules';
 
 describe('field note sources', () => {
@@ -10,6 +10,12 @@ describe('field note sources', () => {
     expect(fieldNotesForCard(9)).toHaveLength(1);
     expect(fieldNotesForCard(2)).toHaveLength(0);
     for (const rule of PILOT_RULES) expect(fieldNotesForCard(rule.card_id)).toContain(rule);
+  });
+  it('gives every note a distinct label, including the two Dandelion rain notes', () => {
+    expect(fieldNotesForCard(1).map(noteLabel).sort()).toEqual(['Flowers in rain', 'Seed heads in rain']);
+    expect(PILOT_RULES.map(noteLabel).sort()).toEqual([
+      'Flowers in rain', 'Flowers in the morning', 'Flowers under clouds', 'Leaves after sunset', 'Seed heads in rain',
+    ]);
   });
   it('every pilot note carries a title and a linkable https source', () => {
     for (const rule of PILOT_RULES) {

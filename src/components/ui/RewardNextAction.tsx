@@ -18,7 +18,9 @@ const bare = (href: string) => href.split('#')[0]!;
  * step after it. Pure, so it is tested without a render.
  */
 export function pickNextAction(actions: readonly NextAction[], primaryHref: string | null): NextAction | null {
-  return actions.find((a) => !primaryHref || bare(a.href) !== bare(primaryHref)) ?? null;
+  // Only a step the reward does not already offer: "explore" and "scan" say the same thing as "Keep looking around", and
+  // "garden" is the "Visit my Garden" button beside it. What is left is Field Research.
+  return actions.find((a) => a.kind === 'research' && (!primaryHref || bare(a.href) !== bare(primaryHref))) ?? null;
 }
 
 /**
@@ -34,9 +36,9 @@ export function RewardNextAction({ herbId, primaryHref, onNavigate }: { herbId: 
   }, [herbId, state, world, tasks, primaryHref]);
   if (!rewardNextActionOn() || !action) return null;
   return (
-    <p className="mt-2 text-center text-sm text-violet-200" data-reward-next-action>
+    <p className="mt-2 text-center text-xs text-violet-300" data-reward-next-action>
       Next:{' '}
-      <Link href={action.href} onClick={onNavigate} className="font-bold text-gold-300 underline underline-offset-2 hover:text-gold-200">
+      <Link href={action.href} onClick={onNavigate} className="font-semibold text-violet-100 underline underline-offset-2 hover:text-white">
         {action.title}
       </Link>
     </p>

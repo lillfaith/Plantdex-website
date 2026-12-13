@@ -81,17 +81,19 @@ async function toLastStage() {
 describe('the discovery reward next-action link', () => {
   afterEach(() => vi.unstubAllEnvs());
 
-  it('flag on: one quiet link to the step after the primary, never the primary itself', async () => {
+  it('flag on, fresh find that must be learned: no second link; "Learn my new card" is the one next step', async () => {
     vi.stubEnv('NEXT_PUBLIC_REWARD_NEXT_ACTION', 'on');
     await run('taraxacum-officinale');
     await toLastStage();
-    const hint = container.querySelector('[data-reward-next-action]');
-    expect(hint).not.toBeNull();
-    const link = hint!.querySelector('a')!;
-    const primary = container.querySelector('[data-celebration-primary="continue"]') as HTMLElement;
-    expect(link.getAttribute('href')).not.toBe(primary.getAttribute('href'));
-    expect(link.textContent).not.toMatch(/learn this card/i);
-    expect(container.querySelectorAll('[data-reward-next-action]').length).toBe(1);
+    expect(container.querySelector('[data-celebration-primary="continue"]')!.textContent).toMatch(/learn my new card/i);
+    expect(container.querySelector('[data-reward-next-action]')).toBeNull();
+  });
+
+  it('flag on, a Field Card: no link either, because "look for another" only repeats "Keep looking around"', async () => {
+    vi.stubEnv('NEXT_PUBLIC_REWARD_NEXT_ACTION', 'on');
+    await run('echinacea-purpurea');
+    await toLastStage();
+    expect(container.querySelector('[data-reward-next-action]')).toBeNull();
   });
 
   it('flag off: nothing is rendered', async () => {

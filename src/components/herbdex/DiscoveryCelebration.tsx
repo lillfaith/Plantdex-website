@@ -650,7 +650,8 @@ export function DiscoveryCelebration({
                 Keep looking around
               </button>
             )}
-            <RewardNextAction herbId={herb.id} primaryHref={next || !unlearned ? (primaryHref ?? null) : `/herbdex/${herb.id}#card-mastery`} />
+            {/* A fresh find already has one next step ("Learn my new card"); a second would compete with it. */}
+            {!unlearned && <RewardNextAction herbId={herb.id} primaryHref={primaryHref} />}
             <div className="pd-cel-secondary">
               {inGarden && (
                 <Link href={gardenHref} onClick={onClose} className="ff-btn ff-btn--secondary">

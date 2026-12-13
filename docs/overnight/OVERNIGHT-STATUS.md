@@ -63,3 +63,7 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 - `src/components/ui/RewardNextAction.tsx`: one quiet "Next: <step>" link on the last stage of the celebration, chosen by the existing `whatsNext()` and skipping whatever the primary button already offers (so a fresh find shows the step after "Learn my new card"). Read-only: no XP, no record, no timer. One mount line in `DiscoveryCelebration.tsx`.
 - Verified by a jsdom integration test through the real provider and celebration (flag on shows exactly one link that differs from the primary; flag off renders nothing) plus unit tests. NOT verified in a browser: discovery now happens only via Scan, which needs the live identifier, so the on-screen look is unchecked.
 - Needs iPhone/TEST-scan check: the link's appearance under the primary button at 390 px.
+
+## Update: review fixes
+- Field note sources: notes now carry distinct labels from part + trigger ("Flowers in rain", "Seed heads in rain", "Leaves after sunset", "Flowers in the morning", "Flowers under clouds"). Checked in the browser on Dandelion.
+- Discovery reward next-action: rendered and reviewed at 390 px. On a fresh find the extra link crowded "Learn my new card", so it is now omitted whenever the card still has to be learned. It also only offers Field Research, since explore/scan repeat "Keep looking around" and garden repeats "Visit my Garden". Result: with current logic it will almost never show; recommend dropping the feature unless Field Research should be surfaced there.
