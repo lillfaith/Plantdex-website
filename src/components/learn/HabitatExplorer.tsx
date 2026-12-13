@@ -12,7 +12,7 @@ import { RECORDED_COPY } from '@/lib/regional-nearby';
 import { useRegionScope } from '@/lib/region-scope';
 import { selectionPhrase } from '@/lib/region-selection';
 import { useRegionSelection } from '@/lib/region-selection-store';
-import { RegionSelectorSheet } from './RegionSelectorSheet';
+import { StatePicker } from '@/components/quests/StatePicker';
 import { useActiveQuest } from '@/components/quests/useActiveQuest';
 import { plantsFoundLabel } from '@/lib/explore-browse';
 import { useHerbdex } from '@/state/HerbdexProvider';
@@ -119,15 +119,7 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
         <>
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <h2 id="atlas-heading" className="font-display text-xl leading-tight font-extrabold text-violet-50">Habitats</h2>
-            <RegionSelectorSheet
-              compact
-              details={
-                <>
-                  <p className="mt-3 text-xs leading-relaxed text-violet-200" data-region-filter-note>Choosing a region here filters the habitats you browse. To start a trail, use the quest board.</p>
-                  <p className="mt-2 text-xs leading-relaxed text-violet-300" data-region-data-note>{note}</p>
-                </>
-              }
-            />
+            <StatePicker />
           </div>
 
           {vm.message && vm.state !== 'ready' && (
@@ -136,7 +128,7 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
 
           <ul className="mt-3 grid grid-cols-1 gap-2" aria-label="Habitats" data-habitat-tiles>
             {sections.map((s, i) => {
-              const current = quest?.next?.habitat === s.habitat;
+              const current = selection.state === 'GA' && quest?.next?.habitat === s.habitat;
               return (
                 <li key={s.habitat}>
                   <button
@@ -177,6 +169,7 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
               );
             })}
           </ul>
+          <p className="mt-3 text-xs leading-relaxed text-violet-300" data-region-data-note>{note}</p>
         </>
       ) : (
         <>

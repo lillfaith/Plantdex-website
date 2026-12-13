@@ -124,3 +124,9 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 - Map: redrawn as five connected scenes in deep moss/sage (`trail_map.py`), outlines/stepped shadows/pink+cream accents from the Garden. Per-scene silhouette outline layers (`georgia-trail-outline-<habitat>.png`, measured from the art) replace the rectangle; the current stop's outline is an overlay, not part of the base image.
 - Markers: name labels with tick / gold dot / quiet violet ring, separate transparent hit areas, circles cropped from the same scenes (crop centres and label anchors generated into `trail-map-art.ts`); markers and circles both read `fieldQuestsView`.
 - Verified: tsc, eslint, full vitest (only the known flaky screen-signal test), 30 browser checks incl. 150% text, Scan return and reward Back to the trail.
+
+## One shared state selection; explicit trail start
+- Field Quests and World -> Habitats share one picker (`StatePicker`, "Choose a state", chip "Georgia ›") over the existing selection store; ecological regions are stored with the state but never shown. Replaces the Habitats region sheet.
+- Trails start only from the Start button (`trail-start.ts`, key `plantdex.trail-start.v1:<scope>`); the legacy `us-ga` region choice still counts as started, so existing progress is kept. `activeQuest` consumers (Home chip, Explore, Scan return) read this, not the selection.
+- Trail section appears only for states with a trail (Georgia); other states show their own "Plants recorded in {state}" from state records and a way back to a trail in progress. Habitats' "Current trail stop" tag shows only while browsing Georgia.
+- Not changed: Profile's multi-region chooser still exposes ecological regions (outside this scope); gate-off pages keep the legacy RegionPicker/board.

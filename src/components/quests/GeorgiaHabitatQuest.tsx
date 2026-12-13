@@ -14,7 +14,7 @@ import {
 } from '@/lib/region-quest-store';
 import { questScanHref, stepAnchor } from '@/lib/quest-entry';
 import { useRegionScope } from '@/lib/region-scope';
-import { useRegion } from '@/lib/region-store';
+import { useTrailStart } from '@/lib/trail-start-store';
 import { useHerbdex } from '@/state/HerbdexProvider';
 
 /**
@@ -38,7 +38,7 @@ function readRaw(scope: string): string {
 
 export function GeorgiaHabitatQuest() {
   const scope = useRegionScope();
-  const { region, ready: regionReady, setRegion } = useRegion(scope);
+  const { started, ready: regionReady, start } = useTrailStart(scope);
   const { state, ready } = useHerbdex();
 
   // The raw string is the snapshot: a parsed object would be a new reference on every read.
@@ -51,7 +51,7 @@ export function GeorgiaHabitatQuest() {
     }
   }, [raw, scope]);
 
-  const chosen = region?.id === 'us-ga';
+  const chosen = started.includes('us-ga');
   const progress = useMemo(
     () => (chosen && ready ? trailProgress(state.discoveries, 'us-ga') : null),
     [chosen, ready, state.discoveries],
@@ -91,15 +91,15 @@ export function GeorgiaHabitatQuest() {
         <h2 id="trail-title" className="text-sm font-bold tracking-wide text-gold-400 uppercase">
           {TRAIL_COPY.title}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-violet-200">{TRAIL_COPY.noRegion}</p>
+        <p className="mt-2 text-sm leading-relaxed text-violet-200">Start the trail to begin collecting its stamps. Your progress comes from plants you have already found.</p>
         <button
           type="button"
-          onClick={() => setRegion('us-ga')}
+          onClick={() => start('us-ga')}
           className="mt-4 min-h-11 rounded-lg border border-gold-400/60 px-4 text-sm font-bold text-gold-300 hover:border-gold-400"
         >
-          {TRAIL_COPY.chooseGeorgia}
+          Start Georgia Habitat Trail
         </button>
-        <p className="mt-3 text-xs leading-relaxed text-violet-400">{TRAIL_COPY.chooseNote}</p>
+        <p className="mt-3 text-xs leading-relaxed text-violet-400">Choosing a state only changes what you browse. A trail starts only when you press Start, and that is remembered on this device only.</p>
       </section>
     );
   }

@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { assetPath } from '@/lib/asset-path';
-import type { FieldQuestsView, StopStatus } from '@/lib/quest-entry';
+import type { TrailView } from '@/lib/field-quests-view';
+import type { StopStatus } from '@/lib/quest-entry';
 import { TRAIL_LANDMARKS, TRAIL_MAP, trailOutlineSrc } from '@/lib/trail-map-art';
 
-type Stop = FieldQuestsView['stops'][number];
+type Stop = TrailView['stops'][number];
 
 /** The tick used by every "complete" mark here: drawn, never a glyph, so it cannot turn into an emoji on some phones. */
 export function Tick({ size = 12 }: { size?: number }) {

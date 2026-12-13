@@ -3,17 +3,17 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import { activeQuest, parseQuestOrigin, type ActiveQuest, type QuestOrigin } from '@/lib/quest-entry';
 import { useRegionScope } from '@/lib/region-scope';
-import { useRegion } from '@/lib/region-store';
+import { useTrailStart } from '@/lib/trail-start-store';
 import { useHerbdex } from '@/state/HerbdexProvider';
 
-/** The player's active, resumable quest from the region they chose and the discoveries they hold. Null until both are read. */
+/** The player's active, resumable quest: a trail they started, and the discoveries they hold. Null until both are read. */
 export function useActiveQuest(): ActiveQuest | null {
   const scope = useRegionScope();
-  const { region, ready: regionReady } = useRegion(scope);
+  const { started, ready: regionReady } = useTrailStart(scope);
   const { state, ready } = useHerbdex();
   return useMemo(
-    () => (regionReady && ready ? activeQuest({ regionId: region?.id ?? null, discoveries: state.discoveries }) : null),
-    [regionReady, ready, region?.id, state.discoveries],
+    () => (regionReady && ready ? activeQuest({ regionId: started.includes('us-ga') ? 'us-ga' : null, discoveries: state.discoveries }) : null),
+    [regionReady, ready, started, state.discoveries],
   );
 }
 

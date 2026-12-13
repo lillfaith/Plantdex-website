@@ -163,58 +163,10 @@ export function trailStopsForPlant(
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// FIELD QUESTS PAGE (the illustrated trail map). Pure view model; the page draws it and writes nothing.
+// FIELD QUESTS PAGE vocabulary. The view model itself is `field-quests-view.ts`.
 
 /** The order the five circles read in under the map. The trail's own order (which stop is recommended next) is `trailProgress`'s. */
 export const MAP_ORDER = ['woodland', 'wetland', 'meadow', 'wayside', 'garden'] as const;
 
+
 export type StopStatus = 'done' | 'current' | 'open';
-
-export interface FieldQuestsView {
-  /** Not started: Georgia is not the chosen region, so nothing is stamped and no stop is recommended. */
-  state: 'notStarted' | 'active' | 'complete';
-  done: number;
-  total: number;
-  stops: readonly { habitat: HabitatId; label: string; status: StopStatus; href: string; ariaLabel: string }[];
-  /** The one action under the circles. `href: null` means "start the trail" (choose Georgia), which is a button, not a link. */
-  cta: { label: string; href: string | null };
-  /** Up to two plants recorded in Georgia, from the recommended stop first. */
-  plants: readonly { herbId: string; commonName: string; cardHref: string; found: boolean }[];
-  /** The stop the quest recommends. Browsing another stop never changes this. */
-  recommended: HabitatId | null;
-}
-
-const STATUS_WORDS: Record<StopStatus, string> = { done: 'complete', current: 'current stop', open: 'not yet found' };
-
-export function fieldQuestsView(input: { regionId: string | null | undefined; discoveries: Readonly<Record<string, unknown>> }): FieldQuestsView {
-  const chosen = input.regionId === 'us-ga';
-  const progress = trailProgress(chosen ? input.discoveries : {}, 'us-ga');
-  const total = progress?.total ?? MAP_ORDER.length;
-  const open = chosen ? progress?.steps.find((step) => !step.done) : undefined;
-  const recommended = open && isHabitat(open.habitat) ? open.habitat : null;
-  const byId = new Map((progress?.steps ?? []).map((step) => [step.habitat, step]));
-  const stops = MAP_ORDER.map((habitat) => {
-    const step = byId.get(habitat);
-    const label = step?.label ?? habitat.charAt(0).toUpperCase() + habitat.slice(1);
-    const status: StopStatus = chosen && step?.done ? 'done' : habitat === recommended ? 'current' : 'open';
-    return { habitat, label, status, href: `${TRAIL_PATH}#${stepAnchor(habitat)}`, ariaLabel: `${label}, ${STATUS_WORDS[status]}` };
-  });
-  const done = stops.filter((stop) => stop.status === 'done').length;
-  const complete = chosen && Boolean(progress?.complete);
-  const state: FieldQuestsView['state'] = !chosen ? 'notStarted' : complete ? 'complete' : 'active';
-  const cta = state === 'notStarted'
-    ? { label: 'Start Georgia Habitat Trail', href: null }
-    : state === 'complete'
-      ? { label: 'View completed trail', href: TRAIL_PATH }
-      : { label: `Find a ${open?.label ?? 'plant'} plant`, href: questScanHref(recommended) };
-  // Plants: the recommended stop's not-yet-found species first, then any other open stop's, then (when nothing is open) the first found.
-  const ordered = [
-    ...(recommended ? (byId.get(recommended)?.tiles ?? []) : []),
-    ...(progress?.steps ?? []).filter((step) => step.habitat !== recommended).flatMap((step) => step.tiles),
-  ];
-  const seen = new Set<string>();
-  const unique = ordered.filter((tile) => (seen.has(tile.herbId) ? false : (seen.add(tile.herbId), true)));
-  const open1 = unique.filter((tile) => !tile.collected);
-  const plants = (open1.length > 0 ? open1 : unique).slice(0, 2).map((tile) => ({ herbId: tile.herbId, commonName: tile.commonName, cardHref: tile.cardHref, found: tile.collected }));
-  return { state, done, total, stops, cta, plants, recommended };
-}
