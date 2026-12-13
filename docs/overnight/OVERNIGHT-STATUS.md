@@ -75,3 +75,9 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 - Space: the real Scan reward is a full-screen modal <dialog class="pd-cel-dialog"> that hides the nav and sits above the page footer; measured at 390x844 no footer/blank band shows. Bottom padding is now 20px above the safe area. Earlier footer in my preview was an inline preview artifact, not the Scan path.
 - Verification limits: reward captured by mounting the real DiscoveryCelebration in the same dialog container with Scan's own `next` props, inside the real app shell. A true Scan-to-reward run needs a signed-in account + a live camera capture session; I did not fake either.
 - Left a coordinator-owned test untouched: `celebration-data-source.test.tsx` still passes because the sr-only "Collection N of M" text is kept.
+
+## Update: reward spacing pass
+- Final stage is one centred group (headline, art, result line, primary action) with ~28px between the result line and the button at 390x844 default text; the action row is sticky so it pins to the bottom only when the body must scroll (a backing appears only then, via a ResizeObserver check).
+- Field Card result line is "Field sighting logged."; Field Research line only when `lastResearch` recorded a completion after the celebration opened. Subtle gold/pink glow behind both cards.
+- Screen readers: the visible "N of M cards found" is aria-hidden and the sr-only "Collection N of M" is the only count in the accessible text; pinned by `DiscoveryCelebration.a11y.test.tsx` (also asserts the Field Card says no count).
+- Same verification limit as before: reward mounted in Scan's own dialog container, not a signed-in camera Scan run.

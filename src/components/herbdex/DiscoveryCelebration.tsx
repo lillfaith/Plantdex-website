@@ -273,6 +273,19 @@ export function DiscoveryCelebration({
   }, [rewardsOnScreen, barPhase, finalBarPhase, skipped]);
 
   const bodyRef = useRef<HTMLDivElement>(null);
+  // Whether the body has to scroll. Only then does the grouped footer need a backing, so scrolled content never runs under the button.
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const node = bodyRef.current;
+    if (!node) return;
+    const measure = () => setScrolls(node.scrollHeight > node.clientHeight + 1);
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    if (node.firstElementChild) observer.observe(node.firstElementChild);
+    return () => observer.disconnect();
+  }, [step]);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
   useEffect(() => {
@@ -414,6 +427,64 @@ export function DiscoveryCelebration({
   const gardenHref = gardenPlantHref(herb.id);
   const primaryHref = next ? (unlearned ? `${next.href}#card-mastery` : next.href) : null;
 
+  const footer = (
+      <div className={`pd-cel-foot ${last ? 'pd-cel-foot--grouped' : ''}`} data-scrolls={last && scrolls ? 'true' : undefined} data-celebration-destinations="true">
+        {!last && (
+          <button type="button" onClick={advance} data-celebration-primary="next" className="ff-btn ff-btn--primary ff-btn--block">
+            Next
+          </button>
+        )}
+        {last && (
+          <>
+            {next ? (
+              <Link
+                href={primaryHref ?? next.href}
+                onClick={next.onNavigate}
+                data-celebration-primary="continue"
+                className="ff-btn ff-btn--reward ff-btn--block"
+              >
+                {unlearned ? 'Learn my new card' : next.label} &rarr;
+              </Link>
+            ) : unlearned ? (
+              <button
+                type="button"
+                data-celebration-primary="continue"
+                onClick={() => {
+                  onClose();
+                  // After the dialog has actually closed, or the scroll happens under a modal.
+                  requestAnimationFrame(() => {
+                    document.getElementById('card-mastery')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  });
+                }}
+                className="ff-btn ff-btn--reward ff-btn--block"
+              >
+                Learn my new card &rarr;
+              </button>
+            ) : (
+              <button type="button" data-celebration-primary="continue" onClick={onClose} className="ff-btn ff-btn--reward ff-btn--block">
+                Keep exploring
+              </button>
+            )}
+            {/* Only destinations that are not the primary: with "Keep exploring" as the primary there is no second "Keep exploring". */}
+            {(inGarden || next || unlearned) && (
+              <div className="pd-cel-secondary" data-celebration-secondary="true">
+                {inGarden && (
+                  <Link href={gardenHref} onClick={onClose} className="pd-cel-quiet">
+                    Visit my Garden
+                  </Link>
+                )}
+                {(next || unlearned) && (
+                  <button type="button" onClick={onClose} className="pd-cel-quiet">
+                    {next ? next.dismissLabel : 'Keep exploring'}
+                  </button>
+                )}
+              </div>
+            )}
+          </>
+        )}
+      </div>
+  );
+
   return (
     <div className="ff-celebrate d2-reveal pd-cel text-center" data-celebration-step={step} data-celebration-first={firstDiscovery ? 'true' : 'false'}>
       <span aria-hidden="true" className="d2-spark" style={{ top: '16%', left: '14%' }} />
@@ -465,6 +536,7 @@ export function DiscoveryCelebration({
       </div>
 
       <div ref={bodyRef} className="pd-cel-body" key={step}>
+        <div className={last ? 'pd-cel-group' : 'contents'}>
         {step === 'card' && (
           <section className="pd-cel-stage" aria-labelledby="celebrate-title">
             {firstDiscovery ? (
@@ -627,7 +699,7 @@ export function DiscoveryCelebration({
                   {leveledUp ? ` · Level ${after.level}` : ''}
                 </>
               ) : (
-                <span data-celebration-changed="true">Recorded as a find · pays no XP</span>
+                <span data-celebration-changed="true">Field sighting logged.</span>
               )}
             </p>
             {!inGarden && researchMoved > 0 && (
@@ -637,64 +709,11 @@ export function DiscoveryCelebration({
             )}
           </section>
         )}
+        {last && footer}
+        </div>
       </div>
 
-      {/* Footer: exactly one filled primary per stage; everything else is a quiet text line. */}
-      <div className="pd-cel-foot" data-celebration-destinations="true">
-        {!last && (
-          <button type="button" onClick={advance} data-celebration-primary="next" className="ff-btn ff-btn--primary ff-btn--block">
-            Next
-          </button>
-        )}
-        {last && (
-          <>
-            {next ? (
-              <Link
-                href={primaryHref ?? next.href}
-                onClick={next.onNavigate}
-                data-celebration-primary="continue"
-                className="ff-btn ff-btn--reward ff-btn--block"
-              >
-                {unlearned ? 'Learn my new card' : next.label} &rarr;
-              </Link>
-            ) : unlearned ? (
-              <button
-                type="button"
-                data-celebration-primary="continue"
-                onClick={() => {
-                  onClose();
-                  // After the dialog has actually closed, or the scroll happens under a modal.
-                  requestAnimationFrame(() => {
-                    document.getElementById('card-mastery')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  });
-                }}
-                className="ff-btn ff-btn--reward ff-btn--block"
-              >
-                Learn my new card &rarr;
-              </button>
-            ) : (
-              <button type="button" data-celebration-primary="continue" onClick={onClose} className="ff-btn ff-btn--reward ff-btn--block">
-                Keep exploring
-              </button>
-            )}
-            {/* Only destinations that are not the primary: with "Keep exploring" as the primary there is no second "Keep exploring". */}
-            {(inGarden || next || unlearned) && (
-              <div className="pd-cel-secondary" data-celebration-secondary="true">
-                {inGarden && (
-                  <Link href={gardenHref} onClick={onClose} className="pd-cel-quiet">
-                    Visit my Garden
-                  </Link>
-                )}
-                {(next || unlearned) && (
-                  <button type="button" onClick={onClose} className="pd-cel-quiet">
-                    {next ? next.dismissLabel : 'Keep exploring'}
-                  </button>
-                )}
-              </div>
-            )}
-          </>
-        )}
-      </div>
+      {!last && footer}
     </div>
   );
 }
