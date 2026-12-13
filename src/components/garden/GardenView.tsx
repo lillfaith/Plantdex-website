@@ -24,6 +24,7 @@ import { StickyAction } from '../ui/StickyAction';
 import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
 import { herbalismHref, plantingFromSearch, revealFromSearch } from '@/lib/planting';
+import { CompanionPlaceholder } from '../CompanionPlaceholder';
 import { PlantingAnimation } from './PlantingAnimation';
 import { useGardenLight, useGardenSky } from './useGardenSky';
 import { SKY_PHASES } from '@/lib/garden-sky';
@@ -356,7 +357,7 @@ export function GardenView() {
                     <PixelIsland className="relative z-0" />
                   </>
                 ) : (
-                  <span className="d2-gsel__soon">?</span>
+                  <span className="d2-gsel__soon"><CompanionPlaceholder alt="" className="h-full w-full" /></span>
                 )}
               </Link>
               <div className="min-w-0 flex-1">

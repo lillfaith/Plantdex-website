@@ -11,6 +11,7 @@ import { tracksMastery } from '@/lib/mastery';
 import { assetPath } from '@/lib/asset-path';
 import { MysteryCard } from './MysteryCard';
 import { PlantSprite } from '../PlantSprite';
+import { CompanionPlaceholder } from '../CompanionPlaceholder';
 import { PixelIsland } from '../game/PixelIsland';
 import { hasSprite } from '@/lib/plant-sprites';
 import { Insignia } from '../ui/Insignia';
@@ -427,7 +428,7 @@ export function DiscoveryCelebration({
     companion === 'sprite' ? (
       <PlantSprite herbId={herb.id} stage="sprout" alt="" fit once={!direct} frozen={direct} />
     ) : (
-      <span aria-hidden="true" className="pd-cel-soon">?</span>
+      <span aria-hidden="true" className="pd-cel-soon"><CompanionPlaceholder alt="" className="h-full w-full" /></span>
     );
 
   const primaryHref = next ? (unlearned ? `${next.href}#card-mastery` : next.href) : null;

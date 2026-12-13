@@ -3205,7 +3205,7 @@ dialog.pd-cel-dialog:has(.ff-celebrate) .ff-celebrate { max-width: 26rem; margin
 .pd-cel-ground--small .pd-cel-companion { width: 3.25rem; animation: none; }
 .pd-cel-patch { position: absolute; inset-inline: 0; bottom: 0; height: 28%; background: #2a7142; box-shadow: inset 0 4px 0 #4fb066, inset 0 -4px 0 #256a3b;
   clip-path: polygon(0 40%, 4% 40%, 4% 20%, 10% 20%, 10% 0, 90% 0, 90% 20%, 96% 20%, 96% 40%, 100% 40%, 100% 100%, 0 100%); }
-.pd-cel-soon { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; border: 3px dashed var(--color-violet-400); color: var(--color-violet-200); font-weight: 800; font-size: 1.5rem; }
+.pd-cel-soon { display: block; width: 100%; aspect-ratio: 1; }
 @media (prefers-reduced-motion: reduce) {
   .pd-cel-stage, .pd-cel-companion { animation: none !important; }
   .pd-cel-reward-sprite { animation: none !important; }

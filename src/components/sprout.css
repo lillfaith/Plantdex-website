@@ -1,0 +1,18 @@
+/*
+ * THE PIXEL SPROUT: what stands where a plant's sprite should be but is not drawn yet. One pixel map, drawn from a single unit `--u`, so every place that needs
+ * a stand-in (the Garden bed, the shared companion placeholder, the selected-plant panel, the discovery reveal) shows the identical sprout at its own scale.
+ * The element is the stem's base pixel and sits where its parent puts it; the Garden bed uses --u: 4px, the shared placeholder 4px.
+ */
+.pixel-sprout { --u: 3px; position: absolute; display: block; width: var(--u); height: var(--u); margin-left: calc(var(--u) / -2); background: #3fae3a; transform-origin: 50% 100%;
+  box-shadow: 0 calc(var(--u) * -1) 0 #3fae3a,
+    0 calc(var(--u) * -2) 0 #3fae3a,
+    0 calc(var(--u) * -3) 0 #3fae3a,
+    calc(var(--u) * -1) calc(var(--u) * -3) 0 #7be05a,
+    calc(var(--u) * -2) calc(var(--u) * -3) 0 #7be05a,
+    calc(var(--u) * -2) calc(var(--u) * -4) 0 #7be05a,
+    calc(var(--u) * -3) calc(var(--u) * -4) 0 #7be05a,
+    calc(var(--u) * 1) calc(var(--u) * -4) 0 #7be05a,
+    calc(var(--u) * 2) calc(var(--u) * -4) 0 #7be05a,
+    calc(var(--u) * 2) calc(var(--u) * -5) 0 #7be05a,
+    calc(var(--u) * 3) calc(var(--u) * -5) 0 #7be05a,
+    calc(var(--u) * 1) calc(var(--u) * -3) 0 #3fae3a; }

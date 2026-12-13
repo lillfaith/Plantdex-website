@@ -59,12 +59,21 @@
 .d2-gscene__seed { position: absolute; z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; background: none; transform: translate(-50%, -100%); cursor: pointer; }
 .d2-gscene__seed::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 14px; height: 8px; margin-left: -7px; border-radius: 7px 7px 0 0; background: #6e4528; box-shadow: inset 0 -2px 0 #553419, inset 0 2px 0 #8a5a3c, 0 0 0 1px #2a1840; }
 
-/* A species with no sprite art yet keeps a small green pixel sprout in its bed. While the planting plays it springs up out of the mound once the soil has bounced
+/* A species with no sprite art yet keeps a green pixel sprout (twice its first size: 4 px pixels) in its bed. While the planting plays it springs up out of the mound once the soil has bounced
    (1800 ms); on any later visit it simply stands there, because the animation is gated on data-planting. */
-.d2-gscene__seed::before { content: ''; position: absolute; left: 50%; bottom: 15px; width: 2px; height: 2px; margin-left: -1px; background: #3fae3a; transform-origin: 50% 100%;
-  box-shadow: 0 -2px 0 #3fae3a, 0 -4px 0 #3fae3a, 0 -6px 0 #3fae3a,
-    -2px -6px 0 #7be05a, -4px -6px 0 #7be05a, -4px -8px 0 #7be05a, -6px -8px 0 #7be05a,
-    2px -8px 0 #7be05a, 4px -8px 0 #7be05a, 4px -10px 0 #7be05a, 6px -10px 0 #7be05a, 2px -6px 0 #3fae3a; }
+.d2-gscene__seed::before { content: ''; --u: 4px; position: absolute; left: 50%; bottom: 15px; width: var(--u); height: var(--u); margin-left: calc(var(--u) / -2); background: #3fae3a; transform-origin: 50% 100%;
+  box-shadow: 0 calc(var(--u) * -1) 0 #3fae3a,
+    0 calc(var(--u) * -2) 0 #3fae3a,
+    0 calc(var(--u) * -3) 0 #3fae3a,
+    calc(var(--u) * -1) calc(var(--u) * -3) 0 #7be05a,
+    calc(var(--u) * -2) calc(var(--u) * -3) 0 #7be05a,
+    calc(var(--u) * -2) calc(var(--u) * -4) 0 #7be05a,
+    calc(var(--u) * -3) calc(var(--u) * -4) 0 #7be05a,
+    calc(var(--u) * 1) calc(var(--u) * -4) 0 #7be05a,
+    calc(var(--u) * 2) calc(var(--u) * -4) 0 #7be05a,
+    calc(var(--u) * 2) calc(var(--u) * -5) 0 #7be05a,
+    calc(var(--u) * 3) calc(var(--u) * -5) 0 #7be05a,
+    calc(var(--u) * 1) calc(var(--u) * -3) 0 #3fae3a; }
 .d2-gscene__seed[data-planting='true']::before { animation: plant-sprout 500ms steps(6, end) 1800ms both; }
 @keyframes plant-sprout {
   0% { transform: scaleY(0); }
