@@ -101,7 +101,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
       <WhileAwayPanel />
 
       {/* ONE contextual next objective, with its card and its companion. */}
-      <div className={`rh-card rh-rise mt-3${compact ? ' !p-3' : ''}`}>
+      <div className={compact ? 'rh-card rh-rise mt-3 !p-3' : 'rh-card rh-rise mt-3'}>
         <p className="rh-tag">{tag}</p>
         {lead ? (
           <div className={`rh-thumbrow grid items-center ${compact ? 'mt-1 !gap-2 !grid-cols-[5.5rem_minmax(0,1fr)]' : 'mt-2 gap-3'}`}>
@@ -112,7 +112,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
             ) : (
                           <Image src={assetPath(lead.thumb)} alt={`The ${lead.commonName} card`} width={400} height={560} className="card-frame h-auto w-full -rotate-2 overflow-hidden rounded-[var(--radius-card)] shadow-card-lift" />
             )}
-            <div className={`rh-art relative min-w-0${compact ? ' !max-w-[7.25rem]' : ''}`}>
+            <div className={compact ? 'rh-art relative min-w-0 !max-w-[7.25rem]' : 'rh-art relative min-w-0'}>
               <span aria-hidden="true" className="pointer-events-none absolute -inset-x-3 -top-3 bottom-4 bg-[radial-gradient(closest-side,rgba(255,226,140,0.45),rgba(255,159,207,0.14)_62%,transparent_76%)]" />
               <div className="relative z-10 -mb-[20%] w-[120%] -translate-x-[8%] drop-shadow-[0_6px_10px_rgba(0,0,0,0.45)]">
                 <PlantSprite herbId={lead.id} stage={GARDEN_STAGE_BY_MASTERY[which === 'mastery' ? 'learned' : 'discovered']} fit alt={`Pixel-art portrait of ${lead.commonName}`} />
