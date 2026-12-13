@@ -10,7 +10,7 @@
 .plant-fx { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 6; pointer-events: none; }
 .plant-fx > * { position: absolute; display: block; }
 
-.plant-fx__packet { width: 40px; left: 8px; top: -92px; transform-origin: 50% 50%; animation: plant-packet 2200ms steps(14, end) both; }
+.plant-fx__packet { width: 80px; left: -28px; top: -124px; transform-origin: 50% 50%; animation: plant-packet 2200ms steps(14, end) both; }
 .plant-fx__packet svg { width: 100%; height: auto; display: block; image-rendering: pixelated; filter: none; }
 /* The packet appears above and to the right of the bed, turns until its mouth faces the soil while the seeds fall (300-800 ms), then lifts away. */
 @keyframes plant-packet {
@@ -25,7 +25,7 @@
 
 
 /* Seeds leave the packet's mouth (now facing down and left) and tumble onto the bed, one at a time. */
-.plant-fx__seed { width: 4px; height: 4px; left: 12px; top: -66px; background: #b8641c; box-shadow: inset -1px -1px 0 #7a3f10, 0 0 0 1px #2a1840; opacity: 0; animation: plant-seed 400ms steps(8, end) var(--delay) forwards; }
+.plant-fx__seed { width: 4px; height: 4px; left: -20px; top: -60px; background: #b8641c; box-shadow: inset -1px -1px 0 #7a3f10, 0 0 0 1px #2a1840; opacity: 0; animation: plant-seed 400ms steps(8, end) var(--delay) forwards; }
 @keyframes plant-seed {
   0% { opacity: 1; transform: translate(0, 0) rotate(0); }
   100% { opacity: 1; transform: translate(var(--dx), 60px) rotate(270deg); }

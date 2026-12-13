@@ -20,7 +20,6 @@ import { hasStageArt, spriteFor } from '@/lib/plant-sprites';
 import { useAuth } from '@/state/AuthProvider';
 import { useBossForms } from '@/lib/boss-forms';
 import { GrowthPlaceholder } from '../GrowthLoader';
-import { FirstUseHint } from '../ui/FirstUseHint';
 import { StickyAction } from '../ui/StickyAction';
 import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
@@ -392,7 +391,6 @@ export function GardenView() {
       )}
 
       <div className="px-4">
-      <FirstUseHint id="garden" />
 
       {total > 0 && (
         <details className="d2-glist mt-4">
@@ -424,7 +422,7 @@ export function GardenView() {
         <p className="mt-2 text-sm leading-relaxed text-violet-200">
           Find it — <strong className="text-gold-300">sprout</strong>. Learn its card —{' '}
           <strong className="text-gold-300">growing</strong>. Find it again —{' '}
-          <strong className="text-gold-300">flowering</strong>.
+          <strong className="text-gold-300">mastered</strong>.
         </p>
         <p className="mt-2 text-xs text-violet-400">
           Nothing grows by waiting. No watering, no timers. Your garden grows with every
