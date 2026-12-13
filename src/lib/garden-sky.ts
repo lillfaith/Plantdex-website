@@ -47,3 +47,33 @@ export function localMinutes(date: Date, timeZone?: string): number {
 export function skyPhaseAt(date: Date, timeZone?: string): SkyPhase {
   return skyPhaseForMinutes(localMinutes(date, timeZone));
 }
+
+/**
+ * HOW BRIGHT THE SCENE IS. The whole scene is a little darker at night and brightest in the afternoon, a gentle curve that stays readable at both ends:
+ * the floor (0.78) is dim but every sprite, bed number and the title still read clearly, and the peak (1.07) is a lift, not a wash-out.
+ * Piecewise-linear between these anchors, in minutes after local midnight; rounded to 0.01 so the value only changes a few times an hour.
+ */
+export const LIGHT_ANCHORS: ReadonlyArray<readonly [number, number]> = [
+  [0, 0.78],
+  [300, 0.78], // dawn begins
+  [480, 0.94], // morning
+  [840, 1.07], // 14:00, the brightest
+  [1020, 1.0], // dusk begins
+  [1200, 0.86], // night begins
+  [1320, 0.78],
+  [1440, 0.78],
+];
+
+export function lightForMinutes(minutes: number): number {
+  const m = ((Math.floor(minutes) % 1440) + 1440) % 1440;
+  for (let i = 1; i < LIGHT_ANCHORS.length; i++) {
+    const [m1, l1] = LIGHT_ANCHORS[i]!;
+    const [m0, l0] = LIGHT_ANCHORS[i - 1]!;
+    if (m <= m1) return Math.round((l0 + ((l1 - l0) * (m - m0)) / (m1 - m0)) * 100) / 100;
+  }
+  return 0.78;
+}
+
+export function lightAt(date: Date, timeZone?: string): number {
+  return lightForMinutes(localMinutes(date, timeZone));
+}

@@ -25,7 +25,8 @@ import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
 import { herbalismHref, plantingFromSearch, revealFromSearch } from '@/lib/planting';
 import { PlantingAnimation } from './PlantingAnimation';
-import { useGardenSky } from './useGardenSky';
+import { useGardenLight, useGardenSky } from './useGardenSky';
+import { SKY_PHASES } from '@/lib/garden-sky';
 import './garden-sky.css';
 import { PlantingCardReveal } from './PlantingCardReveal';
 
@@ -111,6 +112,7 @@ export function GardenView() {
   const [planting, setPlanting] = useState<string | null>(null);
   const [prompt, setPrompt] = useState<string | null>(null);
   const sky = useGardenSky();
+  const light = useGardenLight();
   // From the Seed Shelf the plant's card pops up first; planting begins when it is dismissed or its hold ends.
   const [revealing, setRevealing] = useState<string | null>(null);
   const handled = useRef(false);
@@ -165,9 +167,19 @@ export function GardenView() {
         data-tour="garden-bed"
         className="d2-gscene"
         data-sky={sky}
-        style={{ ['--garden-art' as string]: `url(${assetPath(`/env/garden22-${art.art}-sky.png`)})`, ['--garden-stars' as string]: `url(${assetPath('/env/garden22-stars.png')})` }}
+        style={{ ['--garden-art' as string]: `url(${assetPath(`/env/garden22-${art.art}-sky.png`)})`, ['--garden-light' as string]: light }}
       >
-        <span aria-hidden="true" className="d2-gscene__stars" />
+        {/* The sky, behind the scenery: one layer per phase, only the current one showing. Then the scenery art with its sky cut out. */}
+        {SKY_PHASES.map((phase) => (
+          <span
+            key={phase}
+            aria-hidden="true"
+            className="d2-gscene__skyfx"
+            data-phase={phase}
+            style={{ ['--skyfx' as string]: `url(${assetPath(`/env/garden22-skyfx-${phase}.png`)})` }}
+          />
+        ))}
+        <span aria-hidden="true" className="d2-gscene__art" />
         <div className="d2-gscene__title">
           <h2 className="d2-display">Your Garden</h2>
           <p aria-live="polite" className="d2-body">

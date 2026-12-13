@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { SKY_RECHECK_MS, skyPhaseAt, type SkyPhase } from '@/lib/garden-sky';
+import { lightAt, SKY_RECHECK_MS, skyPhaseAt, type SkyPhase } from '@/lib/garden-sky';
 
 /**
  * The Garden's sky phase, from the device clock. The clock is read on every check (never cached), so a changed time zone, a daylight-saving jump or a manual
@@ -29,4 +29,12 @@ const server = (): SkyPhase => 'night';
 
 export function useGardenSky(): SkyPhase {
   return useSyncExternalStore(subscribe, read, server);
+}
+
+const readLight = (): number => lightAt(new Date());
+const serverLight = (): number => 0.78;
+
+/** The scene's brightness for the device clock: dimmer at night, brightest in the afternoon. Same subscription and checks as the phase. */
+export function useGardenLight(): number {
+  return useSyncExternalStore(subscribe, readLight, serverLight);
 }

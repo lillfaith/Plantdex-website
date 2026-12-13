@@ -1,23 +1,33 @@
 /*
- * THE GARDEN SKY. The scene art (`garden22-*-sky.png`) has its baked night sky cut out, so this colour shows through it: nothing but the sky changes.
- * The phase colour is the scene's own background colour, which paints beneath the art; a one-and-a-half-second crossfade between phases, none under
- * reduced motion. The stars and the moon are a second layer, shown at night only. The title that sits in the sky switches to dark plum on the three light
- * skies so it stays legible; at night it keeps its existing ivory.
+ * THE GARDEN SKY. The scene art (`garden22-*-sky.png`) has its baked night sky cut out and is drawn as the `__art` layer; behind it sit four sky layers, one
+ * per phase, each a short gradient with its own pixel art (sun, clouds, crescent moon, stars) from `garden22-skyfx-*.png`. Only the current phase is visible;
+ * the others fade out, over one and a half seconds, instantly under reduced motion. The phase colour from `garden-sky.ts` sits in the middle of each
+ * gradient, so it is the dominant colour of the sky, and it is also the scene's background colour underneath.
+ *
+ * The whole scene is also a little darker at night and brightest in the afternoon (`--garden-light`, from `garden-sky.ts`). That is a brightness filter on the
+ * scene alone: the controls, the nav and every card below it are untouched, and the floor (0.78) keeps the sprites and the title clearly readable.
+ * The title keeps ivory in every phase and gets a plum outline so it reads on the light skies as well.
  */
-.d2-gscene[data-sky] { background-color: var(--garden-sky, #40375f); transition: background-color 1500ms ease; }
+.d2-gscene[data-sky] { background-image: none; background-color: var(--garden-sky, #40375f); transition: background-color 1500ms ease, filter 1500ms ease; filter: brightness(var(--garden-light, 0.78)) saturate(calc(0.9 + (var(--garden-light, 0.78) - 0.78) * 0.6)); }
 .d2-gscene[data-sky='dawn'] { --garden-sky: #e2bdd3; }
 .d2-gscene[data-sky='day'] { --garden-sky: #adcee0; }
 .d2-gscene[data-sky='dusk'] { --garden-sky: #ab8ac4; }
 .d2-gscene[data-sky='night'] { --garden-sky: #40375f; }
 
-.d2-gscene__stars { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--garden-stars) top / 100% 100% no-repeat; image-rendering: pixelated; opacity: 0; transition: opacity 1500ms ease; }
-.d2-gscene[data-sky='night'] .d2-gscene__stars { opacity: 1; }
+.d2-gscene__skyfx, .d2-gscene__art { position: absolute; inset: 0; pointer-events: none; image-rendering: pixelated; }
+.d2-gscene__skyfx { z-index: 0; opacity: 0; transition: opacity 1500ms ease; background-repeat: no-repeat; background-size: 100% 100%; }
+.d2-gscene__art { z-index: 0; background: var(--garden-art) top / 100% 100% no-repeat; }
+/* Gradient stops: darker at the top, the phase colour at 6.5% of the scene height, a lighter or warmer band at the horizon (13%). */
+.d2-gscene__skyfx[data-phase='dawn'] { background-image: var(--skyfx), linear-gradient(180deg, #b583b6 0%, #e2bdd3 6.5%, #f8b697 13%, #f8b697 100%); }
+.d2-gscene__skyfx[data-phase='day'] { background-image: var(--skyfx), linear-gradient(180deg, #6aa0ca 0%, #adcee0 6.5%, #d4eaf3 13%, #d4eaf3 100%); }
+.d2-gscene__skyfx[data-phase='dusk'] { background-image: var(--skyfx), linear-gradient(180deg, #6a4792 0%, #ab8ac4 6.5%, #ec9aa4 13%, #ec9aa4 100%); }
+.d2-gscene__skyfx[data-phase='night'] { background-image: var(--skyfx), linear-gradient(180deg, #211a3a 0%, #40375f 6.5%, #5b4d86 13%, #5b4d86 100%); }
+.d2-gscene[data-sky='dawn'] .d2-gscene__skyfx[data-phase='dawn'], .d2-gscene[data-sky='day'] .d2-gscene__skyfx[data-phase='day'],
+.d2-gscene[data-sky='dusk'] .d2-gscene__skyfx[data-phase='dusk'], .d2-gscene[data-sky='night'] .d2-gscene__skyfx[data-phase='night'] { opacity: 1; }
 
-.d2-gscene[data-sky='dawn'] .d2-gscene__title, .d2-gscene[data-sky='day'] .d2-gscene__title, .d2-gscene[data-sky='dusk'] .d2-gscene__title { text-shadow: 0 1px 0 rgb(255 255 255 / 0.35); }
-.d2-gscene[data-sky='dawn'] .d2-gscene__title h2, .d2-gscene[data-sky='day'] .d2-gscene__title h2, .d2-gscene[data-sky='dusk'] .d2-gscene__title h2,
-.d2-gscene[data-sky='dawn'] .d2-gscene__title p, .d2-gscene[data-sky='day'] .d2-gscene__title p, .d2-gscene[data-sky='dusk'] .d2-gscene__title p { color: #2a1a45; }
-.d2-gscene__title h2, .d2-gscene__title p { transition: color 1500ms ease; }
+.d2-gscene[data-sky] .d2-gscene__title { text-shadow: 0 2px 0 #2a1a45, 0 0 6px rgb(42 26 69 / 0.9), 0 0 12px rgb(42 26 69 / 0.6); }
+.d2-gscene[data-sky] .d2-gscene__title h2, .d2-gscene[data-sky] .d2-gscene__title p { color: #fff7e0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .d2-gscene[data-sky], .d2-gscene__stars, .d2-gscene__title h2, .d2-gscene__title p { transition: none; }
+  .d2-gscene[data-sky], .d2-gscene__skyfx { transition: none; }
 }

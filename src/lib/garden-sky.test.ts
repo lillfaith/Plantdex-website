@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { localMinutes, SKY_COLOR, SKY_RECHECK_MS, skyPhaseAt, skyPhaseForMinutes } from './garden-sky';
+import { lightForMinutes, localMinutes, SKY_COLOR, SKY_RECHECK_MS, skyPhaseAt, skyPhaseForMinutes } from './garden-sky';
 
 const at = (h: number, m: number) => h * 60 + m;
 const read = (p: string) => readFileSync(p, 'utf8');
@@ -53,6 +53,23 @@ describe('the zone helper agrees with itself across a daylight-saving change', (
   });
 });
 
+describe('the scene brightness curve', () => {
+  it('is dimmest at night, brightest in the afternoon, and never so dim or so bright that it stops being readable', () => {
+    const all = Array.from({ length: 1440 }, (_, m) => lightForMinutes(m));
+    expect(Math.min(...all)).toBeGreaterThanOrEqual(0.78);
+    expect(Math.max(...all)).toBeLessThanOrEqual(1.07);
+    expect(lightForMinutes(at(14, 0))).toBe(1.07);
+    expect(lightForMinutes(at(2, 0))).toBe(0.78);
+    expect(lightForMinutes(at(23, 0))).toBe(0.78);
+    expect(lightForMinutes(at(14, 0))).toBeGreaterThan(lightForMinutes(at(9, 0)));
+    expect(lightForMinutes(at(14, 0))).toBeGreaterThan(lightForMinutes(at(18, 0)));
+    expect(lightForMinutes(at(18, 0))).toBeGreaterThan(lightForMinutes(at(21, 0)));
+  });
+  it('is continuous: neighbouring minutes never jump', () => {
+    for (let m = 1; m < 1440; m++) expect(Math.abs(lightForMinutes(m) - lightForMinutes(m - 1))).toBeLessThanOrEqual(0.0101);
+  });
+});
+
 describe('what the sky does not read', () => {
   const lib = read('src/lib/garden-sky.ts').replace(/\/\*[\s\S]*?\*\//g, '');
   const hook = read('src/components/garden/useGardenSky.ts');
@@ -69,7 +86,8 @@ describe('what the sky does not read', () => {
   });
   it('crossfades, and changes instantly under reduced motion', () => {
     const css = read('src/components/garden/garden-sky.css');
-    expect(css).toMatch(/transition: background-color 1500ms/);
+    expect(css).toMatch(/transition: background-color 1500ms ease, filter 1500ms/);
     expect(css).toMatch(/prefers-reduced-motion: reduce[\s\S]*transition: none/);
+    expect(css).toContain('opacity 1500ms');
   });
 });
