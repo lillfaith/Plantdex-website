@@ -92,43 +92,49 @@ export function overcastOnsets(readings: readonly SkyReading[], range: { from: n
   return out;
 }
 
-export interface StationNote {
-  id: string;
-  at: number;
-  headline: string;
-  /** "Station KGVL, Gainesville (Georgia) · observed Sat 11:50 AM EST", in the DEVICE's time zone unless one is passed. */
-  where: string;
-  hours: number;
-}
-
-function observedLabel(at: number, now: number, timeZone?: string): string {
-  const day = now - at > 20 * HOUR ? { weekday: 'short' as const } : {};
-  const text = new Intl.DateTimeFormat('en-US', { timeZone, ...day, hour: 'numeric', minute: '2-digit' }).format(new Date(at));
-  const zone = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'short' }).formatToParts(new Date(at)).find((p) => p.type === 'timeZoneName')?.value ?? '';
-  return `${text} ${zone}`.trim();
+export interface WeatherForRules {
+  weather: { kind: 'overcast_onset'; startsAt: number; hours: number }[];
+  /** When the newest usable reading was observed, or null when there is nothing the rules may rely on (no feed, no readings, or a stale feed). */
+  weatherAt: number | null;
 }
 
 /**
- * The one weather-only note for an away interval, or null. `null` is the correct answer whenever the data cannot support a statement:
- * no feed, no usable readings, a stale feed, no interval, or no confirmed onset inside the interval.
+ * What the existing plant notification rules may take from a station feed: overcast onsets, and when the weather was last known.
+ * A feed that is missing, empty or stale gives `weatherAt: null`, which the engine reads as "weather unknown" and skips every weather rule.
+ * Nothing here names a plant or a station; it is weather, as the rules' own `signal_data` asks for.
  */
-export function stationNote(feed: StationFeed | null, interval: { start: number; end: number } | null, now: number, timeZone?: string): StationNote | null {
-  if (!feed || !interval || interval.end <= interval.start) return null;
+export function weatherForRules(feed: StationFeed | null, now: number): WeatherForRules {
+  if (!feed) return { weather: [], weatherAt: null };
   const readings = usableReadings(feed, now);
   const newest = readings[readings.length - 1];
-  if (!newest || now - newest.t > FEED_MAX_AGE_MS) return null;
-  const from = Math.max(interval.start, now - WINDOW_MS);
-  const to = Math.min(interval.end, now);
-  if (to <= from) return null;
-  const onsets = overcastOnsets(readings, { from, to });
-  const latest = onsets[onsets.length - 1];
-  if (!latest) return null;
-  const place = feed.station.name.split(',')[0]!.trim();
+  if (!newest || now - newest.t > FEED_MAX_AGE_MS) return { weather: [], weatherAt: null };
+  const weather = overcastOnsets(readings, { from: now - WINDOW_MS, to: now }).map((o) => ({ kind: 'overcast_onset' as const, startsAt: o.at, hours: o.hours }));
+  return { weather, weatherAt: newest.t };
+}
+
+export interface StationDiagnostics {
+  stationId: string;
+  stationName: string;
+  area: string;
+  fetchedAt: number;
+  readingCount: number;
+  newest: SkyReading | null;
+  onsets: OvercastOnset[];
+  /** The latest raw readings, newest first. */
+  recent: SkyReading[];
+}
+
+/** For the TEST diagnostics block only: the station, the timestamps and the raw readings behind a decision. Never rendered to players. */
+export function stationDiagnostics(feed: StationFeed, now: number, recent = 12): StationDiagnostics {
+  const readings = usableReadings(feed, now);
   return {
-    id: `station-overcast@${feed.station.id}@${latest.at}`,
-    at: latest.at,
-    headline: 'Skies turned overcast',
-    where: `Station ${feed.station.id}, ${place} (${feed.station.area}) · observed ${observedLabel(latest.at, now, timeZone)}`,
-    hours: latest.hours,
+    stationId: feed.station.id,
+    stationName: feed.station.name,
+    area: feed.station.area,
+    fetchedAt: feed.fetchedAt,
+    readingCount: readings.length,
+    newest: readings[readings.length - 1] ?? null,
+    onsets: overcastOnsets(readings, { from: now - WINDOW_MS, to: now }),
+    recent: readings.slice(-recent).reverse(),
   };
 }

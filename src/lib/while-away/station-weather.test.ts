@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { normalizeObservations, observationStationsUrl, pickStation, skyFromLayers, STATE_POINTS, stationCandidates, stationInfo } from '../../../supabase/functions/weather-observations/nws';
 import { SPECIES_STATES } from '../species-regions';
-import { FEED_MAX_AGE_MS, HOUR, overcastOnsets, parseFeed, stationNote, type SkyReading, type StationFeed } from './station-weather';
+import { FEED_MAX_AGE_MS, HOUR, overcastOnsets, parseFeed, stationDiagnostics, weatherForRules, type SkyReading, type StationFeed } from './station-weather';
 
 /** A REAL KGVL response (269 rows, 2026-12-10 to 2026-12-13), fetched from api.weather.gov and committed trimmed. */
 const REAL = JSON.parse(readFileSync('supabase/functions/weather-observations/fixtures/kgvl-2026-12-13.json', 'utf8'));
@@ -87,56 +87,52 @@ describe('overcast onsets on the real data', () => {
     expect(onsets.find((o) => new Date(o.at).toISOString().startsWith('2026-12-13T13:45'))!.hours).toBeGreaterThan(6);
   });
 
-  it('produces one factual note for the away interval, naming the station and the observation time', () => {
-    const note = stationNote(feed, { start: FETCHED - 8 * HOUR, end: FETCHED }, FETCHED, TZ);
-    expect(note).not.toBeNull();
-    expect(note!.headline).toBe('Skies turned overcast');
-    expect(note!.where).toMatch(/^Station KGVL, Gainesville \(Georgia\) · observed /);
-    expect(note!.where).toMatch(/8:45 AM EST/);
-    expect(note!.at).toBe(Date.parse('2026-12-13T13:45:00Z'));
-    expect(JSON.stringify(note)).not.toMatch(/dandelion|flower|bloom|rain|will|likely/i); // weather only: no plant, no prediction
+  it('hands the rules the onsets of the last 72 hours, and when the weather was last known', () => {
+    const w = weatherForRules(feed, FETCHED);
+    expect(w.weatherAt).toBe(readings.at(-1)!.t);
+    expect(w.weather.length).toBeGreaterThan(0);
+    expect(w.weather.every((e) => e.kind === 'overcast_onset' && e.hours >= 0)).toBe(true);
+    expect(w.weather.map((e) => new Date(e.startsAt).toISOString().slice(0, 16))).toContain('2026-12-13T13:45');
+    expect(JSON.stringify(w)).not.toMatch(/KGVL|Gainesville|Georgia/); // weather only: nothing about a station reaches the rules
   });
 
-  it('only counts onsets inside the away interval', () => {
-    // An interval that ends before the 13:45Z onset must not report it.
-    expect(stationNote(feed, { start: FETCHED - 8 * HOUR, end: Date.parse('2026-12-13T13:00:00Z') }, FETCHED)?.at).not.toBe(Date.parse('2026-12-13T13:45:00Z'));
-    expect(stationNote(feed, { start: FETCHED - 8 * HOUR, end: Date.parse('2026-12-13T16:00:00Z') }, FETCHED)?.at).toBe(Date.parse('2026-12-13T13:45:00Z'));
-  });
-
-  it('caps the evaluation at 72 hours however long the player was away', () => {
-    const note = stationNote(feed, { start: FETCHED - 30 * 24 * HOUR, end: FETCHED }, FETCHED);
-    expect(note).not.toBeNull();
-    expect(note!.at).toBeGreaterThanOrEqual(FETCHED - 72 * HOUR);
+  it('keeps the station, the timestamps and the raw readings for diagnostics', () => {
+    const d = stationDiagnostics(feed, FETCHED);
+    expect(d.stationId).toBe('KGVL');
+    expect(d.area).toBe('Georgia');
+    expect(d.recent).toHaveLength(12);
+    expect(d.recent[0]!.t).toBe(readings.at(-1)!.t);
+    expect(d.onsets.length).toBeGreaterThan(0);
   });
 });
 
-describe('missing or stale data produces NO note', () => {
-  const interval = { start: FETCHED - 8 * HOUR, end: FETCHED };
+describe('missing or stale data gives the rules NO weather', () => {
+  const none = { weather: [], weatherAt: null };
 
   it('no feed at all', () => {
-    expect(stationNote(null, interval, FETCHED)).toBeNull();
+    expect(weatherForRules(null, FETCHED)).toEqual(none);
   });
 
   it('a feed with no usable readings (every row had no sky data)', () => {
     const rowsWithoutSky = { features: REAL.features.filter((f: { properties: { cloudLayers: unknown[] } }) => f.properties.cloudLayers.length === 0) };
     const empty = { ...feed, readings: normalizeObservations(rowsWithoutSky, FETCHED) };
     expect(empty.readings).toHaveLength(0);
-    expect(stationNote(empty, interval, FETCHED)).toBeNull();
+    expect(weatherForRules(empty, FETCHED)).toEqual(none);
   });
 
-  it('a stale feed: the newest reading is older than the freshness limit, even though an onset exists in the interval', () => {
+  it('a stale feed: the newest reading is older than the freshness limit, even though onsets exist', () => {
     const later = FETCHED + FEED_MAX_AGE_MS + 60 * 60_000;
-    expect(stationNote(feed, { start: FETCHED - 8 * HOUR, end: later }, later)).toBeNull();
+    expect(weatherForRules(feed, later)).toEqual(none);
   });
 
-  it('an onset after a silence is skipped: the previous reading is too old to know when the sky changed', () => {
+  it('an onset after a silence is dropped: the previous reading is too old to know when the sky changed', () => {
     const sparse: SkyReading[] = [
       { t: FETCHED - 7 * HOUR, sky: 'broken' },
       { t: FETCHED - 2 * HOUR, sky: 'overcast' },
       { t: FETCHED - HOUR, sky: 'overcast' },
       { t: FETCHED - 5 * 60_000, sky: 'overcast' },
     ];
-    expect(stationNote({ ...feed, readings: sparse }, interval, FETCHED)).toBeNull();
+    expect(weatherForRules({ ...feed, readings: sparse }, FETCHED).weather).toEqual([]);
   });
 
   it('a lone overcast reading is not confirmed', () => {
@@ -145,12 +141,7 @@ describe('missing or stale data produces NO note', () => {
       { t: FETCHED - 30 * 60_000, sky: 'overcast' },
       { t: FETCHED - 5 * 60_000, sky: 'broken' },
     ];
-    expect(stationNote({ ...feed, readings: lone }, interval, FETCHED)).toBeNull();
-  });
-
-  it('no away interval, or an empty one', () => {
-    expect(stationNote(feed, null, FETCHED)).toBeNull();
-    expect(stationNote(feed, { start: FETCHED, end: FETCHED }, FETCHED)).toBeNull();
+    expect(weatherForRules({ ...feed, readings: lone }, FETCHED).weather).toEqual([]);
   });
 
   it('a malformed stored or returned feed is "no feed"', () => {

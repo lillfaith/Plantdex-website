@@ -47,6 +47,22 @@ export const PILOT_RULES: readonly WhileAwayRule[] = (pilot.rules as unknown as 
 /** Bumped when pilot wording or rules change, so a stored snapshot from older content is not reused. */
 export const CONTENT_VERSION = 'pilot-3';
 
+/**
+ * OWNER REVIEW DECISIONS, BY RULE ID. EMPTY, AND THAT IS THE POINT: every rule is still `draft_review`, so none may reach a player.
+ * A rule becomes player-facing only by an entry here (`'approved'`), made by the owner after reviewing its wording and its evidence.
+ * The TEST fixture and preview modes pass the draft pilot rules to the engine directly and label what they show; the player-facing
+ * feed asks `playerFacingRules`, which is why a draft rule cannot appear there however good the weather and the plant stage are.
+ */
+export const RULE_REVIEWS: Readonly<Record<string, 'approved'>> = Object.freeze({});
+
+export function isPlayerFacing(rule: Pick<WhileAwayRule, 'rule_id'>): boolean {
+  return RULE_REVIEWS[rule.rule_id] === 'approved';
+}
+
+export function playerFacingRules(rules: readonly WhileAwayRule[]): WhileAwayRule[] {
+  return rules.filter(isPlayerFacing);
+}
+
 /** The stage a rule needs is the end of its id: `9-sunset-leaf` needs a leaf-stage plant. */
 export function ruleStage(rule: Pick<WhileAwayRule, 'rule_id'>): FieldStage {
   const id = rule.rule_id;

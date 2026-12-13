@@ -11,12 +11,15 @@ import { ANONYMOUS_SCOPE } from '@/lib/first-run';
 import { assetPath } from '@/lib/asset-path';
 import type { OwnedCard } from '@/lib/while-away/engine';
 import { fixtureContext, fixtureRules, FIXTURE_REGION, scenarioFromSearch } from '@/lib/while-away/fixtures';
+import { PILOT_RULES, playerFacingRules } from '@/lib/while-away/rules';
+import { weatherForRules } from '@/lib/while-away/station-weather';
 import { whileAwayMode } from '@/lib/while-away/flag';
 import { glyphFor, type GlyphKind } from '@/lib/while-away/glyph';
 import { homePreviewForRule } from '@/lib/while-away/rules';
 import { attachAwayTracking } from '@/lib/while-away/session';
 import { loadFeed, type FeedResult } from '@/lib/while-away/store';
-import { StationPanel } from './StationPanel';
+import { StationDiagnostics } from './StationDiagnostics';
+import { useStationContext } from './useStationContext';
 
 /**
  * WHILE YOU WERE AWAY: one quiet panel on Home, below the main objective.
@@ -32,7 +35,6 @@ import { StationPanel } from './StationPanel';
 export function WhileAwayPanel() {
   const mode = whileAwayMode();
   if (mode === 'off') return null;
-  if (mode === 'station' || mode === 'station-preview') return <StationPanel preview={mode === 'station-preview'} />;
   return <Panel mode={mode} />;
 }
 
@@ -55,7 +57,7 @@ function ownedCards(discoveries: Record<string, string>, state: Parameters<typeo
   return out;
 }
 
-function Panel({ mode }: { mode: 'fixture' | 'on' }) {
+function Panel({ mode }: { mode: Exclude<ReturnType<typeof whileAwayMode>, 'off'> }) {
   const { state, ready } = useHerbdex();
   const { user } = useAuth();
   const scope = user?.id ?? ANONYMOUS_SCOPE;
@@ -80,6 +82,13 @@ function Panel({ mode }: { mode: 'fixture' | 'on' }) {
   // Expanding is display state only: it never reads, writes or recomputes the snapshot.
   const [expanded, setExpanded] = useState(false);
 
+  // STATION MODES: real NWS observations are INPUT to the existing plant rules, never a card of their own. `station` is the player-facing feed:
+  // only owner-approved rules (none yet) and only VERIFIED plant stages (no source exists, so none), so it is always empty today. `station-preview`
+  // is TEST: the draft pilot rules and FIXTURE stages, with the station facts in a diagnostics block.
+  const station = mode === 'station' || mode === 'station-preview';
+  const nowMs = useCallback(() => scenarioFromSearch(window.location.search).now ?? Date.now(), []);
+  const stationCtx = useStationContext(station && ready, nowMs);
+
   const compute = useCallback(
     (refresh: boolean) => {
       let kv: Storage;
@@ -90,6 +99,29 @@ function Panel({ mode }: { mode: 'fixture' | 'on' }) {
       }
       const { scenario, now: fixedNow } = scenarioFromSearch(window.location.search);
       const now = fixedNow ?? Date.now();
+      if (station) {
+        const preview = mode === 'station-preview';
+        if (!stationCtx.feed || !stationCtx.stateCode) {
+          feed.set({ rows: [], snapshotAt: null, built: false });
+          return;
+        }
+        const regionId = `us-${stationCtx.stateCode.toLowerCase()}`; // an unsupported region has no solar place, so the engine skips it
+        const weather = weatherForRules(stationCtx.feed, now);
+        feed.set(
+          loadFeed({
+            kv,
+            scope,
+            regionId,
+            owned,
+            context: { regionId, ...weather, stages: preview ? fixtureContext('morning', now).stages : [] },
+            now,
+            refresh,
+            basis: preview ? 'fixture' : 'live',
+            rules: preview ? PILOT_RULES : playerFacingRules(PILOT_RULES),
+          }),
+        );
+        return;
+      }
       const live = mode === 'on'; // reserved: no live inputs exist, so there is no context
       feed.set(
         loadFeed({
@@ -105,7 +137,7 @@ function Panel({ mode }: { mode: 'fixture' | 'on' }) {
         }),
       );
     },
-    [mode, scope, owned, feed],
+    [mode, station, scope, owned, feed, stationCtx.feed, stationCtx.stateCode],
   );
 
   const latest = useRef(compute);
@@ -130,7 +162,11 @@ function Panel({ mode }: { mode: 'fixture' | 'on' }) {
     compute(false);
   }, [ready, compute]);
 
-  if (!view || view.rows.length === 0) return null;
+  const diagnostics =
+    mode === 'station-preview' && stationCtx.feed ? (
+      <StationDiagnostics feed={stationCtx.feed} now={nowMs()} rules={`${PILOT_RULES.length} draft pilot rules (TEST only)`} stages="FIXTURE stages (no real field-stage source exists)" />
+    ) : null;
+  if (!view || view.rows.length === 0) return diagnostics; // nothing qualifies: no panel
   const stamp = view.snapshotAt
     ? new Date(view.snapshotAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
     : null;
@@ -140,6 +176,7 @@ function Panel({ mode }: { mode: 'fixture' | 'on' }) {
   const hidden = total - 1;
 
   return (
+    <>
     <section aria-labelledby="while-away-heading" data-while-away={mode} data-expanded={expanded ? 'true' : 'false'} className="mt-3">
       <div className="flex flex-wrap items-center justify-between gap-x-2">
         <h2 id="while-away-heading" className="text-[0.72rem] font-bold tracking-[0.12em] text-violet-300/80 uppercase">
@@ -205,10 +242,12 @@ function Panel({ mode }: { mode: 'fixture' | 'on' }) {
         })}
       </ul>
       <p className="mt-1.5 text-xs text-violet-300/80" data-while-away-stamp="true">
-        {mode === 'fixture' ? 'TEST fixture data. ' : ''}
+        {mode === 'fixture' ? 'TEST fixture data. ' : mode === 'station-preview' ? 'TEST preview: real weather, sample plant stages. ' : ''}
         {stamp ? `Updated ${stamp}` : ''}
       </p>
     </section>
+    {diagnostics}
+    </>
   );
 }
 
