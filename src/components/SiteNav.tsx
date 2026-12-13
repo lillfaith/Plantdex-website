@@ -30,7 +30,7 @@ const LINKS: { href: string; label: string; icon: IconName; also?: string[]; sca
   { href: '/herbdex', label: 'Collection', icon: 'herbdex' },
   { href: '/scan', label: 'Scan', icon: 'scan', scan: true },
   { href: '/garden', label: 'Garden', icon: 'garden', also: ['/seasons', '/seed-shelf'] },
-  { href: '/learn', label: 'Explore', icon: 'compass', also: ['/quests', '/journal'] },
+  { href: '/learn', label: 'World', icon: 'compass', also: ['/quests', '/journal'] },
 ];
 
 function isActive(pathname: string, link: { href: string; also?: string[] }): boolean {

@@ -11,14 +11,14 @@ describe('primary navigation (D2.3: five tabs)', () => {
     expect(code).not.toMatch(/label: 'Cards'/);
   });
 
-  it('is exactly Home, Collection, Scan, Garden, Explore, and the Scan tab is the raised key', () => {
+  it('is exactly Home, Collection, Scan, Garden, World, and the Scan tab is the raised key', () => {
     const labels = [...code.matchAll(/label: '([^']+)'/g)].map((m) => m[1]);
-    expect(labels).toEqual(['Home', 'Collection', 'Scan', 'Garden', 'Explore']);
+    expect(labels).toEqual(['Home', 'Collection', 'Scan', 'Garden', 'World']);
     expect(code).toMatch(/scan: true/);
     expect(code).not.toMatch(/NEXT_PUBLIC_NAV_LAYOUT|MORE_HREFS/);
   });
 
-  it('Explore stays lit for Quests and Journal, which lost their own tabs', () => {
+  it('World stays lit for Quests and Journal, which lost their own tabs', () => {
     expect(code).toMatch(/also: \['\/quests', '\/journal'\]/);
     expect(readFileSync('src/app/learn/page.tsx', 'utf8')).toMatch(/href: '\/quests'[\s\S]*href: '\/journal'/);
   });
