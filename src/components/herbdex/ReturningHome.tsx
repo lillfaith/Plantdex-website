@@ -15,6 +15,7 @@ import { PixelIsland } from '../game/PixelIsland';
 import { stageForState } from '@/lib/garden';
 import { Insignia } from '../ui/Insignia';
 import { PlantSprite } from '../PlantSprite';
+import { WhileAwayPanel } from '../while-away/WhileAwayPanel';
 import { recentFinds } from '@/lib/profile-stats';
 import { CardOfTheDay } from '@/components/coins/CardOfTheDay';
 import { getCollectibleCard } from '@/lib/deck';
@@ -176,6 +177,9 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
           {primary.label}
         </Link>
       </div>
+
+      {/* TEST pilot (flag NEXT_PUBLIC_WHILE_AWAY, off by default): a quiet panel under the main objective. */}
+      <WhileAwayPanel />
 
       {/* Secondary to the objective above: compact, directly beneath it. */}
       <CardOfTheDay className="mt-4" />

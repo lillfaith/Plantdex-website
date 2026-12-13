@@ -1,0 +1,117 @@
+/**
+ * LOCAL SOLAR EVENTS, COMPUTED ON THE DEVICE. NO NETWORK, NO CLOCK READ.
+ *
+ * Sunrise, sunset and solar noon for a calendar date at a latitude/longitude, from the standard
+ * "Almanac for Computers" algorithm (accurate to a couple of minutes, which is what a
+ * "the sun set while you were away" line needs). It is deterministic: the same inputs give the same
+ * instants on every device, which is what lets the Home panel's tests pin real values.
+ *
+ * SCOPE. The algorithm returns UTC hours for the date; for longitudes west of Greenwich in the
+ * Americas those land on the same UTC date as the local date, which is the only region supported
+ * (Georgia). `supportsRegion` states that boundary rather than hiding it.
+ *
+ * DST needs nothing here: instants are UTC. The local CALENDAR DATE of an instant comes from `Intl`
+ * with the region's IANA zone (`localYmd`), so a spring-forward or fall-back day is still one date.
+ */
+
+export interface Ymd {
+  y: number;
+  m: number;
+  d: number;
+}
+
+export interface SolarDay {
+  sunrise: number;
+  sunset: number;
+  solarNoon: number;
+}
+
+const RAD = Math.PI / 180;
+const ZENITH = 90.833; // official: sun's upper limb at the horizon, with refraction
+
+function dayOfYear({ y, m, d }: Ymd): number {
+  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 0)) / 86_400_000);
+}
+
+function norm(value: number, mod: number): number {
+  return ((value % mod) + mod) % mod;
+}
+
+function eventUtcHours(date: Ymd, lat: number, lon: number, rising: boolean): number | null {
+  const lngHour = lon / 15;
+  const n = dayOfYear(date);
+  const t = n + ((rising ? 6 : 18) - lngHour) / 24;
+  const meanAnomaly = 0.9856 * t - 3.289;
+  const trueLon = norm(
+    meanAnomaly + 1.916 * Math.sin(meanAnomaly * RAD) + 0.02 * Math.sin(2 * meanAnomaly * RAD) + 282.634,
+    360,
+  );
+  let ra = norm(Math.atan(0.91764 * Math.tan(trueLon * RAD)) / RAD, 360);
+  ra += Math.floor(trueLon / 90) * 90 - Math.floor(ra / 90) * 90;
+  ra /= 15;
+  const sinDec = 0.39782 * Math.sin(trueLon * RAD);
+  const cosDec = Math.cos(Math.asin(sinDec));
+  const cosH = (Math.cos(ZENITH * RAD) - sinDec * Math.sin(lat * RAD)) / (cosDec * Math.cos(lat * RAD));
+  if (cosH > 1 || cosH < -1) return null; // sun never rises or sets that day (not reachable in Georgia)
+  const hourAngle = (rising ? 360 - Math.acos(cosH) / RAD : Math.acos(cosH) / RAD) / 15;
+  const localMeanTime = hourAngle + ra - 0.06571 * t - 6.622;
+  return norm(localMeanTime - lngHour, 24);
+}
+
+/** Sunrise, sunset and solar noon (UTC ms) for one calendar date, or null at a polar edge. */
+export function solarDay(date: Ymd, lat: number, lon: number): SolarDay | null {
+  const rise = eventUtcHours(date, lat, lon, true);
+  const set = eventUtcHours(date, lat, lon, false);
+  if (rise === null || set === null) return null;
+  const base = Date.UTC(date.y, date.m - 1, date.d);
+  const sunrise = base + rise * 3_600_000;
+  let sunset = base + set * 3_600_000;
+  if (sunset < sunrise) sunset += 86_400_000; // sets after UTC midnight
+  return { sunrise, sunset, solarNoon: (sunrise + sunset) / 2 };
+}
+
+/** The local calendar date of an instant in an IANA zone. */
+export function localYmd(ms: number, timeZone: string): Ymd {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(
+    new Date(ms),
+  );
+  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
+  return { y: get('year'), m: get('month'), d: get('day') };
+}
+
+export function addDays(date: Ymd, days: number): Ymd {
+  const next = new Date(Date.UTC(date.y, date.m - 1, date.d + days));
+  return { y: next.getUTCFullYear(), m: next.getUTCMonth() + 1, d: next.getUTCDate() };
+}
+
+export interface Place {
+  regionId: string;
+  timeZone: string;
+  lat: number;
+  lon: number;
+}
+
+/** The only place with solar support today: the launched region, Georgia (approximate state centre). */
+export const PLACES: readonly Place[] = [{ regionId: 'us-ga', timeZone: 'America/New_York', lat: 32.75, lon: -83.4 }];
+
+export function placeFor(regionId: string | null | undefined): Place | null {
+  return PLACES.find((place) => place.regionId === regionId) ?? null;
+}
+
+export function supportsRegion(regionId: string | null | undefined): boolean {
+  return placeFor(regionId) !== null;
+}
+
+/** Every solar day that could matter between two instants (a day either side, then filtered by the caller). */
+export function solarDaysBetween(from: number, to: number, place: Place): SolarDay[] {
+  const first = addDays(localYmd(from, place.timeZone), -1);
+  const last = addDays(localYmd(to, place.timeZone), 1);
+  const days: SolarDay[] = [];
+  for (let cursor = first, guard = 0; guard < 12; guard += 1) {
+    const day = solarDay(cursor, place.lat, place.lon);
+    if (day) days.push(day);
+    if (cursor.y === last.y && cursor.m === last.m && cursor.d === last.d) break;
+    cursor = addDays(cursor, 1);
+  }
+  return days;
+}
