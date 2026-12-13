@@ -10,22 +10,27 @@
 .plant-fx { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 6; pointer-events: none; }
 .plant-fx > * { position: absolute; display: block; }
 
-.plant-fx__packet { width: 28px; left: -14px; top: -62px; transform-origin: 50% 100%; animation: plant-packet 1500ms steps(6, end) both; }
-.plant-fx__packet svg { width: 100%; height: auto; display: block; image-rendering: pixelated; }
+.plant-fx__packet { width: 40px; left: 8px; top: -92px; transform-origin: 50% 50%; animation: plant-packet 1500ms steps(10, end) both; }
+.plant-fx__packet svg { width: 100%; height: auto; display: block; image-rendering: pixelated; filter: none; }
+/* The packet appears above and to the right of the bed, turns until its mouth faces the soil while the seeds fall (300-800 ms), then lifts away. */
 @keyframes plant-packet {
-  0% { transform: translateY(0) rotate(0); opacity: 1; }
-  20% { transform: translateY(-6px) rotate(32deg); opacity: 1; }
-  50% { transform: translateY(-6px) rotate(32deg); opacity: 1; }
-  60%, 100% { transform: translateY(-2px) rotate(32deg); opacity: 0; }
+  0% { transform: translate(6px, 8px) rotate(0) scale(0.6); opacity: 0; }
+  10% { transform: translate(0, 0) rotate(-10deg) scale(1); opacity: 1; }
+  20% { transform: translate(0, 0) rotate(-45deg) scale(1); opacity: 1; }
+  35% { transform: translate(0, 0) rotate(-100deg) scale(1); opacity: 1; }
+  45%, 55% { transform: translate(0, 0) rotate(-130deg) scale(1); opacity: 1; }
+  63% { transform: translate(0, -4px) rotate(-130deg) scale(1); opacity: 1; }
+  73%, 100% { transform: translate(0, -10px) rotate(-130deg) scale(0.9); opacity: 0; }
 }
 
-.plant-fx__seed { width: 4px; height: 4px; left: 4px; top: -40px; background: #b8641c; box-shadow: inset -1px -1px 0 #7a3f10, 0 0 0 1px #2a1840; opacity: 0; animation: plant-seed 200ms steps(4, end) var(--delay) both; }
+/* Seeds leave the packet's mouth (now facing down and left) and tumble onto the bed, one at a time. */
+.plant-fx__seed { width: 4px; height: 4px; left: 12px; top: -66px; background: #b8641c; box-shadow: inset -1px -1px 0 #7a3f10, 0 0 0 1px #2a1840; opacity: 0; animation: plant-seed 200ms steps(4, end) var(--delay) forwards; }
 @keyframes plant-seed {
   0% { opacity: 1; transform: translate(0, 0) rotate(0); }
-  100% { opacity: 1; transform: translate(var(--dx), 36px) rotate(270deg); }
+  100% { opacity: 1; transform: translate(var(--dx), 60px) rotate(270deg); }
 }
 
-.plant-fx__soil { width: 3px; height: 3px; left: -2px; top: -4px; background: #6e4528; box-shadow: 0 0 0 1px #2a1840; opacity: 0; animation: plant-soil 280ms steps(4, end) var(--delay) both; }
+.plant-fx__soil { width: 3px; height: 3px; left: -2px; top: -4px; background: #6e4528; box-shadow: 0 0 0 1px #2a1840; opacity: 0; animation: plant-soil 280ms steps(4, end) var(--delay) forwards; }
 @keyframes plant-soil {
   0% { opacity: 1; transform: translate(var(--dx), 0); }
   45% { opacity: 1; transform: translate(var(--dx), -7px); }

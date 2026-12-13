@@ -23,7 +23,7 @@ export function PlantingAnimation({ scientificName, artPending, onDone }: { scie
         <SeedPacket recipe={packetForSpecies(scientificName)} alt="" />
       </span>
       {Array.from({ length: SEED_COUNT }, (_, i) => (
-        <span key={`seed-${i}`} className="plant-fx__seed" style={{ ['--delay' as string]: `${seedStartMs(i)}ms`, ['--dx' as string]: `${(i - 1.5) * 5}px` }} />
+        <span key={`seed-${i}`} className="plant-fx__seed" style={{ ['--delay' as string]: `${seedStartMs(i)}ms`, ['--dx' as string]: `${-12 + (i - 1.5) * 3}px` }} />
       ))}
       {Array.from({ length: SOIL_COUNT }, (_, i) => (
         <span key={`soil-${i}`} className="plant-fx__soil" style={{ ['--delay' as string]: `${PLANTING_TIMELINE.seedsEnd + i * 20}ms`, ['--dx' as string]: `${(i - 2) * 6}px` }} />
