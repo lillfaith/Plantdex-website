@@ -1,5 +1,5 @@
 /* The scan's three-step line. Compact: one row, no card. The one animation is the indeterminate bar while a photo is being identified. */
-.scan-steps { display: flex; align-items: flex-start; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.scan-steps { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 6px; padding: 0 52px 0 0; /* clear of the fixed trophy control at the top right */ list-style: none; }
 .scan-steps > li { position: relative; display: flex; flex: 1 1 0; min-width: 0; flex-direction: column; gap: 4px; padding-top: 2px; font-size: 0.78rem; line-height: 1.2; font-weight: 700; color: var(--color-violet-300); }
 .scan-steps__mark { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 9999px; border: 2px solid currentColor; font-size: 0.72rem; font-weight: 800; }
 .scan-steps > li { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; }
