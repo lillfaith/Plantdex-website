@@ -50,7 +50,8 @@ export function ScanStageCapture({
             disabled={busy || outOfScans}
             data-stage-primary={primary}
             onClick={primary === 'continue' ? onContinue : onIdentify}
-            className="arcade-key inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full holo-fill px-6 text-base font-extrabold tracking-wide text-plum-900 disabled:cursor-not-allowed disabled:opacity-80"
+            data-continue-weight={primary === 'continue' && photoCount < 2 ? 'secondary' : 'primary'}
+            className="scan-continue disabled:cursor-not-allowed disabled:opacity-80"
           >
             {outOfScans ? 'Daily limit reached' : primary === 'continue' ? `Continue with ${photoCount} ${photoCount === 1 ? 'photo' : 'photos'}` : 'Identify'}
           </button>

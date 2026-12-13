@@ -10,12 +10,12 @@ export type ScanStage = 'idle' | 'preparing' | 'identifying';
 
 export const WAITING_COPY = {
   preparing: {
-    title: 'Preparing photo…',
+    title: 'Checking your photos',
     detail: 'Resizing it and removing its location data on your device.',
     fill: '15%',
   },
   identifying: {
-    title: 'Identifying…',
+    title: 'Checking your photos',
     detail: 'Sent for identification. This usually takes a few seconds.',
     fill: '65%',
   },

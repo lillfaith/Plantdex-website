@@ -609,7 +609,8 @@ export function ScanPanel() {
   const scanStage = stageFor({
     photoCount: photos.length,
     minimum: requiredPhotos,
-    consentNeeded: consentPending,
+    // The send sheet is ALWAYS the step between review and the network: an explicit Send tap starts every upload.
+    consentNeeded: true,
     consentRequested,
     busy,
     hasResult: !!result,
@@ -658,7 +659,7 @@ export function ScanPanel() {
             key={cameraKey}
             stage={scanStage === 'review' ? 'review' : 'capture'}
             photoCount={photos.length}
-            consentNeeded={consentPending}
+            consentNeeded
             busy={busy}
             outOfScans={outOfScans}
             onPhotos={setPhotos}
@@ -691,13 +692,7 @@ export function ScanPanel() {
             <FirstScanAgreement
               declined={agreement.declined}
               onDecline={agreement.decline}
-              onAccept={() => {
-                agreement.accept();
-                if (!consent.required || consent.accepted) {
-                  setConsentRequested(false);
-                  void run(photos);
-                }
-              }}
+              onAccept={() => agreement.accept()}
             />
           </div>
         )}
@@ -725,7 +720,7 @@ export function ScanPanel() {
         </p>
       </section>
 
-      {!showCapture && scanStage !== 'consent' && <ScanGoal progress={progress} ready={ready} allowance={allowance} />}
+      {!showCapture && scanStage !== 'consent' && !busy && <ScanGoal progress={progress} ready={ready} allowance={allowance} />}
 
       {/*
         THE ANSWER REGION, AND WHY IT IS ONE ELEMENT.
@@ -745,7 +740,7 @@ export function ScanPanel() {
       */}
       <div ref={answerRef} className="scroll-mt-4 space-y-5">
         {/* Unconditional, and above every result. Never gated on a score. */}
-        {!cautionInList && scanStage !== 'consent' && <ScanCaution />}
+        {!cautionInList && scanStage !== 'consent' && !busy && <ScanCaution />}
 
         {/*
           WHAT IS HAPPENING, WHERE THE ANSWER WILL BE.
@@ -972,6 +967,36 @@ export function ScanPanel() {
                   side by side. A card the player has not collected is NOT drawn (the reveal is held
                   back, see below), so its place is a locked tile; a collected one shows its thumb.
                 */}
+
+                {/*
+                  WHAT THE EVIDENCE SUPPORTS, BEFORE THE LIST THAT SUPPORTS IT.
+
+                  The heading used to be "Possible matches" or "Not sure about this one" — a
+                  label for the SHAPE of the result rather than an answer to the question the
+                  player asked. Everything needed to draw the conclusion was on screen and
+                  nobody drew it: five Oxalis binomials mean the identifier agrees about the
+                  genus and disagrees about the species, and working that out was left to a
+                  person standing in a field.
+
+                  `summariseScan` is pure and lives beside the matcher, so the sentence here
+                  cannot disagree with the rows below it. It claims the highest level the
+                  result supports and no higher — and it NEVER reads card eligibility to
+                  decide what is true. See `scan-summary.ts`.
+                */}
+                <h3 data-result-headline="true" className="font-display text-center text-2xl leading-tight font-extrabold text-violet-50 [overflow-wrap:anywhere]">
+                  {/* A question, always: confirming records a sighting; it never establishes botanical certainty. */}
+                  {summary.headline}
+                  {summary.level !== 'none' ? '?' : ''}
+                </h3>
+                <p className="mt-1 text-center text-sm font-semibold text-violet-200">{summary.qualifier}</p>
+                {summary.level !== 'none' && result.candidates[0] && (
+                  <p data-match-pct="true" className="mt-1 text-center text-xs font-bold text-violet-100">
+                    Match {Math.round(result.candidates[0].score * 100)}%
+                    <span className="font-semibold text-violet-300"> &middot; a suggestion, not a confirmed identification</span>
+                  </p>
+                )}
+                {summary.detail && <p className="mt-1 text-center text-sm leading-relaxed text-violet-300">{summary.detail}</p>}
+
                 {(preview || result.candidates[0]?.match.confirmable) && (
                   <div data-scan-compare="true" className="pd-compare">
                     {preview && (
@@ -996,36 +1021,6 @@ export function ScanPanel() {
                     })()}
                   </div>
                 )}
-
-                {/*
-                  WHAT THE EVIDENCE SUPPORTS, BEFORE THE LIST THAT SUPPORTS IT.
-
-                  The heading used to be "Possible matches" or "Not sure about this one" — a
-                  label for the SHAPE of the result rather than an answer to the question the
-                  player asked. Everything needed to draw the conclusion was on screen and
-                  nobody drew it: five Oxalis binomials mean the identifier agrees about the
-                  genus and disagrees about the species, and working that out was left to a
-                  person standing in a field.
-
-                  `summariseScan` is pure and lives beside the matcher, so the sentence here
-                  cannot disagree with the rows below it. It claims the highest level the
-                  result supports and no higher — and it NEVER reads card eligibility to
-                  decide what is true. See `scan-summary.ts`.
-                */}
-                <h3 data-result-headline="true" className="font-display text-2xl leading-tight font-extrabold text-gold-plate [overflow-wrap:anywhere]">
-                  {/* A question, always: confirming records a sighting; it never establishes botanical certainty. */}
-                  {summary.headline}
-                  {summary.level !== 'none' ? '?' : ''}
-                </h3>
-                <div aria-hidden="true" className="pixel-rule mt-2 w-16" />
-                <p className="mt-2 text-sm font-semibold text-violet-200">{summary.qualifier}</p>
-                {summary.level !== 'none' && result.candidates[0] && (
-                  <p data-match-pct="true" className="mt-1 text-xs font-bold text-violet-100">
-                    Match {Math.round(result.candidates[0].score * 100)}%
-                    <span className="font-semibold text-violet-300"> &middot; a suggestion, not a confirmed identification</span>
-                  </p>
-                )}
-                {summary.detail && <p className="mt-1 text-sm leading-relaxed text-violet-300">{summary.detail}</p>}
                 {/*
                   WHAT A FIND IS, SAID WHERE THE FIND IS MADE — and the case this closes is
                   not the cheat it looks like.
@@ -1056,14 +1051,8 @@ export function ScanPanel() {
 
                 {/* The caution sits immediately above the actions it qualifies; same component, same words, never gated on a score. */}
                 <div className="mt-5"><ScanCaution /></div>
-                <h4
-                  className="mt-5 scroll-mt-24 text-[0.72rem] font-bold tracking-[0.1em] text-violet-300 uppercase"
-                >
-                  Best matches
-                </h4>
-
-                <ul className="mt-2 space-y-3">
-                  {result.candidates.slice(0, VISIBLE_CANDIDATES).map((candidate, index) => {
+                {(() => {
+                  const rows = result.candidates.slice(0, VISIBLE_CANDIDATES).map((candidate, index) => {
                     /*
                      * Which row gets the full "related, but a different species" explanation.
                      * A property of the LIST rather than of a row, so it is resolved against
@@ -1131,7 +1120,7 @@ export function ScanPanel() {
                           three separate lines it replaced. Stacking them is what makes the
                           compaction actually compact.
                         */}
-                        <div className="flex flex-col gap-y-1">
+                        {!leads && (<div className="flex flex-col gap-y-1">
                           {/*
                             THE BINOMIAL LEADS, ALWAYS.
 
@@ -1161,7 +1150,7 @@ export function ScanPanel() {
                               </span>
                             )}
                           </span>
-                        </div>
+                        </div>)}
 
                         {/*
                           THAT AN ENTRY EXISTS, WITHOUT SAYING WHICH ONE.
@@ -1335,7 +1324,7 @@ export function ScanPanel() {
                               setChecking({ herb, candidate });
                               traitsRef.current?.showModal();
                             }}
-                            className="mt-2.5 min-h-11 w-full rounded-full border border-violet-500 bg-violet-600/15 px-4 text-sm font-bold text-violet-100 transition-colors hover:bg-violet-600/30"
+                            className={leads ? 'scan-cta mt-2.5' : 'mt-2.5 min-h-11 w-full rounded-full border border-violet-300/60 px-4 text-sm font-bold text-violet-100 transition-colors hover:bg-violet-600/30'}
                           >
                             Check traits <span aria-hidden="true">&rarr;</span>
                           </button>
@@ -1343,8 +1332,19 @@ export function ScanPanel() {
                         )}
                       </li>
                     );
-                  })}
-                </ul>
+                  });
+                  return (
+                    <>
+                      <ul className="mt-3 space-y-3" data-lead-match="true">{rows.filter((_, i) => i === 0)}</ul>
+                      {rows.length > 1 && (
+                        <>
+                          <h4 className="mt-6 text-center text-[0.78rem] font-bold tracking-[0.1em] text-violet-200 uppercase">Other possible matches</h4>
+                          <ul className="mt-2 space-y-3">{rows.filter((_, i) => i > 0)}</ul>
+                        </>
+                      )}
+                    </>
+                  );
+                })()}
 
                 
 
@@ -1393,7 +1393,11 @@ export function ScanPanel() {
           />
         )}
 
-        {busy && <ScanOutcomeNotice kind="pending" />}
+        {busy && (
+          <div className="sr-only">
+            <ScanOutcomeNotice kind="pending" />
+          </div>
+        )}
         {result && result.candidates.length > 1 && !confirmed && !confirmBlock && (
           <ScanOutcomeNotice kind="ambiguous" />
         )}

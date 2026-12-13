@@ -3,18 +3,18 @@
  * the old strip's size, tucked ~11px behind the camera panel that follows it. The tuck is a negative bottom margin plus extra bottom padding, so no content is covered.
  * Under reduced motion the original four-across strip is shown instead, finished, because "one at a time" needs motion to mean anything.
  */
-.scan-hero { position: relative; margin-bottom: -11px; padding: 10px 12px 23px; border: 2px solid #b9a3e0; border-radius: 20px; background: #efe7fd; }
+.scan-hero { position: relative; margin-bottom: -11px; padding: 10px 12px 23px; border: 1px solid #b49ad7; border-radius: 20px; background: #2a1840; }
 .scan-hero + * { position: relative; z-index: 1; }
 .scan-hero__objective { margin: 0 auto 8px; width: fit-content; max-width: calc(100% - 52px); padding: 4px 12px; border-radius: 9999px; background: var(--color-plum-900); color: var(--color-gold-300); font-size: 0.8rem; line-height: 1.25; font-weight: 800; text-align: center; }
 .scan-hero .cf-heroed { margin-top: 0; }
-.cf-replay { position: absolute; top: 2px; right: 2px; display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 9999px; color: #52257f; font-size: 1.25rem; font-weight: 800; }
-.cf-replay:hover { background: rgb(156 33 248 / 0.12); }
-.cf-replay:focus-visible { outline: 3px solid #52257f; outline-offset: -3px; }
+.cf-replay { position: absolute; top: 2px; right: 2px; display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 9999px; color: #f1e6ff; font-size: 1.25rem; font-weight: 800; }
+.cf-replay:hover { background: rgb(180 154 215 / 0.18); }
+.cf-replay:focus-visible { outline: 3px solid #f1e6ff; outline-offset: -3px; }
 .scan-hero .cf-label, .scan-hero .cf-hint { font-size: 0.85rem; }
 .scan-hero .cf-step { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 0.35rem; }
 @media (prefers-reduced-motion: no-preference) {
   .scan-hero .cf-strip { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; }
-  .scan-hero .cf-step { grid-area: 1 / 1; width: min(100%, 10rem); background: #efe7fd; opacity: 0; animation: scan-hero-in 0.01s linear both; }
+  .scan-hero .cf-step { grid-area: 1 / 1; width: min(100%, 10rem); background: #2a1840; opacity: 0; animation: scan-hero-in 0.01s linear both; }
   .scan-hero .cf-step-2 { animation-delay: 2s; }
   .scan-hero .cf-step-3 { animation-delay: 4s; }
   .scan-hero .cf-step-4 { animation-delay: 6s; }
@@ -50,3 +50,66 @@
 .scan-row--split .scan-row__main > span:first-child { flex: none; white-space: nowrap; }
 .scan-row__aside { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .cf-replay { display: none; } }
+
+/* ============================================================================================================================
+ * IDENTIFY PALETTE: one set of colours for every state of the flow (capture, photos, send, checking, review).
+ *   page #29183E > #41295B   panels #321B49   outlines #B49AD7   text #F1E6FF   primary action #FFD54A on dark plum   blush = small accent
+ * ========================================================================================================================== */
+html [data-page-theme='scan'] { background: linear-gradient(180deg, #29183e 0%, #41295b 100%) !important; }
+html [data-page-theme='scan']::before, html [data-page-theme='scan']::after { display: none !important; }
+[data-l2='scan'] { color: #f1e6ff; }
+
+/* The animation card: its own backgrounds are plum, so the art (meadow, card) keeps its colours and nothing near-white sits behind it. */
+.scan-hero .cf-scene { background: #321b49; border: 1px solid #b49ad7; box-shadow: none; }
+.scan-hero .cf-scene-card { background: linear-gradient(180deg, #3a2354 0%, #2a1840 100%); }
+.scan-hero .cf-label { color: #f1e6ff; }
+.scan-hero .cf-hint { color: #d6c4ee; }
+.scan-hero .cf-arrow { color: #ffd54a; }
+.scan-hero__objective { background: #ffd54a; color: #2a1840; }
+
+/* Camera panel in front of the animation; footer attached below it. Thin lilac outline on each; only their backgrounds overlap. */
+[data-l2='scan'] .photo-slot { background: #321b49; border: 1px solid #b49ad7; border-radius: 20px; box-shadow: none; color: #f1e6ff; }
+[data-l2='scan'] .photo-slot .photo-glyph { color: #ffd54a; }
+[data-l2='scan'] .photo-slot[data-held='true'] { background: #321b49; border: 1px solid #b49ad7; }
+[data-l2='scan'] .photo-slot-next:not([data-slot-role='primary']):not([data-held='true']) { border: 1px solid #b49ad7; }
+.scan-goal--attached { margin: -16px 10px 0; padding-top: 24px !important; border-radius: 0 0 16px 16px; }
+[data-l2='scan'] .holo-border { background: #2a1840; border: 1px solid #b49ad7; box-shadow: none; }
+[data-l2='scan'] .scan-goal--attached { margin: -14px 12px 0; }
+[data-l2='scan'] .scan-rows .scan-row, [data-l2='scan'] .scan-row { background: transparent; border: 1px solid rgb(180 154 215 / 0.45); color: #f1e6ff; }
+[data-l2='scan'] [data-scan-library] { background: transparent; border: 1px solid rgb(180 154 215 / 0.45); color: #f1e6ff; }
+.scan-row--split .scan-row__main { color: #ffd54a; }
+.scan-row__aside { color: #ffd54a; border-left-color: rgb(180 154 215 / 0.45); }
+
+/* Two photo slots, side by side, once the first photo is taken. */
+.scan-slot-tile { height: min(30dvh, 13.5rem); border-radius: 16px; }
+[data-l2='scan'] .photo-slot.scan-slot-tile { border-radius: 16px; }
+[data-l2='scan'] .photo-slot.scan-slot-close { border: 2px dashed #ffd54a; background: #3a2354; }
+[data-l2='scan'] .photo-slot.scan-slot-close .photo-slot-empty { color: #ffd54a; }
+[data-l2='scan'] .photo-slot.scan-slot-close .photo-slot-empty span:nth-of-type(2) { color: #f1e6ff; }
+[data-l2='scan'] .photo-slot-empty { color: #f1e6ff; }
+
+/* Buttons: one primary colour. */
+.scan-cta, .scan-continue { display: inline-flex; width: 100%; min-height: 3.25rem; align-items: center; justify-content: center; padding: 0 1.5rem; border-radius: 9999px; border: 0; background: #ffd54a; color: #2a1840; font-size: 1rem; font-weight: 800; letter-spacing: 0.01em; box-shadow: inset 0 -3px 0 #d9ac1c; }
+.scan-cta:disabled { background: rgb(255 213 74 / 0.35); color: rgb(42 24 64 / 0.7); box-shadow: none; cursor: not-allowed; }
+.scan-continue[data-continue-weight='secondary'] { background: transparent; color: #f1e6ff; border: 1px solid #b49ad7; box-shadow: none; min-height: 3rem; }
+[data-l2='scan'] [data-scan-action-bar] { background: rgb(41 24 62 / 0.9); }
+
+/* The send sheet. */
+.scan-sheet-backdrop { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgb(26 14 40 / 0.82); }
+.scan-sheet { width: 100%; max-width: 22rem; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 20px 16px; border: 1px solid #b49ad7; border-radius: 20px; background: #321b49; color: #f1e6ff; text-align: center; }
+.scan-sheet h3 { margin: 0; font-family: var(--font-display, inherit); font-size: 1.5rem; line-height: 1.2; font-weight: 800; color: #f1e6ff; }
+.scan-sheet__body { margin: 0; font-size: 0.9rem; line-height: 1.5; color: #f1e6ff; }
+.scan-sheet__link { color: #ffd54a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.scan-sheet__check { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; font-size: 0.92rem; font-weight: 600; }
+.scan-sheet__check input { width: 22px; height: 22px; accent-color: #ffd54a; flex: none; }
+.scan-sheet__back { min-height: 44px; padding: 0 16px; background: none; border: 0; color: #f1e6ff; font-size: 0.9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Review. */
+.scan-caution { border: 1px solid #b49ad7; background: #321b49; }
+.scan-caution p:first-child { color: #ffd54a; }
+[data-l2='scan'] .panel { background: #321b49; border: 1px solid #b49ad7; box-shadow: none; }
+[data-l2='scan'] [data-lead-match] > li { border: 0; background: transparent; padding: 0; }
+
+/* The close-up slot is the primary action once one photo is held: dashed gold, brighter ground. */
+[data-l2='scan'] .photo-slot.scan-slot-close.scan-slot-close { border: 2px dashed #ffd54a; background: #3a2354; }
+[data-l2='scan'] .photo-slot.scan-slot-close .photo-glyph { color: #ffd54a; }

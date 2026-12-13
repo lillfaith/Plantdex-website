@@ -24,10 +24,10 @@ export function ScanCaution() {
       // `note`, not `alert`: it is present from the moment the screen renders rather than
       // announced on a change, and an alert role here would interrupt on every result.
       role="note"
-      className="rounded-xl border border-gold-500/45 bg-gold-500/10 p-4"
+      className="scan-caution rounded-xl p-4 text-center"
     >
       <p className="text-[0.72rem] font-bold tracking-[0.1em] text-gold-300 uppercase">
-        A suggestion, not an identification
+        Identification tools can make mistakes
       </p>
       <p className="fine-print mt-2 leading-relaxed text-violet-100">
         A photo can suggest which plant this might be. It is <strong>not</strong> confirmation, and it

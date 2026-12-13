@@ -42,8 +42,8 @@ describe('waiting', () => {
   it('maps text only to the two observed stages', () => {
     expect(Object.keys(WAITING_COPY)).toEqual(['preparing', 'identifying']);
     expect(waitingCopy('idle')).toBeNull();
-    expect(waitingCopy('preparing')!.title).toMatch(/Preparing/);
-    expect(waitingCopy('identifying')!.title).toMatch(/Identifying/);
+    expect(waitingCopy('preparing')!.title).toMatch(/Checking your photos/);
+    expect(waitingCopy('identifying')!.title).toMatch(/Checking your photos/);
     expect(JSON.stringify(WAITING_COPY)).not.toMatch(/analys|%\s*complete|almost/i);
   });
   it('plays the scout in the busy panel, with a bar driven by stage and not by a timer', () => {

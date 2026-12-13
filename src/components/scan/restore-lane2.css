@@ -24,11 +24,7 @@
   border-radius: 1.5rem; border: 2px dashed var(--color-violet-600); background: color-mix(in srgb, var(--color-plum-800) 70%, transparent); color: var(--color-violet-100);
 }
 [data-l2='scan'] .photo-slot[data-slot-role='primary'] {
-  border: 2px solid transparent; color: var(--color-violet-50);
-  background:
-    linear-gradient(160deg, color-mix(in srgb, var(--color-violet-800) 85%, var(--color-plum-900)), var(--color-plum-800)) padding-box,
-    linear-gradient(125deg, #ff9bd8, #c9a8ff 30%, #8fd6ff 60%, #ffb4e6) border-box;
-  box-shadow: 0 0 16px rgb(255 155 216 / 0.22), 0 10px 24px -12px rgb(0 0 0 / 0.7);
+  border: 1px solid #b49ad7; color: #f1e6ff; background: #321b49; box-shadow: none;
 }
 [data-l2='scan'] .photo-slot .photo-glyph { color: var(--color-gold-300); }
 [data-l2='scan'] .photo-slot[data-held='true'] { border-style: solid; border-color: var(--color-violet-400); background: var(--color-plum-900); }
@@ -37,10 +33,9 @@
 [data-l2='scan'] aside, [data-l2='scan'] [role='note'] { border-radius: 1rem; }
 /* The consent's single primary action is the same gold-to-pink key as every other primary (d2 pinned it flat with !important). */
 [data-restore] [data-consent-primary='true'] {
-  background: linear-gradient(to right, var(--color-gold-500), var(--color-pink-accent)) !important;
-  color: var(--color-plum-950); border-radius: 9999px;
-  box-shadow: 0 8px 22px -6px rgb(242 128 179 / 0.45), 0 2px 0 rgb(0 0 0 / 0.25);
+  background: #ffd54a !important; color: #2a1840; border-radius: 9999px; box-shadow: inset 0 -3px 0 #d9ac1c;
 }
+[data-restore] [data-consent-primary='true']:disabled { background: rgb(255 213 74 / 0.35) !important; color: rgb(42 24 64 / 0.7); box-shadow: none; }
 /* A short phone (SE-class) spends its first screen on the camera: the mascot and rule step aside, the title and words stay. */
 @media (max-height: 640px) {
   [data-l2='scan'] .scan-flourish { display: none; }

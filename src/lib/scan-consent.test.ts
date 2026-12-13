@@ -167,16 +167,21 @@ describe('declining genuinely prevents transmission', () => {
 
 describe('the notice screen', () => {
   const ui = readFileSync('src/components/scan/ProviderConsent.tsx', 'utf8');
-  it('shows "Nothing was sent" only behind the declined state, after the buttons', () => {
-    expect(ui).toMatch(/\{declined && \(/);
-    expect(ui.indexOf('CONSENT_COPY.declined')).toBeGreaterThan(ui.indexOf('onClick={onDecline}'));
-    // The hook starts undecided and only the decline handler sets it.
+  it('is one centred sheet: the terms box starts unchecked, Send is disabled until it is ticked, and Back closes it', () => {
     expect(ui).toContain('useState(false)');
-    expect(ui).toContain('const decline = useCallback(() => setDeclined(true), [])');
+    expect(ui).toContain('disabled={!agreed}');
+    expect(ui).toMatch(/I agree to the/);
+    expect(ui).toContain('Terms of Service');
+    expect(ui).toContain('Back to photos');
+    // The box sits ABOVE Send.
+    expect(ui.indexOf('data-consent-terms')).toBeLessThan(ui.indexOf('data-consent-primary'));
+    // The upload is started only by the explicit Send tap.
+    expect(ui).toContain('onClick={onAccept}');
   });
   it('links to /privacy', () => {
     expect(CONSENT_PRIVACY_HREF.startsWith('/privacy')).toBe(true);
-    expect(ui).toContain('CONSENT_COPY.privacyLink');
+    expect(ui).toContain('CONSENT_PRIVACY_HREF');
+    expect(ui).toContain('Privacy Policy');
   });
 });
 
@@ -204,7 +209,7 @@ describe('wiring (source guards)', () => {
     expect(panel).toContain('!(consent.known && consent.accepted)');
     // The identify action lives in the stage components: Continue (consent still to ask) or
     // Identify, and Identify is reachable only from `review`, which requires consent resolved.
-    expect(panel).toContain('consentNeeded: consentPending');
+    expect(panel).toContain('consentNeeded: true');
     expect(panel).toContain('onAccept={() => {');
     expect(readFileSync('src/components/scan/ScanStageCapture.tsx', 'utf8')).toContain('disabled={busy || outOfScans}');
     expect(panel).toContain('consentScope: consent.scope');

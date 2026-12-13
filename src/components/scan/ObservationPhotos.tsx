@@ -227,7 +227,12 @@ export function ObservationPhotos({
   /* PROGRESSIVE DISCLOSURE (camera on): one required whole-plant shot first; the optional angles appear after the first shot or on request. Hidden slots stay mounted so their inputs and state survive. */
   const showAngles = !cameraOn || count > 0 || anglesOpen;
   /* With the live camera on, an EMPTY extra slot stays mounted but out of sight once a photo is held: the add-angle pill inside the preview is the way to fill it. */
-  const slotHidden = (index: number): boolean => index > 0 && (!showAngles || (cameraOn && !held[SLOTS[index]!.key]));
+  /* Camera on: two adjacent slots once a photo is held (the second is the close-up); the optional third only appears if it holds a photo. */
+  const slotHidden = (index: number): boolean => {
+    if (index === 0) return false;
+    if (cameraOn) return index === 1 ? count === 0 : !held[SLOTS[index]!.key];
+    return !showAngles;
+  };
 
   const identifyBadge = isIdentifyOnly(mode) && (
     <span data-identify-only="true" className="pd-badge mr-2 !min-h-0 !px-2 !py-0.5 !text-[0.72rem]">
@@ -243,13 +248,11 @@ export function ObservationPhotos({
         result about neither. It sits above the slots because it governs all of them.
       */}
       {reviewing ? (
-        <div data-review-header="true" className="flex items-start justify-between gap-3" data-capture-mode={mode}>
-          <div className="min-w-0">
-            <h2 className="font-display text-xl leading-tight font-extrabold text-violet-50">Your discovery</h2>
-            <p className="mt-0.5 text-xs leading-snug font-semibold text-violet-200">
-              {identifyBadge}
-              One photo is enough. Extra angles are optional.
-            </p>
+        <div data-review-header="true" className="flex items-center justify-between gap-3" data-capture-mode={mode}>
+          <span className="w-11 shrink-0" aria-hidden="true" />
+          <div className="flex min-w-0 flex-col items-center gap-1">
+            {identifyBadge}
+            <ScanSteps stage="capture" />
           </div>
           <button
             type="button"
@@ -257,20 +260,15 @@ export function ObservationPhotos({
             disabled={disabled}
             aria-label="Cancel and discard these photos"
             data-scan-cancel="true"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-violet-500/70 text-lg font-extrabold text-violet-100 hover:bg-violet-600/30 disabled:opacity-60"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-violet-300/60 text-lg font-extrabold text-violet-100 hover:bg-violet-600/30 disabled:opacity-60"
           >
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
       ) : (
-      <p className={`${count === 0 ? 'sr-only' : 'flex'} items-center gap-3 holo-border rounded-full px-4 py-2.5 text-sm leading-snug text-violet-100`} data-capture-mode={mode}>
-        <span aria-hidden="true" className="shrink-0 text-2xl text-violet-300">
-          <PlantdexIcon name="scan" />
-        </span>
-        <span>
-          {identifyBadge}
-          {captureInstruction(mode)}
-        </span>
+      <p className="sr-only" data-capture-mode={mode}>
+        {identifyBadge}
+        {captureInstruction(mode)}
       </p>
       )}
 
@@ -279,8 +277,8 @@ export function ObservationPhotos({
           const one = held[slot.key];
           const active = !one && firstEmpty?.key === slot.key;
           return (
-            <li key={slot.key} hidden={slotHidden(index)} className={`${slotHidden(index) ? 'hidden' : 'flex'} flex-col items-center ${index === 0 ? 'col-span-2' : ''}`}>
-              <div className={`relative w-full ${index === 0 ? 'z-[1]' : ''} ${reviewing && index === 0 ? 'pd-px-corners' : ''}`}>
+            <li key={slot.key} hidden={slotHidden(index)} className={`${slotHidden(index) ? 'hidden' : 'flex'} flex-col items-center ${index === 0 && !reviewing ? 'col-span-2' : ''}`}>
+              <div className={`relative w-full ${index === 0 ? 'z-[1]' : ''}`}>
                 <button
                   type="button"
                   disabled={disabled}
@@ -291,15 +289,16 @@ export function ObservationPhotos({
                   }}
                   aria-label={`${one ? 'Replace' : 'Add'} photo: ${slot.label}. ${slot.instruction}`}
                   data-slot-role={index === 0 ? 'primary' : 'optional'}
+                  data-scan-add-angle={cameraOn && index === 1 && !one ? 'true' : undefined}
                   data-held={one ? 'true' : 'false'}
                   className={`photo-slot relative block w-full overflow-hidden transition-colors disabled:opacity-60 ${
-                    index === 0 ? (reviewing ? 'h-[min(34dvh,17rem)]' : 'min-h-[9.5rem] sm:min-h-[11rem]') : reviewing ? 'aspect-[16/10]' : 'aspect-[4/3]'
-                  } ${active ? 'photo-slot-next' : ''}`}
+                    reviewing ? 'scan-slot-tile' : index === 0 ? 'min-h-[9.5rem] sm:min-h-[11rem]' : 'aspect-[4/3]'
+                  } ${cameraOn && index === 1 && !one ? 'scan-slot-close' : ''} ${active ? 'photo-slot-next' : ''}`}
                 >
                   {one ? (
                     <>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={one.url} alt="" className={`w-full object-cover ${index === 0 ? (reviewing ? 'h-full' : 'h-[9.5rem] sm:h-[11rem]') : 'h-full'}`} />
+                    <img src={one.url} alt="" className={`w-full object-cover ${reviewing ? 'h-full' : index === 0 ? 'h-[9.5rem] sm:h-[11rem]' : 'h-full'}`} />
                     {reviewing && (
                       <span aria-hidden="true" className="absolute right-2 bottom-2 rounded-full bg-plum-950/85 px-2.5 py-1 text-[0.72rem] font-extrabold text-violet-50">
                         Retake
@@ -319,6 +318,11 @@ export function ObservationPhotos({
                         <>
                           <span className="text-base font-extrabold">{cameraOn ? 'Take a photo' : 'Add a photo'}</span>
                           <span className="text-xs font-semibold">Fit one whole plant in the frame.</span>
+                        </>
+                      ) : cameraOn && index === 1 ? (
+                        <>
+                          <span className="text-base font-extrabold">{ADD_ANGLE}</span>
+                          <span className="text-xs font-semibold">Photograph a leaf or flower on the same plant.</span>
                         </>
                       ) : (
                         <span className="text-xs font-bold">Add photo</span>
@@ -342,28 +346,9 @@ export function ObservationPhotos({
                     </span>
                   </button>
                 )}
-                {one && index === 0 && (
-                  <span className="pointer-events-none absolute top-2 left-2 z-10">
-                    <ScanSteps stage="capture" overlay />
-                  </span>
-                )}
-                {one && index === 0 && cameraOn && firstEmpty && (
-                  <button
-                    type="button"
-                    disabled={disabled}
-                    onClick={() => {
-                      setCapturingSlot(firstEmpty.key);
-                      onCameraOpen?.();
-                    }}
-                    data-scan-add-angle="true"
-                    className="absolute bottom-2 left-2 z-10 inline-flex min-h-11 items-center rounded-full border border-violet-300/70 bg-plum-950/85 px-4 text-sm font-extrabold text-violet-50 hover:bg-plum-900 disabled:opacity-60"
-                  >
-                    + {ADD_ANGLE}
-                  </button>
-                )}
               </div>
-              {index === 0 && footer}
-              <p className={`mt-2 items-center gap-1.5 text-center text-xs leading-tight font-bold text-violet-100 ${index === 0 ? 'sr-only' : 'flex'}`}>
+              {index === 0 && !reviewing && footer}
+              <p className={`mt-2 items-center gap-1.5 text-center text-xs leading-tight font-bold text-violet-100 ${index === 0 || cameraOn ? 'sr-only' : 'flex'}`}>
                 <span
                   aria-hidden="true"
                   className={`inline-block h-2.5 w-2.5 shrink-0 border-2 ${
@@ -372,7 +357,7 @@ export function ObservationPhotos({
                 />
                 {slot.label}
               </p>
-              {readsOptional(slot) && (
+              {readsOptional(slot) && !cameraOn && (
                 <p className="pd-badge mt-1 !min-h-0 !px-2 !py-0.5 !text-[0.72rem]">optional</p>
               )}
               <input

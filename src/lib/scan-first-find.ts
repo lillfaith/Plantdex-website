@@ -23,7 +23,7 @@ export const LIBRARY_PATH = {
   note: 'A photo from your library can suggest what a plant is. It cannot collect a card.',
 } as const;
 
-export const ADD_ANGLE = 'Add another angle';
+export const ADD_ANGLE = 'Add a close-up';
 
 // --- sign in -----------------------------------------------------------------------------
 
