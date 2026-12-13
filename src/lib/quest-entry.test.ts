@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { trailStopsForPlant, activeQuest, backToTrailHref, parseQuestOrigin, questAdvance, questScanHref } from './quest-entry';
+import { fieldQuestsView, MAP_ORDER, trailStopsForPlant, activeQuest, backToTrailHref, parseQuestOrigin, questAdvance, questScanHref } from './quest-entry';
 import { trailProgress } from './region-quest';
 
 const at = '2026-12-01T00:00:00.000Z';
@@ -90,5 +90,50 @@ describe('trail stops for a plant (profile related-goal line)', () => {
   it('is null for a plant off the trail and while the gate is shut', () => {
     expect(trailStopsForPlant('not-a-plant', {}, true)).toBeNull();
     expect(trailStopsForPlant(wetland, {}, false)).toBeNull();
+  });
+});
+
+describe('field quests view (the illustrated trail)', () => {
+  const allTrail = Object.fromEntries(progress.steps.flatMap((st) => st.tiles.map((t) => [t.herbId, at])));
+  it('before the trail starts: nothing stamped, no recommended stop, the CTA is a start button', () => {
+    const view = fieldQuestsView({ regionId: null, discoveries: found(...onlyIn('wetland')) });
+    expect(view.state).toBe('notStarted');
+    expect(view.done).toBe(0);
+    expect(view.stops.map((st) => st.status)).toEqual(MAP_ORDER.map(() => 'open'));
+    expect(view.recommended).toBeNull();
+    expect(view.cta).toEqual({ label: 'Start Georgia Habitat Trail', href: null });
+  });
+  it('active: reads progress from discoveries; the recommended stop is the first open one in TRAIL order and the CTA scans for it', () => {
+    const discoveries = found(...onlyIn('wetland'));
+    const view = fieldQuestsView({ regionId: 'us-ga', discoveries });
+    expect(view.state).toBe('active');
+    expect(view.stops.find((st) => st.habitat === 'wetland')!.status).toBe('done');
+    const current = view.stops.filter((st) => st.status === 'current');
+    expect(current).toHaveLength(1);
+    expect(current[0]!.habitat).toBe(trailProgress(discoveries, 'us-ga')!.steps.find((st) => !st.done)!.habitat);
+    expect(view.cta.href).toBe(questScanHref(current[0]!.habitat));
+    expect(view.cta.label).toBe(`Find a ${current[0]!.label} plant`);
+    expect(`${view.done} of ${view.total}`).toBe(`${view.stops.filter((st) => st.status === 'done').length} of 5`);
+  });
+  it('every stop links to its own trail section and names its habitat and status; browsing cannot change the recommendation', () => {
+    const view = fieldQuestsView({ regionId: 'us-ga', discoveries: {} });
+    for (const stop of view.stops) {
+      expect(stop.href).toBe(`/quests/habitats/#step-${stop.habitat}`);
+      expect(stop.ariaLabel).toBe(`${stop.label}, ${stop.status === 'current' ? 'current stop' : stop.status === 'done' ? 'complete' : 'not yet found'}`);
+    }
+    expect(fieldQuestsView({ regionId: 'us-ga', discoveries: {} }).recommended).toBe(view.recommended);
+  });
+  it('complete: five ticks and View completed trail', () => {
+    const view = fieldQuestsView({ regionId: 'us-ga', discoveries: allTrail });
+    expect(view.state).toBe('complete');
+    expect(view.stops.every((st) => st.status === 'done')).toBe(true);
+    expect(view.cta).toEqual({ label: 'View completed trail', href: '/quests/habitats/' });
+  });
+  it('offers at most two Georgia plants, favouring ones still to find at the recommended stop', () => {
+    const view = fieldQuestsView({ regionId: 'us-ga', discoveries: {} });
+    expect(view.plants.length).toBeLessThanOrEqual(2);
+    const first = progress.steps.find((st) => st.habitat === view.recommended)!;
+    expect(first.tiles.map((t) => t.herbId)).toContain(view.plants[0]!.herbId);
+    expect(view.plants.every((p) => !p.found)).toBe(true);
   });
 });

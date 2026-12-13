@@ -17,10 +17,45 @@ import { useRegion } from '@/lib/region-store';
  * `region_selected` carries no region, because `track()` takes one parameter and at twenty
  * testers a region plus a timestamp is close to a name.
  */
-export function RegionPicker({ className = '' }: { className?: string }) {
+export function RegionPicker({ className = '', variant = 'panel' }: { className?: string; variant?: 'panel' | 'compact' }) {
   // Scoped to the signed-in account, or the device when signed out. Never the default.
   const { region, ready, setRegion } = useRegion(useRegionScope());
   const regions = launchedRegions();
+
+  if (variant === 'compact') {
+    // The same select, the same store and the same analytics: only the face changes. The real control is laid transparently over the
+    // visible "Georgia ›" so a tap opens the native picker, and it keeps its own accessible name.
+    return (
+      <div className={`relative inline-flex ${className}`} data-region-compact>
+        <span
+          aria-hidden="true"
+          className="inline-flex min-h-11 items-center gap-1 rounded-full border border-violet-500/60 bg-plum-900/70 px-4 text-base font-bold text-violet-50"
+        >
+          {region?.name ?? 'Everywhere'}
+          <span className="text-lg leading-none text-violet-300">&rsaquo;</span>
+        </span>
+        <select
+          id="region"
+          aria-label="Change region"
+          disabled={!ready}
+          value={region?.id ?? ''}
+          onChange={(event) => {
+            const next = event.target.value || null;
+            setRegion(next);
+            track(next ? 'region_selected' : 'region_cleared');
+          }}
+          className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-default"
+        >
+          <option value="">Everywhere</option>
+          {regions.map((entry) => (
+            <option key={entry.id} value={entry.id}>
+              {entry.name}
+            </option>
+          ))}
+        </select>
+      </div>
+    );
+  }
 
   return (
     <div className={className}>

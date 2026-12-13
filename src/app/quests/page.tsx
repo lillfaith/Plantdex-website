@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { TrackView } from '@/components/analytics/TrackView';
 import { QuestBoardPanel } from '@/components/quests/QuestBoardPanel';
 import { RegionPicker } from '@/components/quests/RegionPicker';
-import { TrailBoardCard } from '@/components/quests/TrailBoardCard';
+import { FieldQuestsTrail } from '@/components/quests/FieldQuestsTrail';
+import { georgiaQuestPreviewEnabled } from '@/lib/region-quest';
 import { SafetyNotice } from '@/components/SafetyNotice';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 
 export const metadata: Metadata = {
-  title: 'Plants near you',
+  title: georgiaQuestPreviewEnabled() ? 'Field Quests' : 'Plants near you',
   description:
     'Choose your region and see which Plantdex plants are recorded growing there, with a board of ones to look for first.',
 };
@@ -25,6 +26,22 @@ export const metadata: Metadata = {
  * exactly the risk the fuller notice exists for.
  */
 export default function QuestsPage() {
+  if (georgiaQuestPreviewEnabled()) {
+    return (
+      <main id="main" data-ground="midnight" data-shade="quests" className="mx-auto max-w-4xl px-4 py-6 sm:py-14">
+        <PageAtmosphere theme="quests" />
+        <TrackView event="quest_board_opened" />
+        <FieldQuestsTrail />
+        <p className="mt-8 text-sm text-violet-300">
+          Everything in the deck stays available wherever you are.{' '}
+          <Link href="/herbdex" className="underline underline-offset-2 hover:text-gold-400">Open the full collection</Link>.
+        </p>
+        <div className="mt-6">
+          <SafetyNotice variant="standard" context="This page sends you outdoors to look for wild plants, some of which have poisonous lookalikes." />
+        </div>
+      </main>
+    );
+  }
   return (
     <main id="main" data-ground="midnight" data-shade="quests" className="mx-auto max-w-4xl px-4 py-10 sm:py-14">
       <PageAtmosphere theme="quests" />
@@ -46,10 +63,6 @@ export default function QuestsPage() {
 
       <div className="mt-8">
         <QuestBoardPanel />
-      </div>
-
-      <div className="mt-8">
-        <TrailBoardCard />
       </div>
 
       <p className="mt-8 text-sm text-violet-300">
