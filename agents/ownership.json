@@ -30,6 +30,7 @@
         "src/components/quests/QuestScanReturn.tsx",
         "src/components/quests/TrailStamps.tsx",
         "src/components/learn/RegionSelectorSheet.tsx",
+        "src/components/learn/world-landing.css",
         "src/lib/explore-browse.ts",
         "src/lib/explore-browse.test.ts",
         "src/components/quests/GeorgiaHabitatQuest.tsx",

@@ -41,6 +41,9 @@ function Check() {
   );
 }
 
+/** Where the recognisable scenery sits vertically in each habitat panorama, so the zoomed right-hand crop keeps it in view. */
+const TILE_FOCUS_Y: Record<string, number> = { woodland: 75, meadow: 55, wetland: 60, wayside: 50, garden: 60 };
+
 function Tile({ tile, onOpen }: { tile: HabitatTile; onOpen: (t: HabitatTile) => void }) {
   const got = tile.status === 'collected';
   const num = String(tile.cardNumber).padStart(2, '0');
@@ -119,7 +122,10 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
             <RegionSelectorSheet
               compact
               details={
-                <p className="mt-3 text-xs leading-relaxed text-violet-300" data-region-data-note>{note}</p>
+                <>
+                  <p className="mt-3 text-xs leading-relaxed text-violet-200" data-region-filter-note>Choosing a region here filters the habitats you browse. To start a trail, use the quest board.</p>
+                  <p className="mt-2 text-xs leading-relaxed text-violet-300" data-region-data-note>{note}</p>
+                </>
               }
             />
           </div>
@@ -130,7 +136,6 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
 
           <ul className="mt-3 grid grid-cols-1 gap-2" aria-label="Habitats" data-habitat-tiles>
             {sections.map((s, i) => {
-              const art = bands.find((x) => x.habitat === s.habitat);
               const current = quest?.next?.habitat === s.habitat;
               return (
                 <li key={s.habitat}>
@@ -143,24 +148,30 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
                     }}
                     aria-label={`${s.label}, ${plantsFoundLabel(s.count.collected, s.count.total)}${current ? ', current trail stop' : ''}. Open plant list`}
                     data-habitat-tile={s.habitat}
-                    className="relative flex min-h-[4.5rem] w-full items-center overflow-hidden rounded-2xl border border-violet-500/40 text-left"
+                    className="relative flex min-h-20 w-full items-center overflow-hidden rounded-2xl border border-violet-500/40 p-3 text-left"
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 bg-cover [image-rendering:pixelated]"
-                      style={{ backgroundImage: `url(${assetPath(`/env/habitats/habitat-${s.habitat}.png`)})`, backgroundPosition: `center ${art ? Math.min(90, art.crop + 20) : 60}%` }}
+                      className="absolute inset-0 [image-rendering:pixelated]"
+                      style={{
+                        backgroundImage: `url(${assetPath(`/env/habitats/habitat-${s.habitat}.png`)})`,
+                        backgroundRepeat: 'no-repeat',
+                        // The scenery sits on the right: the panorama is zoomed and anchored there, and the fade below covers its left.
+                        backgroundSize: '120% auto',
+                        backgroundPosition: `100% ${TILE_FOCUS_Y[s.habitat] ?? 60}%`,
+                      }}
                     />
-                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-plum-950/90 via-plum-950/60 to-plum-950/10" />
-                    <span className="relative min-w-0 flex-1 px-3 py-2">
+                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-plum-950 via-plum-950/75 to-plum-950/0" />
+                    <span className="relative min-w-0 flex-1">
                       <span className="block font-display text-lg leading-tight font-extrabold text-gold-plate">{s.label}</span>
                       <span className="block text-sm font-semibold text-violet-50 tabular-nums">{ready ? plantsFoundLabel(s.count.collected, s.count.total) : `${s.count.total} recorded`}</span>
+                      {current && (
+                        <span className="mt-1 inline-block rounded-full bg-gold-500 px-2 py-0.5 text-[0.72rem] font-extrabold text-violet-deep" data-current-trail-stop>
+                          Current trail stop
+                        </span>
+                      )}
                     </span>
-                    {current && (
-                      <span className="relative mr-2 rounded-full bg-gold-500 px-2 py-0.5 text-[0.72rem] font-extrabold text-violet-deep" data-current-trail-stop>
-                        Current trail stop
-                      </span>
-                    )}
-                    <span aria-hidden="true" className="relative pr-3 text-xl text-violet-200">&rsaquo;</span>
+                    <span aria-hidden="true" className="relative pl-2 text-xl text-violet-100">&rsaquo;</span>
                   </button>
                 </li>
               );

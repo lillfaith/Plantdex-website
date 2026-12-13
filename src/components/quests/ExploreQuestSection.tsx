@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { QUEST_BOARD_PATH } from '@/lib/quest-entry';
-import { georgiaQuestPreviewEnabled } from '@/lib/region-quest';
 import { trailStopsLabel } from '@/lib/explore-browse';
 import { TrailStamps } from './TrailStamps';
 import { useActiveQuest } from './useActiveQuest';
@@ -10,14 +9,12 @@ import { useActiveQuest } from './useActiveQuest';
 /**
  * ONE quest entry, above the habitat browse area.
  *
- * Before a trail starts: "Browse quests", a compact row to the existing quest board. With the preview gate open it also says how the
- * trail starts, because choosing Georgia on the quest board IS what starts it (the board's region picker and the trail's Start button
- * write the same choice). Active: the trail's name, "3 of 5 trail stops complete", five stamps from the habitat art, and the quest's
+ * Before a trail starts: "Browse quests", a compact row to the existing quest board. How a trail starts is explained on the board itself:
+ * choosing Georgia there is what starts it (the board's region picker and the trail's Start button write the same choice). Active: the trail's name, "3 of 5 trail stops complete", five stamps from the habitat art, and the quest's
  * own next step as the one gradient key. No mastery or Field Research action lives on this screen. Reads only; writes nothing.
  */
 export function ExploreQuestSection() {
   const quest = useActiveQuest();
-  const gate = georgiaQuestPreviewEnabled();
   return (
     <section id="quests" aria-labelledby="explore-quests-heading" data-explore-quest={quest ? 'active' : 'entry'} className="mx-4 mt-4">
       {quest ? (
@@ -46,9 +43,7 @@ export function ExploreQuestSection() {
         >
           <span className="min-w-0 flex-1">
             <span id="explore-quests-heading" className="block font-display text-lg font-extrabold text-violet-50">Browse quests</span>
-            <span className="block text-xs text-violet-200">
-              {gate ? 'Choose Georgia on the quest board to start its habitat trail.' : 'Plants recorded near you, and where to start.'}
-            </span>
+            <span className="block text-xs text-violet-200">Find a trail near you.</span>
           </span>
           <span aria-hidden="true" className="text-xl text-violet-300">&rsaquo;</span>
         </Link>

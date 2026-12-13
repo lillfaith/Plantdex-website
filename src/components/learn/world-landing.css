@@ -1,0 +1,5 @@
+/* World landing: the section controls (Habitats, Research, Learn).
+   8px between controls and between wrapped rows; 16px below the last row (the quest entry that follows adds no extra gap above it).
+   The row height is a pixel floor, not rem: at 150% text a rem floor made each wrapped row 66px tall and left a blank band under "Learn". */
+.d2-explore .rc-tabs { gap: 8px; margin-top: 8px; margin-bottom: 0; }
+.d2-explore .rc-tabs .rc-tab { min-height: 44px; }

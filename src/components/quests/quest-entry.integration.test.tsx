@@ -63,7 +63,7 @@ describe('quest entry surfaces', () => {
     const entry = container.querySelector('[data-quest-board-entry]')!;
     expect(entry.getAttribute('href')).toBe('/quests/');
     expect(entry.textContent).toContain('Browse quests');
-    expect(entry.textContent).toContain('Choose Georgia on the quest board to start its habitat trail.');
+    expect(entry.textContent).toContain('Find a trail near you.');
     expect(container.querySelector('[data-quest-cta]')).toBeNull();
     expect(container.querySelector('[data-next-action]')).toBeNull();
   });

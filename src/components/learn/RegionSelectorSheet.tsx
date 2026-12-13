@@ -19,10 +19,9 @@ export function RegionSelectorSheet({ compact = false, details }: { compact?: bo
           onClick={() => dialogRef.current?.showModal()}
           className="hx-chip !flex-row !items-center gap-1.5 !px-3 !py-1 text-sm font-bold max-w-full"
           aria-haspopup="dialog"
-          aria-label={ready ? `Region: ${selectionLabel(selection)}. Change` : 'Region'}
+          aria-label="Change habitat region"
           data-region-button
         >
-          <span aria-hidden="true" className="text-[0.72rem] font-extrabold tracking-[0.1em] text-violet-200 uppercase">Region</span>
           <span aria-hidden="true">{ready ? compactRegionLabel(selection) : '...'}</span>
           <span aria-hidden="true" className="text-gold-300">&rsaquo;</span>
         </button>

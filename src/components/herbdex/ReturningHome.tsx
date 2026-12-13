@@ -57,23 +57,23 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
   // Field Research is not a Home state: it lives under Explore -> Research. The Home choice is mastery, the trail, or a plain scan.
   const input = { state, researchActive: false };
   const which = homeStateFor(input);
-  // Learning and collector render as the compact action card, so a card waiting to be learned stays listed beneath it.
-  const waiting = homeWaiting(input).filter((w) => w !== which || which === 'learning').slice(0, 2);
+  const waiting = homeWaiting(input).filter((w) => w !== which).slice(0, 2);
   const { toLearn, toMaster } = homeCandidates(state);
   const fc = fieldCardProgress(progress.xp);
   const recent = recentFinds(state, 4);
 
   let primary: { href: string; label: string };
   if (which === 'firstDiscovery') primary = { href: `/herbdex/${toLearn[0]!.id}`, label: 'Learn its card' };
-  else if (which === 'mastery') primary = { href: '/scan', label: 'Find it again' };
+  else if (which === 'mastery') primary = { href: '/scan', label: `Master ${toMaster[0]!.commonName}` };
+  else if (which === 'learning') primary = { href: `/herbdex/${toLearn[0]!.id}`, label: `Learn ${toLearn[0]!.commonName}` };
   else if (quest) primary = { href: quest.resumeHref, label: 'Continue Georgia Trail' };
   else primary = { href: '/scan', label: 'Find a plant' };
 
   // The plant the headline names must be the plant the artwork shows: in the mastery state that is the card
   // ready to master, which is not necessarily the newest card still to learn.
-  const lead = which === 'mastery' ? toMaster[0] : which === 'firstDiscovery' ? toLearn[0] : undefined;
+  const lead = which === 'mastery' ? toMaster[0] : which === 'firstDiscovery' || which === 'learning' ? toLearn[0] : undefined;
   const compound = which === 'firstDiscovery' ? lead?.back.compounds[0] : undefined;
-  const tag = which === 'firstDiscovery' ? 'First find' : which === 'mastery' ? 'Ready to master' : quest ? 'Georgia Habitat Trail' : 'Your collection';
+  const tag = which === 'firstDiscovery' ? 'First find' : which === 'mastery' ? 'Ready to master' : which === 'learning' ? 'Ready to learn' : quest ? 'Georgia Habitat Trail' : null;
   const pct = Math.round(progress.fraction * 100);
 
   return (
@@ -98,14 +98,15 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
 
       {/* ONE contextual next objective, with its card and its companion. */}
       <div className={compact ? 'rh-card rh-rise mt-3 !p-3' : 'rh-card rh-rise mt-3'}>
-        {quest && which === 'mastery' ? (
+        {/* The trail chip is a secondary link whenever a card action is featured; it wraps to its own line if the header is too narrow. */}
+        {quest && lead ? (
           <div className="-my-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <p className="rh-tag">{tag}</p>
             <QuestChip quest={quest} />
           </div>
-        ) : (
+        ) : tag ? (
           <p className="rh-tag">{tag}</p>
-        )}
+        ) : null}
         {lead ? (
           <div className={`rh-thumbrow grid items-center ${compact ? 'mt-1 !gap-2 !grid-cols-[5.5rem_minmax(0,1fr)]' : 'mt-2 gap-3'}`}>
 {which === 'firstDiscovery' || which === 'learning' ? (
@@ -135,30 +136,36 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
             </p>
           </>
         )}
+        {which === 'learning' && lead && (
+          <>
+            <h2 id="home-heading" className="font-display mt-1 text-xl leading-tight font-extrabold text-violet-50">{lead.commonName}</h2>
+            <p className="rh-body mt-0.5 text-sm leading-relaxed text-violet-200">{nextStepFor('discovered')}</p>
+          </>
+        )}
         {which === 'mastery' && lead && (
           <>
             {compact ? (
               <>
-                <h2 id="home-heading" className="font-display mt-1 text-xl leading-tight font-extrabold text-violet-50">Master {lead.commonName}</h2>
+                <h2 id="home-heading" className="font-display mt-1 text-xl leading-tight font-extrabold text-violet-50">{lead.commonName}</h2>
                 <p className="rh-body mt-0.5 text-sm leading-relaxed text-violet-200">Find and log {lead.commonName} again to master this card.</p>
               </>
             ) : (
               <>
-                <h2 id="home-heading" className="font-display mt-2 text-xl leading-tight font-extrabold text-violet-50">Master {lead.commonName}</h2>
+                <h2 id="home-heading" className="font-display mt-2 text-xl leading-tight font-extrabold text-violet-50">{lead.commonName}</h2>
                 <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('learned')} Mastery needs a sighting you log yourself.</p>
               </>
             )}
           </>
         )}
-        {which !== 'firstDiscovery' && which !== 'mastery' && (
+        {!lead && (
           <>
             <h2 id="home-heading" className="font-display mt-1 text-xl leading-tight font-extrabold text-violet-50">
-              {quest ? `${quest.done} of ${quest.total} trail stops complete` : 'Find a plant'}
+              {quest ? `${quest.done} of ${quest.total} trail stops complete` : 'Your collection'}
             </h2>
             <p className="rh-body mt-0.5 text-sm leading-relaxed text-violet-200" data-home-fallback={quest ? 'trail' : 'scan'}>
               {quest
                 ? quest.next ? `Next stop: ${quest.next.label}.` : 'Every stop has a plant.'
-                : 'Photograph something growing to add it to your collection.'}
+                : 'Photograph a plant to start your next find.'}
             </p>
           </>
         )}
