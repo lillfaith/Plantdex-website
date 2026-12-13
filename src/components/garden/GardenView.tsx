@@ -23,6 +23,7 @@ import { GrowthPlaceholder } from '../GrowthLoader';
 import { StickyAction } from '../ui/StickyAction';
 import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
+import { gardenNextStep } from '@/lib/garden-next-step';
 import { herbalismHref, plantingFromSearch, revealFromSearch } from '@/lib/planting';
 import { CompanionPlaceholder } from '../CompanionPlaceholder';
 import { PlantingAnimation } from './PlantingAnimation';
@@ -150,12 +151,21 @@ export function GardenView() {
     setPicked(id);
     setPage(null);
   };
+  // A mastered selection offers the best next step among the player's other planted companions (see `garden-next-step.ts`); with none, the habitats.
+  const nextStep = selectedEntry?.stage === 'flowering' ? gardenNextStep(garden, selectedEntry.herbId) : null;
+  const nextHerb = nextStep ? getCollectibleCard(nextStep.herbId) : null;
+  const nextAction =
+    nextStep && nextHerb
+      ? nextStep.kind === 'find'
+        ? { href: '/scan', label: `Find ${nextHerb.commonName} again` }
+        : { href: `/herbdex/${nextHerb.id}#card-mastery`, label: `Learn ${nextHerb.commonName}` }
+      : null;
   const primary = selectedHerb && selectedEntry
     ? selectedEntry.stage === 'sprout'
       ? { href: `/herbdex/${selectedHerb.id}#card-mastery`, label: `Learn ${selectedHerb.commonName}` }
       : selectedEntry.stage === 'growing'
         ? { href: '/scan', label: `Find ${selectedHerb.commonName} again` }
-        : { href: '/habitats/', label: 'Explore habitats' }
+        : nextAction ?? { href: '/habitats/', label: 'Explore habitats' }
     : { href: '/scan', label: 'Scan a plant' };
   const stageIdx = selectedEntry ? (selectedEntry.stage === 'sprout' ? 0 : selectedEntry.stage === 'growing' ? 1 : 2) : -1;
 
@@ -387,7 +397,7 @@ export function GardenView() {
             </ol>
             <p className="d2-body d2-gsheet__next">
               {bossForms.has(selectedHerb.id) ? 'Boss Form earned. ' : ''}
-              {nextStageHint(selectedEntry.stage) ?? 'Mastered. Explore the habitats to find where your next plant grows.'}
+              {nextStageHint(selectedEntry.stage) ?? (nextAction ? `Mastered. Next up: ${nextAction.label}.` : 'Mastered. Explore the habitats to find where your next plant grows.')}
             </p>
           </>
         )}
@@ -399,7 +409,7 @@ export function GardenView() {
             <p className="d2-gstrip" data-garden-strip="true">
               <strong>{selectedHerb.commonName}</strong>
               <span> · {bossForms.has(selectedHerb.id) ? 'Boss Form' : MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[selectedEntry.stage]]}</span>
-              <span className="d2-gstrip__next"> · {nextStageHint(selectedEntry.stage) ?? 'Time to explore'}</span>
+              <span className="d2-gstrip__next"> · {nextStageHint(selectedEntry.stage) ?? (nextAction ? `Next: ${nextAction.label}` : 'Time to explore')}</span>
             </p>
           )}
           <Link href={primary.href} className="d2-btn d2-btn--primary">
