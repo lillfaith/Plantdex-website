@@ -46,3 +46,10 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 - Pre-existing, unmodified on base: last footer line sits 4px behind the nav (footer pb-24 vs 99px nav). Not fixed here.
 - Checks: ui-check, cta-check pass in Chromium (fixture data); 149 focused tests pass; tsc clean; eslint 0 errors.
 - Next: Garden foliage on ui/garden-foliage-test.
+
+## Update: Garden foliage (branch ui/garden-foliage-test, flag NEXT_PUBLIC_GARDEN_FOLIAGE=on, default off)
+- `scripts/sprite_sources/garden_foliage.py` (seeded, reproducible, `--check`) -> `src/lib/pixel-garden-foliage.ts` (13 clusters, ~105 px, <0.4% of scene): low tufts, wheat/blossom stems, only on interior grass, outside beds, plant zones, stakes and sky.
+- `src/components/ui/GardenFoliage.tsx`: aria-hidden, pointer-events none, z-index 1; one gated mount line in GardenView. Test: `pixel-garden-foliage.test.ts`.
+- Verified in Chromium at 390: flag off pixel-identical to base on garden/home/collection/scan/welcome; flag on with empty and with planted beds (plants, stakes, tap targets unobstructed). Shots in scratchpad `garden/shots/`.
+- Not verified: physical iPhone rendering.
+- Next: flag-gated "field note sources" on plant detail; next-action link on discovery reward.

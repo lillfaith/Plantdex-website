@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Garden foliage overlay: a few low tufts, wheat-grass heads and small blossom stems drawn on the 130x206 scene grid.
+
+Deterministic (seeded), integer-only, no clock. Reads public/env/garden22-empty.png and only ever paints on interior
+grass pixels, so it cannot land on the fence, path, lamp, sign, rocks, bushes or sky. It also keeps out of every bed
+rectangle, plant zone and stake zone from src/lib/garden22.json. Writes src/lib/pixel-garden-foliage.ts.
+
+    python3 scripts/sprite_sources/garden_foliage.py            # write
+    python3 scripts/sprite_sources/garden_foliage.py --check    # fail if the committed file is stale
+"""
+import json, random, sys
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+SEED = 22
+W, H = 130, 206
+GRASS = {(0x71, 0x89, 0x35), (0xa0, 0xba, 0x48), (0x4a, 0x6a, 0x2e), (0xcc, 0xe1, 0x64)}
+# Muted, from the references: dark sage, sage, pale sage, dusty pink, lavender, cream, gold.
+P = {'d': '#3b5a30', 's': '#5d7d3c', 'p': '#8fae5a', 'k': '#d58fb0', 'l': '#b49ad8', 'c': '#fff1d0', 'g': '#e6b84a'}
+BUDGET = 16  # clusters
+
+
+def shapes():
+    """Each shape: list of (dx, dy, colour key); dy 0 is the base row, negative is up."""
+    return {
+        'tuft':   [(0, 0, 's'), (1, 0, 'd'), (2, 0, 's'), (3, 0, 'd'), (0, -1, 'p'), (2, -1, 's'), (3, -1, 'p'), (2, -2, 'p')],
+        'tuft2':  [(0, 0, 'd'), (1, 0, 's'), (2, 0, 'd'), (1, -1, 'p'), (0, -1, 's'), (2, -1, 'p'), (1, -2, 'p')],
+        'wheat':  [(0, 0, 'd'), (0, -1, 's'), (0, -2, 's'), (0, -3, 's'), (0, -4, 'g'), (0, -5, 'g'), (1, -4, 'g'), (-1, -3, 'g'), (2, 0, 's'), (2, -1, 'p'), (2, -2, 'p')],
+        'pink':   [(0, 0, 'd'), (0, -1, 's'), (0, -2, 's'), (0, -3, 's'), (0, -4, 'k'), (1, -4, 'k'), (0, -5, 'c'), (1, -5, 'k'), (-1, 0, 's'), (1, 0, 's')],
+        'lilac':  [(0, 0, 'd'), (0, -1, 's'), (0, -2, 's'), (0, -3, 'l'), (1, -3, 'l'), (0, -4, 'l'), (1, -4, 'c'), (0, -5, 'l'), (1, -1, 'p'), (-1, 0, 's'), (1, 0, 's')],
+        'cream':  [(0, 0, 'd'), (0, -1, 's'), (0, -2, 's'), (0, -3, 'c'), (1, -3, 'c'), (0, -4, 'c'), (1, -2, 'p'), (-1, 0, 's'), (1, 0, 's')],
+    }
+
+
+def forbidden(scene):
+    """Rectangles (x0, y0, x1, y1 inclusive) foliage must stay out of."""
+    zones = [(0, 0, W - 1, scene['ground_top'] + 3)]
+    for s in scene['slots']['empty']:
+        bx, by = s['bed_xy']; bw, bh = s['size']; fx, fy = s['foot']
+        zones.append((bx - 2, by - 2, bx + bw + 1, by + bh + 1))        # the bed plus a margin
+        zones.append((fx - 24, fy - 40, fx + 24, fy + 1))               # where its plant stands
+        zones.append((fx + 6, fy - 5, fx + 32, fy + 8))                 # its stake label
+    return zones
+
+
+def inside(z, x, y):
+    return z[0] <= x <= z[2] and z[1] <= y <= z[3]
+
+
+def build():
+    scene = json.loads((ROOT / 'src/lib/garden22.json').read_text())
+    im = Image.open(ROOT / 'public/env/garden22-empty.png').convert('RGB')
+    px = im.load()
+    zones = forbidden(scene)
+
+    def calm(x, y):  # interior grass: this pixel and its 8 neighbours are all grass
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                xx, yy = x + dx, y + dy
+                if not (0 <= xx < W and 0 <= yy < H) or px[xx, yy] not in GRASS:
+                    return False
+        return True
+
+    rng = random.Random(SEED)
+    names = list(shapes())
+    beds = [(s['bed_xy'], s['size']) for s in scene['slots']['empty']]
+
+    def edge_dist(x, y):  # distance to the nearest bed edge, so clusters hug the beds' borders
+        best = 999
+        for (bx, by), (bw, bh) in beds:
+            dx = max(bx - x, 0, x - (bx + bw)); dy = max(by - y, 0, y - (by + bh))
+            best = min(best, max(dx, dy))
+        return best
+
+    cands = []
+    for y in range(scene['ground_top'] + 6, H - 1):
+        for x in range(2, W - 3):
+            if edge_dist(x, y) < 3 or edge_dist(x, y) > 24:
+                continue
+            cands.append((rng.random() + (0.0 if edge_dist(x, y) <= 8 else 0.4), x, y))
+    cands.sort()
+
+    chosen, placed = [], []
+    for _, x, y in cands:
+        if len(chosen) >= BUDGET:
+            break
+        if any(abs(x - cx) < 10 and abs(y - cy) < 8 for cx, cy, _ in chosen):
+            continue
+        # Mix: mostly low tufts, a taller stem now and then, never two tall ones in a row.
+        r = rng.random()
+        name = names[rng.randrange(2)] if r < 0.45 else names[2 + rng.randrange(4)]
+        pts = [(x + dx, y + dy, c) for dx, dy, c in shapes()[name]]
+        if all(calm(a, b) and not any(inside(z, a, b) for z in zones) and not any(inside(z, a + ox, b + oy) for z in zones for ox, oy in ((-1, 0), (1, 0), (0, 1))) for a, b, _ in pts):
+            chosen.append((x, y, name)); placed.extend(pts)
+    return placed, chosen
+
+
+def render(placed):
+    by = {}
+    for x, y, c in placed:
+        by.setdefault(c, set()).add((x, y))
+    out = ['// GENERATED by scripts/sprite_sources/garden_foliage.py -- do not edit by hand.',
+           '// Pixel foliage on the 130x206 garden scene grid: [colour, x, y, run-length] rows, one per horizontal run.',
+           f'export const FOLIAGE_W = {W};', f'export const FOLIAGE_H = {H};',
+           'export const FOLIAGE_COLOURS: Record<string, string> = {']
+    for k in sorted(P):
+        out.append(f"  {k}: '{P[k]}',")
+    out.append('};')
+    out.append('export const FOLIAGE_RUNS: ReadonlyArray<readonly [string, number, number, number]> = [')
+    for c in sorted(by):
+        for y in sorted({p[1] for p in by[c]}):
+            xs = sorted(p[0] for p in by[c] if p[1] == y)
+            start = prev = xs[0]
+            for x in xs[1:] + [None]:
+                if x is not None and x == prev + 1:
+                    prev = x; continue
+                out.append(f"  ['{c}', {start}, {y}, {prev - start + 1}],")
+                if x is not None:
+                    start = prev = x
+    out.append('];')
+    return '\n'.join(out) + '\n'
+
+
+if __name__ == '__main__':
+    placed, chosen = build()
+    text = render(placed)
+    target = ROOT / 'src/lib/pixel-garden-foliage.ts'
+    if '--check' in sys.argv:
+        sys.exit(0 if target.exists() and target.read_text() == text else 1)
+    target.write_text(text)
+    print(f'{len(chosen)} clusters, {len(set((x, y) for x, y, _ in placed))} pixels:', ', '.join(f'{n}@{x},{y}' for x, y, n in chosen))

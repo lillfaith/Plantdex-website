@@ -1,5 +1,6 @@
 'use client';
 
+import { GardenFoliage } from '../ui/GardenFoliage';
 import '@/components/scan/restore-lane2.css';
 import { useEffect, useState } from 'react';
 
@@ -137,6 +138,7 @@ export function GardenView() {
             </span>
           </p>
         </div>
+        <GardenFoliage />
         {art.extraSoil.map((bedId) => {
           const b = BEDS[bedId]!;
           return (
