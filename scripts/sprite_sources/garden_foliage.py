@@ -17,7 +17,7 @@ SEED = 22
 W, H = 130, 206
 GRASS = {(0x71, 0x89, 0x35), (0xa0, 0xba, 0x48), (0x4a, 0x6a, 0x2e), (0xcc, 0xe1, 0x64)}
 # Muted, from the references: dark sage, sage, pale sage, dusty pink, lavender, cream, gold.
-P = {'d': '#3b5a30', 's': '#5d7d3c', 'p': '#8fae5a', 'k': '#d58fb0', 'l': '#b49ad8', 'c': '#fff1d0', 'g': '#e6b84a'}
+P = {'d': '#3b5a30', 's': '#5d7d3c', 'p': '#8fae5a', 'k': '#d58fb0', 'l': '#b49ad8', 'c': '#fff1d0', 'g': '#e6b84a', 'D': '#27401f', 'L': '#a9c765'}
 BUDGET = 16  # clusters
 
 
@@ -96,6 +96,100 @@ def build():
     return placed, chosen
 
 
+# Props and structure a planting must never paint over (path, soil, outlines, fence, shadows).
+PROTECTED = {(0xb8, 0x84, 0x54), (0xd8, 0xb0, 0x78), (0x8a, 0x5a, 0x3c), (0x4a, 0x30, 0x5c), (0x2a, 0x1a, 0x45), (0x5e, 0x3a, 0x3a), (0x1f, 0x33, 0x24), (0x7a, 0x5a, 0x96)}
+PATH_COLOURS = {(0xb8, 0x84, 0x54), (0xd8, 0xb0, 0x78)}
+
+
+ART = {
+    # '.' empty; last row sits on the ground. Stems dark (D), leaves pale (L) and mid (s), blooms cream (c) / dusty pink (k).
+    'low': ["..cc.....kk.",
+            "..cc..kk.kk.",
+            "...D..kk.D..",
+            ".L.D.L.D.DL.",
+            "LLDsLLLDsDLL",
+            ".LsDLsLsDLsL",
+            "sDsDsDsDsDss"],
+    'low2': [".kk....cc...",
+             ".kk.cc.cc.k.",
+             "..D.cc..D.kk",
+             ".LD..D.LD.D.",
+             "LLsDLLsDLLDL",
+             ".sLDsLsLDsLs",
+             "DsDsDsDsDsDs"],
+    'tall': ["....cc.",
+             "....cc.",
+             "..k..D.",
+             ".kk..D.",
+             "..D.LD.",
+             "..D.DL.",
+             "L.DLD..",
+             "LLDsDL.",
+             ".sLDLsL",
+             "DsDsDsD"],
+}
+
+
+def group(kind, flip):
+    rows = ART[kind]
+    h = len(rows)
+    pts = [(x, y - (h - 1), ch) for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != '.']
+    w = max(a for a, _, _ in pts)
+    return [((w - a) if flip else a, b, c) for a, b, c in pts]
+
+
+def add_groups(placed, chosen, scene):
+    im = Image.open(ROOT / 'public/env/garden22-empty.png').convert('RGB'); px = im.load()
+    zones = forbidden(scene)
+    beds = [s['bed_xy'] + s['size'] for s in scene['slots']['empty']]
+
+    def is_path(x, y):
+        if not (0 <= x < W and 0 <= y < H) or px[x, y] not in PATH_COLOURS:
+            return False
+        return not any(b[0] - 2 <= x <= b[0] + b[2] + 2 and b[1] - 2 <= y <= b[1] + b[3] + 2 for b in beds)
+
+    def near_path(x, y, r=8):
+        return any(is_path(x + dx, y + dy) for dx in range(-r, r + 1) for dy in range(-r, r + 1))
+
+    def lawn_near(a, b):  # the pixel, or a 4-neighbour, is lawn: never floating over fence, props or sky
+        return any(0 <= a + dx < W and 0 <= b + dy < H and px[a + dx, b + dy] in GRASS for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)))
+
+    def ok(pts):
+        for a, b, _ in pts:
+            if not (0 <= a < W and 0 <= b < H) or px[a, b] in PROTECTED or not lawn_near(a, b):
+                return False
+            if any(inside(z, a, b) for z in zones):
+                return False
+        return True
+
+    plan = [('low', False, 'fence'), ('tall', True, 'path'), ('low2', False, 'path'), ('low', True, 'path'), ('low2', True, 'path')]
+    out, boxes = [], []
+    for kind, flip, where in plan:
+        best = None
+        for y in range(scene['ground_top'] + 4, 150):
+            for x in range(1, W - 12):
+                if where == 'fence' and not (77 <= y <= 100):
+                    continue
+                if where == 'path' and not near_path(x + 4, y - 2):
+                    continue
+                if any(abs(x - bx) < 13 and abs(y - by) < 9 for bx, by in boxes):
+                    continue
+                pts = [(x + a, y + b, c) for a, b, c in group(kind, flip)]
+                if ok(pts):
+                    # prefer path edges nearest the path, fence spots nearest the top of the lawn; ties by position
+                    score = (0 if where == 'fence' else sum(1 for dx in range(-4, 5) for dy in range(-4, 5) if is_path(x + 4 + dx, y - 2 + dy)) * -1, y, x)
+                    if best is None or score < best[0]:
+                        best = (score, x, y, pts)
+        if best:
+            _, x, y, pts = best
+            out.extend(pts); boxes.append((x, y)); chosen.append((x, y, 'group-' + kind))
+    claimed = {(a, b) for a, b, _ in out}
+    keep = [p for p in placed if not any(abs(p[0] - gx) <= 10 and -10 <= p[1] - gy <= 3 for gx, gy in boxes)]
+    merged = {(a, b): c for a, b, c in keep}
+    merged.update({(a, b): c for a, b, c in out})  # a planting paints over any tuft it overlaps
+    return [(a, b, c) for (a, b), c in merged.items()]
+
+
 def render(placed):
     by = {}
     for x, y, c in placed:
@@ -124,6 +218,7 @@ def render(placed):
 
 if __name__ == '__main__':
     placed, chosen = build()
+    placed = add_groups(placed, chosen, json.loads((ROOT / 'src/lib/garden22.json').read_text()))
     text = render(placed)
     target = ROOT / 'src/lib/pixel-garden-foliage.ts'
     if '--check' in sys.argv:

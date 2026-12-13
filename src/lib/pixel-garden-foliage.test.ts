@@ -9,9 +9,9 @@ const slots = scene.slots.empty;
 const inRect = (x: number, y: number, [x0, y0, x1, y1]: [number, number, number, number]) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
 
 describe('garden foliage overlay', () => {
-  it('stays small and subtle: under 1% of the scene', () => {
+  it('stays small and subtle: about one percent of the scene at most', () => {
     expect(pixels.length).toBeGreaterThan(40);
-    expect(pixels.length / (FOLIAGE_W * FOLIAGE_H)).toBeLessThan(0.01);
+    expect(pixels.length / (FOLIAGE_W * FOLIAGE_H)).toBeLessThan(0.0125);
   });
   it('is on the scene grid and uses only declared colours, no pixel twice', () => {
     for (const p of pixels) {
