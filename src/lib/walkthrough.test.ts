@@ -195,6 +195,7 @@ describe('how the tour is reached', () => {
   const intro = read('src/components/start/WelcomeIntro.tsx');
   const layout = read('src/app/layout.tsx');
   const profile = read('src/components/profile/ProfileView.tsx');
+  const profileLinks = read('src/components/profile/ProfileSummary.tsx');
 
   it('follows the intro: its last scene offers it, and closes the intro before starting it', () => {
     expect(scenes).toContain('Show me around');
@@ -214,7 +215,7 @@ describe('how the tour is reached', () => {
 
   it('is mounted once in the shell and can be replayed from the profile', () => {
     expect(layout).toContain('<AppWalkthrough />');
-    expect(profile).toContain('Replay the guided tour');
-    expect(profile).toContain('onClick={startWalkthrough}');
+    expect(profileLinks).toContain('Replay the guided tour');
+    expect(profile).toContain('<MoreLinks onTour={startWalkthrough} />');
   });
 });

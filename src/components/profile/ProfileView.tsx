@@ -9,15 +9,14 @@ import { AccountDataSection } from '@/components/auth/AccountDataSection';
 import { resolveProfile } from '@/lib/player-profile';
 import { useProfileStore } from '@/lib/profile-store';
 import { profileStats } from '@/lib/profile-stats';
-import { EYEBROW, MICRO_LABEL } from '@/components/ui/accents';
+import { MICRO_LABEL } from '@/components/ui/accents';
 import { Cabinet } from './Cabinet';
 import { startWalkthrough } from '@/lib/walkthrough';
 import { EditProfilePanel } from './EditProfilePanel';
 import { GardenPreview } from './GardenPreview';
 import { AchievementsSection } from './AchievementsSection';
 import { ProfileHero } from './ProfileHero';
-import { AchievementsPreview, FieldRecordRow, LatestFind, SettingsList } from './ProfileSummary';
-import { FieldCardsHeld } from './FieldCardsHeld';
+import { AchievementsPreview, FieldRecordRow, LatestFind, MoreLinks, SettingsList } from './ProfileSummary';
 import './profile-compact.css';
 import { CommunityInvite } from '@/components/community/CommunityInvite';
 import { NotificationSettings } from '@/components/notifications/NotificationSettings';
@@ -117,37 +116,20 @@ export function ProfileView() {
         <AchievementsPreview state={state} pinnedIds={profile.pinnedAchievementIds} ready={collectionReady} onViewAll={() => openSection('profile-achievements')} />
         <GardenPreview entries={stats.gardenPreview} />
         <LatestFind find={stats.recentFinds[0]} />
-        <SettingsList onOpen={openSection} />
+        <SettingsList onOpen={openSection} signedIn={Boolean(configured && authReady && user)} />
       </div>
 
-      <div className="mt-6 space-y-3" data-profile-more>
-        <FieldCardsHeld />
+      <div className="mt-4 space-y-2" data-profile-more>
         <NotificationSettings />
         <CommunityInvite />
+        <MoreLinks onTour={startWalkthrough} />
       </div>
 
-      {/*
-        THE FIELD BOARD, FROM THE PAGE THAT OWNS THE DISPLAY NAME IT WOULD PUBLISH.
-
-        One line, not a panel, and deliberately not a standing: this page is owner-only and
-        printing a rank on it would make the profile a scoreboard — the thing CLAUDE.md says
-        it is not. It is here because the profile is where the display name is set, and the
-        display name is the only part of a person the board ever shows.
-      */}
-      <p className="mt-6 text-xs text-violet-400">
-        Your collection also adds up to a field score. The{' '}
-        <Link href="/leaderboard" className="underline underline-offset-2 hover:text-violet-200">
-          Field Board
-        </Link>{' '}
-        ranks players who ask to be listed — it shows the display name you set above, and
-        never your notes, photographs or places.
-      </p>
-
       {/* The destinations the compact links point at, unchanged. */}
-      <div className="mt-6 space-y-3">
+      <div className="mt-5 space-y-3">
         <AchievementsSection />
         {/*
-          RENDERED UNCONDITIONALLY, AT A FIXED POSITION. Saving re-renders the pass at the top of this page; an editor mounted inside a
+          RENDERED UNCONDITIONALLY, AT A FIXED POSITION. Saving re-renders the card at the top of this page; an editor mounted inside a
           branch that changed would be recreated underneath itself. It is disabled rather than removed while the stores load.
         */}
         <EditProfilePanel
@@ -159,81 +141,38 @@ export function ProfileView() {
           error={error}
         />
         <Cabinet state={state} stats={stats} />
-      </div>
 
-      {/* Replay the guided tour of the app. It reads and writes nothing of the collection. */}
-      <p className="mt-7 text-center text-xs text-violet-300">
-        New here, or want a refresher?{' '}
-        <button
-          type="button"
-          onClick={startWalkthrough}
-          className="tap-44 inline-flex items-center font-bold text-gold-300 underline underline-offset-2 hover:text-gold-400"
-        >
-          Replay the guided tour
-        </button>
-      </p>
+        {/* Signed in: who, and sign out. Signed out there is nothing to show here: the Account row goes to the sign-in screen. */}
+        <div id="profile-account" className="scroll-mt-20" data-profile-account>
+          {configured && authReady && user && (
+            <section className="pf-card flex min-h-14 items-center justify-between gap-3 !py-2">
+              <div className="min-w-0">
+                <p className={`${MICRO_LABEL} text-violet-300`}>Signed in as</p>
+                <p className="truncate text-sm font-bold text-violet-100">{user.email}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => void signOut()}
+                className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-violet-500 px-4 text-sm font-semibold text-violet-200 hover:bg-plum-600"
+              >
+                Sign out
+              </button>
+            </section>
+          )}
+        </div>
 
-      {/*
-        ── YOUR ACCOUNT ─────────────────────────────────────────────────────────
-        Identity and data, at the foot of the page they belong to. These moved here from
-        /account rather than being copied: account deletion is irreversible, and an
-        irreversible action offered in two places is one somebody meets twice and trusts
-        less each time. /account keeps the sign-in door and nothing else.
-
-        `AccountDataSection` sits OUTSIDE the signed-in branch, and that is load-bearing.
-        Its own comment records why: deleting an account signs the player out, which unmounts
-        every signed-in branch — including, if it were nested in one, the confirmation dialog
-        reporting the result, mid-sentence. Same rule as the editor above and the knowledge
-        check on a plant page.
-
-        Still no `SafetyNotice`. An email address and a delete button raise no question of
-        ingestion, preparation, identification or medicinal tradition, so the page's position
-        is unchanged — and a notice repeated onto a page that raises no such risk is how the
-        notices on pages that DO raise one stop being read.
-      */}
-      <div id="profile-account" className="mt-8 scroll-mt-20 space-y-3">
-        <h2 className={`${EYEBROW} px-1 text-mystery-purple`}>Your account</h2>
-
-
-        {configured && authReady && user && (
-          <section className="science-panel p-4 sm:p-5">
-            <p className={`${MICRO_LABEL} text-violet-400`}>Signed in as</p>
-            <p className="mt-1 truncate text-sm font-bold text-violet-100">{user.email}</p>
-            <button
-              type="button"
-              onClick={() => void signOut()}
-              className="mt-4 inline-flex min-h-11 items-center rounded-full border border-violet-500 px-5 text-sm font-semibold text-violet-200 hover:bg-plum-600"
-            >
-              Sign out
-            </button>
-          </section>
-        )}
-
-        {configured && authReady && !user && (
-          <section className="science-panel p-4 sm:p-5">
-            <p className={`${MICRO_LABEL} text-violet-400`}>Not signed in</p>
-            <p className="mt-1.5 text-sm text-violet-200">
-              Your collection lives in this browser only, and clearing site data would take it
-              with no way back.
-            </p>
-            <Link
-              href="/account"
-              className="mt-4 inline-flex min-h-11 items-center rounded-full border border-violet-500 px-5 text-sm font-semibold text-violet-200 hover:bg-plum-600"
-            >
-              Sign in or create an account
-            </Link>
-          </section>
-        )}
-
+        {/*
+          `AccountDataSection` (download and delete) sits OUTSIDE the signed-in branch, and that is load-bearing: deleting an account
+          signs the player out, which would unmount a nested confirmation dialog mid-sentence. It is the only caller, so the
+          irreversible action is offered in one place.
+        */}
         <div id="profile-data" className="scroll-mt-20">
           <AccountDataSection userId={user?.id} email={user?.email ?? undefined} />
         </div>
       </div>
 
-      <p className="mt-6 px-1 text-xs text-violet-400">
-        This profile is yours alone — nobody else can see it. It shows no journal notes and
-        nothing about where you have been. Your email address appears here only because you
-        are the one reading it.
+      <p className="mt-5 px-1 text-xs text-violet-400">
+        Only you can see this profile. It shows no journal notes and nothing about where you have been.
       </p>
     </main>
   );

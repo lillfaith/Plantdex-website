@@ -88,18 +88,36 @@ export function LatestFind({ find }: { find: ProfileStats['recentFinds'][number]
 const ROW = 'flex min-h-12 w-full items-center gap-3 px-1 text-left text-base font-semibold text-violet-50';
 const CHEVRON = <span aria-hidden="true" className="ml-auto text-xl text-violet-300">&rsaquo;</span>;
 
-/** The one settings list: compact rows, each at least 44px, each pointing at the existing screen or section. */
-export function SettingsList({ onOpen }: { onOpen: (id: string) => void }) {
+/** The one settings list: compact rows, each at least 44px, each going to an existing screen or to the existing section that holds it. */
+export function SettingsList({ onOpen, signedIn }: { onOpen: (id: string) => void; signedIn: boolean }) {
   return (
     <section aria-labelledby="profile-settings" className="pf-card !py-2" data-profile-settings>
       <h2 id="profile-settings" className="sr-only">Settings</h2>
       <ul className="pf-rows">
         <li><button type="button" className={ROW} onClick={() => onOpen('profile-cabinet')}>Cabinet{CHEVRON}</button></li>
         <li><StatePicker variant="row" /></li>
-        <li><button type="button" className={ROW} onClick={() => onOpen('profile-account')}>Account{CHEVRON}</button></li>
+        <li>
+          {signedIn ? (
+            <button type="button" className={ROW} onClick={() => onOpen('profile-account')}>Account{CHEVRON}</button>
+          ) : (
+            // Signed out, the account is the sign-in screen that already exists.
+            <Link href="/account/" className={ROW}>Account{CHEVRON}</Link>
+          )}
+        </li>
         <li><button type="button" className={ROW} onClick={() => onOpen('profile-data')}>Download my data{CHEVRON}</button></li>
+        <li><Link href="/privacy/" className={ROW}>Privacy{CHEVRON}</Link></li>
       </ul>
     </section>
   );
 }
 
+/** Field Cards, the guided tour and the Field Board: one line of links to screens that already exist. */
+export function MoreLinks({ onTour }: { onTour: () => void }) {
+  return (
+    <nav aria-label="More" className="flex flex-wrap gap-x-5" data-profile-more-links>
+      <Link href="/herbdex/research/" className={LINK}>Field Cards</Link>
+      <button type="button" onClick={onTour} className={LINK}>Replay the guided tour</button>
+      <Link href="/leaderboard/" className={LINK}>Field Board</Link>
+    </nav>
+  );
+}

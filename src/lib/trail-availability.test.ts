@@ -83,6 +83,23 @@ describe('what counts toward the trail', () => {
   });
 });
 
+describe('every eligible open stop advances', () => {
+  it('a plant listed in several stops completes every one of them, and nothing else, when found alone', () => {
+    for (const id of surveyIds) {
+      const listed = steps.filter((st) => st.tiles.some((t) => t.herbId === id)).map((st) => st.habitat);
+      const view = fieldQuestsView({ stateCode: 'GA', started: ['us-ga'], discoveries: found(id) });
+      const done = view.trail!.stops.filter((st) => st.status === 'done').map((st) => st.habitat).sort();
+      expect(done, id).toEqual([...listed].sort());
+    }
+  });
+  it('and the reward line for that find names the stops it moved', () => {
+    const multi = [...surveyIds].find((id) => steps.filter((st) => st.tiles.some((t) => t.herbId === id)).length >= 2)!;
+    const advance = questAdvance(found(multi), multi)!;
+    expect(advance.line).toMatch(/done/);
+    expect(advance.line).toMatch(/ and /);
+  });
+});
+
 describe('quest code leaves XP, eligibility and rewards alone', () => {
   it('no quest module imports the reducer, progression or reward code', () => {
     for (const file of ['src/lib/quest-entry.ts', 'src/lib/field-quests-view.ts', 'src/lib/state-selection.ts', 'src/lib/trail-start.ts', 'src/lib/trail-start-store.ts']) {
