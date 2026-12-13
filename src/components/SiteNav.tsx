@@ -25,16 +25,18 @@ import { PlantdexIcon, type IconName } from './icons/PlantdexIcon';
  * Above `sm` it stops being a bar and floats as a pill at the top.
  */
 
-const LINKS: { href: string; label: string; icon: IconName; also?: string[]; scan?: boolean }[] = [
+const LINKS: { href: string; label: string; icon: IconName; also?: string[]; not?: string[]; scan?: boolean }[] = [
   { href: '/', label: 'Home', icon: 'home' },
   { href: '/herbdex', label: 'Collection', icon: 'herbdex' },
   { href: '/scan', label: 'Scan', icon: 'scan', scan: true },
-  { href: '/garden', label: 'Garden', icon: 'garden', also: ['/seasons', '/seed-shelf'] },
-  { href: '/learn', label: 'World', icon: 'compass', also: ['/quests', '/journal'] },
+  // World opens on the Garden; Seed Shelf, Habitats and the Georgia trail (reached from Habitats) keep it lit.
+  { href: '/garden', label: 'World', icon: 'garden', also: ['/seasons', '/seed-shelf', '/habitats', '/quests/habitats'] },
+  { href: '/learn', label: 'Explore', icon: 'compass', also: ['/quests', '/journal'], not: ['/quests/habitats'] },
 ];
 
-function isActive(pathname: string, link: { href: string; also?: string[] }): boolean {
+function isActive(pathname: string, link: { href: string; also?: string[]; not?: string[] }): boolean {
   const hit = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
+  if ((link.not ?? []).some(hit)) return false;
   return hit(link.href) || (link.also ?? []).some(hit);
 }
 
