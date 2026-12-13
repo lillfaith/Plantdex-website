@@ -66,12 +66,12 @@ export default function LearnPage() {
         <p className="d2-sr-only sr-only">Guides and reference for the deck.</p>
       </div>
       <nav aria-label="Explore sections" className="rc-tabs mx-4 mt-2">
-        <a href="#atlas" aria-current="true" className="rc-tab rc-tab--cur">Atlas</a>
+        <a href="#atlas" aria-current="true" className="rc-tab rc-tab--cur">Habitats</a>
         <Link href="/herbdex/research" className="rc-tab">Research</Link>
         <a href="#learn" className="rc-tab">Learn</a>
       </nav>
 
-      {/* Quests lead the Atlas; the mastery action yields the gradient key to an active quest. */}
+      {/* One quest entry above the habitat browse area. Mastery and Field Research are not offered on this screen (Research is its own tab). */}
       <ExploreQuestSection />
 
       <HabitatExplorer bands={BANDS} />

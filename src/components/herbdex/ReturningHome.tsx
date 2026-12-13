@@ -1,11 +1,11 @@
 'use client';
 
+import './returning-home.css';
+
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { overallProgress } from '@/lib/collection-progress';
-import { ACHIEVEMENTS } from '@/lib/achievements';
-import { progressForTask } from '@/lib/research';
 import { fieldCardProgress } from '@/lib/field-cards';
 import { homeCandidates, homeStateFor, homeWaiting, type HomeStateId } from '@/lib/profile-home-state';
 import { nextStepFor } from '@/lib/mastery';
@@ -13,12 +13,11 @@ import Image from 'next/image';
 import { assetPath } from '@/lib/asset-path';
 import { PixelIsland } from '../game/PixelIsland';
 import { stageForState } from '@/lib/garden';
-import { Insignia } from '../ui/Insignia';
 import { PlantSprite } from '../PlantSprite';
 import { WhileAwayPanel } from '../while-away/WhileAwayPanel';
 import { whileAwayMode } from '@/lib/while-away/flag';
 import { useActiveQuest } from '@/components/quests/useActiveQuest';
-import { QuestChip, QuestResumeRow } from '@/components/quests/QuestChip';
+import { QuestChip } from '@/components/quests/QuestChip';
 import { recentFinds } from '@/lib/profile-stats';
 import { CardOfTheDay } from '@/components/coins/CardOfTheDay';
 import { getCollectibleCard } from '@/lib/deck';
@@ -34,7 +33,7 @@ const WAITING_LABEL: Record<HomeStateId, string> = {
   firstDiscovery: '',
   mastery: 'Cards ready to master',
   learning: 'Cards ready to learn',
-  research: 'Field Research in progress',
+  research: '',
   collector: '',
 };
 const WAITING_HREF: Record<HomeStateId, string> = {
@@ -42,12 +41,12 @@ const WAITING_HREF: Record<HomeStateId, string> = {
   firstDiscovery: '/herbdex',
   mastery: '/herbdex',
   learning: '/herbdex',
-  research: '/herbdex/research',
+  research: '/herbdex',
   collector: '/herbdex',
 };
 
 export function ReturningHome({ deck }: { deck?: ReactNode }) {
-  const { state, progress, dailyTasks, standingTasks, world } = useHerbdex();
+  const { state, progress } = useHerbdex();
   // TEST: with the While You Were Away feed on, the objective card is tightened so "Find it again" stays above the nav.
   const compact = whileAwayMode() !== 'off';
   // The active quest (flag-gated by the Georgia preview gate): a chip in the Ready to Master header, or a compact row when there is no mastery card.
@@ -55,33 +54,26 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
   // Every collectible card (Collection 01 plus any active expansion); equals the printed 45 in a default build.
   const found = overallProgress(state);
 
-  const activeTask = [...dailyTasks, ...standingTasks]
-    .map((task) => progressForTask(task, world))
-    .find((p) => !p.done && p.current > 0 ) ?? null;
-  const researchActive = Boolean(activeTask);
-  const input = { state, researchActive };
+  // Field Research is not a Home state: it lives under Explore -> Research. The Home choice is mastery, the trail, or a plain scan.
+  const input = { state, researchActive: false };
   const which = homeStateFor(input);
-  const waiting = homeWaiting(input).filter((w) => w !== which).slice(0, 2);
+  // Learning and collector render as the compact action card, so a card waiting to be learned stays listed beneath it.
+  const waiting = homeWaiting(input).filter((w) => w !== which || which === 'learning').slice(0, 2);
   const { toLearn, toMaster } = homeCandidates(state);
   const fc = fieldCardProgress(progress.xp);
   const recent = recentFinds(state, 4);
 
-  const earned = ACHIEVEMENTS.filter((a) => state.achievements[a.id]);
-  const latestEarned = [...earned]
-    .sort((a, b) => (state.achievements[b.id] ?? '').localeCompare(state.achievements[a.id] ?? ''))
-    .slice(0, 6);
-
-  let primary: { href: string; label: string } | null = null;
-  if (which === 'firstDiscovery' || which === 'learning') primary = { href: `/herbdex/${toLearn[0]!.id}`, label: 'Learn its card' };
+  let primary: { href: string; label: string };
+  if (which === 'firstDiscovery') primary = { href: `/herbdex/${toLearn[0]!.id}`, label: 'Learn its card' };
   else if (which === 'mastery') primary = { href: '/scan', label: 'Find it again' };
-  else if (which === 'research' && activeTask) primary = { href: '/herbdex/research', label: 'Open Field Research' };
-  else primary = { href: '/scan', label: 'Scan a plant' };
+  else if (quest) primary = { href: quest.resumeHref, label: 'Continue Georgia Trail' };
+  else primary = { href: '/scan', label: 'Find a plant' };
 
   // The plant the headline names must be the plant the artwork shows: in the mastery state that is the card
   // ready to master, which is not necessarily the newest card still to learn.
-  const lead = which === 'mastery' ? toMaster[0] : which === 'research' || which === 'collector' ? undefined : toLearn[0] ?? toMaster[0];
+  const lead = which === 'mastery' ? toMaster[0] : which === 'firstDiscovery' ? toLearn[0] : undefined;
   const compound = which === 'firstDiscovery' ? lead?.back.compounds[0] : undefined;
-  const tag = which === 'firstDiscovery' ? 'First find' : which === 'mastery' ? 'Ready to master' : which === 'learning' ? 'Ready to learn' : which === 'research' ? 'Field Research' : 'Your collection';
+  const tag = which === 'firstDiscovery' ? 'First find' : which === 'mastery' ? 'Ready to master' : quest ? 'Georgia Habitat Trail' : 'Your collection';
   const pct = Math.round(progress.fraction * 100);
 
   return (
@@ -105,7 +97,6 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
       <WhileAwayPanel />
 
       {/* ONE contextual next objective, with its card and its companion. */}
-      {quest && which !== 'mastery' && <QuestResumeRow quest={quest} />}
       <div className={compact ? 'rh-card rh-rise mt-3 !p-3' : 'rh-card rh-rise mt-3'}>
         {quest && which === 'mastery' ? (
           <div className="-my-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
@@ -144,12 +135,6 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
             </p>
           </>
         )}
-        {which === 'learning' && lead && (
-          <>
-            <h2 id="home-heading" className="font-display mt-2 text-xl leading-tight font-extrabold text-violet-50">Learn {lead.commonName}</h2>
-            <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('discovered')}</p>
-          </>
-        )}
         {which === 'mastery' && lead && (
           <>
             {compact ? (
@@ -165,38 +150,16 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
             )}
           </>
         )}
-        {which === 'research' && activeTask && (
+        {which !== 'firstDiscovery' && which !== 'mastery' && (
           <>
-            <h2 id="home-heading" className="font-display mt-2 text-2xl leading-tight font-extrabold text-violet-50">{activeTask.task.title}</h2>
-            <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">{activeTask.task.description}</p>
-            <ul className="mt-2 divide-y divide-violet-700/50 text-sm text-violet-100">
-              {activeTask.steps.map((s) => (
-                <li key={s.step.id} className="flex justify-between py-2">
-                  <span>{s.step.label}</span>
-                  <span className="tabular-nums">{s.current} / {s.target}</span>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        {which === 'collector' && (
-          <>
-            <h2 id="home-heading" className="font-display mt-2 text-2xl leading-tight font-extrabold text-violet-50">Your collection</h2>
-            <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">
-              Nothing is waiting on a card right now. Head outside and photograph something growing to add to it.
+            <h2 id="home-heading" className="font-display mt-1 text-xl leading-tight font-extrabold text-violet-50">
+              {quest ? `${quest.done} of ${quest.total} trail stops complete` : 'Find a plant'}
+            </h2>
+            <p className="rh-body mt-0.5 text-sm leading-relaxed text-violet-200" data-home-fallback={quest ? 'trail' : 'scan'}>
+              {quest
+                ? quest.next ? `Next stop: ${quest.next.label}.` : 'Every stop has a plant.'
+                : 'Photograph something growing to add it to your collection.'}
             </p>
-            {latestEarned.length > 0 ? (
-              <ul className="rh-ach mt-3 flex flex-wrap gap-3" aria-label="Achievements you have earned">
-                {latestEarned.map((a) => (
-                  <li key={a.id} className="flex w-16 flex-col items-center text-center">
-                    <Insignia id={a.id} earned size="lg" />
-                    <span className="mt-1 text-[0.72rem] text-violet-200">{a.name}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="rh-ach mt-2 text-sm text-violet-300">No achievements earned yet.</p>
-            )}
           </>
         )}
 
@@ -234,7 +197,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
         </p>
       )}
 
-      {(waiting.length > 0 || (which !== 'research' && !waiting.includes('research'))) && (
+      {waiting.length > 0 && (
         <ul className="panel mt-4 divide-y divide-violet-700/40 px-4">
           {waiting.map((w) => (
             <li key={w}>
@@ -244,14 +207,6 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
               </Link>
             </li>
           ))}
-          {which !== 'research' && !waiting.includes('research') && (
-            <li>
-              <Link href="/herbdex/research" className="flex min-h-11 items-center justify-between text-sm font-semibold text-violet-100">
-                <span>Field Research</span>
-                <span aria-hidden="true">&rsaquo;</span>
-              </Link>
-            </li>
-          )}
         </ul>
       )}
 

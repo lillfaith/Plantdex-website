@@ -56,25 +56,32 @@ describe('quest entry surfaces', () => {
     expect(container.querySelector('[data-quest-row]')!.getAttribute('aria-label')).toBe(chip.getAttribute('aria-label'));
   });
 
-  it('Explore: before a quest, one compact entry to the existing board and the gradient key stays with mastery', async () => {
+  it('Explore: before a quest, one compact "Browse quests" entry that says how the trail starts, and no mastery action', async () => {
     vi.stubEnv('NEXT_PUBLIC_GEORGIA_QUEST_PREVIEW', 'on');
     await mount(<ExploreQuestSection />);
-    const section = container.querySelector('[data-explore-quest]')!;
-    expect(section.getAttribute('data-explore-quest')).toBe('entry');
-    expect(container.querySelector('[data-quest-board-entry]')!.getAttribute('href')).toBe('/quests/');
+    expect(container.querySelector('[data-explore-quest]')!.getAttribute('data-explore-quest')).toBe('entry');
+    const entry = container.querySelector('[data-quest-board-entry]')!;
+    expect(entry.getAttribute('href')).toBe('/quests/');
+    expect(entry.textContent).toContain('Browse quests');
+    expect(entry.textContent).toContain('Choose Georgia on the quest board to start its habitat trail.');
     expect(container.querySelector('[data-quest-cta]')).toBeNull();
+    expect(container.querySelector('[data-next-action]')).toBeNull();
   });
 
-  it('Explore: with an active quest the quest owns the one gradient CTA and mastery is a quiet link', async () => {
+  it('Explore: with an active trail the card shows stops complete, five stamps and the quest\'s own next step', async () => {
     vi.stubEnv('NEXT_PUBLIC_GEORGIA_QUEST_PREVIEW', 'on');
     writeRegion('device', 'us-ga');
     await mount(<ExploreQuestSection />);
     expect(container.querySelector('[data-explore-quest]')!.getAttribute('data-explore-quest')).toBe('active');
+    expect(container.querySelector('[data-trail-stops]')!.textContent).toMatch(/^\d of 5 trail stops complete$/);
+    expect(container.querySelectorAll('[data-trail-stamps] li')).toHaveLength(5);
     const cta = container.querySelector('[data-quest-cta]') as HTMLAnchorElement;
     expect(cta.textContent).toMatch(/^Find a \w+ plant$/);
     expect(cta.getAttribute('href')).toMatch(/^\/scan\/\?quest=georgia-trail&from=/);
-    // Exactly one gradient key on the screen.
+    // The one gradient key is the quest's; there is no mastery or Field Research link here.
     expect(container.querySelectorAll('.rh-btn')).toHaveLength(1);
+    expect(container.querySelector('[data-next-action]')).toBeNull();
+    expect(container.innerHTML).not.toMatch(/Field Research|herbdex\/research/);
   });
 
   it('Explore: the gate shut means no active quest even with Georgia chosen', async () => {

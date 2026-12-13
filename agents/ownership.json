@@ -28,12 +28,20 @@
         "src/components/quests/QuestChip.tsx",
         "src/components/quests/ExploreQuestSection.tsx",
         "src/components/quests/QuestScanReturn.tsx",
+        "src/components/quests/TrailStamps.tsx",
+        "src/components/learn/RegionSelectorSheet.tsx",
+        "src/lib/explore-browse.ts",
+        "src/lib/explore-browse.test.ts",
         "src/components/quests/GeorgiaHabitatQuest.tsx",
         "src/components/quests/quest-entry.integration.test.tsx",
         "src/components/herbdex/DiscoveryCelebration.tsx",
         "src/components/ui/NextActionButton.tsx",
         "src/components/scan/ScanPanel.tsx",
-        "src/app/learn/page.tsx"
+        "src/app/learn/page.tsx",
+        "src/components/herbdex/returning-home.css",
+        "src/components/learn/HabitatExplorer.tsx",
+        "src/components/learn/ExploreAtlas.tsx",
+        "src/components/herbdex/ReturningHome.tsx"
       ]
     },
     {

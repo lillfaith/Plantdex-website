@@ -33,6 +33,10 @@ export interface ActiveQuest {
   /** The first habitat group still open, which is the one next action. */
   next: { habitat: HabitatId; label: string; action: string; scanHref: string } | null;
   trailHref: string;
+  /** The five trail stops, in trail order, with which are complete. */
+  steps: readonly { habitat: HabitatId; label: string; done: boolean }[];
+  /** The trail, at the next open stop. */
+  resumeHref: string;
 }
 
 const isHabitat = (value: unknown): value is HabitatId => (HABITATS as readonly string[]).includes(value as string);
@@ -90,7 +94,9 @@ export function activeQuest(input: {
     chipLabel: `Georgia trail · ${progress.done}/${progress.total}`,
     ariaLabel: `Resume Georgia Habitat Trail, ${progress.done} of ${progress.total} habitats`,
     next: open && habitat ? { habitat, label: open.label, action: `Find a ${open.label} plant`, scanHref: questScanHref(habitat) } : null,
+    steps: progress.steps.filter((step) => isHabitat(step.habitat)).map((step) => ({ habitat: step.habitat as HabitatId, label: step.label, done: step.done })),
     trailHref: TRAIL_PATH,
+    resumeHref: open && habitat ? `${TRAIL_PATH}#${stepAnchor(habitat)}` : TRAIL_PATH,
   };
 }
 

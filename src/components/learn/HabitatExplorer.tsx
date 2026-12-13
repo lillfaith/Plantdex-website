@@ -13,6 +13,8 @@ import { useRegionScope } from '@/lib/region-scope';
 import { selectionPhrase } from '@/lib/region-selection';
 import { useRegionSelection } from '@/lib/region-selection-store';
 import { RegionSelectorSheet } from './RegionSelectorSheet';
+import { useActiveQuest } from '@/components/quests/useActiveQuest';
+import { plantsFoundLabel } from '@/lib/explore-browse';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import type { AtlasBand } from './ExploreAtlas';
 
@@ -82,6 +84,9 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
   const { vm, objective } = view;
   const scoped = vm.scope.mode !== 'all' || selection.state !== null;
   const [idx, setIdx] = useState(0);
+  // Browse (five tiles) or one habitat's plant list. Opening a tile is the only way into the list.
+  const [screen, setScreen] = useState<'browse' | 'habitat'>('browse');
+  const quest = useActiveQuest();
   const [sheet, setSheet] = useState<HabitatTile | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -107,50 +112,78 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
 
   return (
     <section id="atlas" aria-labelledby="atlas-heading" className="px-4 pt-5" data-habitat-explorer>
-      <h2 id="atlas-heading" className="font-display text-xl leading-tight font-extrabold text-violet-50">Explore habitats</h2>
-      <p className="mt-1 text-sm leading-relaxed text-violet-200">
-        {scoped ? `Plants recorded in ${selectionPhrase(selection)}, by where they usually grow.` : 'Every plant in the collection, by where it usually grows.'}{' '}
-        <button type="button" onClick={() => open(null, true)} className="tap-44 inline-flex items-center font-bold text-gold-300 underline underline-offset-2">
-          About this data
-        </button>
-      </p>
+      {screen === 'browse' ? (
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <h2 id="atlas-heading" className="font-display text-xl leading-tight font-extrabold text-violet-50">Habitats</h2>
+            <RegionSelectorSheet
+              compact
+              details={
+                <p className="mt-3 text-xs leading-relaxed text-violet-300" data-region-data-note>{note}</p>
+              }
+            />
+          </div>
 
-      <RegionSelectorSheet />
+          {vm.message && vm.state !== 'ready' && (
+            <p role="status" className="mt-3 rounded-xl border border-violet-500/40 bg-plum-950/40 px-3 py-2 text-sm text-violet-100">{vm.message}</p>
+          )}
 
-      {objective.steps > 0 && (
-        <p className="mt-3 text-sm leading-snug font-bold text-violet-100" data-region-objective>
-          {objective.started} of {objective.steps} habitats started{scoped ? ' in this selection' : ''}.{' '}
-          {objective.next && <span className="font-semibold text-violet-200">{objective.next}</span>}
-        </p>
-      )}
-
-      {vm.message && vm.state !== 'ready' && (
-        <p role="status" className="mt-3 rounded-xl border border-violet-500/40 bg-plum-950/40 px-3 py-2 text-sm text-violet-100">{vm.message}</p>
-      )}
-
-      {/* Compact habitat selection: five chips, each with its own collected / total. */}
-      <div role="tablist" aria-label="Habitats" className="mt-3 grid grid-cols-5 gap-1.5">
-        {sections.map((s, i) => {
-          const full = s.count.total > 0 && s.count.collected >= s.count.total;
-          return (
-            <button
-              key={s.habitat}
-              type="button"
-              role="tab"
-              aria-selected={i === idx}
-              onClick={() => setIdx(i)}
-              className={`hx-chip ${i === idx ? 'hx-chip--on' : ''}`}
-            >
-              <span className="text-[0.72rem] leading-tight font-bold">{s.label}</span>
-              <span className="text-[0.72rem] leading-none tabular-nums opacity-90">
-                {full && <Check />}{' '}
-                {s.count.collected}/{s.count.total}
-              </span>
+          <ul className="mt-3 grid grid-cols-1 gap-2" aria-label="Habitats" data-habitat-tiles>
+            {sections.map((s, i) => {
+              const art = bands.find((x) => x.habitat === s.habitat);
+              const current = quest?.next?.habitat === s.habitat;
+              return (
+                <li key={s.habitat}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIdx(i);
+                      setScreen('habitat');
+                      document.getElementById('atlas')?.scrollIntoView({ block: 'start' });
+                    }}
+                    aria-label={`${s.label}, ${plantsFoundLabel(s.count.collected, s.count.total)}${current ? ', current trail stop' : ''}. Open plant list`}
+                    data-habitat-tile={s.habitat}
+                    className="relative flex min-h-[4.5rem] w-full items-center overflow-hidden rounded-2xl border border-violet-500/40 text-left"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-cover [image-rendering:pixelated]"
+                      style={{ backgroundImage: `url(${assetPath(`/env/habitats/habitat-${s.habitat}.png`)})`, backgroundPosition: `center ${art ? Math.min(90, art.crop + 20) : 60}%` }}
+                    />
+                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-plum-950/90 via-plum-950/60 to-plum-950/10" />
+                    <span className="relative min-w-0 flex-1 px-3 py-2">
+                      <span className="block font-display text-lg leading-tight font-extrabold text-gold-plate">{s.label}</span>
+                      <span className="block text-sm font-semibold text-violet-50 tabular-nums">{ready ? plantsFoundLabel(s.count.collected, s.count.total) : `${s.count.total} recorded`}</span>
+                    </span>
+                    {current && (
+                      <span className="relative mr-2 rounded-full bg-gold-500 px-2 py-0.5 text-[0.72rem] font-extrabold text-violet-deep" data-current-trail-stop>
+                        Current trail stop
+                      </span>
+                    )}
+                    <span aria-hidden="true" className="relative pr-3 text-xl text-violet-200">&rsaquo;</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      ) : (
+        <>
+          <button type="button" onClick={() => setScreen('browse')} className="tap-44 inline-flex items-center gap-1 text-sm font-bold text-gold-300" data-habitats-back>
+            <span aria-hidden="true">&lsaquo;</span> All habitats
+          </button>
+          <h2 id="atlas-heading" className="font-display text-xl leading-tight font-extrabold text-violet-50">{sec.label}</h2>
+          <p className="mt-1 text-sm leading-relaxed text-violet-200">
+            {scoped ? `Plants recorded in ${selectionPhrase(selection)}, by where they usually grow.` : 'Every plant in the collection, by where it usually grows.'}{' '}
+            <button type="button" onClick={() => open(null, true)} className="tap-44 inline-flex items-center font-bold text-gold-300 underline underline-offset-2">
+              About this data
             </button>
-          );
-        })}
-      </div>
-
+          </p>
+          {objective.steps > 0 && (
+            <p className="mt-2 text-xs leading-snug text-violet-300" data-region-objective>
+              {objective.started} of {objective.steps} habitats have a plant found{scoped ? ' in this selection' : ''}.
+            </p>
+          )}
       {/* The selected habitat: the existing art, then collected out of recorded with a completion mark. */}
       <div className="mt-3 overflow-hidden rounded-2xl border border-violet-500/40">
         {band && (
@@ -237,6 +270,9 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
             See {sec.label} cards in your Collection
           </Link>
         </p>
+      )}
+
+        </>
       )}
 
       <dialog

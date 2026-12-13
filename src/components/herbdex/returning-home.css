@@ -1,0 +1,8 @@
+/* ===== RETURNING HOME: SHORTER HEADER (quest-entry pass) =====
+   The logo and the four companions keep their art and their sprite size; only the whitespace around them goes. The logo sits between the
+   corner marks (trophy, sign-in) so nothing overlaps them, the companions follow at once, and the level, bar and card count come straight
+   after as one group. Sizes are in rem so text scaling still scales them. */
+main[data-restore]:has([data-returning-home]) .home-hero-logo { margin-top: 0.25rem; }
+main[data-restore]:has([data-returning-home]) .home-hero-logo img { width: 3.25rem; }
+main[data-restore]:has([data-returning-home]) .home-hero-comp { margin-top: 0.25rem; }
+main[data-restore]:has([data-returning-home]) section[data-returning-home] { margin-top: 0.25rem; }
