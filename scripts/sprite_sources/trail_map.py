@@ -24,7 +24,7 @@ HABITATS = ('woodland', 'meadow', 'wetland', 'wayside', 'garden')
 C = {
     'O': '#1f3324', 'D': '#2f4a2a', 'M0': '#2c4527', 'M1': '#3a5a2d', 'M2': '#4a6a2e', 'G1': '#718935', 'G2': '#a0ba48', 'G3': '#cce164',
     'sage': '#5d7d3c', 'sage2': '#8fae5a',
-    'P0': '#8a5a3c', 'P1': '#b88454', 'P2': '#d8b078', 'S': '#2a1a45', 'cream': '#fff7e0', 'pink': '#d9709a', 'pink2': '#f0a8b4',
+    'P0': '#6e4c58', 'P1': '#a07e78', 'P2': '#c4a38e', 'R0': '#2b2140', 'R1': '#43385a', 'R2': '#5d4f76', 'line': '#c9b8a0', 'S': '#2a1a45', 'cream': '#fff7e0', 'pink': '#d9709a', 'pink2': '#f0a8b4',
     'vio': '#a58bc8', 'vio0': '#7a5a96', 'gold': '#e6c67b', 'gold2': '#cd8027', 'wood': '#8a5a3c', 'wood2': '#b88454', 'wood0': '#5e3a3a',
     'w00': '#2c4a5a', 'w0': '#3f6b78', 'w1': '#5f8da0', 'w2': '#9cc3c8', 'shore': '#a9c765', 'lamp': '#faeabf',
     'rock': '#7a5a96', 'rock2': '#a58bc8', 'rock0': '#4a305c',
@@ -375,6 +375,21 @@ def wayside():
         for x in range(136, 170):
             yy = 64 - (x - 136) // 14 + y0
             put(x, yy, 'wood2'); put(x, yy + 1, 'wood0')
+    # a paved road by the lantern: it leaves the lane just east of the pole and runs south off the map, darker than the dirt path
+    road_pts = [(168, 78), (171, 90), (171, 104), (175, 120), (176, 146)]
+    road = path_cells(road_pts, 5.5)
+    shadow(road, 3, 0)
+    for (x, y) in sorted(road):
+        k = 'R1'
+        if (x - 1, y) not in road or (x, y - 1) not in road: k = 'R2'
+        if (x + 1, y) not in road or (x, y + 1) not in road: k = 'R0'
+        put(x, y, k)
+    for (a, b) in zip(road_pts, road_pts[1:]):
+        n = int(max(abs(b[0] - a[0]), abs(b[1] - a[1])))
+        for i in range(0, n, 1):
+            if (i // 3) % 2 == 0 and (a[1] + i) > 84:
+                t = i / max(n, 1)
+                put(int(a[0] + (b[0] - a[0]) * t), a[1] + i, 'line')
     # one lantern on the south verge, like the Garden's
     lx, ly = 152, 79
     post = {(x, y) for x in range(lx, lx + 3) for y in range(ly + 4, ly + 17)}
@@ -388,14 +403,14 @@ def wayside():
     for p in ell(lx + 1, ly + 18, 10, 3):
         if get(*p) in ('M1', 'M2', 'M0'): put(*p, 'G2' if (p[0] + p[1]) % 2 == 0 else 'G1')
     # small roadside flowers
-    for i, (x, y, c) in enumerate(((128, 80, 'pink2'), (136, 86, 'cream'), (168, 90, 'pink'), (176, 96, 'cream'), (184, 90, 'gold'), (142, 92, 'vio'), (160, 98, 'pink2'))):
+    for i, (x, y, c) in enumerate(((128, 80, 'pink2'), (136, 86, 'cream'), (142, 92, 'vio'), (156, 104, 'pink2'), (190, 98, 'gold'), (132, 98, 'pink'), (146, 108, 'cream'))):
         flower(x, y, c, 'gold' if c != 'gold' else 'cream')
-    for (x, y) in ((130, 94), (174, 86), (150, 100), (186, 100)): tuft(x, y)
+    for (x, y) in ((130, 94), (160, 94), (140, 104), (190, 104)): tuft(x, y)
     end_scene()
-    MASKS['wayside'] = smooth(lane | fence_cells | post | box)
-    LAND['wayside'] = (118, 44, 190, 104)
-    LABEL['wayside'] = (158, 103)
-    CROP['wayside'] = (152, 70)
+    MASKS['wayside'] = smooth(lane | fence_cells | post | box | road)
+    LAND['wayside'] = (128, 44, 190, 140)
+    LABEL['wayside'] = (137, 108)
+    CROP['wayside'] = (158, 84)
 
 
 def garden():
@@ -423,7 +438,7 @@ def garden():
     # two beds with soft pink and cream flowers
     for (bx0, bx1) in ((83, 94), (98, 109)):
         bed = {(x, y) for x in range(bx0, bx1) for y in range(120, 131)}
-        for (x, y) in bed: put(x, y, 'P0' if y > 126 else 'wood0')
+        for (x, y) in bed: put(x, y, 'wood' if y > 126 else 'wood0')
         outline(bed)
         for (x, y, c) in ((bx0 + 2, 122, 'pink'), (bx0 + 5, 124, 'cream'), (bx0 + 8, 122, 'pink2'), (bx0 + 3, 127, 'cream'), (bx0 + 7, 127, 'pink')):
             put(x, y, c); put(x + 1, y, c); put(x, y - 1, 'cream' if c != 'cream' else 'pink2'); put(x, y + 1, 'D')
@@ -439,9 +454,9 @@ def garden():
 
 
 def edges():
-    for (x, y, r) in ((3, 4, 5), (80, 3, 4), (112, 4, 4), (4, 140, 5), (188, 140, 5), (60, 112, 4), (134, 118, 4), (186, 112, 5), (70, 62, 3), (118, 56, 3)):
+    for (x, y, r) in ((3, 4, 5), (80, 3, 4), (112, 4, 4), (4, 140, 5), (188, 140, 5), (60, 112, 4), (134, 118, 4), (190, 112, 4), (70, 62, 3), (118, 56, 3)):
         bush(x, y, r)
-    for (x, y) in ((72, 20), (108, 40), (112, 50), (70, 100), (60, 126), (150, 130), (166, 122), (178, 130)): tuft(x, y)
+    for (x, y) in ((72, 20), (108, 40), (112, 50), (70, 100), (60, 126), (150, 130), (158, 122), (187, 132)): tuft(x, y)
     for (x, y, c) in ((70, 58, 'cream'), (114, 52, 'pink2'), (66, 108, 'vio'), (62, 130, 'cream'), (154, 128, 'pink2')): put(x, y, c); put(x + 1, y, c)
 
 
