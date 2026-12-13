@@ -38,7 +38,7 @@ describe('the 2.2 s timeline', () => {
   it('the CSS uses the same numbers', () => {
     const css = read('src/components/garden/planting.css');
     expect(css).toContain('2200ms');
-    expect(css).toContain('1800ms'); // the mound, sprout and sparkle start with the soil's end
+    expect(css).toContain("1800ms"); // the sprout and sparkle start with the soil's end
     expect(css).toMatch(/plant-reveal 2200ms steps\(1, end\)/);
     expect(css).toMatch(/0%, 81.8% \{ opacity: 0; \}/); // 81.8% of 2200 ms is 1800 ms: the plant appears with the sparkle
     expect(css).toContain('plant-seed 400ms'); // the pour is slow: each seed takes SEED_FALL_MS

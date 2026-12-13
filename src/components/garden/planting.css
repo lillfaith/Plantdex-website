@@ -4,7 +4,7 @@
  *   0-600 ms    the packet appears above and to the right and turns toward the soil
  *   600-1400    four seeds pour out slowly, one at a time
  *   1400-1800   soil pixels bounce where they land
- *   1800-2200   one gold sparkle; the plant (or, if its art is pending, the seed mound) is revealed
+ *   1800-2200   one gold sparkle; the plant (or, if its art is pending, the green sprout) is revealed
  * The element sits at the bed's foot point and is NEVER mounted under reduced motion (the Garden shows the saved result at once).
  */
 .plant-fx { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 6; pointer-events: none; }
@@ -38,9 +38,6 @@
   100% { opacity: 1; transform: translate(var(--dx), 0); }
 }
 
-/* The planted seed mound, for a species whose sprite is still pending: it stays in the bed. */
-.plant-fx__mound { width: 14px; height: 8px; left: -7px; top: -8px; background: #6e4528; box-shadow: inset 0 -2px 0 #553419, inset 0 2px 0 #8a5a3c, 0 0 0 1px #2a1840; border-radius: 7px 7px 0 0; opacity: 0; animation: plant-mound 400ms steps(1, end) 1800ms both; }
-@keyframes plant-mound { to { opacity: 1; } }
 
 /* One small gold sparkle: a plus of pixels that grows and fades. */
 .plant-fx__sparkle { left: -2px; top: -34px; width: 4px; height: 4px; background: #ffd54a; opacity: 0;
@@ -57,11 +54,10 @@
 
 /* A bed whose art is pending still holds the planted seed for good, not only during the animation. */
 .d2-gscene__seed { position: absolute; z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; background: none; transform: translate(-50%, -100%); cursor: pointer; }
-.d2-gscene__seed::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 14px; height: 8px; margin-left: -7px; border-radius: 7px 7px 0 0; background: #6e4528; box-shadow: inset 0 -2px 0 #553419, inset 0 2px 0 #8a5a3c, 0 0 0 1px #2a1840; }
 
-/* A species with no sprite art yet keeps a green pixel sprout (twice its first size: 4 px pixels) in its bed. While the planting plays it springs up out of the mound once the soil has bounced
+/* A species with no sprite art yet keeps a green pixel sprout (twice its first size: 4 px pixels) in its bed. While the planting plays it springs up out of the soil once the soil has bounced
    (1800 ms); on any later visit it simply stands there, because the animation is gated on data-planting. */
-.d2-gscene__seed::before { content: ''; --u: 4px; position: absolute; left: 50%; bottom: 15px; width: var(--u); height: var(--u); margin-left: calc(var(--u) / -2); background: #3fae3a; transform-origin: 50% 100%;
+.d2-gscene__seed::before { content: ''; --u: 4px; position: absolute; left: 50%; bottom: 10px; width: var(--u); height: var(--u); margin-left: calc(var(--u) / -2); background: #3fae3a; transform-origin: 50% 100%;
   box-shadow: 0 calc(var(--u) * -1) 0 #3fae3a,
     0 calc(var(--u) * -2) 0 #3fae3a,
     0 calc(var(--u) * -3) 0 #3fae3a,

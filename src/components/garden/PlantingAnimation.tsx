@@ -10,7 +10,7 @@ import './planting.css';
  * It is decoration (`aria-hidden`); the Garden announces the result separately. The caller does not mount it under reduced motion, so the saved result
  * shows at once, and `onDone` fires when the 2.2 s are up so the caller can reveal its prompt.
  *
- * When the species' art is pending, `artPending` swaps the final beat: the sparkle lands on a planted seed mound instead of a sprite.
+ * When the species' art is pending, `artPending` swaps the final beat: the sparkle is followed by the green sprout (drawn by the bed itself) instead of a sprite.
  */
 export function PlantingAnimation({ scientificName, artPending, onDone }: { scientificName: string; artPending: boolean; onDone: () => void }) {
   useEffect(() => {
@@ -28,7 +28,6 @@ export function PlantingAnimation({ scientificName, artPending, onDone }: { scie
       {Array.from({ length: SOIL_COUNT }, (_, i) => (
         <span key={`soil-${i}`} className="plant-fx__soil" style={{ ['--delay' as string]: `${PLANTING_TIMELINE.seedsEnd + i * 20}ms`, ['--dx' as string]: `${(i - 2) * 6}px` }} />
       ))}
-      {artPending && <span className="plant-fx__mound" />}
       <span className="plant-fx__sparkle" style={{ ['--delay' as string]: `${PLANTING_TIMELINE.soilEnd}ms` }} />
     </span>
   );
