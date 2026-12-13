@@ -191,21 +191,24 @@ export function ProfileHero({
             <p className={`${EYEBROW} text-mystery-lilac break-words`}>Field naturalist</p>
             {action}
           </div>
-          <p className="font-display mt-0.5 truncate text-2xl font-extrabold text-gold-plate sm:text-4xl">
+          <p className="font-display mt-0.5 truncate text-3xl font-extrabold text-gold-plate sm:text-4xl" data-profile-name>
             {profile.displayName ?? 'Unnamed'}
           </p>
-          <p className="mt-0.5 truncate text-sm font-semibold text-violet-200 sm:text-base">
-            {title}
-          </p>
           {/*
-            With no title chosen the line above IS the level name, so printing
-            "Level 1 · Seedling" under "Seedling" says the same word twice. The rank line
-            drops the name in that case and keeps only the number the title cannot carry.
+            THE RANK IS THE SECOND THING YOU READ. It was a small grey line under the name with the level in micro type below it; it is now
+            the chosen title (or the level's own name) as a gold pill, with the level beside it in words. With no title chosen the pill IS the
+            level name, so the level line drops the name rather than printing it twice.
           */}
-          <div className="mt-1 flex items-center gap-2">
-            <p className={`${MICRO_LABEL} truncate text-violet-400`}>
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span
+              data-profile-rank
+              className="inline-flex max-w-full items-center truncate rounded-full border border-gold-500/60 bg-gold-500/15 px-3 py-0.5 text-base font-extrabold text-gold-300"
+            >
+              {title}
+            </span>
+            <p className="text-sm font-bold text-violet-100 tabular-nums">
               Level {progress.level}
-              {profile.title ? ` · ${progress.levelName}` : ''}
+              {profile.title ? ` \u00b7 ${progress.levelName}` : ''}
             </p>
             <CoinPill />
           </div>

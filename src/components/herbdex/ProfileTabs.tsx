@@ -24,6 +24,7 @@ import { SignatureCompounds } from '../chemistry/SignatureCompounds';
 import { MasteryTrack } from './MasteryTrack';
 import { SourcesSection } from './SourcesSection';
 import { FieldNoteSources } from '../ui/FieldNoteSources';
+import { TrailStopNote } from '../quests/TrailStopNote';
 import { MySightings } from '../journal/MySightings';
 import { LookalikeCompare, ReferencePhotos } from './ReferencePhotos';
 import { FieldResearchRow, JourneyPanel, LockedJourney } from './JourneyPanels';
@@ -265,6 +266,8 @@ export function ProfileTabs({ herb, access }: { herb: Herb; access: ProfileAcces
               /* Stages, dates, next step and the account-wide XP; no per-plant level is invented. */
               <JourneyPanel herb={herb} />
             )}
+            {/* The field goal this plant counts toward (the Georgia trail, when it is available): part of the plant's progress, not a banner above the card. */}
+            {tab.id === 'your-progress' && <TrailStopNote herbId={herb.id} />}
             {tab.id === 'your-progress' && access !== 'discovered' && (
               <LockedJourney
                 herb={herb}

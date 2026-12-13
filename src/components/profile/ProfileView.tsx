@@ -120,14 +120,24 @@ export function ProfileView() {
 
       {/* Clearance for the sidekick, which stands on the hero's floor and overlaps its
           bottom edge on a phone. Without it the creature would sit on the next section. */}
-      <div className="mt-8 space-y-3 sm:mt-6">
-        <FieldRecord stats={stats} />
-        <HabitatIdentity stats={stats} />
-        <RegionPreferenceSection />
-        <NotificationSettings />
-        <FieldCardsHeld />
-        <CommunityInvite />
-      </div>
+      {/* The stats, grouped under the identity: what the player has done. Settings come after, so a setting is never read as a score. */}
+      <section aria-labelledby="record-heading" className="mt-8 sm:mt-6" data-profile-record>
+        <h2 id="record-heading" className={`${EYEBROW} px-1 text-mystery-purple`}>Your field record</h2>
+        <div className="mt-2 space-y-3">
+          <FieldRecord stats={stats} />
+          <HabitatIdentity stats={stats} />
+          <FieldCardsHeld />
+        </div>
+      </section>
+
+      <section aria-labelledby="settings-heading" className="mt-7" data-profile-settings>
+        <h2 id="settings-heading" className={`${EYEBROW} px-1 text-mystery-purple`}>Settings</h2>
+        <div className="mt-2 space-y-3">
+          <RegionPreferenceSection />
+          <NotificationSettings />
+          <CommunityInvite />
+        </div>
+      </section>
 
       {/*
         THE FIELD BOARD, FROM THE PAGE THAT OWNS THE DISPLAY NAME IT WOULD PUBLISH.

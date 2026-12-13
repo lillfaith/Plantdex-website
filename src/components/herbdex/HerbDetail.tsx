@@ -1,6 +1,5 @@
 'use client';
 
-import { TrailStopNote } from '../quests/TrailStopNote';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { DiscoveryResult, Herb } from '@/lib/types';
@@ -349,7 +348,6 @@ export function HerbDetail({ herb }: { herb: Herb }) {
       )}
 
       <div className="mt-6">
-        <TrailStopNote herbId={herb.id} />
         <DiscoverPanel herb={herb} showStamp={false} onDiscovered={onDiscovered} />
       </div>
 

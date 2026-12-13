@@ -283,7 +283,7 @@ export function ScanOutcome(props: ScanOutcomeProps) {
                 : 'border border-violet-400 bg-violet-600/20 text-violet-50'
             }`}
           >
-            {card ? 'Open its card' : 'Open your Seed Shelf'} &rarr;
+            {card ? 'Open its card' : 'View Seed Shelf'} &rarr;
           </Link>
 
           {/*

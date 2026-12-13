@@ -25,6 +25,7 @@ import { localDateKey } from '@/lib/research';
 import { ScanStageCapture } from './ScanStageCapture';
 import { ScanStageConsent } from './ScanStageConsent';
 import { stageFor } from '@/lib/scan-stage';
+import { ScanSteps } from './ScanSteps';
 import { publishScanStage } from '@/lib/scan-stage-store';
 import { assetPath } from '@/lib/asset-path';
 import { ScanGoal } from './ScanGoal';
@@ -632,6 +633,7 @@ export function ScanPanel() {
 
   return (
     <div className="space-y-5">
+      <ScanSteps stage={scanStage} />
       {/*
         The capture panel is the one thing on this site that behaves like a device, so it is
         dressed as one: a hot-pink pixel reticle at its four corners and a gold key you press.
