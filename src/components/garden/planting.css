@@ -58,6 +58,20 @@
 .d2-gscene__seed { position: absolute; z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; background: none; transform: translate(-50%, -100%); cursor: pointer; }
 .d2-gscene__seed::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 14px; height: 8px; margin-left: -7px; border-radius: 7px 7px 0 0; background: #6e4528; box-shadow: inset 0 -2px 0 #553419, inset 0 2px 0 #8a5a3c, 0 0 0 1px #2a1840; }
 
+/* A species with no sprite art yet keeps a small green pixel sprout in its bed. While the planting plays it springs up out of the mound once the soil has bounced
+   (1100 ms); on any later visit it simply stands there, because the animation is gated on data-planting. */
+.d2-gscene__seed::before { content: ''; position: absolute; left: 50%; bottom: 15px; width: 2px; height: 2px; margin-left: -1px; background: #3fae3a; transform-origin: 50% 100%;
+  box-shadow: 0 -2px 0 #3fae3a, 0 -4px 0 #3fae3a, 0 -6px 0 #3fae3a,
+    -2px -6px 0 #7be05a, -4px -6px 0 #7be05a, -4px -8px 0 #7be05a, -6px -8px 0 #7be05a,
+    2px -8px 0 #7be05a, 4px -8px 0 #7be05a, 4px -10px 0 #7be05a, 6px -10px 0 #7be05a, 2px -6px 0 #3fae3a; }
+.d2-gscene__seed[data-planting='true']::before { animation: plant-sprout 400ms steps(5, end) 1100ms both; }
+@keyframes plant-sprout {
+  0% { transform: scaleY(0); }
+  40% { transform: scaleY(1.4); }
+  70% { transform: scaleY(0.85); }
+  100% { transform: scaleY(1); }
+}
+
 /* The "Learn my new card" prompt. */
 .plant-prompt { margin: 8px 16px 0; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border: 1px solid #b49ad7; border-radius: 9999px; background: #321b49; color: #f1e6ff; }
 .plant-prompt__link { flex: 1; min-height: 44px; display: flex; align-items: center; font-weight: 800; color: #ffd54a; text-decoration: underline; text-underline-offset: 3px; }

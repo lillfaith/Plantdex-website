@@ -199,6 +199,7 @@ export function GardenView() {
                   aria-pressed={herbId === selectedId}
                   aria-label={`${herb.commonName}, planted seed, art coming soon`}
                   data-selected={herbId === selectedId ? 'true' : undefined}
+                  data-planting={planting === herbId ? 'true' : undefined}
                   onClick={() => select(herbId)}
                   style={{ left: `${(bed.foot[0] / SCENE_W) * 100}%`, top: `${(bed.foot[1] / SCENE_H) * 100}%` }}
                 />
