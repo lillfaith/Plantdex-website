@@ -289,7 +289,7 @@ def woodland():
     end_scene()
     MASKS['woodland'] = smooth(sil)
     LAND['woodland'] = (2, 2, 74, 62)
-    LABEL['woodland'] = (44, 62)
+    LABEL['woodland'] = (30, 62)
     CROP['woodland'] = (36, 28)
 
 
@@ -307,7 +307,7 @@ def meadow():
         for dy in range(3): put(x, y + dy, 'M2' if dy else 'D'); put(x + 1, y + dy + 1, 'G1')
         put(x - 1, y + 1, 'G2')
     pal = ('cream', 'vio', 'gold', 'pink2', 'cream', 'vio', 'gold')
-    for i, (x, y) in enumerate(((140, 24), (148, 17), (160, 14), (172, 18), (180, 25), (170, 31), (156, 35), (144, 33), (163, 24), (152, 27))):
+    for i, (x, y) in enumerate(((140, 24), (148, 17), (160, 14), (172, 18), (156, 35), (144, 33), (163, 24), (152, 27))):
         c = pal[i % len(pal)]
         flower(x, y, c, 'gold' if c != 'gold' else 'cream')
     for (x, y) in ((123, 12), (129, 44), (180, 46), (187, 12), (118, 26)): bush(x, y, 4)
@@ -442,10 +442,10 @@ def garden():
         for (x, y) in bed: put(x, y, 'wood' if y > 126 else 'wood0')
         outline(bed)
         for (x, y, c) in ((bx0 + 2, 122, 'pink'), (bx0 + 5, 124, 'cream'), (bx0 + 8, 122, 'pink2'), (bx0 + 3, 127, 'cream'), (bx0 + 7, 127, 'pink')):
-            if bi == 1 and (x, y) != (bx0 + 2, 122): continue
+            if bi == 1: continue
             put(x, y, c); put(x + 1, y, c); put(x, y - 1, 'cream' if c != 'cream' else 'pink2'); put(x, y + 1, 'D')
         if bi == 1:
-            lemon_balm_plant(bx0 + 6, 128)  # a little cluster of bright green leaves growing in the bed
+            lemon_balm_plant(bx0 + 5, 128)  # a little cluster of bright green leaves growing in the bed
     # the path leads straight into the opening
     for p in sorted(edge(inner)): pass
     for (x, y) in ((74, 140), (118, 140), (70, 128), (122, 126)): tuft(x, y)
@@ -458,57 +458,73 @@ def garden():
 
 
 # ---------------------------------------------------------------- five tiny scenery plants (drawn into the artwork; no icons, labels or hit areas)
-def violet_plant(x, y):
-    """Wild Violet, loosely: a small purple bloom on a short stem between two rounded leaves."""
-    for dx in (-1, 0, 1): put(x + dx, y - 4, 'vio')
-    put(x - 2, y - 3, 'vio0'); put(x - 1, y - 3, 'vio'); put(x, y - 3, 'cream'); put(x + 1, y - 3, 'vio'); put(x + 2, y - 3, 'vio0')
-    put(x, y - 2, 'sage2'); put(x, y - 1, 'sage2')
-    for sgn in (-1, 1):
-        put(x + sgn * 2, y - 1, 'G3'); put(x + sgn * 3, y - 1, 'G2')
-        put(x + sgn * 1, y, 'G2'); put(x + sgn * 2, y, 'G2'); put(x + sgn * 3, y, 'sage')
+LEGEND = {'v': 'vio', 'w': 'vio0', 'c': 'cream', 'g': 'G2', 'h': 'G3', 's': 'sage', 't': 'sage2', 'd': 'D', 'o': 'org', 'y': 'yel', 'a': 'gold2',
+          'b': 'brn', 'l': 'lemon', 'k': 'gold'}
 
 
-def jewelweed_plant(x, y):
-    """Jewelweed, loosely: a thin green stem arching over, one drooping orange bloom."""
-    for i in range(6): put(x, y - i, 'sage2' if i % 2 else 'G2')
-    put(x + 1, y - 6, 'G2'); put(x + 2, y - 6, 'sage2')
-    put(x + 2, y - 5, 'org'); put(x + 3, y - 5, 'org'); put(x + 2, y - 4, 'org'); put(x + 3, y - 4, 'gold2'); put(x + 3, y - 3, 'gold2'); put(x + 2, y - 5, 'yel')
-    put(x - 1, y - 2, 'G3'); put(x - 2, y - 1, 'G2'); put(x + 1, y - 1, 'G3')
+def stamp(x, y, rows, anchor):
+    """Draw an ASCII sprite so that column `anchor` of its last row lands on (x, y). '.' is transparent."""
+    top = y - (len(rows) - 1)
+    for j, row in enumerate(rows):
+        for i, ch in enumerate(row):
+            if ch != '.':
+                put(x - anchor + i, top + j, LEGEND[ch])
 
 
-def susan_plant(x, y):
-    """Black-Eyed Susan, loosely: a yellow bloom with a dark centre on a tall stem."""
-    for i in range(2, 7): put(x, y + i, 'sage2' if i % 2 else 'G2')
-    put(x - 1, y + 5, 'G3'); put(x + 1, y + 4, 'G2')
-    for dx in (-1, 0, 1):
-        for dy in (-1, 0, 1): put(x + dx, y + dy, 'yel')
-    put(x, y, 'brn'); put(x - 1, y - 1, 'gold2'); put(x + 1, y + 1, 'gold2')
+VIOLET = ["...wvvvw...",
+          "..wvvcvvw..",
+          "...wvvvw...",
+          ".....t.....",
+          ".....t.....",
+          ".hh..t..hh.",
+          "hggs.t.sggh",
+          ".gss.t.ssg."]
+JEWELWEED = ["..ttt.....",
+             ".t...t....",
+             ".t...ooo..",
+             ".t..ooyoo.",
+             ".t..ooaoo.",
+             "gt....aa..",
+             "hgt.......",
+             ".gt.hg....",
+             "..t.......".replace('.', '.', 0)]
+SUSAN = ["..yyy..",
+         ".yyyyy.",
+         "yybbbyy",
+         "yybbbyy",
+         ".yyyyy.",
+         "..yyy..",
+         "...t...",
+         ".h.t...",
+         ".gtt.h.",
+         "...t.g.",
+         "...t..."]
+DANDELION = ["...yyyyy...",
+             "..yyyyyyy..",
+             "..yykkyyy..",
+             "g.hg.t.gh.g",
+             ".ghgttthgh."]
+LEMON = ["...hl.hl...",
+         "..hlllhlll.",
+         "h.llgllgl.h",
+         "lllhgdlllhg",
+         ".lgg.d.ggl.",
+         "...hld.....".replace('hld', 'ldl')]
 
 
-def dandelion_plant(x, y):
-    """Dandelion, loosely: a low round yellow bloom on jagged leaf pixels."""
-    for dx in (-1, 0, 1): put(x + dx, y - 3, 'yel')
-    for dx in range(-2, 3): put(x + dx, y - 2, 'yel')
-    put(x, y - 2, 'gold'); put(x - 1, y - 3, 'cream')
-    for sgn in (-1, 1):
-        for i, c in enumerate(('G3', 'G2', 'G3', 'G2')): put(x + sgn * (2 + i), y - 1 + (i % 2), c)
-        put(x + sgn * 1, y - 1, 'G2')
-    put(x, y - 1, 'G2')
-
-
-def lemon_balm_plant(x, y):
-    """Lemon Balm, loosely: a small cluster of bright green leaves."""
-    put(x, y, 'D'); put(x + 1, y, 'D')
-    for (dx, dy) in ((-2, -1), (2, -1), (0, -3), (-3, -3), (3, -3), (0, -1)):
-        put(x + dx, y + dy, 'G3'); put(x + dx + 1, y + dy, 'lemon'); put(x + dx, y + dy + 1, 'lemon'); put(x + dx + 1, y + dy + 1, 'G2')
+def violet_plant(x, y): stamp(x, y, VIOLET, 5)
+def jewelweed_plant(x, y): stamp(x, y, JEWELWEED, 1)
+def susan_plant(x, y): stamp(x, y, SUSAN, 3)
+def dandelion_plant(x, y): stamp(x, y, DANDELION, 5)
+def lemon_balm_plant(x, y): stamp(x, y, LEMON, 5)
 
 
 def tiny_plants():
-    violet_plant(59, 55)          # woodland: under the canopy, beside the path entrance
-    jewelweed_plant(41, 74)       # wetland: on the north bank, between the path and the reeds
-    susan_plant(176, 33)          # meadow: near the front of the clearing
-    susan_plant(182, 29)
-    dandelion_plant(130, 57)      # wayside: in the grass beside the first fence post
+    violet_plant(60, 59)          # woodland: under the canopy, beside the path entrance
+    jewelweed_plant(45, 75)       # wetland: on the north bank, between the path and the reeds
+    susan_plant(173, 37)          # meadow: near the front of the clearing
+    susan_plant(181, 34)
+    dandelion_plant(130, 58)      # wayside: in the grass beside the first fence post
 
 
 def edges():

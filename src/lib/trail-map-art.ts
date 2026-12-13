@@ -4,7 +4,7 @@ export const trailOutlineSrc = (habitat: string) => `/quests/georgia-trail-outli
 export const trailLifeSrc = (name: string) => `/quests/georgia-trail-life-${name}.png`;
 /** Native map pixels: x/y/w/h is the hit box, cx/cy centres the circle crop, lx/ly anchors the name label. */
 export const TRAIL_LANDMARKS = {
-  woodland: { x: 2, y: 2, w: 72, h: 60, cx: 36, cy: 28, lx: 44, ly: 62 },
+  woodland: { x: 2, y: 2, w: 72, h: 60, cx: 36, cy: 28, lx: 30, ly: 62 },
   meadow: { x: 122, y: 2, w: 68, h: 50, cx: 156, cy: 24, lx: 156, ly: 43 },
   wetland: { x: 2, y: 62, w: 60, h: 42, cx: 30, cy: 84, lx: 31, ly: 102 },
   wayside: { x: 128, y: 44, w: 62, h: 96, cx: 158, cy: 84, lx: 137, ly: 108 },
