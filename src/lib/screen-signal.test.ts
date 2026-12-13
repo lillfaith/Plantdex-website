@@ -32,7 +32,8 @@ describe('screen signals on fixtures', () => {
     for (const p of FIELD) for (const crop of [false, true]) if (analyzeFrame(await frameOf(p, crop)).suspicious) flagged.push(`${p}${crop ? ' (crop)' : ''}`);
     // A leaf with a regular fine texture, cropped. Cost in the product: one extra angle, never a denial.
     expect(flagged).toEqual(['field/spec-007/spec-007_3-leaf.jpg (crop)']);
-  });
+    // It decodes and analyses 48 photographs, which takes about six seconds: over vitest's 5 s default, so it failed every run (it is not flaky).
+  }, 60_000);
   it.each([['screen-laptop'], ['screen-phone'], ['print'], ['card']])('flags every %s fixture', async (prefix) => {
     const list = fixtures(prefix);
     expect(list.length).toBeGreaterThanOrEqual(4);
