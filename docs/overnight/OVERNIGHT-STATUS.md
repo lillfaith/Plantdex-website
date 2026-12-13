@@ -105,3 +105,9 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 - Explore's Habitats tab links to /habitats/ (same page, same progress); the habitat browse and quest entry moved there from Explore. "Visit my Garden" still goes to /garden#plant-<id>; the Garden's "Explore habitats" action and the earned-moment habitat link now open /habitats/.
 - No earlier World branch existed with extra tabs (D2.3 "world" meant Garden + Explore); Seasons stays reachable from Explore's Learn grid and keeps World lit.
 - SiteNav (UI-owned) change carried via ui/world-nav-label.
+
+## Plant-profile related goal + quest-board trail card (coord/quest-entry-test)
+- Plant page shows "Georgia Habitat Trail — Counts toward …" row only when the preview gate is on and the plant is on the trail (`trailStopsForPlant`, pure, derived from discoveries).
+- `/quests` board: trail card replaces the text link (active card or "open the trail" entry), gate-off renders nothing.
+- `ActiveQuestCard` shared by Explore section and board. Ownership exact-path list extended (owner review).
+- Verified: tsc, eslint, full vitest (only known flaky screen-signal timing test failed). Not browser-captured yet.
