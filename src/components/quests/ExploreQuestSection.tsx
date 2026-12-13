@@ -2,8 +2,7 @@
 
 import Link from 'next/link';
 import { QUEST_BOARD_PATH } from '@/lib/quest-entry';
-import { trailStopsLabel } from '@/lib/explore-browse';
-import { TrailStamps } from './TrailStamps';
+import { ActiveQuestCard } from './ActiveQuestCard';
 import { useActiveQuest } from './useActiveQuest';
 
 /**
@@ -18,23 +17,7 @@ export function ExploreQuestSection() {
   return (
     <section id="quests" aria-labelledby="explore-quests-heading" data-explore-quest={quest ? 'active' : 'entry'} className="mx-4">
       {quest ? (
-        <div className="rounded-2xl border border-violet-600/45 bg-violet-900/40 p-3">
-          <p className="text-xs font-bold tracking-[0.14em] text-violet-300 uppercase">Active quest</p>
-          <h2 id="explore-quests-heading" className="mt-0.5">
-            <Link href={quest.trailHref} className="font-display text-lg font-extrabold text-[#FFE45C] underline-offset-2 hover:underline">
-              {quest.name}
-            </Link>
-          </h2>
-          <p className="mt-0.5 text-sm text-violet-200 tabular-nums" data-trail-stops>{trailStopsLabel(quest.done, quest.total)}</p>
-          <TrailStamps quest={quest} />
-          {quest.next ? (
-            <Link href={quest.next.scanHref} className="rh-btn mt-3" data-quest-cta>
-              {quest.next.action}
-            </Link>
-          ) : (
-            <Link href={quest.trailHref} className="rh-btn mt-3" data-quest-cta>Open the trail</Link>
-          )}
-        </div>
+        <ActiveQuestCard quest={quest} headingId="explore-quests-heading" />
       ) : (
         <Link
           href={QUEST_BOARD_PATH}

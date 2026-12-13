@@ -138,3 +138,26 @@ export function questAdvance(discoveriesAfter: Readonly<Record<string, unknown>>
   }
   return null;
 }
+
+export interface TrailStopsForPlant {
+  /** Trail stops this plant counts toward (a plant listed in two habitats counts for both). */
+  stops: readonly { habitat: HabitatId; label: string; done: boolean; href: string }[];
+}
+
+/**
+ * Which trail stops a plant belongs to, for the plant profile's "related goal" line. Pure; null when the gate is shut or the plant is not
+ * one of the survey's required plants. Completion is the same derived fact the trail shows: a stop is done when any of its plants is collected.
+ */
+export function trailStopsForPlant(
+  herbId: string,
+  discoveries: Readonly<Record<string, unknown>>,
+  enabled: boolean = georgiaQuestPreviewEnabled(),
+): TrailStopsForPlant | null {
+  if (!enabled) return null;
+  const progress = trailProgress(discoveries, 'us-ga');
+  if (!progress) return null;
+  const stops = progress.steps
+    .filter((step) => isHabitat(step.habitat) && step.tiles.some((tile) => tile.herbId === herbId))
+    .map((step) => ({ habitat: step.habitat as HabitatId, label: step.label, done: step.done, href: `${TRAIL_PATH}#${stepAnchor(step.habitat)}` }));
+  return stops.length > 0 ? { stops } : null;
+}

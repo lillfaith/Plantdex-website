@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { activeQuest, backToTrailHref, parseQuestOrigin, questAdvance, questScanHref } from './quest-entry';
+import { trailStopsForPlant, activeQuest, backToTrailHref, parseQuestOrigin, questAdvance, questScanHref } from './quest-entry';
 import { trailProgress } from './region-quest';
 
 const at = '2026-12-01T00:00:00.000Z';
@@ -76,5 +76,19 @@ describe('quest advance', () => {
     // Same card twice: the "before" set already holds it only if it was discovered earlier, which discoveries cannot express twice,
     // so a non-trail card is the honest no-advance case.
     expect(questAdvance({ ...found(wet[0]!), 'glycine-max-not-in-survey': at }, 'glycine-max-not-in-survey')).toBeNull();
+  });
+});
+
+describe('trail stops for a plant (profile related-goal line)', () => {
+  const wetland = progress.steps.find((st) => st.habitat === 'wetland')!.tiles[0]!.herbId;
+  it('names the stops a trail plant counts toward, with completion derived from discoveries', () => {
+    const none = trailStopsForPlant(wetland, {}, true)!;
+    expect(none.stops.some((st) => st.habitat === 'wetland' && !st.done)).toBe(true);
+    expect(none.stops[0]!.href).toBe(`/quests/habitats/#step-${none.stops[0]!.habitat}`);
+    expect(trailStopsForPlant(wetland, found(wetland), true)!.stops.find((st) => st.habitat === 'wetland')!.done).toBe(true);
+  });
+  it('is null for a plant off the trail and while the gate is shut', () => {
+    expect(trailStopsForPlant('not-a-plant', {}, true)).toBeNull();
+    expect(trailStopsForPlant(wetland, {}, false)).toBeNull();
   });
 });

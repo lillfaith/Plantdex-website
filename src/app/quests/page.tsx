@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { TrackView } from '@/components/analytics/TrackView';
 import { QuestBoardPanel } from '@/components/quests/QuestBoardPanel';
 import { RegionPicker } from '@/components/quests/RegionPicker';
+import { TrailBoardCard } from '@/components/quests/TrailBoardCard';
 import { SafetyNotice } from '@/components/SafetyNotice';
-import { georgiaQuestPreviewEnabled } from '@/lib/region-quest';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 
 export const metadata: Metadata = {
@@ -48,13 +48,9 @@ export default function QuestsPage() {
         <QuestBoardPanel />
       </div>
 
-      {georgiaQuestPreviewEnabled() && (
-        <p className="mt-8 text-sm text-violet-300" data-ui-placeholder>
-          <Link href="/quests/habitats" className="underline underline-offset-2 hover:text-gold-400">
-            Preview: the Georgia Habitat Trail
-          </Link>
-        </p>
-      )}
+      <div className="mt-8">
+        <TrailBoardCard />
+      </div>
 
       <p className="mt-8 text-sm text-violet-300">
         Everything in the deck stays available wherever you are.{' '}
