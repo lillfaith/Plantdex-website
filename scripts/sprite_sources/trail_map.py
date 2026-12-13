@@ -28,7 +28,7 @@ C = {
     'P0': '#6e4c58', 'P1': '#a07e78', 'P2': '#c4a38e', 'R0': '#2b2140', 'R1': '#43385a', 'R2': '#5d4f76', 'line': '#c9b8a0', 'S': '#2a1a45', 'cream': '#fff7e0', 'pink': '#d9709a', 'pink2': '#f0a8b4',
     'vio': '#a58bc8', 'vio0': '#7a5a96', 'gold': '#e6c67b', 'gold2': '#cd8027', 'wood': '#8a5a3c', 'wood2': '#b88454', 'wood0': '#5e3a3a',
     'w00': '#2c4a5a', 'w0': '#3f6b78', 'w1': '#5f8da0', 'w2': '#9cc3c8', 'shore': '#a9c765', 'lamp': '#faeabf',
-    'rock': '#7a5a96', 'rock2': '#a58bc8', 'rock0': '#4a305c',
+    'yel': '#f2c63a', 'brn': '#3a2018', 'org': '#e8832a', 'lemon': '#b6e048', 'rock': '#7a5a96', 'rock2': '#a58bc8', 'rock0': '#4a305c',
 }
 RGB = {k: tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)) for k, v in C.items()}
 rng = random.Random(7)
@@ -437,12 +437,15 @@ def garden():
         for (x, y) in cells: put(x, y, 'wood2' if x == px else 'wood0' if x == px + 2 else 'wood')
         outline(cells)
     # two beds with soft pink and cream flowers
-    for (bx0, bx1) in ((83, 94), (98, 109)):
+    for bi, (bx0, bx1) in enumerate(((83, 94), (98, 109))):
         bed = {(x, y) for x in range(bx0, bx1) for y in range(120, 131)}
         for (x, y) in bed: put(x, y, 'wood' if y > 126 else 'wood0')
         outline(bed)
         for (x, y, c) in ((bx0 + 2, 122, 'pink'), (bx0 + 5, 124, 'cream'), (bx0 + 8, 122, 'pink2'), (bx0 + 3, 127, 'cream'), (bx0 + 7, 127, 'pink')):
+            if bi == 1 and (x, y) != (bx0 + 2, 122): continue
             put(x, y, c); put(x + 1, y, c); put(x, y - 1, 'cream' if c != 'cream' else 'pink2'); put(x, y + 1, 'D')
+        if bi == 1:
+            lemon_balm_plant(bx0 + 6, 128)  # a little cluster of bright green leaves growing in the bed
     # the path leads straight into the opening
     for p in sorted(edge(inner)): pass
     for (x, y) in ((74, 140), (118, 140), (70, 128), (122, 126)): tuft(x, y)
@@ -452,6 +455,60 @@ def garden():
     LAND['garden'] = (66, 104, 126, 142)
     LABEL['garden'] = (58, 128)
     CROP['garden'] = (96, 124)
+
+
+# ---------------------------------------------------------------- five tiny scenery plants (drawn into the artwork; no icons, labels or hit areas)
+def violet_plant(x, y):
+    """Wild Violet, loosely: a small purple bloom on a short stem between two rounded leaves."""
+    for dx in (-1, 0, 1): put(x + dx, y - 4, 'vio')
+    put(x - 2, y - 3, 'vio0'); put(x - 1, y - 3, 'vio'); put(x, y - 3, 'cream'); put(x + 1, y - 3, 'vio'); put(x + 2, y - 3, 'vio0')
+    put(x, y - 2, 'sage2'); put(x, y - 1, 'sage2')
+    for sgn in (-1, 1):
+        put(x + sgn * 2, y - 1, 'G3'); put(x + sgn * 3, y - 1, 'G2')
+        put(x + sgn * 1, y, 'G2'); put(x + sgn * 2, y, 'G2'); put(x + sgn * 3, y, 'sage')
+
+
+def jewelweed_plant(x, y):
+    """Jewelweed, loosely: a thin green stem arching over, one drooping orange bloom."""
+    for i in range(6): put(x, y - i, 'sage2' if i % 2 else 'G2')
+    put(x + 1, y - 6, 'G2'); put(x + 2, y - 6, 'sage2')
+    put(x + 2, y - 5, 'org'); put(x + 3, y - 5, 'org'); put(x + 2, y - 4, 'org'); put(x + 3, y - 4, 'gold2'); put(x + 3, y - 3, 'gold2'); put(x + 2, y - 5, 'yel')
+    put(x - 1, y - 2, 'G3'); put(x - 2, y - 1, 'G2'); put(x + 1, y - 1, 'G3')
+
+
+def susan_plant(x, y):
+    """Black-Eyed Susan, loosely: a yellow bloom with a dark centre on a tall stem."""
+    for i in range(2, 7): put(x, y + i, 'sage2' if i % 2 else 'G2')
+    put(x - 1, y + 5, 'G3'); put(x + 1, y + 4, 'G2')
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1): put(x + dx, y + dy, 'yel')
+    put(x, y, 'brn'); put(x - 1, y - 1, 'gold2'); put(x + 1, y + 1, 'gold2')
+
+
+def dandelion_plant(x, y):
+    """Dandelion, loosely: a low round yellow bloom on jagged leaf pixels."""
+    for dx in (-1, 0, 1): put(x + dx, y - 3, 'yel')
+    for dx in range(-2, 3): put(x + dx, y - 2, 'yel')
+    put(x, y - 2, 'gold'); put(x - 1, y - 3, 'cream')
+    for sgn in (-1, 1):
+        for i, c in enumerate(('G3', 'G2', 'G3', 'G2')): put(x + sgn * (2 + i), y - 1 + (i % 2), c)
+        put(x + sgn * 1, y - 1, 'G2')
+    put(x, y - 1, 'G2')
+
+
+def lemon_balm_plant(x, y):
+    """Lemon Balm, loosely: a small cluster of bright green leaves."""
+    put(x, y, 'D'); put(x + 1, y, 'D')
+    for (dx, dy) in ((-2, -1), (2, -1), (0, -3), (-3, -3), (3, -3), (0, -1)):
+        put(x + dx, y + dy, 'G3'); put(x + dx + 1, y + dy, 'lemon'); put(x + dx, y + dy + 1, 'lemon'); put(x + dx + 1, y + dy + 1, 'G2')
+
+
+def tiny_plants():
+    violet_plant(59, 55)          # woodland: under the canopy, beside the path entrance
+    jewelweed_plant(41, 74)       # wetland: on the north bank, between the path and the reeds
+    susan_plant(176, 33)          # meadow: near the front of the clearing
+    susan_plant(182, 29)
+    dandelion_plant(130, 57)      # wayside: in the grass beside the first fence post
 
 
 def edges():
@@ -474,6 +531,7 @@ def build():
     cells = {(x, y) for (x, y) in cells if get(x, y) in ('M0', 'M1', 'M2', 'D', 'G1', 'G2', 'sage', 'sage2', 'shore', 'S', 'P0', 'P1', 'P2', 'O')}
     paint_path(cells)
     edges()
+    tiny_plants()
     img = Image.new('RGB', (W, H), RGB['M1'])
     for (x, y), k in grid.items(): img.putpixel((x, y), RGB[k])
     return img
