@@ -14,6 +14,7 @@ import { PlantSprite } from '../PlantSprite';
 import { PixelIsland } from '../game/PixelIsland';
 import { hasSprite } from '@/lib/plant-sprites';
 import { Insignia } from '../ui/Insignia';
+import { RewardNextAction } from '../ui/RewardNextAction';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { CountUp } from './CountUp';
 import { haptic } from '@/lib/haptics';
@@ -649,6 +650,7 @@ export function DiscoveryCelebration({
                 Keep looking around
               </button>
             )}
+            <RewardNextAction herbId={herb.id} primaryHref={next || !unlearned ? (primaryHref ?? null) : `/herbdex/${herb.id}#card-mastery`} />
             <div className="pd-cel-secondary">
               {inGarden && (
                 <Link href={gardenHref} onClick={onClose} className="ff-btn ff-btn--secondary">

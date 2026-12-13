@@ -58,3 +58,8 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 - `src/components/ui/FieldNoteSources.tsx`, mounted once under Sources in the Herbal knowledge tab (`ProfileTabs.tsx`). Shows the full note wording and a linked source for each pilot rule of that card; states the notes are unreviewed drafts. Nothing renders with the flag off or for cards with no pilot rule. Links are https only, `noopener noreferrer`.
 - Verified in Chromium at 390: Dandelion shows 2 notes with links with the flag on; absent with flag off; absent on Plantain. Unit tests added; tsc, eslint, ownership and tailwind tests pass.
 - Next: next-action link on discovery reward (flag-gated).
+
+## Update: next-action link on the discovery reward (flag NEXT_PUBLIC_REWARD_NEXT_ACTION=on, default off)
+- `src/components/ui/RewardNextAction.tsx`: one quiet "Next: <step>" link on the last stage of the celebration, chosen by the existing `whatsNext()` and skipping whatever the primary button already offers (so a fresh find shows the step after "Learn my new card"). Read-only: no XP, no record, no timer. One mount line in `DiscoveryCelebration.tsx`.
+- Verified by a jsdom integration test through the real provider and celebration (flag on shows exactly one link that differs from the primary; flag off renders nothing) plus unit tests. NOT verified in a browser: discovery now happens only via Scan, which needs the live identifier, so the on-screen look is unchecked.
+- Needs iPhone/TEST-scan check: the link's appearance under the primary button at 390 px.
