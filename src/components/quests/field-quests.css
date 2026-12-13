@@ -5,3 +5,29 @@
  */
 .fq-ground { position: fixed; inset: 0; z-index: -5; pointer-events: none; background: linear-gradient(to bottom, #24132f 0%, #160d24 100%); }
 .fq-panel { background: #2f1b42; border: 1px solid rgb(122 90 150 / 0.45); }
+
+/*
+ * MAP IDLE DETAILS. Overlays only (see TrailLife): pond ripples, three meadow stems that lean one source pixel, a lantern halo.
+ * Resting values below ARE the reduced-motion frame; animations only vary them. The loops pause while the map is offscreen.
+ */
+.fq-life { opacity: 0; }
+.fq-life-ripple-a, .fq-life-ripple-b { opacity: 0.75; }
+.fq-life-sway-0-a, .fq-life-sway-1-a, .fq-life-sway-2-a { opacity: 1; }
+.fq-life-glow { opacity: 0.8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fq-life-ripple-a { opacity: 0; animation: fq-ripple 5s ease-in-out infinite; }
+  .fq-life-ripple-b { opacity: 0; animation: fq-ripple 5s ease-in-out 2.5s infinite; }
+  .fq-life-sway-0-a { animation: fq-sway-a 3.2s steps(1, end) infinite; }
+  .fq-life-sway-0-b { animation: fq-sway-b 3.2s steps(1, end) infinite; }
+  .fq-life-sway-1-a { animation: fq-sway-a 3.7s steps(1, end) -1.1s infinite; }
+  .fq-life-sway-1-b { animation: fq-sway-b 3.7s steps(1, end) -1.1s infinite; }
+  .fq-life-sway-2-a { animation: fq-sway-a 3.95s steps(1, end) -2.4s infinite; }
+  .fq-life-sway-2-b { animation: fq-sway-b 3.95s steps(1, end) -2.4s infinite; }
+  .fq-life-glow { animation: fq-glow 5s ease-in-out infinite; }
+  [data-trail-map][data-paused='true'] .fq-life { animation-play-state: paused; }
+}
+@keyframes fq-ripple { 0% { opacity: 0; } 22% { opacity: 0.9; } 46% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes fq-sway-a { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fq-sway-b { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fq-glow { 0%, 100% { opacity: 0.72; } 50% { opacity: 0.95; } }

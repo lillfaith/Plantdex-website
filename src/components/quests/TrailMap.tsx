@@ -1,8 +1,11 @@
+'use client';
+
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
 import { assetPath } from '@/lib/asset-path';
 import type { TrailView } from '@/lib/field-quests-view';
 import type { StopStatus } from '@/lib/quest-entry';
-import { TRAIL_LANDMARKS, TRAIL_MAP, trailOutlineSrc } from '@/lib/trail-map-art';
+import { TRAIL_LANDMARKS, TRAIL_MAP, trailLifeSrc, trailOutlineSrc } from '@/lib/trail-map-art';
 
 type Stop = TrailView['stops'][number];
 
@@ -28,6 +31,34 @@ function StateMark({ status }: { status: StopStatus }) {
   return <span aria-hidden="true" className="block h-2 w-2 rounded-full border border-violet-300/80" />;
 }
 
+
+const LIFE = ['ripple-a', 'ripple-b', 'sway-0-a', 'sway-0-b', 'sway-1-a', 'sway-1-b', 'sway-2-a', 'sway-2-b', 'glow'] as const;
+
+/**
+ * Three small idle details drawn as transparent layers the size of the map, so they line up with the artwork at any width: two ripples on
+ * the pond, three taller meadow stems that lean one source pixel, and a warm halo round the lantern. Decorative only: no pointer events, no
+ * text, and nothing that touches the path, the current-stop outline or the ticks. Motion lives in `field-quests.css`; with reduced motion
+ * the same layers are a still frame.
+ */
+function TrailLife() {
+  return (
+    <div aria-hidden="true" data-trail-life className="pointer-events-none absolute inset-0">
+      {LIFE.map((name) => (
+        // eslint-disable-next-line @next/next/no-img-element -- decorative overlay in the map's own pixel grid
+        <img
+          key={name}
+          src={assetPath(trailLifeSrc(name))}
+          alt=""
+          data-life={name}
+          className={`fq-life fq-life-${name} absolute inset-0 h-full w-full`}
+          style={{ imageRendering: 'pixelated' }}
+          draggable={false}
+        />
+      ))}
+    </div>
+  );
+}
+
 /**
  * The illustrated trail overview. The picture is one authored 192x144 scene, scaled with nearest-neighbour so its pixels stay square, and
  * carries no labels or state. Everything that changes is drawn here from quest state, in layers over the picture: the gold outline that
@@ -38,8 +69,21 @@ export function TrailMap({ stops }: { stops: readonly Stop[] }) {
   const { width, height, src } = TRAIL_MAP;
   const pct = (n: number, of: number) => `${(n / of) * 100}%`;
   const current = stops.find((stop) => stop.status === 'current');
+  const rootRef = useRef<HTMLDivElement>(null);
+  // The loops run only while the map is on screen.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) el.dataset.paused = entry.isIntersecting ? 'false' : 'true';
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   return (
     <div
+      ref={rootRef}
+      data-paused="false"
       className="relative w-full overflow-hidden rounded-2xl border border-violet-600/50 bg-plum-900"
       style={{ aspectRatio: `${width} / ${height}` }}
       data-trail-map
@@ -54,6 +98,7 @@ export function TrailMap({ stops }: { stops: readonly Stop[] }) {
         style={{ imageRendering: 'pixelated' }}
         draggable={false}
       />
+      <TrailLife />
       {current && (
         // eslint-disable-next-line @next/next/no-img-element -- a decorative overlay in the same pixel grid as the map
         <img

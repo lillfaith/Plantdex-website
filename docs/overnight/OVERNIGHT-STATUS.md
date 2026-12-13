@@ -130,3 +130,7 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 - Trails start only from the Start button (`trail-start.ts`, key `plantdex.trail-start.v1:<scope>`); the legacy `us-ga` region choice still counts as started, so existing progress is kept. `activeQuest` consumers (Home chip, Explore, Scan return) read this, not the selection.
 - Trail section appears only for states with a trail (Georgia); other states show their own "Plants recorded in {state}" from state records and a way back to a trail in progress. Habitats' "Current trail stop" tag shows only while browsing Georgia.
 - Not changed: Profile's multi-region chooser still exposes ecological regions (outside this scope); gate-off pages keep the legacy RegionPicker/board.
+
+## Trail map idle animation (Field Quests, private TEST)
+- Three transparent map-sized layers set (generator `trail_map.py` -> `georgia-trail-life-*.png`): two pond ripples (5s, alternating, 2.5s apart), three taller meadow stems that lean one source pixel (3.2s/3.7s/3.95s, independent), a warm lantern halo (5s, 0.72-0.95). Motion CSS is inside `prefers-reduced-motion: no-preference`; the resting values are the static frame. Loops pause offscreen (IntersectionObserver -> `data-paused`).
+- Verified in browser: only pond, meadow-clearing and lantern pixels change across a 5.6s sample; outline, base, labels, ticks, hit areas and circles have no animation; reduced motion shows all details still; tap behaviour unchanged. Recording: `scratchpad/anim/trail-idle-390.mp4` (+ map zoom).
