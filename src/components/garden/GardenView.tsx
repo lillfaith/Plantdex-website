@@ -248,6 +248,7 @@ export function GardenView() {
                 aria-pressed={selected}
                 aria-label={`${herb.commonName}, ${word}`}
                 data-selected={selected ? 'true' : undefined}
+                data-mastered={stage === 'flowering' ? 'true' : undefined}
                 data-planting={planting === herbId ? 'true' : undefined}
                 onClick={() => select(herbId)}
                 style={{

@@ -28,6 +28,9 @@
 .d2-gscene[data-sky] .d2-gscene__title { text-shadow: 0 2px 0 #2a1a45, 0 0 6px rgb(42 26 69 / 0.9), 0 0 12px rgb(42 26 69 / 0.6); }
 .d2-gscene[data-sky] .d2-gscene__title h2, .d2-gscene[data-sky] .d2-gscene__title p { color: #fff7e0; }
 
+/* A mastered plant carries a slight lavender glow in its bed. Static (nothing loops), following the sprite's own silhouette, and lavender from the deck palette. */
+.d2-gscene__plant[data-mastered='true'] { filter: drop-shadow(0 0 2px rgb(204 182 238 / 0.9)) drop-shadow(0 0 7px rgb(171 138 196 / 0.6)); }
+
 @media (prefers-reduced-motion: reduce) {
   .d2-gscene[data-sky], .d2-gscene__skyfx { transition: none; }
 }

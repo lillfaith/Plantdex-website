@@ -44,3 +44,13 @@ describe('the Garden wires it in for a mastered selection only', () => {
     expect(src).toContain('`Learn ${nextHerb.commonName}`');
   });
 });
+
+describe('mastered plants glow in their bed', () => {
+  it('marks only mastered plants, with a static lavender glow', () => {
+    const src = readFileSync('src/components/garden/GardenView.tsx', 'utf8');
+    const css = readFileSync('src/components/garden/garden-sky.css', 'utf8');
+    expect(src).toContain("data-mastered={stage === 'flowering' ? 'true' : undefined}");
+    expect(css).toMatch(/\[data-mastered='true'\] \{ filter: drop-shadow/);
+    expect(css.slice(css.indexOf("[data-mastered='true']"), css.indexOf("[data-mastered='true']") + 220)).not.toMatch(/animation/);
+  });
+});
