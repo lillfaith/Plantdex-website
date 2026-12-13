@@ -176,7 +176,6 @@ export const EVENT_NAMES = [
   // is the failure rate.
   'seed_shelf_save_started',
   'seed_shelf_saved',
-  'seed_shelf_sprouted',
 
   /*
    * WHERE THE FIND WENT, AND WHETHER ANYBODY FOLLOWED IT.

@@ -111,8 +111,9 @@ describe('destination', () => {
     expect(plantIdFromHash('#plant-<script>')).toBeNull();
     expect(plantIdFromHash('#other')).toBeNull();
     const code = strip(CELEBRATION);
-    expect(code).toContain('Visit my Garden');
-    expect(code).toContain('gardenPlantHref(herb.id)');
+    // The reveal's Garden link is now "Plant in garden": the Garden opens that plant's bed and plays the planting moment (planting.test.ts).
+    expect(code).toContain('Plant in garden');
+    expect(code).toContain('plantingHref(herb.id)');
     // "Scan again" is the scan caller's own dismiss label (`next.dismissLabel`), shown on the last stage.
     expect(code).toContain('next.dismissLabel');
   });

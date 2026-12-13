@@ -19,6 +19,7 @@ import type { HerbdexState } from '@/lib/types';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { SeedPacket } from './SeedPacket';
 import { ShelfPlant } from './ShelfPlant';
+import { plantingHref } from '@/lib/planting';
 
 
 /**
@@ -103,9 +104,6 @@ export function SeedShelfView() {
                 {' '}
                 · {counts.encounters} encounters
               </span>
-            )}
-            {counts.sprouted > 0 && (
-              <span className="text-gold-300"> · {counts.sprouted} ready to scan</span>
             )}
             {counts.grown > 0 && (
               <span className="text-violet-300">
@@ -301,12 +299,6 @@ function Packet({
           alt={`Seed packet for ${label}`}
           faded={status === 'grown'}
         />
-        {status === 'sprouted' && (
-          <span
-            aria-hidden="true"
-            className="pip-ready absolute -top-1 -right-1 h-3 w-3 rounded-full bg-gold-500 ring-2 ring-plum-900"
-          />
-        )}
       </div>
 
       {/*
@@ -354,31 +346,6 @@ function Packet({
         No height is reserved either. The row grows only around a slot that has an action,
         which is what makes a waiting shelf compact.
       */}
-      {status === 'sprouted' && herb && (
-        <div className="mt-1.5 flex w-full flex-col items-center justify-center gap-1">
-          {/*
-           * The contextual prompt. The packet never grants the card - it only records that the species was
-           * identified once - so the one thing to do is find the plant again, with the camera.
-           */}
-          <p className="text-center text-[0.72rem] leading-tight text-gold-300" data-testid="shelf-sprouted-prompt">
-            This plant now has a card. Find it again with the camera to collect it.
-          </p>
-          {/*
-           * The packet is captioned with the species directly above the link, so the visible
-           * label does not repeat it. A screen reader gets no such adjacency, which is why the
-           * name still travels in `aria-label`.
-           */}
-          <Link
-            href="/scan"
-            onClick={() => track('seed_shelf_sprouted')}
-            aria-label={`Scan it to collect ${herb.commonName}`}
-            className="arcade-key flex min-h-11 w-full items-center justify-center rounded-full border border-gold-500/60 bg-gold-500/15 px-2 text-center text-[0.72rem] leading-tight font-bold text-gold-300 transition-colors hover:bg-gold-500/25"
-          >
-            Scan it to collect it
-          </Link>
-        </div>
-      )}
-
       {/*
         GROWN IS QUIET AND FINISHED, AND IT IS NOT A BUTTON.
         The packet above already draws `faded`, which is this page's existing collected
@@ -387,12 +354,17 @@ function Packet({
         something, so no slot gains a permanent affordance.
       */}
       {status === 'grown' && herb && (
-        <Link
-          href={`/herbdex/${herb.id}`}
-          className="mt-1 flex min-h-11 w-full items-center justify-center text-center text-[0.72rem] font-semibold text-violet-300 underline-offset-2 hover:text-violet-200 hover:underline"
-        >
-          In your collection
-        </Link>
+        <div className="mt-1 flex w-full flex-col items-center gap-0.5">
+          {/* A collected packet can be planted: the Garden opens on this plant's bed and plays the planting moment. It records and awards nothing. */}
+          <Link
+            href={plantingHref(herb.id)}
+            data-shelf-plant="true"
+            aria-label={`Plant ${herb.commonName} in your garden`}
+            className="arcade-key flex min-h-11 w-full items-center justify-center rounded-full border border-gold-500/60 bg-gold-500/15 px-2 text-center text-[0.72rem] leading-tight font-bold text-gold-300"
+          >
+            Plant in garden
+          </Link>
+        </div>
       )}
     </li>
   );

@@ -41,8 +41,9 @@ describe('a shelved species whose card is now active', () => {
       expect(on.shelf.cardFor(entryFor(on.shelf, name)), name).toBeNull();
     }
   });
-  it('the shelf says what to do, and the prompt names the camera', () => {
+  it('the shelf carries no rescan prompt or button for a packet that is not plantable', () => {
     const src = readFileSync(join(import.meta.dirname, '..', 'components', 'seedshelf', 'SeedShelfView.tsx'), 'utf8');
-    expect(src).toContain('This plant now has a card. Find it again with the camera to collect it.');
+    expect(src).not.toContain('Find it again with the camera');
+    expect(src).not.toContain('Scan it to collect');
   });
 });

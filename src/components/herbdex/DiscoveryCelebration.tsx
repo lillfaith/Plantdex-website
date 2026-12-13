@@ -26,7 +26,8 @@ import { levelUpId } from '@/lib/earned-moments';
 import { markAnnounced } from '@/lib/earned-moments-store';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { overallProgress } from '@/lib/collection-progress';
-import { REVEAL_BEATS, gardenPlantHref, type RevealPhase } from '@/lib/card-reveal-beats';
+import { REVEAL_BEATS, type RevealPhase } from '@/lib/card-reveal-beats';
+import { plantingHref } from '@/lib/planting';
 
 /**
  * The discovery celebration: reveal, reward, progress.
@@ -429,7 +430,6 @@ export function DiscoveryCelebration({
       <span aria-hidden="true" className="pd-cel-soon">?</span>
     );
 
-  const gardenHref = gardenPlantHref(herb.id);
   const primaryHref = next ? (unlearned ? `${next.href}#card-mastery` : next.href) : null;
 
   const footer = (
@@ -474,8 +474,8 @@ export function DiscoveryCelebration({
             {(inGarden || next || unlearned || questOrigin) && (
               <div className="pd-cel-secondary" data-celebration-secondary="true">
                 {inGarden && (
-                  <Link href={gardenHref} onClick={onClose} className="pd-cel-quiet">
-                    Visit my Garden
+                  <Link href={plantingHref(herb.id)} onClick={onClose} className="pd-cel-quiet" data-celebration-plant="true">
+                    Plant in garden
                   </Link>
                 )}
                 {questOrigin ? (

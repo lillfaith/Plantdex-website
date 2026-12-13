@@ -95,8 +95,9 @@ describe('the collect rule is wired before the reducer call', () => {
       .replace(/\/\*[\s\S]*?\*\//g, '')
       .replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
     expect(shelf).not.toMatch(/\bdiscover\b/);
-    expect(shelf).toContain('Scan it to collect it');
-    expect(shelf).toContain('href="/scan"');
+    // A packet is plantable (card collected) or it carries no button at all; there is no rescan route.
+    expect(shelf).not.toContain('Scan it to collect');
+    expect(shelf).toContain('Plant in garden');
   });
   it('the confirm row offers nothing unless channel is collect AND somebody is signed in', () => {
     expect(panel).toMatch(/!collectAllowed\(sentChannel\) \|\| !user/);

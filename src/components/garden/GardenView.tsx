@@ -3,7 +3,7 @@
 import { WorldHeader } from '../world/WorldHeader';
 import { GardenFoliage } from '../ui/GardenFoliage';
 import '@/components/scan/restore-lane2.css';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import Link from 'next/link';
 import { COLLECTIBLE_CARDS, getCollectibleCard, collectibleCardsInDeckOrder } from '@/lib/deck';
@@ -24,6 +24,8 @@ import { FirstUseHint } from '../ui/FirstUseHint';
 import { StickyAction } from '../ui/StickyAction';
 import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
+import { herbalismHref, plantingFromSearch } from '@/lib/planting';
+import { PlantingAnimation } from './PlantingAnimation';
 
 /**
  * My Garden — every species the player has discovered, growing as they engage with it.
@@ -101,6 +103,31 @@ export function GardenView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, stageSignature]);
 
+  // PLANT IN GARDEN. `?planting=<id>` is a one-shot: it opens the plant's own bed page (the selection below does that), plays the 1.5 s animation over the
+  // bed once, then leaves the plant selected with an optional "Learn my new card" prompt. The parameter is removed at once, so a reload or a later visit
+  // shows the finished garden. Nothing is saved or awarded: the plant is in the bed because its card is in the collection.
+  const [planting, setPlanting] = useState<string | null>(null);
+  const [prompt, setPrompt] = useState<string | null>(null);
+  const handled = useRef(false);
+  const afterPlanting = useCallback((id: string, stage: string | undefined) => {
+    setPlanting(null);
+    setPrompt(stage === 'sprout' ? id : null);
+  }, []);
+  useEffect(() => {
+    if (!ready || handled.current) return;
+    const id = plantingFromSearch(window.location.search);
+    if (!id) return;
+    handled.current = true;
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`);
+    const entry = garden.find((e) => e.herbId === id);
+    if (!entry) return; // not collected: there is nothing to plant
+    setPicked(id);
+    setPage(null);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) afterPlanting(id, entry.stage);
+    else setPlanting(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, plantedKey]);
+
   const total = garden.length;
   const scenes = Math.max(1, Math.ceil(total / BEDS_PER_SCENE));
   const selectedIndex = garden.findIndex((entry) => entry.herbId === selectedId);
@@ -159,7 +186,22 @@ export function GardenView() {
             const bed = BEDS[FILL_ORDER[i]!]!;
             const drawStage = bossForms.has(herbId) ? 'boss' : stage;
             const sprite = spriteFor(herbId, hasStageArt(herbId, drawStage) ? drawStage : 'flowering');
-            if (!sprite) return null;
+            if (!sprite) {
+              // ART PENDING: the bed still holds the planted seed, so a collected plant is never an empty bed.
+              return (
+                <button
+                  key={herbId}
+                  type="button"
+                  id={`plant-${herbId}`}
+                  className="d2-gscene__seed"
+                  aria-pressed={herbId === selectedId}
+                  aria-label={`${herb.commonName}, planted seed, art coming soon`}
+                  data-selected={herbId === selectedId ? 'true' : undefined}
+                  onClick={() => select(herbId)}
+                  style={{ left: `${(bed.foot[0] / SCENE_W) * 100}%`, top: `${(bed.foot[1] / SCENE_H) * 100}%` }}
+                />
+              );
+            }
             const selected = herbId === selectedId;
             const word = bossForms.has(herbId) ? 'Boss Form' : MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[stage]];
             return (
@@ -171,6 +213,7 @@ export function GardenView() {
                 aria-pressed={selected}
                 aria-label={`${herb.commonName}, ${word}`}
                 data-selected={selected ? 'true' : undefined}
+                data-planting={planting === herbId ? 'true' : undefined}
                 onClick={() => select(herbId)}
                 style={{
                   left: `${(bed.foot[0] / SCENE_W) * 100}%`,
@@ -205,7 +248,35 @@ export function GardenView() {
               </span>
             );
           })}
+        {ready &&
+          planting &&
+          onScene.map(({ herbId, stage }, i) => {
+            if (herbId !== planting) return null;
+            const herb = getCollectibleCard(herbId);
+            if (!herb) return null;
+            const bed = BEDS[FILL_ORDER[i]!]!;
+            const drawStage = bossForms.has(herbId) ? 'boss' : stage;
+            const artPending = !spriteFor(herbId, hasStageArt(herbId, drawStage) ? drawStage : 'flowering');
+            return (
+              <span key={`fx-${herbId}`} aria-hidden="true" className="absolute" style={{ left: `${(bed.foot[0] / SCENE_W) * 100}%`, top: `${(bed.foot[1] / SCENE_H) * 100}%`, zIndex: 6 }}>
+                <PlantingAnimation scientificName={herb.scientificName} artPending={artPending} onDone={() => afterPlanting(herbId, stage)} />
+              </span>
+            );
+          })}
       </div>
+      <p className="sr-only" role="status">
+        {planting && selectedHerb ? `Planting ${selectedHerb.commonName}.` : prompt && selectedHerb ? `${selectedHerb.commonName} is planted.` : ''}
+      </p>
+      {prompt && prompt === selectedId && selectedHerb && (
+        <div className="plant-prompt" data-planting-prompt="true">
+          <Link href={herbalismHref(prompt)} className="plant-prompt__link">
+            Learn my new card
+          </Link>
+          <button type="button" className="plant-prompt__close" aria-label="Dismiss" onClick={() => setPrompt(null)}>
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      )}
 
       {scenes > 1 && (
         <div className="d2-gpager px-4" role="group" aria-label="Garden pages">

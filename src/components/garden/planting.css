@@ -1,0 +1,59 @@
+/*
+ * THE PLANTING ANIMATION (1.5 s, once). Every beat is a step animation on a pixel grid, so it reads as pixel art, and every delay comes from
+ * `src/lib/planting.ts`'s timeline through custom properties:
+ *   0-300 ms    the packet rises a little and tilts toward the soil
+ *   300-800     four seeds tumble out, one at a time
+ *   800-1100    soil pixels bounce where they land
+ *   1100-1500   one gold sparkle; the plant (or, if its art is pending, the seed mound) is revealed
+ * The element sits at the bed's foot point and is NEVER mounted under reduced motion (the Garden shows the saved result at once).
+ */
+.plant-fx { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 6; pointer-events: none; }
+.plant-fx > * { position: absolute; display: block; }
+
+.plant-fx__packet { width: 28px; left: -14px; top: -62px; transform-origin: 50% 100%; animation: plant-packet 1500ms steps(6, end) both; }
+.plant-fx__packet svg { width: 100%; height: auto; display: block; image-rendering: pixelated; }
+@keyframes plant-packet {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  20% { transform: translateY(-6px) rotate(32deg); opacity: 1; }
+  50% { transform: translateY(-6px) rotate(32deg); opacity: 1; }
+  60%, 100% { transform: translateY(-2px) rotate(32deg); opacity: 0; }
+}
+
+.plant-fx__seed { width: 4px; height: 4px; left: 4px; top: -40px; background: #b8641c; box-shadow: inset -1px -1px 0 #7a3f10, 0 0 0 1px #2a1840; opacity: 0; animation: plant-seed 200ms steps(4, end) var(--delay) both; }
+@keyframes plant-seed {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  100% { opacity: 1; transform: translate(var(--dx), 36px) rotate(270deg); }
+}
+
+.plant-fx__soil { width: 3px; height: 3px; left: -2px; top: -4px; background: #6e4528; box-shadow: 0 0 0 1px #2a1840; opacity: 0; animation: plant-soil 280ms steps(4, end) var(--delay) both; }
+@keyframes plant-soil {
+  0% { opacity: 1; transform: translate(var(--dx), 0); }
+  45% { opacity: 1; transform: translate(var(--dx), -7px); }
+  100% { opacity: 1; transform: translate(var(--dx), 0); }
+}
+
+/* The planted seed mound, for a species whose sprite is still pending: it stays in the bed. */
+.plant-fx__mound { width: 14px; height: 8px; left: -7px; top: -8px; background: #6e4528; box-shadow: inset 0 -2px 0 #553419, inset 0 2px 0 #8a5a3c, 0 0 0 1px #2a1840; border-radius: 7px 7px 0 0; opacity: 0; animation: plant-mound 400ms steps(1, end) 1100ms both; }
+@keyframes plant-mound { to { opacity: 1; } }
+
+/* One small gold sparkle: a plus of pixels that grows and fades. */
+.plant-fx__sparkle { left: -2px; top: -34px; width: 4px; height: 4px; background: #ffd54a; opacity: 0;
+  box-shadow: -4px 0 0 #ffe9a0, 4px 0 0 #ffe9a0, 0 -4px 0 #ffe9a0, 0 4px 0 #ffe9a0; animation: plant-sparkle 400ms steps(4, end) var(--delay) both; }
+@keyframes plant-sparkle {
+  0% { opacity: 0; transform: scale(0.4); }
+  35% { opacity: 1; transform: scale(1.3); }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+
+/* The real plant waits behind the packet and appears with the sparkle, at its actual growth stage. */
+.d2-gscene__plant[data-planting='true'] { animation: plant-reveal 1500ms steps(1, end) both; }
+@keyframes plant-reveal { 0%, 73% { opacity: 0; } 73.4%, 100% { opacity: 1; } }
+
+/* A bed whose art is pending still holds the planted seed for good, not only during the animation. */
+.d2-gscene__seed { position: absolute; z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; background: none; transform: translate(-50%, -100%); cursor: pointer; }
+.d2-gscene__seed::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 14px; height: 8px; margin-left: -7px; border-radius: 7px 7px 0 0; background: #6e4528; box-shadow: inset 0 -2px 0 #553419, inset 0 2px 0 #8a5a3c, 0 0 0 1px #2a1840; }
+
+/* The "Learn my new card" prompt. */
+.plant-prompt { margin: 8px 16px 0; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border: 1px solid #b49ad7; border-radius: 9999px; background: #321b49; color: #f1e6ff; }
+.plant-prompt__link { flex: 1; min-height: 44px; display: flex; align-items: center; font-weight: 800; color: #ffd54a; text-decoration: underline; text-underline-offset: 3px; }
+.plant-prompt__close { width: 44px; height: 44px; flex: none; border-radius: 9999px; border: 0; background: transparent; color: #f1e6ff; font-size: 1.25rem; font-weight: 800; }
