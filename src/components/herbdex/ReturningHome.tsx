@@ -108,7 +108,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
       {quest && which !== 'mastery' && <QuestResumeRow quest={quest} />}
       <div className={compact ? 'rh-card rh-rise mt-3 !p-3' : 'rh-card rh-rise mt-3'}>
         {quest && which === 'mastery' ? (
-          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+          <div className="-my-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <p className="rh-tag">{tag}</p>
             <QuestChip quest={quest} />
           </div>

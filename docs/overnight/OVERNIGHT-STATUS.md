@@ -81,3 +81,10 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 - Field Card result line is "Field sighting logged."; Field Research line only when `lastResearch` recorded a completion after the celebration opened. Subtle gold/pink glow behind both cards.
 - Screen readers: the visible "N of M cards found" is aria-hidden and the sr-only "Collection N of M" is the only count in the accessible text; pinned by `DiscoveryCelebration.a11y.test.tsx` (also asserts the Field Card says no count).
 - Same verification limit as before: reward mounted in Scan's own dialog container, not a signed-in camera Scan run.
+
+## Update: quest entry (branch coord/quest-entry-test, cut from ui/garden-foliage-test)
+- Home: "Georgia trail · 3/5" chip in the Ready to Master header (aria "Resume Georgia Habitat Trail, 3 of 5 habitats"); a 36px resume row when there is no mastery card. Explore: Quests above the habitats (board entry before a quest, active card with one gradient CTA after; mastery action becomes a quiet link). Scan: `?quest=georgia-trail&from=<habitat>` carries the trail location; results show "Back to the trail" (also for non-qualifying results); reward shows trail progress only when it advanced and swaps "Keep scanning" for "Back to the trail".
+- Active quest = preview gate on + Georgia chosen + trail not complete. Georgia trail and every new surface stay behind `NEXT_PUBLIC_GEORGIA_QUEST_PREVIEW`, except the Explore board entry, which shows with the gate off too.
+- Origin is display-only: never read by ScanPanel logic, scans.ts or the identify request (pinned by test).
+- Verified in Chromium (fixture data, mocked identifier): start -> resume -> habitat -> Scan -> result -> back to the same section; reward and non-qualifying reward; normal Scan; gate-off checks. Not verified: signed-in camera collect (reward mounted in Scan's dialog container), physical iPhone.
+- Ownership: `agents/ownership.json` gained an exact-path coordinator rule for the cross-lane files.

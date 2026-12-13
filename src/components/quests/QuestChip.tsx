@@ -33,7 +33,7 @@ export function QuestResumeRow({ quest }: { quest: ActiveQuest }) {
       href={quest.trailHref}
       aria-label={quest.ariaLabel}
       data-quest-row
-      className="mt-3 flex min-h-11 items-center gap-2 rounded-xl border border-violet-600/40 bg-violet-900/40 px-3 py-1.5 text-sm"
+      className="relative mt-2 flex min-h-9 items-center gap-2 rounded-xl border border-violet-600/40 bg-violet-900/40 px-3 text-sm after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']"
     >
       <span className="text-gold-300"><Leaf /></span>
       <span className="min-w-0 flex-1" aria-hidden="true">
