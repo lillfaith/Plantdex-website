@@ -73,7 +73,7 @@ describe('the pilot allowlist', () => {
     const files = (dir: string): string[] => readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]));
     const code = files('src/lib/while-away').filter((f) => /\.(ts|tsx)$/.test(f) && !f.includes('.test.')).map(read).join('\n') + read('src/components/while-away/WhileAwayPanel.tsx');
     expect(code).not.toMatch(/local_stage_start|photo_followup|field_stage_verified|winter_window_start/);
-    expect(CONTENT_VERSION).toBe('pilot-1');
+    expect(CONTENT_VERSION).toBe('pilot-3');
   });
 });
 

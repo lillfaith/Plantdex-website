@@ -90,14 +90,14 @@ export function fixtureRules(scenario: Scenario): readonly WhileAwayRule[] {
   ];
   return species.map((s, index) => ({
     ...rain,
-    rule_id: `${s.card_id}-rain_onset-flower`,
+    rule_id: `${s.card_id}-testrain-flower`,
     card_id: s.card_id,
     plant: s.plant,
     catalog_taxon: s.taxon,
     source_taxon: s.taxon,
     priority: (index === 0 ? 5 : 4) as 4 | 5,
     headline: `TEST feed row: ${s.plant}`,
-    notification: 'TEST fixture row for the refresh rotation. It says nothing about the plant.',
+    notification: 'TEST fixture row. Not plant guidance.',
     source_title: 'TEST fixture',
     source_url: 'https://plantdex.online/',
   }));

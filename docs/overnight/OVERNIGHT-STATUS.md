@@ -2,26 +2,39 @@
 
 Branch: `coord/while-away-test` (private TEST; cut from `fix/native-welcome-launch` @ `db789688`). No PR, no merge, no deploy, production untouched.
 
-## Milestone 1: While You Were Away, logic (done, locally committed)
-- Rules: all 201 records validated by script (`scripts/while-away/extract_pilot_rules.py`, `rules.test.ts`): 201 records, 125 cards, 0 structural errors, all `draft_review`, every card id exists in the catalogue, none on a held card. One taxon disagreement recorded, inactive: `25-local_stage_start-flower_or_fruit` (catalogue and rule name different species). Only the 5 pilot rows are bundled (`src/lib/while-away/pilot-rules.json`).
-- Brief vs data: Chicory's morning rule is `21-local_morning-flower`, not `bright_morning`.
-- Code: `src/lib/while-away/{solar,rules,engine,store,session,flag,fixtures}.ts`, `src/components/while-away/WhileAwayPanel.tsx`, one mount line in `ReturningHome.tsx` (below the main objective card, so the primary action stays dominant).
-- Tests: 48 passing (engine 22, store 12, rules/source guards 14). Covers ordering, 3-row cap, rotation with four species, reuse with <=3, sparse/empty, wrong stage, unowned, genus-only, pre-ownership events, missing/unsupported region, stale weather, TTL/sunrise/solar-noon expiry, 72 h lookback, both DST changes, reload, force-quit recovery (store level), short background not overwriting, refresh not consuming the interval, overlapping refresh (compare-and-set), ownership re-check.
-- Solar times are real (local algorithm, no network): within 3 minutes of known Georgia values.
+## Milestone 1 + 2: While You Were Away on Returning Home (done; flag `NEXT_PUBLIC_WHILE_AWAY`, default off)
+What it is: a feed of up to three notification rows, placed **directly under the XP/collection row and above "Ready to Master"**. Collapsed by default to the single highest-ranked row; a small header control ("See all 3" / "See both" / "Show less") expands the rest inline. Expanding is display state only: it never reads, writes or recomputes the snapshot. A separate quiet refresh icon rotates unseen events in. A single update shows no expand control.
 
-## Fixtures and what is NOT live
-- Weather episodes and field-stage evidence are TEST fixtures (`fixtures.ts`), shown as "TEST fixture data". Live mode (`NEXT_PUBLIC_WHILE_AWAY=on`) renders nothing: no live weather or field-stage source exists.
-- The 4-species rotation scenario uses cloned rain rules with neutral "TEST" wording (the real pilot's sunset and morning windows can never overlap).
-- `stageForState` is only a mastery-to-drawing mapping: used for Garden display and as a tie-break, never as field evidence.
-- "Verified owned card": the client cannot tell a camera-verified discovery from a self-declared one, so `discoveries` is the proxy.
+Row design (latest spec): one shared violet-tinted feed, 6 px between rows, 8 px vertical padding, no row shadow, no chevron, 32 px card pixel icon, small weather/time glyph by trigger, headline 16 px bold `#FFE45C`, plant name 12 px muted lavender, preview 13 px ivory, 3 px between lines. Whole row is one link to `/herbdex/<id>`. No Source line on Home.
 
-## Ownership note
-`ReturningHome.tsx` is coordinator-owned (this branch's role). The Garden pass touches `GardenView.tsx`, which the `ui` lane owns; it will go on a separate `ui/` branch cut from this one so the guard is respected.
+Home previews are the exact supplied text, resolved by RULE ID at display time (`homePreviewForRule`), so snapshots saved before a wording change show the new wording without being rewritten. Full field notes, citations and links stay in the rule data and in each saved event (`note`, `sourceTitle`, `sourceUrl`). Dandelion flower and mature-seed variants stay separate.
+
+### Verified
+- Rules: all 201 records validated by script (`scripts/while-away/extract_pilot_rules.py`, `rules.test.ts`): 201 records, 125 cards, 0 structural errors, all `draft_review`, every card id exists in the catalogue, none on a held card. One taxon disagreement recorded, inactive: `25-local_stage_start-flower_or_fruit`. Only the 5 pilot rows are bundled.
+- Unit tests: 56 while-away tests (engine, store, rules/source guards, glyph/previews). Cover ranking, 3-row cap, rotation with four species, reuse with <=3, sparse/empty, wrong stage, unowned, genus-only, pre-ownership events, missing/unsupported region, stale weather, TTL/sunrise/solar-noon expiry, 72 h lookback, both DST changes, reload, force-quit recovery at store level, short background not overwriting, refresh not consuming the interval, overlapping refresh (compare-and-set), ownership re-check.
+- Browser (Chromium, 390 px, built bundle, 40+ checks, all pass): collapsed default; expand/collapse without any snapshot change (same rev, time, rows, interval, timestamp); reload returns the same rows and timestamp; background/reopen untouched; refresh rotates through a four-species fixture and saves a new snapshot each time without consuming the interval; tap opens the owned card; all five previews checked (evening, mature-seed and morning scenarios), one or two lines each; a snapshot saved with OLD preview text displays the new wording and is not rewritten; empty/sparse/no-interval hide or omit correctly; flag off renders nothing and never writes a snapshot; no horizontal overflow at 150% text.
+- Flag-off pixel diff against the base commit: identical on welcome, Home, Collection, Scan, Garden and the seeded Returning Home.
+- Full suite, tsc, eslint (0 errors) green; `screen-signal.test.ts` fails intermittently only when run alongside a build (passes alone, 11/11, and on the base).
+
+### Findings you should look at
+1. **Placement vs the primary button.** With the panel above "Ready to Master", the "Find it again" button spans y 800-848 at 390x844 and the bottom nav starts at y 779, so the button is not fully visible in the first screen (before the panel it was around y 677). The update and the "Ready to master" card both are visible. Options if you want the button back above the nav: drop the timestamp line when collapsed, shorten the objective card art, or move the panel below the card.
+2. The headline colour is the specified `#FFE45C`, not a palette token (nearest token: `gold-500` `#ffd54a`). Easy to swap if you prefer a token.
+3. Solar times are real and local. **Weather and field stage are TEST fixtures** (`fixtures.ts`, labelled "TEST fixture data" in the UI). Live mode (`NEXT_PUBLIC_WHILE_AWAY=on`) renders nothing because no live weather or field-stage source exists.
+4. `stageForState` is only the mastery-to-drawing mapping; used for Garden display data and the grown-first tie-break, never as evidence.
+5. "Verified owned card": the client cannot tell a camera-verified discovery from a self-declared one, so `discoveries` is the proxy.
+6. The rotation scenario clones rain rules with neutral "TEST" wording (the real pilot's sunset and morning windows can never overlap).
+
+### Ownership manifest (coordinator change, flagged for review)
+`agents/ownership.json`: added `src/components/while-away/**`, `src/lib/while-away/**` and the already-merged-on-base `src/lib/pending-confirmation(.test).ts` to the coordinator rule so `ownership.test.ts` passes (it was failing on the base branch for the pending-confirmation files).
+
+## Housekeeping
+Disk allowance ran out mid-run; removed only regenerable `.next` caches and stale `out` folders in `/tmp/wt-*`. Nothing else deleted.
 
 ## Still to do (in order)
-1. Browser verification at 390 px (feature off vs fixture; reload; background/reopen; refresh rotation) and flag-off pixel diff.
-2. Garden foliage (flag `NEXT_PUBLIC_GARDEN_FOLIAGE`) on `ui/garden-foliage-test`.
+1. Citations reachable from the plant detail page: needs a flag-gated "field note sources" block on the plant page, which `ui` owns, so it goes on a `ui/` branch with the Garden pass. The data is preserved.
+2. Garden foliage (flag `NEXT_PUBLIC_GARDEN_FOLIAGE`) on `ui/garden-foliage-test`, both references, empty and planted beds.
 3. Next-action link on the discovery reward (flag-gated).
 
 ## Pending on a physical iPhone
-- Force-quit then reopen: the same rows and timestamp. (Store-level test passes; iOS delivering `visibilitychange` before termination is unverified.)
+- Force-quit then reopen: same rows and timestamp. (Store-level and browser reload tests pass; iOS delivering `visibilitychange` before termination is unverified.)
+- The panel at default and enlarged text on the device; the "See all" control and the primary button position relative to the real safe area.

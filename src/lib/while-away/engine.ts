@@ -1,4 +1,4 @@
-import { PILOT_RULES, ruleStage, type FieldStage, type WhileAwayRule } from './rules';
+import { homePreview, PILOT_RULES, ruleStage, type FieldStage, type RuleTrigger, type WhileAwayRule } from './rules';
 import { placeFor, solarDaysBetween, type Place } from './solar';
 
 /**
@@ -65,11 +65,15 @@ export interface AwayInterval {
 export interface AwayEvent {
   id: string;
   ruleId: string;
+  trigger: RuleTrigger;
   herbId: string;
   commonName: string;
   cardNumber: number;
   headline: string;
+  /** The full field note, kept in the data. */
   note: string;
+  /** The concise line Home shows. */
+  preview: string;
   priority: 3 | 4 | 5;
   at: number;
   expiresAt: number;
@@ -171,11 +175,13 @@ export function eligibleEvents({ owned, interval, context, now, rules = PILOT_RU
       events.push({
         id: `${rule.rule_id}@${slot.at}`,
         ruleId: rule.rule_id,
+        trigger: rule.trigger,
         herbId: card.herbId,
         commonName: card.commonName,
         cardNumber: card.cardNumber,
         headline: rule.headline,
         note: rule.notification,
+        preview: homePreview(rule),
         priority: rule.priority,
         at: slot.at,
         expiresAt: slot.expiresAt,

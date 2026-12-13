@@ -146,7 +146,7 @@ describe('eligibility', () => {
 
 describe('ordering', () => {
   const event = (over: Partial<AwayEvent>): AwayEvent => ({
-    id: 'x', ruleId: 'r', herbId: 'a', commonName: 'A', cardNumber: 1, headline: '', note: '', priority: 3, at: 0, expiresAt: 1,
+    id: 'x', ruleId: 'r', trigger: 'rain_onset', herbId: 'a', commonName: 'A', cardNumber: 1, headline: '', note: '', preview: '', priority: 3, at: 0, expiresAt: 1,
     growthIndex: 0, sourceTitle: '', sourceUrl: '', basis: 'fixture', ...over,
   });
 

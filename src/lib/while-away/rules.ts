@@ -45,7 +45,7 @@ export const PILOT_RULES: readonly WhileAwayRule[] = (pilot.rules as unknown as 
 );
 
 /** Bumped when pilot wording or rules change, so a stored snapshot from older content is not reused. */
-export const CONTENT_VERSION = 'pilot-1';
+export const CONTENT_VERSION = 'pilot-3';
 
 /** The stage a rule needs is the end of its id: `9-sunset-leaf` needs a leaf-stage plant. */
 export function ruleStage(rule: Pick<WhileAwayRule, 'rule_id'>): FieldStage {
@@ -54,4 +54,30 @@ export function ruleStage(rule: Pick<WhileAwayRule, 'rule_id'>): FieldStage {
   if (id.endsWith('-leaf')) return 'leaf';
   if (id.endsWith('-flower')) return 'flower';
   throw new Error(`unsupported stage in ${id}`);
+}
+
+/**
+ * THE SHORT LINE SHOWN ON HOME. The full field note stays in `notification` (and the citation in
+ * `source_title`/`source_url`) in the rule data; Home shows a concise preview that keeps the
+ * botanical qualifier ("can", "often") and does not repeat the plant name, which is on the row.
+ */
+export const HOME_PREVIEWS: Readonly<Record<string, string>> = {
+  '1-rain_onset-flower': 'Yellow flower heads can close in rain.',
+  '1-rain_onset-mature_seed': 'Mature seed parachutes can fold inward when wet.',
+  '9-sunset-leaf': 'Heart-shaped leaflets can fold after sunset.',
+  '21-local_morning-flower': 'Blue flowers often open in the morning.',
+  '73-overcast_onset-flower': 'Its striped flowers can close under clouds.',
+};
+
+/**
+ * Resolve the Home line from the RULE ID at display time, never from text saved in a snapshot, so a
+ * wording change reaches snapshots that were saved before it. Unknown rules (the TEST rotation
+ * fixtures) fall back to their own short note.
+ */
+export function homePreviewForRule(ruleId: string, fallback: string): string {
+  return HOME_PREVIEWS[ruleId] ?? fallback;
+}
+
+export function homePreview(rule: Pick<WhileAwayRule, 'rule_id' | 'notification'>): string {
+  return homePreviewForRule(rule.rule_id, rule.notification);
 }

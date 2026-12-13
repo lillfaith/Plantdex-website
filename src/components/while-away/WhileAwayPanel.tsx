@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useAuth } from '@/state/AuthProvider';
@@ -7,10 +8,12 @@ import { useHerbdex } from '@/state/HerbdexProvider';
 import { getCollectibleCard } from '@/lib/deck';
 import { gardenStageIndex, stageForState } from '@/lib/garden';
 import { ANONYMOUS_SCOPE } from '@/lib/first-run';
-import { PlantSprite } from '../PlantSprite';
+import { assetPath } from '@/lib/asset-path';
 import type { OwnedCard } from '@/lib/while-away/engine';
 import { fixtureContext, fixtureRules, FIXTURE_REGION, scenarioFromSearch } from '@/lib/while-away/fixtures';
 import { whileAwayMode } from '@/lib/while-away/flag';
+import { glyphFor, type GlyphKind } from '@/lib/while-away/glyph';
+import { homePreviewForRule } from '@/lib/while-away/rules';
 import { attachAwayTracking } from '@/lib/while-away/session';
 import { loadFeed, type FeedResult } from '@/lib/while-away/store';
 
@@ -72,6 +75,8 @@ function Panel({ mode }: { mode: 'fixture' | 'on' }) {
     };
   });
   const view = useSyncExternalStore(feed.subscribe, feed.get, () => null);
+  // Expanding is display state only: it never reads, writes or recomputes the snapshot.
+  const [expanded, setExpanded] = useState(false);
 
   const compute = useCallback(
     (refresh: boolean) => {
@@ -128,46 +133,105 @@ function Panel({ mode }: { mode: 'fixture' | 'on' }) {
     ? new Date(view.snapshotAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
     : null;
 
+  const total = view.rows.length;
+  const visible = expanded ? view.rows : view.rows.slice(0, 1);
+  const hidden = total - 1;
+
   return (
-    <section aria-labelledby="while-away-heading" data-while-away={mode} className="mt-4">
+    <section aria-labelledby="while-away-heading" data-while-away={mode} data-expanded={expanded ? 'true' : 'false'} className="mt-3">
       <div className="flex items-center justify-between gap-2">
-        <h2 id="while-away-heading" className="rh-tag">
+        <h2 id="while-away-heading" className="text-[0.72rem] font-bold tracking-[0.12em] text-violet-300/80 uppercase">
           While you were away
         </h2>
-        <button
-          type="button"
-          onClick={() => compute(true)}
-          aria-label="Refresh while you were away"
-          data-while-away-refresh="true"
-          className="tap-44 -mr-3 inline-flex items-center justify-center rounded text-violet-300 transition-colors hover:text-violet-100 focus-visible:text-violet-100"
-        >
-          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M16.5 10a6.5 6.5 0 1 1-2-4.7" />
-            <path d="M16.5 3.5v3.3h-3.3" />
-          </svg>
-        </button>
+        <div className="-my-3 -mr-3 flex items-center">
+          {hidden > 0 && (
+            <button
+              type="button"
+              onClick={() => setExpanded((open) => !open)}
+              aria-expanded={expanded}
+              aria-controls="while-away-feed"
+              data-while-away-toggle="true"
+              className="tap-44 px-2 text-xs font-semibold text-violet-100 underline decoration-violet-300/40 underline-offset-2 hover:decoration-violet-100"
+            >
+              {expanded ? 'Show less' : total === 2 ? 'See both' : `See all ${total}`}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => compute(true)}
+            aria-label="Refresh while you were away"
+            data-while-away-refresh="true"
+            className="inline-flex h-11 w-11 items-center justify-center rounded text-violet-300/60 transition-colors hover:text-violet-100 focus-visible:text-violet-100"
+          >
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M16.5 10a6.5 6.5 0 1 1-2-4.7" />
+              <path d="M16.5 3.5v3.3h-3.3" />
+            </svg>
+          </button>
+        </div>
       </div>
-      <ul className="panel -mt-1 divide-y divide-violet-700/40 px-4" aria-label="Plants that changed while you were away">
-        {view.rows.map((row) => (
-          <li key={row.id}>
-            <Link href={`/herbdex/${row.herbId}`} data-while-away-row={row.id} className="flex items-start gap-3 py-3">
-              <span aria-hidden="true" className="block h-8 w-8 shrink-0">
-                <PlantSprite herbId={row.herbId} stage={stageForState(state, row.herbId) ?? undefined} frozen fit alt="" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm font-semibold text-violet-50">{row.commonName}</span>
-                <span className="block text-sm font-semibold text-gold-300">{row.headline}</span>
-                <span className="mt-0.5 block text-sm leading-snug text-violet-200">{row.note}</span>
-                <span className="mt-1 block text-xs text-violet-300">Source: {row.sourceTitle}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
+      <ul id="while-away-feed" className="mt-1 space-y-[6px] rounded-xl border border-violet-600/30 bg-violet-900/45 p-[6px]" aria-label="Plants that changed while you were away">
+        {visible.map((row) => {
+          const glyph = glyphFor(row.trigger);
+          return (
+            <li key={row.id}>
+              <Link
+                href={`/herbdex/${row.herbId}`}
+                data-while-away-row={row.id}
+                className="flex items-start gap-[10px] rounded-lg bg-violet-800/35 px-[10px] py-[8px] transition-colors hover:bg-violet-800/50"
+              >
+                {/* The card's own pixel icon (the same asset the Seasons list uses), not the animated companion. */}
+                <Image
+                  src={assetPath(getCollectibleCard(row.herbId)?.sprite ?? '')}
+                  alt=""
+                  aria-hidden="true"
+                  width={276}
+                  height={276}
+                  className="h-8 w-8 shrink-0 object-contain"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-start gap-1 text-base leading-tight">
+                    {glyph && <Glyph kind={glyph} />}
+                    <span data-while-away-headline="true" className="font-bold text-[#FFE45C]">{row.headline}</span>
+                  </span>
+                  <span className="mt-[3px] block text-xs leading-tight text-violet-300">{row.commonName}</span>
+                  <span className="mt-[3px] block text-[0.8125rem] leading-snug text-violet-100">{homePreviewForRule(row.ruleId, row.note)}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
-      <p className="mt-1 text-xs text-violet-300" data-while-away-stamp="true">
+      <p className="mt-1.5 text-xs text-violet-300/80" data-while-away-stamp="true">
         {mode === 'fixture' ? 'TEST fixture data. ' : ''}
         {stamp ? `Updated ${stamp}` : ''}
       </p>
     </section>
+  );
+}
+
+/** A tiny line glyph in the headline's own colour: rain, cloud, sunset or sunrise. Decorative. */
+function Glyph({ kind }: { kind: GlyphKind }) {
+  const common = { viewBox: '0 0 20 20', width: '1em', height: '1em', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, className: 'mt-[0.12em] shrink-0 text-[#FFE45C]', 'data-glyph': kind } as const;
+  const cloud = 'M6 13.5a3.5 3.5 0 0 1 .4-6.97A4.5 4.5 0 0 1 15 8a2.8 2.8 0 0 1-.5 5.5H6z';
+  if (kind === 'rain')
+    return (
+      <svg {...common}>
+        <path d="M6 11a3.2 3.2 0 0 1 .4-6.4A4.2 4.2 0 0 1 14.6 5.6 2.6 2.6 0 0 1 14 11H6z" />
+        <path d="M7 14l-.9 2.4M10.5 14l-.9 2.4M14 14l-.9 2.4" />
+      </svg>
+    );
+  if (kind === 'cloud')
+    return (
+      <svg {...common}>
+        <path d={cloud} />
+      </svg>
+    );
+  return (
+    <svg {...common}>
+      <path d="M3 15.5h14M5.5 15.5a4.5 4.5 0 0 1 9 0" />
+      <path d={kind === 'sunrise' ? 'M10 5.5V2.8M7.8 4.2L10 2.4l2.2 1.8' : 'M10 2.8v2.7M7.8 4l2.2 2.1L12.2 4'} />
+      <path d="M3.8 11.2l1.4 1M16.2 11.2l-1.4 1" />
+    </svg>
   );
 }

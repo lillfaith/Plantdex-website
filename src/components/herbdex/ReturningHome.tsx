@@ -94,6 +94,9 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
         </p>
       </div>
 
+      {/* TEST pilot (flag NEXT_PUBLIC_WHILE_AWAY, off by default): the latest update, directly under the progress row. */}
+      <WhileAwayPanel />
+
       {/* ONE contextual next objective, with its card and its companion. */}
       <div className="rh-card rh-rise mt-3">
         <p className="rh-tag">{tag}</p>
@@ -177,9 +180,6 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
           {primary.label}
         </Link>
       </div>
-
-      {/* TEST pilot (flag NEXT_PUBLIC_WHILE_AWAY, off by default): a quiet panel under the main objective. */}
-      <WhileAwayPanel />
 
       {/* Secondary to the objective above: compact, directly beneath it. */}
       <CardOfTheDay className="mt-4" />
