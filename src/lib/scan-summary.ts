@@ -158,8 +158,7 @@ export function summariseScan(
       level: 'species',
       headline: `Looks like ${top.commonName ?? top.scientificName}`,
       qualifier: `${top.scientificName} · strongest single match`,
-      detail:
-        'The identifier put one species clearly ahead of the rest. Check it against the card before you record anything.',
+      detail: '',
       genus: genus || undefined,
     };
   }

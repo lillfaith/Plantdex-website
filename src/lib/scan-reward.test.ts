@@ -63,17 +63,14 @@ describe('a confirmation says what it is recording', () => {
   });
 
   it('qualifies the confirmation on the scanner too', () => {
-    expect(flat(SCAN_PANEL)).toMatch(FIND_WORDS);
+    // The match screen no longer repeats it (owner decision, 2026-12-13: implied). It is said once, before the first scan, in the agreement.
+    const agreement = readFileSync('src/lib/scan-agreement.ts', 'utf8');
+    expect(flat(agreement)).toMatch(/Collect plants you really meet\. Photographs of screens, prints or cards are for identification only and do not earn cards/);
   });
 
-  it('names the card photograph, which is the case a stranger falls into', () => {
-    /*
-     * Not anti-cheat phrasing. The identifier answers a photograph of a card CORRECTLY —
-     * it is a picture of the right species — so every other guard in this file passes and
-     * the record is still false. Naming it is the only thing that tells somebody holding
-     * the deck that looking a card up is not the same as finding the plant.
-     */
-    expect(flat(SCAN_PANEL)).toMatch(/Photographing one of your cards is not a find/);
+  it('no longer prints the card-photograph sentence on the match screen (owner decision: it is implied)', () => {
+    // The first-scan agreement still says photographs of screens, prints or cards are for identification only.
+    expect(flat(SCAN_PANEL)).not.toContain('Photographing one of your cards');
   });
 
   it('keeps it a sentence rather than a second decision', () => {
@@ -85,7 +82,7 @@ describe('a confirmation says what it is recording', () => {
      * than it buys.
      */
     const flatPanel = flat(SCAN_PANEL);
-    const confirmArea = flatPanel.slice(flatPanel.indexOf('Photographing one of your cards'));
+    const confirmArea = flatPanel.slice(flatPanel.indexOf('Best matches'));
     expect(confirmArea).not.toMatch(/type="checkbox"/);
   });
 });

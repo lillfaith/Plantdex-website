@@ -996,11 +996,6 @@ export function ScanPanel() {
                     })()}
                   </div>
                 )}
-                {preview && result.candidates[0]?.match.confirmable && (
-                  <p data-scan-compare-note="true" className="mt-1 mb-3 text-center text-xs text-violet-300">
-                    Card artwork is an illustration to compare against. It is not a photograph and does not confirm what your photo shows.
-                  </p>
-                )}
 
                 {/*
                   WHAT THE EVIDENCE SUPPORTS, BEFORE THE LIST THAT SUPPORTS IT.
@@ -1030,7 +1025,7 @@ export function ScanPanel() {
                     <span className="font-semibold text-violet-300"> &middot; a suggestion, not a confirmed identification</span>
                   </p>
                 )}
-                <p className="mt-1 text-sm leading-relaxed text-violet-300">{summary.detail}</p>
+                {summary.detail && <p className="mt-1 text-sm leading-relaxed text-violet-300">{summary.detail}</p>}
                 {/*
                   WHAT A FIND IS, SAID WHERE THE FIND IS MADE — and the case this closes is
                   not the cheat it looks like.
@@ -1058,10 +1053,6 @@ export function ScanPanel() {
                   It sits ABOVE the list rather than under each button because it qualifies
                   every confirm in it — the same reason `ScanCaution` is not repeated per row.
                 */}
-                <p className="mt-2 text-sm leading-relaxed font-semibold text-violet-200">
-                  Photographing one of your cards is not a find. Log it only if you met the
-                  plant outdoors.
-                </p>
 
                 {/* The caution sits immediately above the actions it qualifies; same component, same words, never gated on a score. */}
                 <div className="mt-5"><ScanCaution /></div>
