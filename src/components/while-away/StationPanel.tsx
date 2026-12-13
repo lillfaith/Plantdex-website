@@ -9,6 +9,7 @@ import { ANONYMOUS_SCOPE } from '@/lib/first-run';
 import { useRegionScope } from '@/lib/region-scope';
 import { useRegionSelection } from '@/lib/region-selection-store';
 import { stateCodeOf } from '@/lib/state-selection';
+import { stateByCode } from '@/lib/species-regions';
 import { eligibleEvents, type AwayEvent, type OwnedCard } from '@/lib/while-away/engine';
 import { fixtureContext, fixtureRules, FIXTURE_REGION, scenarioFromSearch } from '@/lib/while-away/fixtures';
 import { attachAwayTracking } from '@/lib/while-away/session';
@@ -17,7 +18,7 @@ import { overcastOnsets, stationNote, usableReadings, WINDOW_MS, type StationFee
 import { latestInterval } from '@/lib/while-away/store';
 
 /**
- * "While you were away", with REAL station weather. A weather-only note (the station, the area, the observation time) for Georgia players on TEST.
+ * "While you were away", with REAL station weather. A weather-only note (the station, the state, the observation time) for any player who has chosen a US state, on TEST.
  * Draft plant rules never run here, so none can reach a player. The `station-preview` mode adds the pilot rules driven by FIXTURE plant stages,
  * every such row labelled a preview, because no real field-stage source exists yet.
  */
@@ -26,7 +27,9 @@ export function StationPanel({ preview }: { preview: boolean }) {
   const { user } = useAuth();
   const scope = user?.id ?? ANONYMOUS_SCOPE;
   const { selection, ready: regionReady } = useRegionSelection(useRegionScope());
-  const isGeorgia = regionReady && stateCodeOf(selection) === 'GA';
+  const stateCode = regionReady ? stateCodeOf(selection) : null;
+  // The same 49 states the species data covers, and the same 49 the edge function's allow-list holds (pinned by a test).
+  const supported = stateCode !== null && stateByCode(stateCode) !== null;
   const [feed, setFeed] = useState<StationFeed | null>(null);
   const [tick, setTick] = useState(0);
 
@@ -46,7 +49,7 @@ export function StationPanel({ preview }: { preview: boolean }) {
 
   // Load the shared feed (device copy first), and again on every return from the background.
   useEffect(() => {
-    if (!ready || !isGeorgia) return;
+    if (!ready || !supported || !stateCode) return;
     let kv: Storage;
     try {
       kv = window.localStorage;
@@ -55,7 +58,7 @@ export function StationPanel({ preview }: { preview: boolean }) {
     }
     let cancelled = false;
     const load = () => {
-      void loadStationFeed(kv, nowMs()).then((next) => {
+      void loadStationFeed(kv, stateCode, nowMs()).then((next) => {
         if (!cancelled) {
           setFeed(next);
           setTick((n) => n + 1);
@@ -68,11 +71,11 @@ export function StationPanel({ preview }: { preview: boolean }) {
       cancelled = true;
       detach();
     };
-  }, [ready, isGeorgia, scope, nowMs]);
+  }, [ready, supported, stateCode, scope, nowMs]);
 
   const view = useMemo(() => {
     void tick;
-    if (!feed || !isGeorgia || typeof window === 'undefined') return null;
+    if (!feed || !supported || typeof window === 'undefined') return null;
     let kv: Storage;
     try {
       kv = window.localStorage;
@@ -102,7 +105,7 @@ export function StationPanel({ preview }: { preview: boolean }) {
       }).filter((row) => row.trigger === 'overcast_onset');
     }
     return { note, rows, fetchedAt: feed.fetchedAt };
-  }, [feed, isGeorgia, scope, owned, preview, nowMs, tick]);
+  }, [feed, supported, scope, owned, preview, nowMs, tick]);
 
   if (!view || !view.note) return null;
   const { note, rows } = view;

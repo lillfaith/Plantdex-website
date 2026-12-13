@@ -161,11 +161,11 @@ describe('edge functions', () => {
     expect(dirs.sort()).toEqual(['challenge-submit', 'delete-account', 'herbdex-action', 'identify-plant', 'redeem-deck-code', 'seed-packet', 'weather-observations']);
   });
 
-  it('weather-observations reads no identity, takes only an allow-listed station, and stores nothing about the caller', () => {
+  it('weather-observations reads no identity, takes only an allow-listed state, and stores nothing about the caller', () => {
     const src = source('weather-observations');
     expect(src).not.toMatch(/auth\.getUser|getUser\(|user_id|userId|Authorization|authorization\)/);
-    expect(src).toContain('const station = STATIONS[requested]');
-    expect(src).toContain("error: 'unknown_station'");
+    expect(src).toContain('hasOwnProperty.call(STATE_POINTS, requested)');
+    expect(src).toContain("error: 'unknown_state'");
     expect(src).not.toMatch(/req\.headers\.get\(/); // no caller header is read or stored
   });
 

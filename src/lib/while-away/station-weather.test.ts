@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { normalizeObservations, skyFromLayers, STATIONS } from '../../../supabase/functions/weather-observations/nws';
+import { normalizeObservations, observationStationsUrl, pickStation, skyFromLayers, STATE_POINTS, stationCandidates, stationInfo } from '../../../supabase/functions/weather-observations/nws';
+import { SPECIES_STATES } from '../species-regions';
 import { FEED_MAX_AGE_MS, HOUR, overcastOnsets, parseFeed, stationNote, type SkyReading, type StationFeed } from './station-weather';
 
 /** A REAL KGVL response (269 rows, 2026-12-10 to 2026-12-13), fetched from api.weather.gov and committed trimmed. */
 const REAL = JSON.parse(readFileSync('supabase/functions/weather-observations/fixtures/kgvl-2026-12-13.json', 'utf8'));
 const FETCHED = Date.parse('2026-12-13T20:29:35Z');
 const readings = normalizeObservations(REAL, FETCHED);
-const feed: StationFeed = { station: STATIONS.KGVL!, fetchedAt: FETCHED, readings };
+const KGVL = stationInfo('GA', 'KGVL', 'Gainesville, Gilmer Memorial Airport');
+const feed: StationFeed = { station: KGVL, fetchedAt: FETCHED, readings };
+const TZ = 'America/New_York';
 
 describe('normalising a real station response', () => {
   it('keeps only readings that carry sky data, oldest first, inside the 72-hour window', () => {
@@ -35,8 +38,38 @@ describe('normalising a real station response', () => {
     expect(skyFromLayers([{ amount: 'VV' }])).toBe('overcast');
   });
 
-  it('refuses a station that is not on the allow-list', () => {
-    expect(Object.keys(STATIONS)).toEqual(['KGVL']);
+  it('asks only about states the app can select, and every one of them', () => {
+    expect(Object.keys(STATE_POINTS).sort()).toEqual(SPECIES_STATES.map((s) => s.code).sort());
+    for (const p of Object.values(STATE_POINTS)) {
+      expect(p.lat).toBeGreaterThan(24);
+      expect(p.lat).toBeLessThan(50);
+      expect(p.lon).toBeGreaterThan(-125);
+      expect(p.lon).toBeLessThan(-66);
+    }
+  });
+
+  it('resolves stations from a real /points and station-list response, nearest first, and never leaves the NWS host', () => {
+    const points = JSON.parse(readFileSync('supabase/functions/weather-observations/fixtures/points-ga.json', 'utf8'));
+    const list = JSON.parse(readFileSync('supabase/functions/weather-observations/fixtures/stations-ga.json', 'utf8'));
+    expect(observationStationsUrl(points)).toMatch(/^https:\/\/api\.weather\.gov\/gridpoints\/.+\/stations$/);
+    const candidates = stationCandidates(list);
+    expect(candidates).toHaveLength(3);
+    expect(candidates[0]!.id).toMatch(/^[A-Z0-9]{3,5}$/);
+    expect(observationStationsUrl({ properties: { observationStations: 'https://evil.example/stations' } })).toBeNull();
+    expect(stationCandidates({ features: [{ properties: { stationIdentifier: '../etc', name: 'x' } }] })).toEqual([]);
+  });
+
+  it('prefers the nearest station that is reporting recently, over a nearer one that has gone quiet (real: DE, MD and TX each had one)', () => {
+    const r = (id: string, newestAgoMin: number, n = 50) => ({ id, name: id, readings: Array.from({ length: n }, (_, i) => ({ t: FETCHED - (newestAgoMin + (n - 1 - i) * 60) * 60_000, sky: 'clear' as const })) });
+    expect(pickStation([r('KDOV', 285), r('KMIV', 25), r('KXXX', 10)], FETCHED)?.id).toBe('KMIV'); // nearest FRESH, not nearest
+    expect(pickStation([r('KDOV', 285), r('KMIV', 400)], FETCHED)?.id).toBe('KDOV'); // none fresh: the nearest, and the app then shows nothing
+    expect(pickStation([r('KAAA', 10, 2)], FETCHED)).toBeNull(); // too few readings to say anything
+    expect(pickStation([], FETCHED)).toBeNull();
+  });
+
+  it('labels the area with the state, not a hand-picked region', () => {
+    expect(KGVL.area).toBe('Georgia');
+    expect(stationInfo('WA', 'KOLM', 'Olympia, Olympia Airport').area).toBe('Washington');
   });
 });
 
@@ -55,10 +88,10 @@ describe('overcast onsets on the real data', () => {
   });
 
   it('produces one factual note for the away interval, naming the station and the observation time', () => {
-    const note = stationNote(feed, { start: FETCHED - 8 * HOUR, end: FETCHED }, FETCHED);
+    const note = stationNote(feed, { start: FETCHED - 8 * HOUR, end: FETCHED }, FETCHED, TZ);
     expect(note).not.toBeNull();
     expect(note!.headline).toBe('Skies turned overcast');
-    expect(note!.where).toMatch(/^Station KGVL, Gainesville \(North Georgia\) · observed /);
+    expect(note!.where).toMatch(/^Station KGVL, Gainesville \(Georgia\) · observed /);
     expect(note!.where).toMatch(/8:45 AM EST/);
     expect(note!.at).toBe(Date.parse('2026-12-13T13:45:00Z'));
     expect(JSON.stringify(note)).not.toMatch(/dandelion|flower|bloom|rain|will|likely/i); // weather only: no plant, no prediction
@@ -122,8 +155,8 @@ describe('missing or stale data produces NO note', () => {
 
   it('a malformed stored or returned feed is "no feed"', () => {
     expect(parseFeed({ station: {}, readings: [] })).toBeNull();
-    expect(parseFeed({ station: STATIONS.KGVL!, fetchedAt: 'yesterday', readings: [] })).toBeNull();
+    expect(parseFeed({ station: KGVL, fetchedAt: 'yesterday', readings: [] })).toBeNull();
     // One unrecognised sky value drops that reading only.
-    expect(parseFeed({ station: STATIONS.KGVL!, fetchedAt: FETCHED, readings: [{ t: 1, sky: 'overcast' }, { t: 2, sky: 'lava' }] })!.readings).toHaveLength(1);
+    expect(parseFeed({ station: KGVL, fetchedAt: FETCHED, readings: [{ t: 1, sky: 'overcast' }, { t: 2, sky: 'lava' }] })!.readings).toHaveLength(1);
   });
 });

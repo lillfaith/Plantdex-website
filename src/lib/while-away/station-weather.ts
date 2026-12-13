@@ -34,7 +34,6 @@ export interface StationMeta {
   name: string;
   area: string;
   regionId: string;
-  timeZone: string;
 }
 
 export interface StationFeed {
@@ -57,14 +56,14 @@ const SKIES: readonly string[] = ['clear', 'few', 'scattered', 'broken', 'overca
 export function parseFeed(value: unknown): StationFeed | null {
   const v = value as { station?: Record<string, unknown>; fetchedAt?: unknown; readings?: unknown } | null;
   const s = v?.station;
-  if (!v || !s || typeof s.id !== 'string' || typeof s.name !== 'string' || typeof s.area !== 'string' || typeof s.regionId !== 'string' || typeof s.timeZone !== 'string') return null;
+  if (!v || !s || typeof s.id !== 'string' || typeof s.name !== 'string' || typeof s.area !== 'string' || typeof s.regionId !== 'string') return null;
   if (typeof v.fetchedAt !== 'number' || !Number.isFinite(v.fetchedAt) || !Array.isArray(v.readings)) return null;
   const readings: SkyReading[] = [];
   for (const r of v.readings as Array<{ t?: unknown; sky?: unknown }>) {
     if (typeof r?.t === 'number' && Number.isFinite(r.t) && typeof r.sky === 'string' && SKIES.includes(r.sky)) readings.push({ t: r.t, sky: r.sky as Sky });
   }
   readings.sort((a, b) => a.t - b.t);
-  return { station: { id: s.id, name: s.name, area: s.area, regionId: s.regionId, timeZone: s.timeZone }, fetchedAt: v.fetchedAt, readings };
+  return { station: { id: s.id, name: s.name, area: s.area, regionId: s.regionId }, fetchedAt: v.fetchedAt, readings };
 }
 
 /** Readings inside the 72-hour window and not from the future. */
@@ -97,12 +96,12 @@ export interface StationNote {
   id: string;
   at: number;
   headline: string;
-  /** "Station KGVL, Gainesville (North Georgia) · observed Sat 11:50 AM ET" */
+  /** "Station KGVL, Gainesville (Georgia) · observed Sat 11:50 AM EST", in the DEVICE's time zone unless one is passed. */
   where: string;
   hours: number;
 }
 
-function observedLabel(at: number, now: number, timeZone: string): string {
+function observedLabel(at: number, now: number, timeZone?: string): string {
   const day = now - at > 20 * HOUR ? { weekday: 'short' as const } : {};
   const text = new Intl.DateTimeFormat('en-US', { timeZone, ...day, hour: 'numeric', minute: '2-digit' }).format(new Date(at));
   const zone = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'short' }).formatToParts(new Date(at)).find((p) => p.type === 'timeZoneName')?.value ?? '';
@@ -113,7 +112,7 @@ function observedLabel(at: number, now: number, timeZone: string): string {
  * The one weather-only note for an away interval, or null. `null` is the correct answer whenever the data cannot support a statement:
  * no feed, no usable readings, a stale feed, no interval, or no confirmed onset inside the interval.
  */
-export function stationNote(feed: StationFeed | null, interval: { start: number; end: number } | null, now: number): StationNote | null {
+export function stationNote(feed: StationFeed | null, interval: { start: number; end: number } | null, now: number, timeZone?: string): StationNote | null {
   if (!feed || !interval || interval.end <= interval.start) return null;
   const readings = usableReadings(feed, now);
   const newest = readings[readings.length - 1];
@@ -124,12 +123,12 @@ export function stationNote(feed: StationFeed | null, interval: { start: number;
   const onsets = overcastOnsets(readings, { from, to });
   const latest = onsets[onsets.length - 1];
   if (!latest) return null;
-  const place = feed.station.name.split(',').pop()!.trim();
+  const place = feed.station.name.split(',')[0]!.trim();
   return {
     id: `station-overcast@${feed.station.id}@${latest.at}`,
     at: latest.at,
     headline: 'Skies turned overcast',
-    where: `Station ${feed.station.id}, ${place} (${feed.station.area}) · observed ${observedLabel(latest.at, now, feed.station.timeZone)}`,
+    where: `Station ${feed.station.id}, ${place} (${feed.station.area}) · observed ${observedLabel(latest.at, now, timeZone)}`,
     hours: latest.hours,
   };
 }

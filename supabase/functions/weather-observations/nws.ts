@@ -14,26 +14,72 @@ export const HOUR_MS = 3_600_000;
 /** How far back a reading may be and still be served. Matches the app's away-interval cap. */
 export const WINDOW_MS = 72 * HOUR_MS;
 
-export interface StationInfo {
-  id: string;
-  /** Where the instrument is, as the NWS names it. */
+export interface StatePoint {
+  code: string;
   name: string;
-  /** The area the note may say it speaks for. */
-  area: string;
-  regionId: string;
-  timeZone: string;
+  /** A populated point for the state (its capital), NOT anybody's location. The NWS picks the observation stations nearest to it. */
+  lat: number;
+  lon: number;
 }
 
-/** The allow-list. One station to start; a caller cannot ask the function to fetch anything that is not listed here. */
-export const STATIONS: Readonly<Record<string, StationInfo>> = Object.freeze({
-  KGVL: {
-    id: 'KGVL',
-    name: 'Gilmer Memorial Airport, Gainesville',
-    area: 'North Georgia',
-    regionId: 'us-ga',
-    timeZone: 'America/New_York',
-  },
-});
+const P = (code: string, name: string, lat: number, lon: number): [string, StatePoint] => [code, { code, name, lat, lon }];
+
+/**
+ * THE ALLOW-LIST: the states the app can select (matches `SPECIES_STATES`). The request names a STATE, never a coordinate: the app knows only the
+ * state the player chose, and the point used here is the state capital, so nothing about where a player actually is can reach this function or the NWS.
+ * That is also the honest limit of the feature: a note describes the sky at a station near the capital, and says so.
+ */
+export const STATE_POINTS: Readonly<Record<string, StatePoint>> = Object.freeze(
+  Object.fromEntries([
+    P('AL', 'Alabama', 32.38, -86.3), P('AZ', 'Arizona', 33.45, -112.07), P('AR', 'Arkansas', 34.75, -92.29), P('CA', 'California', 38.58, -121.49),
+    P('CO', 'Colorado', 39.74, -104.99), P('CT', 'Connecticut', 41.76, -72.69), P('DE', 'Delaware', 39.16, -75.52), P('DC', 'District of Columbia', 38.91, -77.04),
+    P('FL', 'Florida', 30.44, -84.28), P('GA', 'Georgia', 33.75, -84.39), P('ID', 'Idaho', 43.62, -116.2), P('IL', 'Illinois', 39.78, -89.65),
+    P('IN', 'Indiana', 39.77, -86.16), P('IA', 'Iowa', 41.59, -93.63), P('KS', 'Kansas', 39.05, -95.68), P('KY', 'Kentucky', 38.2, -84.87),
+    P('LA', 'Louisiana', 30.45, -91.19), P('ME', 'Maine', 44.31, -69.78), P('MD', 'Maryland', 38.98, -76.49), P('MA', 'Massachusetts', 42.36, -71.06),
+    P('MI', 'Michigan', 42.73, -84.56), P('MN', 'Minnesota', 44.95, -93.09), P('MS', 'Mississippi', 32.3, -90.18), P('MO', 'Missouri', 38.58, -92.17),
+    P('MT', 'Montana', 46.59, -112.04), P('NE', 'Nebraska', 40.81, -96.7), P('NV', 'Nevada', 39.16, -119.77), P('NH', 'New Hampshire', 43.21, -71.54),
+    P('NJ', 'New Jersey', 40.22, -74.76), P('NM', 'New Mexico', 35.69, -105.94), P('NY', 'New York', 42.65, -73.76), P('NC', 'North Carolina', 35.78, -78.64),
+    P('ND', 'North Dakota', 46.81, -100.78), P('OH', 'Ohio', 39.96, -83.0), P('OK', 'Oklahoma', 35.47, -97.52), P('OR', 'Oregon', 44.94, -123.04),
+    P('PA', 'Pennsylvania', 40.27, -76.88), P('RI', 'Rhode Island', 41.82, -71.41), P('SC', 'South Carolina', 34.0, -81.03), P('SD', 'South Dakota', 44.37, -100.35),
+    P('TN', 'Tennessee', 36.16, -86.78), P('TX', 'Texas', 30.27, -97.74), P('UT', 'Utah', 40.76, -111.89), P('VT', 'Vermont', 44.26, -72.58),
+    P('VA', 'Virginia', 37.54, -77.44), P('WA', 'Washington', 47.04, -122.9), P('WV', 'West Virginia', 38.35, -81.63), P('WI', 'Wisconsin', 43.07, -89.4),
+    P('WY', 'Wyoming', 41.14, -104.82),
+  ]),
+);
+
+export interface StationInfo {
+  id: string;
+  /** As the NWS names it: "City, Airport". */
+  name: string;
+  /** The state the note may say it speaks for. */
+  area: string;
+  regionId: string;
+}
+
+export function stationInfo(code: string, id: string, name: string): StationInfo {
+  return { id, name, area: STATE_POINTS[code]!.name, regionId: `us-${code.toLowerCase()}` };
+}
+
+/** From a `/points/{lat},{lon}` response: the URL listing the stations nearest that point, or null. Only an NWS URL is ever returned. */
+export function observationStationsUrl(points: unknown): string | null {
+  const url = (points as { properties?: { observationStations?: unknown } } | null)?.properties?.observationStations;
+  return typeof url === 'string' && url.startsWith('https://api.weather.gov/') ? url : null;
+}
+
+/** From a station-list response: candidate stations, nearest first (the NWS orders them by distance). Malformed entries are dropped. */
+export function stationCandidates(list: unknown, limit = 3): { id: string; name: string }[] {
+  const features = (list as { features?: unknown } | null)?.features;
+  if (!Array.isArray(features)) return [];
+  const out: { id: string; name: string }[] = [];
+  for (const f of features) {
+    const p = (f as { properties?: { stationIdentifier?: unknown; name?: unknown } } | null)?.properties;
+    if (typeof p?.stationIdentifier === 'string' && /^[A-Z0-9]{3,5}$/.test(p.stationIdentifier) && typeof p.name === 'string' && p.name.length > 0 && p.name.length <= 120) {
+      out.push({ id: p.stationIdentifier, name: p.name });
+      if (out.length >= limit) break;
+    }
+  }
+  return out;
+}
 
 export type Sky = 'clear' | 'few' | 'scattered' | 'broken' | 'overcast';
 
@@ -77,4 +123,24 @@ export function normalizeObservations(raw: unknown, now: number): SkyReading[] {
     byTime.set(t, sky);
   }
   return [...byTime.entries()].sort((a, b) => a[0] - b[0]).map(([t, sky]) => ({ t, sky }));
+}
+
+/** A feed whose newest reading is older than this is skipped by the app, so the server prefers a station that is not. Mirrors the client's limit. */
+export const FRESH_MS = 3 * HOUR_MS;
+export const MIN_READINGS = 3;
+
+export interface StationResult {
+  id: string;
+  name: string;
+  readings: SkyReading[];
+}
+
+/**
+ * Of the nearest stations (nearest first), the one to serve: the nearest whose newest reading is fresh; if none is fresh, the nearest with enough
+ * readings at all (the app will then correctly show nothing). Real KGVL-style stations sometimes report sparsely, so "nearest" alone is not enough.
+ */
+export function pickStation(results: readonly StationResult[], now: number): StationResult | null {
+  const usable = results.filter((r) => r.readings.length >= MIN_READINGS);
+  const fresh = usable.find((r) => now - r.readings[r.readings.length - 1]!.t <= FRESH_MS);
+  return fresh ?? usable[0] ?? null;
 }
