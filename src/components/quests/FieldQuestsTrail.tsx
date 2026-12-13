@@ -7,6 +7,7 @@ import { fieldQuestsView } from '@/lib/quest-entry';
 import { useRegionScope } from '@/lib/region-scope';
 import { useRegion } from '@/lib/region-store';
 import { useHerbdex } from '@/state/HerbdexProvider';
+import './field-quests.css';
 import { RegionPicker } from './RegionPicker';
 import { TrailCircles, TrailMap } from './TrailMap';
 
@@ -26,6 +27,7 @@ export function FieldQuestsTrail() {
 
   return (
     <div data-field-quests data-state={settled ? view.state : 'loading'}>
+      <div className="fq-ground" aria-hidden="true" />
       {/* The sitewide trophy and sign-in controls are fixed to the top right; the header starts below them so the region control never sits under one. */}
       <header className="flex min-h-11 items-center justify-between gap-3 pt-11">
         <h1 className="font-display text-3xl leading-tight font-extrabold text-gold-plate">Field Quests</h1>
@@ -63,7 +65,7 @@ export function FieldQuestsTrail() {
               <li key={plant.herbId}>
                 <Link
                   href={plant.cardHref}
-                  className="flex min-h-14 items-center gap-3 rounded-2xl border border-violet-600/40 bg-violet-900/40 px-3 py-1.5"
+                  className="flex min-h-14 items-center gap-3 fq-panel rounded-2xl px-3 py-1.5"
                 >
                   <span className="block h-12 w-12 shrink-0" aria-hidden="true">
                     <PlantSprite herbId={plant.herbId} stage="flowering" frozen fit alt="" className="w-full" />

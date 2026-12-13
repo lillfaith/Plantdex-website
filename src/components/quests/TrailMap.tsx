@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { assetPath } from '@/lib/asset-path';
 import type { FieldQuestsView, StopStatus } from '@/lib/quest-entry';
-import { TRAIL_LANDMARKS, TRAIL_MAP } from '@/lib/trail-map-art';
+import { TRAIL_LANDMARKS, TRAIL_MAP, trailOutlineSrc } from '@/lib/trail-map-art';
 
 type Stop = FieldQuestsView['stops'][number];
 
@@ -20,13 +20,23 @@ const RING: Record<StopStatus, string> = {
   open: 'border-violet-600/70',
 };
 
+/** One state marker: a drawn tick for a finished stop, a gold dot for the current one, a quiet violet ring for an open one. */
+function StateMark({ status }: { status: StopStatus }) {
+  if (status === 'done') return <span className="text-gold-300"><Tick size={10} /></span>;
+  if (status === 'current') return <span aria-hidden="true" className="block h-2 w-2 rounded-full bg-gold-400" />;
+  return <span aria-hidden="true" className="block h-2 w-2 rounded-full border border-violet-300/80" />;
+}
+
 /**
  * The illustrated trail overview. The picture is one authored 192x144 scene, scaled with nearest-neighbour so its pixels stay square, and
- * carries no labels or state. Everything that changes (the gold marker, the ticks) is drawn here from quest state, over the picture.
- * Each marker is a link to that habitat's section of the trail; following it changes nothing about which stop the quest recommends.
+ * carries no labels or state. Everything that changes is drawn here from quest state, in layers over the picture: the gold outline that
+ * follows the current scene's silhouette (its own transparent image), a short name label with a tick, gold dot or quiet ring, and, separate
+ * from both, a transparent link over each landmark as the hit area. Following a link changes nothing about which stop the quest recommends.
  */
 export function TrailMap({ stops }: { stops: readonly Stop[] }) {
   const { width, height, src } = TRAIL_MAP;
+  const pct = (n: number, of: number) => `${(n / of) * 100}%`;
+  const current = stops.find((stop) => stop.status === 'current');
   return (
     <div
       className="relative w-full overflow-hidden rounded-2xl border border-violet-600/50 bg-plum-900"
@@ -36,16 +46,27 @@ export function TrailMap({ stops }: { stops: readonly Stop[] }) {
       {/* eslint-disable-next-line @next/next/no-img-element -- a static export, and the one place that needs nearest-neighbour scaling */}
       <img
         src={assetPath(src)}
-        alt="Illustrated map of the Georgia Habitat Trail: a dirt path winding past woodland, meadow, wetland, wayside and garden."
+        alt="Illustrated map of the Georgia Habitat Trail: a dirt path winding between woodland, meadow, wetland, wayside and a small fenced garden."
         width={width}
         height={height}
         className="block h-full w-full"
         style={{ imageRendering: 'pixelated' }}
         draggable={false}
       />
+      {current && (
+        // eslint-disable-next-line @next/next/no-img-element -- a decorative overlay in the same pixel grid as the map
+        <img
+          src={assetPath(trailOutlineSrc(current.habitat))}
+          alt=""
+          aria-hidden="true"
+          data-current-outline={current.habitat}
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          style={{ imageRendering: 'pixelated' }}
+          draggable={false}
+        />
+      )}
       {stops.map((stop) => {
         const box = TRAIL_LANDMARKS[stop.habitat];
-        const pct = (n: number, of: number) => `${(n / of) * 100}%`;
         return (
           <Link
             key={stop.habitat}
@@ -53,25 +74,31 @@ export function TrailMap({ stops }: { stops: readonly Stop[] }) {
             aria-label={stop.ariaLabel}
             data-map-marker={stop.habitat}
             data-status={stop.status}
-            className="group absolute focus-visible:outline-2 focus-visible:outline-white"
+            className="absolute focus-visible:outline-2 focus-visible:outline-white"
             style={{ left: pct(box.x, width), top: pct(box.y, height), width: pct(box.w, width), height: pct(box.h, height) }}
+          />
+        );
+      })}
+      {stops.map((stop) => {
+        const box = TRAIL_LANDMARKS[stop.habitat];
+        return (
+          <span
+            key={stop.habitat}
+            aria-hidden="true"
+            data-map-label={stop.habitat}
+            data-status={stop.status}
+            className={`pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[0.72rem] leading-none font-bold whitespace-nowrap ${
+              stop.status === 'current'
+                ? 'border-gold-400 bg-plum-950/90 text-gold-300'
+                : stop.status === 'done'
+                  ? 'border-gold-400/60 bg-plum-950/85 text-violet-50'
+                  : 'border-violet-400/60 bg-plum-950/80 text-violet-100'
+            }`}
+            style={{ left: pct(box.lx, width), top: pct(box.ly, height) }}
           >
-            {stop.status === 'current' && (
-              <span aria-hidden="true" className="absolute inset-1 rounded-xl border-2 border-gold-400 shadow-[0_0_0_1px_rgb(42_26_69_/_0.8)]" />
-            )}
-            <span
-              aria-hidden="true"
-              className={`absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full border-2 ${
-                stop.status === 'done'
-                  ? 'border-gold-300 bg-plum-950/85 text-gold-300'
-                  : stop.status === 'current'
-                    ? 'border-gold-400 bg-gold-400 text-plum-950'
-                    : 'border-violet-400/80 bg-plum-950/70 text-transparent'
-              }`}
-            >
-              {stop.status === 'done' ? <Tick size={12} /> : stop.status === 'current' ? <span className="block h-2 w-2 rounded-full bg-plum-950" /> : <span className="block h-1.5 w-1.5 rounded-full bg-violet-300/80" />}
-            </span>
-          </Link>
+            <StateMark status={stop.status} />
+            {stop.label}
+          </span>
         );
       })}
     </div>
@@ -79,7 +106,7 @@ export function TrailMap({ stops }: { stops: readonly Stop[] }) {
 }
 
 const THUMB_SRC = 44; // CSS px
-const CROP = 32; // native map pixels shown in one circle
+const CROP = 34; // native map pixels shown in one circle
 
 /** The five habitats as circles, each a crop of the map around its landmark, so the picture and the controls are the same art. */
 export function TrailCircles({ stops }: { stops: readonly Stop[] }) {

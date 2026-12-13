@@ -1,0 +1,7 @@
+/*
+ * The Field Quests ground: deep violet-plum, #24132F near the top fading to #160D24. ONE fixed layer, mounted only by this page, that
+ * sits above the sitewide ground and scenery (hills, stars) and below the content, so no other page changes and no purple wash shows
+ * behind the plant list. #2F1B42 is the local panel surface.
+ */
+.fq-ground { position: fixed; inset: 0; z-index: -5; pointer-events: none; background: linear-gradient(to bottom, #24132f 0%, #160d24 100%); }
+.fq-panel { background: #2f1b42; border: 1px solid rgb(122 90 150 / 0.45); }

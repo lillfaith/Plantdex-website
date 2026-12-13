@@ -1,34 +1,45 @@
 #!/usr/bin/env python3
-"""Georgia Habitat Trail map: one original 192x144 pixel scene in the Garden's own palette.
+"""Georgia Habitat Trail map: one original 192x144 pixel scene, five connected habitat scenes around one winding path.
 
-Deterministic (seeded), integer-only, no clock. Colours are taken from public/env/garden22-empty.png so the map reads as the
-same place as the Garden. The artwork carries NO labels, rings or checkmarks; the page draws those from quest state.
-Writes public/quests/georgia-trail-map.png and src/lib/trail-map-art.ts (landmark boxes the UI positions markers from).
+Deterministic (seeded), integer-only, no clock. Colours come from public/env/garden22-empty.png (outlines, stepped plum shadows,
+pink and cream accents, tan path) with the surrounding grass shifted toward deep moss and sage so the pond, the flower patches and the
+path stand out. The artwork carries NO labels, rings or checkmarks; the page draws those from quest state.
+
+Writes:
+  public/quests/georgia-trail-map.png              the base artwork
+  public/quests/georgia-trail-outline-<habitat>.png  a transparent 1px gold outline following that scene's silhouette (separate layer)
+  src/lib/trail-map-art.ts                         landmark hit boxes, circle crop centres, label anchors
 
     python3 scripts/sprite_sources/trail_map.py            # write
     python3 scripts/sprite_sources/trail_map.py --check    # fail if the committed files are stale
     python3 scripts/sprite_sources/trail_map.py --preview  # write a 5x preview to /tmp/trail-map-5x.png
 """
-import math, random, sys
+import random, sys
 from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 W, H = 192, 144
+HABITATS = ('woodland', 'meadow', 'wetland', 'wayside', 'garden')
 C = {
-    'O': '#1f3324', 'D': '#2f4a2a', 'G0': '#4a6a2e', 'G1': '#718935', 'G2': '#a0ba48', 'G3': '#cce164',
+    'O': '#1f3324', 'D': '#2f4a2a', 'M0': '#2c4527', 'M1': '#3a5a2d', 'M2': '#4a6a2e', 'G1': '#718935', 'G2': '#a0ba48', 'G3': '#cce164',
+    'sage': '#5d7d3c', 'sage2': '#8fae5a',
     'P0': '#8a5a3c', 'P1': '#b88454', 'P2': '#d8b078', 'S': '#2a1a45', 'cream': '#fff7e0', 'pink': '#d9709a', 'pink2': '#f0a8b4',
     'vio': '#a58bc8', 'vio0': '#7a5a96', 'gold': '#e6c67b', 'gold2': '#cd8027', 'wood': '#8a5a3c', 'wood2': '#b88454', 'wood0': '#5e3a3a',
-    'w0': '#3f6b78', 'w1': '#5f8da0', 'w2': '#9cc3c8', 'lamp': '#faeabf',
+    'w00': '#2c4a5a', 'w0': '#3f6b78', 'w1': '#5f8da0', 'w2': '#9cc3c8', 'shore': '#a9c765', 'lamp': '#faeabf',
+    'rock': '#7a5a96', 'rock2': '#a58bc8', 'rock0': '#4a305c',
 }
 RGB = {k: tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)) for k, v in C.items()}
-rng = random.Random(144)
+rng = random.Random(7)
 grid = {}
+REC = None  # when a set, every put() is recorded: that is how each scene's silhouette is measured rather than assumed
 
 
 def put(x, y, k):
     if 0 <= x < W and 0 <= y < H:
         grid[(x, y)] = k
+        if REC is not None:
+            REC.add((x, y))
 
 
 def get(x, y):
@@ -45,42 +56,135 @@ def ell(cx, cy, rx, ry):
             if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.0}
 
 
-def outline(cells, k='O', diag=False):
-    out = set()
-    for (x, y) in cells:
-        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            n = (x + dx, y + dy)
-            if n not in cells:
-                out.add(n)
-    for p in out:
-        put(*p, k)
+def dilate(cells, n=1):
+    out = set(cells)
+    for _ in range(n):
+        out |= {(x + dx, y + dy) for (x, y) in out for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))}
     return out
+
+
+def erode(cells, n=1):
+    out = set(cells)
+    for _ in range(n):
+        out = {(x, y) for (x, y) in out if all((x + dx, y + dy) in out for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+    return out
+
+
+def smooth(cells):
+    """Close small gaps so an outline follows the scene's silhouette instead of every leaf."""
+    return erode(dilate(cells, 3), 2)
+
+
+def edge(cells):
+    return {(x, y) for (x, y) in cells if any((x + dx, y + dy) not in cells for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+
+
+def outline(cells, k='O'):
+    for p in dilate(cells, 1) - cells:
+        put(*p, k)
 
 
 def shadow(cells, dx=2, dy=2):
     """Stepped plum drop shadow, like the Garden's."""
     for (x, y) in cells:
-        put(x + dx, y + dy, 'S') if get(x + dx, y + dy) in (None, 'G0', 'G1', 'G2', 'G3', 'P0', 'P1', 'P2') else None
+        if get(x + dx, y + dy) in ('M0', 'M1', 'M2', 'D', 'G1', 'G2', 'G3', 'sage', 'P0', 'P1', 'P2', 'shore') or get(x + dx, y + dy) is None:
+            put(x + dx, y + dy, 'S')
 
 
-# ---------------------------------------------------------------- ground
+def wobble(cells, amount=1, seed=1):
+    """Irregular border: drop or add edge cells at random so a region is never a clean ellipse."""
+    r = random.Random(seed)
+    e = edge(cells)
+    out = set(cells)
+    for p in sorted(e):
+        if r.random() < 0.35: out.discard(p)
+    for p in sorted(dilate(cells, 1) - cells):
+        if r.random() < 0.3: out.add(p)
+    return out
+
+
+# ---------------------------------------------------------------- ground: calm, deep moss, very little noise
 def ground():
     for y in range(H):
         for x in range(W):
-            r = rng.random()
-            put(x, y, 'G2' if r < 0.05 else 'G0' if r < 0.12 else 'G1')
-    for _ in range(70):  # little blade tufts
-        x, y = rng.randrange(2, W - 3), rng.randrange(2, H - 3)
-        put(x, y, 'G0'); put(x + 1, y, 'G0'); put(x, y - 1, 'G2')
-    for _ in range(26):  # tiny flowers in the grass
-        x, y = rng.randrange(2, W - 3), rng.randrange(2, H - 3)
-        put(x, y, rng.choice(('cream', 'pink2', 'cream', 'gold')))
+            put(x, y, 'M1')
+    # large, soft patches instead of per-pixel speckle
+    for _ in range(26):
+        cx, cy = rng.randrange(0, W), rng.randrange(0, H)
+        for p in ell(cx, cy, rng.randrange(5, 12), rng.randrange(3, 6)):
+            put(*p, 'M2' if rng.random() < 0.8 else 'M1')
+    for _ in range(14):
+        cx, cy = rng.randrange(0, W), rng.randrange(0, H)
+        for p in ell(cx, cy, rng.randrange(4, 9), rng.randrange(2, 4)):
+            put(*p, 'M0')
+    for _ in range(34):
+        x, y = rng.randrange(1, W - 2), rng.randrange(1, H - 2)
+        put(x, y, 'M2'); put(x + 1, y, 'M2'); put(x, y - 1, 'G1')
+
+
+def tuft(x, y):
+    put(x, y, 'D'); put(x + 1, y, 'M2'); put(x - 1, y, 'M2'); put(x, y - 1, 'G2'); put(x + 1, y - 1, 'G1'); put(x - 1, y - 2, 'G2')
+
+
+def flower(x, y, petal, mid='gold', stem=True):
+    if stem:
+        put(x, y + 2, 'D'); put(x, y + 3, 'M2'); put(x - 1, y + 3, 'D'); put(x + 1, y + 2, 'G2')
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            put(x + dx, y + dy, petal)
+    put(x, y, mid)
+    put(x - 1, y - 1, 'cream' if petal != 'cream' else 'pink2')
+
+
+def tiny(x, y, c):
+    put(x, y, c); put(x + 1, y, c); put(x, y - 1, 'vio0' if c == 'vio' else c); put(x, y + 1, 'D')
+
+
+def rock(x, y, w=5, h=3):
+    cells = ell(x, y, w / 2, h / 2)
+    shadow(cells, 2, 1)
+    for p in cells: put(*p, 'rock')
+    for (cx, cy) in cells:
+        if cy <= y - 1 and cx <= x: put(cx, cy, 'rock2')
+        if cy >= y + h // 2: put(cx, cy, 'rock0')
+    outline(cells)
+
+
+def bush(cx, cy, r):
+    cells = disc(cx, cy, r) | disc(cx - r * 0.7, cy + 1, r * 0.7) | disc(cx + r * 0.7, cy + 1, r * 0.7)
+    shadow(cells, 2, 2)
+    for p in cells: put(*p, 'M2')
+    for p in disc(cx - 1, cy - 1, r * 0.78): put(*p, 'sage')
+    for p in disc(cx - 1.8, cy - 2, r * 0.45): put(*p, 'G2')
+    put(int(cx - 2.5), int(cy - 3), 'G3')
+    outline(cells)
+    return cells
+
+
+def rim(region, jitter_seed, step=9):
+    """A band of dark foliage along a region's edge, with bushes and the odd rock, so scenes are separated by plants, not lines."""
+    r = random.Random(jitter_seed)
+    band = dilate(region, 2) - region
+    for p in sorted(band):
+        put(*p, 'D' if r.random() < 0.7 else 'M0')
+    pts = sorted(edge(dilate(region, 2)))
+    r.shuffle(pts)
+    placed = []
+    for (x, y) in pts:
+        if len(placed) > 40: break
+        if all((x - a) ** 2 + (y - b) ** 2 > step * step for (a, b) in placed):
+            placed.append((x, y))
+    return placed
 
 
 # ---------------------------------------------------------------- path
-PATH = [(96, 143), (96, 130), (91, 119), (81, 111), (76, 101), (82, 91), (96, 85), (107, 79), (105, 68), (95, 60), (85, 53),
-        (80, 43), (82, 31), (90, 21), (97, 10), (97, -2)]
-SPURS = [[(80, 44), (66, 48), (52, 50)], [(88, 24), (106, 26), (124, 32), (136, 34)], [(107, 79), (124, 82), (142, 84), (160, 82)]]
+PATH = [(96, 108), (95, 98), (87, 90), (83, 81), (88, 72), (98, 67), (94, 58), (90, 48), (91, 38), (97, 29), (103, 20), (100, 9), (99, -2)]
+SPURS = {
+    'woodland': [(91, 40), (80, 42), (70, 47), (64, 49)],
+    'meadow': [(100, 24), (112, 28), (124, 32), (131, 33)],
+    'wetland': [(84, 82), (74, 84), (64, 86), (58, 87)],
+    'wayside': [(98, 67), (110, 68), (122, 68)],
+}
 
 
 def path_cells(points, r):
@@ -90,275 +194,321 @@ def path_cells(points, r):
         for i in range(n + 1):
             t = i / n
             cells |= disc(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, r)
-    return cells
+    return {(x, y) for (x, y) in cells if 0 <= x < W and 0 <= y < H}
 
 
-def draw_path():
-    cells = path_cells(PATH, 4.2)
-    for sp in SPURS:
-        cells |= path_cells(sp, 3.4)
-    cells = {(x, y) for (x, y) in cells if 0 <= x < W and 0 <= y < H}
-    for (x, y) in cells:
+def paint_path(cells):
+    for (x, y) in sorted(cells):
         k = 'P1'
-        if (x, y - 1) not in cells or (x - 1, y) not in cells:
-            k = 'P2'
-        if (x, y + 1) not in cells or (x + 1, y) not in cells:
-            k = 'P0'
-        elif (x * 7 + y * 13) % 11 == 0:
-            k = 'P0'
-        elif (x * 5 + y * 3) % 9 == 0:
-            k = 'P2'
-        put(x, y, k)
-    return cells
+        if (x, y - 1) not in cells or (x - 1, y) not in cells: k = 'P2'
+        if (x, y + 1) not in cells or (x + 1, y) not in cells: k = 'P0'
+        elif (x * 7 + y * 13) % 13 == 0: k = 'P0'
+        elif (x * 5 + y * 3) % 11 == 0: k = 'P2'
+        put(*p_xy(x, y), k)
 
 
-# ---------------------------------------------------------------- shared pieces
+def p_xy(x, y):
+    return x, y
+
+
+# ---------------------------------------------------------------- shared trees
 def canopy(cx, cy, w, h):
-    """A broad Garden-style leaf canopy: overlapping lit clusters, dark underside, one outline."""
-    clusters = []
     cols = 4
+    clusters = []
     for i in range(cols):
-        for j in range(2 if h > 22 else 1):
+        for j in range(2):
             ox = (i - (cols - 1) / 2) * (w / cols) * 0.95 + (3 if j else 0) * (1 if i % 2 else -1)
             oy = (j - 0.2) * h * 0.38 + (2 if i % 2 else 0) - h * 0.1
             clusters.append((cx + ox, cy + oy, w / cols * 0.74 + (1.5 if j == 0 else 0)))
     union = set()
-    for (x, y, r) in clusters:
-        union |= disc(x, y, r)
+    for (x, y, r) in clusters: union |= disc(x, y, r)
     shadow(union, 3, 3)
     for (x, y, r) in sorted(clusters, key=lambda c: c[1]):
-        for p in disc(x, y, r):
-            put(*p, 'G0')
-        for p in disc(x - 0.8, y - 1.0, r * 0.82):
-            put(*p, 'G1')
-        for p in disc(x - 1.6, y - 2.0, r * 0.52):
-            put(*p, 'G2')
-        for p in disc(x - 2.2, y - 2.6, r * 0.24):
-            put(*p, 'G3')
-        for p in disc(x, y, r) - disc(x - 0.7, y - 0.7, r * 0.93):
-            put(*p, 'D')
-    outline(union, 'O')
+        for p in disc(x, y, r): put(*p, 'M2')
+        for p in disc(x - 0.8, y - 1.0, r * 0.82): put(*p, 'sage')
+        for p in disc(x - 1.6, y - 2.0, r * 0.52): put(*p, 'G1')
+        for p in disc(x - 2.2, y - 2.6, r * 0.24): put(*p, 'G2')
+        for p in disc(x, y, r) - disc(x - 0.7, y - 0.7, r * 0.93): put(*p, 'D')
+    outline(union)
     return union
 
 
-def trunk(cx, top, bottom, w=7):
-    cells = {(x, y) for y in range(top, bottom) for x in range(cx - w // 2 - (1 if y > bottom - 5 else 0), cx + w // 2 + 1 + (1 if y > bottom - 5 else 0))}
-    shadow(cells | ell(cx + 2, bottom, w + 3, 2), 2, 1)
+def trunk(cx, top, bottom, w=6):
+    cells = {(x, y) for y in range(top, bottom) for x in range(cx - w // 2 - (1 if y > bottom - 4 else 0), cx + w // 2 + 1 + (1 if y > bottom - 4 else 0))}
+    shadow(cells | ell(cx + 2, bottom, w + 3, 2), 3, 1)
     for (x, y) in cells:
         k = 'wood'
         if x <= cx - w // 2: k = 'wood2'
         if x >= cx + w // 2: k = 'wood0'
         if (x + y * 3) % 7 == 0 and k == 'wood': k = 'wood0'
         put(x, y, k)
-    outline(cells, 'O')
+    outline(cells)
+    return cells
 
 
-def flower(x, y, petal, mid='gold', stem=True):
-    if stem:
-        put(x, y + 2, 'D'); put(x, y + 3, 'G0'); put(x - 1, y + 3, 'D'); put(x + 1, y + 2, 'G2')
-    for dx in (-1, 0, 1):
-        for dy in (-1, 0, 1):
-            put(x + dx, y + dy, petal)
-    put(x, y, mid)
-    put(x - 1, y - 1, 'cream' if petal != 'cream' else 'pink2')
-
-
-def tuft(x, y):
-    put(x, y, 'D'); put(x + 1, y, 'G0'); put(x - 1, y, 'G0'); put(x, y - 1, 'G2'); put(x + 1, y - 1, 'G1'); put(x - 1, y - 2, 'G2')
-
-
-def bush(cx, cy, r, tone=1):
-    cells = disc(cx, cy, r) | disc(cx - r * 0.7, cy + 1, r * 0.7) | disc(cx + r * 0.7, cy + 1, r * 0.7)
-    shadow(cells, 2, 2)
-    for p in cells: put(*p, 'G0')
-    for p in disc(cx - 1, cy - 1, r * 0.78): put(*p, 'G1')
-    for p in disc(cx - 1.8, cy - 2, r * 0.45): put(*p, 'G2')
-    put(int(cx - 2.5), int(cy - 3), 'G3')
-    outline(cells, 'O')
-
-
-# ---------------------------------------------------------------- landmarks
 LAND = {}
-# Where each circle thumbnail is centred: the landmark's own centre of interest, not the centre of its box.
-CROP = {'woodland': (30, 30), 'meadow': (154, 26), 'wetland': (30, 86), 'wayside': (148, 70), 'garden': (92, 128)}
+MASKS = {}
+LABEL = {}
+CROP = {}
 
 
+def scene(name):
+    global REC
+    REC = set()
+    MASKS[name] = REC
+
+
+def end_scene():
+    global REC
+    REC = None
+
+
+# ---------------------------------------------------------------- the five scenes
 def woodland():
-    cx = 30
-    trunk(cx, 31, 50, 7)
-    # roots
-    for dx in (-5, 5): put(cx + dx, 49, 'wood0'); put(cx + dx, 50, 'O')
-    union = canopy(cx, 22, 38, 28)
-    for p in sorted(ell(cx - 14, 52, 9, 3)): pass
-    # violets and tufts at the base
-    for (x, y) in ((12, 55), (19, 58), (40, 57), (47, 54), (24, 59), (35, 59)):
-        tuft(x, y)
-    for (x, y) in ((15, 52), (22, 55), (36, 54), (43, 51), (28, 57), (31, 52)):
-        for dx in range(3):
-            for dy in range(2):
-                put(x + dx, y + dy, 'vio' if (dx + dy) % 2 == 0 else 'vio0')
-        put(x + 1, y, 'cream'); put(x + 1, y + 2, 'D'); put(x, y + 2, 'G2'); put(x + 2, y + 2, 'G0')
-    LAND['woodland'] = (6, 3, 50, 58)
+    # forest floor: a deeper, shaded clearing under the trees, with an irregular dark border
+    floor = wobble(ell(33, 24, 35, 25) | ell(54, 22, 20, 19), seed=3)
+    floor = {(x, y) for (x, y) in floor if y < 58}
+    scene('woodland')
+    for (x, y) in sorted(floor): put(x, y, 'M0' if (x * 5 + y * 7) % 9 else 'D')
+    for (x, y) in sorted(floor):
+        if (x // 3 + y // 2) % 4 == 0 and get(x, y) == 'M0': put(x, y, 'M1')
+    placed = rim(floor, 11, 10)
+    for (x, y) in placed[:9]:
+        if y < 62: bush(x, y, 4)
+    # two overlapping canopies, back tree first, trunks showing; the entrance to the grove is the gap between them on the right
+    sil = set()
+    sil |= trunk(52, 34, 50, 5)
+    sil |= canopy(52, 21, 28, 22)
+    sil |= trunk(24, 33, 52, 6)
+    sil |= canopy(24, 20, 32, 25)
+    # leaf litter and tiny violets on the floor
+    for (x, y) in ((14, 55), (36, 56), (46, 54), (60, 52), (30, 50)): tuft(x, y)
+    for (x, y) in ((17, 52), (33, 53), (44, 51), (58, 49), (40, 56), (24, 56)): tiny(x, y, 'vio')
+    rock(10, 54); rock(64, 40, 4, 3)
+    end_scene()
+    MASKS['woodland'] = smooth(sil)
+    LAND['woodland'] = (2, 2, 74, 62)
+    LABEL['woodland'] = (44, 62)
+    CROP['woodland'] = (36, 28)
 
 
 def meadow():
-    zone = (120, 4, 188, 56)
-    patch = ell(154, 30, 33, 22)
-    for (x, y) in sorted(patch):
-        if get(x, y) in ('G0', 'G1', 'G2'):
-            put(x, y, 'G2' if (x * 3 + y * 5) % 5 else 'G1')
-    for (x, y) in sorted(patch):
-        if (x * 7 + y * 11) % 23 == 0: put(x, y, 'G3')
-    for (x, y) in ((127, 22), (136, 16), (148, 12), (160, 15), (172, 12), (182, 22), (130, 38), (142, 34), (155, 30), (166, 36), (178, 32),
-                   (138, 46), (151, 44), (163, 48), (176, 44), (184, 38), (146, 22), (170, 24), (156, 22)):
-        for dy in range(3): put(x, y + dy, 'G0' if dy else 'D'); put(x + 1, y + dy + 1, 'G1')
+    cx, cy = 156, 25
+    clearing = wobble(ell(cx, cy, 29, 19), seed=5)
+    outer = dilate(clearing, 4)
+    scene('meadow')
+    for p in sorted(outer - clearing): put(*p, 'D' if (p[0] + p[1] * 3) % 5 else 'M0')
+    for (x, y) in sorted(clearing): put(x, y, 'G1' if (x * 3 + y * 5) % 7 else 'G2')
+    for (x, y) in sorted(clearing):
+        if (x * 7 + y * 11) % 29 == 0: put(x, y, 'G3')
+    for (x, y) in sorted(edge(clearing)): put(x, y, 'sage')
+    for (x, y) in ((134, 20), (143, 13), (156, 10), (168, 12), (178, 18), (183, 28), (176, 36), (162, 40), (148, 39), (138, 33), (150, 22), (167, 26), (158, 30)):
+        for dy in range(3): put(x, y + dy, 'M2' if dy else 'D'); put(x + 1, y + dy + 1, 'G1')
         put(x - 1, y + 1, 'G2')
-    pal = ('pink', 'cream', 'gold', 'vio', 'pink2', 'cream', 'pink')
-    spots = ((130, 28), (140, 21), (152, 17), (164, 22), (176, 17), (183, 28), (135, 42), (146, 38), (158, 34), (170, 41), (180, 37),
-             (147, 28), (163, 30), (125, 17), (155, 47), (172, 49))
-    for i, (x, y) in enumerate(spots):
+    pal = ('cream', 'vio', 'gold', 'pink2', 'cream', 'vio', 'gold')
+    for i, (x, y) in enumerate(((140, 24), (148, 17), (160, 14), (172, 18), (180, 25), (170, 31), (156, 35), (144, 33), (163, 24), (152, 27))):
         c = pal[i % len(pal)]
         flower(x, y, c, 'gold' if c != 'gold' else 'cream')
-    bush(185, 7, 5); bush(170, 5, 4)
-    LAND['meadow'] = zone
+    for (x, y) in ((123, 12), (129, 44), (180, 46), (187, 12), (118, 26)): bush(x, y, 4)
+    rock(186, 40); rock(124, 6, 4, 3)
+    end_scene()
+    MASKS['meadow'] = smooth(dilate(clearing, 2))
+    LAND['meadow'] = (122, 2, 190, 52)
+    LABEL['meadow'] = (156, 43)
+    CROP['meadow'] = (156, 24)
 
 
 def wetland():
-    cx, cy = 29, 88
-    outer = ell(cx, cy, 24, 14)
-    shadow(outer, 2, 2)
-    for p in outer: put(*p, 'G0')
-    inner = ell(cx - 0.5, cy - 0.5, 21, 11.5)
-    for p in inner: put(*p, 'w0')
-    for p in ell(cx - 1.5, cy - 1.5, 18, 9): put(*p, 'w1')
-    for (x, y) in ((cx - 10, cy - 5), (cx - 9, cy - 5), (cx - 8, cy - 5), (cx + 4, cy + 3), (cx + 5, cy + 3), (cx - 2, cy - 7), (cx - 1, cy - 7)): put(x, y, 'w2')
-    outline(outer, 'O')
-    # shore rim in lit sage on the top-left, mud on the bottom
-    for (x, y) in sorted(outer - inner):
-        put(x, y, 'G2' if (x < cx and y < cy) else 'P0' if y > cy else 'G0')
-    # lily pads
-    for (x, y) in ((24, 92), (36, 85), (19, 86)):
+    cx, cy = 29, 84
+    pond = wobble(ell(cx, cy, 21, 10) | ell(cx + 9, cy + 3, 13, 9) | ell(cx - 11, cy + 2, 10, 8), seed=9)
+    scene('wetland')
+    shore = dilate(pond, 2) - pond
+    for p in sorted(shore): put(*p, 'shore' if (p[0] + p[1]) % 3 else 'sage2')
+    shadow(dilate(pond, 2), 2, 2)
+    for p in sorted(shore): put(*p, 'shore' if (p[0] + p[1]) % 3 else 'sage2')
+    for p in sorted(pond): put(*p, 'w0')
+    mid = {(x, y) for (x, y) in pond if (x - cx) ** 2 / 14 ** 2 + (y - cy) ** 2 / 6 ** 2 <= 1}
+    for p in sorted(mid): put(*p, 'w00')
+    for p in sorted(pond - dilate(mid, 2)): put(*p, 'w1' if (p[0] * 3 + p[1] * 7) % 9 else 'w0')
+    for (x, y) in ((cx - 12, cy - 5), (cx - 11, cy - 5), (cx - 10, cy - 5), (cx + 8, cy + 5), (cx + 9, cy + 5), (cx - 2, cy - 7), (cx - 1, cy - 7), (cx + 15, cy + 1)): put(x, y, 'w2')
+    outline(dilate(pond, 2))
+    for (x, y) in ((cx - 6, cy + 3), (cx + 6, cy - 2), (cx + 14, cy + 4)):
         for p in ell(x, y, 3, 1.6): put(*p, 'G1')
         put(x - 1, y - 1, 'G2'); put(x + 1, y, 'D')
-    put(36, 84, 'pink2'); put(37, 84, 'cream')
-    # cattails: a stem from the shore up, a brown head on top, a blade beside
-    for (x, base, h) in ((9, 92, 22), (14, 88, 26), (47, 90, 21), (52, 94, 17)):
+    put(cx + 6, cy - 3, 'pink2'); put(cx + 7, cy - 3, 'cream')
+    # cattails along the west bank: two-pixel stems, chunky brown heads
+    for (x, base, h) in ((6, 90, 16), (12, 82, 19), (17, 76, 14), (4, 80, 12)):
         for i in range(h):
-            put(x, base - i, 'G0' if i % 4 else 'D')
-        for i in range(5):
-            put(x - 0, base - h - i, 'wood0'); put(x + 1, base - h - i, 'wood')
-        put(x, base - h - 5, 'O'); put(x + 1, base - h - 5, 'O')
-        for i in range(8): put(x - 1 - (i // 4), base - i, 'G2'); put(x + 2 + (i // 4), base - i - 2, 'G1')
-    for (x, y) in ((6, 102), (14, 105), (44, 100), (52, 96), (30, 106)):
-        tuft(x, y)
-    LAND['wetland'] = (4, 70, 58, 108)
+            put(x, base - i, 'M2' if i % 4 else 'D'); put(x + 1, base - i, 'D')
+        for i in range(6):
+            put(x - 1, base - h - i, 'wood0'); put(x, base - h - i, 'wood'); put(x + 1, base - h - i, 'wood0')
+        outline({(x + dx, base - h - i) for dx in (-1, 0, 1) for i in range(6)})
+        put(x, base - h - 6, 'D'); put(x, base - h - 7, 'D')
+        for i in range(6): put(x - 2 - (i // 3), base - i - 1, 'G2'); put(x + 3 + (i // 3), base - i - 3, 'G1')
+    for (x, y) in ((46, 100), (12, 100), (38, 66)): tuft(x, y)
+    rock(52, 96); rock(6, 98, 4, 3); bush(60, 70, 4); bush(4, 70, 4)
+    end_scene()
+    MASKS['wetland'] = smooth(dilate(pond, 3))
+    LAND['wetland'] = (2, 62, 62, 104)
+    LABEL['wetland'] = (31, 102)
+    CROP['wetland'] = (30, 84)
 
 
 def wayside():
-    # fence along the spur, north side
-    y0 = 60
-    posts = [124, 138, 152, 166, 180]
-    for y in (y0 + 3, y0 + 8):
-        for x in range(122, 188):
-            put(x, y, 'wood2' if y == y0 + 3 else 'wood')
-        for x in range(122, 188):
-            put(x, y + 1, 'wood0')
-    for px in posts:
-        cells = {(x, y) for x in range(px, px + 3) for y in range(y0 - 2, y0 + 14)}
+    scene('wayside')
+    # a curved lane edge: the path's own colour, widening as it swings off to the east
+    lane = path_cells([(122, 68), (136, 64), (150, 66), (164, 72), (178, 80), (192, 82)], 4.6)
+    paint_path(lane)
+    shadow(lane, 0, 2)
+    paint_path(lane)
+    # short fence along the lane's outer (north) edge
+    fence_cells = set()
+    for px in (136, 146, 156, 166):
+        py = 64 - (px - 136) // 14
+        cells = {(x, y) for x in range(px, px + 3) for y in range(py - 12, py - 1)}
+        fence_cells |= cells
         shadow(cells, 2, 1)
-        for (x, y) in cells:
-            put(x, y, 'wood2' if x == px else 'wood0' if x == px + 2 else 'wood')
-        put(px, y0 - 3, 'wood2'); put(px + 1, y0 - 3, 'wood'); put(px + 2, y0 - 3, 'wood0')
-        outline(cells | {(px, y0 - 3), (px + 1, y0 - 3), (px + 2, y0 - 3)}, 'O')
-    # lantern post beside the path, like the Garden's
-    lx, ly = 152, 76
-    cells = {(x, y) for x in range(lx, lx + 3) for y in range(ly + 4, ly + 20)}
-    for (x, y) in cells: put(x, y, 'S' if x != lx else 'vio0')
-    outline(cells, 'O')
+        for (x, y) in cells: put(x, y, 'wood2' if x == px else 'wood0' if x == px + 2 else 'wood')
+        put(px, py - 13, 'wood2'); put(px + 1, py - 13, 'wood'); put(px + 2, py - 13, 'wood0')
+        outline(cells | {(px, py - 13), (px + 1, py - 13), (px + 2, py - 13)})
+    for y0 in (-8, -4):
+        for x in range(136, 170):
+            yy = 64 - (x - 136) // 14 + y0
+            put(x, yy, 'wood2'); put(x, yy + 1, 'wood0')
+    # one lantern on the south verge, like the Garden's
+    lx, ly = 152, 79
+    post = {(x, y) for x in range(lx, lx + 3) for y in range(ly + 4, ly + 17)}
+    for (x, y) in post: put(x, y, 'S' if x != lx else 'vio0')
+    outline(post)
     box = {(x, y) for x in range(lx - 2, lx + 5) for y in range(ly - 4, ly + 4)}
-    for (x, y) in box: put(x, y, 'lamp')
+    for p in box: put(*p, 'lamp')
     for x in range(lx - 2, lx + 5): put(x, ly - 4, 'gold2'); put(x, ly + 3, 'gold2')
     put(lx + 1, ly - 5, 'S')
-    outline(box | {(lx + 1, ly - 5)}, 'O')
-    glow = ell(lx + 1, ly + 22, 11, 3)
-    for p in glow:
-        if get(*p) in ('G0', 'G1', 'G2'): put(*p, 'G3' if (p[0] + p[1]) % 2 == 0 else 'G2')
-    for (x, y) in ((126, 94), (134, 100), (172, 96), (184, 92), (164, 102), (178, 104)): tuft(x, y)
-    bush(184, 104, 5)
-    LAND['wayside'] = (120, 54, 188, 104)
+    outline(box | {(lx + 1, ly - 5)})
+    for p in ell(lx + 1, ly + 18, 10, 3):
+        if get(*p) in ('M1', 'M2', 'M0'): put(*p, 'G2' if (p[0] + p[1]) % 2 == 0 else 'G1')
+    # small roadside flowers
+    for i, (x, y, c) in enumerate(((128, 80, 'pink2'), (136, 86, 'cream'), (168, 90, 'pink'), (176, 96, 'cream'), (184, 90, 'gold'), (142, 92, 'vio'), (160, 98, 'pink2'))):
+        flower(x, y, c, 'gold' if c != 'gold' else 'cream')
+    for (x, y) in ((130, 94), (174, 86), (150, 100), (186, 100)): tuft(x, y)
+    end_scene()
+    MASKS['wayside'] = smooth(lane | fence_cells | post | box)
+    LAND['wayside'] = (118, 44, 190, 104)
+    LABEL['wayside'] = (158, 103)
+    CROP['wayside'] = (152, 70)
 
 
 def garden():
-    # tiny raised flower bed
-    bed = {(x, y) for x in range(72, 87) for y in range(124, 135)}
-    shadow(bed, 2, 2)
-    for (x, y) in bed:
-        put(x, y, 'P0' if y > 129 else 'wood0')
-        if y in (125, 126): put(x, y, 'G1')
-    for x in range(72, 87): put(x, 134, 'wood0'); put(x, 133, 'wood')
-    outline(bed, 'O')
-    for (x, y, c) in ((74, 126, 'pink'), (78, 124, 'cream'), (82, 126, 'pink2'), (85, 124, 'pink')):
-        flower(x, y, c, 'gold', stem=False)
-        put(x, y + 1, 'D'); put(x, y + 2, 'G0'); put(x - 1, y + 2, 'G2')
-    for x in range(73, 86, 2): put(x, 130, 'G2'); put(x + 1, 130, 'G1')
-    # gate: two posts, pickets and a little cap, straddling the path's foot
-    for px in (87, 105):
-        cells = {(x, y) for x in range(px, px + 4) for y in range(122, 143)}
-        shadow(cells, 2, 1)
-        for (x, y) in cells: put(x, y, 'wood2' if x == px else 'wood0' if x == px + 3 else 'wood')
-        cap = {(x, y) for x in range(px - 1, px + 5) for y in (120, 121)}
-        for (x, y) in cap: put(x, y, 'wood2' if y == 120 else 'wood0')
-        outline(cells | cap, 'O')
-    for x0 in range(91, 105, 3):
-        for y in range(129, 143):
-            put(x0, y, 'wood2'); put(x0 + 1, y, 'wood')
-        put(x0, 128, 'wood2'); put(x0 + 1, 128, 'wood')
-    for y in (132, 138):
-        for x in range(91, 105): put(x, y, 'wood0')
-    # small bush on the other side and tufts
-    bush(120, 132, 5)
-    for (x, y) in ((64, 136), (68, 141), (126, 140), (134, 136), (58, 130), (140, 130), (114, 141)): tuft(x, y)
-    for (x, y, c) in ((62, 139, 'cream'), (130, 138, 'pink2'), (138, 141, 'cream')): put(x, y, c)
-    LAND['garden'] = (68, 116, 126, 144)
+    scene('garden')
+    x0, x1, y0, y1 = 78, 114, 112, 138
+    inner = {(x, y) for x in range(x0 + 2, x1 - 1) for y in range(y0 + 2, y1 - 1)}
+    shadow({(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}, 2, 2)
+    for p in inner: put(*p, 'G1' if (p[0] + p[1]) % 4 else 'G2')
+    # fence: pickets along the sides and the back, an OPEN entrance at the top-centre where the path arrives
+    def picket(x, y, h=6):
+        for dy in range(h): put(x, y + dy, 'wood2'); put(x + 1, y + dy, 'wood')
+        put(x, y - 1, 'wood2'); put(x + 1, y - 1, 'wood0')
+    for x in range(x0, x1, 4):
+        if not (92 <= x <= 99): picket(x, y0 - 1, 5)
+    for x in range(x0, x1, 4): picket(x, y1 - 4, 5)
+    for y in range(y0 + 3, y1 - 4, 4):
+        picket(x0, y, 4); picket(x1 - 2, y, 4)
+    for x in list(range(x0, 92)) + list(range(100, x1)): put(x, y0 + 3, 'wood0')
+    for x in range(x0, x1): put(x, y1 - 1, 'wood0')
+    # gate posts either side of the opening
+    for px in (89, 100):
+        cells = {(x, y) for x in range(px, px + 3) for y in range(y0 - 3, y0 + 6)}
+        for (x, y) in cells: put(x, y, 'wood2' if x == px else 'wood0' if x == px + 2 else 'wood')
+        outline(cells)
+    # two beds with soft pink and cream flowers
+    for (bx0, bx1) in ((83, 94), (98, 109)):
+        bed = {(x, y) for x in range(bx0, bx1) for y in range(120, 131)}
+        for (x, y) in bed: put(x, y, 'P0' if y > 126 else 'wood0')
+        outline(bed)
+        for (x, y, c) in ((bx0 + 2, 122, 'pink'), (bx0 + 5, 124, 'cream'), (bx0 + 8, 122, 'pink2'), (bx0 + 3, 127, 'cream'), (bx0 + 7, 127, 'pink')):
+            put(x, y, c); put(x + 1, y, c); put(x, y - 1, 'cream' if c != 'cream' else 'pink2'); put(x, y + 1, 'D')
+    # the path leads straight into the opening
+    for p in sorted(edge(inner)): pass
+    for (x, y) in ((74, 140), (118, 140), (70, 128), (122, 126)): tuft(x, y)
+    bush(68, 118, 4); bush(124, 116, 4); rock(70, 136); rock(122, 136, 4, 3)
+    end_scene()
+    MASKS['garden'] = smooth({(x, y) for x in range(x0 - 1, x1 + 2) for y in range(y0 - 4, y1 + 2)})
+    LAND['garden'] = (66, 104, 126, 142)
+    LABEL['garden'] = (58, 128)
+    CROP['garden'] = (96, 124)
 
 
 def edges():
-    for (x, y, r) in ((4, 4, 6), (66, 4, 5), (112, 3, 5), (4, 140, 6), (188, 140, 6), (5, 118, 5), (186, 124, 5), (60, 66, 4)):
+    for (x, y, r) in ((3, 4, 5), (80, 3, 4), (112, 4, 4), (4, 140, 5), (188, 140, 5), (60, 112, 4), (134, 118, 4), (186, 112, 5), (70, 62, 3), (118, 56, 3)):
         bush(x, y, r)
-    for (x, y) in ((58, 20), (68, 26), (60, 36), (110, 46), (114, 56), (66, 120), (52, 130), (150, 120), (162, 128)): tuft(x, y)
+    for (x, y) in ((72, 20), (108, 40), (112, 50), (70, 100), (60, 126), (150, 130), (166, 122), (178, 130)): tuft(x, y)
+    for (x, y, c) in ((70, 58, 'cream'), (114, 52, 'pink2'), (66, 108, 'vio'), (62, 130, 'cream'), (154, 128, 'pink2')): put(x, y, c); put(x + 1, y, c)
 
 
 def build():
-    grid.clear(); rng.seed(144)
+    global REC
+    grid.clear(); rng.seed(7); REC = None
+    MASKS.clear(); LAND.clear(); LABEL.clear(); CROP.clear()
     ground()
-    path = draw_path()
+    # The five scenes are painted first, then the path over the calm ground between them, so the path always reads as one line.
+    woodland(); meadow(); wetland(); wayside(); garden()
+    cells = path_cells(PATH, 4.0)
+    for sp in SPURS.values(): cells |= path_cells(sp, 3.2)
+    # keep the path off the garden's pickets and the lane (the lane is its own scene), but let it reach both
+    cells = {(x, y) for (x, y) in cells if get(x, y) in ('M0', 'M1', 'M2', 'D', 'G1', 'G2', 'sage', 'sage2', 'shore', 'S', 'P0', 'P1', 'P2', 'O')}
+    paint_path(cells)
     edges()
-    wetland(); woodland(); meadow(); wayside(); garden()
-    # re-stamp the path foot over the gate region so the gate straddles it
-    img = Image.new('RGB', (W, H), RGB['G1'])
-    for (x, y), k in grid.items():
-        img.putpixel((x, y), RGB[k])
+    img = Image.new('RGB', (W, H), RGB['M1'])
+    for (x, y), k in grid.items(): img.putpixel((x, y), RGB[k])
     return img
 
 
+GOLD = (255, 213, 74, 255)
+PLUM = (36, 19, 47, 235)
+
+
+def outline_layer(habitat):
+    """A transparent layer: a gold 1px line following the scene's measured silhouette, with a plum line just outside it for contrast."""
+    mask = dilate(MASKS[habitat], 1)
+    gold = dilate(mask, 1) - mask
+    dark = dilate(mask, 2) - dilate(mask, 1)
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    for (x, y) in dark:
+        if 0 <= x < W and 0 <= y < H: im.putpixel((x, y), PLUM)
+    for (x, y) in gold:
+        if 0 <= x < W and 0 <= y < H: im.putpixel((x, y), GOLD)
+    return im
+
+
 def ts():
-    rows = ',\n'.join(f"  {h}: {{ x: {b[0]}, y: {b[1]}, w: {b[2] - b[0]}, h: {b[3] - b[1]}, cx: {CROP[h][0]}, cy: {CROP[h][1]} }}" for h, b in LAND.items())
+    rows = ',\n'.join(
+        f"  {h}: {{ x: {LAND[h][0]}, y: {LAND[h][1]}, w: {LAND[h][2] - LAND[h][0]}, h: {LAND[h][3] - LAND[h][1]}, cx: {CROP[h][0]}, cy: {CROP[h][1]}, lx: {LABEL[h][0]}, ly: {LABEL[h][1]} }}"
+        for h in HABITATS)
     return ("// GENERATED by scripts/sprite_sources/trail_map.py. Do not edit.\n"
             f"export const TRAIL_MAP = {{ width: {W}, height: {H}, src: '/quests/georgia-trail-map.png' }} as const;\n"
-            "/** Landmark boxes in native map pixels. The page positions its markers and circle crops from these. */\n"
+            "export const trailOutlineSrc = (habitat: string) => `/quests/georgia-trail-outline-${habitat}.png`;\n"
+            "/** Native map pixels: x/y/w/h is the hit box, cx/cy centres the circle crop, lx/ly anchors the name label. */\n"
             f"export const TRAIL_LANDMARKS = {{\n{rows},\n}} as const;\n")
 
 
-if __name__ == '__main__':
+def outputs():
     img = build()
-    png = ROOT / 'public/quests/georgia-trail-map.png'
+    files = {ROOT / 'public/quests/georgia-trail-map.png': img}
+    for h in HABITATS: files[ROOT / f'public/quests/georgia-trail-outline-{h}.png'] = outline_layer(h)
+    return img, files
+
+
+if __name__ == '__main__':
+    img, files = outputs()
     tsf = ROOT / 'src/lib/trail-map-art.ts'
     if '--preview' in sys.argv:
         img.resize((W * 5, H * 5), Image.NEAREST).save('/tmp/trail-map-5x.png'); print('preview')
     elif '--check' in sys.argv:
-        import io
-        b = io.BytesIO(); img.save(b, 'PNG', optimize=True)
-        ok = png.exists() and Image.open(png).convert('RGB').tobytes() == img.tobytes() and tsf.read_text() == ts()
+        ok = tsf.exists() and tsf.read_text() == ts()
+        for p, im in files.items():
+            ok = ok and p.exists() and Image.open(p).convert(im.mode).tobytes() == im.tobytes()
         sys.exit(0 if ok else 1)
     else:
-        png.parent.mkdir(parents=True, exist_ok=True); img.save(png, optimize=True); tsf.write_text(ts()); print('wrote', png)
+        (ROOT / 'public/quests').mkdir(parents=True, exist_ok=True)
+        for p, im in files.items(): im.save(p, optimize=True)
+        tsf.write_text(ts()); print('wrote', len(files), 'images')

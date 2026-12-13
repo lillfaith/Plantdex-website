@@ -29,7 +29,6 @@ export default function QuestsPage() {
   if (georgiaQuestPreviewEnabled()) {
     return (
       <main id="main" data-ground="midnight" data-shade="quests" className="mx-auto max-w-4xl px-4 py-6 sm:py-14">
-        <PageAtmosphere theme="quests" />
         <TrackView event="quest_board_opened" />
         <FieldQuestsTrail />
         <p className="mt-8 text-sm text-violet-300">
