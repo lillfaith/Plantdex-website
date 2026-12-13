@@ -111,3 +111,5 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 - `/quests` board: trail card replaces the text link (active card or "open the trail" entry), gate-off renders nothing.
 - `ActiveQuestCard` shared by Explore section and board. Ownership exact-path list extended (owner review).
 - Verified: tsc, eslint, full vitest (only known flaky screen-signal timing test failed). Not browser-captured yet.
+- Browser-verified on rebuilt `qe` bundle: plant page note (discovered plant, "Counts toward Wayside (done), Garden (done)"), `/quests` trail card (entry state); journey4 ALL PASSED, extra4 0 FAIL. Note shows only on the discovered view, not on a locked page (deliberate: locked page's job is the discovery loop).
+- Remaining master-prompt items are the owner-decision list in MASTER-PROMPT-STATUS.md (tab layout done per owner; trail leaving preview, quest/mastery/journal relations, reward-after-discovery placement, sprint scope) plus queued refinements C (Profile focal point, Scan indicator, Home spacing), which I have not started because they are unrequested visual redesigns.
