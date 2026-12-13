@@ -14,7 +14,6 @@ import { PlantSprite } from '../PlantSprite';
 import { PixelIsland } from '../game/PixelIsland';
 import { hasSprite } from '@/lib/plant-sprites';
 import { Insignia } from '../ui/Insignia';
-import { RewardNextAction } from '../ui/RewardNextAction';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { CountUp } from './CountUp';
 import { haptic } from '@/lib/haptics';
@@ -230,7 +229,11 @@ export function DiscoveryCelebration({
     return () => timers.forEach(clearTimeout);
   }, [leveledUp, skipped]);
 
-  const { state: herbdexState, stageOf, ready } = useHerbdex();
+  const { state: herbdexState, stageOf, ready, lastResearch } = useHerbdex();
+  // Field Research that THIS find completed: what the provider's reconcile recorded after the celebration mounted (a few seconds' grace
+  // for the discovery that opened it). Read, never recomputed; zero when nothing moved.
+  const [openedAt] = useState(() => Date.now());
+  const researchMoved = lastResearch && lastResearch.at >= openedAt - 5000 ? lastResearch.completedResearchIds.length : 0;
   // Across every collectible card, so finding an expansion card moves the count it is shown against.
   const { discovered: discoveredCount, total: collectibleTotal } = overallProgress(herbdexState);
   const inGarden = tracksMastery(herb.id);
@@ -584,35 +587,59 @@ export function DiscoveryCelebration({
         )}
 
         {step === 'continue' && (
-          <section className="pd-cel-stage" aria-labelledby="celebrate-continue">
+          <section className="pd-cel-stage pd-cel-final" aria-labelledby="celebrate-continue" data-celebration-final={inGarden ? 'collectible' : 'field-card'}>
             <h2 id="celebrate-continue" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold text-gold-plate outline-none">
-              {herb.commonName} is yours
+              {herb.commonName} {inGarden ? 'is yours' : 'recorded'}
             </h2>
-            <p className="mt-2 text-sm text-violet-100" data-celebration-recap="true">
-              {result.xpAwarded > 0 ? `+${result.xpAwarded} XP · ` : ''}Level {after.level}, {after.levelName}
-              {leveledUp ? ' · level up' : ''}
-            </p>
-            {inGarden && (
-              <p className="mt-1 text-xs font-semibold text-violet-200" data-celebration-changed="true">
-                Collection {discoveredCount} of {collectibleTotal} · {companion === 'sprite' ? 'a new seedling in your Garden' : 'companion coming soon'}
+            {!inGarden && (
+              <p className="pd-cel-label" data-celebration-label="field-card">
+                <span aria-hidden="true" />
+                Field Card
+                <span aria-hidden="true" />
               </p>
             )}
-            {inGarden && (
-              <div className="pd-cel-island pd-cel-island--small mt-3" aria-hidden="true">
-                <span className="pd-cel-companion">{companionArt}</span>
-                <PixelIsland className="pd-cel-isle relative z-0" />
-              </div>
-            )}
-            <p className="mt-3 text-sm leading-relaxed text-violet-200">
-              {unlearned
-                ? 'Read its card and take the short check to learn it.'
-                : 'Keep finding plants outdoors to fill your collection.'}
+            {/* The earned card is the focal point; the Garden seedling, when one was awarded, is a smaller accent beside it. */}
+            <div className={`pd-cel-reward ${inGarden ? '' : 'pd-cel-reward--small'}`} data-celebration-art="true">
+              <Image
+                src={assetPath(herb.image)}
+                alt={`Plantdex card ${herb.cardNumber}: ${herb.commonName} (${herb.scientificName})`}
+                width={800}
+                height={1295}
+                className="pd-cel-reward-card shadow-card-lift"
+              />
+              {inGarden && companion === 'sprite' && (
+                <span className="pd-cel-reward-sprite" data-celebration-sprite="true">
+                  <div className="pd-cel-island pd-cel-island--small mt-3" aria-hidden="true">
+                    <span className="pd-cel-companion">{companionArt}</span>
+                    <PixelIsland className="pd-cel-isle relative z-0" />
+                  </div>
+                </span>
+              )}
+            </div>
+            <p className="mt-3 text-sm font-semibold text-violet-100 tabular-nums" data-celebration-recap="true">
+              {inGarden ? (
+                <>
+                  {result.xpAwarded > 0 ? `+${result.xpAwarded} XP · ` : ''}
+                  <span aria-hidden="true">{discoveredCount} of {collectibleTotal} cards found</span>
+                  <span className="sr-only" data-celebration-changed="true">
+                    Collection {discoveredCount} of {collectibleTotal}
+                  </span>
+                  {leveledUp ? ` · Level ${after.level}` : ''}
+                </>
+              ) : (
+                <span data-celebration-changed="true">Recorded as a find · pays no XP</span>
+              )}
             </p>
+            {!inGarden && researchMoved > 0 && (
+              <p className="mt-1 text-xs font-semibold text-violet-200" data-celebration-research="true">
+                Field Research advanced: {researchMoved === 1 ? 'a task' : `${researchMoved} tasks`} completed
+              </p>
+            )}
           </section>
         )}
       </div>
 
-      {/* Footer: exactly one primary per stage. */}
+      {/* Footer: exactly one filled primary per stage; everything else is a quiet text line. */}
       <div className="pd-cel-foot" data-celebration-destinations="true">
         {!last && (
           <button type="button" onClick={advance} data-celebration-primary="next" className="ff-btn ff-btn--primary ff-btn--block">
@@ -647,21 +674,24 @@ export function DiscoveryCelebration({
               </button>
             ) : (
               <button type="button" data-celebration-primary="continue" onClick={onClose} className="ff-btn ff-btn--reward ff-btn--block">
-                Keep looking around
+                Keep exploring
               </button>
             )}
-            {/* A fresh find already has one next step ("Learn my new card"); a second would compete with it. */}
-            {!unlearned && <RewardNextAction herbId={herb.id} primaryHref={primaryHref} />}
-            <div className="pd-cel-secondary">
-              {inGarden && (
-                <Link href={gardenHref} onClick={onClose} className="ff-btn ff-btn--secondary">
-                  Visit my Garden
-                </Link>
-              )}
-              <button type="button" onClick={onClose} className="ff-btn ff-btn--tertiary">
-                {next ? next.dismissLabel : 'Keep exploring'}
-              </button>
-            </div>
+            {/* Only destinations that are not the primary: with "Keep exploring" as the primary there is no second "Keep exploring". */}
+            {(inGarden || next || unlearned) && (
+              <div className="pd-cel-secondary" data-celebration-secondary="true">
+                {inGarden && (
+                  <Link href={gardenHref} onClick={onClose} className="pd-cel-quiet">
+                    Visit my Garden
+                  </Link>
+                )}
+                {(next || unlearned) && (
+                  <button type="button" onClick={onClose} className="pd-cel-quiet">
+                    {next ? next.dismissLabel : 'Keep exploring'}
+                  </button>
+                )}
+              </div>
+            )}
           </>
         )}
       </div>

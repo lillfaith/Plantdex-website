@@ -67,3 +67,11 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 ## Update: review fixes
 - Field note sources: notes now carry distinct labels from part + trigger ("Flowers in rain", "Seed heads in rain", "Leaves after sunset", "Flowers in the morning", "Flowers under clouds"). Checked in the browser on Dandelion.
 - Discovery reward next-action: rendered and reviewed at 390 px. On a fresh find the extra link crowded "Learn my new card", so it is now omitted whenever the card still has to be learned. It also only offers Field Research, since explore/scan repeat "Keep looking around" and garden repeats "Visit my Garden". Result: with current logic it will almost never show; recommend dropping the feature unless Field Research should be surfaced there.
+
+## Update: final discovery reward screen (ui/garden-foliage-test)
+- Fresh find: "<Name> is yours", the earned card art as the focal point, the Garden seedling on its small island beside it (only when awarded), one progress line from real data ("+100 XP · 1 of 125 cards found"), one filled button ("Learn my new card"), "Visit my Garden" / "Keep scanning" as quiet text links.
+- Field Card: "<Name> recorded", visible Field Card label, smaller card, "Recorded as a find · pays no XP" (plus a Field Research line only if the provider recorded a completion), one filled "Keep exploring"; no duplicate secondary.
+- Removed the "Next" link component and its flag (REWARD_NEXT_ACTION).
+- Space: the real Scan reward is a full-screen modal <dialog class="pd-cel-dialog"> that hides the nav and sits above the page footer; measured at 390x844 no footer/blank band shows. Bottom padding is now 20px above the safe area. Earlier footer in my preview was an inline preview artifact, not the Scan path.
+- Verification limits: reward captured by mounting the real DiscoveryCelebration in the same dialog container with Scan's own `next` props, inside the real app shell. A true Scan-to-reward run needs a signed-in account + a live camera capture session; I did not fake either.
+- Left a coordinator-owned test untouched: `celebration-data-source.test.tsx` still passes because the sr-only "Collection N of M" text is kept.
