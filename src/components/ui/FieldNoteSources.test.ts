@@ -27,7 +27,7 @@ describe('field note sources', () => {
   });
   it('is flag-gated and mounted once on the plant page', () => {
     const src = readFileSync(join(__dirname, 'FieldNoteSources.tsx'), 'utf8');
-    expect(src).toContain("whileAwayMode() === 'off'");
+    expect(src).toContain("mode === 'off'");
     expect(src).toContain('rel="noopener noreferrer"');
     const tabs = readFileSync(join(__dirname, '../herbdex/ProfileTabs.tsx'), 'utf8');
     expect(tabs.match(/<FieldNoteSources /g)?.length).toBe(1);

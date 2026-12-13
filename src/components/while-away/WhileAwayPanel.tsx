@@ -18,7 +18,6 @@ import { glyphFor, type GlyphKind } from '@/lib/while-away/glyph';
 import { homePreviewForRule } from '@/lib/while-away/rules';
 import { attachAwayTracking } from '@/lib/while-away/session';
 import { loadFeed, type FeedResult } from '@/lib/while-away/store';
-import { StationDiagnostics } from './StationDiagnostics';
 import { useStationContext } from './useStationContext';
 
 /**
@@ -162,11 +161,7 @@ function Panel({ mode }: { mode: Exclude<ReturnType<typeof whileAwayMode>, 'off'
     compute(false);
   }, [ready, compute]);
 
-  const diagnostics =
-    mode === 'station-preview' && stationCtx.feed ? (
-      <StationDiagnostics feed={stationCtx.feed} now={nowMs()} rules={`${PILOT_RULES.length} draft pilot rules (TEST only)`} stages="FIXTURE stages (no real field-stage source exists)" />
-    ) : null;
-  if (!view || view.rows.length === 0) return diagnostics; // nothing qualifies: no panel
+  if (!view || view.rows.length === 0) return null; // nothing qualifies: no panel
   const stamp = view.snapshotAt
     ? new Date(view.snapshotAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
     : null;
@@ -176,7 +171,6 @@ function Panel({ mode }: { mode: Exclude<ReturnType<typeof whileAwayMode>, 'off'
   const hidden = total - 1;
 
   return (
-    <>
     <section aria-labelledby="while-away-heading" data-while-away={mode} data-expanded={expanded ? 'true' : 'false'} className="mt-3">
       <div className="flex flex-wrap items-center justify-between gap-x-2">
         <h2 id="while-away-heading" className="text-[0.72rem] font-bold tracking-[0.12em] text-violet-300/80 uppercase">
@@ -241,13 +235,14 @@ function Panel({ mode }: { mode: Exclude<ReturnType<typeof whileAwayMode>, 'off'
           );
         })}
       </ul>
-      <p className="mt-1.5 text-xs text-violet-300/80" data-while-away-stamp="true">
-        {mode === 'fixture' ? 'TEST fixture data. ' : mode === 'station-preview' ? 'TEST preview: real weather, sample plant stages. ' : ''}
-        {stamp ? `Updated ${stamp}` : ''}
-      </p>
+      {/* Only the fixture harness labels itself on Home. The weather modes explain themselves in the plant page's Sources, never here. */}
+      {mode === 'fixture' && (
+        <p className="mt-1.5 text-xs text-violet-300/80" data-while-away-stamp="true">
+          {'TEST fixture data. '}
+          {stamp ? `Updated ${stamp}` : ''}
+        </p>
+      )}
     </section>
-    {diagnostics}
-    </>
   );
 }
 

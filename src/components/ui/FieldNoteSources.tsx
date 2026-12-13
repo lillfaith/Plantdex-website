@@ -1,5 +1,6 @@
-import { PILOT_RULES, ruleStage, type WhileAwayRule } from '@/lib/while-away/rules';
+import { PILOT_RULES, playerFacingRules, ruleStage, type WhileAwayRule } from '@/lib/while-away/rules';
 import { whileAwayMode } from '@/lib/while-away/flag';
+import { StationDiagnosticsLoader } from '../while-away/StationDiagnosticsLoader';
 
 /** The field-note rules (and so the citations) behind a card. Pure; the card number is how rules name a card. */
 export function fieldNotesForCard(cardNumber: number, rules: readonly WhileAwayRule[] = PILOT_RULES): WhileAwayRule[] {
@@ -34,8 +35,10 @@ export function isHttps(url: string): boolean {
  * on and the card has a note. Every note is a draft pending review, and the block says so.
  */
 export function FieldNoteSources({ cardNumber }: { cardNumber: number }) {
-  if (whileAwayMode() === 'off') return null;
-  const notes = fieldNotesForCard(cardNumber);
+  const mode = whileAwayMode();
+  if (mode === 'off') return null;
+  // The player-facing weather mode lists only reviewed rules (none yet), so a draft note's wording is never published through Sources either.
+  const notes = fieldNotesForCard(cardNumber, mode === 'station' ? playerFacingRules(PILOT_RULES) : PILOT_RULES);
   if (notes.length === 0) return null;
   return (
     <details className="pixel-tile pb-3 [&>:not(summary)]:px-3" data-field-note-sources>
@@ -64,6 +67,15 @@ export function FieldNoteSources({ cardNumber }: { cardNumber: number }) {
           </li>
         ))}
       </ul>
+      {/* TEST preview builds only: the weather behind the Home line, here and nowhere else. Player-facing builds render nothing below this line. */}
+      {whileAwayMode() === 'station-preview' && (
+        <>
+          <p className="mt-3 text-xs text-violet-200">
+            TEST preview: Home lines use real National Weather Service observations with sample plant stages. No real field-stage source exists yet.
+          </p>
+          <StationDiagnosticsLoader />
+        </>
+      )}
     </details>
   );
 }

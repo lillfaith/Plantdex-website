@@ -78,8 +78,13 @@ describe('draft rules stay out of the player-facing feed', () => {
     expect(panel).toContain("stages: preview ? fixtureContext('morning', now).stages : []");
     expect(panel).toContain('rules: preview ? PILOT_RULES : playerFacingRules(PILOT_RULES)');
     expect(panel).toContain("basis: preview ? 'fixture' : 'live'");
-    // Diagnostics (station name, timestamps, raw readings) exist only in the TEST preview mode.
-    expect(panel).toContain("mode === 'station-preview' && stationCtx.feed");
+    // Home carries no diagnostics and no explanation in the weather modes; they live in the plant page's Sources, in the TEST preview build only.
+    expect(panel).not.toMatch(/StationDiagnostics|TEST diagnostics|TEST preview|real weather|stationDiagnostics/);
+    const sources = readFileSync('src/components/ui/FieldNoteSources.tsx', 'utf8');
+    expect(sources).toContain("whileAwayMode() === 'station-preview' && (");
+    expect(sources.indexOf('StationDiagnosticsLoader />')).toBeGreaterThan(sources.indexOf("whileAwayMode() === 'station-preview'"));
+    expect(sources.match(/<StationDiagnosticsLoader/g)).toHaveLength(1);
+    expect(sources).toContain("mode === 'station' ? playerFacingRules(PILOT_RULES) : PILOT_RULES");
     expect(readFileSync('src/lib/while-away/fixtures.ts', 'utf8')).toContain('NOTHING HERE IS LIVE DATA');
   });
 
