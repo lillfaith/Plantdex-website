@@ -18,10 +18,11 @@
     {
       "owner": "coordinator",
       "tier": 1,
-      "why": "PLANT IN GARDEN (owner-requested on TEST, 2026-12-13, exact listed paths): the one planting moment shared by the discovery reveal and the Seed Shelf. It saves and awards nothing.",
+      "why": "PLANT IN GARDEN (owner-requested on TEST, 2026-12-13, exact listed paths): the one planting moment shared by the discovery reveal and the Seed Shelf. It saves and awards nothing. Also the shared pixel sprout stylesheet used wherever a plant sprite is not drawn yet.",
       "globs": [
         "src/lib/planting.ts",
-        "src/lib/planting.test.ts"
+        "src/lib/planting.test.ts",
+        "src/components/sprout.css"
       ]
     },
     {
