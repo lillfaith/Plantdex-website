@@ -58,6 +58,7 @@
         "src/lib/trail-map-art.ts",
         "src/lib/trail-map-art.test.ts",
         "src/lib/trail-map-life.test.ts",
+        "src/lib/trail-availability.test.ts",
         "scripts/sprite_sources/trail_map.py",
         "public/quests/georgia-trail-map.png",
         "src/app/quests/page.tsx",

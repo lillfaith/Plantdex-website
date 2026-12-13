@@ -84,9 +84,10 @@ describe('quest entry surfaces', () => {
     expect(container.innerHTML).not.toMatch(/Field Research|herbdex\/research/);
   });
 
-  it('Explore: the gate shut means no active quest even with Georgia chosen', async () => {
+  it('Explore/Habitats: the gate shut means no quest section at all, even with a trail started', async () => {
     writeRegion('device', 'us-ga');
     await mount(<ExploreQuestSection />);
-    expect(container.querySelector('[data-explore-quest]')!.getAttribute('data-explore-quest')).toBe('entry');
+    expect(container.querySelector('[data-explore-quest]')).toBeNull();
+    expect(container.innerHTML).not.toMatch(/Browse quests|Georgia Habitat Trail/);
   });
 });

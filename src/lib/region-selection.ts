@@ -113,7 +113,7 @@ export function selectionLabel(sel: RegionSelection): string {
 /** The scope as it reads inside a sentence: one name, or "your selected regions" once there are two or more. */
 export function selectionPhrase(sel: RegionSelection): string {
   const stateName = sel.state ? stateByCode(sel.state)?.name : null;
-  const base = sel.regions.length === 0 ? '' : sel.regions.length === 1 ? (regionNames(sel)[0] ?? '') : 'your selected regions';
-  if (base && stateName) return `${base}, ${stateName} only`;
-  return base || (stateName ? `${stateName}` : '');
+  // A chosen state is the whole scope in words: the ecological regions it lies in are stored with it but are never shown to the player.
+  if (stateName) return stateName;
+  return sel.regions.length === 0 ? '' : sel.regions.length === 1 ? (regionNames(sel)[0] ?? '') : 'your selected regions';
 }
