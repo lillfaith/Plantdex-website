@@ -23,6 +23,7 @@ import { FieldDataStrip } from './FieldDataStrip';
 import { SignatureCompounds } from '../chemistry/SignatureCompounds';
 import { MasteryTrack } from './MasteryTrack';
 import { SourcesSection } from './SourcesSection';
+import { FieldNoteSources } from '../ui/FieldNoteSources';
 import { MySightings } from '../journal/MySightings';
 import { LookalikeCompare, ReferencePhotos } from './ReferencePhotos';
 import { FieldResearchRow, JourneyPanel, LockedJourney } from './JourneyPanels';
@@ -76,7 +77,12 @@ const RENDERERS: Record<ProfileSectionId, (herb: Herb) => React.ReactNode> = {
   // Rendered beside the parts, inside PartsAndPreparations, so the pair shares one row.
   preparations: () => null,
   taste: (herb) => <TasteAromaSection herb={herb} />,
-  sources: (herb) => <SourcesSection herb={herb} />,
+  sources: (herb) => (
+    <div className="space-y-3">
+      <SourcesSection herb={herb} />
+      <FieldNoteSources cardNumber={herb.cardNumber} />
+    </div>
+  ),
   mastery: (herb) => <MasteryTrack herb={herb} />,
   sightings: (herb) => <MySightings herb={herb} />,
 };

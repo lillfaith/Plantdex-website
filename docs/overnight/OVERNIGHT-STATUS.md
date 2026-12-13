@@ -53,3 +53,8 @@ Disk allowance ran out mid-run; removed only regenerable `.next` caches and stal
 - Verified in Chromium at 390: flag off pixel-identical to base on garden/home/collection/scan/welcome; flag on with empty and with planted beds (plants, stakes, tap targets unobstructed). Shots in scratchpad `garden/shots/`.
 - Not verified: physical iPhone rendering.
 - Next: flag-gated "field note sources" on plant detail; next-action link on discovery reward.
+
+## Update: Field note sources on plant detail (ui/garden-foliage-test, While You Were Away flag)
+- `src/components/ui/FieldNoteSources.tsx`, mounted once under Sources in the Herbal knowledge tab (`ProfileTabs.tsx`). Shows the full note wording and a linked source for each pilot rule of that card; states the notes are unreviewed drafts. Nothing renders with the flag off or for cards with no pilot rule. Links are https only, `noopener noreferrer`.
+- Verified in Chromium at 390: Dandelion shows 2 notes with links with the flag on; absent with flag off; absent on Plantain. Unit tests added; tsc, eslint, ownership and tailwind tests pass.
+- Next: next-action link on discovery reward (flag-gated).
