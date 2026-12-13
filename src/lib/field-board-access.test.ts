@@ -129,8 +129,8 @@ describe('Edit profile and the rankings list', () => {
 
   it('puts an Edit profile control on the profile hero that opens the one existing editor', () => {
     expect(view).toContain('Edit profile');
-    expect(view).toContain('onClick={openEditor}');
-    expect(view).toContain('editor.open = true');
+    expect(view).toContain("onClick={() => openSection('edit-profile')}");
+    expect(view).toContain('details.open = true');
     // One editor, mounted once: the control reaches it by id and never renders a second.
     expect(editor).toContain('id={EDIT_PROFILE_ID}');
     expect(strip(view).match(/<EditProfilePanel/g) ?? []).toHaveLength(1);

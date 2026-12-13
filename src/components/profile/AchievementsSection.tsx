@@ -31,7 +31,7 @@ export function AchievementsSection() {
   const shown = [...earned, ...locked].slice(0, 4);
 
   return (
-    <section aria-labelledby="achievements-heading" className="panel p-4">
+    <section id="profile-achievements" aria-labelledby="achievements-heading" className="panel scroll-mt-20 p-4">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-x-2">
           <h2

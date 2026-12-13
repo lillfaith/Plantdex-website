@@ -35,7 +35,7 @@ export function Cabinet({ state, stats }: { state: HerbdexState; stats: ProfileS
   const habitatName = stats.topHabitat ? HABITAT_LABEL[stats.topHabitat.habitat] : undefined;
 
   return (
-    <details className="science-panel group p-4 sm:p-5">
+    <details id="profile-cabinet" className="science-panel group scroll-mt-20 p-4 sm:p-5">
       <summary className="cursor-pointer list-none">
         <span className="flex min-h-11 flex-wrap items-center justify-between gap-x-2">
           <span className="flex items-center gap-1.5">

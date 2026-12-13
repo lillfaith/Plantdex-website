@@ -66,12 +66,15 @@ export function ProfileHero({
   stats,
   state,
   action,
+  onChooseSignature,
 }: {
   profile: ResolvedProfile;
   stats: ProfileStats;
   state: HerbdexState;
   /** A control shown on the eyebrow line (Edit profile). In the flow, never absolutely positioned, so it can wrap clear of the avatar at large text sizes. */
   action?: React.ReactNode;
+  /** The existing select action, shown in a compact empty state when no signature plant is chosen. */
+  onChooseSignature?: () => void;
 }) {
   const { progress } = stats;
   const avatarHerb = profile.avatarHerbId ? getCollectibleCard(profile.avatarHerbId) : undefined;
@@ -191,24 +194,21 @@ export function ProfileHero({
             <p className={`${EYEBROW} text-mystery-lilac break-words`}>Field naturalist</p>
             {action}
           </div>
-          <p className="font-display mt-0.5 truncate text-3xl font-extrabold text-gold-plate sm:text-4xl" data-profile-name>
+          <p className="font-display mt-0.5 truncate text-2xl font-extrabold text-gold-plate sm:text-4xl">
             {profile.displayName ?? 'Unnamed'}
           </p>
+          <p className="mt-0.5 truncate text-sm font-semibold text-violet-200 sm:text-base">
+            {title}
+          </p>
           {/*
-            THE RANK IS THE SECOND THING YOU READ. It was a small grey line under the name with the level in micro type below it; it is now
-            the chosen title (or the level's own name) as a gold pill, with the level beside it in words. With no title chosen the pill IS the
-            level name, so the level line drops the name rather than printing it twice.
+            With no title chosen the line above IS the level name, so printing
+            "Level 1 · Seedling" under "Seedling" says the same word twice. The rank line
+            drops the name in that case and keeps only the number the title cannot carry.
           */}
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span
-              data-profile-rank
-              className="inline-flex max-w-full items-center truncate rounded-full border border-gold-500/60 bg-gold-500/15 px-3 py-0.5 text-base font-extrabold text-gold-300"
-            >
-              {title}
-            </span>
-            <p className="text-sm font-bold text-violet-100 tabular-nums">
+          <div className="mt-1 flex items-center gap-2">
+            <p className={`${MICRO_LABEL} truncate text-violet-400`}>
               Level {progress.level}
-              {profile.title ? ` \u00b7 ${progress.levelName}` : ''}
+              {profile.title ? ` · ${progress.levelName}` : ''}
             </p>
             <CoinPill />
           </div>
@@ -356,10 +356,15 @@ export function ProfileHero({
 
       {/* Nothing chosen yet — an empty hero must still read as the start of something rather
           than as a broken one. Kept to one sentence; the editor is a few sections down. */}
-      {!featured && !sidekick && (
-        <p className="mt-4 text-sm text-violet-300 sm:mt-5">
-          Pick an avatar, a sidekick and a signature plant to make this card yours.
-        </p>
+      {!featured && (
+        <div className="mt-3 flex items-center justify-between gap-3 border-t border-violet-700/45 pt-3" data-signature-empty>
+          <p className="text-sm text-violet-200">No signature plant yet.</p>
+          {onChooseSignature && (
+            <button type="button" onClick={onChooseSignature} className="tap-44 text-sm font-bold text-gold-300 underline-offset-2 hover:underline">
+              Choose one &rsaquo;
+            </button>
+          )}
+        </div>
       )}
     </section>
   );

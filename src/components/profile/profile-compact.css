@@ -1,0 +1,5 @@
+/* The compact profile below the player card: quiet outlines, 12-16px padding, no tall tiles. Scoped to the profile. */
+.pf-card { border: 1px solid rgb(122 90 150 / 0.5); border-radius: 1rem; padding: 0.75rem 1rem; background: rgb(36 19 47 / 0.35); }
+.pf-stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+.pf-stats > div + div { border-left: 1px solid rgb(122 90 150 / 0.4); }
+.pf-rows > li + li { border-top: 1px solid rgb(122 90 150 / 0.35); }

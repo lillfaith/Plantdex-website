@@ -12,17 +12,13 @@ import { profileStats } from '@/lib/profile-stats';
 import { EYEBROW, MICRO_LABEL } from '@/components/ui/accents';
 import { Cabinet } from './Cabinet';
 import { startWalkthrough } from '@/lib/walkthrough';
-import { EDIT_PROFILE_ID, EditProfilePanel } from './EditProfilePanel';
-import { FieldRecord } from './FieldRecord';
+import { EditProfilePanel } from './EditProfilePanel';
 import { GardenPreview } from './GardenPreview';
-import { HabitatIdentity } from './HabitatIdentity';
-import { FieldCardsHeld } from './FieldCardsHeld';
 import { AchievementsSection } from './AchievementsSection';
-import { PinnedAchievements } from './PinnedAchievements';
 import { ProfileHero } from './ProfileHero';
-import { NextActionButton } from '@/components/ui/NextActionButton';
-import { RecentFinds } from './RecentFinds';
-import { RegionPreferenceSection } from './RegionPreferenceSection';
+import { AchievementsPreview, FieldRecordRow, LatestFind, SettingsList } from './ProfileSummary';
+import { FieldCardsHeld } from './FieldCardsHeld';
+import './profile-compact.css';
 import { CommunityInvite } from '@/components/community/CommunityInvite';
 import { NotificationSettings } from '@/components/notifications/NotificationSettings';
 
@@ -71,12 +67,15 @@ export function ProfileView() {
   // `ready` first.
   const ready = collectionReady && profileReady;
 
-  const openEditor = () => {
-    const editor = document.getElementById(EDIT_PROFILE_ID);
-    if (!(editor instanceof HTMLDetailsElement)) return;
-    editor.open = true;
-    editor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    editor.querySelector('summary')?.focus({ preventScroll: true });
+  // The compact links open the existing section they name and bring it into view: the editor and the cabinet are the details
+  // below, and "all achievements" opens the achievements list. Nothing is duplicated; the links only point.
+  const openSection = (id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const details = target instanceof HTMLDetailsElement ? target : target.querySelector('details');
+    if (details) details.open = true;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    (details?.querySelector('summary') as HTMLElement | null)?.focus({ preventScroll: true });
   };
 
   return (
@@ -100,44 +99,32 @@ export function ProfileView() {
         one editor and one place it lives. Small white text in the hero's corner, inset from the
         clipped edge; the page's fixed header marks sit above the hero and never over it.
       */}
+      {/* The player card is the centrepiece; everything under it is short rows. Order: record, achievements, garden, latest find, settings. */}
       <ProfileHero
         profile={profile}
         stats={stats}
         state={state}
+        onChooseSignature={() => openSection('edit-profile')}
         action={
-          <button
-            type="button"
-            onClick={openEditor}
-            className="tap-44 text-xs font-semibold text-white underline-offset-2 hover:underline focus-visible:underline"
-          >
+          <button type="button" onClick={() => openSection('edit-profile')} className="tap-44 text-xs font-semibold text-white underline-offset-2 hover:underline focus-visible:underline">
             Edit profile
           </button>
         }
       />
 
-      {/* ONE next action, from the same selectors as Home. */}
-      <NextActionButton className="mx-auto mt-6 max-w-md" />
+      <div className="mt-5 space-y-5">
+        <FieldRecordRow stats={stats} />
+        <AchievementsPreview state={state} pinnedIds={profile.pinnedAchievementIds} ready={collectionReady} onViewAll={() => openSection('profile-achievements')} />
+        <GardenPreview entries={stats.gardenPreview} />
+        <LatestFind find={stats.recentFinds[0]} />
+        <SettingsList onOpen={openSection} />
+      </div>
 
-      {/* Clearance for the sidekick, which stands on the hero's floor and overlaps its
-          bottom edge on a phone. Without it the creature would sit on the next section. */}
-      {/* The stats, grouped under the identity: what the player has done. Settings come after, so a setting is never read as a score. */}
-      <section aria-labelledby="record-heading" className="mt-8 sm:mt-6" data-profile-record>
-        <h2 id="record-heading" className={`${EYEBROW} px-1 text-mystery-purple`}>Your field record</h2>
-        <div className="mt-2 space-y-3">
-          <FieldRecord stats={stats} />
-          <HabitatIdentity stats={stats} />
-          <FieldCardsHeld />
-        </div>
-      </section>
-
-      <section aria-labelledby="settings-heading" className="mt-7" data-profile-settings>
-        <h2 id="settings-heading" className={`${EYEBROW} px-1 text-mystery-purple`}>Settings</h2>
-        <div className="mt-2 space-y-3">
-          <RegionPreferenceSection />
-          <NotificationSettings />
-          <CommunityInvite />
-        </div>
-      </section>
+      <div className="mt-6 space-y-3" data-profile-more>
+        <FieldCardsHeld />
+        <NotificationSettings />
+        <CommunityInvite />
+      </div>
 
       {/*
         THE FIELD BOARD, FROM THE PAGE THAT OWNS THE DISPLAY NAME IT WOULD PUBLISH.
@@ -147,7 +134,7 @@ export function ProfileView() {
         it is not. It is here because the profile is where the display name is set, and the
         display name is the only part of a person the board ever shows.
       */}
-      <p className="mt-7 text-xs text-violet-400">
+      <p className="mt-6 text-xs text-violet-400">
         Your collection also adds up to a field score. The{' '}
         <Link href="/leaderboard" className="underline underline-offset-2 hover:text-violet-200">
           Field Board
@@ -156,30 +143,12 @@ export function ProfileView() {
         never your notes, photographs or places.
       </p>
 
-      {/* The trophies float on the page ground, so they get air on both sides rather than a
-          border to separate them. */}
-      <div className="mt-7">
-        <PinnedAchievements ids={profile.pinnedAchievementIds} />
-      </div>
-
-      <div className="mt-7">
+      {/* The destinations the compact links point at, unchanged. */}
+      <div className="mt-6 space-y-3">
         <AchievementsSection />
-      </div>
-
-      <div className="mt-7 space-y-3">
-        <RecentFinds finds={stats.recentFinds} />
-        {/* Room above for the sprites, which stand proud of the strip's top edge. */}
-        <div className="pt-2">
-          <GardenPreview entries={stats.gardenPreview} />
-        </div>
-      </div>
-
-      <div className="mt-7 space-y-3">
         {/*
-          RENDERED UNCONDITIONALLY, AT A FIXED POSITION. Saving re-renders the hero at the top
-          of this page; an editor mounted inside a branch that changed would be recreated
-          underneath itself. It is disabled rather than removed while the stores load, so its
-          position in the tree never moves.
+          RENDERED UNCONDITIONALLY, AT A FIXED POSITION. Saving re-renders the pass at the top of this page; an editor mounted inside a
+          branch that changed would be recreated underneath itself. It is disabled rather than removed while the stores load.
         */}
         <EditProfilePanel
           profile={stored}
@@ -222,7 +191,7 @@ export function ProfileView() {
         is unchanged — and a notice repeated onto a page that raises no such risk is how the
         notices on pages that DO raise one stop being read.
       */}
-      <div className="mt-8 space-y-3">
+      <div id="profile-account" className="mt-8 scroll-mt-20 space-y-3">
         <h2 className={`${EYEBROW} px-1 text-mystery-purple`}>Your account</h2>
 
 
@@ -256,7 +225,9 @@ export function ProfileView() {
           </section>
         )}
 
-        <AccountDataSection userId={user?.id} email={user?.email ?? undefined} />
+        <div id="profile-data" className="scroll-mt-20">
+          <AccountDataSection userId={user?.id} email={user?.email ?? undefined} />
+        </div>
       </div>
 
       <p className="mt-6 px-1 text-xs text-violet-400">
