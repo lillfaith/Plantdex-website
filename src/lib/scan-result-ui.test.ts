@@ -255,10 +255,10 @@ describe('the card is stated as a relation, never as the identification', () => 
 });
 
 describe('scan comparison labels card art as card art', () => {
-  it('captions the pair "Your photo" and "Card artwork" and says the art is not a photograph', () => {
+  it('captions the pair "Your photo" and "Card artwork" (the longer explanatory note was removed by owner decision)', () => {
     expect(PANEL).toContain('<figcaption>Your photo</figcaption>');
     expect(PANEL).toContain('<figcaption>Card artwork</figcaption>');
-    expect(PANEL).toContain('is not a photograph and does not confirm what your photo shows');
+    expect(PANEL).not.toContain('is not a photograph and does not confirm what your photo shows');
     expect(PANEL).not.toContain('<figcaption>The card</figcaption>');
   });
 });
