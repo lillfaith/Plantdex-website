@@ -12,9 +12,7 @@ import { buildGarden, nextStageHint, MASTERY_BY_GARDEN_STAGE } from '@/lib/garde
 import { MASTERY_STAGE_LABEL } from '@/lib/mastery';
 import { clearAdvanced, recordStages, useGardenMoments } from '@/lib/garden-moments';
 import { GrowthSprite } from './GrowthSprite';
-import { PlantSprite } from '../PlantSprite';
-import { PixelIsland } from '../game/PixelIsland';
-import { companionAvailable } from '@/lib/plant-sprites';
+import { GardenCompanion } from './GardenCompanion';
 import { BEDS, BEDS_PER_SCENE, FILL_ORDER, SCENE_H, SCENE_W, sceneFor } from '@/lib/garden-scene';
 import { hasStageArt, spriteFor } from '@/lib/plant-sprites';
 import { useAuth } from '@/state/AuthProvider';
@@ -23,9 +21,8 @@ import { GrowthPlaceholder } from '../GrowthLoader';
 import { StickyAction } from '../ui/StickyAction';
 import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
-import { gardenNextStep } from '@/lib/garden-next-step';
+import { gardenNextStep, suggestNextPlant } from '@/lib/garden-next-step';
 import { herbalismHref, plantingFromSearch, revealFromSearch } from '@/lib/planting';
-import { CompanionPlaceholder } from '../CompanionPlaceholder';
 import { PlantingAnimation } from './PlantingAnimation';
 import { useGardenLight, useGardenSky } from './useGardenSky';
 import { useGardenWeather } from './useGardenWeather';
@@ -169,7 +166,9 @@ export function GardenView() {
         ? { href: '/scan', label: `Find ${selectedHerb.commonName} again` }
         : nextAction ?? { href: '/habitats/', label: 'Explore habitats' }
     : { href: '/scan', label: 'Scan a plant' };
-  const stageIdx = selectedEntry ? (selectedEntry.stage === 'sprout' ? 0 : selectedEntry.stage === 'growing' ? 1 : 2) : -1;
+  // After mastery the panel names another printed card to try; it never names the plant the action bar already points at.
+  const suggestion =
+    selectedEntry?.stage === 'flowering' ? suggestNextPlant(state, selectedEntry.herbId, nextStep ? [nextStep.herbId] : []) : null;
 
   return (
     <main id="main" data-ground="midnight" data-restore="v1" data-l2="garden" className="env-play d2-garden mx-auto max-w-[520px]">
@@ -354,72 +353,26 @@ export function GardenView() {
         </div>
       )}
 
-      {/* ONE CONSOLIDATED DETAIL for whichever plant is selected: who it is, where it is on the way, what moves it next. */}
+      {/* ONE COMPACT COMPANION PANEL for whichever plant is selected: who it is, its stage, and the next step as a sentence. Informational only; the fixed
+          action bar below owns the button. */}
       <section aria-live="polite" aria-label="Selected plant" className="d2-gsheet px-4">
         {!ready ? (
           <GrowthPlaceholder className="h-24" label="Loading your garden" />
         ) : total === 0 || !selectedHerb || !selectedEntry ? (
           <div data-empty="true">
             <p className="d2-title">Your garden is empty ground.</p>
-            <p className="d2-body mt-2 text-violet-200">Every plant you discover takes root here.</p>
-            {/* WHAT IT BECOMES: the existing three growth stages of one deck plant, labelled as an example. Each
-                stage follows the card: found, learned, mastered. No timer, nothing grows by waiting. */}
-            <ul aria-label="Example: how a plant grows here" className="mt-3 flex items-end justify-between gap-2" data-garden-example="true">
-              {([['sprout', 'Found'], ['growing', 'Learned'], ['flowering', 'Mastered']] as const).map(([stage, label]) => (
-                <li key={stage} className="min-w-0 flex-1 text-center">
-                  <PlantSprite herbId="taraxacum-officinale" stage={stage} fit alt="" className="mx-auto w-3/4" />
-                  <span className="d2-cap block">{label}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="d2-cap mt-1">Example. A plant you find takes root, and grows as you learn and master its card.</p>
-            {/* The action that plants something is the scanner, not an empty Collection. */}
+            <p className="d2-body mt-1 text-violet-200">Scan a plant you find outdoors and it takes root here.</p>
           </div>
         ) : (
-          <>
-            <div className="d2-gsel">
-              <Link href={`/herbdex/${selectedHerb.id}`} className="d2-gsel__art" aria-label={`Open the ${selectedHerb.commonName} card`}>
-                {companionAvailable(selectedHerb.id) ? (
-                  <>
-                    <div className="d2-gsel__sprite">
-                      <PlantSprite herbId={selectedHerb.id} stage={selectedEntry.stage} fit frozen alt="" />
-                    </div>
-                    <PixelIsland className="relative z-0" />
-                  </>
-                ) : (
-                  <span className="d2-gsel__soon"><CompanionPlaceholder alt="" className="h-full w-full" /></span>
-                )}
-              </Link>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h2 className="d2-title min-w-0 break-words">
-                    {selectedHerb.commonName}
-                    <span className="d2-gsheet__num"> #{String(selectedHerb.cardNumber).padStart(2, '0')}</span>
-                  </h2>
-                </div>
-                <p className="font-botanical text-xs text-violet-200 italic">{selectedHerb.scientificName}</p>
-                <p className="d2-gsel__stage" data-stage={selectedEntry.stage}>
-                  {bossForms.has(selectedHerb.id) ? 'Boss Form' : MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[selectedEntry.stage]]}
-                  {!companionAvailable(selectedHerb.id) && <span> · Companion coming soon</span>}
-                </p>
-                <Link href={`/herbdex/${selectedHerb.id}`} className="d2-gsel__card">
-                  Open card
-                </Link>
-              </div>
-            </div>
-            <ol aria-label="Growth" className="d2-gtrack">
-              {['Found', 'Learned', 'Mastered'].map((label, i) => (
-                <li key={label} data-state={i < stageIdx ? 'done' : i === stageIdx ? 'current' : 'todo'} aria-current={i === stageIdx ? 'step' : undefined}>
-                  <i aria-hidden="true" />
-                  {label}
-                </li>
-              ))}
-            </ol>
-            <p className="d2-body d2-gsheet__next">
-              {bossForms.has(selectedHerb.id) ? 'Boss Form earned. ' : ''}
-              {nextStageHint(selectedEntry.stage) ?? (nextAction ? `Mastered. Next up: ${nextAction.label}.` : 'Mastered. Explore the habitats to find where your next plant grows.')}
-            </p>
-          </>
+          <GardenCompanion
+            herbId={selectedHerb.id}
+            commonName={selectedHerb.commonName}
+            cardNumber={selectedHerb.cardNumber}
+            stage={selectedEntry.stage}
+            stageWord={bossForms.has(selectedHerb.id) ? 'Boss Form' : MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[selectedEntry.stage]]}
+            hint={nextStageHint(selectedEntry.stage)}
+            suggestion={suggestion}
+          />
         )}
       </section>
 

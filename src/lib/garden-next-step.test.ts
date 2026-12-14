@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { gardenNextStep } from './garden-next-step';
+import { gardenNextStep, suggestNextPlant } from './garden-next-step';
+import { printedCardsInDeckOrder, isPrintedCardId } from './deck';
+import type { HerbdexState } from './types';
 import type { GardenEntry } from './garden';
 
 const e = (herbId: string, stage: GardenEntry['stage']): GardenEntry => ({ herbId, stage });
@@ -39,8 +41,44 @@ describe('the Garden wires it in for a mastered selection only', () => {
   const src = readFileSync('src/components/garden/GardenView.tsx', 'utf8');
   it('uses the recommendation, with the habitats as the fallback', () => {
     expect(src).toContain("selectedEntry?.stage === 'flowering' ? gardenNextStep(garden, selectedEntry.herbId) : null");
+    expect(src).toContain("selectedEntry?.stage === 'flowering' ? suggestNextPlant(state, selectedEntry.herbId");
     expect(src).toContain("nextAction ?? { href: '/habitats/', label: 'Explore habitats' }");
     expect(src).toContain('`Find ${nextHerb.commonName} again`');
     expect(src).toContain('`Learn ${nextHerb.commonName}`');
+  });
+});
+
+describe('the plant suggested after mastery', () => {
+  const deck = printedCardsInDeckOrder();
+  const day = '2026-01-01T00:00:00.000Z';
+  const stateWith = (m: string[], l: string[] = [], d: string[] = []): HerbdexState => ({
+    discoveries: Object.fromEntries([...d, ...l, ...m].map((id) => [id, day])),
+    learned: Object.fromEntries([...l, ...m].map((id) => [id, day])),
+    mastered: Object.fromEntries(m.map((id) => [id, day])),
+    research: {},
+    achievements: {},
+  } as unknown as HerbdexState);
+
+  it('is the lowest card number the player has not found, and exists in the printed deck', () => {
+    const s = suggestNextPlant(stateWith([deck[0]!.id]), deck[0]!.id);
+    expect(s).toMatchObject({ herbId: deck[1]!.id, kind: 'discover', href: `/herbdex/${deck[1]!.id}` });
+    expect(isPrintedCardId(s!.herbId)).toBe(true);
+  });
+  it('is deterministic and reads no clock or random draw', () => {
+    const st = stateWith([deck[0]!.id]);
+    expect(suggestNextPlant(st, deck[0]!.id)).toEqual(suggestNextPlant(st, deck[0]!.id));
+    const src = readFileSync('src/lib/garden-next-step.ts', 'utf8');
+    expect(src).not.toMatch(/Math\.random|Date\.now|new Date/);
+  });
+  it('offers a discovered-but-not-learned card, and never a learned, mastered or excluded one', () => {
+    const [a, b, c, d] = deck;
+    const st = stateWith([a!.id], [b!.id], [c!.id]);
+    expect(suggestNextPlant(st, a!.id)).toMatchObject({ herbId: c!.id, kind: 'learn' });
+    expect(suggestNextPlant(st, a!.id, [c!.id])).toMatchObject({ herbId: d!.id, kind: 'discover' });
+    for (const id of [a!.id, b!.id]) expect(suggestNextPlant(st, a!.id)?.herbId).not.toBe(id);
+  });
+  it('is null once every other card is learned or mastered', () => {
+    const ids = deck.map((h) => h.id);
+    expect(suggestNextPlant(stateWith(ids), ids[0]!)).toBeNull();
   });
 });

@@ -1,9 +1,9 @@
 /*
  * The Scan hero: the collecting animation on a pale lavender panel (its labels are dark, drawn for a light ground), centred, one scene at a time at about twice
- * the old strip's size, tucked ~11px behind the camera panel that follows it. The tuck is a negative bottom margin plus extra bottom padding, so no content is covered.
+ * the old strip's size, with a clear 14px gap above the camera panel that follows it (it used to be tucked 11px behind it, which read as an overlap).
  * Under reduced motion the original four-across strip is shown instead, finished, because "one at a time" needs motion to mean anything.
  */
-.scan-hero { position: relative; margin-bottom: -11px; padding: 10px 12px 23px; border: 1px solid #b49ad7; border-radius: 20px; background: #2a1840; }
+.scan-hero { position: relative; margin-bottom: 14px; padding: 10px 12px 12px; border: 1px solid #b49ad7; border-radius: 20px; background: #2a1840; }
 .scan-hero + * { position: relative; z-index: 1; }
 .scan-hero__objective { margin: 0 auto 8px; width: fit-content; max-width: calc(100% - 52px); padding: 4px 12px; border-radius: 9999px; background: var(--color-plum-900); color: var(--color-gold-300); font-size: 0.8rem; line-height: 1.25; font-weight: 800; text-align: center; }
 .scan-hero .cf-heroed { margin-top: 0; }
@@ -127,7 +127,7 @@ html [data-page-theme='scan']::before, html [data-page-theme='scan']::after { di
  * COLOUR AND WIDTH, ROUND TWO: the animation card is a blue that sits well with the purple card and exactly as wide as the XP card; the camera panel between them is the wide one.
  * The XP card is magenta, like the XP bars elsewhere (gold running into magenta). Little flowers and grass grow along the stack.
  * ========================================================================================================================== */
-.scan-hero { margin-left: 12px; margin-right: 12px; margin-bottom: -11px; background: #1f3268; border: 1px solid rgb(125 165 255 / 0.65); }
+.scan-hero { margin-left: 12px; margin-right: 12px; margin-bottom: 14px; background: #1f3268; border: 1px solid rgb(125 165 255 / 0.65); }
 .scan-hero .cf-step { background: #1f3268; }
 .scan-hero .cf-scene { background: #26407f; border: 1px solid rgb(125 165 255 / 0.75); }
 .scan-hero .cf-scene-card { background: linear-gradient(180deg, #2f4f9a 0%, #1d2f66 100%); }

@@ -86,7 +86,9 @@
         "src/lib/garden-weather.ts",
         "src/lib/garden-weather.test.ts",
         "src/lib/garden-next-step.ts",
-        "src/lib/garden-next-step.test.ts"
+        "src/lib/garden-next-step.test.ts",
+        "src/components/garden/GardenCompanion.tsx",
+        "src/components/garden/garden-companion.test.ts"
       ]
     },
     {

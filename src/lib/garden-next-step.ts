@@ -1,5 +1,7 @@
 import type { GardenEntry } from './garden';
-import { tracksMastery } from './mastery';
+import type { HerbdexState } from './types';
+import { printedCardsInDeckOrder } from './deck';
+import { stageFor, tracksMastery } from './mastery';
 
 /**
  * THE NEXT STEP FROM A MASTERED PLANT.
@@ -23,5 +25,38 @@ export function gardenNextStep(entries: readonly GardenEntry[], excludeHerbId?: 
   if (learned) return { kind: 'find', herbId: learned.herbId };
   const discovered = eligible.find((e) => e.stage === 'sprout');
   if (discovered) return { kind: 'learn', herbId: discovered.herbId };
+  return null;
+}
+
+/**
+ * THE PLANT TO TRY AFTER A MASTERED ONE (informational, for the companion panel).
+ *
+ * Another PRINTED-deck card the player has not discovered, or has discovered but not yet learned: never one that is mastered, learned, a Field Card or
+ * the selected plant itself. Picked by card number, lowest first, with no clock and no random draw, so a reload shows the same plant. `excludeHerbIds`
+ * lets the caller keep it from naming the plant the action bar already points at. `null` once nothing qualifies. It reads stored state only and writes none.
+ */
+export interface PlantSuggestion {
+  herbId: string;
+  commonName: string;
+  href: string;
+  kind: 'discover' | 'learn';
+}
+
+export function suggestNextPlant(
+  state: HerbdexState,
+  selectedHerbId: string | null,
+  excludeHerbIds: readonly string[] = [],
+): PlantSuggestion | null {
+  for (const herb of printedCardsInDeckOrder()) {
+    if (herb.id === selectedHerbId || excludeHerbIds.includes(herb.id)) continue;
+    const stage = stageFor(state, herb.id);
+    if (stage !== null && stage !== 'discovered') continue;
+    return {
+      herbId: herb.id,
+      commonName: herb.commonName,
+      href: `/herbdex/${herb.id}`,
+      kind: stage === null ? 'discover' : 'learn',
+    };
+  }
   return null;
 }

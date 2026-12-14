@@ -94,15 +94,15 @@ describe('the Boss Form flag', () => {
     }
   });
   it('the Garden wraps long plant names instead of cutting them, and keeps the Boss art inside its frame', () => {
-    const view = strip(readFileSync('src/components/garden/GardenView.tsx', 'utf8'));
-    // D2.3.1: the scene draws every frame at one approved scale, and the name is written in full in the detail sheet (it wraps).
+    const view = strip(readFileSync('src/components/garden/GardenCompanion.tsx', 'utf8'));
+    // D2.3.1: the scene draws every frame at one approved scale, and the name is written in full in the companion panel (it wraps).
     expect(view).toContain('break-words');
     expect(view).not.toMatch(/mt-1 w-full truncate/);
   });
-  it('the Garden tile is still one link to the plant page, Boss Form or not', () => {
+  it('the Garden companion panel has no card link, so a Boss Form changes no destination', () => {
     const view = strip(readFileSync('src/components/garden/GardenView.tsx', 'utf8'));
-    // The tile's own link is unconditional: nothing about a Boss Form changes where it goes.
-    expect(view).toContain('`/herbdex/${selectedHerb.id}`');
+    // The panel is informational (its only link is the suggested next plant); the action bar keeps the one button.
+    expect(view).not.toContain('`/herbdex/${selectedHerb.id}`');
     expect(view).not.toMatch(/bossForms\.has\(herbId\)\s*\?\s*`\/herbdex/);
   });
   it('the Garden changes only the picture and a label', () => {
