@@ -131,10 +131,10 @@ describe('the traits that pop up with each card', () => {
 
 describe('the pages are the original six, in their original order, plus the location page', () => {
   const scenes = readFileSync('src/components/start/WelcomeScenes.tsx', 'utf8');
-  it('orders the scenes as before 800e58e8, with only the location page added', () => {
+  it('orders the scenes as before 800e58e8 with the card slideshow second per the owner; and only the location page added', () => {
     const ids = [...scenes.matchAll(/id: '([a-z]+)', Component/g)].map((m) => m[1]);
     // The original ids were welcome, discover, collect, garden, board, explore; `cards` is the slideshow version of `collect`.
-    expect(ids.filter((id) => id !== 'region')).toEqual(['welcome', 'discover', 'cards', 'garden', 'board', 'explore']);
+    expect(ids.filter((id) => id !== 'region')).toEqual(['welcome', 'cards', 'discover', 'garden', 'board', 'explore']);
     expect(ids.filter((id) => id === 'region')).toHaveLength(1);
     expect(ids).toHaveLength(7);
   });

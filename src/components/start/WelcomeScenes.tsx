@@ -366,8 +366,8 @@ function Explore({ returning, onLeave, onTour, tourDone }: SceneProps) {
 
 export const SCENES: readonly Scene[] = [
   { id: 'welcome', Component: Welcome },
-  { id: 'discover', Component: Discover },
   { id: 'cards', Component: WelcomeCards },
+  { id: 'discover', Component: Discover },
   { id: 'garden', Component: Garden },
   { id: 'region', Component: WelcomeRegion },
   { id: 'board', Component: Board },

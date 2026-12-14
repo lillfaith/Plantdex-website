@@ -27,3 +27,7 @@ The brief called the card slideshow "page 2", but also asked for the original or
 I followed the original order. If you want the slideshow second, move the `cards` line up one place in `SCENES`; no test other than the order pins
 (`welcome-pages.test.ts`, `welcome-tour.test.ts`, `walkthrough.test.ts`) depends on it. The location page could equally sit earlier; it only needs to come
 before the Field Board for the "region picked for you" line to make sense.
+
+
+## Update (owner instruction, merge pass)
+The owner confirmed the card slideshow must be page 2. `SCENES` is now: Welcome, Collect the deck (slideshow), Photograph. Check. Record., Grow your garden, location, Meet the Field Board, Your First Find.
