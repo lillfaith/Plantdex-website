@@ -222,9 +222,10 @@ describe('Plant ID is reachable', () => {
   const source = (path: string) => readFileSync(path, 'utf8');
 
   it('is linked from the front page and from the Herbdex', () => {
-    for (const page of [HOME, HERBDEX]) {
-      expect(source(page), `${page} must offer a way into Plant ID`).toContain('href="/scan"');
-    }
+    // The owner removed the Collection's "Spotted something growing? Identify a plant" line (it sat in the block between the expansion box and Recent finds). Plant ID
+    // stays one tap from the Collection through the raised Scan tab in the primary nav, which is on every screen; the front page still links it in words.
+    expect(source(HOME), `${HOME} must offer a way into Plant ID`).toContain('href="/scan"');
+    expect(source('src/components/SiteNav.tsx')).toContain("href: '/scan'");
   });
 
   it('offers it on the Herbdex before the collection grid, through the primary nav', () => {
@@ -234,12 +235,9 @@ describe('Plant ID is reachable', () => {
     expect(source('src/components/SiteNav.tsx')).toContain("href: '/scan'");
     const herbdex = source(HERBDEX);
     expect(herbdex.indexOf('<CollectionHeader />')).toBeLessThan(herbdex.indexOf('<HerbGrid'));
-    expect(herbdex.indexOf('Identify a plant')).toBeGreaterThan(herbdex.indexOf('<HerbGrid'));
   });
 
   it('names the action in words a person would look for', () => {
-    for (const page of [HOME, HERBDEX]) {
-      expect(source(page)).toContain('Identify a plant');
-    }
+    expect(source(HOME)).toContain('Identify a plant');
   });
 });

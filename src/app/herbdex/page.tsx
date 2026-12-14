@@ -4,18 +4,13 @@ import { printedCardsInDeckOrder } from '@/lib/deck';
 import { FIELD_CARDS } from '@/lib/field-cards';
 import { HerbGrid } from '@/components/herbdex/HerbGrid';
 import { CollectionHeader } from '@/components/herbdex/CollectionHeader';
-import { FirstQuestCard } from '@/components/herbdex/FirstQuestCard';
 import { ResearchTeaser } from '@/components/research/ResearchTeaser';
-import { FieldBoardCard } from '@/components/leaderboard/FieldBoardCard';
 import { RecentFindsStrip } from '@/components/herbdex/RecentFindsStrip';
 import { EncounterRateNote, SafetyNotice } from '@/components/SafetyNotice';
-import { BeyondCollection } from '@/components/collection/BeyondCollection';
 import { LocalProgressNotice } from '@/components/auth/LocalProgressNotice';
 import { TrackView } from '@/components/analytics/TrackView';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 import { DeckCta } from '@/components/shop/DeckCta';
-import { CURRENT_COLLECTION } from '@/lib/collection';
-import { FirstUseHint } from '@/components/ui/FirstUseHint';
 import { ExpansionJumpBar, ExpansionSection } from '@/components/expansion/ExpansionSection';
 
 export const metadata: Metadata = {
@@ -57,46 +52,6 @@ export default function HerbdexPage() {
       </div>
       <ExpansionSection />
 
-      {/* TWO PLAIN LINES WHERE THREE SHORTCUT TILES WERE. Plant ID has to stay reachable from
-          the Collection in words a person would look for (`plant-id-safety.test.ts`), and the
-          Seed Shelf is a kept thing that is effectively lost if nothing here points at it
-          (`launch-loop.test.ts`). Text, not rectangles: the primary nav carries Scan too. */}
-      <nav aria-label="More ways to explore" className="mt-6 space-y-1 text-center text-sm text-violet-200">
-        <p>
-          Spotted something growing?{' '}
-          <Link href="/scan" className="tap-44 inline-flex items-center font-bold text-violet-50 underline decoration-2 underline-offset-4">
-            Identify a plant
-          </Link>
-        </p>
-        <p>
-          Found a plant with no card?{' '}
-          <Link
-            href="/seed-shelf"
-            className="tap-44 inline-flex items-center font-bold text-violet-50 underline decoration-2 underline-offset-4"
-          >
-            Open your Seed Shelf
-          </Link>
-        </p>
-      </nav>
-
-      <p className="mt-6 text-center text-xs tracking-wide text-violet-300 uppercase">
-        {CURRENT_COLLECTION.size} cards · {CURRENT_COLLECTION.shortName}
-      </p>
-      <p className="mt-1 hidden text-center text-xs text-violet-300 sm:block">
-        {CURRENT_COLLECTION.shortName} is the {CURRENT_COLLECTION.size}-card physical Plantdex
-        deck. Found a plant in the wild? Open its card and log it.
-      </p>
-
-      {/* The Field Board's door, after the cards. */}
-      <div className="mt-8" data-part="board">
-        <FieldBoardCard />
-      </div>
-
-      {/* Renders only while the collection is genuinely empty, and carries its own scan button:
-          the page no longer has a row of shortcuts for a first-time player to find it in. */}
-      <FirstQuestCard />
-      <FirstUseHint id="collection" />
-
       <div id="recent" className="mt-3 scroll-mt-16" data-part="recent">
         <RecentFindsStrip />
       </div>
@@ -118,10 +73,6 @@ export default function HerbdexPage() {
           <EncounterRateNote />
         </div>
       </details>
-
-      <div className="mt-8">
-        <BeyondCollection />
-      </div>
 
       <div className="panel mt-10 p-4">
         <DeckCta placement="herbdex" />

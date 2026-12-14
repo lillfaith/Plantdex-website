@@ -97,9 +97,8 @@ describe('a feature dropped from the nav keeps a route in', () => {
      * is what prompts "when can I find the others" — and it is one tap from the bar, so the
      * feature lost a slot rather than its reachability.
      */
-    expect(GARDEN, 'Seasons lost its nav slot and nothing replaced the route').toContain(
-      'href="/seasons"',
-    );
+    // The owner removed the Garden's "What's in season" box. Seasons stays reachable from Explore (the Learn page) and the Plant Library.
+    expect(readFileSync('src/app/learn/page.tsx', 'utf8'), 'Seasons lost its Garden link and must stay on Explore').toContain('/seasons');
   });
 
   it('does not leave Seasons in the nav as well', () => {
@@ -118,7 +117,8 @@ describe('the Seed Shelf is reachable without having just saved to it', () => {
      * unfindable, which is worse than not keeping it — it is a promise the product quietly
      * failed to honour.
      */
-    expect(HERBDEX).toContain('href="/seed-shelf"');
+    // The block of links under the grid was removed by the owner; the Seed Shelf is now the Collection's sub-tab.
+    expect(readFileSync('src/components/herbdex/HerbGrid.tsx', 'utf8')).toContain('href="/seed-shelf"');
   });
 });
 

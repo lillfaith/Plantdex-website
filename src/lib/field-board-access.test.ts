@@ -22,14 +22,10 @@ describe('the Field Board card line', () => {
 });
 
 describe('where the Field Board can be reached from', () => {
-  it('has a card on the Collection page, directly beneath progress and above the daily tasks', () => {
+  it('is reachable from the Collection page through its Leaderboard chip (the standalone card was removed by the owner)', () => {
     const code = strip(PAGE);
-    const progress = code.indexOf('<CollectionHeader />');
-    const card = code.indexOf('<FieldBoardCard />');
-    const daily = code.indexOf('<ResearchTeaser />');
-    expect(progress).toBeGreaterThan(-1);
-    expect(card).toBeGreaterThan(progress);
-    expect(daily).toBeGreaterThan(card);
+    expect(code).toContain('href="/leaderboard"');
+    expect(code).not.toContain('<FieldBoardCard />');
     expect(CARD).toContain('href="/leaderboard"');
     expect(CARD).toContain('name="trophy"');
   });
@@ -88,12 +84,9 @@ describe('the Collection page after the shortcut tiles were removed', () => {
     expect(code).toContain('<ResearchTeaser />');
   });
 
-  it('keeps the Seed Shelf reachable, and gives a first-time player their own scan button', () => {
-    expect(PAGE).toContain('href="/seed-shelf"');
-    // Plant ID stays reachable in words, as a text link rather than one of the old tiles.
-    expect(PAGE).toContain('href="/scan"');
-    expect(PAGE).toContain('Identify a plant');
-    expect(PAGE).toContain('<FirstQuestCard />');
+  it('keeps the Seed Shelf one tap away through the Collection sub-tabs, and drops the block between the expansion box and Recent finds', () => {
+    expect(readFileSync('src/components/herbdex/HerbGrid.tsx', 'utf8')).toContain('href="/seed-shelf"');
+    expect(PAGE).not.toContain('<FirstQuestCard />');
     expect(PAGE).not.toContain('cta={false}');
   });
 
