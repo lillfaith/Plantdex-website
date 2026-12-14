@@ -32,7 +32,7 @@ export default function SeasonsPage() {
   const herbs = printedCardsInDeckOrder();
 
   return (
-    <main id="main" className="mx-auto max-w-4xl px-4 py-8">
+    <main id="main" className="mx-auto max-w-4xl px-4 py-8 max-sm:pt-[5.5rem]">
       <h1 className="font-display text-3xl font-extrabold text-gold-plate">Seasons</h1>
       <p className="mt-1 text-sm text-violet-300">
         When each plant in the deck is typically easiest to find.

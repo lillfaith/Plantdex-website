@@ -1,6 +1,10 @@
 /* The World header: title, then Garden / Seed Shelf / Habitats. 8px between controls, wrapped rows 8px apart, 16px below.
    The row height is a pixel floor so text scaling does not turn each wrapped row into a tall blank band. */
 .world-header { padding-inline: 1rem; padding-top: 0.5rem; }
+/* The corner marks are 72px tall (bottom edge 80px): on a phone the header starts 36px lower so the tabs row clears them. */
+@media (max-width: 639px) { .world-header { padding-top: 2.75rem; } }
+/* At 150% text the marks scale with the root size (they are rem-based) and the title would sit under them; 10rem - 116px is 44px (2.75rem) at 100% and 124px at 150%. */
+@media (max-width: 639px) { .world-header { padding-top: calc(10rem - 116px); } }
 .world-header .rc-tabs { gap: 8px; margin: 8px 0 16px; flex-wrap: wrap; }
 .world-header .rc-tabs .rc-tab { min-height: 44px; }
 /* The Garden scene keeps its own caption in its sky; it is a section heading now, so it carries the colour the page title rule gave it. */

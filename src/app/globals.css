@@ -4968,6 +4968,10 @@ body {
   [data-header-marks] { top: calc(0.75rem + env(safe-area-inset-top, 0px)) !important; }
   .nav-bar { margin-top: 0.75rem; }
 }
+/* The corner marks are 72px (2x the old 36px): bottom edge at 80px. On a phone the plant page's card starts 34px lower so it is not under them. */
+@media (max-width: 639px) { .pd-back { padding-bottom: 34px; } }
+/* At 320px the signed-out pill reaches left over the breadcrumb, so the breadcrumb itself drops below the marks. */
+@media (max-width: 359px) { .pd-back { padding-top: 76px; padding-bottom: 0; } }
 dialog.pd-learn, dialog:has(.ff-celebrate) { padding-top: max(env(safe-area-inset-top, 0px), 0px); box-sizing: border-box; }
 dialog:has(.ff-celebrate) { padding-top: calc(1rem + env(safe-area-inset-top, 0px)); }
 .nav-bar { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }

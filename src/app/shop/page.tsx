@@ -54,7 +54,7 @@ export default function ShopPage() {
   const configured = isCommerceLive();
 
   return (
-    <main id="main" className="mx-auto max-w-4xl px-4 py-10 sm:py-14">
+    <main id="main" className="mx-auto max-w-4xl px-4 py-10 max-sm:pt-[5.5rem] sm:py-14">
       <header className="text-center">
         <p className="text-xs font-bold tracking-[0.25em] text-violet-300 uppercase">
           {CURRENT_COLLECTION.name}

@@ -48,7 +48,7 @@ export function ProfileAvatar({
    * has earned; it is simply framed as a portrait. The larger sizes have room to spare and
    * keep the authored composition, ground line and all.
    */
-  size?: 'xs' | 'sm' | 'lg' | 'xl';
+  size?: 'xs' | 'badge' | 'sm' | 'lg' | 'xl';
   /**
    * Hold frame 0 instead of playing.
    *
@@ -69,7 +69,9 @@ export function ProfileAvatar({
         ? 'h-20 w-20 sm:h-28 sm:w-28'
         : size === 'sm'
           ? 'h-14 w-14'
-          : 'h-9 w-9';
+          : size === 'badge'
+            ? 'h-[4.5rem] w-[4.5rem]'
+            : 'h-9 w-9';
   const radius =
     size === 'xl' ? 'rounded-[2rem]' : size === 'lg' ? 'rounded-[1.4rem]' : size === 'sm' ? 'rounded-xl' : 'rounded-full';
 
@@ -77,7 +79,7 @@ export function ProfileAvatar({
   // sprite here rather than inside PlantSprite keeps that component a renderer: it takes a
   // class and a transform and knows nothing about why they were chosen.
   const spriteMeasure = herbId ? spriteFor(herbId, stage) : null;
-  const fit = size === 'xs' ? contentFit(spriteMeasure) : size === 'xl' ? contentFit(spriteMeasure) : null;
+  const fit = size === 'xs' || size === 'badge' ? contentFit(spriteMeasure) : size === 'xl' ? contentFit(spriteMeasure) : null;
 
   return (
     <span className={`relative inline-flex shrink-0 ${box}`}>
@@ -110,7 +112,7 @@ export function ProfileAvatar({
           <PlantdexIcon
             name="sprout"
             aria-hidden="true"
-            className={`text-violet-400 opacity-70 ${size === 'xs' ? 'text-sm' : 'text-2xl'}`}
+            className={`text-violet-400 opacity-70 ${size === 'xs' ? 'text-sm' : size === 'badge' ? 'text-3xl' : 'text-2xl'}`}
           />
         )}
       </span>

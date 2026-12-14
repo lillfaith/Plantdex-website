@@ -25,7 +25,7 @@ export default function ResetPasswordPage() {
   const returnTo = useReturnTo();
 
   return (
-    <main id="main" className="mx-auto max-w-md px-4 py-8">
+    <main id="main" className="mx-auto max-w-md px-4 py-8 max-sm:pt-[5.5rem]">
       <h1 className="font-display text-2xl font-bold text-gold-plate">Set a new password</h1>
 
       {!configured && (

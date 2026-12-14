@@ -98,7 +98,7 @@ export function LegalPage({
   children: ReactNode;
 }) {
   return (
-    <main id="main" className="mx-auto max-w-2xl px-4 py-8">
+    <main id="main" className="mx-auto max-w-2xl px-4 py-8 max-sm:pt-[5.5rem]">
       <DraftNotice />
 
       <h1 className="font-display text-3xl font-extrabold text-gold-plate">{title}</h1>

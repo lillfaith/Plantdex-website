@@ -98,7 +98,7 @@ export function BoardScreen(props: BoardScreenProps) {
   const ownReady = own.ready || shownOwn.source === 'board';
 
   return (
-    <main id="main" data-restore="v1" className="mx-auto max-w-xl px-4 py-6 max-sm:pt-16 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
+    <main id="main" data-restore="v1" className="mx-auto max-w-xl px-4 py-6 max-sm:pt-[5.5rem] pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
       {/* ── Header: the trophy sits ON the title plate, not beside an empty page ── */}
       <header className="flex flex-wrap items-center gap-3">
         <PixelIcon uri={illustration('trophy')} size={40} />

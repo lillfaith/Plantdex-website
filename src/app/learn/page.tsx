@@ -43,7 +43,7 @@ export default function LearnPage() {
   return (
     <main id="main" data-restore="v1" className="d2-explore mx-auto max-w-[520px] pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
       <PageAtmosphere theme="home" />
-      <div className="px-4 pt-6">
+      <div className="px-4 pt-6 max-sm:pt-[3.25rem]">
         <h1 className="font-display text-gold-plate text-3xl font-extrabold">Explore</h1>
         {/* Guides and reference for the deck: the vocabulary on the cards, not a course in identification. */}
         <p className="d2-sr-only sr-only">Guides and reference for the deck.</p>
