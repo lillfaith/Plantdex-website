@@ -22,8 +22,27 @@ export const WELCOME_SLIDESHOW_CARDS = [
   'quercus-spp',
 ] as const;
 
-/** Milliseconds each card is held at the front before the ring turns to the next. */
-export const WELCOME_SLIDE_MS = 2600;
+/**
+ * Milliseconds each card is held at the front before the ring turns to the next. Long enough to read two short traits and the
+ * framing line: never below `WELCOME_SLIDE_MIN_MS`, which `welcome-pages.test.ts` pins.
+ */
+export const WELCOME_SLIDE_MS = 4800;
+export const WELCOME_SLIDE_MIN_MS = 4500;
+
+/** How many of a card's printed Healing Traits pop up with it. The first two as printed: no choosing, no reordering. */
+export const WELCOME_TRAITS_PER_CARD = 2;
+
+/** The label over the traits, and the framing line under them. Traditional use as the deck prints it, never a claim. */
+export const WELCOME_TRAITS_LABEL = 'Traditional use';
+export const WELCOME_TRAITS_NOTE = 'As printed on the card. Traditional use, not medical advice.';
+
+/**
+ * The traits shown with a card: the first two entries of its printed Healing Traits, verbatim. A pure function of the card's own
+ * data, so no trait can appear here that the card does not print, and the same card always shows the same two.
+ */
+export function slideTraits(card: { readonly back: { readonly healingTraits: readonly string[] } }): readonly string[] {
+  return card.back.healingTraits.slice(0, WELCOME_TRAITS_PER_CARD);
+}
 
 /** The next card index, wrapping. */
 export function nextSlide(current: number, count: number): number {

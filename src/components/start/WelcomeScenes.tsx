@@ -14,7 +14,10 @@ import { WelcomeCards } from './WelcomeCards';
 import { WelcomeRegion } from './WelcomeRegion';
 
 /**
- * The tour's scenes, in order. Seven scenes, each drawn to fit a small phone. The shell only knows this list.
+ * The tour's scenes, in order. The ORIGINAL six pages in their original order (Welcome to Plantdex, Photograph. Check. Record.,
+ * Collect the deck, Grow your garden, Meet the Field Board, Your First Find) plus ONE addition, the location page, which sits after
+ * the Garden. "Collect the deck" is now the automatic card slideshow rather than the flip card. `docs/welcome-original-vs-current.md`
+ * is the table. Each scene is drawn to fit a small phone. The shell only knows this list.
  *
  * Every scene is drawn to fit a 320x568 phone WITHOUT scrolling, and `welcome-tour.test.ts`
  * pins the class budget that keeps it so. None of them awards anything: the rewards on the
@@ -363,10 +366,10 @@ function Explore({ returning, onLeave, onTour, tourDone }: SceneProps) {
 
 export const SCENES: readonly Scene[] = [
   { id: 'welcome', Component: Welcome },
-  { id: 'cards', Component: WelcomeCards },
-  { id: 'region', Component: WelcomeRegion },
   { id: 'discover', Component: Discover },
+  { id: 'cards', Component: WelcomeCards },
   { id: 'garden', Component: Garden },
+  { id: 'region', Component: WelcomeRegion },
   { id: 'board', Component: Board },
   { id: 'explore', Component: Explore },
 ];

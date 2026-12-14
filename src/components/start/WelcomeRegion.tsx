@@ -16,29 +16,39 @@ import type { CoarseStateResult } from '@/lib/welcome-location';
  * THE WELCOME'S LOCATION PAGE: where should Plantdex assume you are?
  *
  * Two builds of one page. With `NEXT_PUBLIC_WELCOME_LOCATION` off (every default build) it only offers the state
- * picker and says Plantdex reads no location. With it on, it explains four uses in plain words and offers
- * "Allow location" and "Not now", then falls back to choosing a state (and, optionally, a nearby city and town).
+ * picker and says Plantdex reads no location. With it on, the page OPENS WITH A CHOICE: "Set up automatically
+ * (recommended)" is the one key, and "Choose my area myself" is a plain text link beneath it.
  *
- * THE ORDER IS THE POINT. The explanation is on screen first; the OS prompt follows only a tap on "Allow location".
- * "Not now", a denial, a timeout and an unsupported platform all land on the same manual step, with no nag and no
- * way for any of it to block Next: the app is fully usable with no area at all.
+ * THE ORDER IS THE POINT. Nothing asks the phone for anything until the player taps the automatic key: that tap is what
+ * calls the geolocation API, so the system's own location alert appears right here, in context, and never on mount. The
+ * manual link opens the state picker with no alert at all. A denial, a timeout, an unavailable reading, an unsupported
+ * platform and a place outside the covered states all open the manual picker by themselves, so the automatic path is never a
+ * dead end, and nothing here can block the shell's Next button: a state alone is enough, and so is nothing.
+ *
+ * THE COPY recommends it without pressure: one sentence on what is kept and that it is never sold, and a short list of
+ * what it is for. Local weather is named ONLY when this build really shows Garden weather (`NEXT_PUBLIC_GARDEN_WEATHER`);
+ * better identification is not named at all, because the area is not sent to the identifier unless the owner turns that on
+ * (`id-location-hint.ts`).
  *
  * WHAT IS KEPT. A home area (`home-area.ts`): the state, and a point rounded to 0.1 degree (about 11 km) when there
  * is one. The raw reading never reaches this file: `askForCoarseState` already returns it rounded. The state is also
  * selected as the region, through the same store the profile's state row uses.
  *
- * THE BUILD FLAG IS READ INLINE IN THE `if`, not through a constant, so the bundler can evaluate it and drop the
+ * THE BUILD FLAGS ARE READ INLINE IN THE `if`, not through a constant, so the bundler can evaluate them and drop the
  * dynamic import (and with it the only geolocation code) from a build with the flag off.
  */
 
+type ManualWhy = 'chosen' | 'denied' | 'unavailable' | 'timeout' | 'unsupported' | 'outside';
+
 type Phase =
-  | { readonly step: 'idle' }
+  | { readonly step: 'choose' }
   | { readonly step: 'asking' }
   | { readonly step: 'located'; readonly code: string }
-  | { readonly step: 'manual'; readonly why: 'declined' | 'denied' | 'unavailable' | 'timeout' | 'unsupported' | 'outside' };
+  | { readonly step: 'manual'; readonly why: ManualWhy };
 
-const MANUAL_INTRO: Record<'declined' | 'denied' | 'unavailable' | 'timeout' | 'unsupported' | 'outside', string> = {
-  declined: 'No problem. Choose your state instead, and a nearby city if you like.',
+const MANUAL_INTRO: Record<ManualWhy, string | null> = {
+  // The player chose this path themselves: the picker needs no apology.
+  chosen: null,
   denied: 'No problem, location stays off. Choose your state instead, and a nearby city if you like.',
   unavailable: 'Your phone could not work out where it is just now. Choose your state instead.',
   timeout: 'That took too long. Choose your state instead.',
@@ -54,24 +64,27 @@ async function readCoarseState(): Promise<CoarseStateResult> {
   return { kind: 'unsupported' };
 }
 
-const USES = [
-  'Accurate “While You Were Away” weather notes.',
-  'Your Garden’s weather and time of day.',
-  'Choosing your region for you.',
-  'Better plant identification later.',
-] as const;
+/** What an area is for, in this build. The weather line is present only when the Garden really shows weather. */
+function usesFor(gardenWeather: boolean): readonly string[] {
+  return [
+    ...(gardenWeather ? ['Local weather in your Garden.'] : []),
+    '“While You Were Away” notes for your area.',
+    'Your region picked for you.',
+  ];
+}
 
 export function WelcomeRegion() {
   const scope = useRegionScope();
   const { selection, ready } = useRegionSelection(scope);
   const { area } = useHomeArea();
-  const [phase, setPhase] = useState<Phase>({ step: 'idle' });
+  const [phase, setPhase] = useState<Phase>({ step: 'choose' });
   const [places, setPlaces] = useState<readonly Place[]>([]);
   const [city, setCity] = useState('');
   const [town, setTown] = useState('');
   const [savedManual, setSavedManual] = useState(false);
   const asking = useRef(false);
   const locationOn = process.env.NEXT_PUBLIC_WELCOME_LOCATION === 'on';
+  const gardenWeather = process.env.NEXT_PUBLIC_GARDEN_WEATHER === 'on';
   const state = ready ? selection.state : null;
   const manual = !locationOn || phase.step === 'manual';
 
@@ -87,7 +100,7 @@ export function WelcomeRegion() {
     };
   }, [locationOn, manual, state]);
 
-  async function allowLocation() {
+  async function setUpAutomatically() {
     if (asking.current) return;
     asking.current = true;
     setPhase({ step: 'asking' });
@@ -126,17 +139,16 @@ export function WelcomeRegion() {
       <div data-welcome-region className="welcome-prop mx-auto mt-3 w-full max-w-[19rem] px-4 py-3 text-left text-sm leading-relaxed text-violet-100">
         {locationOn ? (
           <>
-            <p className="font-bold text-violet-50">Your location is used for:</p>
+            <p data-welcome-recommended className="inline-block rounded-full border border-gold-500/60 bg-plum-900/70 px-2.5 py-0.5 text-[0.72rem] font-bold tracking-[0.08em] text-gold-200 uppercase">
+              Recommended
+            </p>
+            <p className="mt-1.5 font-bold text-violet-50">We recommend this for a better experience:</p>
             <ul className="mt-1 list-disc space-y-0.5 pl-5">
-              {USES.map((use) => (
+              {usesFor(gardenWeather).map((use) => (
                 <li key={use}>{use}</li>
               ))}
             </ul>
-            <p className="mt-2 text-xs text-violet-200">
-              Only an approximate spot (about 7 miles) is kept, on this phone. It goes to our weather and plant-identification
-              services to do these things, never to advertisers and never for tracking. Optional. Remove it any time in your
-              profile.
-            </p>
+            <p className="mt-2 text-xs text-violet-200">Only an approximate area is kept, and your location data is never sold.</p>
           </>
         ) : (
           <p>
@@ -147,21 +159,21 @@ export function WelcomeRegion() {
       </div>
 
       <div className="mx-auto mt-3 w-full max-w-[19rem]" aria-live="polite">
-        {locationOn && phase.step === 'idle' && (
+        {locationOn && phase.step === 'choose' && (
           <>
             <button
               type="button"
-              onClick={() => void allowLocation()}
+              onClick={() => void setUpAutomatically()}
               className="arcade-key mx-auto inline-flex min-h-12 w-full items-center justify-center rounded-full welcome-key px-6 text-sm font-bold tracking-wide uppercase transition-colors"
             >
-              Allow location
+              Set up automatically (recommended)
             </button>
             <button
               type="button"
-              onClick={() => setPhase({ step: 'manual', why: 'declined' })}
+              onClick={() => setPhase({ step: 'manual', why: 'chosen' })}
               className="tap-44 mt-1 inline-flex w-full items-center justify-center text-sm font-bold text-gold-300 underline-offset-2 hover:text-gold-200 hover:underline"
             >
-              Not now
+              Choose my area myself
             </button>
           </>
         )}
@@ -182,7 +194,7 @@ export function WelcomeRegion() {
 
         {manual && phase.step !== 'asking' && (
           <div data-welcome-region-manual className="flex flex-col items-center gap-2">
-            {locationOn && phase.step === 'manual' && (
+            {locationOn && phase.step === 'manual' && MANUAL_INTRO[phase.why] && (
               <p data-welcome-region-fallback className="text-sm text-violet-100">{MANUAL_INTRO[phase.why]}</p>
             )}
             <StatePicker />
@@ -239,11 +251,10 @@ export function WelcomeRegion() {
             )}
           </div>
         )}
-        {area && phase.step === 'idle' && locationOn && (
+        {area && phase.step === 'choose' && locationOn && (
           <p className="mt-2 text-xs text-violet-200">Saved area: {stateByCode(area.state)?.name}.</p>
         )}
       </div>
-      <p className="mx-auto mt-2 max-w-[19rem] text-xs text-violet-300">You can skip this. Nothing here is required.</p>
     </>
   );
 }

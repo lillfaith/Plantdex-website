@@ -141,7 +141,7 @@ function build(source: HomeAreaSource, input: AreaInput, now: number): HomeArea 
 /**
  * Save an area the phone reported, and select its state as the region. Refused (returns false) when the player
  * already has a `manual` area: a re-detection never overrides a choice. `force` is for the welcome itself, where the
- * player has just tapped Allow location and an earlier answer should be replaced.
+ * player has just chosen Set up automatically and an earlier answer should be replaced.
  */
 export function saveDeviceArea(scope: string, input: AreaInput, now: number, force = false): boolean {
   const current = readHomeArea(scope);
