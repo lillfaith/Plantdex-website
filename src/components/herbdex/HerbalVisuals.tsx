@@ -45,16 +45,19 @@ export function HerbalPanel({
   icon,
   title,
   children,
+  compact = false,
 }: {
   id: string;
   icon: string;
   title: string;
   children: ReactNode;
+  /** A smaller heading for panels that share a row: the icon stays beside the word on one line. */
+  compact?: boolean;
 }) {
   return (
     <section aria-labelledby={id} className="herbal-panel">
-      <h2 id={id} className="panel-pill">
-        <PixelIcon uri={illustration(icon)} size={22} />
+      <h2 id={id} className={compact ? 'panel-pill panel-pill--compact' : 'panel-pill'}>
+        <PixelIcon uri={illustration(icon)} size={compact ? 18 : 22} />
         {title}
       </h2>
       {children}
@@ -128,15 +131,28 @@ export function ArtTile({
   kind,
   word,
   children,
+  compact = false,
 }: {
   kind: ArtKind;
   word: string;
   children?: ReactNode;
+  /** Tighter box and a word sized so one whole word fits on one line (the Usable Parts tiles). */
+  compact?: boolean;
 }) {
   return (
-    <div className="pixel-tile flex flex-col items-center gap-1 px-1.5 py-2 text-center">
-      <PixelIcon uri={illustration(artName(kind, word))} size={32} />
-      <span className="text-sm leading-tight font-bold text-violet-50">{children ?? word}</span>
+    <div
+      className={`pixel-tile flex flex-col items-center text-center ${
+        compact ? 'min-h-16 justify-center gap-0.5 px-1 py-1.5' : 'gap-1 px-1.5 py-2'
+      }`}
+    >
+      <PixelIcon uri={illustration(artName(kind, word))} size={compact ? 24 : 32} />
+      <span
+        className={
+          compact ? 'herbal-tile-word' : 'text-sm leading-tight font-bold text-violet-50'
+        }
+      >
+        {children ?? word}
+      </span>
     </div>
   );
 }

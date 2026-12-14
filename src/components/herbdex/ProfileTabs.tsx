@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Herb } from '@/lib/types';
 import {
   PROFILE_TABS,
+  defaultTabFor,
   lockedSectionsFor,
   rowKey,
   sectionRows,
@@ -37,7 +38,7 @@ import { USE_LABEL } from '@/lib/deck';
 /**
  * THE EXPANDED PROFILE: FOUR TABS, ONE PAGE, ONE SET OF DATA.
  *
- * Field Identification is first and selected by default. Every panel stays MOUNTED and the
+ * Field Identification is first in the bar; the Herbalism tab is the one OPEN by default (see `defaultTabFor`). Every panel stays MOUNTED and the
  * inactive ones are merely `hidden`: the Mastery panel owns the knowledge-check dialog, and
  * unmounting it on a tab change would recreate that dialog underneath itself, the bug this
  * repo has recorded fixing twice. `hidden` also keeps a panel out of the accessibility tree.
@@ -124,7 +125,7 @@ const INNER_ANCHORS: Record<string, ProfileTabId> = {
 };
 
 export function ProfileTabs({ herb, access }: { herb: Herb; access: ProfileAccess }) {
-  const [active, setActive] = useState<ProfileTabId>('field-identification');
+  const [active, setActive] = useState<ProfileTabId>(defaultTabFor(access));
   const root = useRef<HTMLDivElement | null>(null);
 
   // Anything that points at a tab, or at a section inside one, opens that tab and scrolls to it: a deep link on load (#herbal-knowledge), a hash change, a click on a

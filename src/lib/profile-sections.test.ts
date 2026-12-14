@@ -217,8 +217,9 @@ describe('tabs keep every panel mounted', () => {
     expect(tabs).toContain('hidden={tab.id !== active}');
     expect(tabs).not.toMatch(/active === tab\.id\s*&&/);
   });
-  it('selects Field Identification by default and opens a tab from the hash', () => {
-    expect(tabs).toContain("useState<ProfileTabId>('field-identification')");
+  it('opens on Herbalism by default (Field Identification while locked) and opens a tab from the hash', () => {
+    // The bar order is unchanged (Field Identification first); the OPEN tab is `defaultTabFor(access)`.
+    expect(tabs).toContain('useState<ProfileTabId>(defaultTabFor(access))');
     expect(tabs).toContain("addEventListener('hashchange'");
   });
 });
