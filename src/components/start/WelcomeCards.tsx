@@ -123,7 +123,7 @@ export function WelcomeCards() {
         data-running={running ? 'true' : 'false'}
         role="img"
         aria-label={`A spread of ${count} Plantdex cards: ${cards.map((card) => card.commonName).join(', ')}.`}
-        className="relative mx-auto mt-3 h-[17rem] w-full max-w-sm overflow-x-clip select-none [--card-w:8.5rem] [--ring-r:6.5rem]"
+        className="relative mx-auto mt-3 h-[15rem] w-full max-w-sm overflow-x-clip select-none [--card-w:7.5rem] [--ring-r:5.75rem]"
       >
         <ul aria-hidden="true">
           {cards.map((card, index) => {
