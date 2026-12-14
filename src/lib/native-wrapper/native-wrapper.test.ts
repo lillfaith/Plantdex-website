@@ -122,9 +122,11 @@ describe('the wrapper stays out of the static export', () => {
     expect(src).not.toMatch(/saveToGallery:\s*true|Geolocation|CameraSource\.Prompt/);
   });
 
-  it('ships no location permission string and no remote server URL', () => {
+  it('ships exactly one location permission string (when-in-use, for the welcome) and no remote server URL', () => {
     const plist = readFileSync('ios/App/App/Info.plist', 'utf8');
-    expect(plist).not.toMatch(/Location/);
+    // The welcome's one-shot coarse state guess is the ONLY location use. Anything broader stays forbidden.
+    expect([...plist.matchAll(/<key>([^<]*Location[^<]*)<\/key>/g)].map((m) => m[1])).toEqual(['NSLocationWhenInUseUsageDescription']);
+    expect(plist).not.toMatch(/NSLocationAlways|NSLocationAlwaysAndWhenInUse|UIBackgroundModes|NSLocationTemporary/);
     expect(plist).toMatch(/NSCameraUsageDescription/);
     expect(plist).toMatch(/NSPhotoLibraryUsageDescription/);
     expect(strip(readFileSync('capacitor.config.ts', 'utf8'))).not.toMatch(/server\s*:/);

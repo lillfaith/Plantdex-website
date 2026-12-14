@@ -52,16 +52,19 @@ describe('the tour is skippable and accessible', () => {
   });
 });
 
-describe('the Collect and Garden scenes', () => {
+describe('the card slideshow, location and Garden scenes', () => {
   const code = strip(SCENES);
   it('are part of the tour, in order', () => {
     const ids = [...SCENES.matchAll(/id: '([a-z]+)', Component/g)].map((m) => m[1]);
-    expect(ids).toEqual(['welcome', 'discover', 'collect', 'garden', 'board', 'explore']);
+    expect(ids).toEqual(['welcome', 'cards', 'region', 'discover', 'garden', 'board', 'explore']);
   });
 
-  it('flip a picture only: no store, reducer or writer is reachable from the scenes', () => {
-    expect(code).not.toMatch(/herbdex-store|herbdex-reducer|reveals|useHerbdex|discover\(/);
-    expect(code).toContain('aria-pressed={flipped}');
+  it('show pictures only: no store, reducer or writer is reachable from the scenes or the slideshow', () => {
+    const slideshow = strip(readFileSync('src/components/start/WelcomeCards.tsx', 'utf8'));
+    const region = strip(readFileSync('src/components/start/WelcomeRegion.tsx', 'utf8'));
+    for (const text of [code, slideshow, region]) {
+      expect(text).not.toMatch(/herbdex-store|herbdex-reducer|reveals|useHerbdex|discover\(|progression|supabase/);
+    }
   });
 
   it('draw the garden from the real growth stages', () => {

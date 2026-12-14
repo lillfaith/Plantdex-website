@@ -1,24 +1,20 @@
 'use client';
 
 import '@/components/scan/restore-lane2.css';
-import { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import type { ComponentType, ReactNode } from 'react';
 import { PlantSprite } from '../PlantSprite';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { ProfileAvatar } from '../profile/ProfileAvatar';
-import { RarityBadge } from '../herbdex/RarityBadge';
-import { assetPath } from '@/lib/asset-path';
-import { getPrintedCard } from '@/lib/deck';
 import { spriteFor } from '@/lib/plant-sprites';
 import type { GardenStage } from '@/lib/garden';
 import { getAchievement } from '@/lib/achievements';
 import { FIELD_FRAMES } from '@/lib/field-frames';
-import { WELCOME_ACTIONS } from '@/lib/first-run';
+import { WelcomeCards } from './WelcomeCards';
+import { WelcomeRegion } from './WelcomeRegion';
 
 /**
- * The tour's scenes, in order. Five scenes, each drawn to fit a small phone. The shell only knows this list.
+ * The tour's scenes, in order. Seven scenes, each drawn to fit a small phone. The shell only knows this list.
  *
  * Every scene is drawn to fit a 320x568 phone WITHOUT scrolling, and `welcome-tour.test.ts`
  * pins the class budget that keeps it so. None of them awards anything: the rewards on the
@@ -95,7 +91,7 @@ const GREETING_ROW = (() => {
   return { items, shift: (padRight - padLeft) / 2 };
 })();
 
-function Welcome({ onNext, hideStart = false }: SceneProps & { hideStart?: boolean }) {
+function Welcome({ onNext }: SceneProps) {
   return (
     <>
       <p className="text-[0.72rem] font-bold tracking-[0.28em] text-gold-300 uppercase">
@@ -128,16 +124,14 @@ function Welcome({ onNext, hideStart = false }: SceneProps & { hideStart?: boole
         unlock your environment&rsquo;s secrets.
       </p>
       {/* Focus lands here on open, not on Skip: Skip is the least useful first stop. */}
-      {!hideStart && (
-        <button
-          autoFocus
-          type="button"
-          onClick={onNext}
-          className="arcade-key mx-auto mt-5 inline-flex min-h-12 items-center justify-center rounded-full welcome-key px-8 text-sm font-bold tracking-wide uppercase transition-colors"
-        >
-          Start collecting
-        </button>
-      )}
+      <button
+        autoFocus
+        type="button"
+        onClick={onNext}
+        className="arcade-key mx-auto mt-5 inline-flex min-h-12 items-center justify-center rounded-full welcome-key px-8 text-sm font-bold tracking-wide uppercase transition-colors"
+      >
+        Start collecting
+      </button>
     </>
   );
 }
@@ -184,121 +178,6 @@ function Discover() {
   );
 }
 
-
-/*
- * COLLECT. A demonstration card the player can turn over. It is a picture of a printed card
- * and nothing else: this module imports no store, so flipping it cannot record a discovery,
- * pay XP or unlock anything. The back is the real printed back, which is the point.
- */
-function Collect() {
-  const [flipped, setFlipped] = useState(false);
-  // Counts turns so each one mounts fresh sparkles, which play once.
-  const [turns, setTurns] = useState(0);
-  const herb = getPrintedCard(GREETER);
-
-  return (
-    <>
-      <Title>Collect the deck</Title>
-      {herb && (
-        <div className="mt-3">
-          <div className="flip-scene relative mx-auto w-32">
-            <span aria-hidden="true" className="welcome-fan welcome-fan-left" />
-            <span aria-hidden="true" className="welcome-fan welcome-fan-right" />
-            {turns > 0 && (
-              <span key={turns} aria-hidden="true" className="welcome-sparkles">
-                <i /> <i /> <i /> <i /> <i /> <i />
-              </span>
-            )}
-            <button
-              type="button"
-              aria-pressed={flipped}
-              onClick={() => {
-                setFlipped((one) => !one);
-                setTurns((one) => one + 1);
-              }}
-              aria-label={`Example card: ${herb.commonName}. Tap to turn it over.`}
-              className="relative block w-full rounded-[var(--radius-card)]"
-            >
-              <span className={`flip-card shadow-card-lift block ${flipped ? 'flip-card-revealed' : ''}`}>
-                <Image
-                  src={assetPath(herb.image)}
-                  alt=""
-                  aria-hidden="true"
-                  width={800}
-                  height={1295}
-                  className="invisible w-full"
-                />
-                <span className="flip-face">
-                  <Image
-                    src={assetPath(herb.image)}
-                    alt=""
-                    width={800}
-                    height={1295}
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-                <span className="flip-face flip-face-back">
-                  <Image
-                    src={assetPath(herb.backImage)}
-                    alt=""
-                    width={800}
-                    height={1295}
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-              </span>
-            </button>
-          </div>
-          <p className="mt-2 text-xs font-bold tracking-[0.1em] text-gold-300 uppercase">
-            Tap the card to turn it over
-          </p>
-          {/* A demonstration bar. It moves with the flip and is wired to nothing. */}
-          <div aria-hidden="true" className="mx-auto mt-2 flex w-44 items-center gap-2">
-            <span className="text-[0.72rem] font-bold text-gold-300">XP</span>
-            <span className="welcome-xp flex-1">
-              <span className="welcome-xp-fill path-fill" style={{ width: flipped ? '82%' : '28%' }} />
-            </span>
-          </div>
-        </div>
-      )}
-      {/*
-        The card's own printed Healing Traits, one at a time after the turn. A fixed-height
-        slot, so nothing below it moves. Framed as traditional use, never as a claim.
-      */}
-      <div className="mx-auto mt-2 min-h-[4.6rem] max-w-[19rem]" aria-live="polite">
-        {flipped && herb ? (
-          <div key={turns}>
-            <p className="text-[0.72rem] font-bold tracking-[0.08em] text-violet-200 uppercase">
-              Healing Traits
-            </p>
-            <ul className="mt-1.5 flex flex-wrap items-center justify-center gap-1.5">
-              {herb.back.healingTraits.slice(0, 4).map((trait, index) => (
-                <li
-                  key={trait}
-                  className="welcome-trait rounded-full border border-gold-500/60 bg-plum-900/70 px-2.5 py-0.5 text-xs font-bold text-gold-200"
-                  style={{ animationDelay: `${index * 420}ms` }}
-                >
-                  {trait}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          <p className="text-sm leading-relaxed text-violet-100">
-            Every real find unlocks a card with its rarity, XP and more. Turn this one over.
-          </p>
-        )}
-      </div>
-      <ul className="mt-2 flex items-center justify-center gap-1">
-        {(['Common', 'Uncommon', 'Rare', 'Epic'] as const).map((tier) => (
-          <li key={tier}>
-            <RarityBadge rarity={tier} />
-          </li>
-        ))}
-      </ul>
-    </>
-  );
-}
 
 /*
  * GARDEN. Real sprites at the three growth stages, planted in a small bed. The columns say
@@ -482,39 +361,11 @@ function Explore({ returning, onLeave, onTour, tourDone }: SceneProps) {
   );
 }
 
-/**
- * THE ONE MANDATORY SCREEN. Two actions, both leaving the welcome for good; Skip lives in the
- * shell. Everything else the tour used to say is shown at first use of each page, or on request
- * through `SCENES` (the replayable tour). It promises no XP: a first find earns a badge and a
- * profile frame, and the plant's own card pays whatever the ledger says.
- */
-export function FirstWelcome({ onLeave }: Pick<SceneProps, 'onLeave'>) {
-  return (
-    <>
-      <Welcome returning={false} onLeave={onLeave} onNext={onLeave} onTour={onLeave} tourDone hideStart />
-      <Link
-        href={WELCOME_ACTIONS.find}
-        onClick={onLeave}
-        autoFocus
-        className="arcade-key mx-auto mt-5 inline-flex min-h-12 w-full max-w-xs items-center justify-center rounded-full welcome-key px-8 text-sm font-bold tracking-wide uppercase transition-colors"
-      >
-        Find my first plant
-      </Link>
-      <Link
-        href={WELCOME_ACTIONS.explore}
-        onClick={onLeave}
-        className="tap-44 mt-1 inline-flex items-center justify-center text-sm font-bold text-gold-300 underline-offset-2 hover:text-gold-200 hover:underline"
-      >
-        Explore the deck
-      </Link>
-    </>
-  );
-}
-
 export const SCENES: readonly Scene[] = [
   { id: 'welcome', Component: Welcome },
+  { id: 'cards', Component: WelcomeCards },
+  { id: 'region', Component: WelcomeRegion },
   { id: 'discover', Component: Discover },
-  { id: 'collect', Component: Collect },
   { id: 'garden', Component: Garden },
   { id: 'board', Component: Board },
   { id: 'explore', Component: Explore },

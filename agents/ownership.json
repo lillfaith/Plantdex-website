@@ -18,6 +18,23 @@
     {
       "owner": "coordinator",
       "tier": 1,
+      "why": "WELCOME FLOW (owner-requested on TEST, 2026-12-14, exact listed paths): the first-open welcome shows all seven pages again, page 2 is the Home card spread as an automatic slideshow, and page 3 is the one sanctioned, flag-gated (NEXT_PUBLIC_WELCOME_LOCATION, default off) coarse location step. It crosses ui, quests and scan territory and touches Info.plist, so the coordinator carries it. It awards and stores nothing but a confirmed state through the existing region store.",
+      "globs": [
+        "src/components/start/WelcomeIntro.tsx",
+        "src/components/start/WelcomeScenes.tsx",
+        "src/components/start/WelcomeCards.tsx",
+        "src/components/start/WelcomeRegion.tsx",
+        "src/lib/welcome-location.ts",
+        "src/lib/welcome-location.test.ts",
+        "src/lib/welcome-pages.ts",
+        "src/lib/welcome-pages.test.ts",
+        "src/lib/welcome-tour.test.ts",
+        "docs/welcome-location-owner-notes.md"
+      ]
+    },
+    {
+      "owner": "coordinator",
+      "tier": 1,
       "why": "PLANT IN GARDEN (owner-requested on TEST, 2026-12-13, exact listed paths): the one planting moment shared by the discovery reveal and the Seed Shelf. It saves and awards nothing. Also the shared pixel sprout stylesheet used wherever a plant sprite is not drawn yet.",
       "globs": [
         "src/lib/planting.ts",

@@ -20,14 +20,15 @@ import {
 } from '@/lib/first-run';
 import { TOUR_EVENT } from '@/lib/welcome-tour';
 import { startWalkthrough, useWalkthroughDone } from '@/lib/walkthrough';
-import { FirstWelcome, SCENES } from './WelcomeScenes';
+import { SCENES } from './WelcomeScenes';
 
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
  * THE FIRST SCREEN A NEW PLAYER EVER SEES.
  *
- * A short tour of scenes (see `WelcomeScenes`), all skippable, ending on the first objective
- * and what it pays. It can also be opened on purpose through `welcome-tour.ts`, which touches
+ * A short tour of seven pages (see `WelcomeScenes`), all skippable, ending on the first objective
+ * and what it pays. A first-time player sees ALL of them: an earlier build (800e58e8) collapsed the
+ * first run to one page and kept the tour for "Take the tour" only, which is why it felt missing. It can also be opened on purpose through `welcome-tour.ts`, which touches
  * no flag. It is the beginning of a collecting game, so it opens with a creature
  * and a promise rather than a form.
  *
@@ -192,7 +193,6 @@ export function WelcomeIntro() {
       <span aria-hidden="true" className="welcome-frame" />
 
       <header className="relative flex items-center justify-between px-5 pt-5">
-        {requested ? (
         <ol
           aria-label={`Step ${index + 1} of ${SCENES.length}`}
           className="flex items-center gap-1.5 pl-2"
@@ -207,9 +207,6 @@ export function WelcomeIntro() {
             />
           ))}
         </ol>
-        ) : (
-          <span />
-        )}
         <button
           type="button"
           onClick={() => dismiss('skip')}
@@ -222,9 +219,6 @@ export function WelcomeIntro() {
 
       <div className="welcome-scene relative mx-auto w-full max-w-md px-5 text-center">
         <div key={index} className="welcome-scene-in">
-          {!requested ? (
-            <FirstWelcome onLeave={() => dismiss('find')} />
-          ) : (
           <Scene
             returning={discoveredCount > 0}
             onLeave={() => dismiss('find')}
@@ -236,11 +230,10 @@ export function WelcomeIntro() {
             }}
             tourDone={tourDone}
           />
-          )}
         </div>
       </div>
 
-      {requested && !last && index > 0 && (
+      {!last && index > 0 && (
         <footer className="relative mx-auto flex w-full max-w-md items-center gap-3 px-6 pb-6">
           <button
             type="button"

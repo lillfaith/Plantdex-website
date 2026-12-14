@@ -70,6 +70,9 @@ const nextConfig: NextConfig = {
     // imports from the static export. `native-wrapper.test.ts` pins this line.
     NEXT_PUBLIC_NATIVE_WRAPPER: process.env.NEXT_PUBLIC_NATIVE_WRAPPER ?? 'off',
     NEXT_PUBLIC_SCAN_CONSENT: process.env.NEXT_PUBLIC_SCAN_CONSENT ?? 'off',
+    // First-open location step. Literal 'off' unless exactly 'on', so the bundler drops src/lib/welcome-location.ts
+    // (the only geolocation code) from every default build. Pinned by welcome-location.test.ts.
+    NEXT_PUBLIC_WELCOME_LOCATION: process.env.NEXT_PUBLIC_WELCOME_LOCATION === 'on' ? 'on' : 'off',
     NEXT_PUBLIC_MULTI_REGION: process.env.NEXT_PUBLIC_MULTI_REGION ?? 'off',
     NEXT_PUBLIC_EXPANSION_PILOT: process.env.NEXT_PUBLIC_EXPANSION_PILOT ?? 'off',
   },
