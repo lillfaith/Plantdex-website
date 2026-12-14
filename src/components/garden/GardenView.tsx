@@ -172,7 +172,7 @@ export function GardenView() {
   const stageIdx = selectedEntry ? (selectedEntry.stage === 'sprout' ? 0 : selectedEntry.stage === 'growing' ? 1 : 2) : -1;
 
   return (
-    <main id="main" data-ground="midnight" data-restore="v1" data-l2="garden" className="env-play d2-garden mx-auto max-w-[520px]" style={{ paddingBottom: 'var(--d2-clear-b)' }}>
+    <main id="main" data-ground="midnight" data-restore="v1" data-l2="garden" className="env-play d2-garden mx-auto max-w-[520px]">
       <WorldHeader active="garden" />
       {/* THE ENVIRONMENT IS THE PAGE. The approved scene is a single 130x206 pixel painting with six beds; plants stand in
           the beds at the approved sprite scale, and the title sits in its sky. */}

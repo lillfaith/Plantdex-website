@@ -15,7 +15,7 @@ export default function LeaderboardPage() {
     <>
       <PageAtmosphere theme="collection" />
       <FieldBoardView />
-      <div className="mx-auto max-w-xl px-4 pb-28">
+      <div className="mx-auto max-w-xl px-4 pb-6">
         <SupportContactLink subject="Field Board" lead="Report a name from its row on the board, or" />
       </div>
     </>
