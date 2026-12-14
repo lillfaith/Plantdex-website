@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 export default function QuestsPage() {
   if (georgiaQuestPreviewEnabled()) {
     return (
-      <main id="main" data-ground="midnight" data-shade="quests" className="mx-auto max-w-4xl px-4 py-6 max-sm:pt-[2.75rem] sm:py-14">
+      <main id="main" data-ground="midnight" data-shade="quests" className="mx-auto max-w-4xl px-4 py-6 max-sm:pt-[26px] sm:py-14">
         <TrackView event="quest_board_opened" />
         <FieldQuestsTrail />
         <p className="mt-8 text-sm text-violet-300">
@@ -42,7 +42,7 @@ export default function QuestsPage() {
     );
   }
   return (
-    <main id="main" data-ground="midnight" data-shade="quests" className="mx-auto max-w-4xl px-4 py-10 max-sm:pt-[5.5rem] sm:py-14">
+    <main id="main" data-ground="midnight" data-shade="quests" className="mx-auto max-w-4xl px-4 py-10 max-sm:pt-[70px] sm:py-14">
       <PageAtmosphere theme="quests" />
       <TrackView event="quest_board_opened" />
 

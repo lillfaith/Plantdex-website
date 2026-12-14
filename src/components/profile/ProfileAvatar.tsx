@@ -70,7 +70,7 @@ export function ProfileAvatar({
         : size === 'sm'
           ? 'h-14 w-14'
           : size === 'badge'
-            ? 'h-[4.5rem] w-[4.5rem]'
+            ? 'h-[54px] w-[54px]'
             : 'h-9 w-9';
   const radius =
     size === 'xl' ? 'rounded-[2rem]' : size === 'lg' ? 'rounded-[1.4rem]' : size === 'sm' ? 'rounded-xl' : 'rounded-full';
@@ -112,7 +112,7 @@ export function ProfileAvatar({
           <PlantdexIcon
             name="sprout"
             aria-hidden="true"
-            className={`text-violet-400 opacity-70 ${size === 'xs' ? 'text-sm' : size === 'badge' ? 'text-3xl' : 'text-2xl'}`}
+            className={`text-violet-400 opacity-70 ${size === 'xs' ? 'text-sm' : size === 'badge' ? 'text-[24px]' : 'text-2xl'}`}
           />
         )}
       </span>

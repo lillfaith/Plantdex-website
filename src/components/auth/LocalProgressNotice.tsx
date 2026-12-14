@@ -95,31 +95,25 @@ export function LocalProgressNotice() {
   return (
     <aside
       aria-labelledby="local-progress-heading"
-      className="panel relative mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 p-2.5"
+      className="panel relative mb-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-0 px-3 py-2"
     >
-      <div className="min-w-0 flex-[1_1_14rem]">
-        <h2
-          id="local-progress-heading"
-          className="inline text-[0.72rem] font-bold tracking-[0.1em] text-gold-400 uppercase"
-        >
-          Saved on this device
-        </h2>{' '}
-        <p className="inline text-[0.8rem] leading-snug text-violet-200">
-          Your {discoveries} discoveries are stored in this browser only; clearing site data would delete
-          them. An account keeps them safe.
-        </p>
-      </div>
+      <h2 id="local-progress-heading" className="sr-only">
+        Saved on this device
+      </h2>
+      <p className="min-w-0 flex-[1_1_8.5rem] text-[0.78rem] leading-tight text-violet-100">
+        Saved on this device only. An account keeps your finds safe.
+      </p>
       <div className="flex shrink-0 items-center gap-1">
         <Link
           href="/account"
-          className="tap-44 inline-flex min-h-11 items-center rounded-full bg-gold-500 px-3.5 text-sm font-bold text-violet-deep hover:bg-gold-400"
+          className="tap-44 inline-flex min-h-9 items-center rounded-full bg-gold-500 px-3 text-[0.8rem] font-bold text-violet-deep hover:bg-gold-400"
         >
-          Create an account
+          Create account
         </Link>
         <button
           type="button"
           onClick={onDismiss}
-          className="inline-flex min-h-11 items-center rounded-full px-2.5 text-sm font-semibold text-violet-300 hover:text-gold-400"
+          className="inline-flex min-h-11 items-center px-1.5 text-[0.8rem] font-semibold text-violet-300 hover:text-gold-400"
         >
           Not now
         </button>

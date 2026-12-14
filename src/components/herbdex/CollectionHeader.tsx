@@ -115,6 +115,7 @@ export function CollectionHeader() {
           icon={<PixelIcon uri={illustration('cards')} size={24} />}
           value={`${discoveredCount} / ${deckSize}`}
           label="Collected"
+          hint={`in ${CURRENT_COLLECTION.name}`}
         />
         <Stat
           icon={<PixelIcon uri={illustration('leaf')} size={24} />}
@@ -149,13 +150,15 @@ export function CollectionHeader() {
   );
 }
 
-function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {
+function Stat({ icon, value, label, hint }: { icon: React.ReactNode; value: string; label: string; hint?: string }) {
   return (
-    <div className="flex items-center justify-center gap-1.5 px-1">
+    <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 px-1">
       {icon}
-      <div className="min-w-0">
+      <div className="min-w-fit">
         <dd className="text-base leading-none font-extrabold text-violet-50 tabular-nums">{value}</dd>
-        <dt className="mt-0.5 text-[0.72rem] leading-tight text-violet-200">{label}</dt>
+        <dt className="mt-0.5 text-[0.72rem] leading-tight text-violet-200">{label}
+          {hint && <span className="sr-only"> {hint}</span>}
+        </dt>
       </div>
     </div>
   );

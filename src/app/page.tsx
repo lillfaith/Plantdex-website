@@ -73,7 +73,7 @@ export default function HomePage() {
   );
 
   return (
-    <main id="main" data-restore="v1" className="mx-auto max-w-5xl px-4 pt-3 max-sm:pt-[5.5rem] pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-16">
+    <main id="main" data-restore="v1" className="mx-auto max-w-5xl px-4 pt-3 max-sm:pt-[70px] pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-16">
       <PageAtmosphere theme="home" />
       <noscript><style>{`.ff-gate{opacity:1!important}`}</style></noscript>
       <section className="text-center">

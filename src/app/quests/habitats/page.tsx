@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function GeorgiaTrailPage() {
   if (!georgiaQuestPreviewEnabled()) notFound();
   return (
-    <main id="main" data-ground="midnight" data-shade="quests" className="mx-auto max-w-4xl px-4 py-10 max-sm:pt-[5.5rem] sm:py-14">
+    <main id="main" data-ground="midnight" data-shade="quests" className="mx-auto max-w-4xl px-4 py-10 max-sm:pt-[70px] sm:py-14">
       <PageAtmosphere theme="quests" />
       <TrackView event="quest_board_opened" />
       <header>

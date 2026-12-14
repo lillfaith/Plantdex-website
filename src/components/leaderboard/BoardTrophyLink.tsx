@@ -25,7 +25,7 @@ export function BoardTrophyLink() {
       href="/leaderboard"
       aria-label="Field Board"
       aria-current={onBoard ? 'page' : undefined}
-      className={`tap-44 relative z-40 flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full border text-4xl backdrop-blur transition-colors ${
+      className={`tap-44 relative z-40 flex h-[54px] w-[54px] items-center justify-center rounded-full border text-[27px] backdrop-blur transition-colors ${
         onBoard
           ? 'border-gold-500/70 bg-plum-600/90 text-gold-300'
           : 'border-violet-600 bg-plum-950/90 text-gold-300 hover:bg-plum-600/80'
