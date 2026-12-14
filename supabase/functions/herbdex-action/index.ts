@@ -134,7 +134,7 @@ Deno.serve(async (req) => {
         supabase.from('mastered').select('herb_id, mastered_at').eq('user_id', userId),
         supabase.from('research_completions').select('task_id, completed_at').eq('user_id', userId),
         supabase.from('unlocked_achievements').select('achievement_id, unlocked_at').eq('user_id', userId),
-        supabase.from('sightings').select('herb_id, date').eq('user_id', userId),
+        supabase.from('sightings').select('herb_id, date, identification_provider').eq('user_id', userId),
         supabase
           .from('research_daily_offers')
           .select('task_id, board_day')
@@ -159,6 +159,7 @@ Deno.serve(async (req) => {
         (sightings.data ?? []).map((row) => ({
           herbId: (row as { herb_id?: unknown }).herb_id,
           date: (row as { date?: unknown }).date,
+          identificationProvider: (row as { identification_provider?: unknown }).identification_provider,
         })),
       );
       return { state, sightingCounts, offers: (offers.data ?? []) as OfferRow[] };

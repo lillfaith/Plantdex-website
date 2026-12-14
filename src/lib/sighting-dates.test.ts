@@ -36,9 +36,26 @@ describe('sighting dates', () => {
 
   it('the authoritative server path reads the date and applies the same rule', () => {
     const fn = readFileSync('supabase/functions/herbdex-action/index.ts', 'utf8');
-    expect(fn).toContain("select('herb_id, date')");
+    expect(fn).toContain("select('herb_id, date, identification_provider')");
     expect(fn).toContain('countCountableSightings');
     const migration = readFileSync('supabase/migrations/0021_sighting_date_not_future.sql', 'utf8');
     expect(migration).toMatch(/WRITTEN, NOT APPLIED/);
+  });
+});
+
+describe('lookup-only notes', () => {
+  it('are ignored by the shared counter, and the server reads the column that carries the mark', () => {
+    const counts = countCountableSightings(
+      [
+        { herbId: HERB, date: '2026-12-01', identificationProvider: 'plantnet+lookup' },
+        { herbId: HERB, date: '2026-12-01', identificationProvider: 'plantnet' },
+        { herbId: HERB, date: '2026-12-01' },
+      ],
+      NOW,
+    );
+    expect(counts[HERB]).toBe(2);
+    const edge = readFileSync('supabase/functions/herbdex-action/index.ts', 'utf8');
+    expect(edge).toContain("select('herb_id, date, identification_provider')");
+    expect(edge).toContain('identificationProvider:');
   });
 });

@@ -221,8 +221,21 @@ export type NewRemoteSighting = Omit<NewSighting, 'photoId'> & { photoFile?: Fil
 export async function addRemoteSighting(
   userId: string,
   input: NewRemoteSighting,
+  fixedId?: string,
 ): Promise<Sighting> {
-  const id = newSightingId();
+  /*
+   * A DETERMINISTIC ID MAKES A SECOND SAVE OF THE SAME OBSERVATION A NO-OP. The primary key is the real guard (the
+   * insert below would be refused), but it is checked first so that nothing is uploaded to Storage for a row that
+   * will not be written, and so the caller gets the row that exists rather than an error for a repeat tap.
+   */
+  if (fixedId && supabase) {
+    const held = cache?.find((s) => s.id === fixedId);
+    if (held && loadedForUser === userId) return held;
+    const { data } = await supabase.from('sightings').select('*').eq('user_id', userId).eq('id', fixedId).maybeSingle();
+    const existing = data ? rowToSighting(data as Record<string, unknown>) : null;
+    if (existing) return existing;
+  }
+  const id = fixedId ?? newSightingId();
   const createdAt = new Date().toISOString();
   let photoPath: string | undefined;
 

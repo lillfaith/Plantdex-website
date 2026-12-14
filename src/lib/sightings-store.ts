@@ -27,12 +27,24 @@ export function useSightingCounts(): Record<string, number> {
 
 export interface LogSightingInput extends Omit<NewSighting, 'photoId'> {
   photo?: File | null;
+  /**
+   * A deterministic id for an observation that has one (a scan). A repeat call with the same id returns the row
+   * already written instead of a second row, so a double tap can never count twice.
+   */
+  id?: string;
 }
 
 export function useSightingsStore(herbId?: string): {
   sightings: Sighting[];
   addSighting: (input: LogSightingInput) => Promise<Sighting>;
   removeSighting: (id: string) => Promise<void>;
+  /**
+   * Re-write a row under the SAME id, to attach a photo or note to a sighting already written for this scan.
+   * `sightings` has no update policy (a row is write-once, so a player cannot rewrite what mastery was derived from),
+   * so this is delete-then-insert of ONE row: the count of sightings is unchanged, and if the insert fails the
+   * original row is put back rather than leaving the journal one entry short.
+   */
+  replaceSighting: (previous: Sighting, input: LogSightingInput) => Promise<Sighting>;
 } {
   const { user } = useAuth();
   const local = useLocalSightings(herbId);
@@ -40,8 +52,8 @@ export function useSightingsStore(herbId?: string): {
 
   const addSighting = useCallback(
     async (input: LogSightingInput): Promise<Sighting> => {
-      const { photo, ...rest } = input;
-      if (user) return addRemoteSighting(user.id, { ...rest, photoFile: photo });
+      const { photo, id, ...rest } = input;
+      if (user) return addRemoteSighting(user.id, { ...rest, photoFile: photo }, id);
 
       let photoId: string | undefined;
       if (photo) {
@@ -53,7 +65,7 @@ export function useSightingsStore(herbId?: string): {
           photoId = undefined;
         }
       }
-      return addLocalSighting({ ...rest, photoId });
+      return addLocalSighting({ ...rest, photoId }, id);
     },
     [user],
   );
@@ -63,5 +75,26 @@ export function useSightingsStore(herbId?: string): {
     [user],
   );
 
-  return { sightings: user ? remote : local, addSighting, removeSighting };
+  const replaceSighting = useCallback(
+    async (previous: Sighting, input: LogSightingInput): Promise<Sighting> => {
+      await removeSighting(previous.id);
+      try {
+        return await addSighting({ ...input, id: previous.id });
+      } catch (error) {
+        // Put the original back (it never carried a photo that matters: the photo is what is being added).
+        try {
+          const restore: LogSightingInput = { ...previous };
+          delete (restore as { photoId?: string }).photoId;
+          delete (restore as { createdAt?: string }).createdAt;
+          await addSighting(restore);
+        } catch {
+          // Nothing more can be done here; the original error is the one to report.
+        }
+        throw error;
+      }
+    },
+    [addSighting, removeSighting],
+  );
+
+  return { sightings: user ? remote : local, addSighting, removeSighting, replaceSighting };
 }
