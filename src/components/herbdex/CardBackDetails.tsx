@@ -11,6 +11,8 @@ import { isFieldCard } from '@/lib/field-cards';
 import { MICRO_LABEL } from '../ui/accents';
 import { GlossaryTermLink } from '../learn/GlossaryTermLink';
 import { ContaminationNote } from '../SafetyNotice';
+import { findTerm } from '@/lib/glossary';
+import './herbal-compact.css';
 
 /**
  * The six sections printed on the back of every card.
@@ -66,12 +68,13 @@ export function UsablePartsSection({ herb }: { herb: Herb }) {
   const parts = herb.back.usableParts;
   if (!parts.length) return null;
   return (
-    <HerbalPanel id="parts-heading" icon="leaf" title={BACK_SECTION_LABEL.usableParts}>
-      <div className="space-y-2 px-2 pb-2">
-        <ul className="grid grid-cols-2 gap-1.5">
+    <HerbalPanel id="parts-heading" icon="leaf" title={BACK_SECTION_LABEL.usableParts} compact>
+      <div className="px-1.5 pb-2">
+        {/* Columns are sized from the tile's own minimum, so a whole word always fits on one line. */}
+        <ul className="herbal-tile-grid herbal-tile-grid--parts">
           {parts.map((part) => (
             <li key={part}>
-              <ArtTile kind="part" word={part} />
+              <ArtTile kind="part" word={part} compact />
             </li>
           ))}
         </ul>
@@ -90,7 +93,11 @@ export function PartsAndPreparations({ herb }: { herb: Herb }) {
   const hasPreps = herb.back.preparations.length > 0;
   return (
     <div>
-      <div className={hasParts && hasPreps ? 'grid grid-cols-[5fr_7fr] items-start gap-2' : ''}>
+      {/* Side by side while both fit; the preparations drop under the parts (at 320px, or with larger text) rather than squeezing either heading or word. */}
+      <div
+        data-testid="parts-preps-pair"
+        className={hasParts && hasPreps ? 'herbal-pair' : ''}
+      >
         <UsablePartsSection herb={herb} />
         <PreparationsSection herb={herb} />
       </div>
@@ -117,26 +124,34 @@ export function PreparationsSection({ herb }: { herb: Herb }) {
   const preparations = herb.back.preparations;
   if (!preparations.length) return null;
   return (
-    <HerbalPanel id="prep-heading" icon="mortar" title={BACK_SECTION_LABEL.preparations}>
-      <ul className="grid grid-cols-2 gap-1.5 px-2 pb-2">
+    <HerbalPanel id="prep-heading" icon="mortar" title={BACK_SECTION_LABEL.preparations} compact>
+      <ul className="herbal-tile-grid herbal-tile-grid--preps px-1.5 pb-2">
         {preparations.map((prep) => {
           const entry = PREPARATION_GUIDE.find((candidate) => candidate.match.test(prep));
+          const hasDefinition = Boolean(findTerm(prep));
           return (
             <li
               key={prep}
-              className="pixel-tile flex flex-col items-center gap-0.5 px-1 py-2 text-center"
+              className="pixel-tile flex flex-col items-center px-0.5 pt-1.5 pb-0.5 text-center"
             >
-              <PixelIcon uri={illustration(artFor(PREP_ART, prep))} size={32} />
-              <span className="text-xs leading-tight font-bold text-violet-50">
-                <Term>{prep}</Term>
-              </span>
-              {entry?.guide && (
-                <Link
-                  href={`/learn/preparations#${entry.guide}`}
-                  className="inline-flex min-h-8 items-center px-2 text-[0.72rem] font-semibold text-violet-200 underline underline-offset-2 hover:text-gold-300"
+              <PixelIcon uri={illustration(artFor(PREP_ART, prep))} size={24} />
+              <span className="herbal-tile-word">{prep}</span>
+              {/* The guide link and its "?" definition sit together on one short row at the foot of the tile. */}
+              {(entry?.guide || hasDefinition) && (
+                <span
+                  data-testid="prep-guide-row"
+                  className="mt-auto flex min-h-5 items-center justify-center gap-1.5 [&>button]:ml-0"
                 >
-                  Guide
-                </Link>
+                  {entry?.guide && (
+                    <Link
+                      href={`/learn/preparations#${entry.guide}`}
+                      className="inline-flex min-h-5 items-center whitespace-nowrap text-[0.72rem] [overflow-wrap:normal] font-semibold text-violet-200 underline underline-offset-2 hover:text-gold-300"
+                    >
+                      Guide
+                    </Link>
+                  )}
+                  <GlossaryTermLink word={prep} />
+                </span>
               )}
             </li>
           );
@@ -231,12 +246,17 @@ export function TasteAromaSection({ herb }: { herb: Herb }) {
     <HerbalPanel id="profile-heading" icon="taste" title="Taste &amp; aroma">
       <div className="space-y-1.5 px-2 pb-2">
         {strips.map((strip) => (
-          <div key={strip.key} className="herbal-strip flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="flex items-center gap-1 text-[0.72rem] font-extrabold tracking-wide text-violet-200 uppercase">
+          /* Both strips share ONE structure, whatever the words: line 1 is the label, line 2 the values, both centred. It used to be a wrapping row, so a short taste sat on one line while a longer aroma took two. */
+          <div
+            key={strip.key}
+            data-testid={`${strip.key}-strip`}
+            className="herbal-strip flex flex-col items-center gap-1 text-center"
+          >
+            <span className="flex items-center justify-center gap-1 text-[0.72rem] font-extrabold tracking-wide text-violet-200 uppercase">
               <PixelIcon uri={illustration(strip.icon)} size={22} />
               {strip.label}
             </span>
-            <ul className="flex flex-wrap gap-x-3 gap-y-0.5 text-sm font-bold text-violet-50">
+            <ul className="flex flex-wrap justify-center gap-x-3 gap-y-0.5 text-sm font-bold text-violet-50">
               {strip.items.map((item) => (
                 <li key={item}>
                   <Term>{item}</Term>

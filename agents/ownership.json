@@ -61,6 +61,19 @@
     {
       "owner": "coordinator",
       "tier": 1,
+      "why": "HERBALISM TAB POLISH (owner-requested on TEST, 2026-12-14, exact listed paths): the plant profile opens on the Herbalism tab; the Preparations heading, tiles, Guide link, Flower word and the Taste/Aromatic pair are re-laid-out together. Presentation only: no botanical content, safety wording or progression moves.",
+      "globs": [
+        "src/components/herbdex/CardBackDetails.tsx",
+        "src/components/herbdex/HerbalVisuals.tsx",
+        "src/components/herbdex/herbal-compact.css",
+        "src/components/herbdex/herbalism-layout.test.tsx",
+        "src/lib/profile-sections.ts",
+        "src/lib/profile-sections.test.ts"
+      ]
+    },
+    {
+      "owner": "coordinator",
+      "tier": 1,
       "why": "PLANT IN GARDEN (owner-requested on TEST, 2026-12-13, exact listed paths): the one planting moment shared by the discovery reveal and the Seed Shelf. It saves and awards nothing. Also the shared pixel sprout stylesheet used wherever a plant sprite is not drawn yet.",
       "globs": [
         "src/lib/planting.ts",

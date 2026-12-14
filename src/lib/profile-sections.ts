@@ -50,7 +50,7 @@ export type ProfileSectionId = (typeof PROFILE_SECTION_IDS)[number];
 
 /**
  * THE FOUR TABS OF THE EXPANDED PROFILE, in the order they appear, owner-approved. Field
- * Identification is first and is the selected tab by default; it supersedes the earlier
+ * Identification is first in the bar (the Herbalism tab is the one OPEN by default, see `defaultTabFor`); it supersedes the earlier
  * "traditional use first" sandwich. `label` is the full heading (shown inside each panel); `short` is the tab-button text on a phone. `hash` is the native anchor that opens the tab, so the
  * Learn library and the card view can deep-link to it with no extra route.
  */
@@ -61,6 +61,18 @@ export const PROFILE_TABS = [
   { id: 'your-progress', label: 'Your Progress', short: 'Progress' },
 ] as const;
 export type ProfileTabId = (typeof PROFILE_TABS)[number]['id'];
+
+/**
+ * THE TAB A PROFILE OPENS ON. The Herbalism tab, for anyone who can read the card (a find, a
+ * reveal or an XP unlock). A plant that is still locked opens on Field Identification instead:
+ * its Herbalism tab holds only a one-line "unlocks when you find this plant" placeholder, while
+ * identification, lookalikes and habitat are open to everyone and are what somebody standing
+ * in front of an unknown plant needs. A deep link (#field-identification, #card-mastery ...)
+ * still wins, because the hash effect below runs after this initial state.
+ */
+export function defaultTabFor(access: ProfileAccess): ProfileTabId {
+  return access === 'locked' ? 'field-identification' : 'herbal-knowledge';
+}
 
 /**
  * How wide a band is set.
