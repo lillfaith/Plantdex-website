@@ -36,14 +36,39 @@ export function isCountableSightingDate(date: unknown, now: Date): boolean {
   return date <= latestCountableDate(now);
 }
 
-/** Per-herb counts over only the sightings whose date may count. */
+/**
+ * A JOURNAL NOTE SAVED FROM A SCAN THAT WAS NOT AN IN-APP CAMERA OBSERVATION (a library photo, or a scan with the
+ * camera pilot off) is a note and nothing more: it must never be what masters a card.
+ *
+ * WHERE THE MARK LIVES. `sightings` has no channel column, and adding one is a migration the owner has not asked
+ * for. The one free-text column that describes how a row was produced is `identification_provider`, which nothing
+ * else reads for any decision, so the mark is a reserved suffix on it (`plantnet+lookup`). It round-trips through the
+ * existing insert, the export and the import with no schema change, and `countCountableSightings` below is the
+ * single place every client count AND `herbdex-action` (which re-derives mastery from the rows) reads it. Replace it
+ * with a real column when the owner approves a migration; `isLookupOnly` is the only reader to change.
+ */
+export const LOOKUP_ONLY_SUFFIX = '+lookup';
+
+/** `provider` tagged as a lookup-only note. Idempotent. */
+export function markLookupOnly(provider: string | undefined): string {
+  const base = (provider ?? 'unknown').trim() || 'unknown';
+  return base.endsWith(LOOKUP_ONLY_SUFFIX) ? base : `${base}${LOOKUP_ONLY_SUFFIX}`;
+}
+
+/** Whether a row was saved as a lookup-only note and so may not count toward mastery or research. */
+export function isLookupOnly(identificationProvider: unknown): boolean {
+  return typeof identificationProvider === 'string' && identificationProvider.endsWith(LOOKUP_ONLY_SUFFIX);
+}
+
+/** Per-herb counts over only the sightings whose date may count (and that are not lookup-only notes). */
 export function countCountableSightings(
-  rows: ReadonlyArray<{ herbId: unknown; date: unknown }>,
+  rows: ReadonlyArray<{ herbId: unknown; date: unknown; identificationProvider?: unknown }>,
   now: Date = new Date(),
 ): Record<string, number> {
   const counts: Record<string, number> = {};
   for (const row of rows) {
     if (typeof row.herbId !== 'string' || !isCountableSightingDate(row.date, now)) continue;
+    if (isLookupOnly(row.identificationProvider)) continue;
     counts[row.herbId] = (counts[row.herbId] ?? 0) + 1;
   }
   return counts;

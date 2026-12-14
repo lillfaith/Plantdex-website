@@ -353,3 +353,53 @@ describe('camera location metadata is never stored', () => {
     expect(REMOTE_SIGHTINGS).toContain('if (prepared) {');
   });
 });
+
+describe('a saved photo carries no camera metadata', () => {
+  /*
+   * `createImageBitmap` and `<canvas>` do not exist under vitest, so the browser half is stubbed with the one thing a
+   * real canvas guarantees: it re-encodes PIXELS and nothing else. What this pins is that `prepareImage` returns the
+   * canvas output and never the input bytes. The real-browser run (a GPS-tagged JPEG through the scan save flow, read
+   * back from IndexedDB) is recorded in the lane report.
+   */
+  it('turns a JPEG with EXIF GPS into bytes with no Exif segment and no GPS tags', async () => {
+    const sharp = (await import('sharp')).default;
+    const raw = { width: 64, height: 48, channels: 3 as const };
+    const pixels = Buffer.alloc(64 * 48 * 3, 128);
+    const withGps = await sharp(pixels, { raw })
+      .jpeg()
+      .withExif({
+        IFD0: { Make: 'TestCam' },
+        IFD3: { GPSLatitudeRef: 'N', GPSLatitude: '33/1 45/1 12/1', GPSLongitudeRef: 'W', GPSLongitude: '84/1 23/1 30/1' },
+      })
+      .toBuffer();
+    // Sanity: the input really carries what the test says it strips.
+    expect(withGps.includes(Buffer.from('Exif\0\0'))).toBe(true);
+    expect(withGps.includes(Buffer.from('GPS'))).toBe(false); // tag NAMES are not in the bytes, so look for the coordinates' rationals instead
+    expect(withGps.includes(Buffer.from([0x00, 0x00, 0x00, 0x21, 0x00, 0x00, 0x00, 0x01]))).toBe(true); // 33/1
+
+    const { vi } = await import('vitest');
+    const encode = async () => new Blob([new Uint8Array(await sharp(pixels, { raw }).jpeg().toBuffer())], { type: 'image/jpeg' });
+    vi.stubGlobal('createImageBitmap', async () => ({ width: 64, height: 48, close: () => undefined }));
+    vi.stubGlobal('document', {
+      createElement: () => ({
+        width: 0,
+        height: 0,
+        getContext: () => ({ drawImage: () => undefined }),
+        toBlob: (cb: (b: Blob | null) => void) => void encode().then(cb),
+      }),
+    });
+    try {
+      const file = new File([new Uint8Array(withGps)], 'gps.jpg', { type: 'image/jpeg' });
+      const { blob } = await prepareImage(file, KEEP_PROFILE);
+      const out = Buffer.from(await blob.arrayBuffer());
+      expect(out.subarray(0, 2).equals(Buffer.from([0xff, 0xd8]))).toBe(true);
+      expect(out.includes(Buffer.from('Exif\0\0'))).toBe(false);
+      expect(out.includes(Buffer.from('TestCam'))).toBe(false);
+      expect(out.equals(withGps)).toBe(false);
+      // No APP1 segment at all (0xFFE1) in the first segments.
+      expect(out.includes(Buffer.from([0xff, 0xe1]))).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});

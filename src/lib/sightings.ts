@@ -169,10 +169,19 @@ function commit(next: Sighting[]): void {
   for (const listener of listeners) listener();
 }
 
-export function addSighting(input: NewSighting): Sighting {
+/**
+ * @param id Optional DETERMINISTIC id. A caller that can name the observation a row belongs to (a scan) passes one, and
+ * a second call with the same id returns the row already held instead of writing another: that is what makes
+ * "Save to Field notes" tapped twice one sighting rather than two. Omitted, ids stay random exactly as before.
+ */
+export function addSighting(input: NewSighting, id?: string): Sighting {
+  if (id) {
+    const held = read().find((s) => s.id === id);
+    if (held) return held;
+  }
   const sighting: Sighting = {
     ...input,
-    id: `sighting_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+    id: id ?? `sighting_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
     createdAt: new Date().toISOString(),
   };
   commit([...read(), sighting]);

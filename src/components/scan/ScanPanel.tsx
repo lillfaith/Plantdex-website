@@ -38,6 +38,8 @@ import { QuestScanReturn } from '../quests/QuestScanReturn';
 import { IdentifyTraitsPanel } from './IdentifyTraitsPanel';
 import { ScanCaution } from './ScanCaution';
 import { ScanOutcome } from './ScanOutcome';
+import { SaveToFieldNotes } from './SaveToFieldNotes';
+import { fieldNoteId, newObservationKey } from '@/lib/field-notes-save';
 import { ScanCollectGate } from './ScanCollectGate';
 import { ScanOutcomeNotice, ScanReviewActions } from './ScanReviewActions';
 import { confirmFlight, confirmKey, confirmOutcomeKind, withReturnTo, type ScanOutcomeKind } from '@/lib/scan-first-find';
@@ -133,6 +135,15 @@ export function ScanPanel() {
   /* The card whose confirm was refused, and a key that remounts the camera slots for a fresh start. */
   const [refusedHerbId, setRefusedHerbId] = useState<string | null>(null);
   const [cameraKey, setCameraKey] = useState(0);
+  /*
+   * THE PHOTOGRAPHS THAT WERE SENT, and a key for THIS observation, both captured when the scan ran. The slots stay
+   * editable while the answer is on screen, so "Save to Field notes" must read what was identified, not what is in the
+   * slots now. The key is the server's observation id when there is one; the fallback is minted per run. Either way one
+   * observation has one journal id (`fieldNoteId`), which is what stops the confirm path and the save path writing two
+   * rows for the same scan.
+   */
+  const [sentPhotos, setSentPhotos] = useState<ObservationPhoto[]>([]);
+  const [runKey, setRunKey] = useState('');
   /*
    * THE CAPTURE SESSION lives in `scan-session-holder` (module level, memory only, one per account),
    * not in this component: a ref here was forgotten on every navigation and every remount, and each
@@ -363,6 +374,8 @@ export function ScanPanel() {
        * already had one — advice about a set that is no longer the set that was identified.
        */
       setSentOrgans(photos.map((photo) => photo.organ));
+      setSentPhotos(photos);
+      setRunKey(newObservationKey());
       const channel = channelForPhotos(photos);
       setSentChannel(channel);
       setReceiptNote(null);
@@ -527,6 +540,7 @@ export function ScanPanel() {
        * in UTC. IT DOES NOT MASTER THE CARD BY ITSELF: `qualifiesForMastery` needs `learned`.
        */
       void addSighting({
+        id: fieldNoteId(result?.observationId ?? runKey),
         herbId: herb.id,
         date: localDateKey(),
         ...observedTaxonFields(candidate, result?.provider),
@@ -558,7 +572,7 @@ export function ScanPanel() {
         confirmFlight.end(flightKey, succeeded);
       }
     },
-    [addSighting, discover, isDiscovered, result, scanId, sentChannel, user],
+    [addSighting, discover, isDiscovered, result, runKey, scanId, sentChannel, user],
   );
 
   /*
@@ -1467,6 +1481,21 @@ export function ScanPanel() {
               </div>
             );
           })()}
+        {/*
+          OPTIONAL, AND QUIET: keep a photo and a note in Field notes. Offered once an answer exists, before or after
+          the find is recorded, and it writes the same journal row either way (see `fieldNoteId`).
+        */}
+        {result && !staleRefusal && result.candidates.length > 0 && sentPhotos.length > 0 && (
+          <SaveToFieldNotes
+            key={result.observationId ?? runKey}
+            candidates={result.candidates}
+            confirmedHerbId={confirmed?.herbId ?? null}
+            photos={sentPhotos}
+            channel={sentChannel}
+            provider={result.provider}
+            observationKey={result.observationId ?? runKey}
+          />
+        )}
         {/* Opened from the Georgia trail: a quiet way back for every kind of result. Display-only; it reads nothing the scan uses. */}
         {(result || confirmed || confirmBlock) && <QuestScanReturn />}
       </div>
