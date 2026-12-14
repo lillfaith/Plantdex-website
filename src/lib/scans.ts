@@ -9,6 +9,7 @@ import {
   type ScanCandidate,
   type ScanOutcome,
 } from './plant-match';
+import { idLocationHintEnabled } from './id-location-hint';
 import type { NewSighting } from './sightings';
 import { ANONYMOUS_CONSENT_SCOPE, browserConsentStorage, mayTransmit } from './scan-consent';
 
@@ -300,7 +301,8 @@ export async function identifyPlant(
    * 0.1 degree grid (~11 km) and rounded again by `shareablePoint`; never a fresh reading, and never the photograph's metadata, which the
    * re-encode above still removes. No area, or a state-only one, appends nothing and the request is unchanged.
    */
-  const hint = await shareablePoint();
+  // OFF unless the build says `on`: the vendor's retention of a coordinate is unverified, so by default no point leaves the device with a scan.
+  const hint = idLocationHintEnabled() ? await shareablePoint() : null;
   if (hint) {
     form.append('hint_lat', coarseText(hint.lat));
     form.append('hint_lon', coarseText(hint.lon));

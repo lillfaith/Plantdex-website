@@ -5,6 +5,9 @@ import { LegalPage, LegalSection, LegalTable, OwnerGap } from '@/components/lega
 import { donationDestination, isDonationConfigured } from '@/lib/support';
 
 const LOCATION_ON = process.env.NEXT_PUBLIC_WELCOME_LOCATION === 'on';
+// Whether a scan carries the rounded area to the identification vendor. Off by default (the vendor's retention is unverified), and then this
+// page makes no claim that location improves identification and says plainly that the area does not go with scans.
+const ID_HINT_ON = process.env.NEXT_PUBLIC_ID_LOCATION_HINT === 'on';
 
 export const metadata: Metadata = {
   title: 'Privacy',
@@ -195,8 +198,8 @@ export default function PrivacyPage() {
           <div data-location-disclosure>
             <p>
               Plantdex can use your <strong className="text-violet-100">approximate location</strong>. It is optional: the
-              welcome asks, after explaining why, and &ldquo;Not now&rdquo; is always available. If you decline, or the phone
-              cannot say, you choose your state (and, if you like, a nearby city or a town name) yourself, and the whole app
+              welcome lets you set it up automatically (only then does your phone ask) or choose your area yourself, and you can
+              skip the page. If you decline, or the phone cannot say, you choose your state (and, if you like, a nearby city or a town name) yourself, and the whole app
               works the same.
             </p>
             <LegalTable
@@ -209,7 +212,9 @@ export default function PrivacyPage() {
                 {
                   term: 'Why',
                   detail:
-                    'To choose your region for you, to write accurate \u201cWhile You Were Away\u201d weather notes, to match your Garden\u2019s weather and time of day, and as a hint that can improve plant identification.',
+                    ID_HINT_ON
+                      ? 'To choose your region for you, to write accurate \u201cWhile You Were Away\u201d weather notes, to match your Garden\u2019s weather and time of day, and as a hint that can improve plant identification.'
+                      : 'To choose your region for you, to write accurate \u201cWhile You Were Away\u201d weather notes, and to match your Garden\u2019s weather and time of day. It is not used to identify plants.',
                 },
                 {
                   term: 'Where it is kept',
@@ -219,12 +224,16 @@ export default function PrivacyPage() {
                 {
                   term: 'Where it goes',
                   detail:
-                    'The same rounded point is sent with a weather request to our own weather function, which asks the US National Weather Service (a public service) for the nearest station. It is sent with a scan to our own identification function, which passes it to the plant identification service we use. Only that service\u2019s plant.id option can use it; the PlantNet option ignores it. It is sent only while you have a saved area that includes a point.',
+                    ID_HINT_ON
+                      ? 'The same rounded point is sent with a weather request to our own weather function, which asks the US National Weather Service (a public service) for the nearest station. It is sent with a scan to our own identification function, which passes it to the plant identification service we use. Only that service\u2019s plant.id option can use it; the PlantNet option ignores it. It is sent only while you have a saved area that includes a point.'
+                      : 'The same rounded point is sent with a weather request to our own weather function, which asks the US National Weather Service (a public service) for the nearest station. It is sent only while you have a saved area that includes a point. It is not sent with your photographs to the plant identification service.',
                 },
                 {
                   term: 'How long',
                   detail:
-                    'Our functions do not store it. The weather cache is keyed by a grid square about 11 km across and holds sky readings with no account, device or person attached. The identification service may keep what it receives under its own terms, together with the photographs you scan. On your device it stays until you remove it.',
+                    ID_HINT_ON
+                      ? 'Our functions do not store it. The weather cache is keyed by a grid square about 11 km across and holds sky readings with no account, device or person attached. The identification service may keep what it receives under its own terms, together with the photographs you scan. On your device it stays until you remove it.'
+                      : 'Our functions do not store it. The weather cache is keyed by a grid square about 11 km across and holds sky readings with no account, device or person attached. On your device it stays until you remove it.',
                 },
                 {
                   term: 'Turning it off',
@@ -234,7 +243,7 @@ export default function PrivacyPage() {
                 {
                   term: 'What it is not used for',
                   detail:
-                    'Not for tracking, not for advertising, not sold, and not combined with anything else to follow you. If you allowed it, the app may quietly refresh the area when it opens, at most once a day, and only while the phone already allows it. It never asks again if you said Not now.',
+                    'Not for tracking, not for advertising, not sold, and not combined with anything else to follow you. If you allowed it, the app may quietly refresh the area when it opens, at most once a day, and only while the phone already allows it. It never asks again if you chose your area yourself or declined.',
                 },
               ]}
             />

@@ -1,7 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { getPrintedCard } from './deck';
-import { nextSlide, WELCOME_SLIDE_MS, WELCOME_SLIDESHOW_CARDS } from './welcome-pages';
+import herbsData from '../data/herbs.json';
+import {
+  nextSlide,
+  slideTraits,
+  WELCOME_SLIDE_MIN_MS,
+  WELCOME_SLIDE_MS,
+  WELCOME_SLIDESHOW_CARDS,
+  WELCOME_TRAITS_NOTE,
+  WELCOME_TRAITS_PER_CARD,
+} from './welcome-pages';
 
 const strip = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 const HOME = readFileSync('src/app/page.tsx', 'utf8');
@@ -23,7 +32,7 @@ describe('the welcome slideshow', () => {
     expect(nextSlide(0, 5)).toBe(1);
     expect(nextSlide(4, 5)).toBe(0);
     expect(nextSlide(3, 0)).toBe(0);
-    expect(WELCOME_SLIDE_MS).toBeGreaterThanOrEqual(2000);
+    expect(WELCOME_SLIDE_MS).toBeGreaterThanOrEqual(WELCOME_SLIDE_MIN_MS);
   });
 
   it('respects reduced motion, a hidden tab, and does not loop forever', () => {
@@ -55,5 +64,86 @@ describe('a first-time player gets the whole welcome', () => {
     // Skip and Back carry the 44px hit-area utility; Next is a 48px key.
     expect(INTRO.match(/tap-44/g)?.length).toBeGreaterThanOrEqual(2);
     expect(INTRO).toMatch(/min-h-12[^"]*[^"]*welcome-key/);
+  });
+});
+
+describe('the traits that pop up with each card', () => {
+  const raw = (Array.isArray(herbsData) ? herbsData : (herbsData as { herbs: unknown[] }).herbs) as {
+    id: string;
+    back: { healingTraits: string[] };
+  }[];
+
+  it('every shown trait is, verbatim, one of that card\'s own printed Healing Traits', () => {
+    for (const id of WELCOME_SLIDESHOW_CARDS) {
+      const printed = raw.find((herb) => herb.id === id)!.back.healingTraits;
+      const shown = slideTraits(getPrintedCard(id)!);
+      expect(shown.length, id).toBeGreaterThan(0);
+      for (const trait of shown) expect(printed, `${id}: ${trait}`).toContain(trait);
+    }
+  });
+
+  it('shows at most two, and they are the first two as printed, in order', () => {
+    expect(WELCOME_TRAITS_PER_CARD).toBe(2);
+    for (const id of WELCOME_SLIDESHOW_CARDS) {
+      const printed = raw.find((herb) => herb.id === id)!.back.healingTraits;
+      expect(slideTraits(getPrintedCard(id)!)).toEqual(printed.slice(0, 2));
+    }
+    expect(slideTraits({ back: { healingTraits: [] } })).toEqual([]);
+    expect(slideTraits({ back: { healingTraits: ['Only one'] } })).toEqual(['Only one']);
+    expect(slideTraits({ back: { healingTraits: ['A', 'B', 'C'] } })).toEqual(['A', 'B']);
+  });
+
+  it('frames them as traditional use, never as a claim, and invents no wording of its own', () => {
+    expect(WELCOME_TRAITS_NOTE).toMatch(/Traditional use, not medical advice/);
+    expect(CARDS).toContain('WELCOME_TRAITS_LABEL');
+    expect(CARDS).toContain('slideTraits(front)');
+    // The component never types a trait, and never reads one from anywhere but the card in front.
+    expect(CARDS).not.toMatch(/healingTraits/);
+    expect(CARDS).not.toMatch(/treat|cure|heal(?!ing)|relieve/i);
+  });
+
+  it('sits in a FIXED-HEIGHT area, so 0, 1 or 2 traits never move the layout', () => {
+    const area = CARDS.match(/<div data-welcome-traits className="([^"]*)"/)![1]!;
+    expect(area).toMatch(/\bh-\[[0-9.]+rem\]/);
+    expect(area).not.toMatch(/\bmin-h-|\bh-auto|\bh-fit/);
+    expect(area).toContain('overflow-hidden');
+    // The area is always rendered; only its list changes, and the list is keyed by card.
+    expect(CARDS).toContain('<ul key={front?.id} data-welcome-trait-list');
+  });
+
+  it('gives time to read: at least 4.5 s a card, and no timer while paused', () => {
+    expect(WELCOME_SLIDE_MS).toBeGreaterThanOrEqual(4500);
+    expect(CARDS).toContain('const running = !reduced && !paused && turnsLeft > 0');
+    // Stepping by hand also pauses, so the timer cannot carry a reading player on.
+    expect(CARDS).toMatch(/const step = useCallback\(\(\) => \{[\s\S]*?setPaused\(true\)/);
+  });
+
+  it('under reduced motion shows a still deck with the current card\'s traits: no timer, no animation', () => {
+    expect(CARDS).toContain('!reduced && !paused');
+    const css = readFileSync('src/app/globals.css', 'utf8');
+    const blocks = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/g)].map((m) => m[1]!).join('\n');
+    expect(blocks).toMatch(/\.welcome-trait \{\s*animation: none;/);
+    // The pop-in plays once and is never infinite.
+    const trait = css.match(/@utility welcome-trait \{([\s\S]*?)\}/)![1]!;
+    expect(trait).not.toMatch(/infinite/);
+  });
+});
+
+describe('the pages are the original six, in their original order, plus the location page', () => {
+  const scenes = readFileSync('src/components/start/WelcomeScenes.tsx', 'utf8');
+  it('orders the scenes as before 800e58e8, with only the location page added', () => {
+    const ids = [...scenes.matchAll(/id: '([a-z]+)', Component/g)].map((m) => m[1]);
+    // The original ids were welcome, discover, collect, garden, board, explore; `cards` is the slideshow version of `collect`.
+    expect(ids.filter((id) => id !== 'region')).toEqual(['welcome', 'discover', 'cards', 'garden', 'board', 'explore']);
+    expect(ids.filter((id) => id === 'region')).toHaveLength(1);
+    expect(ids).toHaveLength(7);
+  });
+
+  it('keeps the original titles', () => {
+    for (const title of ['Welcome to Plantdex', 'Photograph. Check. Record.', 'Grow your garden', 'Meet the Field Board']) {
+      expect(scenes, title).toContain(title);
+    }
+    expect(CARDS).toContain('Collect the deck');
+    expect(scenes).toContain("returning ? 'Find something new' : 'Your First Find'");
   });
 });

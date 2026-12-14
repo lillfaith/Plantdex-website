@@ -80,6 +80,12 @@ const PROVIDER_ID = (Deno.env.get('PLANT_IDENTIFICATION_PROVIDER') ?? 'plantnet'
  * never in it — there is no id to match, and no account for the row to belong to.
  */
 const COMPARISON_ON = (Deno.env.get('IDENTIFICATION_COMPARISON') ?? '').trim() === 'on';
+/**
+ * THE LOCATION HINT IS INERT UNLESS THIS SAYS `on`. Whether plant.id (Kindwise) retains a coordinate sent with a photograph has not
+ * been verified, so the default is that `hint_lat` / `hint_lon` are IGNORED even when a client sends them. Turning it on is the owner's
+ * decision after reading the vendor's retention terms (see docs/privacy-app-store-checklist.md).
+ */
+const LOCATION_HINT_ON = (Deno.env.get('IDENTIFY_LOCATION_HINT') ?? '').trim() === 'on';
 const COMPARISON_USER_IDS = new Set(
   (Deno.env.get('IDENTIFICATION_COMPARISON_USER_IDS') ?? '')
     .split(',')
@@ -658,9 +664,9 @@ Deno.serve(async (req: Request) => {
    * THE OPTIONAL COARSE HINT. `hint_lat` / `hint_lon` are form fields the app sends only when the player has a saved home area (their
    * consent to this use). They are parsed from text strictly, rounded to 0.1 degree (about 11 km) HERE regardless of what was sent, and
    * handed to plant.id only (PlantNet's identify call has no place to put one, so it ignores it). A malformed hint is dropped and the scan
-   * proceeds without it. It is not stored: nothing below writes it to a scan, a comparison row or a log.
+   * proceeds without it. With `IDENTIFY_LOCATION_HINT` unset (the default) the fields are ignored altogether. It is not stored: nothing below writes it to a scan, a comparison row or a log.
    */
-  const hint = coarsePointFromText(form.get('hint_lat'), form.get('hint_lon'));
+  const hint = LOCATION_HINT_ON ? coarsePointFromText(form.get('hint_lat'), form.get('hint_lon')) : null;
 
   const run = (id: 'plantnet' | 'plantid', key: string) =>
     id === 'plantid' ? identifyWithPlantId(images, key, hint) : identifyWithPlantNet(images, key);

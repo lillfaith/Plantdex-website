@@ -11,6 +11,8 @@ import {
   hasAcknowledged,
   isConsentEnforced,
 } from '@/lib/scan-consent';
+import { idLocationHintConsentSentence } from '@/lib/id-location-hint';
+import { useHomeArea } from '@/state/useHomeArea';
 
 /**
  * Whether the player has acknowledged where photos go, for THIS account (or this device, signed
@@ -79,6 +81,8 @@ export function ProviderConsent({
 }) {
   const [agreed, setAgreed] = useState(false);
   const noun = photoCount === 1 ? 'photo' : 'photos';
+  const { area } = useHomeArea();
+  const hintSentence = idLocationHintConsentSentence(area?.lat !== undefined && area?.lon !== undefined);
   return (
     <div className="scan-sheet-backdrop" data-consent-sheet="true">
       <section
@@ -95,6 +99,7 @@ export function ProviderConsent({
           Send {photoCount} {noun}?
         </h3>
         <p className="scan-sheet__body">{consentBodyFor(process.env.NEXT_PUBLIC_IDENTIFICATION_PROVIDER)}</p>
+        {hintSentence && <p className="scan-sheet__body" data-consent-location-hint="true">{hintSentence}</p>}
         <p>
           <Link href={CONSENT_PRIVACY_HREF} className="scan-sheet__link">
             Privacy Policy

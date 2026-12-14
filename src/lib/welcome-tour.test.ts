@@ -56,7 +56,7 @@ describe('the card slideshow, location and Garden scenes', () => {
   const code = strip(SCENES);
   it('are part of the tour, in order', () => {
     const ids = [...SCENES.matchAll(/id: '([a-z]+)', Component/g)].map((m) => m[1]);
-    expect(ids).toEqual(['welcome', 'cards', 'region', 'discover', 'garden', 'board', 'explore']);
+    expect(ids).toEqual(['welcome', 'discover', 'cards', 'garden', 'region', 'board', 'explore']);
   });
 
   it('show pictures only: no store, reducer or writer is reachable from the scenes or the slideshow', () => {
@@ -81,5 +81,31 @@ describe('a tall slide can be scrolled to its top', () => {
     expect(code).toMatch(/justify-content:\s*flex-start/);
     expect(code).toMatch(/& > \* \{\s*margin-block:\s*auto;/);
     expect(code).toMatch(/overflow-y:\s*auto/);
+  });
+});
+
+describe('the location page opens with a choice and never dead-ends', () => {
+  const region = strip(readFileSync('src/components/start/WelcomeRegion.tsx', 'utf8'));
+  it('has one dominant automatic key and a plain text manual link, and no "Not now"', () => {
+    expect(region).toContain('Set up automatically (recommended)');
+    expect(region).toContain('Choose my area myself');
+    expect(region).not.toMatch(/Not now|You can skip this|Nothing here is required|Allow location/);
+    const auto = region.indexOf('Set up automatically (recommended)');
+    const key = region.slice(region.lastIndexOf('<button', auto), auto);
+    expect(key).toContain('arcade-key');
+    const manual = region.indexOf('Choose my area myself');
+    const link = region.slice(region.lastIndexOf('<button', manual), manual);
+    expect(link).not.toMatch(/arcade-key|border|bg-/);
+  });
+  it('asks the phone only from the automatic key, and any non-answer opens the manual picker', () => {
+    expect(region.match(/readCoarseState\(\)/g)).toHaveLength(2); // the definition and the one call
+    expect(region).toMatch(/const result = await readCoarseState\(\)/);
+    expect(region).toMatch(/setPhase\(\{ step: 'manual', why: result\.kind === 'state' \? 'unavailable' : result\.kind \}\)/);
+    expect(region).toContain("setPhase({ step: 'manual', why: 'chosen' })");
+  });
+  it('says one sentence about data, recommends it, and names local weather only when Garden weather is on', () => {
+    expect(region).toContain('your location data is never sold');
+    expect(region).toContain('We recommend this for a better experience');
+    expect(region).toContain("process.env.NEXT_PUBLIC_GARDEN_WEATHER === 'on'");
   });
 });

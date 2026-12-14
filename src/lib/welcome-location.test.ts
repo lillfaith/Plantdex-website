@@ -141,7 +141,7 @@ describe('a coordinate has nowhere to go', () => {
   it('asks only when a button is tapped, never on mount', () => {
     const region = strip(readFileSync('src/components/start/WelcomeRegion.tsx', 'utf8'));
     // The only effect loads the lazy city list; the OS prompt sits behind a tap.
-    expect(region).toMatch(/onClick=\{\(\) => void allowLocation\(\)\}/);
+    expect(region).toMatch(/onClick=\{\(\) => void setUpAutomatically\(\)\}/);
     expect(region).not.toMatch(/localStorage|fetch\(|latitude|longitude|coords/);
   });
 

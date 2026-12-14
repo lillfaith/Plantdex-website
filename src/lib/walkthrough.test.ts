@@ -205,7 +205,7 @@ describe('how the tour is reached', () => {
 
   it('leaves the intro itself, its first-find rewards and its scenes alone', () => {
     const ids = [...scenes.matchAll(/id: '([a-z]+)', Component/g)].map((m) => m[1]);
-    expect(ids).toEqual(['welcome', 'cards', 'region', 'discover', 'garden', 'board', 'explore']);
+    expect(ids).toEqual(['welcome', 'discover', 'cards', 'garden', 'region', 'board', 'explore']);
     expect(scenes).toContain('!returning && badge && amberRing');
     expect(scenes).toContain('Your First Find');
   });

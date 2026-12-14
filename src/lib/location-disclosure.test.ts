@@ -57,11 +57,12 @@ describe('the privacy page and the privacy manifest agree with the code', () => 
   it('discloses every element when location is on, and keeps the old denial only when it is off', () => {
     const on = page.slice(page.indexOf('data-location-disclosure'), page.indexOf(') : ('));
     for (const phrase of [
-      'approximate location', 'optional', 'Not now', 'one decimal of a degree', 'about 11 km',
+      'approximate location', 'optional', 'set it up automatically', 'choose your area yourself', 'one decimal of a degree', 'about 11 km',
       'While You Were Away', 'identification', 'On your device only', 'weather function', 'National Weather Service', 'plant identification service',
       'Our functions do not store it', 'Remove next to Location', 'Not for tracking, not for advertising',
     ]) expect(on, phrase).toContain(phrase);
     expect(page).toContain("process.env.NEXT_PUBLIC_WELCOME_LOCATION === 'on'");
+    expect(page).not.toContain('Not now');
     expect(page).toContain('does not use your device&rsquo;s location');
   });
   it('the code does what the page says: no server copy of the area, no analytics property, one profile control', () => {
@@ -79,6 +80,20 @@ describe('the privacy page and the privacy manifest agree with the code', () => 
   it('the purpose string names the uses', () => {
     const plist = read('ios/App/App/Info.plist');
     const text = plist.match(/NSLocationWhenInUseUsageDescription<\/key>\s*<string>([^<]*)</)![1]!;
-    for (const word of ['approximate', 'Allow location', 'region', 'weather', 'identification']) expect(text).toContain(word);
+    for (const word of ['approximate', 'Set up automatically', 'region', 'weather', 'never sold', '7 miles']) expect(text).toContain(word);
+    // The hint is off by default, so the string must not promise a use that does not happen.
+    expect(text).not.toMatch(/identif/i);
+    expect(text).not.toContain('Allow location');
+  });
+
+  it('claims no identification benefit unless the hint is switched on, and says so either way', () => {
+    expect(page).toContain("process.env.NEXT_PUBLIC_ID_LOCATION_HINT === 'on'");
+    const off = [...page.matchAll(/: '([^']*)',/g)].map((m) => m[1]!).join('\n');
+    expect(off).toContain('It is not used to identify plants.');
+    expect(off).toContain('It is not sent with your photographs to the plant identification service.');
+    // Every sentence promising identification help sits in the `ID_HINT_ON ?` branch, never the default one.
+    for (const m of page.matchAll(/ID_HINT_ON\s*\?\s*'([^']*)'\s*:\s*'([^']*)'/g)) {
+      expect(m[2]!).not.toMatch(/improve plant identification|passes it to the plant identification service/);
+    }
   });
 });

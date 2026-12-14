@@ -73,6 +73,9 @@ const nextConfig: NextConfig = {
     // First-open location step. Literal 'off' unless exactly 'on', so the bundler drops src/lib/welcome-location.ts
     // (the only geolocation code) from every default build. Pinned by welcome-location.test.ts.
     NEXT_PUBLIC_WELCOME_LOCATION: process.env.NEXT_PUBLIC_WELCOME_LOCATION === 'on' ? 'on' : 'off',
+    // Whether a scan may carry the rounded area to the identification vendor. Literal 'off' unless exactly 'on'. The vendor's retention is
+    // unverified, so this stays off until the owner has checked it. Pinned by id-location-hint.test.ts.
+    NEXT_PUBLIC_ID_LOCATION_HINT: process.env.NEXT_PUBLIC_ID_LOCATION_HINT === 'on' ? 'on' : 'off',
     NEXT_PUBLIC_MULTI_REGION: process.env.NEXT_PUBLIC_MULTI_REGION ?? 'off',
     NEXT_PUBLIC_EXPANSION_PILOT: process.env.NEXT_PUBLIC_EXPANSION_PILOT ?? 'off',
   },
