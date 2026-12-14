@@ -106,7 +106,7 @@ export function ProgressHeader() {
       */}
       {ready && progress.xp === 0 && (
         <p className="mt-1.5 text-xs text-violet-400">
-          Earn XP by exploring and completing Field Research. Higher levels unlock digital
+          Earn XP by finding and learning plants. Higher levels unlock digital
           Field Cards.
         </p>
       )}

@@ -5,7 +5,6 @@ import { PlantSprite } from '@/components/PlantSprite';
 import { SeedPacket } from '@/components/seedshelf/SeedPacket';
 import { track } from '@/lib/analytics';
 import { getAchievement } from '@/lib/achievements';
-import { ScanResearchFeedback } from './ScanResearchFeedback';
 import { EquivalentSpeciesNotice } from '../EquivalentSpeciesNotice';
 import type { PacketRecipe } from '@/lib/seed-packet';
 
@@ -99,11 +98,9 @@ export function ScanOutcome(props: ScanOutcomeProps) {
    * So once the celebration has spoken, this becomes a receipt: what was added, and the way
    * to go and look at it. One line, one link.
    *
-   * WHAT STAYS, AND WHY IT IS NOT A REPEAT. `ScanResearchFeedback` renders below. The
-   * celebration does not show Field Research at all — no task rows, no counts — so a task
-   * that moved or completed is genuinely earned progress shown NOWHERE else. Dropping it to
-   * make this shorter would hide a reward rather than de-duplicate one, and it is silent in
-   * the common case where nothing moved.
+   * (There used to be a per-task Field Research readout under this receipt. The Field
+   * Research page and every surface that reported it are gone; research still completes
+   * silently in the engine.)
    * ─────────────────────────────────────────────────────────────────────────
    */
   if (props.kind === 'card' && props.celebrated) {
@@ -132,7 +129,6 @@ export function ScanOutcome(props: ScanOutcomeProps) {
             anchorName={props.scientificName}
           />
         )}
-        <ScanResearchFeedback herbId={props.herbId} since={props.confirmedAt} />
       </section>
     );
   }
@@ -285,21 +281,6 @@ export function ScanOutcome(props: ScanOutcomeProps) {
           >
             {card ? 'Open its card' : 'View Seed Shelf'} &rarr;
           </Link>
-
-          {/*
-            WHAT THIS FIND DID TO FIELD RESEARCH, when it did anything.
-
-            BELOW the onward link, not above it. Placed first, its own "View Field Research"
-            link became the first thing in the panel and the primary action — opening the card
-            you just collected — was pushed under a secondary one. The rule this panel was
-            built on is one obvious next step; research is the reason to come back, not the
-            thing to do right now.
-
-            It reads the outcome reconciliation actually recorded rather than deriving a
-            second answer, and renders nothing at all when no task moved — which is the
-            common case and must stay silent.
-          */}
-          {card && <ScanResearchFeedback herbId={props.herbId} since={props.confirmedAt} />}
         </div>
       </div>
     </section>

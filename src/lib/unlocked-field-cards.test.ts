@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   ANONYMOUS_SCOPE,
@@ -160,20 +160,6 @@ describe('"new" means the crossing that just happened', () => {
   });
 });
 
-describe('the panel is bound to the account, not to the device', () => {
-  it('passes a scope to the store rather than taking the default', () => {
-    /*
-     * Read from the source because the default argument makes the mistake invisible:
-     * `useFieldCardUnlocks()` compiles, type-checks and renders — it just reads the
-     * signed-out device's record while somebody is signed in, which is the exact failure
-     * the per-account key exists to prevent.
-     */
-    const source = readFileSync('src/components/research/FieldCardReward.tsx', 'utf8');
-    expect(source).toMatch(/useFieldCardUnlocks\(scope\)/);
-    expect(source).toMatch(/const scope = user\?\.id \?\? ANONYMOUS_SCOPE/);
-  });
-});
-
 /**
  * THE CROSSING IS RECORDED WHERE IT HAPPENS, NOT WHERE IT IS DISPLAYED.
  *
@@ -214,10 +200,10 @@ describe('an unlock records without the research panel ever mounting', () => {
 
     // And exactly one place writes it. Two writers would double-fire the analytics event and
     // make "which one announced it" depend on render order.
-    const panel = readFileSync('src/components/research/FieldCardReward.tsx', 'utf8');
-    expect(panel, 'the panel records unlocks again as well as the provider').not.toContain(
-      'recordUnlocks(',
-    );
+    const writers = readdirSync('src/components', { recursive: true, encoding: 'utf8' })
+      .filter((file) => /\.tsx$/.test(file))
+      .filter((file) => readFileSync(`src/components/${file}`, 'utf8').includes('recordUnlocks('));
+    expect(writers, 'a component records unlocks as well as the provider').toEqual([]);
   });
 
   it('grants no discovery and no mastery, wherever it is called from', () => {

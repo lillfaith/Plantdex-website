@@ -54,7 +54,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
   // Every collectible card (Collection 01 plus any active expansion); equals the printed 45 in a default build.
   const found = overallProgress(state);
 
-  // Field Research is not a Home state: it lives under Explore -> Research. The Home choice is mastery, the trail, or a plain scan.
+  // Field Research is not a Home state and has no screen. The Home choice is mastery, the trail, or a plain scan.
   const input = { state, researchActive: false };
   const which = homeStateFor(input);
   const waiting = homeWaiting(input).filter((w) => w !== which).slice(0, 2);

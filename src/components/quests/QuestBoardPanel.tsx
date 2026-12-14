@@ -91,8 +91,8 @@ function PlantChip({
             height={179}
             loading="lazy"
             /*
-              The chip variant, 112px, is what `/herbdex/research` uses for a strip this
-              size. Naming the 400px thumbnail here would ship four times the bytes to draw
+              The chip variant, 112px, is what a strip this size
+              should use. Naming the 400px thumbnail here would ship four times the bytes to draw
               the same pixels, which is the one lever `images.unoptimized` leaves available.
             */
             className={`h-full w-full object-cover ${found ? '' : 'opacity-40 grayscale'}`}

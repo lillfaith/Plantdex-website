@@ -123,11 +123,8 @@ export function DiscoveryCelebration({
    *
    * This closes a real gap. `recordUnlocks` runs in `HerbdexProvider`, which wraps every
    * page, so a crossing was RECORDED wherever it happened — but `justUnlocked` is read by
-   * `FieldCardReward`, mounted on /herbdex/research alone. So crossing 600 XP by confirming
-   * a find on /scan granted the card in silence, and the next visit to Field Research
-   * announced a card earned on a different walk as though it had just been won. The
-   * provider's own comment says this was fixed by moving the recording; only half of it
-   * moved. The announcement never did.
+   * the old Field Research panel, which has since been removed. This celebration is now
+   * the one place a crossing is announced, at the moment it happens.
    *
    * `slotsCrossedBetween` is a set difference over XP, which is why there is nothing to
    * invalidate: a repeat discovery awards nothing so the difference is empty, and a card
@@ -234,14 +231,10 @@ export function DiscoveryCelebration({
     return () => timers.forEach(clearTimeout);
   }, [leveledUp, skipped]);
 
-  const { state: herbdexState, stageOf, ready, lastResearch } = useHerbdex();
-  // Field Research that THIS find completed: what the provider's reconcile recorded after the celebration mounted (a few seconds' grace
-  // for the discovery that opened it). Read, never recomputed; zero when nothing moved.
+  const { state: herbdexState, stageOf, ready } = useHerbdex();
   // Opened from the Georgia trail? Then the reward may say what the trail gained (only when it did) and offers the way back.
   const questOrigin = useQuestOrigin();
   const questLine = questOrigin && result.awarded ? questAdvance(herbdexState.discoveries, herb.id)?.line ?? null : null;
-  const [openedAt] = useState(() => Date.now());
-  const researchMoved = lastResearch && lastResearch.at >= openedAt - 5000 ? lastResearch.completedResearchIds.length : 0;
   // Across every collectible card, so finding an expansion card moves the count it is shown against.
   const { discovered: discoveredCount, total: collectibleTotal } = overallProgress(herbdexState);
   const inGarden = tracksMastery(herb.id);
@@ -716,11 +709,6 @@ export function DiscoveryCelebration({
             {questLine && (
               <p className="mt-1 text-xs font-semibold text-violet-200" data-celebration-quest="true">
                 Georgia Habitat Trail: <b className="text-[#FFE45C]">{questLine}</b>
-              </p>
-            )}
-            {!inGarden && researchMoved > 0 && (
-              <p className="mt-1 text-xs font-semibold text-violet-200" data-celebration-research="true">
-                Field Research advanced: {researchMoved === 1 ? 'a task' : `${researchMoved} tasks`} completed
               </p>
             )}
           </section>

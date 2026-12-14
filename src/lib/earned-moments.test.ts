@@ -15,16 +15,15 @@ import {
 } from './earned-moments-store';
 import { emptyState } from './herbdex-state';
 
-const snap = (level: number, m: string[] = [], r: string[] = []): EarnedSnapshot => ({
+const snap = (level: number, m: string[] = []): EarnedSnapshot => ({
   level,
   masteredIds: m,
-  researchIds: r,
 });
 const none = new Set<string>();
 
 describe('deriveEarnedMoments', () => {
   it('fires nothing when nothing moved', () => {
-    expect(deriveEarnedMoments(snap(2, ['a'], ['t']), snap(2, ['a'], ['t']), none)).toEqual([]);
+    expect(deriveEarnedMoments(snap(2, ['a']), snap(2, ['a']), none)).toEqual([]);
   });
   it('one level-up per crossing, and two levels at once is one moment to the final level', () => {
     const [one] = deriveEarnedMoments(snap(1), snap(2), none);
@@ -32,9 +31,9 @@ describe('deriveEarnedMoments', () => {
     const many = deriveEarnedMoments(snap(1), snap(3), none);
     expect(many).toEqual([{ id: 'level-up:3', kind: 'level-up', fromLevel: 1, toLevel: 3 }]);
   });
-  it('one mastery per new id and research ids once', () => {
-    const out = deriveEarnedMoments(snap(1, ['a']), snap(1, ['a', 'b'], ['t']), none);
-    expect(out.map((m) => m.id)).toEqual(['mastery:b', 'research:t']);
+  it('one mastery per new id, and a research completion is never a moment', () => {
+    const out = deriveEarnedMoments(snap(1, ['a']), snap(1, ['a', 'b']), none);
+    expect(out.map((m) => m.id)).toEqual(['mastery:b']);
   });
   it('drops announced ids', () => {
     const out = deriveEarnedMoments(snap(1), snap(2, ['b']), new Set([levelUpId(2)]));
@@ -46,7 +45,6 @@ describe('deriveEarnedMoments', () => {
   it('snapshotOf an empty state is level 1-ish with no ids', () => {
     const s = snapshotOf(emptyState());
     expect(s.masteredIds).toEqual([]);
-    expect(s.researchIds).toEqual([]);
   });
 });
 
@@ -54,7 +52,7 @@ describe('earned moments store', () => {
   beforeEach(() => resetEarnedMoments());
 
   it('the first snapshot is the baseline and fires nothing', () => {
-    expect(observeSnapshot('u1', snap(4, ['a'], ['t']))).toEqual([]);
+    expect(observeSnapshot('u1', snap(4, ['a']))).toEqual([]);
     expect(pendingEarnedMoments()).toEqual([]);
   });
   it('queues real crossings oldest first and acknowledge removes and ledgers them', () => {

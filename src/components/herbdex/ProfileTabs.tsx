@@ -29,7 +29,7 @@ import { FieldNoteSources } from '../ui/FieldNoteSources';
 import { TrailStopNote } from '../quests/TrailStopNote';
 import { MySightings } from '../journal/MySightings';
 import { LookalikeCompare, ReferencePhotos } from './ReferencePhotos';
-import { FieldResearchRow, JourneyPanel, LockedJourney } from './JourneyPanels';
+import { JourneyPanel, LockedJourney } from './JourneyPanels';
 import { HabitatChips } from '../game/HabitatChip';
 import { HerbalHero, PixelIcon } from './HerbalVisuals';
 import { traitBadge, type TraitGlyph } from '@/lib/pixel-icons';
@@ -343,7 +343,6 @@ export function ProfileTabs({ herb, access }: { herb: Herb; access: ProfileAcces
             {tab.id === 'herbal-knowledge' && access !== 'locked' && (
               <ForagingSafetyFooter herb={herb} />
             )}
-            {tab.id === 'your-progress' && access === 'discovered' && <FieldResearchRow />}
             {placeholder && (
               <p className="rounded-xl border border-violet-700 bg-plum-900/40 p-4 text-sm text-violet-200">
                 {placeholder}

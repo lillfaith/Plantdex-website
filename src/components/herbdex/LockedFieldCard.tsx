@@ -65,10 +65,10 @@ export function LockedFieldCard({
       </p>
 
       <Link
-        href="/herbdex/research"
+        href="/herbdex/#field-cards-heading"
         className="mt-5 inline-flex min-h-11 items-center text-sm font-bold text-gold-400 underline underline-offset-2 hover:text-gold-300"
       >
-        Earn XP in Field Research &rarr;
+        See all Field Cards &rarr;
       </Link>
     </div>
   );

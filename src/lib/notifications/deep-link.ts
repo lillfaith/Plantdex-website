@@ -9,7 +9,6 @@ const STATIC_ROUTES = new Set([
   '/leaderboard',
   '/seasons',
   '/scan',
-  '/herbdex/research',
   '/seed-shelf',
   '/profile',
   '/#card-of-the-day',

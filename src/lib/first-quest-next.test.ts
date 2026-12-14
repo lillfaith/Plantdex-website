@@ -5,15 +5,14 @@ import { emptyState } from './storage';
 import { PRINTED_CARDS } from './deck';
 import { FIELD_CARDS } from './field-cards';
 import { habitatOf } from './habitat';
-import { STANDING_TASKS, buildWorld } from './research';
 import { MAX_ACTIONS, whatsNext } from './first-quest-next';
 import type { HerbdexState } from './types';
 
 const at = '2026-01-01T00:00:00.000Z';
 const herb = PRINTED_CARDS[0]!;
 
-function run(state: HerbdexState, herbId: string, sightings: Record<string, number> = {}) {
-  return whatsNext({ herbId, state, world: buildWorld(state, sightings), tasks: STANDING_TASKS });
+function run(state: HerbdexState, herbId: string) {
+  return whatsNext({ herbId, state });
 }
 const found = (id: string, base = emptyState()) => applyDiscovery(base, id, at).state;
 
@@ -24,7 +23,7 @@ describe('whatsNext choice logic', () => {
   });
 
   it('first discovery: derived from the count, leads with Learn, shows the loop', () => {
-    const result = run(found(herb.id), herb.id, { [herb.id]: 0 })!;
+    const result = run(found(herb.id), herb.id)!;
     expect(result.first).toBe(true);
     expect(result.loop.map((s) => s.label)).toEqual(['Discover', 'Learn', 'Explore']);
     expect(result.actions[0]!.kind).toBe('learn');
@@ -48,19 +47,16 @@ describe('whatsNext choice logic', () => {
   it('mastered: no learn or master action remains', () => {
     let state = applyLearned(found(herb.id), herb.id, at).state;
     state = reconcileMastery(state, { [herb.id]: 1 }, at).state;
-    const kinds = run(state, herb.id, { [herb.id]: 1 })!.actions.map((a) => a.kind);
+    const kinds = run(state, herb.id)!.actions.map((a) => a.kind);
     expect(kinds).not.toContain('learn');
     expect(kinds).not.toContain('master');
     expect(kinds.length).toBeGreaterThan(0);
   });
 
-  it('research: reports real numbers from progressForTask for a task this find advanced', () => {
-    const result = run(found(herb.id), herb.id)!;
-    const research = result.actions.find((a) => a.kind === 'research');
-    expect(research).toBeDefined();
-    expect(research!.progress!.current).toBeGreaterThan(0);
-    expect(research!.progress!.target).toBeGreaterThan(research!.progress!.current);
-    expect(research!.detail).toBe(`${research!.progress!.current} of ${research!.progress!.target} done in Field Research.`);
+  it('never offers a Field Research action: that screen is gone', () => {
+    const kinds = run(found(herb.id), herb.id)!.actions.map((a) => a.kind as string);
+    expect(kinds).not.toContain('research');
+    for (const action of run(found(herb.id), herb.id)!.actions) expect(action.href).not.toMatch(/research/);
   });
 
   it('explore: counts what is left in the same habitat and never names a card', () => {

@@ -7,7 +7,6 @@ import { useHerbdex } from '@/state/HerbdexProvider';
 import { PlantSprite } from '../PlantSprite';
 import { PlantdexIcon, type IconName } from '../icons/PlantdexIcon';
 import { XpBar } from '../game/XpBar';
-import { ResearchTeaser } from '../research/ResearchTeaser';
 
 /**
  * THE LOCKED AND OPEN STATES OF THE CHALLENGES AND PROGRESS TABS.
@@ -80,7 +79,7 @@ export function LockedJourney({
   );
 }
 
-/** The discovered Progress tab: the journey, XP, then the field log and Field Research. */
+/** The discovered Progress tab: the journey, XP, then the field log. */
 export function JourneyPanel({ herb }: { herb: Herb }) {
   const { ready, state, stageOf, progress } = useHerbdex();
   const stage = ready ? stageOf(herb.id) : null;
@@ -137,8 +136,4 @@ export function JourneyPanel({ herb }: { herb: Herb }) {
       </div>
     </section>
   );
-}
-
-export function FieldResearchRow() {
-  return <ResearchTeaser />;
 }
