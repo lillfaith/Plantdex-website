@@ -22,7 +22,14 @@
       "globs": [
         "src/lib/planting.ts",
         "src/lib/planting.test.ts",
-        "src/components/sprout.css"
+        "src/components/sprout.css",
+        "src/lib/load-speed.test.ts",
+        "src/lib/garden-sky.ts",
+        "src/lib/garden-sky.test.ts",
+        "src/lib/garden-weather.ts",
+        "src/lib/garden-weather.test.ts",
+        "src/lib/garden-next-step.ts",
+        "src/lib/garden-next-step.test.ts"
       ]
     },
     {
