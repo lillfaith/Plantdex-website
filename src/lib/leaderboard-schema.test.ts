@@ -8,8 +8,9 @@ import {
   MIN_QUALIFYING_NOTE,
   SCORING_TASK_PREFIXES,
   paysChallengePoints,
+  scoreFromRecords,
 } from './leaderboard';
-import { STANDING_TASKS, buildWorld, pickDailyTasks } from './research';
+import { RESEARCH_RETIRED, STANDING_TASKS, buildWorld, pickDailyTasks } from './research';
 import { emptyState } from './herbdex-state';
 
 /**
@@ -234,5 +235,39 @@ describe('the standings function is locked down', () => {
       );
     }
     expect(SQL).toMatch(/language sql\s+stable/);
+  });
+});
+
+describe('Field Research is retired: no new completion row, nothing earned is touched', () => {
+  const RETIRED = readFileSync(
+    join(import.meta.dirname, '..', '..', 'supabase', 'migrations', '0027_research_retired.sql'),
+    'utf8',
+  );
+  const CODE = RETIRED.replace(/--[^\n]*/g, '');
+
+  it('the client and the shared reducer agree it is retired', () => {
+    expect(RESEARCH_RETIRED).toBe(true);
+  });
+
+  it('0027 skips every new insert before the daily gate sees it, and writes nothing else', () => {
+    expect(CODE).toMatch(/create trigger research_00_retired_trg\s+before insert on public\.research_completions/);
+    expect(CODE).toMatch(/for each row execute function public\.research_retired_gate\(\)/);
+    expect(/create or replace function public\.research_retired_gate\(\)[\s\S]*?begin\s+return null;\s+end/.test(CODE)).toBe(true);
+    // Sorts before 0017's research_daily_gate_trg, which is what lets it decide first.
+    expect('research_00_retired_trg' < 'research_daily_gate_trg').toBe(true);
+  });
+
+  it('0027 never rewrites, deletes or rescoring-touches an earned row or the board function', () => {
+    for (const forbidden of ['delete from', 'update public', 'truncate', 'leaderboard_standings', 'drop table']) {
+      expect(CODE.toLowerCase(), forbidden).not.toContain(forbidden);
+    }
+  });
+
+  it('existing completions still score on both sides: the points and the prefix match are unchanged', () => {
+    expect(LEADERBOARD_POINTS.challenge).toBe(100);
+    expect(LATEST).toMatch(/\* 100\)/);
+    const empty = emptyState();
+    const earned = { ...empty, research: { 'collection:backyard': '2026-01-01T00:00:00.000Z', 'daily:find:x': '2026-01-01T00:00:00.000Z' } };
+    expect(scoreFromRecords(earned, []).challengePoints).toBe(100);
   });
 });

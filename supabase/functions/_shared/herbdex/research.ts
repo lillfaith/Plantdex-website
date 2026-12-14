@@ -28,6 +28,23 @@ import { hash, seeded, shuffle } from './rng.ts';
  * playing. A task that has been offered stays open until it is done.
  */
 
+/**
+ * FIELD RESEARCH IS RETIRED: IT RECORDS NOTHING NEW. Owner decision, 2026-12-14.
+ *
+ * The screen is gone and the engine kept running silently, still paying XP and Field Board
+ * points for challenges nobody could see. While this is true `reconcileResearch` returns the
+ * SAME state object and no completions, on every client and — because the reducer is copied
+ * to the edge function — on the server (`herbdex-action`). Migration 0027 repeats the rule in
+ * Postgres so a stale function or client cannot write a row either.
+ *
+ * WHAT IT DOES NOT DO: it never revokes. Completions already recorded keep their XP (XP is
+ * summed from `state.research`), their Field Board points and the achievements and titles
+ * they unlocked; nothing is rescored. `progressForTask`, `xpForTask` and the task registry
+ * are untouched, so reading old records and the existing tests of them still work. Turning
+ * this back off is the whole of re-opening research.
+ */
+export const RESEARCH_RETIRED = true;
+
 // --- The world a task measures itself against ---------------------------------
 
 export interface ResearchWorld {

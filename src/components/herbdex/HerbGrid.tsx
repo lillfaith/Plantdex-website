@@ -474,7 +474,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t-2 border-violet-600 pt-5">
             <h2
               id="field-cards-heading"
-              className="font-display flex items-center gap-2 text-lg font-extrabold text-violet-50"
+              className="font-display flex scroll-mt-20 items-center gap-2 text-lg font-extrabold text-violet-50"
             >
               <PlantdexIcon name="mastered" className="text-base text-gold-400" aria-hidden="true" />
               Field Cards

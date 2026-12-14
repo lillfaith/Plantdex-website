@@ -235,7 +235,7 @@ function Board({ onLeave }: SceneProps) {
         <span>
           <span className="block text-sm font-bold text-gold-300">Field Board</span>
           <span className="block text-[0.72rem] leading-tight text-violet-300">
-            Species found, journal entries, research
+            Species found, with your own journal notes
           </span>
         </span>
       </div>

@@ -6,7 +6,7 @@ import { FieldBoardView } from '@/components/leaderboard/FieldBoardView';
 export const metadata: Metadata = {
   title: 'Field Board',
   description:
-    'A standing built from field work: species found, Field Journal entries counted (no points) and research challenges completed. Opt-in, and self-reported rather than verified.',
+    'A standing built from field work: species found, with Field Journal entries counted but earning no points. Field Research challenges completed in an earlier season keep their points; no new ones are awarded. Opt-in, and self-reported rather than verified.',
 };
 
 export default function LeaderboardPage() {

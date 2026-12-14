@@ -105,13 +105,13 @@ export const FIELD_TITLES: readonly FieldTitle[] = [
   {
     id: 'field-researcher',
     name: 'Field Researcher',
-    condition: 'Complete your first Field Research task.',
+    condition: 'Earned in an earlier season, by completing a Field Research task. No longer awarded.',
     isUnlocked: achievement('first-research'),
   },
   {
     id: 'seasonal-surveyor',
     name: 'Seasonal Surveyor',
-    condition: 'Complete the Field Research for every season.',
+    condition: 'Earned in an earlier season, by completing the Field Research for every season. No longer awarded.',
     isUnlocked: achievement('seasonal-sweep'),
   },
   {

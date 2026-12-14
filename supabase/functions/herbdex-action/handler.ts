@@ -4,6 +4,7 @@ import {
   DAILY_BOARD_SIZE,
   pickDailyTasks,
   researchTaskById,
+  RESEARCH_RETIRED,
   STANDING_TASKS,
 } from '../_shared/herbdex/research.ts';
 import type { ResearchTask } from '../_shared/herbdex/research.ts';
@@ -81,7 +82,8 @@ export async function handleReconcile(deps: HandlerDeps): Promise<HandlerResult>
   let boardDay = today;
   const offeredToday = offers.some((o) => o.board_day === today);
   const newlyOffered = new Set<string>();
-  if (!offeredToday && open.length < DAILY_BOARD_SIZE) {
+  // Retired research offers nothing new: no daily is recorded for anyone.
+  if (!RESEARCH_RETIRED && !offeredToday && open.length < DAILY_BOARD_SIZE) {
     const exclude = new Set<string>([...offers.map((o) => o.task_id), ...Object.keys(state.research)]);
     const picks = pickDailyTasks(world, today, exclude, DAILY_BOARD_SIZE - open.length).map((t) => t.id);
     if (picks.length > 0) {
