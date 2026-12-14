@@ -148,7 +148,7 @@ export function JournalView() {
     <main id="main" data-restore="v1" className="mx-auto max-w-3xl px-4 pt-6 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
       <PageAtmosphere theme="home" />
       {/* Clear of the header marks (Field Board trophy + account badge), which sit at the top right of every page. */}
-      <div className="flex min-h-[4.5rem] items-center max-sm:pr-[11.75rem]">
+      <div className="flex min-h-[54px] items-center max-sm:pr-[10.5rem]">
         <h1 className="font-display text-[1.75rem] leading-[1.05] font-extrabold text-gold-plate sm:text-3xl">Field Journal</h1>
       </div>
 

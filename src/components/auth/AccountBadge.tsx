@@ -51,7 +51,7 @@ export function AccountBadge({ inline = false }: { inline?: boolean } = {}) {
   const initial = user?.email?.[0]?.toUpperCase();
 
   /*
-   * `tap-44` because the badge was drawn at 36px (it is now 72px, twice that, so the overlay is a no-op). Same trick the filter chips use: the visual
+   * `tap-44` because the badge was drawn at 36px (it is now 54px, so the overlay adds a few px). Same trick the filter chips use: the visual
    * size stays as designed and an invisible overlay keeps the thumb area at 44px.
    */
   // `inline` is for the shell's corner cluster (`layout.tsx`), which owns the fixed position
@@ -84,7 +84,7 @@ export function AccountBadge({ inline = false }: { inline?: boolean } = {}) {
   return (
     <Link
       href={user ? '/profile' : '/account'}
-      className={`${shell} h-[4.5rem] min-w-[4.5rem] border border-violet-600 bg-plum-950/90 px-6 text-2xl max-[359px]:px-5 max-[359px]:text-xl font-semibold text-violet-100 backdrop-blur hover:bg-plum-600/80`}
+      className={`${shell} h-[54px] min-w-[54px] border border-violet-600 bg-plum-950/90 px-[18px] text-[18px] max-[359px]:px-[14px] max-[359px]:text-[16px] font-semibold text-violet-100 backdrop-blur hover:bg-plum-600/80`}
     >
       {user ? (initial ?? 'Account') : 'Sign in'}
     </Link>
