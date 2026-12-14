@@ -27,11 +27,15 @@ export type WeatherDecision =
   | { used: true; weather: GardenWeather; observedAt: number; ageMs: number }
   | { used: false; reason: 'no-state' | 'broad-area' | 'station-mismatch' | 'no-feed' | 'no-reading' | 'stale' | 'future' };
 
-/** Whether one station near this state's capital can fairly stand in for the whole state selection. */
-export function reliableAreaFor(stateCode: string | null | undefined): 'ok' | 'no-state' | 'broad-area' {
+/**
+ * Whether the station can fairly stand in for the player's sky. WITHOUT a home point, one station near the state capital stands in for the whole state, which is
+ * only fair for a state in a single ecological region. WITH a coarse home point (`nearHome`) the server serves the nearest station within range of THAT point,
+ * so the state's breadth no longer matters and any covered state is fine.
+ */
+export function reliableAreaFor(stateCode: string | null | undefined, nearHome = false): 'ok' | 'no-state' | 'broad-area' {
   const state = stateByCode(stateCode);
   if (!state) return 'no-state';
-  return state.regions.length === 1 ? 'ok' : 'broad-area';
+  return nearHome || state.regions.length === 1 ? 'ok' : 'broad-area';
 }
 
 /** Falling weather outranks wind, and wind outranks cloud cover; thunder outranks snow outranks rain. */
@@ -53,7 +57,8 @@ export function weatherFromReading(reading: SkyReading): GardenWeather {
 }
 
 export function gardenWeatherDecision(stateCode: string | null | undefined, feed: StationFeed | null, now: number): WeatherDecision {
-  const area = reliableAreaFor(stateCode);
+  // A station chosen by distance from the player's own point is trusted wherever the state is broad; one near the capital is not.
+  const area = reliableAreaFor(stateCode, feed?.station.distanceKm !== undefined);
   if (area !== 'ok') return { used: false, reason: area };
   if (!feed) return { used: false, reason: 'no-feed' };
   if (feed.station.regionId !== `us-${String(stateCode).toLowerCase()}`) return { used: false, reason: 'station-mismatch' };

@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { LegalPage, LegalSection, LegalTable, OwnerGap } from '@/components/legal/LegalPage';
 import { donationDestination, isDonationConfigured } from '@/lib/support';
 
+const LOCATION_ON = process.env.NEXT_PUBLIC_WELCOME_LOCATION === 'on';
+
 export const metadata: Metadata = {
   title: 'Privacy',
   description:
@@ -189,10 +191,62 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection id="location" heading="Location">
-        <p>
-          Plantdex does not use your device&rsquo;s location. It never requests location
-          permission, and it stores no coordinates.
-        </p>
+        {LOCATION_ON ? (
+          <div data-location-disclosure>
+            <p>
+              Plantdex can use your <strong className="text-violet-100">approximate location</strong>. It is optional: the
+              welcome asks, after explaining why, and &ldquo;Not now&rdquo; is always available. If you decline, or the phone
+              cannot say, you choose your state (and, if you like, a nearby city or a town name) yourself, and the whole app
+              works the same.
+            </p>
+            <LegalTable
+              rows={[
+                {
+                  term: 'What is collected',
+                  detail:
+                    'An approximate position, rounded to one decimal of a degree (about 11 km or 7 miles) on your phone before anything is kept or sent. Never your exact position, never a series of positions, never a track. A town name you type is a label only and carries no coordinates.',
+                },
+                {
+                  term: 'Why',
+                  detail:
+                    'To choose your region for you, to write accurate \u201cWhile You Were Away\u201d weather notes, to match your Garden\u2019s weather and time of day, and as a hint that can improve plant identification.',
+                },
+                {
+                  term: 'Where it is kept',
+                  detail:
+                    'On your device only, in the browser storage the app uses, under the account you are signed in to (or this device if you are signed out). It is not copied to your account on our servers.',
+                },
+                {
+                  term: 'Where it goes',
+                  detail:
+                    'The same rounded point is sent with a weather request to our own weather function, which asks the US National Weather Service (a public service) for the nearest station. It is sent with a scan to our own identification function, which passes it to the plant identification service we use. Only that service\u2019s plant.id option can use it; the PlantNet option ignores it. It is sent only while you have a saved area that includes a point.',
+                },
+                {
+                  term: 'How long',
+                  detail:
+                    'Our functions do not store it. The weather cache is keyed by a grid square about 11 km across and holds sky readings with no account, device or person attached. The identification service may keep what it receives under its own terms, together with the photographs you scan. On your device it stays until you remove it.',
+                },
+                {
+                  term: 'Turning it off',
+                  detail:
+                    'In your profile, Remove next to Location deletes the saved area, and no later request carries a point. Choosing \u201cAll states\u201d does the same, and changing your state yourself stops the app updating it from your phone. You can also switch location off for Plantdex in your phone\u2019s settings. Deleting your account clears this device\u2019s copy with the rest of its local data.',
+                },
+                {
+                  term: 'What it is not used for',
+                  detail:
+                    'Not for tracking, not for advertising, not sold, and not combined with anything else to follow you. If you allowed it, the app may quietly refresh the area when it opens, at most once a day, and only while the phone already allows it. It never asks again if you said Not now.',
+                },
+              ]}
+            />
+          </div>
+        ) : (
+          <>
+            <p>
+              Plantdex does not use your device&rsquo;s location. It never requests location
+              permission, and it stores no coordinates.
+            </p>
+          </>
+        )}
         <p>
           <strong className="text-violet-100">
             Plantdex does not upload or store camera location metadata.
@@ -301,7 +355,7 @@ export default function PrivacyPage() {
             {
               term: 'No location',
               detail:
-                'No coordinates, and nothing derived from your device location — the site never asks for it in the first place.',
+                'No coordinates, and nothing derived from your device location. Analytics events are an event name and nothing else, so a position could not be attached to one.',
             },
           ]}
         />

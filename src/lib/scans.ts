@@ -1,4 +1,6 @@
 import { supabase } from './supabase-client';
+import { coarseText } from './coarse-point';
+import { shareablePoint } from './home-area-share';
 import { IDENTIFY_PROFILE, UnprocessableImageError, prepareImage } from './image-prepare';
 import {
   matchScientificName,
@@ -291,6 +293,17 @@ export async function identifyPlant(
     form.append('purpose', 'collect');
     form.append('capture_session_id', options.capture.sessionId);
     form.append('capture_nonce', options.capture.nonce);
+  }
+
+  /*
+   * THE OPTIONAL COARSE HINT, only when the player has a saved home area that carries a point. It is the area's own value, already on the
+   * 0.1 degree grid (~11 km) and rounded again by `shareablePoint`; never a fresh reading, and never the photograph's metadata, which the
+   * re-encode above still removes. No area, or a state-only one, appends nothing and the request is unchanged.
+   */
+  const hint = await shareablePoint();
+  if (hint) {
+    form.append('hint_lat', coarseText(hint.lat));
+    form.append('hint_lon', coarseText(hint.lon));
   }
 
   const { data, error } = await supabase.functions.invoke('identify-plant', { body: form });

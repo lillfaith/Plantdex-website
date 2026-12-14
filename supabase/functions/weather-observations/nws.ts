@@ -202,3 +202,44 @@ export function pickStation(results: readonly StationResult[], now: number): Sta
   const fresh = usable.find((r) => now - r.readings[r.readings.length - 1]!.t <= FRESH_MS);
   return fresh ?? usable[0] ?? null;
 }
+
+/**
+ * A reading's distance check: stations near a COARSE point (0.1 degree, about 11 km), nearest first.
+ *
+ * The NWS lists the stations nearest a point with their coordinates. A station is served only when it lies within
+ * `MAX_STATION_KM` of the point asked about, so the sky described is a sky the player can see, not "somewhere in
+ * the same state". Pure, like everything else in this file.
+ */
+export const MAX_STATION_KM = 80;
+
+export function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const rad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * rad;
+  const dLon = (lon2 - lon1) * rad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
+export interface NearStation {
+  id: string;
+  name: string;
+  distanceKm: number;
+}
+
+/** From a station-list response: valid stations within range of the point, nearest first, at most `limit`. A station without coordinates is dropped. */
+export function stationsNear(list: unknown, point: { lat: number; lon: number }, limit = 3, maxKm = MAX_STATION_KM): NearStation[] {
+  const features = (list as { features?: unknown } | null)?.features;
+  if (!Array.isArray(features)) return [];
+  const out: NearStation[] = [];
+  for (const f of features) {
+    const feature = f as { properties?: { stationIdentifier?: unknown; name?: unknown }; geometry?: { coordinates?: unknown } } | null;
+    const p = feature?.properties;
+    const c = feature?.geometry?.coordinates;
+    if (typeof p?.stationIdentifier !== 'string' || !/^[A-Z0-9]{3,5}$/.test(p.stationIdentifier)) continue;
+    if (typeof p.name !== 'string' || p.name.length === 0 || p.name.length > 120) continue;
+    if (!Array.isArray(c) || typeof c[0] !== 'number' || typeof c[1] !== 'number') continue;
+    const distanceKm = haversineKm(point.lat, point.lon, c[1], c[0]);
+    if (Number.isFinite(distanceKm) && distanceKm <= maxKm) out.push({ id: p.stationIdentifier, name: p.name, distanceKm: Math.round(distanceKm) });
+  }
+  return out.sort((a, b) => a.distanceKm - b.distanceKm).slice(0, limit);
+}

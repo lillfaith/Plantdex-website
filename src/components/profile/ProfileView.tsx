@@ -23,6 +23,7 @@ import { FieldCardsHeld } from './FieldCardsHeld';
 import { PinnedAchievements, proudestThree } from './PinnedAchievements';
 import { RecentFinds } from './RecentFinds';
 import { CommunityInvite } from '@/components/community/CommunityInvite';
+import { HomeAreaRow } from './HomeAreaRow';
 import { NotificationSettings } from '@/components/notifications/NotificationSettings';
 
 /**
@@ -208,6 +209,8 @@ export function ProfileView() {
             <h3 id="settings-state" className="sr-only">State</h3>
             <StatePicker variant="row" />
           </section>
+
+          <HomeAreaRow />
 
           <NotificationSettings />
 

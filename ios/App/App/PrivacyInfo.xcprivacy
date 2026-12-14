@@ -10,6 +10,9 @@
 	<!-- The app's own code uses no required-reason API. Capacitor ships its own manifest for the APIs it uses. -->
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array/>
+	<!-- COARSE LOCATION (added 2026-12-14, TEST): a position rounded to 0.1 degree (about 11 km) that the player allowed, sent with weather
+	     and identification requests. It is not synced to the account (it lives on the device), so Linked is false; the server functions
+	     keep no copy. Flip Linked to true if it is ever stored against an account. See docs/privacy-app-store-checklist.md. -->
 	<!-- Data the app sends off the device to Plantdex's backend (Supabase), per docs/release/v1-rc/APP-STORE-PRIVACY.md.
 	     All of it is linked to the account, none of it is used for tracking, and every purpose is App Functionality. -->
 	<key>NSPrivacyCollectedDataTypes</key>
@@ -67,6 +70,18 @@
 			<string>NSPrivacyCollectedDataTypeGameplayContent</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
 			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeCoarseLocation</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>
 			<false/>
 			<key>NSPrivacyCollectedDataTypePurposes</key>
