@@ -1,5 +1,6 @@
 'use client';
 
+import { OPEN_PROFILE_ANCHOR_EVENT } from '@/lib/profile-anchor';
 import { useEffect, useRef, useState } from 'react';
 import type { Herb } from '@/lib/types';
 import {
@@ -122,32 +123,44 @@ const INNER_ANCHORS: Record<string, ProfileTabId> = {
   'card-mastery': 'mastery-challenges',
 };
 
-function tabFromHash(hash: string): ProfileTabId | null {
-  const id = hash.replace(/^#/, '');
-  return PROFILE_TABS.find((tab) => tab.id === id)?.id ?? INNER_ANCHORS[id] ?? null;
-}
-
 export function ProfileTabs({ herb, access }: { herb: Herb; access: ProfileAccess }) {
   const [active, setActive] = useState<ProfileTabId>('field-identification');
   const root = useRef<HTMLDivElement | null>(null);
 
-  // A deep link (#herbal-knowledge) opens that tab, on load and when the hash changes.
+  // Anything that points at a tab, or at a section inside one, opens that tab and scrolls to it: a deep link on load (#herbal-knowledge), a hash change, a click on a
+  // link to such an anchor (next/link changes the hash with pushState, which fires no hashchange, and a plain anchor fires none when the hash is unchanged), and
+  // the explicit `openProfileAnchor()` event. One function, so every way in behaves the same.
   useEffect(() => {
-    const apply = () => {
-      const wanted = tabFromHash(window.location.hash);
-      if (!wanted) return;
+    const open = (id: string) => {
+      const wanted = PROFILE_TABS.find((tab) => tab.id === id)?.id ?? INNER_ANCHORS[id] ?? null;
+      if (!wanted) return false;
       setActive(wanted);
-      const inner = window.location.hash.replace(/^#/, '');
-      // Wait a frame so a panel that was hidden is showing before it is scrolled to.
+      // Wait for the panel that was hidden to be showing before scrolling to it.
       requestAnimationFrame(() => {
-        (INNER_ANCHORS[inner] ? document.getElementById(inner) : root.current)?.scrollIntoView({
-          block: 'start',
+        requestAnimationFrame(() => {
+          (INNER_ANCHORS[id] ? document.getElementById(id) : root.current)?.scrollIntoView({ block: 'start' });
         });
       });
+      return true;
     };
-    apply();
-    window.addEventListener('hashchange', apply);
-    return () => window.removeEventListener('hashchange', apply);
+    const fromHash = () => open(window.location.hash.replace(/^#/, ''));
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+      if (!link) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.pathname.replace(/\/$/, '') !== window.location.pathname.replace(/\/$/, '')) return;
+      open(url.hash.replace(/^#/, ''));
+    };
+    const onOpen = (event: Event) => open(String((event as CustomEvent).detail ?? ''));
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    window.addEventListener(OPEN_PROFILE_ANCHOR_EVENT, onOpen);
+    document.addEventListener('click', onClick);
+    return () => {
+      window.removeEventListener('hashchange', fromHash);
+      window.removeEventListener(OPEN_PROFILE_ANCHOR_EVENT, onOpen);
+      document.removeEventListener('click', onClick);
+    };
   }, []);
 
   function onKeyDown(event: React.KeyboardEvent, index: number) {

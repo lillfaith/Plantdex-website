@@ -29,6 +29,7 @@ import { useHerbdex } from '@/state/HerbdexProvider';
 import { overallProgress } from '@/lib/collection-progress';
 import { REVEAL_BEATS, type RevealPhase } from '@/lib/card-reveal-beats';
 import { plantingHref } from '@/lib/planting';
+import { openProfileAnchor } from '@/lib/profile-anchor';
 
 /**
  * The discovery celebration: reveal, reward, progress.
@@ -458,9 +459,7 @@ export function DiscoveryCelebration({
                 onClick={() => {
                   onClose();
                   // After the dialog has actually closed, or the scroll happens under a modal.
-                  requestAnimationFrame(() => {
-                    document.getElementById('card-mastery')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  });
+                  requestAnimationFrame(() => openProfileAnchor('card-mastery'));
                 }}
                 className="ff-btn ff-btn--reward ff-btn--block"
               >
