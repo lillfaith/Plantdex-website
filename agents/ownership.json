@@ -18,7 +18,7 @@
     {
       "owner": "coordinator",
       "tier": 1,
-      "why": "WELCOME FLOW (owner-requested on TEST, 2026-12-14, exact listed paths): the first-open welcome shows all seven pages again, page 2 is the Home card spread as an automatic slideshow, and page 3 is the one sanctioned, flag-gated (NEXT_PUBLIC_WELCOME_LOCATION, default off) coarse location step. It crosses ui, quests and scan territory and touches Info.plist, so the coordinator carries it. It awards and stores nothing but a confirmed state through the existing region store.",
+      "why": "WELCOME FLOW (owner-requested on TEST, 2026-12-14, exact listed paths): the first-open welcome shows all seven pages again, page 2 is the Home card spread as an automatic slideshow, and page 3 is the one sanctioned, flag-gated (NEXT_PUBLIC_WELCOME_LOCATION, default off) coarse location step. It crosses ui, quests and scan territory and touches Info.plist, so the coordinator carries it. It awards and stores nothing but a confirmed state through the existing region store. EXTENDED 2026-12-14 (owner-approved): a coarse home area (0.1 degree) stored on the device and sent only with weather and identification requests, plus the privacy page, manifest and checklist that disclose it.",
       "globs": [
         "src/components/start/WelcomeIntro.tsx",
         "src/components/start/WelcomeScenes.tsx",
@@ -29,7 +29,33 @@
         "src/lib/welcome-pages.ts",
         "src/lib/welcome-pages.test.ts",
         "src/lib/welcome-tour.test.ts",
-        "docs/welcome-location-owner-notes.md"
+        "docs/welcome-location-owner-notes.md",
+        "src/lib/coarse-point.ts",
+        "src/lib/coarse-point.test.ts",
+        "src/lib/home-area.ts",
+        "src/lib/home-area.test.ts",
+        "src/lib/home-area-share.ts",
+        "src/lib/home-places.ts",
+        "src/lib/location-disclosure.test.ts",
+        "src/state/useHomeArea.ts",
+        "src/components/start/HomeAreaRefresh.tsx",
+        "src/components/profile/HomeAreaRow.tsx",
+        "src/components/profile/ProfileSummary.tsx",
+        "src/components/quests/StatePicker.tsx",
+        "src/components/garden/useGardenWeather.ts",
+        "src/components/while-away/useStationContext.ts",
+        "src/lib/while-away/station-client.ts",
+        "src/lib/while-away/station-weather.ts",
+        "src/lib/garden-weather.ts",
+        "src/lib/scans.ts",
+        "supabase/functions/_shared/coarse-point.ts",
+        "supabase/functions/weather-observations/index.ts",
+        "supabase/functions/weather-observations/nws.ts",
+        "supabase/functions/identify-plant/index.ts",
+        "supabase/functions/identify-plant/providers.ts",
+        "supabase/migrations/0026_weather_obs_point_cache.sql",
+        "docs/privacy-app-store-checklist.md",
+        "src/lib/walkthrough.test.ts"
       ]
     },
     {

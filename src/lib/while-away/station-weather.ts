@@ -39,6 +39,8 @@ export interface StationMeta {
   name: string;
   area: string;
   regionId: string;
+  /** Present only when the station was chosen by distance from a coarse home point (the server guarantees it is within range), in km. */
+  distanceKm?: number;
 }
 
 export interface StationFeed {
@@ -77,7 +79,8 @@ export function parseFeed(value: unknown): StationFeed | null {
     }
   }
   readings.sort((a, b) => a.t - b.t);
-  return { station: { id: s.id, name: s.name, area: s.area, regionId: s.regionId }, fetchedAt: v.fetchedAt, readings };
+  const km = typeof s.distanceKm === 'number' && Number.isFinite(s.distanceKm) && s.distanceKm >= 0 && s.distanceKm <= 200 ? Math.round(s.distanceKm) : undefined;
+  return { station: { id: s.id, name: s.name, area: s.area, regionId: s.regionId, ...(km !== undefined ? { distanceKm: km } : {}) }, fetchedAt: v.fetchedAt, readings };
 }
 
 /** Readings inside the 72-hour window and not from the future. */

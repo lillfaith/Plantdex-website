@@ -1,6 +1,7 @@
 'use client';
 
 import { track } from '@/lib/analytics';
+import { noteManualRegion } from '@/lib/home-area';
 import { useRegionScope } from '@/lib/region-scope';
 import { useRegionSelection } from '@/lib/region-selection-store';
 import { ALL_STATES_LABEL, SELECTABLE_STATES, selectionForState, stateChipLabel } from '@/lib/state-selection';
@@ -13,7 +14,8 @@ import { ALL_STATES_LABEL, SELECTABLE_STATES, selectionForState, stateChipLabel 
  * over the visible "Georgia ›" chip, so a tap opens the platform picker and the control keeps its own accessible name.
  */
 export function StatePicker({ className = '', variant = 'chip' }: { className?: string; variant?: 'chip' | 'row' }) {
-  const { selection, ready, update } = useRegionSelection(useRegionScope());
+  const scope = useRegionScope();
+  const { selection, ready, update } = useRegionSelection(scope);
   const options = (
     <>
       <option disabled value="__label">Choose a state</option>
@@ -28,6 +30,8 @@ export function StatePicker({ className = '', variant = 'chip' }: { className?: 
   const onChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const next = event.target.value || null;
     update(() => selectionForState(next));
+    // A player's own choice wins over a detected area: it stops being `device` and is never re-detected over.
+    noteManualRegion(scope, next, Date.now());
     track(next ? 'region_selected' : 'region_cleared');
   };
   if (variant === 'row') {

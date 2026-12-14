@@ -126,7 +126,7 @@ describe('the Garden weather layer stays art and stays off by default', () => {
   });
   it('reuses the shared station source and makes no request for an unreliable area', () => {
     expect(hook).toContain("from '@/lib/while-away/station-client'");
-    expect(hook).toContain("reliableAreaFor(code) === 'ok'");
+    expect(hook).toContain("reliableAreaFor(code, nearHome) === 'ok'");
     expect(hook).not.toMatch(/fetch\(|supabase\.functions|api\.weather\.gov/);
   });
   it('is imported by no progression, reducer, rules or notification module', () => {

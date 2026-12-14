@@ -2,6 +2,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { canonicalIdentity } from '../_shared/herbdex/species-identity.ts';
 import { resolveMinImages } from '../_shared/herbdex/observation-bounds.ts';
 import { identifyWithPlantId, identifyWithPlantNet, type ObservationImage } from './providers.ts';
+import { coarsePointFromText } from '../_shared/coarse-point.ts';
 import {
   isIdentificationFailure,
   type IdentificationFailure,
@@ -653,8 +654,16 @@ Deno.serve(async (req: Request) => {
   const alternateId = PROVIDER_ID === 'plantid' ? 'plantnet' : 'plantid';
   const alternateKey = alternateId === 'plantid' ? PLANT_ID_KEY : PROVIDER_KEY;
 
+  /*
+   * THE OPTIONAL COARSE HINT. `hint_lat` / `hint_lon` are form fields the app sends only when the player has a saved home area (their
+   * consent to this use). They are parsed from text strictly, rounded to 0.1 degree (about 11 km) HERE regardless of what was sent, and
+   * handed to plant.id only (PlantNet's identify call has no place to put one, so it ignores it). A malformed hint is dropped and the scan
+   * proceeds without it. It is not stored: nothing below writes it to a scan, a comparison row or a log.
+   */
+  const hint = coarsePointFromText(form.get('hint_lat'), form.get('hint_lon'));
+
   const run = (id: 'plantnet' | 'plantid', key: string) =>
-    id === 'plantid' ? identifyWithPlantId(images, key) : identifyWithPlantNet(images, key);
+    id === 'plantid' ? identifyWithPlantId(images, key, hint) : identifyWithPlantNet(images, key);
 
   const [identification, alternate] = await Promise.all([
     run(PROVIDER_ID, activeKey),

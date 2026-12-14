@@ -54,10 +54,11 @@ describe('the weather source guards', () => {
     expect(read('src/lib/while-away/station-client.ts')).toContain("functions.invoke('weather-observations'");
   });
 
-  it('nothing about the player goes with the request but the state they chose: no coordinates, no account', () => {
+  it('the request carries the state, plus a COARSE point only when a home area supplies one: no account, no precise position', () => {
     const client = read('src/lib/while-away/station-client.ts');
-    expect(client).toContain('{ body: { state } }');
-    expect(client).not.toMatch(/\blat\b|\blon\b|coords|userId|user\.id|geolocation/);
+    expect(client).toContain('{ state, lat: rounded.lat, lon: rounded.lon } : { state }');
+    expect(client).toContain('coarsePoint(point.lat, point.lon)');
+    expect(client).not.toMatch(/coords|userId|user\.id|geolocation/);
     expect(read('src/components/while-away/useStationContext.ts')).not.toMatch(/geolocation|navigator\./);
   });
 

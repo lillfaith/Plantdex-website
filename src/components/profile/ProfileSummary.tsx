@@ -7,6 +7,7 @@ import { GARDEN_STAGE_BY_MASTERY } from '@/lib/garden';
 import type { ProfileStats } from '@/lib/profile-stats';
 import type { HerbdexState } from '@/lib/types';
 import { StatePicker } from '@/components/quests/StatePicker';
+import { HomeAreaRow } from './HomeAreaRow';
 import { PlantSprite } from '../PlantSprite';
 import { Insignia } from '../ui/Insignia';
 import { MICRO_LABEL } from '../ui/accents';
@@ -96,6 +97,7 @@ export function SettingsList({ onOpen, signedIn }: { onOpen: (id: string) => voi
       <ul className="pf-rows">
         <li><button type="button" className={ROW} onClick={() => onOpen('profile-cabinet')}>Cabinet{CHEVRON}</button></li>
         <li><StatePicker variant="row" /></li>
+        <li className="empty:hidden"><HomeAreaRow /></li>
         <li>
           {signedIn ? (
             <button type="button" className={ROW} onClick={() => onOpen('profile-account')}>Account{CHEVRON}</button>

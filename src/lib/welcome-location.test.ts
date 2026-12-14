@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CAPITALS, EXTRA_ANCHORS, MAX_ANCHOR_KM, askForCoarseState, stateForPosition, GEOLOCATION_OPTIONS } from './welcome-location';
+import { MAX_ANCHOR_KM, askForCoarseState, locationAlreadyAllowed, stateForPosition, GEOLOCATION_OPTIONS } from './welcome-location';
+import { PLACES } from './home-places';
+import { roundCoarse } from './coarse-point';
 import { SELECTABLE_STATES } from './state-selection';
 
 const strip = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
@@ -41,17 +43,16 @@ describe('the position becomes a state on the device', () => {
 
   it('only ever names a state the picker offers', () => {
     const offered = new Set(SELECTABLE_STATES.map((state) => state.code));
-    for (const [code] of [...CAPITALS, ...EXTRA_ANCHORS]) {
-      const named = stateForPosition(...(([...CAPITALS, ...EXTRA_ANCHORS].find((a) => a[0] === code)!.slice(1)) as [number, number]));
-      if (named) expect(offered.has(named)).toBe(true);
-    }
+    for (const place of PLACES) expect(offered.has(place.state), place.name).toBe(true);
+    for (const place of PLACES) expect(stateForPosition(place.lat, place.lon)).toBe(place.state);
   });
 
-  it('keeps its capitals equal to the weather function\'s own table', () => {
+  it('keeps its capitals equal (to 0.1 degree) to the weather function\'s own table', () => {
     const nws = readFileSync('supabase/functions/weather-observations/nws.ts', 'utf8');
-    for (const [code, lat, lon] of CAPITALS) {
-      expect(nws, code).toContain(`P('${code}', `);
-      expect(nws.match(new RegExp(`P\\('${code}', '[^']+', (-?[0-9.]+), (-?[0-9.]+)\\)`))!.slice(1).map(Number), code).toEqual([lat, lon]);
+    for (const place of PLACES.filter((one) => one.capital)) {
+      const row = nws.match(new RegExp(`P\\('${place.state}', '[^']+', (-?[0-9.]+), (-?[0-9.]+)\\)`));
+      expect(row, place.state).not.toBeNull();
+      expect([roundCoarse(Number(row![1])), roundCoarse(Number(row![2]))], place.state).toEqual([place.lat, place.lon]);
     }
   });
 });
@@ -70,10 +71,10 @@ describe('the request itself', () => {
       ok({ coords: { latitude: 34.2979, longitude: -83.8241 } });
     });
     const answer = await askForCoarseState();
-    expect(answer).toEqual({ kind: 'state', code: 'GA' });
+    expect(answer).toEqual({ kind: 'state', code: 'GA', point: { lat: 34.3, lon: -83.8 } });
     expect(seen).toEqual({ enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
     expect(GEOLOCATION_OPTIONS.enableHighAccuracy).toBe(false);
-    // The answer carries no coordinate at all.
+    // The answer carries the reading ONLY after rounding to 0.1 degree; the raw digits are gone.
     expect(JSON.stringify(answer)).not.toMatch(/34\.29|83\.82|latitude|longitude/);
   });
 
@@ -95,6 +96,17 @@ describe('the request itself', () => {
     expect(await askForCoarseState()).toEqual({ kind: 'unsupported' });
   });
 
+  it('reads the permission without ever prompting', async () => {
+    vi.stubGlobal('navigator', { permissions: { query: async () => ({ state: 'granted' }) } });
+    expect(await locationAlreadyAllowed()).toBe(true);
+    vi.stubGlobal('navigator', { permissions: { query: async () => ({ state: 'prompt' }) } });
+    expect(await locationAlreadyAllowed()).toBe(false);
+    vi.stubGlobal('navigator', {});
+    expect(await locationAlreadyAllowed()).toBe(false);
+    vi.stubGlobal('navigator', { permissions: { query: async () => { throw new Error('no'); } } });
+    expect(await locationAlreadyAllowed()).toBe(false);
+  });
+
   it('says outside when the reading is not near a covered state', async () => {
     stubGeo((ok) => ok({ coords: { latitude: 51.5, longitude: -0.12 } }));
     expect(await askForCoarseState()).toEqual({ kind: 'outside' });
@@ -102,7 +114,7 @@ describe('the request itself', () => {
 });
 
 describe('a coordinate has nowhere to go', () => {
-  it('stores, sends, logs and tracks nothing', () => {
+  it('stores, sends, logs and tracks nothing itself', () => {
     expect(CODE).not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon|supabase|console\.|track\(|analytics|JSON\.stringify|watchPosition|import\(/);
     // No module-level mutable state that could hold a reading.
     expect(CODE).not.toMatch(/^(let|var)\s/m);
@@ -115,19 +127,21 @@ describe('a coordinate has nowhere to go', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('is reached only through the flag-gated dynamic import in the welcome region page', () => {
-    const importers = walk('src').filter((file) => /welcome-location'/.test(readFileSync(file, 'utf8')) && !file.endsWith('welcome-location.ts'));
-    expect(importers.map((file) => file.replace(/\\/g, '/'))).toEqual(['src/components/start/WelcomeRegion.tsx']);
+  it('is reached only through flag-gated dynamic imports: the welcome region page and the daily refresh', () => {
+    const importers = walk('src').filter((file) => /^(?!.*import type).*welcome-location'/m.test(readFileSync(file, 'utf8')) && !file.endsWith('welcome-location.ts'));
+    expect(importers.map((file) => file.replace(/\\/g, '/')).sort()).toEqual(['src/components/start/HomeAreaRefresh.tsx', 'src/components/start/WelcomeRegion.tsx']);
     const region = strip(readFileSync('src/components/start/WelcomeRegion.tsx', 'utf8'));
     expect(region).toMatch(/process\.env\.NEXT_PUBLIC_WELCOME_LOCATION === 'on'\) \{\s*const mod = await import\('@\/lib\/welcome-location'\)/);
+    const refresh = strip(readFileSync('src/components/start/HomeAreaRefresh.tsx', 'utf8'));
+    expect(refresh).toMatch(/process\.env\.NEXT_PUBLIC_WELCOME_LOCATION === 'on'\) \{[\s\S]*await import\('@\/lib\/welcome-location'\)/);
     // A type-only import is erased; any other static import of the module would defeat the flag.
     expect(region).not.toMatch(/^import (?!type).*welcome-location'/m);
   });
 
   it('asks only when a button is tapped, never on mount', () => {
     const region = strip(readFileSync('src/components/start/WelcomeRegion.tsx', 'utf8'));
-    expect(region).not.toMatch(/useEffect/);
-    expect(region).toMatch(/onClick=\{\(\) => void askForLocation\(\)\}/);
+    // The only effect loads the lazy city list; the OS prompt sits behind a tap.
+    expect(region).toMatch(/onClick=\{\(\) => void allowLocation\(\)\}/);
     expect(region).not.toMatch(/localStorage|fetch\(|latitude|longitude|coords/);
   });
 

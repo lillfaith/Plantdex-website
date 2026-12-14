@@ -1,3 +1,47 @@
+# UPDATE 2026-12-14 (supersedes the "never leaves the phone" statements below)
+
+The owner approved keeping and sending a COARSE home location. What exists now:
+
+## HomeArea API (device only)
+
+`src/lib/home-area.ts` (pure store) and `src/state/useHomeArea.ts` (hook):
+
+```ts
+interface HomeArea { source: 'device' | 'manual'; state: string; town?: string; lat?: number; lon?: number; savedAt: number }
+const { area, ready, saveManual, clear } = useHomeArea();   // React
+readHomeArea(scope): HomeArea | null                         // non-React
+sharedPoint(scope): { lat, lon } | null                      // the ONLY point allowed to leave the device
+saveDeviceArea / saveManualArea / noteManualRegion / clearHomeArea
+```
+
+Key `plantdex.home-area.v1:<scope>` (account deletion's `plantdex.` sweep takes it). lat/lon have at most one decimal (rounded by
+`coarsePoint` before every write, and again on every read and every network call). A manual region change flips a `device` area to `manual`
+and drops its point; "All states" removes the area; a re-detection never touches a `manual` area.
+
+## What is stored, what is transmitted
+
+| Data | Stored where | Transmitted |
+|---|---|---|
+| State, optional typed town label, optional coarse point, source, savedAt | this device only | the point only (and only when present) |
+| Weather request | not stored | `{ state, lat, lon }` to our `weather-observations` function, which rounds again and asks api.weather.gov for stations near it (within 80 km) |
+| Identification request | not stored | `hint_lat`/`hint_lon` form fields to our `identify-plant` function, rounded again, forwarded to plant.id only |
+| Weather cache | cell key (0.1 degree) in `weather_obs_point_cache` (migration 0026, NOT applied; the function works without it) | no user, no account |
+
+## Town step
+
+No offline town dataset exists in the repo or the sandbox, and the network is closed to dataset hosts (HTTP 403 from the proxy), so there is no
+every-town list. `src/lib/home-places.ts` holds 90 real places (every state capital and 41 large cities) with coordinates on the 0.1 degree grid, loaded
+lazily; the manual step offers "Nearest city (optional)" from that list (gives a coarse coordinate, source `manual`) and an optional typed town (label only,
+no coordinate). A full places file (US Census Gazetteer places, name + state + lat/lon rounded to 0.1) would replace `PLACES` and nothing else.
+
+## Owner to do (new)
+
+Read `docs/privacy-app-store-checklist.md` (nutrition-label answers, purpose string, manifest, third parties) and apply migration 0026 if you want the point cache.
+`/privacy` now discloses all of this when the build flag is on (flag off keeps the old denial). Deploy the changed edge functions (`weather-observations`,
+`identify-plant`) before a flag-on build is used; the app falls back to state-only requests if the function is old (an unknown `lat`/`lon` is ignored).
+
+---
+
 # Welcome flow and location step: what the owner must do before this ships
 
 Branch `coord/welcome-test` (TEST only). Nothing here was run on a physical iPhone.

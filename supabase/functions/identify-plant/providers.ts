@@ -1,3 +1,4 @@
+import { roundCoarse } from '../_shared/coarse-point.ts';
 import { parsePlantNetResponse } from '../_shared/herbdex/plantnet-normalize.ts';
 import {
   PLANT_ID_DETAILS,
@@ -132,9 +133,16 @@ export async function identifyWithPlantNet(
  * by the UI are simply unused here — the observation model is provider-neutral and each
  * adapter uses what its provider understands.
  */
+/** The hint goes to the provider as a number with one decimal at most, re-rounded here whatever the caller passed. */
+function coarseHintText(value: number): number {
+  return roundCoarse(value);
+}
+
 export async function identifyWithPlantId(
   images: readonly ObservationImage[],
   apiKey: string,
+  /** An OPTIONAL coarse hint (already rounded to 0.1 degree by the caller). plant.id uses it to weigh species by region; it is never stored here. */
+  hint?: { lat: number; lon: number } | null,
 ): Promise<IdentificationResult> {
   if (!apiKey) {
     return failure(
@@ -158,7 +166,7 @@ export async function identifyWithPlantId(
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Api-Key': apiKey },
-        body: JSON.stringify({ images: encoded }),
+        body: JSON.stringify(hint ? { images: encoded, latitude: coarseHintText(hint.lat), longitude: coarseHintText(hint.lon) } : { images: encoded }),
       },
     );
   } catch (error) {
