@@ -1,8 +1,23 @@
-import { getAchievement } from '@/lib/achievements';
+import { ACHIEVEMENTS, getAchievement } from '@/lib/achievements';
+import type { HerbdexState } from '@/lib/types';
 import { achievementShade } from '@/lib/achievement-shade';
 import { MAX_PINNED } from '@/lib/player-profile';
 import { ACCENTS, EYEBROW } from '../ui/accents';
 import { Insignia } from '../ui/Insignia';
+
+/**
+ * The ids shown as "Your proudest three": the player's own pinned achievements that they have earned,
+ * then the most recently earned ones, de-duplicated, at most three. Pure and derived from the achievement
+ * records, so nothing is stored and an unearned id can never appear. `ready` is false until the collection
+ * has loaded, so a placeholder state is never mistaken for an empty shelf.
+ */
+export function proudestThree(state: HerbdexState, pinnedIds: readonly string[], ready = true): string[] {
+  const earnedAt = (id: string) => (ready ? state.achievements[id] : undefined);
+  const earned = ACHIEVEMENTS.filter((a) => earnedAt(a.id)).map((a) => a.id);
+  const pinned = pinnedIds.filter((id) => earnedAt(id));
+  const recent = [...earned].sort((a, b) => String(earnedAt(b)).localeCompare(String(earnedAt(a))));
+  return [...new Set([...pinned, ...recent])].slice(0, MAX_PINNED);
+}
 
 /**
  * Up to three earned achievements, as trophies.
@@ -35,7 +50,7 @@ export function PinnedAchievements({ ids }: { ids: string[] }) {
 
       {ids.length === 0 ? (
         <p className="mt-2 text-center text-sm text-violet-300">
-          Earn an achievement and pin up to {MAX_PINNED} of them here.
+          Earn an achievement and it will be shown here. Pin up to {MAX_PINNED} of them from Edit profile.
         </p>
       ) : (
         <ul className="mt-4 flex items-start justify-center gap-3 sm:gap-8">

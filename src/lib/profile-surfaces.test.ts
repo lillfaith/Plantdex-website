@@ -1,6 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { ACHIEVEMENTS } from './achievements';
+import type { HerbdexState } from './types';
+import { proudestThree } from '../components/profile/PinnedAchievements';
 
 /**
  * THE TWO CONSTRAINTS THE PROFILE'S VISUAL PASS WAS BUILT UNDER, AS TESTS.
@@ -137,5 +140,75 @@ describe('the surface ramp', () => {
     // A `<section>` with no panel class is the whole point — medals float on the page ground.
     expect(trophies).not.toMatch(/className="[^"]*\b(game-panel|field-panel|science-panel)\b/);
     expect(trophies).toMatch(/<section[^>]*className="[^"]*px-1/);
+  });
+});
+
+describe('the profile page order and its Settings section', () => {
+  const view = stripComments(readFileSync(join(PROFILE_DIR, 'ProfileView.tsx'), 'utf8'));
+  const at = (needle: string) => {
+    const index = view.indexOf(needle);
+    expect(index, `${needle} must be on the profile`).toBeGreaterThan(-1);
+    return index;
+  };
+
+  it('follows the production order, ending in Settings', () => {
+    const order = [
+      '<ProfileHero',
+      '<FieldRecord ',
+      '<HabitatIdentity',
+      '<FieldCardsHeld',
+      'href="/leaderboard"',
+      '<PinnedAchievements',
+      '<AchievementsSection',
+      '<RecentFinds',
+      '<GardenPreview',
+      '<EditProfilePanel',
+      '<Cabinet',
+      'Replay the guided tour',
+      '<CommunityInvite',
+      'id="profile-settings"',
+    ].map(at);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  it('puts state, reminders, account, privacy and the data controls inside Settings, in that order', () => {
+    const settings = at('id="profile-settings"');
+    const inside = ['<StatePicker', '<NotificationSettings', 'id="profile-account"', 'href="/privacy/"', 'id="profile-data"', '<AccountDataSection'].map(at);
+    expect(inside.every((i) => i > settings)).toBe(true);
+    expect([...inside].sort((a, b) => a - b)).toEqual(inside);
+    // The tour and the community invite are not settings.
+    expect(at('Replay the guided tour')).toBeLessThan(settings);
+    expect(at('<CommunityInvite')).toBeLessThan(settings);
+  });
+
+  it('is a visible section, never a collapsed disclosure, and mounts the data controls once', () => {
+    const settings = view.slice(at('id="profile-settings"'));
+    expect(settings).not.toContain('<details');
+    expect(settings.match(/<AccountDataSection/g)).toHaveLength(1);
+    // Outside the signed-in branch: deleting an account signs the player out and must not unmount its own dialog.
+    const accountData = settings.indexOf('<AccountDataSection');
+    expect(settings.slice(accountData - 120, accountData)).not.toMatch(/user &&\s*\(/);
+  });
+});
+
+describe('Your proudest three', () => {
+  const state = (achievements: Record<string, string>) =>
+    ({ version: 3, discoveries: {}, learned: {}, mastered: {}, research: {}, achievements }) as unknown as HerbdexState;
+  const ids = ACHIEVEMENTS.map((a) => a.id);
+
+  it('is empty until something is earned, and ignores unearned pins and a state that has not loaded', () => {
+    expect(proudestThree(state({}), [ids[0]!])).toEqual([]);
+    expect(proudestThree(state({ [ids[0]!]: '2026-01-01T00:00:00Z' }), [], false)).toEqual([]);
+  });
+
+  it('shows earned pins first, then the newest earned, without repeats, at most three', () => {
+    const earned = {
+      [ids[0]!]: '2026-01-01T00:00:00Z',
+      [ids[1]!]: '2026-02-01T00:00:00Z',
+      [ids[2]!]: '2026-03-01T00:00:00Z',
+      [ids[3]!]: '2026-04-01T00:00:00Z',
+    };
+    expect(proudestThree(state(earned), [ids[0]!, ids[9]!])).toEqual([ids[0], ids[3], ids[2]]);
+    expect(proudestThree(state(earned), [])).toEqual([ids[3], ids[2], ids[1]]);
   });
 });
