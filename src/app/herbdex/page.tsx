@@ -4,7 +4,6 @@ import { printedCardsInDeckOrder } from '@/lib/deck';
 import { FIELD_CARDS } from '@/lib/field-cards';
 import { HerbGrid } from '@/components/herbdex/HerbGrid';
 import { CollectionHeader } from '@/components/herbdex/CollectionHeader';
-import { ResearchTeaser } from '@/components/research/ResearchTeaser';
 import { RecentFindsStrip } from '@/components/herbdex/RecentFindsStrip';
 import { EncounterRateNote, SafetyNotice } from '@/components/SafetyNotice';
 import { LocalProgressNotice } from '@/components/auth/LocalProgressNotice';
@@ -40,11 +39,10 @@ export default function HerbdexPage() {
       <h1 className="sr-only">My Collection</h1>
       {/* The player header from the original collection: avatar, level, gradient XP bar and the three counts. */}
       <CollectionHeader />
-      {/* One tap to the three things that used to sit below 130 cards. Scan is the central tab, so there is no second "identify" key here. */}
+      {/* One tap to the two things that used to sit below 130 cards. Scan is the central tab, so there is no second "identify" key here. */}
       <nav aria-label="Collection shortcuts" className="mt-1 flex flex-wrap gap-1.5" data-part="shortcuts">
         <Link href="/leaderboard" className="rc-chip">Leaderboard</Link>
         <a href="#recent" className="rc-chip">Recent finds</a>
-        <Link href="/herbdex/research" className="rc-chip">Field Research</Link>
       </nav>
       <ExpansionJumpBar />
       <div className="mt-2">
@@ -54,10 +52,6 @@ export default function HerbdexPage() {
 
       <div id="recent" className="mt-3 scroll-mt-16" data-part="recent">
         <RecentFindsStrip />
-      </div>
-
-      <div className="mt-3" data-part="research">
-        <ResearchTeaser />
       </div>
 
 

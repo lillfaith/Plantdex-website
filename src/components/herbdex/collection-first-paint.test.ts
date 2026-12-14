@@ -14,9 +14,9 @@ describe('collection first paint', () => {
     expect(at('<CollectionHeader />')).toBeLessThan(at('<HerbGrid'));
     expect(src).not.toMatch(/<details[^>]*data-part="progress"/);
   });
-  it('puts heading and grid before the recent and research blocks, and no longer carries the board, first-quest or hint boxes', () => {
+  it('puts heading and grid before the recent finds block, and no longer carries the board, first-quest or hint boxes', () => {
     const grid = at('<HerbGrid');
-    for (const later of ['<RecentFindsStrip />', '<ResearchTeaser />']) {
+    for (const later of ['<RecentFindsStrip />']) {
       expect(at(later), later).toBeGreaterThan(grid);
     }
     for (const gone of ['<FieldBoardCard />', '<FirstQuestCard />', '<FirstUseHint', '<BeyondCollection />']) expect(src).not.toContain(gone);

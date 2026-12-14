@@ -17,8 +17,7 @@ describe('the first quest card', () => {
   it('says what counts', () => {
     expect(code).toMatch(/It counts once you\s+confirm\s+the scan/);
   });
-  it('is on research with its own scan button (the owner removed it from /herbdex with the rest of the block above Recent finds)', () => {
+  it('is not on the Collection page (the owner removed it with the block above Recent finds, and the Field Research screen is gone)', () => {
     expect(readFileSync('src/app/herbdex/page.tsx', 'utf8')).not.toContain('<FirstQuestCard />');
-    expect(readFileSync('src/components/research/ResearchView.tsx', 'utf8')).toContain('<FirstQuestCard />');
   });
 });

@@ -80,8 +80,8 @@ describe('the Collection page after the shortcut tiles were removed', () => {
     const code = strip(PAGE);
     expect(code).not.toContain('QuickLink');
     expect(code).not.toContain('pixel-tile');
-    // Field Research is still one tap away, through the daily-tasks teaser on the same page.
-    expect(code).toContain('<ResearchTeaser />');
+    // The owner removed the Field Research screen and its teaser everywhere.
+    expect(code).not.toContain('ResearchTeaser');
   });
 
   it('keeps the Seed Shelf one tap away through the Collection sub-tabs, and drops the block between the expansion box and Recent finds', () => {
