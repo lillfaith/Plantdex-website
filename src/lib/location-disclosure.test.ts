@@ -67,7 +67,7 @@ describe('the privacy page and the privacy manifest agree with the code', () => 
   it('the code does what the page says: no server copy of the area, no analytics property, one profile control', () => {
     expect(strip(read('src/lib/home-area.ts'))).not.toMatch(/supabase|fetch\(|sendBeacon/);
     expect(read('src/components/profile/HomeAreaRow.tsx')).toContain('Remove');
-    expect(read('src/components/profile/ProfileSummary.tsx')).toContain('<HomeAreaRow />');
+    expect(read('src/components/profile/ProfileView.tsx')).toContain('<HomeAreaRow />');
   });
   it('the privacy manifest declares coarse location as not linked, not tracking, app functionality', () => {
     const xml = read('ios/App/App/PrivacyInfo.xcprivacy');

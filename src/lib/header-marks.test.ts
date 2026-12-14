@@ -59,7 +59,7 @@ const CLEARS: [string, RegExp][] = [
   ['src/app/scan/page.tsx', /min-h-\[4\.5rem\]/],
   ['src/app/quests/page.tsx', /max-sm:pt-\[2\.75rem\]/],
   ['src/app/quests/habitats/page.tsx', /max-sm:pt-\[5\.5rem\]/],
-  ['src/components/journal/JournalView.tsx', /max-sm:pt-\[5\.5rem\]/],
+  ['src/components/journal/JournalView.tsx', /max-sm:pr-\[11\.75rem\]/],
   ['src/app/learn/page.tsx', /max-sm:pt-\[3\.25rem\]/],
   ['src/app/learn/preparations/page.tsx', /max-sm:pt-\[3\.25rem\]/],
   ['src/app/seasons/page.tsx', /max-sm:pt-\[5\.5rem\]/],

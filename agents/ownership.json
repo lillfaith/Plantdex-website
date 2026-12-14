@@ -55,7 +55,8 @@
         "supabase/functions/identify-plant/providers.ts",
         "supabase/migrations/0026_weather_obs_point_cache.sql",
         "docs/privacy-app-store-checklist.md",
-        "src/lib/walkthrough.test.ts"
+        "src/lib/walkthrough.test.ts",
+        "src/lib/header-marks.test.ts"
       ]
     },
     {
