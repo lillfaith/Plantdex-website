@@ -94,7 +94,7 @@ export default function PrivacyPage() {
             {
               term: 'Local storage',
               detail:
-                'Which plants you have discovered, learned and mastered; Field Research completions and achievements; your sightings; which cards you have revealed for reading; the current research board; your Seed Shelf — species you identified that have no card yet, with the dates you found them; and your profile settings — a display name you choose, and which plants, frame, title and achievements you have picked for it; and, in the iOS app, your reminder settings (which kinds you want, how many a day, what time, quiet hours) with a short list of reminders already sent so none repeats. Reminders are scheduled on your device by the operating system; no reminder setting, and no device token, is sent to us.',
+                'Which plants you have discovered, learned and mastered; Field Research completions recorded before it was retired, and achievements; your sightings; which cards you have revealed for reading; the current research board; your Seed Shelf — species you identified that have no card yet, with the dates you found them; and your profile settings — a display name you choose, and which plants, frame, title and achievements you have picked for it; and, in the iOS app, your reminder settings (which kinds you want, how many a day, what time, quiet hours) with a short list of reminders already sent so none repeats. Reminders are scheduled on your device by the operating system; no reminder setting, and no device token, is sent to us.',
             },
             {
               term: 'IndexedDB',
@@ -144,7 +144,7 @@ export default function PrivacyPage() {
             {
               term: 'Collection progress',
               detail:
-                'One row per fact: which plants you discovered, learned and mastered, which Field Research tasks you completed, and which achievements you unlocked — each with the date it happened.',
+                'One row per fact: which plants you discovered, learned and mastered, which Field Research tasks you completed before it was retired, and which achievements you unlocked — each with the date it happened.',
             },
             {
               term: 'Sightings',
@@ -325,7 +325,7 @@ export default function PrivacyPage() {
             {
               term: 'A short list of actions',
               detail:
-                'Opening the collection, the garden or your profile; viewing, revealing, discovering or mastering a card; passing a knowledge check; finishing a Field Research task; starting or completing a sign-up; signing in; and importing local progress into an account.',
+                'Opening the collection, the garden or your profile; viewing, revealing, discovering or mastering a card; passing a knowledge check; finishing a Field Research task (no longer possible); starting or completing a sign-up; signing in; and importing local progress into an account.',
             },
             {
               term: 'Nothing attached to them',

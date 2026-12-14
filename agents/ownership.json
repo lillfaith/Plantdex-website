@@ -677,6 +677,17 @@
     {
       "owner": "coordinator",
       "tier": 1,
+      "why": "FIELD CARD ACCESS + RESEARCH RETIREMENT (owner-requested on TEST, 2026-12-14): with the research screen gone, the Collection page tells a player how many Field Cards they hold, which is next and how much XP is left, and announces a crossing made outside a discovery celebration once. It reads existing derived/recorded state and writes and awards nothing. The same change retires Field Research scoring (RESEARCH_RETIRED), so it touches the reducer, XP and the board, which the coordinator carries.",
+      "globs": [
+        "src/components/herbdex/FieldCardAccess.tsx",
+        "src/components/herbdex/FieldCardAccess.test.tsx",
+        "docs/field-card-access.md",
+        "supabase/migrations/0027_research_retired.sql"
+      ]
+    },
+    {
+      "owner": "coordinator",
+      "tier": 1,
       "catchAll": true,
       "why": "Anything not named above is a shared file until somebody decides otherwise.",
       "globs": [

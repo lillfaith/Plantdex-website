@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { HerbdexState } from './types';
 import { PRINTED_CARDS } from './deck';
-import { progressFromState, RESEARCH_XP } from './progression';
+import { progressFromState } from './progression';
 import { slotsUnlockedAt } from './field-cards';
-import { DAILY_BOARD_SIZE } from './research';
+import { DAILY_BOARD_SIZE, RESEARCH_RETIRED } from './research';
 
 /**
  * `supabase/functions/herbdex-action/handler.ts` is Deno source (explicit `.ts` imports), so it is loaded
@@ -120,55 +120,38 @@ describe('the exploit: a client cannot choose what it is paid for', () => {
   });
 });
 
-describe('honest play still pays', () => {
-  it('offers three, pays 25 XP each once satisfied, and standing behaviour is unchanged', async () => {
-    const db = new FakeDb();
-    const first = await db.run('a');
-    expect(first.body.dailyOffers).toHaveLength(DAILY_BOARD_SIZE);
-    expect(first.body.boardDay).toBe('2026-12-01');
-    expect(first.body.completedResearchIds.filter((t) => t.startsWith('daily:'))).toEqual([]);
-    for (const t of first.body.dailyOffers) db.satisfy('a', t);
-    const before = db.xp('a');
-    const second = await db.run('a');
-    const paid = second.body.completedResearchIds.filter((t) => t.startsWith('daily:'));
-    expect(paid.sort()).toEqual([...first.body.dailyOffers].sort());
-    expect(RESEARCH_XP.daily).toBe(25);
-    const standingXp = db.xp('a') - before - 25 * paid.length;
-    expect(standingXp).toBeGreaterThanOrEqual(0); // anything else is standing research the same call also paid
-    expect(db.dailies('a')).toHaveLength(3);
+describe('Field Research is retired: nothing new pays, nothing earned is taken', () => {
+  it('RESEARCH_RETIRED is on in the code the function deploys', () => {
+    expect(RESEARCH_RETIRED).toBe(true);
+    expect(readFileSync('supabase/functions/_shared/herbdex/research.ts', 'utf8')).toContain('export const RESEARCH_RETIRED = true;');
   });
-  it('a retried and a replayed request pay nothing more; derived XP does not move', async () => {
-    const db = new FakeDb();
-    const first = await db.run('a');
-    for (const t of first.body.dailyOffers) db.satisfy('a', t);
-    await db.run('a');
-    const xp = db.xp('a');
-    for (let i = 0; i < 5; i++) await db.run('a');
+  it('offers nothing, pays no daily and no standing task, however satisfied the account is', async () => {
+    const db = new FakeDb(); fullCollector(db, 'a');
+    const before = Object.keys(db.account('a').s.research);
+    const xpBefore = db.xp('a');
+    const r = await db.run('a');
+    expect(r.status).toBe(200);
+    expect(r.body.dailyOffers).toEqual([]);
+    expect(r.body.completedResearchIds).toEqual([]);
+    expect(db.account('a').offers).toEqual([]);
+    expect(Object.keys(db.account('a').s.research)).toEqual(before);
+    expect(db.xp('a')).toBe(xpBefore);
+  });
+  it('replays and parallel requests still pay nothing', async () => {
+    const db = new FakeDb(); fullCollector(db, 'a');
     await Promise.all(Array.from({ length: 10 }, () => db.run('a')));
-    expect(db.xp('a')).toBe(xp);
-    expect(db.dailies('a')).toHaveLength(3);
-  });
-  it('the board fills once per UTC day, not on every request, and the next UTC day refills', async () => {
-    const db = new FakeDb();
-    const first = await db.run('a');
-    for (const t of first.body.dailyOffers) db.satisfy('a', t);
-    await db.run('a');
-    const same = await db.run('a');
-    expect(db.account('a').offers).toHaveLength(3);
-    expect(same.body.dailyOffers).toHaveLength(3); // today's board stays visible, ticked
+    expect(Object.keys(db.account('a').s.research)).toEqual([]);
     db.clock = new Date('2026-12-02T00:00:01Z');
-    const next = await db.run('a');
-    expect(db.account('a').offers).toHaveLength(6);
-    expect(next.body.boardDay).toBe('2026-12-02');
-    expect(next.body.dailyOffers.filter((t) => !db.account('a').s.research[t])).toHaveLength(3);
-  });
-  it('an unpaid offer carries over without topping the board above its size', async () => {
-    const db = new FakeDb();
     await db.run('a');
-    db.clock = new Date('2026-12-02T09:00:00Z');
-    const next = await db.run('a');
-    expect(db.account('a').offers).toHaveLength(3);
-    expect(next.body.dailyOffers).toHaveLength(3);
+    expect(db.account('a').offers).toEqual([]);
+  });
+  it('mastery still reconciles beside it: only research stopped', async () => {
+    const db = new FakeDb(); const a = db.account('a');
+    const id = PRINTED_CARDS[0]!.id;
+    a.s.discoveries[id] = '2026-06-01T00:00:00.000Z'; a.s.learned[id] = '2026-06-01T00:00:00.000Z'; a.sightings[id] = 1;
+    const r = await db.run('a');
+    expect(r.body.masteredIds).toEqual([id]);
+    expect(r.body.completedResearchIds).toEqual([]);
   });
 });
 
@@ -178,9 +161,9 @@ describe('caps, accounts and Field Cards', () => {
     const a = db.account('a');
     fullCollector(db, 'a');
     for (let i = 0; i < 8; i++) a.offers.push({ task_id: `daily:find:${PRINTED_CARDS[i]!.id}`, board_day: '2026-12-01', at: i });
-    // They are already satisfied, but the handler only pays offered ones and the DB stops at the cap.
+    // Offered and satisfied, but research is retired: the handler pays none of them.
     await db.run('a');
-    expect(db.dailies('a')).toHaveLength(DAILY_BOARD_SIZE);
+    expect(db.dailies('a')).toHaveLength(0);
     expect(db.dailyToday('a')).toBeLessThanOrEqual(DAILY_BOARD_SIZE);
   });
   it('two accounts on one browser: each is offered for itself, and B cannot claim A\'s offer', async () => {
@@ -209,10 +192,10 @@ describe('caps, accounts and Field Cards', () => {
     expect(r.body.dailyOffers).not.toContain(legacy);
     expect(db.dailyToday('a')).toBe(0);
   });
-  it('a failing offer write fails the request before anything is paid', async () => {
+  it('no offer write is even attempted while research is retired', async () => {
     const db = new FakeDb(); const d = db.deps('a');
     d.recordOffers = async () => { throw new Error('boom'); };
-    expect((await handleReconcile(d)).status).toBe(500);
+    expect((await handleReconcile(d)).status).toBe(200);
     expect(db.dailies('a')).toEqual([]);
   });
 });

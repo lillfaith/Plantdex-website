@@ -108,31 +108,33 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     description: 'Discover every herb in the deck.',
     isUnlocked: (state) => discoveredCount(state) >= PRINTED_DECK_SIZE,
   },
-  // Field Research badges. Deliberately achievements rather than a parallel "badge"
+  // Field Research badges. RETIRED: no new completion is recorded (RESEARCH_RETIRED in research.ts), so these
+  // are held by those who earned them and cannot be earned now; ids and predicates are unchanged.
+  // Deliberately achievements rather than a parallel "badge"
   // system: they get stable ids, pure predicates and retroactive unlocking for free, and
   // there is one place to look for everything a player has earned.
   {
     id: 'first-research',
     name: 'Field Researcher',
-    description: 'Complete your first Field Research task.',
+    description: 'Earned in an earlier season, by completing a Field Research task. Field Research is retired, so it is no longer awarded.',
     isUnlocked: (state) => researchCount(state) >= 1,
   },
   {
     id: 'research-10',
     name: 'Dedicated Researcher',
-    description: 'Complete 10 Field Research tasks.',
+    description: 'Earned in an earlier season, by completing 10 Field Research tasks. No longer awarded.',
     isUnlocked: (state) => researchCount(state) >= 10,
   },
   {
     id: 'seasonal-sweep',
     name: 'Four Seasons',
-    description: 'Complete the Field Research for every season.',
+    description: 'Earned in an earlier season, by completing the Field Research for every season. No longer awarded.',
     isUnlocked: (state) => researchCount(state, (id) => id.startsWith('seasonal:')) >= 4,
   },
   {
     id: 'backyard-collection',
     name: 'Backyard Collection',
-    description: 'Complete the Backyard Collection challenge.',
+    description: 'Earned in an earlier season, by completing the Backyard Collection challenge. No longer awarded.',
     isUnlocked: (state) => Boolean(state.research['collection:backyard']),
   },
 

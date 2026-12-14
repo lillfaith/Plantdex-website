@@ -109,24 +109,22 @@ describe('habitat research tasks', () => {
     }
   });
 
-  it('records completion once and stays idempotent', () => {
+  it('records no NEW completion now research is retired, and keeps an existing one', () => {
     const state = emptyState();
     for (const herb of PRINTED_CARDS) {
       state.discoveries[herb.id] = '2026-01-01T00:00:00.000Z';
       state.learned[herb.id] = '2026-01-01T00:00:00.000Z';
     }
     const first = reconcileResearch(state, world(state), [...STANDING_TASKS]);
-    for (const id of habitatTasks.map((t) => t.id)) {
-      expect(first.state.research[id], `${id} not recorded`).toBeDefined();
-    }
-    const xpOnce = xpForState(first.state);
-    // Reconciling again returns the SAME STATE OBJECT when there is nothing new to record —
-    // the idempotence contract, not merely an equal-value check.
-    const second = reconcileResearch(first.state, world(first.state), [...STANDING_TASKS]);
-    expect(second.state).toBe(first.state);
-    expect(second.completedIds).toEqual([]);
-    expect(second.xpAwarded).toBe(0);
-    expect(xpForState(second.state)).toBe(xpOnce);
+    expect(first.state).toBe(state);
+    expect(first.completedIds).toEqual([]);
+    expect(first.xpAwarded).toBe(0);
+    // A completion recorded earlier is honoured and never rewritten.
+    const earned = { ...state, research: { [habitatTasks[0]!.id]: '2026-02-02T00:00:00.000Z' } };
+    const again = reconcileResearch(earned, world(earned), [...STANDING_TASKS]);
+    expect(again.state).toBe(earned);
+    expect(again.state.research[habitatTasks[0]!.id]).toBe('2026-02-02T00:00:00.000Z');
+    expect(xpForState(again.state)).toBe(xpForState(earned));
   });
 
   it('pays the collection rate, from the table and not from the task', () => {

@@ -1246,6 +1246,16 @@ true the moment a keyframe is edited.
   concealed layers are spelled out separately now: two decisions that shared a number, and
   sharing it made them look like one.
 
+## Field Research is retired (2026-12-14)
+
+The screen is gone and the engine now records nothing new. `RESEARCH_RETIRED` (`src/lib/research.ts`) makes
+`reconcileResearch` return the same state, so no new XP, achievement or Field Board point can come from a
+challenge, on the client and in `herbdex-action` (the reducer is the server). Migration 0027 repeats it in
+Postgres. **Nothing earned is revoked or rescored**: recorded completions keep their XP, their 100 board
+points and the achievements they unlocked, so the sections above that describe research paying XP describe
+the engine as it was and as it still reads old records. See `docs/field-card-access.md`; Field Cards still
+unlock from XP and are announced on the Collection page by `FieldCardAccess`.
+
 ## The Field Board
 
 `/leaderboard` ranks players on field work: species found, Field Journal entries written,

@@ -11,6 +11,7 @@ import { stageForState } from '@/lib/garden';
 import { CURRENT_COLLECTION } from '@/lib/collection';
 import { progressionSubtext } from '@/lib/progression-track';
 import { XpMilestones } from '../game/XpMilestones';
+import { FieldCardNextLine, FieldCardUnlockNotice } from './FieldCardAccess';
 import { CountUp } from './CountUp';
 import { ProfileAvatar } from '../profile/ProfileAvatar';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
@@ -101,6 +102,8 @@ export function CollectionHeader() {
           <XpMilestones progress={progress} />
         </div>
         <p className="mt-1 text-[0.8rem] leading-snug text-violet-200" data-xp-next="true">{progressionSubtext(progress)}</p>
+        <FieldCardNextLine />
+        <FieldCardUnlockNotice />
         {ready && progress.xp === 0 && (
           <p className="sr-only">
             Earn XP by finding and learning plants. Higher levels unlock digital Field

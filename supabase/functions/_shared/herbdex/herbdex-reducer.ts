@@ -3,7 +3,7 @@ import { getCollectibleCard } from './deck.ts';
 import { getCatalogueEntry } from './catalogue.ts';
 import { newlyUnlocked } from './achievements.ts';
 import { qualifiesForMastery, tracksMastery } from './mastery.ts';
-import { progressForTask, xpForTask, type ResearchTask, type ResearchWorld } from './research.ts';
+import { RESEARCH_RETIRED, progressForTask, xpForTask, type ResearchTask, type ResearchWorld } from './research.ts';
 import { XP_FOR_LEARNING, XP_FOR_MASTERY } from './progression.ts';
 import { emptyState } from './herbdex-state.ts';
 
@@ -202,6 +202,9 @@ export function reconcileResearch(
   activeTasks: readonly ResearchTask[],
   at: string = new Date().toISOString(),
 ): ResearchReconciliation {
+  // Retired: no NEW completion is ever recorded (see RESEARCH_RETIRED). Existing records stay.
+  if (RESEARCH_RETIRED) return { state, completedIds: [], xpAwarded: 0, newAchievementIds: [] };
+
   const completedIds: string[] = [];
   let xpAwarded = 0;
 

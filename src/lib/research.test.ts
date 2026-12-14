@@ -9,6 +9,7 @@ import {
   pickDailyTasks,
   progressForTask,
   researchTaskById,
+  RESEARCH_RETIRED,
   STANDING_TASKS,
   xpForTask,
   type ResearchWorld,
@@ -145,16 +146,33 @@ describe('reconcileResearch', () => {
     return progressThrough([...backyard.herbIds]);
   }
 
-  it('records a completed task and awards its XP', () => {
+  /*
+   * FIELD RESEARCH IS RETIRED (RESEARCH_RETIRED). The engine records nothing new, and
+   * everything already recorded is honoured. Task progress itself (`progressForTask`) is
+   * unchanged and still tested above.
+   */
+  const earlier = '2025-12-01T00:00:00.000Z';
+  function withEarned(): HerbdexState {
+    const state = backyardComplete();
+    return { ...state, research: { ...state.research, [backyard.id]: earlier } };
+  }
+
+  it('is retired', () => {
+    expect(RESEARCH_RETIRED).toBe(true);
+  });
+
+  it('records no new completion and awards no XP, even for a completed task', () => {
     const state = backyardComplete();
     const before = xpForState(state);
 
     const outcome = reconcileResearch(state, world(state), [backyard], at);
 
-    expect(outcome.completedIds).toEqual([backyard.id]);
-    expect(outcome.xpAwarded).toBe(RESEARCH_XP.collection);
-    expect(outcome.state.research[backyard.id]).toBe(at);
-    expect(xpForState(outcome.state)).toBe(before + RESEARCH_XP.collection);
+    expect(outcome.completedIds).toEqual([]);
+    expect(outcome.xpAwarded).toBe(0);
+    expect(outcome.newAchievementIds).toEqual([]);
+    expect(outcome.state).toBe(state);
+    expect(outcome.state.research[backyard.id]).toBeUndefined();
+    expect(xpForState(outcome.state)).toBe(before);
   });
 
   it('returns the same object when nothing qualifies, so no write happens', () => {
@@ -162,43 +180,31 @@ describe('reconcileResearch', () => {
     expect(reconcileResearch(state, world(state), STANDING_TASKS, at).state).toBe(state);
   });
 
-  it('is idempotent — re-running awards nothing and rewrites no timestamp', () => {
-    const state = backyardComplete();
-    const once = reconcileResearch(state, world(state), [backyard], at).state;
-    const again = reconcileResearch(once, world(once), [backyard], '2027-06-06T00:00:00.000Z');
-
-    expect(again.completedIds).toEqual([]);
-    expect(again.state).toBe(once);
-    expect(again.state.research[backyard.id]).toBe(at);
-    expect(xpForState(again.state)).toBe(xpForState(once));
+  it('keeps an earlier completion, its timestamp and its XP, and rewrites nothing', () => {
+    const state = withEarned();
+    const outcome = reconcileResearch(state, world(state), STANDING_TASKS, '2027-06-06T00:00:00.000Z');
+    expect(outcome.state).toBe(state);
+    expect(outcome.state.research[backyard.id]).toBe(earlier);
+    expect(xpForState(outcome.state)).toBe(xpForState(backyardComplete()) + RESEARCH_XP.collection);
   });
 
   it('cannot be farmed by running it fifty times', () => {
     let state = backyardComplete();
     for (let i = 0; i < 50; i += 1) {
-      state = reconcileResearch(state, world(state), [backyard], at).state;
+      state = reconcileResearch(state, world(state), STANDING_TASKS, at).state;
     }
-    expect(Object.keys(state.research)).toEqual([backyard.id]);
+    expect(Object.keys(state.research)).toEqual([]);
   });
 
-  /**
-   * The same guarantee mastery has. A task finished by logging a sighting must survive
-   * that sighting being deleted — tidying an old journal entry is not a reason to take
-   * back something already earned.
-   */
-  it('never revokes a completion when the facts behind it change', () => {
+  /** Mastery's guarantee, kept: a completion is never taken back when the facts behind it change. */
+  it('never revokes an earlier completion when the facts behind it change', () => {
     const herb = PRINTED_CARDS[0]!;
-    const learned = applyLearned(applyDiscovery(emptyState(), herb.id, at).state, herb.id, at)
-      .state;
+    const learned = applyLearned(applyDiscovery(emptyState(), herb.id, at).state, herb.id, at).state;
     const task = researchTaskById(`daily:revisit:${herb.id}`)!;
+    const completed = { ...learned, research: { [task.id]: earlier } };
 
-    const completed = reconcileResearch(learned, world(learned, { [herb.id]: 1 }), [task], at)
-      .state;
-    expect(completed.research[task.id]).toBe(at);
-
-    // Delete the sighting.
     const afterDeletion = reconcileResearch(completed, world(completed, {}), [task], at).state;
-    expect(afterDeletion.research[task.id]).toBe(at);
+    expect(afterDeletion.research[task.id]).toBe(earlier);
     expect(progressForTask(task, world(afterDeletion, {})).done).toBe(true);
     expect(xpForState(afterDeletion)).toBe(xpForState(completed));
   });

@@ -107,6 +107,11 @@ export const LEADERBOARD_POINTS = {
    * is a nudge worth 25 XP, and paying 100 board points for one would make the board a
    * measure of how often somebody opened the app.
    */
+  /*
+   * RETIRED (2026-12-14, `RESEARCH_RETIRED`; migration 0027). No new challenge is ever recorded,
+   * so nothing can earn this again. The value stays at 100 because the SQL still counts every
+   * `research_completions` row already written and nothing is rescored or revoked.
+   */
   challenge: 100,
 } as const;
 
@@ -397,6 +402,6 @@ export const SCORING_RULES: readonly { points: number; what: string }[] = [
   },
   {
     points: LEADERBOARD_POINTS.challenge,
-    what: 'A completed Field Research challenge',
+    what: 'A Field Research challenge completed in an earlier season (no new ones are awarded; points already earned stay)',
   },
 ];

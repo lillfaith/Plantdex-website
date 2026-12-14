@@ -141,7 +141,7 @@ export function BoardScreen(props: BoardScreenProps) {
             />
             <MiniStat
               icon={<PixelIcon uri={traitBadge('star')} size={20} />}
-              label="challenges"
+              label="earlier challenges"
               value={ownReady ? shownOwn.score.challenges : null}
             />
           </dl>
