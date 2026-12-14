@@ -63,7 +63,7 @@ export function PlantLibrary({ plants }: { plants: readonly LibraryRow[] }) {
           No plant matches &ldquo;{query.trim()}&rdquo;. Try part of a common or scientific name.
         </p>
       ) : (
-        <div className="mt-2 space-y-4 pb-24">
+        <div className="mt-2 space-y-4 pb-4">
           {groups.letters.map(([letter, rows]) => (
             <section key={letter} aria-label={`Plants starting with ${letter}`}>
               <h2 className="font-display px-1 text-sm font-bold text-gold-400">{letter}</h2>

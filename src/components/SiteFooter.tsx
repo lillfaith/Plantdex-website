@@ -12,11 +12,13 @@ import { DeckCta } from '@/components/shop/DeckCta';
  * Safety sits FIRST and is the only one weighted, because it is the link that can matter to
  * somebody standing in a field, and putting it last among legal boilerplate would bury it.
  *
- * The bottom padding clears the fixed mobile nav bar, matching the wrapper in `layout.tsx`.
+ * The bottom padding clears the fixed mobile nav bar, matching the wrapper in `layout.tsx`. On a phone this
+ * footer is the ONLY owner of that clearance (see the "END OF PAGE" block in globals.css): a page's own
+ * bottom padding used to add another ~140px on top of it, which read as a blank band above the links.
  */
 export function SiteFooter() {
   return (
-    <footer className="site-footer mt-16 border-t border-violet-800/60 px-4 pt-8 pb-24 sm:pb-10">
+    <footer className="site-footer mt-6 border-t border-violet-800/60 px-4 pt-6 pb-24 sm:mt-16 sm:pt-8 sm:pb-10">
       <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <nav aria-label="Site information">
           {/* `min-h-11` on each link, matching the 44px target every other control on the
