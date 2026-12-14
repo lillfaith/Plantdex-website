@@ -60,7 +60,7 @@ export default function StartPage() {
   const card = getPrintedCard(BRIDGE_CARD_ID);
 
   return (
-    <main id="main" className="mx-auto max-w-lg px-4 py-10">
+    <main id="main" className="mx-auto max-w-lg px-4 py-10 max-sm:pt-[5.5rem]">
       <TrackView event="start_opened" />
 
       <p className="text-xs font-bold tracking-[0.25em] text-violet-300 uppercase">

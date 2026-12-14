@@ -27,7 +27,7 @@ export default function ScanPage() {
     <main id="main" data-restore="v1" data-l2="scan" className="mx-auto max-w-2xl px-4 pt-3 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
       <PageAtmosphere theme="scan" />
       {/* The header only: the title with room reserved for the fixed trophy and avatar. The longer intro now sits with the notices below the camera. */}
-      <h1 className="font-display text-gold-plate min-h-11 pr-[6.5rem] text-left text-2xl font-extrabold">Identify a Plant</h1>
+      <h1 className="font-display text-gold-plate min-h-[4.5rem] pr-[6.5rem] text-left text-2xl font-extrabold">Identify a Plant</h1>
 
       <div className="mt-2">
         <ScanPanel />

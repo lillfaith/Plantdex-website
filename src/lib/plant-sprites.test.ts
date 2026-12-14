@@ -445,7 +445,7 @@ describe('contentFit', () => {
       'utf8',
     );
     expect(source, 'the badge no longer fits the plant to its frame').toMatch(
-      /size === 'xs' \? contentFit\(/,
+      /size === 'xs' \|\| size === 'badge' \? contentFit\(/,
     );
     expect(source, 'the larger avatars lost their flat sprite width').toMatch(/w-\[\d+%\]/);
   });
