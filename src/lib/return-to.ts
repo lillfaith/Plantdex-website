@@ -20,7 +20,7 @@ export const RETURN_TO_PARAM = 'returnTo';
 export const TARGET_PARAM = 'target';
 export const RETURN_TO_MAX_LENGTH = 120;
 
-const EXACT_ROUTES = ['/scan', '/garden', '/quests', '/herbdex', '/herbdex/research', '/profile', '/seed-shelf'];
+const EXACT_ROUTES = ['/scan', '/garden', '/quests', '/herbdex', '/profile', '/seed-shelf'];
 const SEGMENT = /^[a-z0-9][a-z0-9-]*$/;
 
 /** Returns the normalised path (trailing slash, as the export serves it) or null. */
@@ -89,7 +89,6 @@ export function returnLabel(path: string | null | undefined): string | null {
     '/garden/': 'your Garden',
     '/quests/': 'Quests',
     '/herbdex/': 'your Collection',
-    '/herbdex/research/': 'Field Research',
     '/profile/': 'your profile',
     '/seed-shelf/': 'the Seed Shelf',
   };

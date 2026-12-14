@@ -12,7 +12,6 @@ import {
 import { getPrintedCard, PRINTED_CARDS } from '@/lib/deck';
 import { MASTERY_STAGE_LABEL } from '@/lib/mastery';
 import { LEVELS } from '@/lib/progression';
-import { STANDING_TASKS } from '@/lib/research';
 
 const strip = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 const CSS_RAW = readFileSync('src/app/globals.css', 'utf8');
@@ -23,10 +22,9 @@ const SOURCE = readFileSync('src/components/ui/EarnedMomentHost.tsx', 'utf8');
 const CODE = strip(SOURCE);
 
 const herb = PRINTED_CARDS[0]!;
-const task = STANDING_TASKS[0]!;
 const LEVEL: EarnedMoment = { id: 'l', kind: 'level-up', fromLevel: 3, toLevel: 4 };
 const MASTERY: EarnedMoment = { id: 'm', kind: 'mastery', herbId: herb.id };
-const RESEARCH: EarnedMoment = { id: 'r', kind: 'research', taskId: task.id };
+const MASTERY2: EarnedMoment = { id: 'm1', kind: 'mastery', herbId: PRINTED_CARDS[2]!.id };
 const render = (moments: EarnedMoment[]) =>
   renderToStaticMarkup(createElement(EarnedMomentHost, { moments, onAcknowledge: () => undefined }));
 
@@ -36,7 +34,7 @@ describe('the host', () => {
   });
 
   it('shows ONE card with every pending moment as a row, up to three', () => {
-    const html = render([LEVEL, MASTERY, RESEARCH]);
+    const html = render([LEVEL, MASTERY, MASTERY2]);
     expect((html.match(/role="status"/g) ?? []).length).toBe(1);
     expect((html.match(/class="earned-row"/g) ?? []).length).toBe(3);
     expect((html.match(/<button/g) ?? []).length).toBe(1);
@@ -46,14 +44,14 @@ describe('the host', () => {
 
   it('folds the fourth and later into a +N more line', () => {
     const extra: EarnedMoment = { id: 'm2', kind: 'mastery', herbId: PRINTED_CARDS[1]!.id };
-    const html = render([LEVEL, MASTERY, RESEARCH, extra]);
+    const html = render([LEVEL, MASTERY, MASTERY2, extra]);
     expect((html.match(/class="earned-row"/g) ?? []).length).toBe(3);
     expect(html).toContain('+1 more');
   });
 
   it('names the kind in the header only when every row is one kind', () => {
     expect(headerKicker([LEVEL])).toBe('Level up');
-    expect(headerKicker([RESEARCH])).toBe('Field Research');
+    expect(headerKicker([MASTERY, MASTERY2])).toBe(MASTERY_STAGE_LABEL.mastered);
     expect(headerKicker([LEVEL, MASTERY])).toBe('Earned');
     expect(render([LEVEL, MASTERY])).toContain('earned-label');
     expect(render([LEVEL])).not.toContain('earned-label');
@@ -72,12 +70,10 @@ describe('the host', () => {
       kicker: MASTERY_STAGE_LABEL.mastered,
       title: getPrintedCard(herb.id)!.commonName,
     });
-    expect(describeMoment(RESEARCH).title).toBe(task.title);
-    expect(describeMoment({ id: 'x', kind: 'research', taskId: 'nope' }).title).toBe('Field Research');
   });
 
   it('never states XP or a medicinal effect', () => {
-    for (const m of [LEVEL, MASTERY, RESEARCH]) {
+    for (const m of [LEVEL, MASTERY, MASTERY2]) {
       const c = describeMoment(m);
       expect(`${c.kicker} ${c.title} ${c.detail ?? ''}`).not.toMatch(/\bXP\b|heal|cure|treat/i);
     }

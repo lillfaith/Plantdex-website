@@ -22,11 +22,11 @@ describe('the Field Board card line', () => {
 });
 
 describe('where the Field Board can be reached from', () => {
-  it('has a card on the Collection page, directly beneath progress and above the daily tasks', () => {
+  it('has a card on the Collection page, beneath progress and above the first-quest card', () => {
     const code = strip(PAGE);
     const progress = code.indexOf('<CollectionHeader />');
     const card = code.indexOf('<FieldBoardCard />');
-    const daily = code.indexOf('<ResearchTeaser />');
+    const daily = code.indexOf('<FirstQuestCard />');
     expect(progress).toBeGreaterThan(-1);
     expect(card).toBeGreaterThan(progress);
     expect(daily).toBeGreaterThan(card);
@@ -84,8 +84,8 @@ describe('the Collection page after the shortcut tiles were removed', () => {
     const code = strip(PAGE);
     expect(code).not.toContain('QuickLink');
     expect(code).not.toContain('pixel-tile');
-    // Field Research is still one tap away, through the daily-tasks teaser on the same page.
-    expect(code).toContain('<ResearchTeaser />');
+    // The Field Research teaser and chip are gone with the page they pointed at.
+    expect(code).not.toMatch(/ResearchTeaser|herbdex\/research/);
   });
 
   it('keeps the Seed Shelf reachable, and gives a first-time player their own scan button', () => {

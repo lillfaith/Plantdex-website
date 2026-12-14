@@ -5,7 +5,6 @@ import { FIELD_CARDS } from '@/lib/field-cards';
 import { HerbGrid } from '@/components/herbdex/HerbGrid';
 import { CollectionHeader } from '@/components/herbdex/CollectionHeader';
 import { FirstQuestCard } from '@/components/herbdex/FirstQuestCard';
-import { ResearchTeaser } from '@/components/research/ResearchTeaser';
 import { FieldBoardCard } from '@/components/leaderboard/FieldBoardCard';
 import { RecentFindsStrip } from '@/components/herbdex/RecentFindsStrip';
 import { EncounterRateNote, SafetyNotice } from '@/components/SafetyNotice';
@@ -49,7 +48,6 @@ export default function HerbdexPage() {
       <nav aria-label="Collection shortcuts" className="mt-1 flex flex-wrap gap-1.5" data-part="shortcuts">
         <Link href="/leaderboard" className="rc-chip">Leaderboard</Link>
         <a href="#recent" className="rc-chip">Recent finds</a>
-        <Link href="/herbdex/research" className="rc-chip">Field Research</Link>
       </nav>
       <ExpansionJumpBar />
       <div className="mt-2">
@@ -99,10 +97,6 @@ export default function HerbdexPage() {
 
       <div id="recent" className="mt-3 scroll-mt-16" data-part="recent">
         <RecentFindsStrip />
-      </div>
-
-      <div className="mt-3" data-part="research">
-        <ResearchTeaser />
       </div>
 
 

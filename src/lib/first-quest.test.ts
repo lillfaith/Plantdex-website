@@ -17,8 +17,7 @@ describe('the first quest card', () => {
   it('says what counts', () => {
     expect(code).toMatch(/It counts once you\s+confirm\s+the scan/);
   });
-  it('is on /herbdex and on research, each with its own scan button', () => {
+  it('is on /herbdex, which carries its own scan button', () => {
     expect(readFileSync('src/app/herbdex/page.tsx', 'utf8')).toContain('<FirstQuestCard />');
-    expect(readFileSync('src/components/research/ResearchView.tsx', 'utf8')).toContain('<FirstQuestCard />');
   });
 });

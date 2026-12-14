@@ -1,9 +1,8 @@
 import type { HerbdexState } from './types';
 import { progressFromState } from './progression';
-import { researchTaskById } from './research';
 
 /**
- * EARNED MOMENTS: a level-up, a mastery, a Field Research completion, derived from the
+ * EARNED MOMENTS: a level-up or a mastery, derived from the
  * TRANSITION between two authoritative snapshots and never from a render or a click.
  *
  * Pure: no clock, no randomness, no storage. Awards nothing and changes no threshold; it only
@@ -13,27 +12,20 @@ import { researchTaskById } from './research';
  */
 export type EarnedMoment =
   | { id: string; kind: 'level-up'; fromLevel: number; toLevel: number }
-  | { id: string; kind: 'mastery'; herbId: string }
-  | { id: string; kind: 'research'; taskId: string };
+  | { id: string; kind: 'mastery'; herbId: string };
 
 export interface EarnedSnapshot {
   level: number;
   masteredIds: readonly string[];
-  researchIds: readonly string[];
 }
 
 export const levelUpId = (toLevel: number): string => `level-up:${toLevel}`;
 export const masteryId = (herbId: string): string => `mastery:${herbId}`;
-export const researchId = (taskId: string): string => `research:${taskId}`;
 
 export function snapshotOf(state: HerbdexState): EarnedSnapshot {
   return {
     level: progressFromState(state).level,
     masteredIds: Object.keys(state.mastered).sort(),
-    // Same guard XP applies: an id that resolves to no task is not a completion.
-    researchIds: Object.keys(state.research)
-      .filter((id) => researchTaskById(id) !== undefined)
-      .sort(),
   };
 }
 
@@ -61,13 +53,6 @@ export function deriveEarnedMoments(
     }
   }
 
-  const hadResearch = new Set(prev.researchIds);
-  for (const taskId of next.researchIds) {
-    if (!hadResearch.has(taskId)) {
-      moments.push({ id: researchId(taskId), kind: 'research', taskId });
-    }
-  }
-
   return moments.filter((moment) => !announced.has(moment.id));
 }
 
@@ -76,6 +61,5 @@ export function mergeForward(a: EarnedSnapshot, b: EarnedSnapshot): EarnedSnapsh
   return {
     level: Math.max(a.level, b.level),
     masteredIds: [...new Set([...a.masteredIds, ...b.masteredIds])],
-    researchIds: [...new Set([...a.researchIds, ...b.researchIds])],
   };
 }

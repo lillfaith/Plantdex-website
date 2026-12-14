@@ -20,7 +20,6 @@ describe('sanitizeReturnTo', () => {
     ['/quests', '/quests/'],
     ['/herbdex', '/herbdex/'],
     ['/herbdex/taraxacum-officinale', '/herbdex/taraxacum-officinale/'],
-    ['/herbdex/research/', '/herbdex/research/'],
   ])('accepts %s', (raw, out) => expect(sanitizeReturnTo(raw)).toBe(out));
 
   it.each([

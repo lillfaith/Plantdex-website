@@ -115,7 +115,7 @@ export function SettingsList({ onOpen, signedIn }: { onOpen: (id: string) => voi
 export function MoreLinks({ onTour }: { onTour: () => void }) {
   return (
     <nav aria-label="More" className="flex flex-wrap gap-x-5" data-profile-more-links>
-      <Link href="/herbdex/research/" className={LINK}>Field Cards</Link>
+      <Link href="/herbdex/#field-cards-heading" className={LINK}>Field Cards</Link>
       <button type="button" onClick={onTour} className={LINK}>Replay the guided tour</button>
       <Link href="/leaderboard/" className={LINK}>Field Board</Link>
     </nav>

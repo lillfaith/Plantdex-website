@@ -4,8 +4,7 @@
  * After a find the player has one question, and the product's answer is the loop:
  * Discover -> Learn -> Explore/Master. This module picks at most three real next steps for the card
  * just collected, and every sentence in them comes from a function that already exists:
- * `nextStepFor` and `nextStageHint` (the mastery wording), `progressForTask` (the numbers),
- * `habitatOf` and the deck (what is left to find), `xpForDiscoveries` (what a find pays).
+ * `nextStepFor` and `nextStageHint` (the mastery wording),  * `habitatOf` and the deck (what is left to find), `xpForDiscoveries` (what a find pays).
  *
  * NOTHING HERE PAYS, AWARDS OR RECORDS. It reads a state and returns text and links. No XP figure
  * is stated except a Field Card's honest zero, no threshold is restated, and no rule is invented:
@@ -17,21 +16,18 @@ import { getPrintedCard, PRINTED_CARDS, SEASON_LABEL } from './deck';
 import { habitatOf, HABITAT_LABEL } from './habitat';
 import { nextStepFor, stageFor, tracksMastery } from './mastery';
 import { nextStageHint, stageForState, STAGE_LABEL } from './garden';
-import { progressForTask, type ResearchTask, type ResearchWorld } from './research';
 import { xpForDiscoveries } from './progression';
 import { getCatalogueEntry } from './catalogue';
 
 export const MAX_ACTIONS = 3;
 
-export type NextActionKind = 'learn' | 'master' | 'research' | 'explore' | 'garden' | 'scan';
+export type NextActionKind = 'learn' | 'master' | 'explore' | 'garden' | 'scan';
 
 export interface NextAction {
   kind: NextActionKind;
   title: string;
   detail: string;
   href: string;
-  /** Real counts, only on a research action. */
-  progress?: { current: number; target: number };
 }
 
 export interface WhatsNext {
@@ -48,9 +44,6 @@ export interface WhatsNext {
 export interface WhatsNextInput {
   herbId: string;
   state: HerbdexState;
-  world: ResearchWorld;
-  /** Every task the player can see: today's dailies and the standing ones. */
-  tasks: readonly ResearchTask[];
 }
 
 export const FIRST_LOOP = [
@@ -61,40 +54,6 @@ export const FIRST_LOOP = [
 
 function cardHref(herbId: string): string {
   return `/herbdex/${herbId}`;
-}
-
-/** The task this find most plausibly moved: its own daily, its season, its habitat. */
-function relevantTaskIds(herb: Herb): Set<string> {
-  const ids = new Set<string>([`seasonal:${herb.season}`]);
-  const habitat = habitatOf(herb.id);
-  if (habitat) ids.add(`collection:habitat-${habitat.primary}`);
-  return ids;
-}
-
-function researchAction(input: WhatsNextInput, herb: Herb): NextAction | null {
-  const ids = relevantTaskIds(herb);
-  let best: { fraction: number; id: string; action: NextAction } | null = null;
-  for (const task of input.tasks) {
-    if (!ids.has(task.id) && !task.herbIds.includes(herb.id)) continue;
-    const progress = progressForTask(task, input.world);
-    if (progress.done || progress.current <= 0) continue;
-    const candidate = {
-      fraction: progress.fraction,
-      id: task.id,
-      action: {
-        kind: 'research' as const,
-        title: task.title,
-        detail: `${progress.current} of ${progress.target} done in Field Research.`,
-        href: '/herbdex/research',
-        progress: { current: progress.current, target: progress.target },
-      },
-    };
-    // Nearest to done wins; the id breaks a tie so a reload cannot reshuffle the answer.
-    if (!best || candidate.fraction > best.fraction || (candidate.fraction === best.fraction && candidate.id < best.id)) {
-      best = candidate;
-    }
-  }
-  return best?.action ?? null;
 }
 
 /** Cards in the printed deck not yet found. Counts only; naming one would spoil the deck. */
@@ -177,7 +136,6 @@ export function whatsNext(input: WhatsNextInput): WhatsNext | null {
       href: '/scan',
     });
   }
-  if (printed) ordered.push(researchAction(input, herb));
   ordered.push(exploreAction(input.state, herb));
   ordered.push(gardenAction(input.state, herb.id));
 

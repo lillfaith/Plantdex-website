@@ -16,7 +16,6 @@ import { whatsNext, type NextActionKind } from '@/lib/first-quest-next';
 const ICONS: Record<NextActionKind, readonly string[]> = {
   learn: ['.######.', '#..##..#', '#..##..#', '#..##..#', '#..##..#', '#..##..#', '.######.', '........'],
   master: ['..####..', '.######.', '########', '.######.', '..####..', '...##...', '..####..', '........'],
-  research: ['########', '#......#', '#.####.#', '#......#', '#.####.#', '#......#', '########', '........'],
   explore: ['...##...', '..####..', '.######.', '...##...', '...##...', '...##...', '..####..', '........'],
   garden: ['..#..#..', '.###.##.', '..#.###.', '..#..#..', '..#..#..', '########', '.######.', '........'],
   scan: ['##....##', '#......#', '........', '...##...', '...##...', '........', '#......#', '##....##'],
@@ -34,9 +33,8 @@ function PixelIcon({ kind }: { kind: NextActionKind }) {
 }
 
 export function WhatsNextPanel({ herbId, compact = false }: { herbId: string; compact?: boolean }) {
-  const { state, world, dailyTasks, standingTasks } = useHerbdex();
-  const tasks = useMemo(() => [...dailyTasks, ...standingTasks], [dailyTasks, standingTasks]);
-  const result = useMemo(() => whatsNext({ herbId, state, world, tasks }), [herbId, state, world, tasks]);
+  const { state } = useHerbdex();
+  const result = useMemo(() => whatsNext({ herbId, state }), [herbId, state]);
   if (!result) return null;
 
   const visible = compact ? result.actions.slice(0, 2) : result.actions;

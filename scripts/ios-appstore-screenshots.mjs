@@ -48,7 +48,7 @@ const SHOTS = [
   ['02-card', '/herbdex/taraxacum-officinale/'],
   ['03-scan', '/scan/'],
   ['04-garden', '/garden/'],
-  ['05-research', '/herbdex/research/'],
+  ['05-explore', '/learn/'],
   ['06-profile', '/profile/'],
 ];
 const SIZES = [['6.9in', 440, 956], ['6.5in', 428, 926]];

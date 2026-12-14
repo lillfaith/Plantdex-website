@@ -68,13 +68,6 @@ export const WALK_STEPS: readonly WalkStep[] = [
     body: 'Add a note or photo each time you meet a plant again.',
   },
   {
-    id: 'research',
-    route: '/herbdex/research',
-    targets: ['#today-heading', 'main h1'],
-    title: 'Field Research',
-    body: 'Daily and regional quests send you outside to earn XP.',
-  },
-  {
     id: 'board',
     route: '/leaderboard',
     targets: ['section[aria-labelledby="own-heading"]', 'main h1'],
@@ -98,7 +91,7 @@ export const WALK_FINISH = {
   href: '/scan',
 } as const;
 
-/** How many steps the progress indicator counts: the seven stops and the closing card. */
+/** How many steps the progress indicator counts: the six stops and the closing card. */
 export const WALK_TOTAL = WALK_STEPS.length + 1;
 
 /* ── The one stored fact ────────────────────────────────────────────────────────────────── */

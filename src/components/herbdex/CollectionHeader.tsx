@@ -103,7 +103,7 @@ export function CollectionHeader() {
         <p className="mt-1 text-[0.8rem] leading-snug text-violet-200" data-xp-next="true">{progressionSubtext(progress)}</p>
         {ready && progress.xp === 0 && (
           <p className="sr-only">
-            Earn XP by exploring and completing Field Research. Higher levels unlock digital Field
+            Earn XP by finding and learning plants. Higher levels unlock digital Field
             Cards.
           </p>
         )}

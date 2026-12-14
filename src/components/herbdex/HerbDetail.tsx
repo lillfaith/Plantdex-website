@@ -27,7 +27,6 @@ import { GrowthPlaceholder } from '../GrowthLoader';
 import { DiscoveryCelebration } from './DiscoveryCelebration';
 import { DeckCta } from '../shop/DeckCta';
 import { LocalProgressNotice } from '../auth/LocalProgressNotice';
-import { ResearchTeaser } from '../research/ResearchTeaser';
 import {
   CardIssueNote,
   CardWarning,
@@ -364,20 +363,6 @@ export function HerbDetail({ herb }: { herb: Herb }) {
       <div className="mt-6" data-testid="field-guide-half">
         <ProfileTabs herb={herb} access={discovered ? 'discovered' : 'readable'} />
       </div>
-
-        {/*
-          The other route into Field Research. Deep in a plant profile there was previously
-          no way back to it — the only entry point was a teaser on the Herbdex index — and
-          this is the page where a player has just advanced a card and is deciding what to do
-          with the next one.
-        */}
-        {/* A discovered viewer finds it in the Progress tab; this keeps the route for a viewer
-            who is only reading. */}
-        {!discovered && (
-          <div className="mt-8 max-w-3xl">
-            <ResearchTeaser />
-          </div>
-        )}
 
         {/*
           The account nudge, on the page where progress is actually made rather than only on

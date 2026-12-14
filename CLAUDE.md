@@ -67,6 +67,12 @@ These exist because AGENTS.md requires them. Breaking one is a bug, not a style 
   step measures itself from the current world; no task stores a counter. Completion is
   written down once and never revoked, so a challenge finished in spring does not un-finish
   in summer and a task completed by logging a sighting survives that sighting's deletion.
+- **THERE IS NO FIELD RESEARCH SCREEN (owner decision, December 2026).** The `/herbdex/research` route, its
+  Field Card reward panel and every link, teaser, tour step and scan/celebration readout that pointed at it were
+  removed. The ENGINE is untouched and runs silently: tasks still progress and complete, completions are still
+  recorded, still pay XP and Field Board points, and still feed achievements and titles. A Field Card unlock is
+  announced by the discovery celebration; the XP countdown lives on the level bar. Do not re-add a surface
+  without the owner. A research completion is never an earned-moment toast.
 - **A research task may only group cards by something printed on them** — season, encounter
   rate, card number. This is why there is no Pollinator Challenge despite AGENTS.md
   suggesting one: the cards carry no pollinator data, so choosing the species would be

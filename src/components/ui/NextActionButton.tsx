@@ -2,20 +2,19 @@
 
 import Link from 'next/link';
 import { useHerbdex } from '@/state/HerbdexProvider';
-import { progressForTask } from '@/lib/research';
 import { homeCandidates, homeStateFor } from '@/lib/profile-home-state';
 
 /**
  * THE ONE CONTEXTUAL NEXT ACTION (restore/v1 lane 1), shared by Profile, Field Board, Journal and Explore.
  *
- * It reads the same selectors Home uses (`homeStateFor` / `homeCandidates` / `progressForTask`), so it can never offer a step that
+ * It reads the same selectors Home uses (`homeStateFor` / `homeCandidates`), so it can never offer a step that
  * Home would not, and it writes nothing. One gradient key and one quiet line; nothing else on the screen should compete with it.
  */
 export function NextActionButton({ className = '', variant = 'primary' }: { className?: string; variant?: 'primary' | 'link' }) {
-  const { state, ready, dailyTasks, standingTasks, world } = useHerbdex();
+  const { state, ready } = useHerbdex();
   if (!ready) return null;
-  const researchActive = [...dailyTasks, ...standingTasks].map((t) => progressForTask(t, world)).some((p) => !p.done && p.current > 0);
-  const which = homeStateFor({ state, researchActive });
+  // Field Research has no screen of its own any more, so it is never the next step to offer.
+  const which = homeStateFor({ state, researchActive: false });
   const { toLearn, toMaster } = homeCandidates(state);
 
   let href = '/scan';
@@ -34,10 +33,6 @@ export function NextActionButton({ className = '', variant = 'primary' }: { clas
       label = `Find ${herb.commonName} again`;
       hint = 'Log a second sighting to master it.';
     }
-  } else if (which === 'research') {
-    href = '/herbdex/research';
-    label = 'Open Field Research';
-    hint = 'A challenge is already under way.';
   } else if (which === 'collector') {
     label = 'Scan a plant';
     hint = 'Nothing is waiting on a card right now.';

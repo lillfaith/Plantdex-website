@@ -37,10 +37,10 @@ describe('bottom navigation and entry points', () => {
     expect(labels).toEqual(['Home', 'Collection', 'Scan', 'World', 'Explore']);
     expect(nav).toMatch(/href: '\/garden', label: 'World'/);
   });
-  it('Explore\'s Habitats tab opens World > Habitats, the same page, and Research and Learn stay', () => {
+  it('Explore\'s Habitats tab opens World > Habitats, the same page, and Learn stays; the Research tab is gone', () => {
     const learn = read('app/learn/page.tsx');
     expect(learn).toMatch(/href="\/habitats\/"[^>]*>Habitats</);
-    expect(learn).toMatch(/herbdex\/research/);
+    expect(learn).not.toMatch(/herbdex\/research/);
     expect(learn).toMatch(/href="#learn"[^>]*>Learn</);
     expect(learn).not.toMatch(/HabitatExplorer|ExploreQuestSection/);
   });

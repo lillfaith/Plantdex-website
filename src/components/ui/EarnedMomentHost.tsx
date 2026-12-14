@@ -13,7 +13,6 @@ import { haptic } from '@/lib/haptics';
 import { MASTERY_STAGE_BLURB, MASTERY_STAGE_LABEL, tracksMastery } from '@/lib/mastery';
 import { hasSprite } from '@/lib/plant-sprites';
 import { LEVELS, XP_FOR_MASTERY } from '@/lib/progression';
-import { researchTaskById } from '@/lib/research';
 
 /**
  * THE EARNED-MOMENT CARD. One at a time, non-blocking, and only ever for a real event.
@@ -41,8 +40,7 @@ export interface MomentCopy {
 
 /**
  * Every word comes from the lib the real screens read: level names from `LEVELS`, the stage
- * label and blurb from `mastery.ts`, the card name from the deck and the task title from the
- * research registry. Nothing here states an XP number (the moment never claims a payout) and
+ * label and blurb from `mastery.ts`, and the card name from the deck. Nothing here states an XP number (the moment never claims a payout) and
  * nothing implies a medicinal effect.
  */
 export function describeMoment(moment: EarnedMoment): MomentCopy {
@@ -50,17 +48,13 @@ export function describeMoment(moment: EarnedMoment): MomentCopy {
     const name = LEVELS.find((level) => level.level === moment.toLevel)?.name ?? null;
     return { kicker: 'Level up', title: `Level ${moment.toLevel}`, detail: name, short: `Level ${moment.toLevel}` };
   }
-  if (moment.kind === 'mastery') {
-    const name = getCollectibleCard(moment.herbId)?.commonName ?? 'A card';
-    return {
-      kicker: MASTERY_STAGE_LABEL.mastered,
-      title: name,
-      detail: MASTERY_STAGE_BLURB.mastered,
-      short: `${name} ${MASTERY_STAGE_LABEL.mastered.toLowerCase()}`,
-    };
-  }
-  const title = researchTaskById(moment.taskId)?.title ?? 'Field Research';
-  return { kicker: 'Field Research', title, detail: null, short: title };
+  const name = getCollectibleCard(moment.herbId)?.commonName ?? 'A card';
+  return {
+    kicker: MASTERY_STAGE_LABEL.mastered,
+    title: name,
+    detail: MASTERY_STAGE_BLURB.mastered,
+    short: `${name} ${MASTERY_STAGE_LABEL.mastered.toLowerCase()}`,
+  };
 }
 
 function prefersReducedMotion(): boolean {
@@ -156,7 +150,7 @@ function Row({ moment, labelled, settled, onDismiss, adventure }: { moment: Earn
   return (
     <li className="earned-row" data-earned-kind={moment.kind}>
       <div className="earned-art" aria-hidden={showSprite ? undefined : true}>
-        {!settled && moment.kind !== 'research' && <Burst />}
+        {!settled && <Burst />}
         {showSprite && moment.kind === 'mastery' ? (
           <PlantSprite
             herbId={moment.herbId}
@@ -215,7 +209,7 @@ function MomentCard({
   // The one haptic, on the real event. A no-op on iOS web and under reduced motion.
   const firstKind = moments[0]?.kind;
   useEffect(() => {
-    haptic(firstKind === 'research' ? 'tap' : 'success');
+    haptic('success');
   }, [firstKind]);
 
   // Motion ends by itself; Skip just gets there sooner.
@@ -285,7 +279,7 @@ function MomentCard({
 }
 
 /**
- * ONE card for everything pending: up to three rows (level-up, mastery, research), then a
+ * ONE card for everything pending: up to three rows (level-up, mastery), then a
  * "+N more" line. A single Skip or Done acknowledges exactly the rows shown; the rest stay
  * queued and appear in the next card, so nothing is acknowledged unseen.
  *

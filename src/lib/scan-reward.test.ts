@@ -188,15 +188,10 @@ describe('the celebration is the only place the reward is announced', () => {
     expect(receipt, 'the receipt reuses "new discovery" language').not.toMatch(/You found a|New /);
   });
 
-  it('keeps Field Research, which the celebration never showed', () => {
-    /*
-     * The one thing in this panel that is NOT a repeat. `DiscoveryCelebration` renders no
-     * task rows and no counts, so a research task that moved is earned progress visible
-     * nowhere else — removing it to make the receipt shorter would hide a reward rather than
-     * de-duplicate one. It is silent when nothing moved, which is the common case.
-     */
+  it('carries no Field Research readout: that screen is gone', () => {
     const receipt = receiptBranch(OUTCOME);
-    expect(receipt).toContain('<ScanResearchFeedback');
+    expect(receipt).not.toContain('ScanResearchFeedback');
+    expect(receipt).not.toMatch(/Field Research|herbdex\/research/);
   });
 
   it('never calls a just-confirmed species one that was ALREADY held', () => {

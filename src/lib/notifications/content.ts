@@ -197,7 +197,7 @@ export function collectionCandidates(state: HerbdexState): Candidate[] {
       category: 'collection',
       title: '\u{1F3C5} A Field Card is getting close',
       body: `${field.remaining} XP to your next one. \u{1F31F}`,
-      route: '/herbdex/research',
+      route: '/herbdex',
       evidence: `fieldCardProgress(${xp})`,
     });
   }

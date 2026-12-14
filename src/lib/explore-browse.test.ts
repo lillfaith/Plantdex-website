@@ -41,10 +41,10 @@ describe('Explore carries no mastery or Field Research action', () => {
   it('the quest section has no NextActionButton', () => {
     expect(section).not.toMatch(/NextActionButton|Field Research/);
   });
-  it('Explore keeps Research and Learn; its Habitats tab opens World > Habitats', () => {
+  it('Explore keeps Learn, drops Research; its Habitats tab opens World > Habitats', () => {
     const page = readFileSync(join(__dirname, '../app/learn/page.tsx'), 'utf8');
     expect(page).toMatch(/href="\/habitats\/"/);
-    expect(page).toMatch(/>Research</);
+    expect(page).not.toMatch(/>Research<|herbdex\/research/);
     expect(page).toMatch(/>Learn</);
     expect(page).not.toMatch(/Atlas/);
   });

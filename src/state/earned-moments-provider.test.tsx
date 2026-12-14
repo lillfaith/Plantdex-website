@@ -145,16 +145,13 @@ describe('earned moments through the mounted HerbdexProvider', () => {
     expect(ctx.progress.level).toBeGreaterThan(levelBefore);
     expect(ctx.earnedMoments.filter((m) => m.kind === 'level-up')).toEqual([]);
 
-    const researchBefore = new Set(Object.keys(ctx.state.research));
     const herbId = PRINTED_CARDS[0]!.id;
     await act(async () => void addSighting({ herbId, date: '2026-01-02', note: '' } as never));
     await flush();
     expect(ctx.state.mastered[herbId]).toBeTruthy();
     expect(ids().filter((id) => id === `mastery:${herbId}`)).toHaveLength(1);
-    const researchNow = Object.keys(ctx.state.research).filter((id) => !researchBefore.has(id));
-    expect(ids().filter((id) => id.startsWith('research:')).sort()).toEqual(
-      researchNow.map((id) => `research:${id}`).sort(),
-    );
+    // A research completion pays silently: it is never an earned moment.
+    expect(ids().filter((id) => id.startsWith('research:'))).toEqual([]);
   });
 
   it('(c) switching accounts resets baseline and ledger and replays nothing from the other account', async () => {
@@ -247,13 +244,14 @@ describe('earned moments through the mounted HerbdexProvider', () => {
     c.arm(bigger, { masteredIds: [mastered], completedResearchIds: [task], newAchievementIds: [] });
     await poke();
     await flush();
-    expect(ids().sort()).toEqual([levelUpId(finalLevel), `mastery:${mastered}`, `research:${task}`].sort());
+    expect(ids().sort()).toEqual([levelUpId(finalLevel), `mastery:${mastered}`].sort());
     const levelUps = ctx.earnedMoments.filter((x) => x.kind === 'level-up');
     expect(levelUps).toHaveLength(1);
 
     act(() => markAnnounced([levelUpId(finalLevel)]));
     expect(ids().some((id) => id.startsWith('level-up:'))).toBe(false);
-    expect(ids()).toHaveLength(2);
+    // The research completion that arrived with them pays silently and is never a moment.
+    expect(ids()).toEqual([`mastery:${mastered}`]);
   });
 
   it('(h) acknowledging a moment removes it and it never returns', async () => {

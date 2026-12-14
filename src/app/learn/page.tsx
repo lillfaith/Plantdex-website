@@ -51,7 +51,6 @@ export default function LearnPage() {
       <nav aria-label="Explore sections" className="rc-tabs mx-4 mt-2">
         {/* Habitats live in World now: this opens the same page and the same progress. */}
         <Link href="/habitats/" className="rc-tab" data-explore-habitats>Habitats</Link>
-        <Link href="/herbdex/research" className="rc-tab">Research</Link>
         <a href="#learn" aria-current="true" className="rc-tab rc-tab--cur">Learn</a>
       </nav>
 

@@ -74,13 +74,6 @@ export function FieldRecord({ stats }: { stats: ProfileStats }) {
       fill: 'bg-mystery-pink',
       tint: 'text-mystery-pink',
     },
-    {
-      label: 'Field Research',
-      icon: 'research',
-      value: stats.researchCompleted,
-      fill: 'bg-mystery-orchid',
-      tint: 'text-mystery-orchid',
-    },
   ];
 
   return (

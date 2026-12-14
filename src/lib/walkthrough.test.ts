@@ -21,7 +21,6 @@ const SELECTOR_SOURCES: Record<string, string[]> = {
   collection: ['src/components/herbdex/HerbGrid.tsx'],
   garden: ['src/components/garden/GardenView.tsx'],
   journal: ['src/components/journal/JournalView.tsx'],
-  research: ['src/components/research/ResearchView.tsx'],
   board: ['src/components/leaderboard/BoardScreen.tsx'],
   profile: ['src/components/profile/ProfileHero.tsx'],
 };
@@ -49,17 +48,16 @@ function present(selector: string, haystack: string): boolean | null {
 }
 
 describe('the walkthrough steps', () => {
-  it('cover the seven stops in order', () => {
+  it('cover the six stops in order, with no Field Research stop', () => {
     expect(WALK_STEPS.map((step) => step.id)).toEqual([
       'scan',
       'collection',
       'garden',
       'journal',
-      'research',
       'board',
       'profile',
     ]);
-    expect(WALK_TOTAL).toBe(8);
+    expect(WALK_TOTAL).toBe(7);
   });
 
   it('visit real pages', () => {
