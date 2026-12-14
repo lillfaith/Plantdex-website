@@ -258,7 +258,7 @@ export function SaveToFieldNotes(props: SaveToFieldNotesProps) {
       {!counts && (
         <p className="text-xs leading-relaxed text-violet-300">
           This was identified without the in-app camera for every photo, so it is saved as a plain note. It does not
-          count toward mastery or the Field Board.
+          count toward mastery.
         </p>
       )}
 

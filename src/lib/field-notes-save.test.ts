@@ -104,7 +104,7 @@ describe('Save to Field notes: mastery', () => {
   it('saving the same scan twice writes one sighting, so it counts once', () => {
     stubStorage();
     const note = buildFieldNote(draft({ channel: 'collect' }), 'obs-twice');
-    const { id, photo: _photo, ...row } = note;
+    const { id, ...row } = { ...note, photo: undefined };
     const first = addSighting(row, id);
     const second = addSighting(row, id);
     expect(second).toBe(first);
@@ -115,7 +115,7 @@ describe('Save to Field notes: mastery', () => {
   it('deleting the sighting afterwards does not take mastery back', async () => {
     stubStorage();
     const note = buildFieldNote(draft({ channel: 'collect' }), 'obs-del');
-    const { id, photo: _photo, ...row } = note;
+    const { id, ...row } = { ...note, photo: undefined };
     const saved = addSighting(row, id);
     const mastered = reconcileMastery(learned(), countCountableSightings(getAllSightings())).state;
     expect(mastered.mastered[HERB]).toBeDefined();

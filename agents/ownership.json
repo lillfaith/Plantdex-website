@@ -675,6 +675,16 @@
     {
       "owner": "coordinator",
       "tier": 1,
+      "why": "JOURNAL SAVE FROM A SCAN (owner request on TEST, 2026-12-14, exact listed paths): an optional 'Save to Field notes' under a scan result, with a photo choice and an off-by-default state-only location. It crosses the scan lane (ScanPanel) and the sightings stores, and it marks non-camera saves as lookup-only so they cannot master a card. It awards nothing and changes no XP, threshold or mastery rule.",
+      "globs": [
+        "src/components/scan/SaveToFieldNotes.tsx",
+        "src/lib/field-notes-save.ts",
+        "src/lib/field-notes-save.test.ts"
+      ]
+    },
+    {
+      "owner": "coordinator",
+      "tier": 1,
       "catchAll": true,
       "why": "Anything not named above is a shared file until somebody decides otherwise.",
       "globs": [
