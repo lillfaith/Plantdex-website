@@ -33,11 +33,12 @@ for v in NEXT_PUBLIC_WHILE_AWAY NEXT_PUBLIC_GEORGIA_QUEST_PREVIEW NEXT_PUBLIC_BO
 done
 
 SKIP=0; [ "${1:-}" = "--skip-verify" ] && SKIP=1
+# verify runs with a CLEAN environment: the tests pin the default (flags-off) behaviour, so exporting the release flags first fails ~67 of them.
+[ "$SKIP" = 1 ] || { env -u PROD_SUPABASE_ANON_KEY npm run verify; rm -rf out .next; }
 set -a; . release/flags.production.env; set +a
 export NEXT_PUBLIC_SUPABASE_URL="$PROD_SUPABASE_URL" NEXT_PUBLIC_SUPABASE_ANON_KEY="$PROD_SUPABASE_ANON_KEY"
 unset GITHUB_PAGES SITE_DOMAIN   # a native build has no base path and no custom-domain CNAME
 
-[ "$SKIP" = 1 ] || npm run verify
 rm -rf out .next
 node scripts/expansion/stage-art.mjs >/dev/null 2>&1 || true
 npx next build
