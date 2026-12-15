@@ -7,7 +7,7 @@ import Link from 'next/link';
 export function GardenCompanion({ herbId, commonName }: { herbId: string; commonName: string }) {
   return (
     <div className="d2-gcomp" data-garden-companion="true">
-      <h2 className="d2-title min-w-0 flex-1 truncate">{commonName}</h2>
+      <h2 className="d2-title min-w-0 flex-1 break-words">{commonName}</h2>
       <Link href={`/herbdex/${herbId}`} className="d2-gcomp__open" data-open-card={herbId}>
         Open card <span aria-hidden="true">&rsaquo;</span>
       </Link>

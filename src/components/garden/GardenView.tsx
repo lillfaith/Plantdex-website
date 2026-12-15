@@ -371,22 +371,23 @@ export function GardenView() {
         </div>
       )}
 
-      <div className="px-4"><LookForThese /></div>
+      {/* THE SELECTED-PLANT BAR, directly under the garden and only once a plant has been tapped: its common name and a button to its card. */}
+      {!ready || total === 0 || (picked !== null && selectedHerb && selectedEntry) ? (
+        <section aria-live="polite" aria-label="Selected plant" className="d2-gsheet px-4">
+          {!ready ? (
+            <GrowthPlaceholder className="h-24" label="Loading your garden" />
+          ) : total === 0 || !selectedHerb || !selectedEntry ? (
+            <div data-empty="true">
+              <p className="d2-title">Your garden is empty ground.</p>
+              <p className="d2-body mt-1 text-violet-200">Scan a plant you find outdoors and it takes root here.</p>
+            </div>
+          ) : (
+            <GardenCompanion herbId={selectedHerb.id} commonName={selectedHerb.commonName} />
+          )}
+        </section>
+      ) : null}
 
-      {/* ONE COMPACT COMPANION PANEL for whichever plant is selected: who it is, its stage, and the next step as a sentence. Informational only; the fixed
-          action bar below owns the button. */}
-      <section aria-live="polite" aria-label="Selected plant" className="d2-gsheet px-4">
-        {!ready ? (
-          <GrowthPlaceholder className="h-24" label="Loading your garden" />
-        ) : total === 0 || !selectedHerb || !selectedEntry ? (
-          <div data-empty="true">
-            <p className="d2-title">Your garden is empty ground.</p>
-            <p className="d2-body mt-1 text-violet-200">Scan a plant you find outdoors and it takes root here.</p>
-          </div>
-        ) : (
-          <GardenCompanion herbId={selectedHerb.id} commonName={selectedHerb.commonName} />
-        )}
-      </section>
+      <div className="px-4"><LookForThese /></div>
 
       {ready && sceneInView && (
         <StickyAction label="Garden action">

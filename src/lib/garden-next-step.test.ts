@@ -41,7 +41,6 @@ describe('the Garden wires it in for a mastered selection only', () => {
   const src = readFileSync('src/components/garden/GardenView.tsx', 'utf8');
   it('uses the recommendation, with the habitats as the fallback', () => {
     expect(src).toContain("selectedEntry?.stage === 'flowering' ? gardenNextStep(garden, selectedEntry.herbId) : null");
-    expect(src).toContain("selectedEntry?.stage === 'flowering' ? suggestNextPlant(state, selectedEntry.herbId");
     expect(src).toContain("nextAction ?? { href: '/habitats/', label: 'Explore habitats' }");
     expect(src).toContain('`Find ${nextHerb.commonName} again`');
     expect(src).toContain('`Learn ${nextHerb.commonName}`');

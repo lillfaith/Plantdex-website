@@ -26,7 +26,7 @@ describe('Look for These (World > Garden)', () => {
     const garden = code('src/components/garden/GardenView.tsx');
     const at = garden.indexOf('<LookForThese />');
     expect(at).toBeGreaterThan(garden.indexOf('d2-gscene__art'));
-    expect(at).toBeLessThan(garden.indexOf('d2-gsheet'));
+    expect(at).toBeGreaterThan(garden.indexOf('d2-gsheet'));
     expect(at).toBeLessThan(garden.indexOf('All your plants'));
   });
   it('is a photo-first illustrated guide: all three entries open, no accordion, no label, no Scan button, one clue, a tiny greyed card, one small link', () => {

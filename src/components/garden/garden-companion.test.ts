@@ -14,11 +14,13 @@ describe('the bar below the Garden: the common name and a button to the card', (
   it('is fed the selected plant only', () => {
     expect(view).toContain('<GardenCompanion herbId={selectedHerb.id} commonName={selectedHerb.commonName} />');
   });
-  it('sits below the scene and above the All your plants disclosure, and keeps the action bar', () => {
+  it('sits directly under the garden scene, above the regional guide, and only once a plant has been tapped', () => {
     const i = (t: string) => view.indexOf(t);
     expect(i('d2-gscene')).toBeLessThan(i('<GardenCompanion'));
-    expect(i('<GardenCompanion')).toBeLessThan(i('<StickyAction'));
+    expect(i('<GardenCompanion')).toBeLessThan(i('<LookForThese'));
+    expect(i('<LookForThese')).toBeLessThan(i('<StickyAction'));
     expect(i('<StickyAction')).toBeLessThan(i('All your plants'));
+    expect(view).toContain('picked !== null && selectedHerb && selectedEntry');
   });
   it('shows an empty state with no second Scan button', () => {
     const empty = view.slice(view.indexOf('data-empty="true"'), view.indexOf('<GardenCompanion'));
