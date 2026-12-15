@@ -14,9 +14,9 @@ describe('collection counts are distinct', () => {
   const bar = read('src/components/expansion/ExpansionSection.tsx');
   const header = read('src/components/herbdex/CollectionHeader.tsx');
 
-  it('states the overall total once, as a labelled pill', () => {
-    expect(bar.match(/across all collectible cards/g)).toBeNull();
-    expect(bar.match(/All collectible cards:/g)).toHaveLength(1);
+  it('has no separate "All collectible cards" line; the header stats carry the overall total', () => {
+    expect(bar).not.toMatch(/All collectible cards/);
+    expect(bar).not.toMatch(/across all collectible cards/);
   });
 
   it('does not repeat Collection 01\'s count in the jump bar', () => {
@@ -24,9 +24,11 @@ describe('collection counts are distinct', () => {
     expect(bar).toMatch(/expansion \? `\$\{r\.collection\.name\} \\u00b7 \$\{r\.discovered\}\/\$\{r\.total\}` : `\$\{r\.collection\.shortName\} \(active set\)`/);
   });
 
-  it('keeps the header stat on the printed deck, reusing deckSize', () => {
-    expect(header).toMatch(/value=\{`\$\{discoveredCount\} \/ \$\{deckSize\}`\}/);
-    expect(header).toMatch(/label="Collected"/);
+  it('shows Collected, Learned and Mastered out of the overall total, from overallProgress', () => {
+    expect(header).toMatch(/overallProgress\(state\)/);
+    expect(header).toMatch(/value=\{`\$\{overall\.discovered\} \/ \$\{overall\.total\}`\}/);
+    expect(header).toMatch(/value=\{`\$\{overall\.learned\} \/ \$\{overall\.total\}`\}/);
+    expect(header).toMatch(/value=\{`\$\{overall\.mastered\} \/ \$\{overall\.total\}`\}/);
   });
 });
 

@@ -9,6 +9,7 @@ import { resolveProfile } from '@/lib/player-profile';
 import { titleLabel } from '@/lib/field-titles';
 import { stageForState } from '@/lib/garden';
 import { CURRENT_COLLECTION } from '@/lib/collection';
+import { overallProgress } from '@/lib/collection-progress';
 import { progressionSubtext } from '@/lib/progression-track';
 import { XpMilestones } from '../game/XpMilestones';
 import { FieldCardNextLine, FieldCardUnlockNotice } from './FieldCardAccess';
@@ -26,7 +27,7 @@ import { illustration, traitBadge } from '@/lib/pixel-icons';
  * `resolveProfile` output. Nothing is stored and nothing new is awarded.
  */
 export function CollectionHeader() {
-  const { progress, discoveredCount, learnedCount, masteredCount, deckSize, state, ready } =
+  const { progress, discoveredCount, deckSize, state, ready } =
     useHerbdex();
   const { profile: stored } = useProfileStore();
   const profile = useMemo(() => resolveProfile(stored, state), [stored, state]);
@@ -34,6 +35,7 @@ export function CollectionHeader() {
 
   const pct = Math.round(progress.fraction * 100);
   const title = profile.title ? titleLabel(profile.title, state) : progress.levelName;
+  const overall = overallProgress(state);
   const collectionComplete = ready && deckSize > 0 && discoveredCount >= deckSize;
 
   return (
@@ -116,18 +118,17 @@ export function CollectionHeader() {
       <dl className="grid grid-cols-3 divide-x divide-violet-500/40">
         <Stat
           icon={<PixelIcon uri={illustration('cards')} size={24} />}
-          value={`${discoveredCount} / ${deckSize}`}
+          value={`${overall.discovered} / ${overall.total}`}
           label="Collected"
-          hint={`in ${CURRENT_COLLECTION.name}`}
         />
         <Stat
           icon={<PixelIcon uri={illustration('leaf')} size={24} />}
-          value={String(learnedCount)}
+          value={`${overall.learned} / ${overall.total}`}
           label="Learned"
         />
         <Stat
           icon={<PixelIcon uri={traitBadge('star')} size={24} />}
-          value={`${masteredCount} / ${deckSize}`}
+          value={`${overall.mastered} / ${overall.total}`}
           label="Mastered"
         />
       </dl>

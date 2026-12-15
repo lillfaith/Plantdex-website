@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { collectionProgress, overallProgress } from '@/lib/collection-progress';
+import { collectionProgress } from '@/lib/collection-progress';
 import { EXPANSION_CARDS, EXPANSION_MODE } from '@/lib/expansion';
 import { EXPANSION_COLLECTION } from '@/lib/collection';
 import { chipArt } from '@/lib/card-art';
@@ -72,7 +72,6 @@ export function ExpansionJumpBar() {
   const { state, ready } = useHerbdex();
   if (EXPANSION_CARDS.length === 0 || !ready) return null;
   const rows = collectionProgress(state);
-  const all = overallProgress(state);
   return (
     <nav aria-label="Collections" data-testid="expansion-jump" className="mt-2 space-y-1.5">
       {/* The sets, as jump links. Collection 01's count is the "Collected" stat above, so it is not
@@ -91,13 +90,6 @@ export function ExpansionJumpBar() {
           );
         })}
       </div>
-      {/* The overall total is a different thing from either set, so it is a labelled pill and never a trailing clause. */}
-      <p
-        className="inline-flex items-center rounded-full border border-gold-500/60 bg-gold-500/[0.08] px-2.5 py-0.5 text-[0.78rem] font-bold text-gold-200"
-        data-testid="expansion-overall"
-      >
-        All collectible cards: {all.discovered} of {all.total}
-      </p>
     </nav>
   );
 }
