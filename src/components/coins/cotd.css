@@ -1,0 +1,12 @@
+/* Completed Card of the Day: a gold-edged box, a gold check badge and a short, one-time celebration. Nothing loops. Every animation here is listed in the reduced-motion block in globals.css. */
+.cotd-done { border-color: rgb(255 213 74 / 0.6); background: linear-gradient(160deg, rgb(255 213 74 / 0.1), transparent 55%), rgb(40 24 56 / 0.78); box-shadow: inset 0 0 0 1px rgb(255 213 74 / 0.18); }
+.cotd-done[data-celebrate='true'] { animation: cotd-glow 1600ms ease-out 1 both; }
+.cotd-check { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 9999px; background: var(--color-gold-500); color: var(--color-plum-950); flex: none; }
+.cotd-done[data-celebrate='true'] .cotd-check { animation: cotd-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) 1 both; }
+.cotd-spark { position: absolute; width: 4px; height: 4px; background: var(--color-gold-400); opacity: 0; pointer-events: none; }
+.cotd-done[data-celebrate='true'] .cotd-spark { animation: cotd-rise 1100ms ease-out 1 both; }
+.cotd-spark:nth-of-type(2) { animation-delay: 120ms; }
+.cotd-spark:nth-of-type(3) { animation-delay: 240ms; }
+@keyframes cotd-glow { 0% { box-shadow: inset 0 0 0 1px rgb(255 213 74 / 0.18), 0 0 0 0 rgb(255 213 74 / 0); } 35% { box-shadow: inset 0 0 0 1px rgb(255 213 74 / 0.5), 0 0 22px 2px rgb(255 213 74 / 0.35); } 100% { box-shadow: inset 0 0 0 1px rgb(255 213 74 / 0.18), 0 0 0 0 rgb(255 213 74 / 0); } }
+@keyframes cotd-pop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes cotd-rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-18px); opacity: 0; } }

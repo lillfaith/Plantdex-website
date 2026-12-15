@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import './cotd.css';
 import { assetPath } from '@/lib/asset-path';
 import { getCatalogueEntry } from '@/lib/catalogue';
 import { companionAvailable } from '@/lib/plant-sprites';
@@ -13,12 +14,26 @@ import { funFactFor } from '@/lib/notifications/fun-facts';
 import { PixelCoin } from './PixelCoin';
 import { useHerbdex } from '@/state/HerbdexProvider';
 
+const CELEBRATED_KEY = 'plantdex.cotd-celebrated';
+function celebratedToday(day: string): boolean {
+  try {
+    return window.sessionStorage.getItem(CELEBRATED_KEY) === day;
+  } catch {
+    return false;
+  }
+}
+function markCelebrated(day: string): void {
+  try {
+    window.sessionStorage.setItem(CELEBRATED_KEY, day);
+  } catch {
+    /* a blocked store only means the celebration may play again on the next visit */
+  }
+}
+
 export function CardOfTheDay({ className = '' }: { className?: string }) {
   const [info, setInfo] = useState<CardOfTheDayInfo | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [reload, setReload] = useState(0);
-  const { ready, isDiscovered } = useHerbdex();
-
   useEffect(() => {
     let live = true;
     void fetchCardOfTheDay().then((r) => live && setInfo(r));
@@ -43,6 +58,16 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
 
   const herb = info ? getCatalogueEntry(info.herbId) : undefined;
   if (!info || !herb) return null;
+  return <CotdBox info={info} herb={herb} now={now} className={className} />;
+}
+
+/** The box itself. Mounted only once the day's card is known, so its one-time celebration is decided exactly once, when a completed day first appears. */
+function CotdBox({ info, herb, now, className }: { info: CardOfTheDayInfo; herb: NonNullable<ReturnType<typeof getCatalogueEntry>>; now: number; className: string }) {
+  const { ready, isDiscovered } = useHerbdex();
+  const [celebrate] = useState(() => info.completed && !celebratedToday(info.day));
+  useEffect(() => {
+    if (celebrate) markCelebrated(info.day);
+  }, [celebrate, info.day]);
   const fact = funFactFor(herb.id);
   const found = ready && isDiscovered(herb.id);
 
@@ -51,14 +76,30 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
       id="card-of-the-day"
       aria-labelledby="cotd-heading"
       data-testid="card-of-the-day"
-      className={`relative overflow-hidden rounded-[var(--radius-card)] border border-violet-400/30 bg-plum-900/70 p-3 ${className}`}
+      data-completed={info.completed ? 'true' : undefined}
+      data-celebrate={celebrate ? 'true' : undefined}
+      className={`relative overflow-hidden rounded-[var(--radius-card)] border p-3 ${info.completed ? 'cotd-done' : 'border-violet-400/30 bg-plum-900/70'} ${className}`}
     >
+      {info.completed && (
+        <>
+          <span aria-hidden="true" className="cotd-spark" style={{ left: '2.2rem', top: '1.6rem' }} />
+          <span aria-hidden="true" className="cotd-spark" style={{ left: '3rem', top: '2.2rem' }} />
+          <span aria-hidden="true" className="cotd-spark" style={{ left: '1.6rem', top: '2.4rem' }} />
+        </>
+      )}
       <div className="flex items-baseline justify-between gap-2">
-        <h2 id="cotd-heading" className="text-xs font-extrabold tracking-[0.16em] text-violet-300 uppercase">
+        <h2 id="cotd-heading" className={`flex items-center gap-1.5 text-xs font-extrabold tracking-[0.16em] uppercase ${info.completed ? 'text-gold-300' : 'text-violet-300'}`}>
+          {info.completed && (
+            <span className="cotd-check" data-testid="cotd-check" role="img" aria-label="Completed">
+              <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M2.2 6.4l2.6 2.6 5-5.6" />
+              </svg>
+            </span>
+          )}
           Card of the Day
         </h2>
         <p className="text-[0.72rem] whitespace-nowrap text-violet-300" data-testid="cotd-countdown">
-          New card in {formatCountdownShort(info.resetsAt - now)}
+          {info.completed ? 'Next challenge in' : 'New card in'} {formatCountdownShort(info.resetsAt - now)}
         </p>
       </div>
       <div className="mt-2 flex items-center gap-3">
@@ -78,8 +119,20 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
               {found ? 'Discovered' : 'Undiscovered'}
             </span>
             {info.completed ? (
-              <span data-testid="cotd-completed" className="inline-flex items-center gap-1 font-bold text-gold-400">
-                <PixelCoin className="h-3.5 w-3.5" /> Completed today
+              <span data-testid="cotd-completed" className="inline-flex flex-wrap items-center gap-x-1.5 font-bold text-gold-300">
+                <span>Completed today</span>
+                {info.payoutsEnabled && (
+                  <span data-testid="cotd-earned" className="inline-flex items-center gap-1.5 text-gold-400">
+                    <span aria-hidden="true">&middot;</span>
+                    <span>Earned</span>
+                    {(info.xpReward ?? 0) > 0 && <span>+{info.xpReward} XP</span>}
+                    {info.reward > 0 && (
+                      <span className="inline-flex items-center gap-1">
+                        <PixelCoin className="h-3.5 w-3.5" /> +{info.reward}
+                      </span>
+                    )}
+                  </span>
+                )}
               </span>
             ) : info.payoutsEnabled && (info.reward > 0 || (info.xpReward ?? 0) > 0) ? (
               <span data-testid="cotd-reward" className="inline-flex items-center gap-1.5 font-bold text-gold-400">

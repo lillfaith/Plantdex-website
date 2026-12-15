@@ -1287,7 +1287,10 @@ html[data-page-hidden] .plant-sprite {
      right place" is the kind of reasoning that stops being true when a keyframe is edited.
      The plant still changes stage and the pip is still gold; neither moves to say so. */
   .stage-grow,
-  .pip-ready {
+  .pip-ready,
+  .cotd-done,
+  .cotd-check,
+  .cotd-spark {
     animation: none !important;
   }
 
