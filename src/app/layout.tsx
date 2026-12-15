@@ -11,6 +11,7 @@ import { PlausibleScript } from '@/components/analytics/PlausibleScript';
 import { AccountBadge } from '@/components/auth/AccountBadge';
 import { AppWalkthrough } from '@/components/start/AppWalkthrough';
 import { NotificationBridge } from '@/components/notifications/NotificationBridge';
+import { AuthLinkHandler } from '@/components/auth/AuthLinkHandler';
 import { NotificationOnboarding } from '@/components/notifications/NotificationOnboarding';
 import { EarnedMomentMount } from '@/state/EarnedMomentMount';
 import { CollectionRefusalNotice } from '@/components/ui/CollectionRefusalNotice';
@@ -97,6 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <AppWalkthrough />
             <NotificationBridge />
             <NotificationOnboarding />
+            <AuthLinkHandler />
             <EarnedMomentMount />
             <CollectionRefusalNotice />
             {/*

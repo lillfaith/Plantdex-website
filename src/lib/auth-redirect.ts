@@ -29,6 +29,7 @@
  * knows it.
  */
 
+import { AUTH_LINK_ORIGIN } from './auth-deep-link';
 import { withReturnTo } from './return-to';
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -67,6 +68,8 @@ export function configuredEmailLinkOrigin(raw: string | undefined): string | nul
 
 export function emailLinkOrigin(pageOrigin: string): string {
   if (process.env.NEXT_PUBLIC_NATIVE_WRAPPER !== 'on') return pageOrigin;
+  // With `NEXT_PUBLIC_EMAIL_LINK_SCHEME=on` the links open the app itself (auth-deep-link.ts); otherwise they go to a website.
+  if (process.env.NEXT_PUBLIC_EMAIL_LINK_SCHEME === 'on') return AUTH_LINK_ORIGIN;
   return configuredEmailLinkOrigin(process.env.NEXT_PUBLIC_EMAIL_LINK_ORIGIN) ?? NATIVE_EMAIL_LINK_ORIGIN;
 }
 

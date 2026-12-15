@@ -20,6 +20,7 @@ const submitClass =
   'min-h-11 w-full rounded-full bg-gold-500 px-5 text-sm font-bold text-violet-deep hover:bg-gold-400 disabled:opacity-60';
 
 const NATIVE = process.env.NEXT_PUBLIC_NATIVE_WRAPPER === 'on';
+const LINKS_OPEN_APP = NATIVE && process.env.NEXT_PUBLIC_EMAIL_LINK_SCHEME === 'on';
 
 /** Moves focus to an element when it first appears, so a status change is announced and in view. */
 function useFocusOnMount<T extends HTMLElement>() {
@@ -153,7 +154,9 @@ function SentNotice({
         account.
       </p>
       <p className="text-xs text-violet-300">
-        {NATIVE
+        {LINKS_OPEN_APP
+          ? 'Tap the link in the email. It opens PlantDex and confirms your account; if iPhone asks to open PlantDex, say yes.'
+          : NATIVE
           ? 'The link opens in your browser. When it says you are confirmed, come back to this app and sign in with the same email and password.'
           : where
             ? `The link brings you back here${returnTo ? ` and on to ${where}` : ''}. If it opens on a different device or browser, sign in with the same email and password instead.`

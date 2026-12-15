@@ -95,6 +95,12 @@ After sections 2 and 4: fresh install of the TEST build, then
 6. Forgot password -> one email; tap "Send again" is disabled with a countdown. Tap the link and note where it lands. **Expected to fail to complete in-app on a TEST build** until a TEST web origin or a deep link exists (finding 3).
 Record, for each step: the time, which screen, and whether an email arrived (check the Auth logs for that minute).
 
-## Decisions needed (owner)
-- **Where TEST iPhone links should land.** (a) Host a TEST web build over https and set `NEXT_PUBLIC_EMAIL_LINK_ORIGIN` to it (and add it to the TEST redirect allow-list), or (b) make links open the app: a custom URL scheme (`plantdex://`) or universal links, which `docs/release/v1/ios-install.md` records as deliberately not built. (b) is the proper fix for the iPhone and needs a native change, an `@capacitor/app` handler and an `apple-app-site-association` file (universal links), so it deserves its own pass.
+## Email links that open the app (built, behind `NEXT_PUBLIC_EMAIL_LINK_SCHEME`, ON in the TEST package only)
+Chosen to avoid needing a TEST website: a custom URL scheme. Supabase verifies the link, then redirects to `plantdex://auth/account/` (confirmation) or `plantdex://auth/account/reset/` (reset), with the token in the fragment. iOS opens PlantDex (it asks once, "Open in PlantDex?"), `AuthLinkHandler` maps the URL to the app's own `/account/` or `/account/reset/` page and navigates there, and supabase-js reads the token as on the web. Only those two paths are accepted (`auth-deep-link.ts`, unit-tested); the token is never stored or logged. Pieces: `@capacitor/app` 8.1.2, the `plantdex` scheme in `Info.plist`, `src/lib/native-wrapper/native-auth-link.ts`, `AuthLinkHandler` in the layout, `emailLinkOrigin()` returning `plantdex://auth` when the flag is on. With the flag off (every other build, including production) nothing changes.
+- **Checked here:** the TEST bundle's sign-up request carries `redirect_to=plantdex://auth/account/`; the sign-up notice then reads "Tap the link in the email. It opens PlantDex..." and shows the resend countdown.
+- **Not checked (needs the phone):** that iOS opens the app from the link, that a cold start and a running app both handle it, and that the reset page then accepts the token.
+- **Dashboard (owner):** add `plantdex://**` to TEST's Authentication -> URL Configuration -> Redirect URLs. Without it Supabase ignores the redirect and falls back to the Site URL.
+- Universal links (an `apple-app-site-association` file on plantdex.online) remain the production-grade answer and a separate pass.
+
+## Still open (owner)
 - **Confirm email vs the live E2E suite** (finding 5): keep flipping the switch around the run, or give the suite a way to create confirmed users.

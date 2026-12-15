@@ -2,7 +2,7 @@
   "name": "plantdex-website",
   "version": "0.2.0",
   "private": true,
-  "description": "Plantdex \u2014 storefront and Herbdex companion app for the Plantdex herbalism card deck.",
+  "description": "Plantdex — storefront and Herbdex companion app for the Plantdex herbalism card deck.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -27,6 +27,7 @@
     "stage:expansion": "node scripts/expansion/stage-art.mjs"
   },
   "dependencies": {
+    "@capacitor/app": "8.1.2",
     "@capacitor/camera": "8.2.6",
     "@capacitor/core": "8.6.2",
     "@capacitor/haptics": "8.0.2",
