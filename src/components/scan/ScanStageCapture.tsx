@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { controlsFor, stageFor, type ScanStage } from '@/lib/scan-stage';
 import { ObservationPhotos } from './ObservationPhotos';
 import type { ObservationPhoto } from '@/lib/scans';
@@ -22,7 +23,7 @@ export function ScanStageCapture({
   onCameraOpen,
   onContinue,
   onIdentify,
-  allowanceText,
+  footer,
 }: {
   stage: Extract<ScanStage, 'capture' | 'review'>;
   photoCount: number;
@@ -34,14 +35,14 @@ export function ScanStageCapture({
   onCameraOpen?: () => void;
   onContinue: () => void;
   onIdentify: () => void;
-  /** The muted "N of M scans left today" line, shown inside the camera panel under its button. */
-  allowanceText?: string;
+  /** Attached under the camera panel. */
+  footer?: ReactNode;
 }) {
   const { primary } = controlsFor(stage, { consentNeeded });
   const showAction = stage === 'review' && (primary === 'continue' || primary === 'identify');
   return (
     <div data-scan-stage={stage} className="space-y-3">
-      <ObservationPhotos onChange={onPhotos} disabled={busy || outOfScans} scope={scope} onCameraOpen={onCameraOpen} allowanceText={allowanceText} />
+      <ObservationPhotos onChange={onPhotos} disabled={busy || outOfScans} scope={scope} onCameraOpen={onCameraOpen} footer={footer} />
       {showAction && (
         <div data-scan-action-bar="true" className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 -mx-1 rounded-3xl bg-plum-950/85 p-1">
           <button

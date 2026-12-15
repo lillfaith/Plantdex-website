@@ -22,7 +22,6 @@ import {
 } from '@/lib/scans';
 import { useSightingsStore } from '@/lib/sightings-store';
 import { localDateKey } from '@/lib/research';
-import { ScanHero } from './ScanHero';
 import { ScanStageCapture } from './ScanStageCapture';
 import { ScanStageConsent } from './ScanStageConsent';
 import { stageFor } from '@/lib/scan-stage';
@@ -30,6 +29,7 @@ import { ScanSteps } from './ScanSteps';
 import { publishScanStage } from '@/lib/scan-stage-store';
 import { assetPath } from '@/lib/asset-path';
 import { ScanGoal } from './ScanGoal';
+import { ScanHero } from './ScanHero';
 import { useScanAllowance } from '@/lib/scan-allowance';
 import { warmIdentifier } from '@/lib/scan-warmup';
 import { track } from '@/lib/analytics';
@@ -42,7 +42,7 @@ import { SaveToFieldNotes } from './SaveToFieldNotes';
 import { fieldNoteId, newObservationKey } from '@/lib/field-notes-save';
 import { ScanCollectGate } from './ScanCollectGate';
 import { ScanOutcomeNotice, ScanReviewActions } from './ScanReviewActions';
-import { allowanceLine, confirmFlight, confirmKey, confirmOutcomeKind, withReturnTo, type ScanOutcomeKind } from '@/lib/scan-first-find';
+import { confirmFlight, confirmKey, confirmOutcomeKind, withReturnTo, type ScanOutcomeKind } from '@/lib/scan-first-find';
 import { meetsReceiptFloor } from '@/lib/observation-capture-receipt';
 import { haptic } from '@/lib/haptics';
 import { SaveToSeedShelf } from '../seedshelf/SaveToSeedShelf';
@@ -680,7 +680,7 @@ export function ScanPanel() {
             onCameraOpen={openSession}
             onContinue={() => setConsentRequested(true)}
             onIdentify={() => void run(photos)}
-            allowanceText={allowanceLine(allowance)}
+            footer={scanStage !== 'consent' ? <ScanGoal progress={progress} ready={ready} allowance={allowance} attached /> : undefined}
           />
         {isCameraCaptureEnabled() && (
           <p
@@ -733,7 +733,7 @@ export function ScanPanel() {
         </p>
       </section>
 
-      {!showCapture && scanStage !== 'consent' && !busy && <ScanGoal allowance={allowance} />}
+      {!showCapture && scanStage !== 'consent' && !busy && <ScanGoal progress={progress} ready={ready} allowance={allowance} />}
 
       {/*
         THE ANSWER REGION, AND WHY IT IS ONE ELEMENT.

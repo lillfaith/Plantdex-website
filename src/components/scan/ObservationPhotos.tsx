@@ -2,8 +2,7 @@
 
 import { isFileSuspect } from '@/lib/screen-signal-browser';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { PlantSprite } from '../PlantSprite';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ScanSteps } from './ScanSteps';
 import { ACCEPT_ATTRIBUTE } from '@/lib/photo-input';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
@@ -97,15 +96,12 @@ function CameraGlyph({ large }: { large: boolean }) {
   );
 }
 
-/** The pixel companion framed in the camera panel as an example of a good first photograph: the deck's own Dandelion, as the how-it-works animation already uses. It is an example of framing, not a claim about what the player will find. */
-const EXAMPLE_HERB = 'taraxacum-officinale';
-
 export function ObservationPhotos({
   onChange,
   disabled = false,
   scope = null,
   onCameraOpen,
-  allowanceText,
+  footer,
 }: {
   onChange: (photos: ObservationPhoto[]) => void;
   disabled?: boolean;
@@ -113,8 +109,8 @@ export function ObservationPhotos({
   scope?: string | null;
   /** Called when the live-camera screen opens (the capture session is opened then). */
   onCameraOpen?: () => void;
-  /** The muted daily-limit line, rendered inside the camera panel directly under its "Take a photo" button. */
-  allowanceText?: string;
+  /** Rendered directly under the primary camera panel, attached to it (the XP bar and the daily limit). */
+  footer?: ReactNode;
 }) {
   /*
    * LIVE CAMERA PREVIEW, OFF BY DEFAULT. `cameraOn` is a build-time literal, so with the flag off
@@ -317,39 +313,25 @@ export function ObservationPhotos({
                     </>
                   ) : (
                     <span aria-hidden="true" className="photo-slot-empty flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 text-center">
-                      {index === 0 && cameraOn ? (
+                      {index === 0 ? (
+                        <span className="scan-viewfinder">
+                          <CameraGlyph large={false} />
+                        </span>
+                      ) : (
+                        <CameraGlyph large={false} />
+                      )}
+                      {index === 0 ? (
                         <>
-                          {/* ONE PLUM CAMERA PANEL: the pixel companion framed in the viewfinder shows what a good first photo looks like, then the one action. */}
-                          <span className="scan-cam__example" data-scan-example="true">
-                            <span className="scan-viewfinder scan-viewfinder--example">
-                              <PlantSprite herbId={EXAMPLE_HERB} alt="" stage="flowering" fit className="scan-cam__plant" />
-                            </span>
-                          </span>
-                          <span className="scan-cam__caption">Fit the whole plant in the frame.</span>
-                          <span className="scan-cam__btn" data-scan-take-photo="true">Take a photo</span>
-                          {allowanceText && (
-                            <span className="scan-cam__left" data-scan-limit="true">{allowanceText}</span>
-                          )}
-                        </>
-                      ) : index === 0 ? (
-                        <>
-                          <span className="scan-viewfinder">
-                            <CameraGlyph large={false} />
-                          </span>
-                          <span className="text-base font-extrabold">Add a photo</span>
-                          <span className="text-xs font-semibold">Fit the whole plant in the frame.</span>
+                          <span className="text-base font-extrabold">{cameraOn ? 'Take a photo' : 'Add a photo'}</span>
+                          <span className="text-xs font-semibold">Fit one whole plant in the frame.</span>
                         </>
                       ) : cameraOn && index === 1 ? (
                         <>
-                          <CameraGlyph large={false} />
                           <span className="text-base font-extrabold">{ADD_ANGLE}</span>
-                          <span className="text-xs font-semibold">A leaf or flower helps narrow the match.</span>
+                          <span className="text-xs font-semibold">Photograph a leaf or flower on the same plant.</span>
                         </>
                       ) : (
-                        <>
-                          <CameraGlyph large={false} />
-                          <span className="text-xs font-bold">Add photo</span>
-                        </>
+                        <span className="text-xs font-bold">Add photo</span>
                       )}
                     </span>
                   )}
@@ -371,6 +353,7 @@ export function ObservationPhotos({
                   </button>
                 )}
               </div>
+              {index === 0 && !reviewing && footer}
               <p className={`mt-2 items-center gap-1.5 text-center text-xs leading-tight font-bold text-violet-100 ${index === 0 || cameraOn ? 'sr-only' : 'flex'}`}>
                 <span
                   aria-hidden="true"
