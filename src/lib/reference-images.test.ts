@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import type { Herb } from './types';
 import expansion from '../data/herbs-expansion.json';
+import printed from '../data/herbs.json';
 import approved from '../data/expansion-approved.json';
 import { guidePhotos, guidePhotosForAll } from './regional-photos';
 import { hasReferenceImages, referenceImagesFor, referenceImagesForAll, referenceSpeciesIds, REFERENCE_ROLES } from './reference-images';
@@ -28,7 +29,7 @@ describe('the reference image manifest', () => {
   const ids = referenceSpeciesIds();
   it('is keyed by canonical species ids of released expansion cards or printed cards', () => {
     expect(ids.length).toBeGreaterThanOrEqual(3);
-    const known = new Set(ALL.map((h) => h.id));
+    const known = new Set([...ALL, ...(printed as unknown as { herbs: Herb[] }).herbs].map((h) => h.id));
     for (const id of ids) expect(known.has(id), `${id} is not a known species id`).toBe(true);
   });
   it('holds one whole_plant and one detail per species, whole first, as two DISTINCT photographs', () => {
@@ -41,7 +42,7 @@ describe('the reference image manifest', () => {
   it('carries full provenance and only reuse-friendly licences, from verified research-grade observations', () => {
     for (const id of ids) {
       for (const image of referenceImagesFor(id)) {
-        expect(['cc0', 'cc-by']).toContain(image.licenseCode);
+        expect(image.licenseCode, 'owner decision 2026-12-15: CC0 only').toBe('cc0');
         expect(image.licenseUrl).toMatch(/^https:\/\/creativecommons\.org\//);
         expect(image.source.provider).toBe('iNaturalist');
         expect(image.source.observationUrl).toMatch(/^https:\/\/www\.inaturalist\.org\/observations\/\d+$/);
@@ -109,7 +110,7 @@ describe('a Garden slot prefers a plant that has images', () => {
     const picks = weeklyPicks({ ...base, isDiscovered: () => false });
     const inState = [...withImages].filter((idd) => plants.some((p) => p.herb.id === idd));
     expect(picks.slice(0, inState.length).every((p) => withImages.has(p.plant.herb.id))).toBe(true);
-    expect(plants.length).toBeGreaterThan(withImages.size); // the plants without images remain in the collection
+    expect(plants.length).toBeGreaterThan(0); // every plant stays in the collection (a plant without images would too)
     expect(weeklyPicks({ ...base, isDiscovered: () => false }).map((p) => p.plant.herb.id)).toEqual(picks.map((p) => p.plant.herb.id));
   });
   it('replaces only the matching slot when a featured plant is found', () => {
@@ -131,5 +132,20 @@ describe('the Garden entry holds its layout', () => {
     expect(src).toContain('photos.filter((photo) => !failed.includes(photo.src))');
     expect(src).toContain('cardArtPhoto(herb.id)');
     expect(src).toContain('guidePhotosForAll(');
+  });
+});
+
+describe('every active card has a photograph pair', () => {
+  it('covers all 125 active cards with a whole_plant and a detail, so no Look-for-These entry falls back to card art', () => {
+    const active = [...(printed as unknown as { herbs: Herb[] }).herbs.map((h) => h.id), ...(approved as { ids: string[] }).ids];
+    expect(active.length).toBe(125);
+    for (const id of active) {
+      expect(referenceImagesFor(id).map((i) => i.role), id).toEqual(['whole_plant', 'detail']);
+    }
+  });
+  it('names the species actually shown when a card covers a whole genus', () => {
+    for (const id of ['acer-spp', 'rubus-spp', 'rhus-spp', 'sambucus-spp', 'rosa-spp', 'salix-spp', 'pinus-spp', 'morus-spp', 'quercus-spp']) {
+      for (const image of referenceImagesFor(id)) expect(image.alt, id).toMatch(/shown as [A-Z][a-z]+ [a-z]+/);
+    }
   });
 });
