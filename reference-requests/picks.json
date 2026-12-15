@@ -1,44 +1,1710 @@
 {
-  "leonurus-cardiaca": {
-    "scientificName": "Leonurus cardiaca",
-    "commonName": "Motherwort",
+  "achillea-millefolium": {
+    "scientificName": "Achillea millefolium",
+    "commonName": "Yarrow",
     "whole_plant": {
-      "observationId": 336888609,
-      "photoId": 612289283,
-      "alt": "Motherwort plant with palmately lobed leaves and whorls of small pink flowers along the stem, growing among other vegetation."
+      "observationId": 49768063,
+      "photoId": 79131805,
+      "alt": "Photograph of Yarrow (Achillea millefolium): the whole plant as it grows in the wild, taken by an iNaturalist observer."
     },
     "detail": {
-      "observationId": 319353,
-      "photoId": 397071,
-      "alt": "Close view of a motherwort flower whorl, small pink-white hairy flowers clustered where a pair of leaves meets the stem."
+      "observationId": 87477776,
+      "photoId": 144231067,
+      "alt": "Close-up photograph of Yarrow (Achillea millefolium), showing a flower, leaf, fruit or other feature that helps recognise it."
     }
   },
-  "ilex-vomitoria": {
-    "scientificName": "Ilex vomitoria",
-    "commonName": "Yaupon Holly",
+  "agastache-foeniculum": {
+    "scientificName": "Agastache foeniculum",
+    "commonName": "Anise Hyssop",
     "whole_plant": {
-      "observationId": 145021599,
-      "photoId": 249035043,
-      "alt": "Yaupon holly branches in open light carrying many bright red berries among small, glossy, scalloped leaves."
+      "observationId": 15187700,
+      "photoId": 22805113,
+      "alt": "Photograph of Anise Hyssop (Agastache foeniculum): the whole plant as it grows in the wild, taken by an iNaturalist observer."
     },
     "detail": {
-      "observationId": 142170161,
-      "photoId": 243700709,
-      "alt": "Close view of a yaupon holly twig with a tight cluster of round red berries and small oval, finely toothed leaves."
+      "observationId": 55858551,
+      "photoId": 88972276,
+      "alt": "Close-up photograph of Anise Hyssop (Agastache foeniculum), showing a flower, leaf, fruit or other feature that helps recognise it."
     }
   },
-  "hibiscus-moscheutos": {
-    "scientificName": "Hibiscus moscheutos",
-    "commonName": "Swamp Rose Mallow",
+  "alliaria-petiolata": {
+    "scientificName": "Alliaria petiolata",
+    "commonName": "Garlic Mustard",
     "whole_plant": {
-      "observationId": 91105560,
-      "photoId": 150645608,
-      "alt": "Swamp rose mallow growing beside a pond, with a large pink flower and broad maple-shaped leaves."
+      "observationId": 205829623,
+      "photoId": 363990069,
+      "alt": "Photograph of Garlic Mustard (Alliaria petiolata): the whole plant as it grows in the wild, taken by an iNaturalist observer."
     },
     "detail": {
-      "observationId": 133133551,
-      "photoId": 226724193,
-      "alt": "Close view of a swamp rose mallow flower with five wide crimson petals around a pale central column."
+      "observationId": 77613060,
+      "photoId": 126945197,
+      "alt": "Close-up photograph of Garlic Mustard (Alliaria petiolata), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "allium-vineale": {
+    "scientificName": "Allium vineale",
+    "commonName": "Field Garlic",
+    "whole_plant": {
+      "observationId": 291355185,
+      "photoId": 524206974,
+      "alt": "Photograph of Field Garlic (Allium vineale): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 169924330,
+      "photoId": 294647328,
+      "alt": "Close-up photograph of Field Garlic (Allium vineale), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "ambrosia-artemisiifolia": {
+    "scientificName": "Ambrosia artemisiifolia",
+    "commonName": "Ragweed",
+    "whole_plant": {
+      "observationId": 129170307,
+      "photoId": 219476129,
+      "alt": "Photograph of Ragweed (Ambrosia artemisiifolia): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 129170307,
+      "photoId": 219476155,
+      "alt": "Close-up photograph of Ragweed (Ambrosia artemisiifolia), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "amorpha-canescens": {
+    "scientificName": "Amorpha canescens",
+    "commonName": "Leadplant",
+    "whole_plant": {
+      "observationId": 67050401,
+      "photoId": 108234806,
+      "alt": "Photograph of Leadplant (Amorpha canescens): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 84591129,
+      "photoId": 139033765,
+      "alt": "Close-up photograph of Leadplant (Amorpha canescens), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "anemopsis-californica": {
+    "scientificName": "Anemopsis californica",
+    "commonName": "Yerba Mansa",
+    "whole_plant": {
+      "observationId": 13588382,
+      "photoId": 19987297,
+      "alt": "Photograph of Yerba Mansa (Anemopsis californica): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 29403083,
+      "photoId": 45887034,
+      "alt": "Close-up photograph of Yerba Mansa (Anemopsis californica), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "apios-americana": {
+    "scientificName": "Apios americana",
+    "commonName": "American Groundnut",
+    "whole_plant": {
+      "observationId": 131465247,
+      "photoId": 223729482,
+      "alt": "Photograph of American Groundnut (Apios americana): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 102952137,
+      "photoId": 172202635,
+      "alt": "Close-up photograph of American Groundnut (Apios americana), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "aralia-californica": {
+    "scientificName": "Aralia californica",
+    "commonName": "California Spikenard",
+    "whole_plant": {
+      "observationId": 301677657,
+      "photoId": 543632903,
+      "alt": "Photograph of California Spikenard (Aralia californica): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 301677657,
+      "photoId": 543632944,
+      "alt": "Close-up photograph of California Spikenard (Aralia californica), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "aralia-spinosa": {
+    "scientificName": "Aralia spinosa",
+    "commonName": "Devil's Walkingstick",
+    "whole_plant": {
+      "observationId": 185127134,
+      "photoId": 323181754,
+      "alt": "Photograph of Devil's Walkingstick (Aralia spinosa): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 127711514,
+      "photoId": 216845337,
+      "alt": "Close-up photograph of Devil's Walkingstick (Aralia spinosa), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "arctium-lappa": {
+    "scientificName": "Arctium lappa",
+    "commonName": "Burdock",
+    "whole_plant": {
+      "observationId": 394066724,
+      "photoId": 722383054,
+      "alt": "Photograph of Burdock (Arctium lappa): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 173765691,
+      "photoId": 301802976,
+      "alt": "Close-up photograph of Burdock (Arctium lappa), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "arctostaphylos-uva-ursi": {
+    "scientificName": "Arctostaphylos uva-ursi",
+    "commonName": "Kinnikinnick",
+    "whole_plant": {
+      "observationId": 402071459,
+      "photoId": 738065131,
+      "alt": "Photograph of Kinnikinnick (Arctostaphylos uva-ursi): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 366271687,
+      "photoId": 668795131,
+      "alt": "Close-up photograph of Kinnikinnick (Arctostaphylos uva-ursi), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "artemisia-douglasiana": {
+    "scientificName": "Artemisia douglasiana",
+    "commonName": "California Mugwort",
+    "whole_plant": {
+      "observationId": 12697238,
+      "photoId": 18382822,
+      "alt": "Photograph of California Mugwort (Artemisia douglasiana): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 164555614,
+      "photoId": 284731159,
+      "alt": "Close-up photograph of California Mugwort (Artemisia douglasiana), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "artemisia-tridentata": {
+    "scientificName": "Artemisia tridentata",
+    "commonName": "Big Sagebrush",
+    "whole_plant": {
+      "observationId": 107066672,
+      "photoId": 179998791,
+      "alt": "Photograph of Big Sagebrush (Artemisia tridentata): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 17731320,
+      "photoId": 27037487,
+      "alt": "Close-up photograph of Big Sagebrush (Artemisia tridentata), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "artemisia-vulgaris": {
+    "scientificName": "Artemisia vulgaris",
+    "commonName": "Common Mugwort",
+    "whole_plant": {
+      "observationId": 303066752,
+      "photoId": 546228121,
+      "alt": "Photograph of Common Mugwort (Artemisia vulgaris): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 74774643,
+      "photoId": 122251146,
+      "alt": "Close-up photograph of Common Mugwort (Artemisia vulgaris), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "asimina-triloba": {
+    "scientificName": "Asimina triloba",
+    "commonName": "Pawpaw",
+    "whole_plant": {
+      "observationId": 127038129,
+      "photoId": 215624885,
+      "alt": "Photograph of Pawpaw (Asimina triloba): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 236811414,
+      "photoId": 421354806,
+      "alt": "Close-up photograph of Pawpaw (Asimina triloba), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "bacopa-monnieri": {
+    "scientificName": "Bacopa monnieri",
+    "commonName": "Water Hyssop (Brahmi)",
+    "whole_plant": {
+      "observationId": 139385639,
+      "photoId": 238392370,
+      "alt": "Photograph of Water Hyssop (Brahmi) (Bacopa monnieri): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 139385639,
+      "photoId": 238392346,
+      "alt": "Close-up photograph of Water Hyssop (Brahmi) (Bacopa monnieri), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "bidens-alba": {
+    "scientificName": "Bidens alba",
+    "commonName": "Spanish Needles",
+    "whole_plant": {
+      "observationId": 323958685,
+      "photoId": 586264922,
+      "alt": "Photograph of Spanish Needles (Bidens alba): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 244936586,
+      "photoId": 436993998,
+      "alt": "Close-up photograph of Spanish Needles (Bidens alba), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "capsella-bursa-pastoris": {
+    "scientificName": "Capsella bursa-pastoris",
+    "commonName": "Shepherd's Purse",
+    "whole_plant": {
+      "observationId": 336617591,
+      "photoId": 611739154,
+      "alt": "Photograph of Shepherd's Purse (Capsella bursa-pastoris): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 85945580,
+      "photoId": 141488680,
+      "alt": "Close-up photograph of Shepherd's Purse (Capsella bursa-pastoris), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "ceanothus-americanus": {
+    "scientificName": "Ceanothus americanus",
+    "commonName": "New Jersey Tea",
+    "whole_plant": {
+      "observationId": 163394060,
+      "photoId": 282599723,
+      "alt": "Photograph of New Jersey Tea (Ceanothus americanus): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 290701996,
+      "photoId": 522976006,
+      "alt": "Close-up photograph of New Jersey Tea (Ceanothus americanus), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "cercis-canadensis": {
+    "scientificName": "Cercis canadensis",
+    "commonName": "Eastern Redbud",
+    "whole_plant": {
+      "observationId": 347717906,
+      "photoId": 634043954,
+      "alt": "Photograph of Eastern Redbud (Cercis canadensis): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 407363273,
+      "photoId": 748582611,
+      "alt": "Close-up photograph of Eastern Redbud (Cercis canadensis), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "chenopodium-album": {
+    "scientificName": "Chenopodium album",
+    "commonName": "Lamb's Quarters",
+    "whole_plant": {
+      "observationId": 16459402,
+      "photoId": 24771088,
+      "alt": "Photograph of Lamb's Quarters (Chenopodium album): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 166777981,
+      "photoId": 288841983,
+      "alt": "Close-up photograph of Lamb's Quarters (Chenopodium album), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "chilopsis-linearis": {
+    "scientificName": "Chilopsis linearis",
+    "commonName": "Desert Willow",
+    "whole_plant": {
+      "observationId": 25078229,
+      "photoId": 38809569,
+      "alt": "Photograph of Desert Willow (Chilopsis linearis): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 13570852,
+      "photoId": 19956813,
+      "alt": "Close-up photograph of Desert Willow (Chilopsis linearis), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "cichorium-intybus": {
+    "scientificName": "Cichorium intybus",
+    "commonName": "Chicory",
+    "whole_plant": {
+      "observationId": 53048063,
+      "photoId": 84357080,
+      "alt": "Photograph of Chicory (Cichorium intybus): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 53048063,
+      "photoId": 84356906,
+      "alt": "Close-up photograph of Chicory (Cichorium intybus), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "claytonia-virginica": {
+    "scientificName": "Claytonia virginica",
+    "commonName": "Virginia Spring Beauty",
+    "whole_plant": {
+      "observationId": 205593031,
+      "photoId": 363543703,
+      "alt": "Photograph of Virginia Spring Beauty (Claytonia virginica): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 155215952,
+      "photoId": 268272186,
+      "alt": "Close-up photograph of Virginia Spring Beauty (Claytonia virginica), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "cleomella-serrulata": {
+    "scientificName": "Cleomella serrulata",
+    "commonName": "Rocky Mountain Beeplant",
+    "whole_plant": {
+      "observationId": 30841791,
+      "photoId": 48210196,
+      "alt": "Photograph of Rocky Mountain Beeplant (Cleomella serrulata): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 30841791,
+      "photoId": 48210190,
+      "alt": "Close-up photograph of Rocky Mountain Beeplant (Cleomella serrulata), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "comptonia-peregrina": {
+    "scientificName": "Comptonia peregrina",
+    "commonName": "Sweetfern",
+    "whole_plant": {
+      "observationId": 52493591,
+      "photoId": 83449953,
+      "alt": "Photograph of Sweetfern (Comptonia peregrina): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 124760421,
+      "photoId": 211495671,
+      "alt": "Close-up photograph of Sweetfern (Comptonia peregrina), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "condea-emoryi": {
+    "scientificName": "Condea emoryi",
+    "commonName": "Desert Lavender",
+    "whole_plant": {
+      "observationId": 37182348,
+      "photoId": 58902543,
+      "alt": "Photograph of Desert Lavender (Condea emoryi): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 106827850,
+      "photoId": 179546527,
+      "alt": "Close-up photograph of Desert Lavender (Condea emoryi), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "cornus-florida": {
+    "scientificName": "Cornus florida",
+    "commonName": "Flowering Dogwood",
+    "whole_plant": {
+      "observationId": 22602069,
+      "photoId": 35019813,
+      "alt": "Photograph of Flowering Dogwood (Cornus florida): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 42501723,
+      "photoId": 67462807,
+      "alt": "Close-up photograph of Flowering Dogwood (Cornus florida), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "dalea-purpurea": {
+    "scientificName": "Dalea purpurea",
+    "commonName": "Purple Prairie Clover",
+    "whole_plant": {
+      "observationId": 173714896,
+      "photoId": 301704018,
+      "alt": "Photograph of Purple Prairie Clover (Dalea purpurea): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 173714896,
+      "photoId": 301703994,
+      "alt": "Close-up photograph of Purple Prairie Clover (Dalea purpurea), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "daucus-carota": {
+    "scientificName": "Daucus carota",
+    "commonName": "Queen Anne's Lace",
+    "whole_plant": {
+      "observationId": 299268655,
+      "photoId": 539153596,
+      "alt": "Photograph of Queen Anne's Lace (Daucus carota): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 121583450,
+      "photoId": 205759579,
+      "alt": "Close-up photograph of Queen Anne's Lace (Daucus carota), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "dioscorea-villosa": {
+    "scientificName": "Dioscorea villosa",
+    "commonName": "Wild Yam",
+    "whole_plant": {
+      "observationId": 380893434,
+      "photoId": 696885967,
+      "alt": "Photograph of Wild Yam (Dioscorea villosa): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 88541618,
+      "photoId": 146097534,
+      "alt": "Close-up photograph of Wild Yam (Dioscorea villosa), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "diospyros-virginiana": {
+    "scientificName": "Diospyros virginiana",
+    "commonName": "American Persimmon",
+    "whole_plant": {
+      "observationId": 61967699,
+      "photoId": 99224536,
+      "alt": "Photograph of American Persimmon (Diospyros virginiana): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 63711643,
+      "photoId": 102315555,
+      "alt": "Close-up photograph of American Persimmon (Diospyros virginiana), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "echinacea-angustifolia": {
+    "scientificName": "Echinacea angustifolia",
+    "commonName": "Narrowleaf Purple Coneflower",
+    "whole_plant": {
+      "observationId": 14952823,
+      "photoId": 22305632,
+      "alt": "Photograph of Narrowleaf Purple Coneflower (Echinacea angustifolia): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 174271621,
+      "photoId": 302736785,
+      "alt": "Close-up photograph of Narrowleaf Purple Coneflower (Echinacea angustifolia), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "encelia-farinosa": {
+    "scientificName": "Encelia farinosa",
+    "commonName": "Brittlebush",
+    "whole_plant": {
+      "observationId": 201087147,
+      "photoId": 354907365,
+      "alt": "Photograph of Brittlebush (Encelia farinosa): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 279316880,
+      "photoId": 501561760,
+      "alt": "Close-up photograph of Brittlebush (Encelia farinosa), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "ephedra-trifurca": {
+    "scientificName": "Ephedra trifurca",
+    "commonName": "Mormon Tea",
+    "whole_plant": {
+      "observationId": 15884085,
+      "photoId": 23756877,
+      "alt": "Photograph of Mormon Tea (Ephedra trifurca): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 39337262,
+      "photoId": 62394350,
+      "alt": "Close-up photograph of Mormon Tea (Ephedra trifurca), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "equisetum-arvense": {
+    "scientificName": "Equisetum arvense",
+    "commonName": "Horsetail",
+    "whole_plant": {
+      "observationId": 358965399,
+      "photoId": 654875873,
+      "alt": "Photograph of Horsetail (Equisetum arvense): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 272482232,
+      "photoId": 490220774,
+      "alt": "Close-up photograph of Horsetail (Equisetum arvense), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "erigeron-annuus": {
+    "scientificName": "Erigeron annuus",
+    "commonName": "Annual Fleabane",
+    "whole_plant": {
+      "observationId": 94175210,
+      "photoId": 156190837,
+      "alt": "Photograph of Annual Fleabane (Erigeron annuus): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 163221921,
+      "photoId": 282286068,
+      "alt": "Close-up photograph of Annual Fleabane (Erigeron annuus), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "eriodictyon-californicum": {
+    "scientificName": "Eriodictyon californicum",
+    "commonName": "California Yerba Santa",
+    "whole_plant": {
+      "observationId": 360714936,
+      "photoId": 658227494,
+      "alt": "Photograph of California Yerba Santa (Eriodictyon californicum): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 11695824,
+      "photoId": 16714665,
+      "alt": "Close-up photograph of California Yerba Santa (Eriodictyon californicum), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "eschscholzia-californica": {
+    "scientificName": "Eschscholzia californica",
+    "commonName": "California Poppy",
+    "whole_plant": {
+      "observationId": 44769456,
+      "photoId": 70972854,
+      "alt": "Photograph of California Poppy (Eschscholzia californica): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 71452646,
+      "photoId": 116334467,
+      "alt": "Close-up photograph of California Poppy (Eschscholzia californica), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "eupatorium-perfoliatum": {
+    "scientificName": "Eupatorium perfoliatum",
+    "commonName": "Boneset",
+    "whole_plant": {
+      "observationId": 390565963,
+      "photoId": 715553540,
+      "alt": "Photograph of Boneset (Eupatorium perfoliatum): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 166122110,
+      "photoId": 287640359,
+      "alt": "Close-up photograph of Boneset (Eupatorium perfoliatum), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "eutrochium-fistulosum": {
+    "scientificName": "Eutrochium fistulosum",
+    "commonName": "Hollow Joe-Pye Weed",
+    "whole_plant": {
+      "observationId": 129855625,
+      "photoId": 220738564,
+      "alt": "Photograph of Hollow Joe-Pye Weed (Eutrochium fistulosum): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 93100475,
+      "photoId": 154254358,
+      "alt": "Close-up photograph of Hollow Joe-Pye Weed (Eutrochium fistulosum), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "fagus-grandifolia": {
+    "scientificName": "Fagus grandifolia",
+    "commonName": "American Beech",
+    "whole_plant": {
+      "observationId": 7980356,
+      "photoId": 10551201,
+      "alt": "Photograph of American Beech (Fagus grandifolia): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 7980356,
+      "photoId": 10551279,
+      "alt": "Close-up photograph of American Beech (Fagus grandifolia), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "fragaria-virginiana": {
+    "scientificName": "Fragaria virginiana",
+    "commonName": "Wild Strawberry",
+    "whole_plant": {
+      "observationId": 165797903,
+      "photoId": 287037766,
+      "alt": "Photograph of Wild Strawberry (Fragaria virginiana): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 209794355,
+      "photoId": 371183469,
+      "alt": "Close-up photograph of Wild Strawberry (Fragaria virginiana), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "frangula-purshiana": {
+    "scientificName": "Frangula purshiana",
+    "commonName": "Cascara",
+    "whole_plant": {
+      "observationId": 216227635,
+      "photoId": 382379613,
+      "alt": "Photograph of Cascara (Frangula purshiana): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 237329373,
+      "photoId": 422354635,
+      "alt": "Close-up photograph of Cascara (Frangula purshiana), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "galium-aparine": {
+    "scientificName": "Galium aparine",
+    "commonName": "Cleavers",
+    "whole_plant": {
+      "observationId": 347050612,
+      "photoId": 632719204,
+      "alt": "Photograph of Cleavers (Galium aparine): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 301108633,
+      "photoId": 542572910,
+      "alt": "Close-up photograph of Cleavers (Galium aparine), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "gaultheria-shallon": {
+    "scientificName": "Gaultheria shallon",
+    "commonName": "Salal",
+    "whole_plant": {
+      "observationId": 20040778,
+      "photoId": 30939917,
+      "alt": "Photograph of Salal (Gaultheria shallon): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 176278324,
+      "photoId": 306449319,
+      "alt": "Close-up photograph of Salal (Gaultheria shallon), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "geranium-maculatum": {
+    "scientificName": "Geranium maculatum",
+    "commonName": "Wild Geranium",
+    "whole_plant": {
+      "observationId": 79782436,
+      "photoId": 130772073,
+      "alt": "Photograph of Wild Geranium (Geranium maculatum): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 79390979,
+      "photoId": 130037970,
+      "alt": "Close-up photograph of Wild Geranium (Geranium maculatum), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "glechoma-hederacea": {
+    "scientificName": "Glechoma hederacea",
+    "commonName": "Ground Ivy",
+    "whole_plant": {
+      "observationId": 345028016,
+      "photoId": 628725490,
+      "alt": "Photograph of Ground Ivy (Glechoma hederacea): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 203362687,
+      "photoId": 359293846,
+      "alt": "Close-up photograph of Ground Ivy (Glechoma hederacea), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "glycyrrhiza-lepidota": {
+    "scientificName": "Glycyrrhiza lepidota",
+    "commonName": "American Licorice",
+    "whole_plant": {
+      "observationId": 26033295,
+      "photoId": 40387923,
+      "alt": "Photograph of American Licorice (Glycyrrhiza lepidota): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 26033295,
+      "photoId": 40387909,
+      "alt": "Close-up photograph of American Licorice (Glycyrrhiza lepidota), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "grindelia-squarrosa": {
+    "scientificName": "Grindelia squarrosa",
+    "commonName": "Curlycup Gumweed",
+    "whole_plant": {
+      "observationId": 389171525,
+      "photoId": 712822974,
+      "alt": "Photograph of Curlycup Gumweed (Grindelia squarrosa): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 247412877,
+      "photoId": 441881029,
+      "alt": "Close-up photograph of Curlycup Gumweed (Grindelia squarrosa), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "hypericum-perforatum": {
+    "scientificName": "Hypericum perforatum",
+    "commonName": "St. John's Wort",
+    "whole_plant": {
+      "observationId": 6652627,
+      "photoId": 8432795,
+      "alt": "Photograph of St. John's Wort (Hypericum perforatum): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 28102772,
+      "photoId": 43785279,
+      "alt": "Close-up photograph of St. John's Wort (Hypericum perforatum), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "impatiens-capensis": {
+    "scientificName": "Impatiens capensis",
+    "commonName": "Jewelweed",
+    "whole_plant": {
+      "observationId": 134374206,
+      "photoId": 229033545,
+      "alt": "Photograph of Jewelweed (Impatiens capensis): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 8299145,
+      "photoId": 11014192,
+      "alt": "Close-up photograph of Jewelweed (Impatiens capensis), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "juglans-nigra": {
+    "scientificName": "Juglans nigra",
+    "commonName": "Black Walnut",
+    "whole_plant": {
+      "observationId": 53955677,
+      "photoId": 85826062,
+      "alt": "Photograph of Black Walnut (Juglans nigra): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 33453827,
+      "photoId": 52543981,
+      "alt": "Close-up photograph of Black Walnut (Juglans nigra), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "juniperus-virginiana": {
+    "scientificName": "Juniperus virginiana",
+    "commonName": "Eastern Red Cedar",
+    "whole_plant": {
+      "observationId": 91706745,
+      "photoId": 151723716,
+      "alt": "Photograph of Eastern Red Cedar (Juniperus virginiana): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 108546453,
+      "photoId": 182775105,
+      "alt": "Close-up photograph of Eastern Red Cedar (Juniperus virginiana), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "lactuca-serriola": {
+    "scientificName": "Lactuca serriola",
+    "commonName": "Prickly Lettuce",
+    "whole_plant": {
+      "observationId": 176423949,
+      "photoId": 306724053,
+      "alt": "Photograph of Prickly Lettuce (Lactuca serriola): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 178266801,
+      "photoId": 310169410,
+      "alt": "Close-up photograph of Prickly Lettuce (Lactuca serriola), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "lamium-purpureum": {
+    "scientificName": "Lamium purpureum",
+    "commonName": "Purple Dead Nettle",
+    "whole_plant": {
+      "observationId": 150298270,
+      "photoId": 259133404,
+      "alt": "Photograph of Purple Dead Nettle (Lamium purpureum): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 151038129,
+      "photoId": 260543903,
+      "alt": "Close-up photograph of Purple Dead Nettle (Lamium purpureum), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "lepidium-virginicum": {
+    "scientificName": "Lepidium virginicum",
+    "commonName": "Virginia Pepperweed",
+    "whole_plant": {
+      "observationId": 166327488,
+      "photoId": 288016953,
+      "alt": "Photograph of Virginia Pepperweed (Lepidium virginicum): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 151614085,
+      "photoId": 261618000,
+      "alt": "Close-up photograph of Virginia Pepperweed (Lepidium virginicum), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "liquidambar-styraciflua": {
+    "scientificName": "Liquidambar styraciflua",
+    "commonName": "American Sweetgum",
+    "whole_plant": {
+      "observationId": 5757850,
+      "photoId": 7147137,
+      "alt": "Photograph of American Sweetgum (Liquidambar styraciflua): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 387711987,
+      "photoId": 709990145,
+      "alt": "Close-up photograph of American Sweetgum (Liquidambar styraciflua), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "lonicera-japonica": {
+    "scientificName": "Lonicera japonica",
+    "commonName": "Honeysuckle",
+    "whole_plant": {
+      "observationId": 99042115,
+      "photoId": 165024965,
+      "alt": "Photograph of Honeysuckle (Lonicera japonica): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 39489946,
+      "photoId": 62660680,
+      "alt": "Close-up photograph of Honeysuckle (Lonicera japonica), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "melissa-officinalis": {
+    "scientificName": "Melissa officinalis",
+    "commonName": "Lemon Balm",
+    "whole_plant": {
+      "observationId": 365844822,
+      "photoId": 667974046,
+      "alt": "Photograph of Lemon Balm (Melissa officinalis): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 95695227,
+      "photoId": 158893945,
+      "alt": "Close-up photograph of Lemon Balm (Melissa officinalis), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "mentha-canadensis": {
+    "scientificName": "Mentha canadensis",
+    "commonName": "Wild Mint",
+    "whole_plant": {
+      "observationId": 86923014,
+      "photoId": 143280078,
+      "alt": "Photograph of Wild Mint (Mentha canadensis): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 1798688,
+      "photoId": 2179450,
+      "alt": "Close-up photograph of Wild Mint (Mentha canadensis), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "mitchella-repens": {
+    "scientificName": "Mitchella repens",
+    "commonName": "Partridgeberry",
+    "whole_plant": {
+      "observationId": 313848307,
+      "photoId": 566808180,
+      "alt": "Photograph of Partridgeberry (Mitchella repens): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 6758427,
+      "photoId": 8587509,
+      "alt": "Close-up photograph of Partridgeberry (Mitchella repens), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "monarda-fistulosa": {
+    "scientificName": "Monarda fistulosa",
+    "commonName": "Bee Balm",
+    "whole_plant": {
+      "observationId": 131858917,
+      "photoId": 224458986,
+      "alt": "Photograph of Bee Balm (Monarda fistulosa): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 131858917,
+      "photoId": 224458967,
+      "alt": "Close-up photograph of Bee Balm (Monarda fistulosa), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "monardella-odoratissima": {
+    "scientificName": "Monardella odoratissima",
+    "commonName": "Mountain Monardella",
+    "whole_plant": {
+      "observationId": 30842809,
+      "photoId": 48211951,
+      "alt": "Photograph of Mountain Monardella (Monardella odoratissima): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 223975025,
+      "photoId": 396905621,
+      "alt": "Close-up photograph of Mountain Monardella (Monardella odoratissima), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "morella-cerifera": {
+    "scientificName": "Morella cerifera",
+    "commonName": "Southern Wax Myrtle",
+    "whole_plant": {
+      "observationId": 91695860,
+      "photoId": 151716736,
+      "alt": "Photograph of Southern Wax Myrtle (Morella cerifera): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 138921226,
+      "photoId": 237510870,
+      "alt": "Close-up photograph of Southern Wax Myrtle (Morella cerifera), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "nelumbo-lutea": {
+    "scientificName": "Nelumbo lutea",
+    "commonName": "American Lotus",
+    "whole_plant": {
+      "observationId": 376374992,
+      "photoId": 688149918,
+      "alt": "Photograph of American Lotus (Nelumbo lutea): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 376374992,
+      "photoId": 688149850,
+      "alt": "Close-up photograph of American Lotus (Nelumbo lutea), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "nepeta-cataria": {
+    "scientificName": "Nepeta cataria",
+    "commonName": "Catnip",
+    "whole_plant": {
+      "observationId": 234816524,
+      "photoId": 417511899,
+      "alt": "Photograph of Catnip (Nepeta cataria): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 234816524,
+      "photoId": 417511887,
+      "alt": "Close-up photograph of Catnip (Nepeta cataria), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "opuntia-engelmannii": {
+    "scientificName": "Opuntia engelmannii",
+    "commonName": "Engelmann Prickly Pear",
+    "whole_plant": {
+      "observationId": 196394541,
+      "photoId": 345752415,
+      "alt": "Photograph of Engelmann Prickly Pear (Opuntia engelmannii): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 166012551,
+      "photoId": 287441780,
+      "alt": "Close-up photograph of Engelmann Prickly Pear (Opuntia engelmannii), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "oxalis-stricta": {
+    "scientificName": "Oxalis stricta",
+    "commonName": "Wood Sorrel",
+    "whole_plant": {
+      "observationId": 6372704,
+      "photoId": 8041148,
+      "alt": "Photograph of Wood Sorrel (Oxalis stricta): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 376662773,
+      "photoId": 688707354,
+      "alt": "Close-up photograph of Wood Sorrel (Oxalis stricta), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "parthenium-integrifolium": {
+    "scientificName": "Parthenium integrifolium",
+    "commonName": "Wild Quinine",
+    "whole_plant": {
+      "observationId": 84377319,
+      "photoId": 138671857,
+      "alt": "Photograph of Wild Quinine (Parthenium integrifolium): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 84377319,
+      "photoId": 138671587,
+      "alt": "Close-up photograph of Wild Quinine (Parthenium integrifolium), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "passiflora-incarnata": {
+    "scientificName": "Passiflora incarnata",
+    "commonName": "Passion Flower",
+    "whole_plant": {
+      "observationId": 188290193,
+      "photoId": 329507045,
+      "alt": "Photograph of Passion Flower (Passiflora incarnata): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 188290193,
+      "photoId": 329506741,
+      "alt": "Close-up photograph of Passion Flower (Passiflora incarnata), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "plantago-lanceolata": {
+    "scientificName": "Plantago lanceolata",
+    "commonName": "Narrowleaf Plantain",
+    "whole_plant": {
+      "observationId": 8033879,
+      "photoId": 10638320,
+      "alt": "Photograph of Narrowleaf Plantain (Plantago lanceolata): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 82960623,
+      "photoId": 136209465,
+      "alt": "Close-up photograph of Narrowleaf Plantain (Plantago lanceolata), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "plantago-major": {
+    "scientificName": "Plantago major",
+    "commonName": "Broad Leaf Plantain",
+    "whole_plant": {
+      "observationId": 317866169,
+      "photoId": 574421872,
+      "alt": "Photograph of Broad Leaf Plantain (Plantago major): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 13502667,
+      "photoId": 19833759,
+      "alt": "Close-up photograph of Broad Leaf Plantain (Plantago major), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "platanus-occidentalis": {
+    "scientificName": "Platanus occidentalis",
+    "commonName": "American Sycamore",
+    "whole_plant": {
+      "observationId": 121014644,
+      "photoId": 204738082,
+      "alt": "Photograph of American Sycamore (Platanus occidentalis): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 105860220,
+      "photoId": 177716961,
+      "alt": "Close-up photograph of American Sycamore (Platanus occidentalis), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "polygonatum-biflorum": {
+    "scientificName": "Polygonatum biflorum",
+    "commonName": "Smooth Solomon's Seal",
+    "whole_plant": {
+      "observationId": 155319475,
+      "photoId": 268468657,
+      "alt": "Photograph of Smooth Solomon's Seal (Polygonatum biflorum): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 93143,
+      "photoId": 135595,
+      "alt": "Close-up photograph of Smooth Solomon's Seal (Polygonatum biflorum), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "populus-tremuloides": {
+    "scientificName": "Populus tremuloides",
+    "commonName": "Quaking Aspen",
+    "whole_plant": {
+      "observationId": 136966379,
+      "photoId": 233840149,
+      "alt": "Photograph of Quaking Aspen (Populus tremuloides): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 136966379,
+      "photoId": 233840192,
+      "alt": "Close-up photograph of Quaking Aspen (Populus tremuloides), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "portulaca-oleracea": {
+    "scientificName": "Portulaca oleracea",
+    "commonName": "Purslane",
+    "whole_plant": {
+      "observationId": 86167368,
+      "photoId": 141904841,
+      "alt": "Photograph of Purslane (Portulaca oleracea): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 86167368,
+      "photoId": 141904820,
+      "alt": "Close-up photograph of Purslane (Portulaca oleracea), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "potentilla-simplex": {
+    "scientificName": "Potentilla simplex",
+    "commonName": "Common Cinquefoil",
+    "whole_plant": {
+      "observationId": 258375577,
+      "photoId": 463551237,
+      "alt": "Photograph of Common Cinquefoil (Potentilla simplex): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 258375577,
+      "photoId": 463551230,
+      "alt": "Close-up photograph of Common Cinquefoil (Potentilla simplex), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "prunella-vulgaris": {
+    "scientificName": "Prunella vulgaris",
+    "commonName": "Self-Heal",
+    "whole_plant": {
+      "observationId": 293909516,
+      "photoId": 528977092,
+      "alt": "Photograph of Self-Heal (Prunella vulgaris): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 300274509,
+      "photoId": 541017626,
+      "alt": "Close-up photograph of Self-Heal (Prunella vulgaris), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "prunus-serotina": {
+    "scientificName": "Prunus serotina",
+    "commonName": "Black Cherry",
+    "whole_plant": {
+      "observationId": 284688686,
+      "photoId": 511639676,
+      "alt": "Photograph of Black Cherry (Prunus serotina): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 284688686,
+      "photoId": 511639641,
+      "alt": "Close-up photograph of Black Cherry (Prunus serotina), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "pseudognaphalium-obtusifolium": {
+    "scientificName": "Pseudognaphalium obtusifolium",
+    "commonName": "Sweet Everlasting",
+    "whole_plant": {
+      "observationId": 310909952,
+      "photoId": 561185784,
+      "alt": "Photograph of Sweet Everlasting (Pseudognaphalium obtusifolium): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 92653700,
+      "photoId": 153447137,
+      "alt": "Close-up photograph of Sweet Everlasting (Pseudognaphalium obtusifolium), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "pycnanthemum-tenuifolium": {
+    "scientificName": "Pycnanthemum tenuifolium",
+    "commonName": "Narrowleaf Mountain Mint",
+    "whole_plant": {
+      "observationId": 122740397,
+      "photoId": 207850264,
+      "alt": "Photograph of Narrowleaf Mountain Mint (Pycnanthemum tenuifolium): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 124017734,
+      "photoId": 210156917,
+      "alt": "Close-up photograph of Narrowleaf Mountain Mint (Pycnanthemum tenuifolium), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "rhododendron-groenlandicum": {
+    "scientificName": "Rhododendron groenlandicum",
+    "commonName": "Bog Labrador Tea",
+    "whole_plant": {
+      "observationId": 361910568,
+      "photoId": 660522625,
+      "alt": "Photograph of Bog Labrador Tea (Rhododendron groenlandicum): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 287782785,
+      "photoId": 517479454,
+      "alt": "Close-up photograph of Bog Labrador Tea (Rhododendron groenlandicum), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "ribes-sanguineum": {
+    "scientificName": "Ribes sanguineum",
+    "commonName": "Red-Flowering Currant",
+    "whole_plant": {
+      "observationId": 43699075,
+      "photoId": 69314736,
+      "alt": "Photograph of Red-Flowering Currant (Ribes sanguineum): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 19988627,
+      "photoId": 30849788,
+      "alt": "Close-up photograph of Red-Flowering Currant (Ribes sanguineum), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "rudbeckia-hirta": {
+    "scientificName": "Rudbeckia hirta",
+    "commonName": "Black-Eyed Susan",
+    "whole_plant": {
+      "observationId": 45194108,
+      "photoId": 71651538,
+      "alt": "Photograph of Black-Eyed Susan (Rudbeckia hirta): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 319402,
+      "photoId": 397148,
+      "alt": "Close-up photograph of Black-Eyed Susan (Rudbeckia hirta), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "rumex-acetosella": {
+    "scientificName": "Rumex acetosella",
+    "commonName": "Sheep's Sorrel",
+    "whole_plant": {
+      "observationId": 166268929,
+      "photoId": 287908561,
+      "alt": "Photograph of Sheep's Sorrel (Rumex acetosella): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 67463201,
+      "photoId": 109002512,
+      "alt": "Close-up photograph of Sheep's Sorrel (Rumex acetosella), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "rumex-crispus": {
+    "scientificName": "Rumex crispus",
+    "commonName": "Curly Dock",
+    "whole_plant": {
+      "observationId": 113953157,
+      "photoId": 192469715,
+      "alt": "Photograph of Curly Dock (Rumex crispus): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 236789744,
+      "photoId": 421308428,
+      "alt": "Close-up photograph of Curly Dock (Rumex crispus), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "rumex-obtusifolius": {
+    "scientificName": "Rumex obtusifolius",
+    "commonName": "Broadleaf Dock",
+    "whole_plant": {
+      "observationId": 113540012,
+      "photoId": 191812465,
+      "alt": "Photograph of Broadleaf Dock (Rumex obtusifolius): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 88570089,
+      "photoId": 146146313,
+      "alt": "Close-up photograph of Broadleaf Dock (Rumex obtusifolius), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "salvia-columbariae": {
+    "scientificName": "Salvia columbariae",
+    "commonName": "Desert Chia",
+    "whole_plant": {
+      "observationId": 206675919,
+      "photoId": 365491437,
+      "alt": "Photograph of Desert Chia (Salvia columbariae): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 206675919,
+      "photoId": 365491327,
+      "alt": "Close-up photograph of Desert Chia (Salvia columbariae), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "scrophularia-californica": {
+    "scientificName": "Scrophularia californica",
+    "commonName": "California Figwort",
+    "whole_plant": {
+      "observationId": 334524298,
+      "photoId": 607512772,
+      "alt": "Photograph of California Figwort (Scrophularia californica): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 6786877,
+      "photoId": 8630852,
+      "alt": "Close-up photograph of California Figwort (Scrophularia californica), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "scutellaria-lateriflora": {
+    "scientificName": "Scutellaria lateriflora",
+    "commonName": "American Skullcap",
+    "whole_plant": {
+      "observationId": 235325296,
+      "photoId": 418496376,
+      "alt": "Photograph of American Skullcap (Scutellaria lateriflora): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 235325296,
+      "photoId": 418496399,
+      "alt": "Close-up photograph of American Skullcap (Scutellaria lateriflora), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "serenoa-repens": {
+    "scientificName": "Serenoa repens",
+    "commonName": "Saw Palmetto",
+    "whole_plant": {
+      "observationId": 40765778,
+      "photoId": 64621936,
+      "alt": "Photograph of Saw Palmetto (Serenoa repens): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 89728352,
+      "photoId": 148204220,
+      "alt": "Close-up photograph of Saw Palmetto (Serenoa repens), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "shepherdia-canadensis": {
+    "scientificName": "Shepherdia canadensis",
+    "commonName": "Canada Buffaloberry",
+    "whole_plant": {
+      "observationId": 67612879,
+      "photoId": 109281649,
+      "alt": "Photograph of Canada Buffaloberry (Shepherdia canadensis): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 170847379,
+      "photoId": 296388329,
+      "alt": "Close-up photograph of Canada Buffaloberry (Shepherdia canadensis), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "simmondsia-chinensis": {
+    "scientificName": "Simmondsia chinensis",
+    "commonName": "Jojoba",
+    "whole_plant": {
+      "observationId": 148732165,
+      "photoId": 256181487,
+      "alt": "Photograph of Jojoba (Simmondsia chinensis): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 148732165,
+      "photoId": 256181438,
+      "alt": "Close-up photograph of Jojoba (Simmondsia chinensis), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "smilax-bona-nox": {
+    "scientificName": "Smilax bona-nox",
+    "commonName": "Saw Greenbrier",
+    "whole_plant": {
+      "observationId": 246013331,
+      "photoId": 439084355,
+      "alt": "Photograph of Saw Greenbrier (Smilax bona-nox): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 256171297,
+      "photoId": 459237375,
+      "alt": "Close-up photograph of Saw Greenbrier (Smilax bona-nox), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "solidago-canadensis": {
+    "scientificName": "Solidago canadensis",
+    "commonName": "Goldenrod",
+    "whole_plant": {
+      "observationId": 304781565,
+      "photoId": 549460508,
+      "alt": "Photograph of Goldenrod (Solidago canadensis): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 68713865,
+      "photoId": 111333771,
+      "alt": "Close-up photograph of Goldenrod (Solidago canadensis), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "sphaeralcea-ambigua": {
+    "scientificName": "Sphaeralcea ambigua",
+    "commonName": "Desert Globemallow",
+    "whole_plant": {
+      "observationId": 149156239,
+      "photoId": 256978047,
+      "alt": "Photograph of Desert Globemallow (Sphaeralcea ambigua): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 80029159,
+      "photoId": 131127465,
+      "alt": "Close-up photograph of Desert Globemallow (Sphaeralcea ambigua), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "stellaria-media": {
+    "scientificName": "Stellaria media",
+    "commonName": "Chickweed",
+    "whole_plant": {
+      "observationId": 139100654,
+      "photoId": 237851209,
+      "alt": "Photograph of Chickweed (Stellaria media): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 139100654,
+      "photoId": 237851193,
+      "alt": "Close-up photograph of Chickweed (Stellaria media), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "taraxacum-officinale": {
+    "scientificName": "Taraxacum officinale",
+    "commonName": "Dandelion",
+    "whole_plant": {
+      "observationId": 12364475,
+      "photoId": 17811106,
+      "alt": "Photograph of Dandelion (Taraxacum officinale): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 270694943,
+      "photoId": 486847173,
+      "alt": "Close-up photograph of Dandelion (Taraxacum officinale), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "tilia-americana": {
+    "scientificName": "Tilia americana",
+    "commonName": "American Basswood",
+    "whole_plant": {
+      "observationId": 28201612,
+      "photoId": 43945353,
+      "alt": "Photograph of American Basswood (Tilia americana): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 26868205,
+      "photoId": 41745783,
+      "alt": "Close-up photograph of American Basswood (Tilia americana), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "trifolium-pratense": {
+    "scientificName": "Trifolium pratense",
+    "commonName": "Red Clover",
+    "whole_plant": {
+      "observationId": 229486523,
+      "photoId": 407359041,
+      "alt": "Photograph of Red Clover (Trifolium pratense): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 283810333,
+      "photoId": 509992063,
+      "alt": "Close-up photograph of Red Clover (Trifolium pratense), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "trifolium-repens": {
+    "scientificName": "Trifolium repens",
+    "commonName": "White Clover",
+    "whole_plant": {
+      "observationId": 261461727,
+      "photoId": 469731985,
+      "alt": "Photograph of White Clover (Trifolium repens): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 106397808,
+      "photoId": 178725362,
+      "alt": "Close-up photograph of White Clover (Trifolium repens), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "ulmus-rubra": {
+    "scientificName": "Ulmus rubra",
+    "commonName": "Slippery Elm",
+    "whole_plant": {
+      "observationId": 373122162,
+      "photoId": 681868777,
+      "alt": "Photograph of Slippery Elm (Ulmus rubra): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 50338413,
+      "photoId": 79917218,
+      "alt": "Close-up photograph of Slippery Elm (Ulmus rubra), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "umbellularia-californica": {
+    "scientificName": "Umbellularia californica",
+    "commonName": "California Bay Laurel",
+    "whole_plant": {
+      "observationId": 197649951,
+      "photoId": 348167984,
+      "alt": "Photograph of California Bay Laurel (Umbellularia californica): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 38133527,
+      "photoId": 60683512,
+      "alt": "Close-up photograph of California Bay Laurel (Umbellularia californica), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "urtica-dioica": {
+    "scientificName": "Urtica dioica",
+    "commonName": "Stinging Nettle",
+    "whole_plant": {
+      "observationId": 349799143,
+      "photoId": 638140479,
+      "alt": "Photograph of Stinging Nettle (Urtica dioica): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 349799114,
+      "photoId": 638139686,
+      "alt": "Close-up photograph of Stinging Nettle (Urtica dioica), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "vaccinium-vitis-idaea": {
+    "scientificName": "Vaccinium vitis-idaea",
+    "commonName": "Lingonberry",
+    "whole_plant": {
+      "observationId": 15376380,
+      "photoId": 23041014,
+      "alt": "Photograph of Lingonberry (Vaccinium vitis-idaea): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 99196885,
+      "photoId": 165313189,
+      "alt": "Close-up photograph of Lingonberry (Vaccinium vitis-idaea), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "verbascum-thapsus": {
+    "scientificName": "Verbascum thapsus",
+    "commonName": "Mullein",
+    "whole_plant": {
+      "observationId": 28447309,
+      "photoId": 44345476,
+      "alt": "Photograph of Mullein (Verbascum thapsus): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 26878549,
+      "photoId": 41763107,
+      "alt": "Close-up photograph of Mullein (Verbascum thapsus), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "vernonia-noveboracensis": {
+    "scientificName": "Vernonia noveboracensis",
+    "commonName": "New York Ironweed",
+    "whole_plant": {
+      "observationId": 91891531,
+      "photoId": 152068204,
+      "alt": "Photograph of New York Ironweed (Vernonia noveboracensis): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 91891531,
+      "photoId": 152068281,
+      "alt": "Close-up photograph of New York Ironweed (Vernonia noveboracensis), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "viola-sororia": {
+    "scientificName": "Viola sororia",
+    "commonName": "Wild Violet",
+    "whole_plant": {
+      "observationId": 73669189,
+      "photoId": 120296245,
+      "alt": "Photograph of Wild Violet (Viola sororia): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 361032267,
+      "photoId": 658850300,
+      "alt": "Close-up photograph of Wild Violet (Viola sororia), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "vitis-rotundifolia": {
+    "scientificName": "Vitis rotundifolia",
+    "commonName": "Muscadine Grape",
+    "whole_plant": {
+      "observationId": 57468365,
+      "photoId": 91667525,
+      "alt": "Photograph of Muscadine Grape (Vitis rotundifolia): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 129229692,
+      "photoId": 219581941,
+      "alt": "Close-up photograph of Muscadine Grape (Vitis rotundifolia), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "acer-spp": {
+    "scientificName": "Acer rubrum",
+    "commonName": "Maple",
+    "whole_plant": {
+      "observationId": 100358257,
+      "photoId": 167488138,
+      "alt": "Photograph of Maple, shown as Acer rubrum: the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 113698201,
+      "photoId": 201135818,
+      "alt": "Close-up photograph of Maple, shown as Acer rubrum, showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "mahonia-aquifolium": {
+    "scientificName": "Berberis aquifolium",
+    "commonName": "Oregon Grape",
+    "whole_plant": {
+      "observationId": 229073323,
+      "photoId": 406580246,
+      "alt": "Photograph of Oregon Grape (Berberis aquifolium): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 151621311,
+      "photoId": 261637351,
+      "alt": "Close-up photograph of Oregon Grape (Berberis aquifolium), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "morus-spp": {
+    "scientificName": "Morus rubra",
+    "commonName": "Mulberry",
+    "whole_plant": {
+      "observationId": 163707858,
+      "photoId": 283175656,
+      "alt": "Photograph of Mulberry, shown as Morus rubra: the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 163707858,
+      "photoId": 283175612,
+      "alt": "Close-up photograph of Mulberry, shown as Morus rubra, showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "pinus-spp": {
+    "scientificName": "Pinus strobus",
+    "commonName": "Pine",
+    "whole_plant": {
+      "observationId": 220693666,
+      "photoId": 390760300,
+      "alt": "Photograph of Pine, shown as Pinus strobus: the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 212565911,
+      "photoId": 375641994,
+      "alt": "Close-up photograph of Pine, shown as Pinus strobus, showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "prosopis-glandulosa": {
+    "scientificName": "Neltuma glandulosa",
+    "commonName": "Honey Mesquite",
+    "whole_plant": {
+      "observationId": 255663644,
+      "photoId": 458217078,
+      "alt": "Photograph of Honey Mesquite (Neltuma glandulosa): the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 157674177,
+      "photoId": 272584561,
+      "alt": "Close-up photograph of Honey Mesquite (Neltuma glandulosa), showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "quercus-spp": {
+    "scientificName": "Quercus alba",
+    "commonName": "Oak",
+    "whole_plant": {
+      "observationId": 48430951,
+      "photoId": 76847852,
+      "alt": "Photograph of Oak, shown as Quercus alba: the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 48430951,
+      "photoId": 76847834,
+      "alt": "Close-up photograph of Oak, shown as Quercus alba, showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "rhus-spp": {
+    "scientificName": "Rhus glabra",
+    "commonName": "Sumac",
+    "whole_plant": {
+      "observationId": 95170236,
+      "photoId": 157953195,
+      "alt": "Photograph of Sumac, shown as Rhus glabra: the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 95170236,
+      "photoId": 157953245,
+      "alt": "Close-up photograph of Sumac, shown as Rhus glabra, showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "rosa-spp": {
+    "scientificName": "Rosa carolina",
+    "commonName": "Wild Rose",
+    "whole_plant": {
+      "observationId": 6948919,
+      "photoId": 8882754,
+      "alt": "Photograph of Wild Rose, shown as Rosa carolina: the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 6948919,
+      "photoId": 8882750,
+      "alt": "Close-up photograph of Wild Rose, shown as Rosa carolina, showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "rubus-spp": {
+    "scientificName": "Rubus allegheniensis",
+    "commonName": "Blackberry",
+    "whole_plant": {
+      "observationId": 366747795,
+      "photoId": 669690571,
+      "alt": "Photograph of Blackberry, shown as Rubus allegheniensis: the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 29887706,
+      "photoId": 46668765,
+      "alt": "Close-up photograph of Blackberry, shown as Rubus allegheniensis, showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "salix-spp": {
+    "scientificName": "Salix nigra",
+    "commonName": "Willow",
+    "whole_plant": {
+      "observationId": 21843243,
+      "photoId": 33837397,
+      "alt": "Photograph of Willow, shown as Salix nigra: the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 21843243,
+      "photoId": 33837409,
+      "alt": "Close-up photograph of Willow, shown as Salix nigra, showing a flower, leaf, fruit or other feature that helps recognise it."
+    }
+  },
+  "sambucus-spp": {
+    "scientificName": "Sambucus canadensis",
+    "commonName": "Elderberry",
+    "whole_plant": {
+      "observationId": 372125949,
+      "photoId": 679965927,
+      "alt": "Photograph of Elderberry, shown as Sambucus canadensis: the whole plant as it grows in the wild, taken by an iNaturalist observer."
+    },
+    "detail": {
+      "observationId": 370900918,
+      "photoId": 677629793,
+      "alt": "Close-up photograph of Elderberry, shown as Sambucus canadensis, showing a flower, leaf, fruit or other feature that helps recognise it."
     }
   }
 }
