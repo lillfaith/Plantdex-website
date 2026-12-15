@@ -1,24 +1,29 @@
 /* "Look for These" is a small ILLUSTRATED FIELD GUIDE on warm ivory: dark plum type, soft beige dividers, photos first. Its colours are its own so it reads as a printed page on the dark Garden. */
 .lf-guide { --lf-bg: #fff6e7; --lf-ink: #3a2150; --lf-soft: #5d4876; --lf-rule: #eadfc9; background: var(--lf-bg); color: var(--lf-ink); border: 1px solid var(--lf-rule); border-radius: 16px; padding: 14px 14px 12px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.28); }
-.lf-guide h2 { color: var(--lf-ink); }
-.lf-entry { padding: 12px 0; border-top: 1px solid var(--lf-rule); }
-.lf-entry:first-of-type { border-top: 0; padding-top: 4px; }
-.lf-photos { display: grid; gap: 8px; grid-template-columns: 1.7fr 1fr; align-items: stretch; }
-.lf-photos[data-count='1'] { grid-template-columns: 1fr; }
-.lf-photo { position: relative; overflow: hidden; border-radius: 10px; background: #efe3cb; aspect-ratio: 4 / 3; }
+.lf-title { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--lf-ink); font-size: 1.25rem; font-weight: 800; line-height: 1.15; }
+.lf-sprout { font-size: 1.4rem; color: #4d8a43; }
+.lf-entry { padding: 12px 0 8px; border-top: 1px solid var(--lf-rule); }
+.lf-entry:first-child { border-top: 0; }
+.lf-row { display: grid; gap: 8px; grid-template-columns: 1.6fr 1fr 3.1rem; align-items: stretch; }
+.lf-row[data-count='1'] { grid-template-columns: 1fr 3.1rem; }
+.lf-photo { position: relative; overflow: hidden; border-radius: 12px; background: #efe3cb; margin: 0; }
 .lf-photo img { position: absolute; max-width: none; }
+.lf-photo--main { aspect-ratio: 4 / 3; }
 .lf-photo--main img { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
-.lf-photo--close { aspect-ratio: auto; }
 .lf-photo--close img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* The plant picture inside a card's own artwork (a fallback when no reviewed reference photograph exists yet): the card is cropped to its art window. */
-.lf-photo--cardart { aspect-ratio: 4 / 3; }
 .lf-photo--cardart img { width: 125%; left: -12.5%; top: -36.4%; height: auto; }
-.lf-name { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-.lf-name h3 { color: var(--lf-ink); font-weight: 800; font-size: 1.125rem; line-height: 1.15; }
-.lf-card { width: 28px; flex: none; border-radius: 4px; opacity: 0.55; filter: grayscale(1); }
-.lf-clue { color: var(--lf-soft); font-size: 0.875rem; line-height: 1.3; margin-top: 2px; }
-.lf-credit { color: var(--lf-soft); font-size: 0.72rem; }
-.lf-more { display: inline-flex; min-height: 44px; align-items: center; color: var(--lf-ink); font-weight: 800; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; }
+/* The common name sits ON the photograph, over a soft plum fade. */
+.lf-name { position: absolute; inset: auto 0 0 0; padding: 22px 10px 8px; background: linear-gradient(to top, rgb(40 18 60 / 0.82), rgb(40 18 60 / 0)); }
+.lf-name h3 { color: #fff6e7; font-weight: 800; font-size: 1.125rem; line-height: 1.1; text-shadow: 0 1px 2px rgb(0 0 0 / 0.4); }
+/* A tiny collectible preview: the not-yet-found card, greyed, on a mauve tile. */
+.lf-card-tile { align-self: center; display: block; border-radius: 8px; background: #8d7aa0; padding: 4px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25); }
+.lf-card-tile img { position: static; display: block; width: 100%; height: auto; border-radius: 4px; opacity: 0.6; filter: grayscale(1); }
+.lf-sub { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.lf-id { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 34px; padding: 0 14px; border: 2px solid var(--lf-ink); border-radius: 9999px; color: var(--lf-ink); font-weight: 800; font-size: 0.9rem; }
+.lf-clue { color: var(--lf-soft); font-size: 0.8125rem; line-height: 1.25; margin: 0; }
+.lf-more-row { margin: 4px 0 0; text-align: center; }
+.lf-more { display: inline-flex; min-height: 44px; align-items: center; color: var(--lf-ink); font-weight: 800; font-size: 0.95rem; }
 .lf-choose p { color: var(--lf-soft); font-size: 0.875rem; }
 
 /* The Garden's sticky action collapses to ONE compact row while the guide is on the page, so it never covers a plant: the name and stage on the left, the same action on the right. */

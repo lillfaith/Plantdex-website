@@ -31,9 +31,11 @@ describe('Look for These (World > Garden)', () => {
   });
   it('is a photo-first illustrated guide: all three entries open, no accordion, no label, no Scan button, one clue, a tiny greyed card, one small link', () => {
     expect(src).toContain('lf-guide');
-    expect(src).not.toMatch(/aria-expanded|userOpen|pick\.label|Common find|data-look-for-scan|Scan a plant/);
-    expect(src).toContain('lf-photos');
-    expect(src).toContain('lf-card');
+    expect(src).not.toMatch(/aria-expanded|userOpen|pick\.label|Common find|data-look-for-scan|Scan a plant|bg-gradient/);
+    // One small outlined Identify link per plant opens the ordinary Scan page (no quest parameter); the bottom-nav Scan tab is the main way in.
+    expect(src).toContain('href="/scan/"');
+    expect(src).toContain('lf-row');
+    expect(src).toContain('lf-card-tile');
     expect(src).toContain('NOTEWORTHY_HREF');
     expect(src).toContain('See all {stateName} plants');
     expect(src).toContain('Choose your state');

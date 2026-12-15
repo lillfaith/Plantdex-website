@@ -190,7 +190,11 @@
         "src/components/herbdex/returning-home.css",
         "src/components/learn/HabitatExplorer.tsx",
         "src/components/learn/ExploreAtlas.tsx",
-        "src/components/herbdex/ReturningHome.tsx"
+        "src/components/herbdex/ReturningHome.tsx",
+        "src/components/regional/LookForThese.tsx",
+        "src/components/regional/NoteworthyPlants.tsx",
+        "src/components/regional/look-for.css",
+        "src/components/regional/regional-sections.test.ts"
       ]
     },
     {
