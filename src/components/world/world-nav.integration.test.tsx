@@ -37,11 +37,11 @@ describe('bottom navigation and entry points', () => {
     expect(labels).toEqual(['Home', 'Collection', 'Scan', 'World', 'Explore']);
     expect(nav).toMatch(/href: '\/garden', label: 'World'/);
   });
-  it('Explore\'s Habitats tab opens World > Habitats, the same page, and Learn stays; the Research tab is gone', () => {
+  it('Explore has no Habitats tab (Habitats lives in World) and no Research tab; its tiles sit under the header', () => {
     const learn = read('app/learn/page.tsx');
-    expect(learn).toMatch(/href="\/habitats\/"[^>]*>Habitats</);
+    expect(learn).not.toMatch(/href="\/habitats\/"|Explore sections/);
     expect(learn).not.toMatch(/herbdex\/research/);
-    expect(learn).toMatch(/href="#learn"[^>]*>Learn</);
+    expect(learn).toMatch(/href: '\/learn\/plants'/);
     expect(learn).not.toMatch(/HabitatExplorer|ExploreQuestSection/);
   });
   it('"Visit my Garden" still points at the Garden route', () => {
