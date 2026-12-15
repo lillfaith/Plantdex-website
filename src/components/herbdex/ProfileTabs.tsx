@@ -28,7 +28,7 @@ import { SourcesSection } from './SourcesSection';
 import { FieldNoteSources } from '../ui/FieldNoteSources';
 import { TrailStopNote } from '../quests/TrailStopNote';
 import { MySightings } from '../journal/MySightings';
-import { LookalikeCompare, ReferencePhotos } from './ReferencePhotos';
+import { LookalikeCompare, ReferencePhotos, RegionalReferenceCredits } from './ReferencePhotos';
 import { JourneyPanel, LockedJourney } from './JourneyPanels';
 import { HabitatChips } from '../game/HabitatChip';
 import { HerbalHero, PixelIcon } from './HerbalVisuals';
@@ -63,6 +63,7 @@ const RENDERERS: Record<ProfileSectionId, (herb: Herb) => React.ReactNode> = {
   identification: (herb) => (
     <div className="space-y-8">
       <ReferencePhotos herb={herb} />
+      <RegionalReferenceCredits herb={herb} />
       <IdentificationSection herb={herb} />
     </div>
   ),

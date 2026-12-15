@@ -3,6 +3,7 @@ import { assetPath } from '@/lib/asset-path';
 import { photosFor, referencePreview } from '@/lib/reference-photos';
 import { comparisonFor } from '@/lib/reference-comparisons';
 import type { Herb } from '@/lib/types';
+import { referenceImagesFor, regionalPhotosEnabled, type ReferenceImage } from '@/lib/reference-images';
 
 /**
  * REAL PHOTOGRAPHS, SHOWN AS THEY ARE. Identification photos are never pixelated, filtered or
@@ -138,6 +139,56 @@ export function LookalikeCompare({ herb }: { herb: Herb }) {
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+const ROLE_LABEL: Record<ReferenceImage['role'], string> = { whole_plant: 'Whole plant', detail: 'Close-up' };
+
+/**
+ * THE REGIONAL GUIDE'S PHOTOGRAPHS, WITH THEIR CREDITS, ON THE PLANT'S OWN PAGE. The same two files the Garden and Habitats use (`reference-images.ts`), each with its photographer, licence, a link to the
+ * original observation and the line the licence asks for. Renders nothing for a species with no images or in a build that does not show them.
+ */
+export function RegionalReferenceCredits({ herb }: { herb: Herb }) {
+  const images = regionalPhotosEnabled() ? referenceImagesFor(herb.id) : [];
+  if (images.length === 0) return null;
+  return (
+    <section aria-labelledby="regional-photos-heading" data-regional-credits="true">
+      <h2 id="regional-photos-heading" className="font-display text-xl font-bold text-gold-plate">
+        Reference photographs
+      </h2>
+      <ul className="mt-3 grid grid-cols-2 gap-3">
+        {images.map((image) => (
+          <li key={image.path} className="min-w-0">
+            <span className="block bg-white p-1.5 shadow-[2px_2px_0_rgba(59,38,22,0.35)]">
+              <Image src={assetPath(image.path)} alt={image.alt} width={image.width} height={image.height} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            </span>
+            <p className="mt-1.5 text-xs font-bold text-violet-100">{ROLE_LABEL[image.role]}</p>
+            <p className="text-[0.72rem] leading-snug text-violet-300">
+              {image.photographer ?? 'iNaturalist contributor'} &middot;{' '}
+              <a href={image.licenseUrl} rel="noreferrer" className="underline underline-offset-2">
+                {image.license}
+              </a>{' '}
+              &middot;{' '}
+              <a href={image.source.observationUrl} rel="noreferrer" className="underline underline-offset-2">
+                Original
+              </a>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <details className="mt-3 rounded-lg border border-violet-700/70 bg-plum-800/40 px-3 py-1">
+        <summary className="min-h-11 cursor-pointer py-2.5 text-xs font-bold text-violet-200">Photo credits and licences</summary>
+        <ul className="space-y-2 pb-3">
+          {images.map((image) => (
+            <li key={image.path} className="text-[0.72rem] leading-snug text-violet-300">
+              {image.attribution}
+              <br />
+              {image.changesNote} Identified by the iNaturalist community (research grade).
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }

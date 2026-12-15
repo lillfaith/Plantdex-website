@@ -10,6 +10,8 @@ import { EXPANSION_CARDS } from '@/lib/expansion';
 import { stateByCode } from '@/lib/species-regions';
 import { noteworthyForState, NOTEWORTHY_ANCHOR } from '@/lib/regional-collection';
 import { chipArt } from '@/lib/card-art';
+import { assetPath } from '@/lib/asset-path';
+import { guidePhotos } from '@/lib/regional-photos';
 import { StatePicker } from '@/components/quests/StatePicker';
 
 const COLLAPSED_COUNT = 6;
@@ -60,7 +62,10 @@ export function NoteworthyPlants() {
           <ul className="mt-3 grid grid-cols-3 gap-2" aria-label={`Noteworthy plants in ${stateName}`}>
             {shown.map(({ herb }) => {
               const got = ready && isDiscovered(herb.id);
+              // The SAME whole-plant file the Garden's guide uses, as a small badge on the tile (only where the library holds one for this species).
+              const whole = guidePhotos(herb.id).find((photo) => photo.source === 'reference' && photo.role === 'whole_plant');
               const art = (
+                <span className="relative block">
                 <Image
                   src={chipArt(herb)}
                   alt=""
@@ -70,6 +75,18 @@ export function NoteworthyPlants() {
                   loading="lazy"
                   className={`h-auto w-full rounded-lg ${got ? 'card-frame' : 'opacity-60 grayscale-[0.6]'}`}
                 />
+                {whole && (
+                  <Image
+                    src={assetPath(whole.src)}
+                    alt={whole.alt}
+                    width={whole.width ?? 800}
+                    height={whole.height ?? 600}
+                    loading="lazy"
+                    data-reference-photo={whole.src}
+                    className="absolute right-1 bottom-1 h-9 w-9 rounded-full border-2 border-ivory-100 object-cover"
+                  />
+                )}
+                </span>
               );
               return (
                 <li key={herb.id} className="min-w-0" data-noteworthy-plant={herb.id} data-found={got ? 'true' : 'false'}>

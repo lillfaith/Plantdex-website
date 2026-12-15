@@ -83,6 +83,8 @@ def merge_entry(manifest: dict, species_id: str, scientific_name: str, image: di
 
 def attribution_line(common: str, photographer: str | None, code: str, obs_url: str) -> str:
     who = photographer or "an iNaturalist contributor"
+    if code == "cc0":
+        return f"\"{common}\" photograph by {who}, shared under {LICENSE_NAME[code]} (no restrictions), via iNaturalist: {obs_url}"
     return f"\"{common}\" photograph by {who}, licensed {LICENSE_NAME[code]}, via iNaturalist: {obs_url}"
 
 
@@ -140,7 +142,9 @@ def ingest(picks: dict, public: pathlib.Path = PUBLIC, manifest_path: pathlib.Pa
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(body)
             obs_url = f"https://www.inaturalist.org/observations/{obs['id']}"
-            photographer = (photo.get("attribution") or "").strip() or None
+            # iNaturalist's own photo "attribution" for a CC0 photograph is the phrase "no rights reserved", which names nobody: the PERSON is the observation's user.
+            user = obs.get("user") or {}
+            photographer = (user.get("name") or user.get("login") or "").strip() or None
             merge_entry(
                 manifest,
                 species_id,
@@ -227,6 +231,7 @@ def self_test() -> None:
     assert [i["role"] for i in manifest["species"]["x"]["images"]] == ["whole_plant", "detail"]
     assert manifest["species"]["x"]["images"][1].get("again")
     assert "CC BY 4.0" in attribution_line("Tulip", "Ann", "cc-by", "https://example.org/o/1")
+    assert "Ann" in attribution_line("Tulip", "Ann", "cc0", "https://example.org/o/1")
     with tempfile.TemporaryDirectory() as d:
         p = pathlib.Path(d) / "m.json"
         assert load_manifest(p)["species"] == {}

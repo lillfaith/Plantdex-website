@@ -1,0 +1,183 @@
+{
+  "$comment": "Reference photographs for the regional plant guide, keyed by canonical species id. Written by scripts/reference_images.py; see docs/reference-images.md. Never hand-edit an entry's provenance.",
+  "schema": 1,
+  "species": {
+    "leonurus-cardiaca": {
+      "scientificName": "Leonurus cardiaca",
+      "images": [
+        {
+          "role": "whole_plant",
+          "path": "/reference/regional/leonurus-cardiaca/whole_plant.webp",
+          "alt": "Motherwort plant with palmately lobed leaves and whorls of small pink flowers along the stem, growing among other vegetation.",
+          "width": 800,
+          "height": 600,
+          "bytes": 85902,
+          "source": {
+            "provider": "iNaturalist",
+            "observationUrl": "https://www.inaturalist.org/observations/336888609",
+            "photoId": 612289283,
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/612289283/original.jpg"
+          },
+          "photographer": "no rights reserved",
+          "license": "CC0 1.0",
+          "licenseCode": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "\"Motherwort\" photograph by no rights reserved, licensed CC0 1.0, via iNaturalist: https://www.inaturalist.org/observations/336888609",
+          "changesNote": "Resized to 800px wide and re-encoded as WebP; no crop, no colour change, metadata removed.",
+          "verification": {
+            "qualityGrade": "research",
+            "taxonId": 56171,
+            "agreements": 1,
+            "disagreements": 0
+          },
+          "retrieved": "2026-12-15"
+        },
+        {
+          "role": "detail",
+          "path": "/reference/regional/leonurus-cardiaca/detail.webp",
+          "alt": "Close view of a motherwort flower whorl, small pink-white hairy flowers clustered where a pair of leaves meets the stem.",
+          "width": 480,
+          "height": 320,
+          "bytes": 9050,
+          "source": {
+            "provider": "iNaturalist",
+            "observationUrl": "https://www.inaturalist.org/observations/319353",
+            "photoId": 397071,
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/397071/original.jpg"
+          },
+          "photographer": "no rights reserved",
+          "license": "CC0 1.0",
+          "licenseCode": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "\"Motherwort\" photograph by no rights reserved, licensed CC0 1.0, via iNaturalist: https://www.inaturalist.org/observations/319353",
+          "changesNote": "Resized to 480px wide and re-encoded as WebP; no crop, no colour change, metadata removed.",
+          "verification": {
+            "qualityGrade": "research",
+            "taxonId": 56171,
+            "agreements": 1,
+            "disagreements": 0
+          },
+          "retrieved": "2026-12-15"
+        }
+      ]
+    },
+    "ilex-vomitoria": {
+      "scientificName": "Ilex vomitoria",
+      "images": [
+        {
+          "role": "whole_plant",
+          "path": "/reference/regional/ilex-vomitoria/whole_plant.webp",
+          "alt": "Yaupon holly branches in open light carrying many bright red berries among small, glossy, scalloped leaves.",
+          "width": 800,
+          "height": 600,
+          "bytes": 106232,
+          "source": {
+            "provider": "iNaturalist",
+            "observationUrl": "https://www.inaturalist.org/observations/145021599",
+            "photoId": 249035043,
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/249035043/original.jpg"
+          },
+          "photographer": "no rights reserved",
+          "license": "CC0 1.0",
+          "licenseCode": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "\"Yaupon Holly\" photograph by no rights reserved, licensed CC0 1.0, via iNaturalist: https://www.inaturalist.org/observations/145021599",
+          "changesNote": "Resized to 800px wide and re-encoded as WebP; no crop, no colour change, metadata removed.",
+          "verification": {
+            "qualityGrade": "research",
+            "taxonId": 119955,
+            "agreements": 2,
+            "disagreements": 0
+          },
+          "retrieved": "2026-12-15"
+        },
+        {
+          "role": "detail",
+          "path": "/reference/regional/ilex-vomitoria/detail.webp",
+          "alt": "Close view of a yaupon holly twig with a tight cluster of round red berries and small oval, finely toothed leaves.",
+          "width": 480,
+          "height": 640,
+          "bytes": 37220,
+          "source": {
+            "provider": "iNaturalist",
+            "observationUrl": "https://www.inaturalist.org/observations/142170161",
+            "photoId": 243700709,
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/243700709/original.jpg"
+          },
+          "photographer": "no rights reserved",
+          "license": "CC0 1.0",
+          "licenseCode": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "\"Yaupon Holly\" photograph by no rights reserved, licensed CC0 1.0, via iNaturalist: https://www.inaturalist.org/observations/142170161",
+          "changesNote": "Resized to 480px wide and re-encoded as WebP; no crop, no colour change, metadata removed.",
+          "verification": {
+            "qualityGrade": "research",
+            "taxonId": 119955,
+            "agreements": 1,
+            "disagreements": 0
+          },
+          "retrieved": "2026-12-15"
+        }
+      ]
+    },
+    "hibiscus-moscheutos": {
+      "scientificName": "Hibiscus moscheutos",
+      "images": [
+        {
+          "role": "whole_plant",
+          "path": "/reference/regional/hibiscus-moscheutos/whole_plant.webp",
+          "alt": "Swamp rose mallow growing beside a pond, with a large pink flower and broad maple-shaped leaves.",
+          "width": 768,
+          "height": 1024,
+          "bytes": 90742,
+          "source": {
+            "provider": "iNaturalist",
+            "observationUrl": "https://www.inaturalist.org/observations/91105560",
+            "photoId": 150645608,
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/150645608/original.jpeg"
+          },
+          "photographer": "no rights reserved",
+          "license": "CC0 1.0",
+          "licenseCode": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "\"Swamp Rose Mallow\" photograph by no rights reserved, licensed CC0 1.0, via iNaturalist: https://www.inaturalist.org/observations/91105560",
+          "changesNote": "Resized to 768px wide and re-encoded as WebP; no crop, no colour change, metadata removed.",
+          "verification": {
+            "qualityGrade": "research",
+            "taxonId": 82317,
+            "agreements": 2,
+            "disagreements": 0
+          },
+          "retrieved": "2026-12-15"
+        },
+        {
+          "role": "detail",
+          "path": "/reference/regional/hibiscus-moscheutos/detail.webp",
+          "alt": "Close view of a swamp rose mallow flower with five wide crimson petals around a pale central column.",
+          "width": 480,
+          "height": 640,
+          "bytes": 53558,
+          "source": {
+            "provider": "iNaturalist",
+            "observationUrl": "https://www.inaturalist.org/observations/133133551",
+            "photoId": 226724193,
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/226724193/original.jpg"
+          },
+          "photographer": "no rights reserved",
+          "license": "CC0 1.0",
+          "licenseCode": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "\"Swamp Rose Mallow\" photograph by no rights reserved, licensed CC0 1.0, via iNaturalist: https://www.inaturalist.org/observations/133133551",
+          "changesNote": "Resized to 480px wide and re-encoded as WebP; no crop, no colour change, metadata removed.",
+          "verification": {
+            "qualityGrade": "research",
+            "taxonId": 82317,
+            "agreements": 1,
+            "disagreements": 0
+          },
+          "retrieved": "2026-12-15"
+        }
+      ]
+    }
+  }
+}

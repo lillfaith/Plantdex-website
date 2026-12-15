@@ -90,8 +90,11 @@ export function weeklyPicks(opts: {
   scope: string;
   stateCode: string;
   now: Date;
+  /** A plant with reference images is preferred in every slot, so the Garden is not left with a suggestion that has nothing to show; the plant stays in the state's Habitats list either way. */
+  hasPhotos?: (herbId: string) => boolean;
 }): RegionalPick[] {
-  const { plants, isDiscovered, scope, stateCode, now } = opts;
+  const { plants, isDiscovered, scope, stateCode, now, hasPhotos } = opts;
+  const photoRank = (p: NoteworthyPlant): number => (hasPhotos && !hasPhotos(p.herb.id) ? 1 : 0);
   if (plants.length === 0) return [];
   const seed = `${scope}|${stateCode}|${weekKey(now)}`;
   const season = seasonOf(now);
@@ -102,7 +105,9 @@ export function weeklyPicks(opts: {
     'less-common': (p) => p.herb.rarity !== 'Common',
   };
   const ranked = (role: PickRole): NoteworthyPlant[] =>
-    plants.filter(matches[role]).sort((a, b) => hash(`${seed}|${role}|${a.herb.id}`) - hash(`${seed}|${role}|${b.herb.id}`) || a.herb.cardNumber - b.herb.cardNumber);
+    plants
+      .filter(matches[role])
+      .sort((a, b) => photoRank(a) - photoRank(b) || hash(`${seed}|${role}|${a.herb.id}`) - hash(`${seed}|${role}|${b.herb.id}`) || a.herb.cardNumber - b.herb.cardNumber);
 
   // BASE PICKS: ignore discoveries entirely, prefer a different habitat from the picks already made, never repeat a card.
   const base = new Map<PickRole, NoteworthyPlant>();
@@ -110,7 +115,9 @@ export function weeklyPicks(opts: {
   const habitatsTaken = new Set<string>();
   for (const role of ROLES) {
     const list = ranked(role).filter((p) => !taken.has(p.herb.id));
-    const choice = list.find((p) => !p.habitat || !habitatsTaken.has(p.habitat)) ?? list[0];
+    const freshHabitat = (p: NoteworthyPlant) => !p.habitat || !habitatsTaken.has(p.habitat);
+    // A plant WITH images wins over one without; among equals a habitat not yet used wins.
+    const choice = list.find((p) => photoRank(p) === 0 && freshHabitat(p)) ?? list.find((p) => photoRank(p) === 0) ?? list.find(freshHabitat) ?? list[0];
     if (!choice) continue;
     base.set(role, choice);
     taken.add(choice.herb.id);
@@ -120,7 +127,7 @@ export function weeklyPicks(opts: {
   // SLOTS: a found base pick is replaced from its OWN ranked list (then from any undiscovered plant), so only that slot moves.
   const used = new Set<string>();
   const slots: RegionalPick[] = [];
-  const anyRanked = [...plants].sort((a, b) => hash(`${seed}|any|${a.herb.id}`) - hash(`${seed}|any|${b.herb.id}`) || a.herb.cardNumber - b.herb.cardNumber);
+  const anyRanked = [...plants].sort((a, b) => photoRank(a) - photoRank(b) || hash(`${seed}|any|${a.herb.id}`) - hash(`${seed}|any|${b.herb.id}`) || a.herb.cardNumber - b.herb.cardNumber);
   for (const role of ROLES) {
     const own = base.get(role);
     if (own && !isDiscovered(own.herb.id) && !used.has(own.herb.id)) {
