@@ -188,6 +188,7 @@
         "src/data/cotd-seasons.json",
         "supabase/migrations/0030_cotd_season_pick.sql",
         "supabase/seeds/cotd-card-seasons.sql",
+        "supabase/seeds/check-cotd-0030.sql",
         "src/lib/habitat-trail-view.ts",
         "src/lib/habitat-trail-view.test.ts",
         "src/components/quests/HabitatTrailMap.tsx",
