@@ -79,6 +79,12 @@ export function SiteNav() {
               <Link
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
+                // TAPPING SCAN WHILE ALREADY ON SCAN STARTS THE IDENTIFICATION OVER: a full reload (photos held, consent step and results all reset) at the top of the page.
+                onClick={link.scan && active ? (event) => {
+                  event.preventDefault();
+                  window.scrollTo(0, 0);
+                  window.location.reload();
+                } : undefined}
                 className={link.scan ? 'rn-tab rn-tab--scan' : 'rn-tab'}
               >
                 {link.scan ? (

@@ -22,6 +22,7 @@ import { StickyAction } from '../ui/StickyAction';
 import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
 import { gardenNextStep, suggestNextPlant } from '@/lib/garden-next-step';
+import { LookForThese } from '@/components/regional/LookForThese';
 import { herbalismHref, plantingFromSearch, revealFromSearch } from '@/lib/planting';
 import { PlantingAnimation } from './PlantingAnimation';
 import { useGardenLight, useGardenSky } from './useGardenSky';
@@ -352,6 +353,8 @@ export function GardenView() {
           </button>
         </div>
       )}
+
+      <div className="px-4"><LookForThese /></div>
 
       {/* ONE COMPACT COMPANION PANEL for whichever plant is selected: who it is, its stage, and the next step as a sentence. Informational only; the fixed
           action bar below owns the button. */}

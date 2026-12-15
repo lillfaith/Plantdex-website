@@ -13,6 +13,7 @@ import { useRegionScope } from '@/lib/region-scope';
 import { selectionPhrase } from '@/lib/region-selection';
 import { useRegionSelection } from '@/lib/region-selection-store';
 import { StatePicker } from '@/components/quests/StatePicker';
+import { NoteworthyPlants } from '@/components/regional/NoteworthyPlants';
 import { useActiveQuest } from '@/components/quests/useActiveQuest';
 import { plantsFoundLabel } from '@/lib/explore-browse';
 import { useHerbdex } from '@/state/HerbdexProvider';
@@ -121,6 +122,8 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
             <h2 id="atlas-heading" className="font-display text-xl leading-tight font-extrabold text-violet-50">Habitats</h2>
             <StatePicker />
           </div>
+
+          <NoteworthyPlants />
 
           {vm.message && vm.state !== 'ready' && (
             <p role="status" className="mt-3 rounded-xl border border-violet-500/40 bg-plum-950/40 px-3 py-2 text-sm text-violet-100">{vm.message}</p>
