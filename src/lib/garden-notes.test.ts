@@ -28,6 +28,12 @@ describe('garden note bubbles', () => {
     m = noteModes(rows, ['a'], ['b', 'a'], null); // collapsed after being read
     expect(m.get('a')).toBe('preview');
   });
+  it('keeps the latest note as the preview even once it has been read', () => {
+    expect(seedRevealed(rows, ['a', 'b', 'c'], [])).toEqual(['b']);
+    expect(seedRevealed(rows, ['b'], [])).toEqual(['b']); // the latest is read, others are not: same bubble, others stay envelopes
+    expect(noteModes(rows, ['b'], ['b'], null).get('a')).toBe('marker');
+    expect(noteModes(rows, ['a', 'b', 'c'], ['b'], null).get('b')).toBe('preview');
+  });
   it('seeds the first preview once and keeps it', () => {
     const first = seedRevealed(rows, [], []);
     expect(seedRevealed(rows, ['b'], first)).toBe(first);

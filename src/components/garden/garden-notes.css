@@ -12,6 +12,7 @@
 .gn-chevron { flex: none; color: var(--d2-ink-2); }
 .gn-open { position: relative; display: block; padding: 10px 10px 10px 12px; background: var(--d2-ivory); color: var(--d2-ink); border: 1.5px solid var(--d2-plum-600); border-radius: 11px; box-shadow: 0 2px 0 rgb(27 18 40 / 0.35); }
 .gn-open__head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.gn-open__kicker { display: block; margin-bottom: 2px; font: 600 0.72rem/1.1 var(--d2-sans); color: var(--d2-ink-2); }
 .gn-open__name { font: 800 0.85rem/1.2 var(--d2-sans); }
 .gn-open__collapse { display: grid; place-items: center; width: 44px; height: 44px; margin: -10px -10px -10px 0; padding: 0; border: 0; background: none; color: var(--d2-ink-2); cursor: pointer; }
 .gn-open__note { margin: 2px 0 6px; font: 500 0.8rem/1.35 var(--d2-sans); }

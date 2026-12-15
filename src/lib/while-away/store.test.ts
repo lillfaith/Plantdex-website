@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { HOUR, type OwnedCard } from './engine';
 import { fixtureContext, fixtureRules } from './fixtures';
 import {
-  commitSnapshot, intervalsKey, latestInterval, loadFeed, markHidden, markReturn, MIN_AWAY_MS, readSnapshot, snapshotKey, type KV,
+  commitSnapshot, intervalsKey, latestInterval, loadFeed, markHidden, markNoteRead, markReturn, MIN_AWAY_MS, readSnapshot, snapshotKey, type KV,
 } from './store';
 
 class MemoryKV implements KV {
@@ -62,7 +62,7 @@ describe('the Home snapshot', () => {
     returnFromAway(kv);
     const first = feed(kv, MORNING);
     expect(first.built).toBe(true);
-    expect(first.rows).toHaveLength(3);
+    expect(first.rows).toHaveLength(2);
     const reload = feed(kv, MORNING + 40 * 60_000); // later "now", same return
     expect(reload.built).toBe(false);
     expect(reload.rows.map((r) => r.id)).toEqual(first.rows.map((r) => r.id));
@@ -90,42 +90,76 @@ describe('the Home snapshot', () => {
     expect(latestInterval(kv, SCOPE)).toEqual(interval); // still there for a refresh to use
   });
 
-  it('refresh rotates the rows, moves the timestamp, and does not use up the interval', () => {
+  it('a refresh keeps the same notes and their read status, and does not use up the interval', () => {
     const kv = new MemoryKV();
     returnFromAway(kv);
     const first = feed(kv, MORNING);
-    const seen = new Set(first.rows.map((r) => r.herbId));
-    let previous = first;
-    for (let i = 1; i <= 4; i += 1) {
-      // The weather is observed once; only the clock moves between refreshes.
+    expect(markNoteRead(kv, SCOPE, REGION, first.rows[0]!.id)).toBe(true);
+    for (let i = 1; i <= 3; i += 1) {
       const next = feed(kv, MORNING + i * 60_000, { refresh: true, context: fixtureContext('rotation', MORNING) });
-      expect(next.built).toBe(true);
-      expect(next.rows.map((r) => r.id)).not.toEqual(previous.rows.map((r) => r.id));
-      expect(next.snapshotAt).toBe(MORNING + i * 60_000);
-      next.rows.forEach((r) => seen.add(r.herbId));
-      previous = next;
+      expect(next.rows.map((r) => r.id)).toEqual(first.rows.map((r) => r.id));
+      expect(next.read).toEqual([first.rows[0]!.id]);
     }
-    expect(seen.size).toBe(4);
     expect(latestInterval(kv, SCOPE)?.start).toBe(LEFT_AT);
   });
 
-  it('a genuinely new return builds a new snapshot, and the old one is kept until then', () => {
+  it('opening twice in ten minutes shows the same notes (the gap is not a return)', () => {
     const kv = new MemoryKV();
     returnFromAway(kv);
     const first = feed(kv, MORNING);
+    markHidden(kv, SCOPE, MORNING + 60_000);
+    expect(markReturn(kv, SCOPE, MORNING + 11 * 60_000)).toBeNull();
+    expect(feed(kv, MORNING + 11 * 60_000).rows.map((r) => r.id)).toEqual(first.rows.map((r) => r.id));
+    markHidden(kv, SCOPE, MORNING + 3 * HOUR);
+    expect(markReturn(kv, SCOPE, MORNING + 3.5 * HOUR)).toBeNull(); // still under four hours
+  });
+
+  it('a return of about four hours can bring a new note; the cap is two new notes a day', () => {
+    const kv = new MemoryKV();
+    returnFromAway(kv);
+    const first = feed(kv, MORNING); // two new notes today: the cap is spent
+    expect(readSnapshot(kv, SCOPE, REGION)?.daily?.count).toBe(2);
     const left2 = MORNING + 3 * HOUR;
     markHidden(kv, SCOPE, left2);
-    markReturn(kv, SCOPE, left2 + 2 * HOUR);
-    const second = feed(kv, left2 + 2 * HOUR);
-    expect(second.built).toBe(true);
-    expect(second.snapshotAt).toBeGreaterThan(first.snapshotAt!);
+    markReturn(kv, SCOPE, left2 + MIN_AWAY_MS);
+    const second = feed(kv, left2 + MIN_AWAY_MS, { context: fixtureContext('rotation', left2 + MIN_AWAY_MS) });
+    expect(second.rows.map((r) => r.id)).toEqual(first.rows.map((r) => r.id));
+    expect(second.carried).toBe(true);
+    expect(MIN_AWAY_MS).toBe(4 * HOUR);
+  });
+
+  it('with no new event the latest notes stay as the "Last Garden note"', () => {
+    const kv = new MemoryKV();
+    returnFromAway(kv);
+    const first = feed(kv, MORNING);
+    expect(first.carried).toBe(false);
+    const next = MORNING + 2 * 24 * HOUR;
+    markHidden(kv, SCOPE, next - 6 * HOUR);
+    markReturn(kv, SCOPE, next);
+    const later = feed(kv, next, {}, 'empty');
+    expect(later.rows.map((r) => r.id)).toEqual(first.rows.map((r) => r.id));
+    expect(later.carried).toBe(true);
+    expect(feed(kv, next + 60_000, {}, 'empty').carried).toBe(true);
+  });
+
+  it('a new day brings a new note, and the earlier note keeps its read status', () => {
+    const kv = new MemoryKV();
+    returnFromAway(kv);
+    const first = feed(kv, MORNING);
+    markNoteRead(kv, SCOPE, REGION, first.rows[0]!.id);
+    const tomorrow = MORNING + 26 * HOUR;
+    markHidden(kv, SCOPE, tomorrow - 8 * HOUR);
+    markReturn(kv, SCOPE, tomorrow);
+    const second = feed(kv, tomorrow, { context: fixtureContext('rotation', tomorrow), rules: fixtureRules('rotation') });
+    expect(second.rows.length).toBeLessThanOrEqual(2);
+    if (second.rows.some((r) => r.id === first.rows[0]!.id)) expect(second.read).toContain(first.rows[0]!.id);
   });
 
   it('writes nothing when there is nothing to show', () => {
     const kv = new MemoryKV();
     returnFromAway(kv);
     const result = feed(kv, MORNING, {}, 'empty');
-    expect(result).toEqual({ rows: [], snapshotAt: null, built: false, read: [] });
+    expect(result).toEqual({ rows: [], snapshotAt: null, built: false, read: [], carried: false });
     expect(readSnapshot(kv, SCOPE, REGION)).toBeNull();
   });
 

@@ -48,10 +48,11 @@ export function noteModes<T extends NoteLike>(
   return out;
 }
 
-/** The visit's first preview: the newest unread note, added once and kept. Returns the same array when nothing changes. */
-export function seedRevealed<T extends NoteLike>(rows: readonly T[], read: readonly string[], revealed: readonly string[]): readonly string[] {
+/** The visit's first preview: the latest note, added once and kept. Returns the same array when nothing changes. */
+export function seedRevealed<T extends NoteLike>(rows: readonly T[], _read: readonly string[], revealed: readonly string[]): readonly string[] {
   if (revealed.length > 0) return revealed;
-  const first = newestUnread(rows, read);
+  // The LATEST note is the preview whether or not it has been read, so reopening shows the same bubble; other unread notes are envelopes.
+  const first = newestUnread(rows, []);
   return first ? [first.id] : revealed;
 }
 

@@ -82,7 +82,7 @@ export function useAwayFeed(mode: Exclude<ReturnType<typeof whileAwayMode>, 'off
       if (station) {
         const preview = mode === 'station-preview';
         if (!stationCtx.feed || !stationCtx.stateCode) {
-          feed.set({ rows: [], snapshotAt: null, built: false, read: [] });
+          feed.set({ rows: [], snapshotAt: null, built: false, read: [], carried: false });
           return;
         }
         const regionId = `us-${stationCtx.stateCode.toLowerCase()}`; // an unsupported region has no solar place, so the engine skips it

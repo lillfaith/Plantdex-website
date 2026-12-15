@@ -44,6 +44,7 @@ export function GardenNotes(props: { plants: NotePlant[]; sceneW: number; }) {
 
 function NotesLayer({ mode, plants, sceneW }: { mode: Exclude<ReturnType<typeof whileAwayMode>, 'off'>; plants: NotePlant[]; sceneW: number; }) {
   const { view, markRead } = useAwayFeed(mode);
+  const carried = view?.carried ?? false;
   const layerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -119,7 +120,10 @@ function NotesLayer({ mode, plants, sceneW }: { mode: Exclude<ReturnType<typeof 
                   {isOpen ? (
                     <div className="gn-open" role="group" aria-label={`Note from ${row.commonName}`}>
                       <div className="gn-open__head">
-                        <span className="gn-open__name">{row.commonName}</span>
+                        <span className="gn-open__name">
+                          {carried && <span className="gn-open__kicker">Last Garden note</span>}
+                          {row.commonName}
+                        </span>
                         <button type="button" className="gn-open__collapse" aria-label="Collapse note" aria-expanded="true" onClick={() => setOpenId(null)}>
                           <Chevron up />
                         </button>

@@ -1,5 +1,5 @@
 import { CONTENT_VERSION } from './rules';
-import { eligibleEvents, pickFeed, type AwayContext, type AwayEvent, type AwayInterval, type OwnedCard } from './engine';
+import { compareEvents, eligibleEvents, type AwayContext, type AwayEvent, type AwayInterval, type OwnedCard } from './engine';
 
 /**
  * WHERE THE HOME FEED LIVES BETWEEN OPENINGS.
@@ -25,8 +25,15 @@ export interface KV {
   setItem(key: string, value: string): void;
 }
 
-/** A gap shorter than this is not a "return": switching apps for a minute must not rebuild the feed. */
-export const MIN_AWAY_MS = 30 * 60_000;
+/**
+ * A gap shorter than this is not a "return": opening the app twice in ten minutes, or after lunch, shows the same notes. About four hours is long enough for the sky to
+ * have genuinely changed (rain started, dusk arrived).
+ */
+export const MIN_AWAY_MS = 4 * 60 * 60_000;
+/** The feed shows the latest one or two notes, never an inbox. */
+export const NOTE_LIMIT = 2;
+/** At most this many NEW notes arrive per local day (a first version to tune in TEST). */
+export const NEW_NOTES_PER_DAY = 2;
 const MAX_INTERVALS = 10;
 
 export interface Snapshot {
@@ -38,6 +45,10 @@ export interface Snapshot {
   rev: number;
   /** Ids of the notes the player has OPENED (in the Garden or on Home). Optional: a snapshot written before it existed simply has none read. */
   read?: string[];
+  /** How many new notes have arrived today (local day), for the daily cap. */
+  daily?: { day: string; count: number };
+  /** True when the last build found nothing new, so the rows are the previous latest note(s): the surfaces call it "Last Garden note". */
+  carried?: boolean;
 }
 
 interface IntervalRecord {
@@ -137,6 +148,13 @@ export interface FeedResult {
   built: boolean;
   /** Ids of the notes already opened; every surface that shows a note reads this one list. */
   read: string[];
+  /** The rows are the previous latest note(s), because nothing new has happened. Shown as "Last Garden note". */
+  carried: boolean;
+}
+
+export function localDay(now: number): string {
+  const d = new Date(now);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 /** Keep only rows whose card the player still owns (access is re-checked on every read). */
@@ -145,35 +163,58 @@ function stillOwned(rows: readonly AwayEvent[], owned: readonly OwnedCard[]): Aw
 }
 
 /**
- * Read the feed for this return. Builds and saves a snapshot only when there is none for the latest
- * away interval; an explicit `refresh` always rebuilds (rotating unseen events in first).
+ * Read the feed. THE CADENCE:
+ *  - Reopening (or refreshing) shows the SAME one or two notes, with their read state kept. A refresh never turns a note unread and never rotates in older ones.
+ *  - After a return of about four hours, a new snapshot is considered: events the player has not been shown before are NEW, and at most NEW_NOTES_PER_DAY new notes arrive per local day.
+ *    New notes come first and the latest previous note fills a second slot, up to NOTE_LIMIT.
+ *  - When nothing new happened (or the day's cap is spent) the previous latest note(s) stay, marked `carried`, and surface as "Last Garden note".
+ * A snapshot is written only when something changed, and only if nobody wrote since it began.
  */
 export function loadFeed(input: FeedInput): FeedResult {
   const { kv, scope, regionId, owned, context, now, refresh = false, basis, rules } = input;
   const snapshot = readSnapshot(kv, scope, regionId);
   const interval = latestInterval(kv, scope);
+  const carriedFlag = snapshot?.carried ?? false;
 
   const isNewReturn = Boolean(interval && (!snapshot || interval.start > snapshot.intervalStart));
   if (snapshot && !refresh && !isNewReturn) {
-    return { rows: stillOwned(snapshot.rows, owned), snapshotAt: snapshot.snapshotAt, built: false, read: snapshot.read ?? [] };
+    return { rows: stillOwned(snapshot.rows, owned), snapshotAt: snapshot.snapshotAt, built: false, read: snapshot.read ?? [], carried: carriedFlag };
   }
-  if (!interval) return { rows: [], snapshotAt: snapshot?.snapshotAt ?? null, built: false, read: snapshot?.read ?? [] };
+  if (!interval) return { rows: stillOwned(snapshot?.rows ?? [], owned), snapshotAt: snapshot?.snapshotAt ?? null, built: false, read: snapshot?.read ?? [], carried: carriedFlag };
 
   const eligible = eligibleEvents({ owned, interval, context, now, basis, rules });
-  const previouslySeen = snapshot?.seen ?? [];
-  const pick = pickFeed(eligible, previouslySeen, refresh && !isNewReturn);
-  if (pick.rows.length === 0 && !snapshot) return { rows: [], snapshotAt: null, built: false, read: [] };
+  const seen = snapshot?.seen ?? [];
+  const day = localDay(now);
+  const used = snapshot?.daily?.day === day ? snapshot.daily.count : 0;
+  const room = Math.max(0, Math.min(NOTE_LIMIT, NEW_NOTES_PER_DAY - used));
+  const newOnes = eligible.filter((event) => !seen.includes(event.id)).sort(compareEvents).slice(0, room);
+  const previous = stillOwned(snapshot?.rows ?? [], owned).filter((row) => !newOnes.some((n) => n.id === row.id));
+  const rows = [...newOnes, ...previous].sort(compareEvents).slice(0, NOTE_LIMIT);
+  if (rows.length === 0 && !snapshot) return { rows: [], snapshotAt: null, built: false, read: [], carried: false };
 
-  // A note stays read across a refresh for as long as it is still in the feed (event ids are stable).
-  const keptRead = (snapshot?.read ?? []).filter((id) => pick.rows.some((row) => row.id === id));
-  const next: Snapshot = { rows: pick.rows, snapshotAt: now, seen: pick.seen, intervalStart: interval.start, rev: (snapshot?.rev ?? 0) + 1, read: keptRead };
+  const carried = newOnes.length === 0;
+  const unchanged = snapshot && carried && !isNewReturn && rows.length === snapshot.rows.length && rows.every((r, i) => r.id === snapshot.rows[i]!.id);
+  if (unchanged) return { rows: stillOwned(snapshot.rows, owned), snapshotAt: snapshot.snapshotAt, built: false, read: snapshot.read ?? [], carried: snapshot.carried ?? false };
+
+  // A note stays read for as long as it is in the feed (event ids are stable).
+  const keptRead = (snapshot?.read ?? []).filter((id) => rows.some((row) => row.id === id));
+  const next: Snapshot = {
+    rows,
+    snapshotAt: now,
+    seen: [...new Set([...seen, ...rows.map((r) => r.id)])].slice(-200),
+    intervalStart: interval.start,
+    rev: (snapshot?.rev ?? 0) + 1,
+    read: keptRead,
+    daily: { day, count: used + newOnes.length },
+    carried,
+  };
   const committed = commitSnapshot(kv, scope, regionId, next, snapshot?.rev ?? 0);
   if (!committed) {
     // Somebody else wrote while we were computing: show what is stored, never overwrite it.
     const latest = readSnapshot(kv, scope, regionId);
-    return { rows: stillOwned(latest?.rows ?? [], owned), snapshotAt: latest?.snapshotAt ?? null, built: false, read: latest?.read ?? [] };
+    return { rows: stillOwned(latest?.rows ?? [], owned), snapshotAt: latest?.snapshotAt ?? null, built: false, read: latest?.read ?? [], carried: latest?.carried ?? false };
   }
-  return { rows: stillOwned(next.rows, owned), snapshotAt: now, built: true, read: keptRead };
+  return { rows: stillOwned(next.rows, owned), snapshotAt: now, built: true, read: keptRead, carried };
 }
 
 /**

@@ -45,7 +45,7 @@ function Panel({ mode }: { mode: Exclude<ReturnType<typeof whileAwayMode>, 'off'
     <section aria-labelledby="while-away-heading" data-while-away={mode} data-expanded={expanded ? 'true' : 'false'} className="mt-3">
       <div className="flex flex-wrap items-center justify-between gap-x-2">
         <h2 id="while-away-heading" className="text-[0.72rem] font-bold tracking-[0.12em] text-violet-300/80 uppercase">
-          While you were away
+          {view.carried ? (view.rows.length === 1 ? 'Last Garden note' : 'Last Garden notes') : 'While you were away'}
         </h2>
         <div className="-my-3 -mr-3 flex items-center">
           {hidden > 0 && (
