@@ -22,6 +22,7 @@ import { StickyAction } from '../ui/StickyAction';
 import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
 import { gardenNextStep, suggestNextPlant } from '@/lib/garden-next-step';
+import { GardenNotes } from './GardenNotes';
 import { LookForThese } from '@/components/regional/LookForThese';
 import { herbalismHref, plantingFromSearch, revealFromSearch } from '@/lib/planting';
 import { PlantingAnimation } from './PlantingAnimation';
@@ -303,6 +304,17 @@ export function GardenView() {
               </span>
             );
           })}
+        {ready && (
+          <GardenNotes
+            sceneW={SCENE_W}
+            plants={onScene.flatMap(({ herbId, stage }, i) => {
+              const bed = BEDS[FILL_ORDER[i]!]!;
+              const drawStage = bossForms.has(herbId) ? 'boss' : stage;
+              const sprite = spriteFor(herbId, hasStageArt(herbId, drawStage) ? drawStage : 'flowering');
+              return sprite ? [{ herbId, foot: bed.foot, frameWidth: sprite.frameWidth, frameHeight: sprite.frameHeight, inkTop: sprite.content?.top ?? 0, inkBottom: sprite.content?.bottom ?? 1 }] : [];
+            })}
+          />
+        )}
         {ready &&
           planting &&
           onScene.map(({ herbId, stage }, i) => {

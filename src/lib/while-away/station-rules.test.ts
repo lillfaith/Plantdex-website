@@ -74,7 +74,7 @@ describe('draft rules stay out of the player-facing feed', () => {
   });
 
   it('station mode supplies NO plant stages (none can be verified), and only station-preview supplies the labelled fixture', () => {
-    const panel = readFileSync('src/components/while-away/WhileAwayPanel.tsx', 'utf8');
+    const panel = readFileSync('src/components/while-away/useAwayFeed.ts', 'utf8');
     expect(panel).toContain("stages: preview ? fixtureContext('morning', now).stages : []");
     expect(panel).toContain('rules: preview ? PILOT_RULES : playerFacingRules(PILOT_RULES)');
     expect(panel).toContain("basis: preview ? 'fixture' : 'live'");

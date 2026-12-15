@@ -125,7 +125,7 @@ describe('the Home snapshot', () => {
     const kv = new MemoryKV();
     returnFromAway(kv);
     const result = feed(kv, MORNING, {}, 'empty');
-    expect(result).toEqual({ rows: [], snapshotAt: null, built: false });
+    expect(result).toEqual({ rows: [], snapshotAt: null, built: false, read: [] });
     expect(readSnapshot(kv, SCOPE, REGION)).toBeNull();
   });
 

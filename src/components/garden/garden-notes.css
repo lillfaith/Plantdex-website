@@ -1,0 +1,24 @@
+/* Garden note bubbles. The layer never takes a tap itself (pointer-events none), so a sprite's own tap is unchanged; only the bubble and envelope buttons are live. */
+.gn-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.gn-item { position: absolute; width: 0; height: 0; }
+.gn-bubble { position: absolute; display: block; pointer-events: auto; }
+.gn-preview { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--d2-ink); font: 700 0.8rem/1 var(--d2-sans); text-align: left; cursor: pointer; }
+/* The visible pill is 32px tall inside a 44px tap target. */
+.gn-pill { position: relative; display: flex; align-items: center; gap: 6px; width: 100%; height: 32px; padding: 0 8px; background: var(--d2-ivory); border: 1.5px solid var(--d2-plum-600); border-radius: 9px; box-shadow: 0 2px 0 rgb(27 18 40 / 0.35); }
+.gn-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gn-tail { position: absolute; width: 9px; height: 9px; background: var(--d2-ivory); border: 1.5px solid var(--d2-plum-600); border-top: 0; border-left: 0; transform: translateX(-50%) rotate(45deg); }
+.gn-bubble[data-side='above'] .gn-tail { bottom: -6px; }
+.gn-bubble[data-side='below'] .gn-tail { top: -6px; transform: translateX(-50%) rotate(225deg); }
+.gn-chevron { flex: none; color: var(--d2-ink-2); }
+.gn-open { position: relative; display: block; padding: 10px 10px 10px 12px; background: var(--d2-ivory); color: var(--d2-ink); border: 1.5px solid var(--d2-plum-600); border-radius: 11px; box-shadow: 0 2px 0 rgb(27 18 40 / 0.35); }
+.gn-open__head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.gn-open__name { font: 800 0.85rem/1.2 var(--d2-sans); }
+.gn-open__collapse { display: grid; place-items: center; width: 44px; height: 44px; margin: -10px -10px -10px 0; padding: 0; border: 0; background: none; color: var(--d2-ink-2); cursor: pointer; }
+.gn-open__note { margin: 2px 0 6px; font: 500 0.8rem/1.35 var(--d2-sans); }
+.gn-open__link { display: inline-block; font: 600 0.8rem/1 var(--d2-sans); color: var(--d2-ink-2); text-decoration: underline; text-underline-offset: 2px; }
+/* Envelope marker: a 44px target around a small envelope with a gold dot. */
+.gn-marker { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; }
+.gn-envelope { position: relative; display: block; width: 24px; height: 17px; background: var(--d2-ivory); border: 1.5px solid var(--d2-plum-600); border-radius: 3px; box-shadow: 0 2px 0 rgb(27 18 40 / 0.35); }
+.gn-envelope::before { content: ''; position: absolute; left: 1px; right: 1px; top: 1px; height: 7px; background: linear-gradient(to bottom right, transparent 48%, var(--d2-plum-600) 49% 55%, transparent 56%) left / 50% 100% no-repeat, linear-gradient(to bottom left, transparent 48%, var(--d2-plum-600) 49% 55%, transparent 56%) right / 50% 100% no-repeat; }
+.gn-dot { position: absolute; right: -5px; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--d2-gold-300); border: 1.5px solid var(--d2-plum-950); }
+.gn-bubble:focus-visible, .gn-marker:focus-visible, .gn-open__collapse:focus-visible, .gn-open__link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

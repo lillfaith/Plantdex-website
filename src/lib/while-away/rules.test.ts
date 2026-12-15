@@ -93,8 +93,8 @@ describe('the feature is off, inert and self-contained', () => {
     expect(whileAwayMode('on')).toBe('on');
     const panel = read('src/components/while-away/WhileAwayPanel.tsx');
     expect(panel).toContain("if (mode === 'off') return null;");
-    expect(panel).toContain("const live = mode === 'on';");
-    expect(panel).toContain('context: live ? null : fixtureContext(scenario, now)');
+    expect(read('src/components/while-away/useAwayFeed.ts')).toContain("const live = mode === 'on';");
+    expect(read('src/components/while-away/useAwayFeed.ts')).toContain('context: live ? null : fixtureContext(scenario, now)');
   });
 
   it('makes no network call and reads no progression, reward or reducer module', () => {

@@ -36,6 +36,8 @@ export interface Snapshot {
   /** Start of the away interval the snapshot was built from. */
   intervalStart: number;
   rev: number;
+  /** Ids of the notes the player has OPENED (in the Garden or on Home). Optional: a snapshot written before it existed simply has none read. */
+  read?: string[];
 }
 
 interface IntervalRecord {
@@ -133,6 +135,8 @@ export interface FeedResult {
   snapshotAt: number | null;
   /** True when this call wrote a new snapshot. */
   built: boolean;
+  /** Ids of the notes already opened; every surface that shows a note reads this one list. */
+  read: string[];
 }
 
 /** Keep only rows whose card the player still owns (access is re-checked on every read). */
@@ -151,21 +155,33 @@ export function loadFeed(input: FeedInput): FeedResult {
 
   const isNewReturn = Boolean(interval && (!snapshot || interval.start > snapshot.intervalStart));
   if (snapshot && !refresh && !isNewReturn) {
-    return { rows: stillOwned(snapshot.rows, owned), snapshotAt: snapshot.snapshotAt, built: false };
+    return { rows: stillOwned(snapshot.rows, owned), snapshotAt: snapshot.snapshotAt, built: false, read: snapshot.read ?? [] };
   }
-  if (!interval) return { rows: [], snapshotAt: snapshot?.snapshotAt ?? null, built: false };
+  if (!interval) return { rows: [], snapshotAt: snapshot?.snapshotAt ?? null, built: false, read: snapshot?.read ?? [] };
 
   const eligible = eligibleEvents({ owned, interval, context, now, basis, rules });
   const previouslySeen = snapshot?.seen ?? [];
   const pick = pickFeed(eligible, previouslySeen, refresh && !isNewReturn);
-  if (pick.rows.length === 0 && !snapshot) return { rows: [], snapshotAt: null, built: false };
+  if (pick.rows.length === 0 && !snapshot) return { rows: [], snapshotAt: null, built: false, read: [] };
 
-  const next: Snapshot = { rows: pick.rows, snapshotAt: now, seen: pick.seen, intervalStart: interval.start, rev: (snapshot?.rev ?? 0) + 1 };
+  // A note stays read across a refresh for as long as it is still in the feed (event ids are stable).
+  const keptRead = (snapshot?.read ?? []).filter((id) => pick.rows.some((row) => row.id === id));
+  const next: Snapshot = { rows: pick.rows, snapshotAt: now, seen: pick.seen, intervalStart: interval.start, rev: (snapshot?.rev ?? 0) + 1, read: keptRead };
   const committed = commitSnapshot(kv, scope, regionId, next, snapshot?.rev ?? 0);
   if (!committed) {
     // Somebody else wrote while we were computing: show what is stored, never overwrite it.
     const latest = readSnapshot(kv, scope, regionId);
-    return { rows: stillOwned(latest?.rows ?? [], owned), snapshotAt: latest?.snapshotAt ?? null, built: false };
+    return { rows: stillOwned(latest?.rows ?? [], owned), snapshotAt: latest?.snapshotAt ?? null, built: false, read: latest?.read ?? [] };
   }
-  return { rows: stillOwned(next.rows, owned), snapshotAt: now, built: true };
+  return { rows: stillOwned(next.rows, owned), snapshotAt: now, built: true, read: keptRead };
+}
+
+/**
+ * Record that a note was opened. It changes nothing else in the snapshot (same rows, same time, same `seen`), only adds the id to `read`, and returns true when it wrote. Idempotent: a note already read,
+ * or one that is not in the current snapshot, writes nothing. Compare-and-set like every other write here.
+ */
+export function markNoteRead(kv: KV, scope: string, regionId: string | null, id: string): boolean {
+  const snapshot = readSnapshot(kv, scope, regionId);
+  if (!snapshot || !snapshot.rows.some((row) => row.id === id) || (snapshot.read ?? []).includes(id)) return false;
+  return commitSnapshot(kv, scope, regionId, { ...snapshot, read: [...(snapshot.read ?? []), id], rev: snapshot.rev + 1 }, snapshot.rev);
 }
