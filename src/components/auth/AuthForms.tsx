@@ -145,7 +145,7 @@ function SentNotice({
   const [resend, setResend] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [resendError, setResendError] = useState<string | null>(null);
   // The sign-up that just happened started the cooldown, so the first resend is offered after the minute.
-  const wait = useEmailCooldown('confirm', email, resend);
+  const wait = useEmailCooldown('confirm', email);
   return (
     <div ref={ref} tabIndex={-1} role="status" className="space-y-3 text-sm text-violet-200 outline-none">
       <p>
@@ -197,7 +197,7 @@ export function SignInForm({ onForgotPassword }: { onForgotPassword: () => void 
   const [error, setError] = useState<string | null>(null);
   const [unconfirmed, setUnconfirmed] = useState(false);
   const [resent, setResent] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
-  const resendWait = useEmailCooldown('confirm', email, resent);
+  const resendWait = useEmailCooldown('confirm', email);
 
   const onSubmit = useCallback(
     async (event: React.FormEvent) => {
@@ -291,7 +291,7 @@ export function ForgotPasswordForm({
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'saving' | 'sent'>('idle');
   const [error, setError] = useState<string | null>(null);
-  const resetWait = useEmailCooldown('recovery', email, status);
+  const resetWait = useEmailCooldown('recovery', email);
 
   const onSubmit = useCallback(
     async (event: React.FormEvent) => {
