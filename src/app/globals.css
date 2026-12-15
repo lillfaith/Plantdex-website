@@ -322,9 +322,10 @@ body {
   --color-brand-pink: #f2a7cf;
   --color-brand-text: #f8f2ff;
   /* Navigation: always the same dark plum, whichever page is showing. */
-  --color-brand-nav: #1c1033;
-  --color-brand-nav-idle: #b8a4d3;
-  --color-brand-nav-line: #563b76;
+  --color-brand-nav: #701a8c; /* a magenta-leaning purple from the card art (#9820f8) and the Garden's light purple mountain (#7a5a96) */
+  --color-brand-nav-active: #4a1266;
+  --color-brand-nav-idle: #ecdcfa;
+  --color-brand-nav-line: #a58bc8;
 }
 
 /*
@@ -5160,17 +5161,17 @@ dialog.pd-learn { background: var(--d2-plum-950); color: var(--d2-lav-100); --d2
 .nav-bar.rn-nav .rn-list { display: flex; align-items: stretch; justify-content: space-between; gap: 2px; height: auto; padding: 4px 4px; }
 .nav-bar.rn-nav .rn-li { flex: 1 1 0; min-width: 0; position: relative; }
 .rn-tab { position: relative; display: flex; min-height: 3.25rem; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 0.5rem; padding: 0 2px; font-size: 0.72rem; font-weight: 600; color: var(--color-brand-nav-idle); text-decoration: none; transition: color 0.15s, background-color 0.15s; }
-.rn-tab:hover { background: var(--color-brand-purple); color: var(--color-brand-text); }
+.rn-tab:hover { background: var(--color-brand-nav-active); color: var(--color-brand-text); }
 .rn-tab .rn-ico { font-size: 1.35rem; line-height: 1; }
-.rn-tab[aria-current='page'] { background: var(--color-brand-purple); color: var(--color-brand-gold); }
+.rn-tab[aria-current='page'] { background: var(--color-brand-nav-active); color: var(--color-brand-gold); }
 .rn-tab[aria-current='page']::before { content: ''; position: absolute; inset-inline: 0.75rem; top: 0; height: 2px; border-radius: 9999px; background: var(--color-brand-gold); }
 .rn-tab .rn-label { white-space: nowrap; }
 /* Scan: a raised round key, the one action about where you are standing. */
 .rn-tab--scan { background: none !important; color: var(--color-brand-gold); }
 .rn-tab--scan[aria-current='page']::before { display: none; }
-.rn-key { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; margin-top: -1.15rem; border-radius: 9999px; font-size: 1.7rem; line-height: 1; color: var(--color-gold-500); background: radial-gradient(circle at 50% 30%, #5b3a8f, #2a1752 78%); box-shadow: 0 0 0 2px var(--color-gold-500), 0 6px 14px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.18); }
+.rn-key { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; margin-top: -1.15rem; border-radius: 9999px; font-size: 1.7rem; line-height: 1; color: var(--color-gold-500); background: radial-gradient(circle at 50% 30%, #a83cc8, #4a1266 78%); box-shadow: 0 0 0 2px var(--color-gold-500), 0 6px 14px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.18); }
 .rn-tab--scan .rn-label { margin-top: -2px; font-weight: 700; }
-.rn-tab--scan[aria-current='page'] .rn-key { background: radial-gradient(circle at 50% 30%, #6b46a8, #2a1752 78%); box-shadow: 0 0 0 3px var(--color-gold-400), 0 0 0 6px color-mix(in srgb, var(--color-gold-500) 35%, transparent), 0 6px 14px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.22); }
+.rn-tab--scan[aria-current='page'] .rn-key { background: radial-gradient(circle at 50% 30%, #c050e0, #4a1266 78%); box-shadow: 0 0 0 3px var(--color-gold-400), 0 0 0 6px color-mix(in srgb, var(--color-gold-500) 35%, transparent), 0 6px 14px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.22); }
 .rn-tab--scan[aria-current='page'] .rn-label { color: var(--color-gold-300); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
 .rn-tab--scan:not([aria-current='page']) .rn-label { color: var(--color-brand-nav-idle); font-weight: 600; }
 .rn-tab:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
