@@ -24,7 +24,7 @@ describe('garden note bubbles', () => {
   it('opens one note at a time and keeps a collapsed note as a preview', () => {
     let m = noteModes(rows, [], ['b'], 'a');
     expect([...m.values()].filter((v) => v === 'open')).toHaveLength(1);
-    expect(m.get('b')).toBe('preview');
+    expect(m.get('b')).toBe('marker');
     m = noteModes(rows, ['a'], ['b', 'a'], null); // collapsed after being read
     expect(m.get('a')).toBe('preview');
   });
@@ -74,5 +74,15 @@ describe('read state', () => {
   it('marking an id that is not in the snapshot writes nothing', () => {
     expect(markNoteRead(kv, 'device', 'us-ga', 'nope')).toBe(false);
     void loadFeed;
+  });
+});
+
+describe('opening a note', () => {
+  it('collapses every other plant to an envelope', () => {
+    const m = noteModes(rows, [], ['b', 'a'], 'a');
+    expect(m.get('a')).toBe('open');
+    expect(m.get('b')).toBe('marker');
+    expect(m.get('c')).toBe('marker');
+    expect(noteModes(rows, [], ['b', 'a'], null).get('b')).toBe('preview');
   });
 });

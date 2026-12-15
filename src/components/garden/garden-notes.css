@@ -2,9 +2,9 @@
 .gn-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 .gn-item { position: absolute; width: 0; height: 0; }
 .gn-bubble { position: absolute; display: block; pointer-events: auto; }
-.gn-preview { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--d2-ink); font: 700 0.8rem/1 var(--d2-sans); text-align: left; cursor: pointer; }
+.gn-preview { width: 100%; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--d2-ink); font: 700 0.8rem/1 var(--d2-sans); text-align: left; cursor: pointer; }
 /* The visible pill is 32px tall inside a 44px tap target. */
-.gn-pill { position: relative; display: flex; align-items: center; gap: 6px; width: 100%; height: 32px; padding: 0 8px; background: var(--d2-ivory); border: 1.5px solid var(--d2-plum-600); border-radius: 9px; box-shadow: 0 2px 0 rgb(27 18 40 / 0.35); }
+.gn-pill { position: relative; min-width: 0; display: flex; align-items: center; gap: 6px; width: 100%; height: 32px; padding: 0 8px; background: var(--d2-ivory); border: 1.5px solid var(--d2-plum-600); border-radius: 9px; box-shadow: 0 2px 0 rgb(27 18 40 / 0.35); }
 .gn-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gn-tail { position: absolute; width: 9px; height: 9px; background: var(--d2-ivory); border: 1.5px solid var(--d2-plum-600); border-top: 0; border-left: 0; transform: translateX(-50%) rotate(45deg); }
 .gn-bubble[data-side='above'] .gn-tail { bottom: -6px; }

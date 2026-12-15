@@ -20,7 +20,7 @@ export interface NotePlant {
   inkBottom: number;
 }
 
-const PREVIEW_W = 178;
+const PREVIEW_W = 218;
 const OPEN_W = 248;
 const SPRITE_PER_CQW = 0.2051;
 const MIN_BOX = 44;
@@ -106,11 +106,11 @@ function NotesLayer({ mode, plants, sceneW }: { mode: Exclude<ReturnType<typeof 
                 <button
                   type="button"
                   className="gn-marker"
-                  aria-label={`New note from ${row.commonName}. Open.`}
+                  aria-label={`${read.includes(row.id) ? 'Note' : 'New note'} from ${row.commonName}. Open.`}
                   style={{ left: -22, top: place.below ? 4 : -48 }}
                   onClick={() => open(row.id)}
                 >
-                  <span className="gn-envelope" aria-hidden="true"><span className="gn-dot" /></span>
+                  <span className="gn-envelope" aria-hidden="true">{!read.includes(row.id) && <span className="gn-dot" />}</span>
                 </button>
               ) : (
                 <div
@@ -131,7 +131,7 @@ function NotesLayer({ mode, plants, sceneW }: { mode: Exclude<ReturnType<typeof 
                         </button>
                       </div>
                       <p className="gn-open__note">{row.note}</p>
-                      {now !== null && row.stageBasis !== 'fixture' && stageCaption(row.stageBasis, row.stageObservedAt, now) && (
+                      {now !== null && row.stageBasis !== 'fixture' && row.stageBasis !== 'season' && stageCaption(row.stageBasis, row.stageObservedAt, now) && (
                         <p className="gn-open__basis" data-stage-basis={row.stageBasis}>{stageCaption(row.stageBasis, row.stageObservedAt, now)}</p>
                       )}
                       <Link href={`/herbdex/${row.herbId}`} className="gn-open__link">View plant →</Link>

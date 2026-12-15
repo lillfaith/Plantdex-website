@@ -18,6 +18,7 @@ import { whileAwayMode } from '@/lib/while-away/flag';
 import { useActiveQuest } from '@/components/quests/useActiveQuest';
 import { QuestChip } from '@/components/quests/QuestChip';
 import { recentFinds } from '@/lib/profile-stats';
+import { StageProgress } from './StageProgress';
 import { CardOfTheDay } from '@/components/coins/CardOfTheDay';
 import { getCollectibleCard } from '@/lib/deck';
 import { GARDEN_STAGE_BY_MASTERY } from '@/lib/garden';
@@ -124,6 +125,9 @@ export function ReturningHome({ deck, creatures }: { deck?: ReactNode; creatures
             </div>
           </div>
         ) : null}
+        {lead && (which === 'mastery' || which === 'firstDiscovery' || which === 'learning') && (
+          <StageProgress reached={which === 'mastery' ? 2 : 1} className="mt-1.5" />
+        )}
 
         {(which === 'firstDiscovery' || which === 'learning') && lead && (
           <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('discovered')}</p>
@@ -132,7 +136,7 @@ export function ReturningHome({ deck, creatures }: { deck?: ReactNode; creatures
           <>
             {compact ? (
               <>
-                <p className="rh-body mt-0.5 text-sm leading-relaxed text-violet-200">Find and log {lead.commonName} again to master this card.</p>
+                <p className="rh-body mt-1 text-xs leading-snug text-violet-200">You&rsquo;re one discovery away from mastering {lead.commonName}!</p>
               </>
             ) : (
               <>

@@ -46,7 +46,7 @@ function Panel({ mode }: { mode: Exclude<ReturnType<typeof whileAwayMode>, 'off'
   return (
     <section aria-labelledby="while-away-heading" data-while-away={mode} data-expanded={expanded ? 'true' : 'false'} className="mt-3">
       <div className="flex flex-wrap items-center justify-between gap-x-2">
-        <h2 id="while-away-heading" className="text-[0.72rem] font-bold tracking-[0.12em] text-violet-300/80 uppercase">
+        <h2 id="while-away-heading" className="text-[0.72rem] font-bold tracking-[0.12em] text-gold-300 uppercase">
           {view.carried ? (view.rows.length === 1 ? 'Last Garden note' : 'Last Garden notes') : 'While you were away'}
         </h2>
         <div className="-my-3 -mr-3 flex items-center">
@@ -109,7 +109,7 @@ function Panel({ mode }: { mode: Exclude<ReturnType<typeof whileAwayMode>, 'off'
                   </span>
                   <span className="mt-[3px] block text-xs leading-tight text-violet-300">{row.commonName}</span>
                   <span className="mt-[3px] block text-[0.8125rem] leading-snug text-violet-100">{homePreviewForRule(row.ruleId, row.note)}</span>
-                  {now !== null && stageCaption(row.stageBasis, row.stageObservedAt, now) && row.stageBasis !== 'fixture' && (
+                  {now !== null && row.stageBasis !== 'season' && stageCaption(row.stageBasis, row.stageObservedAt, now) && row.stageBasis !== 'fixture' && (
                     <span data-stage-basis={row.stageBasis} className="mt-[3px] block text-xs leading-tight text-violet-300">{stageCaption(row.stageBasis, row.stageObservedAt, now)}</span>
                   )}
                 </span>

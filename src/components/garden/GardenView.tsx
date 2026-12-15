@@ -111,6 +111,15 @@ export function GardenView() {
   // PLANT IN GARDEN. `?planting=<id>` is a one-shot: it opens the plant's own bed page (the selection below does that), plays the 2.2 s animation over the
   // bed once, then leaves the plant selected with an optional "Learn my new card" prompt. The parameter is removed at once, so a reload or a later visit
   // shows the finished garden. Nothing is saved or awarded: the plant is in the bed because its card is in the collection.
+  // The pinned action belongs to the garden scene: once the scene has scrolled out of view (the regional guide and the lists below) it goes away too.
+  const [sceneInView, setSceneInView] = useState(true);
+  useEffect(() => {
+    const el = document.querySelector('.d2-gscene');
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([entry]) => setSceneInView(entry ? entry.isIntersecting : true));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ready]);
   const [planting, setPlanting] = useState<string | null>(null);
   const [prompt, setPrompt] = useState<string | null>(null);
   const sky = useGardenSky();
@@ -391,7 +400,7 @@ export function GardenView() {
         )}
       </section>
 
-      {ready && (
+      {ready && sceneInView && (
         <StickyAction label="Garden action">
           {selectedHerb && selectedEntry && (
             <p className="d2-gstrip" data-garden-strip="true">

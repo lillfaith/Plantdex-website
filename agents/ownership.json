@@ -176,6 +176,8 @@
         "src/components/while-away/WhileAwayPanel.tsx",
         "src/components/while-away/useAwayFeed.ts",
         "src/components/garden/GardenNotes.tsx",
+        "src/components/herbdex/StageProgress.tsx",
+        "scripts/restyle_garden_beds.py",
         "src/components/garden/garden-notes.css",
         "src/lib/garden-notes.ts",
         "src/lib/garden-notes.test.ts",

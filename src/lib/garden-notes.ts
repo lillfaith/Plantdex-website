@@ -3,7 +3,7 @@
  *
  * The notes themselves are the existing "While you were away" events (same ids, same freshness, same read list); this module only decides presentation:
  *   - the NEWEST UNREAD note on the scene is shown as a small preview; every other unread note is an envelope marker; a read note shows nothing;
- *   - at most ONE note is open at a time; opening one never closes the others' previews;
+ *   - at most ONE note is open at a time; while one is open every other plant shows only an envelope;
  *   - a note that has been shown or opened stays a preview for the rest of the visit, so collapsing returns to the preview rather than hiding it.
  * It reads no clock and no storage, and imports nothing from the reward code.
  */
@@ -42,6 +42,8 @@ export function noteModes<T extends NoteLike>(
   const out = new Map<string, NoteMode>();
   for (const row of rows) {
     if (row.id === openId) out.set(row.id, 'open');
+    // While one note is open every other plant collapses to an envelope, so the open note is the only thing asking for attention.
+    else if (openId !== null) out.set(row.id, 'marker');
     else if (revealed.includes(row.id)) out.set(row.id, 'preview');
     else if (!read.includes(row.id)) out.set(row.id, 'marker');
   }
