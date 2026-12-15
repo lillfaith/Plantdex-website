@@ -57,6 +57,26 @@ Edge functions to deploy (OWNER, `deploy-function.yml`, project `vygiamigomwlvnw
 ## Capture enforcement (migration 0016), in plain words
 Today a signed-in player's phone writes "I found this plant" straight to the database, and the database accepts it. Anyone who knows the (public) Supabase address can therefore add any card by calling that API directly, and XP, levels, Field Cards, the Garden and Field Board points all pay for it. **Enforcement** is a switch inside the database that, once ON, refuses a NEW card unless it comes with a one-time receipt the server issues only when the in-app camera captured the plant and `identify-plant` accepted it. Cards a player already holds are grandfathered, never revoked. The migration installs everything but leaves the switch OFF: nothing changes for anyone until the owner runs `set_discovery_enforcement(true, <cutoff>)`. Why wait: while it is OFF, 1.0.0 players and the website still collect the old way; once ON, they cannot collect a new card at all (the website's two-tap "found it" and 1.0.0 have no receipts). So: ship 1.1.0, let players update, watch the receipt numbers, then turn it ON with a cutoff.
 
+## Production probe result (owner ran Queries 1 and 2, 2026-12-15)
+- **Already applied on production:** 0001-0009, 0011-0014, 0016-0024. **Missing:** 0025, 0026, 0027, and 0010 / 0015 (neither is needed: 0010 is unused, 0015 is superseded by 0020).
+- So production already holds the capture tables, the Field Board, coins, scan suspicion and board moderation. **Not yet known:** whether capture enforcement (0016's switch) is already ON, how many cards `eligible_cards` holds, and the coin payout switch. Query 3 (below) answers it; nothing proceeds until we know.
+- Scale: 17 users, 38 discoveries, 10 sightings, 3 profiles, 17 seed-shelf rows. Security posture looks right: every public table has RLS, `profiles` is the only table with a client UPDATE policy, no security-definer function is callable by `anon`, the photo bucket is private with the 8 MiB and jpeg/png/webp limits.
+- **Query 3 (read-only):**
+```sql
+select jsonb_pretty(jsonb_build_object(
+  'enforcement', (select to_jsonb(d) from public.discovery_enforcement d limit 1),
+  'grandfathered_rows', (select count(*) from public.discovery_grandfathered),
+  'eligible_cards_total', (select count(*) from public.eligible_cards),
+  'eligible_by_collection', (select coalesce(jsonb_object_agg(collection_id, n), '{}'::jsonb) from (select collection_id, count(*) n from public.eligible_cards group by 1) x),
+  'capture_receipts', (select count(*) from public.capture_receipts),
+  'capture_sessions', (select count(*) from public.capture_sessions),
+  'coin_payout_switch', (select to_jsonb(c) from public.coin_payout_switch c limit 1),
+  'research_completions', (select count(*) from public.research_completions),
+  'research_daily_offers', (select count(*) from public.research_daily_offers)
+)) as production_state_3;
+```
+- **Migration batch for production (after the gates, one `run-migration.yml` run each):** `0025_weather_obs_cache.sql`, `0026_weather_obs_point_cache.sql`, `0027_research_retired.sql`. **0027 has never been applied or tested on TEST** (only 0025 and 0026 were): apply it on TEST first. Then the expansion seed (0020 is already there). Then the six functions, with `expansion_mode=active`.
+
 ## Ordered steps (each OWNER step needs your written go; I can run the workflow dispatches once you say so)
 1. Gates G1 to G6 and the read-only probes (plan sections 2 and 3). Paste the output.
 2. Restore point (plan G3).
