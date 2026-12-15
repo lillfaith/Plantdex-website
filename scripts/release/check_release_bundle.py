@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Audit a built web bundle (out/ or ios/App/App/public) before it is allowed to become a release candidate.
 
-Fails (exit 1) on anything that must never ship in the PRODUCTION iOS build:
+Fails (exit 1) on anything that must never ship in the PRODUCTION iOS build (feature flags are NOT visible in a built bundle, so they are enforced by
+build-ios-release.sh, which refuses test flags in the environment and takes every release flag from release/flags.production.env):
   - the TEST Supabase project ref,
   - a service-role key or the word service_role in shipped JS,
-  - the TEST-only While You Were Away fixture label,
 and on a bundle that does not point at the production project. Prints counts only: it never prints a key or a long string from the bundle.
 
 usage: check_release_bundle.py <dir> [--prod-ref REF] [--test-ref REF]
@@ -25,8 +25,6 @@ def scan(root: pathlib.Path, prod_ref: str, test_ref: str) -> tuple[list[str], d
     forbidden = {
         "the TEST Supabase project ref": test_ref,
         "a service-role key marker": "service_role",
-        "the TEST-only fixture label": "TEST fixture data",
-        "a TEST build label": "PLANTDEX_TEST_BUILD",
     }
     jwt = re.compile(r"eyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}")
     for path in sorted(root.rglob("*")):
