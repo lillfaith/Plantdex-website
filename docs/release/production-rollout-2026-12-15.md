@@ -41,14 +41,21 @@ Edge functions to deploy (OWNER, `deploy-function.yml`, project `vygiamigomwlvnw
 - **Redirect allow-list**: `https://plantdex.online/**` (existing), `capacitor://localhost/**`, and **`plantdex://**`** (new, required by `NEXT_PUBLIC_EMAIL_LINK_SCHEME=on`).
 - Name Resend as an email processor in the privacy page and App Store privacy answers.
 
-## Owner decisions that change the build
-1. **Expansion (the 80 extra cards): ship or not.** Default in the flags file is OFF (the 45-card deck, counts read /45). ON needs 0015/0020 and the production seed SQL applied, the functions deployed with `expansion_mode=active`, and the flag uncommented.
-2. **When to switch on capture enforcement** (0016), and the grandfather cutoff.
-3. **Field Board ships or not** (decides 0011/0013/0024 and the page's wording).
-4. **While You Were Away**: the fixture mode must not ship. Real weather mode (`station`) is a separate decision; the flags file leaves the feature off.
-5. **Georgia Habitat Trail** stays behind its preview flag (off in the flags file).
-6. **Weather in the Garden** is on in the flags file (needs the function and 0025/0026). Say if it should wait.
-7. Items from the TEST list that still need an answer: leftover "Field Researcher" wording and `/terms`, Journal entries keep one photo, the 90-place town list.
+## Owner decisions
+**Decided 2026-12-15 (in chat):**
+1. **Ship the 80-card expansion.** `NEXT_PUBLIC_EXPANSION=active` in `release/flags.production.env`. Production needs: migration **0020** (not 0015), then `supabase/release/prod-eligible-cards-expansion-80.sql` pasted into the production SQL editor by the owner (it refuses to run unless 0020 is applied and exactly the 54 base cards exist; idempotent; rollback file beside it), and the functions deployed with `expansion_mode=active`. **Open: confirm the artwork rights/licences are held** (`docs/release/expansion/OWNER-APPROVAL.md`, last section).
+2. **Ship the Field Board** (so 0011, 0013, 0019, 0024 are required; probe which are already applied).
+3. **Garden weather ON at launch** (needs `weather-observations` deployed and 0025 + 0026).
+4. **Confirm email is ON and the redirect list is set** (owner reports both done on production; re-check with `check-auth-config.yml`).
+5. **Sign in with Apple / Google: not in this release.**
+
+**Still open:**
+- **When to turn on capture enforcement (0016).** Recommendation: launch with it OFF. See the explanation in section "Capture enforcement" below.
+- While You Were Away stays off (fixture mode must not ship; real weather mode is a later decision). Georgia trail stays off.
+- Leftover "Field Researcher" wording and `/terms`; Journal keeps one photo per entry; the 90-place town list.
+
+## Capture enforcement (migration 0016), in plain words
+Today a signed-in player's phone writes "I found this plant" straight to the database, and the database accepts it. Anyone who knows the (public) Supabase address can therefore add any card by calling that API directly, and XP, levels, Field Cards, the Garden and Field Board points all pay for it. **Enforcement** is a switch inside the database that, once ON, refuses a NEW card unless it comes with a one-time receipt the server issues only when the in-app camera captured the plant and `identify-plant` accepted it. Cards a player already holds are grandfathered, never revoked. The migration installs everything but leaves the switch OFF: nothing changes for anyone until the owner runs `set_discovery_enforcement(true, <cutoff>)`. Why wait: while it is OFF, 1.0.0 players and the website still collect the old way; once ON, they cannot collect a new card at all (the website's two-tap "found it" and 1.0.0 have no receipts). So: ship 1.1.0, let players update, watch the receipt numbers, then turn it ON with a cutoff.
 
 ## Ordered steps (each OWNER step needs your written go; I can run the workflow dispatches once you say so)
 1. Gates G1 to G6 and the read-only probes (plan sections 2 and 3). Paste the output.

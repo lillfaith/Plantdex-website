@@ -17,3 +17,10 @@ The exact reviewed content revision: staging branch `content/expansion-85` at co
 - It does not cover artwork approval or licence records (the readiness matrix lists 54 review-ready cards with art approval not recorded) and it does not resolve the five taxonomy rulings by itself. Those are handled card by card in `activation-report.md`.
 - It authorises activation in the isolated TEST build and TEST Supabase project (`vgjehmwcpavflbfhbbrp`) only.
 - **Public / production activation still needs a separate owner approval.** Nothing here touches production (`vygiamigomwlvnwkryyl`).
+
+
+## Production activation (recorded 2026-12-15)
+
+Owner statement, in chat on 2026-12-15: "ship the 80 card expansion". This is the separate public / production approval the section above says is still needed. It applies to the SAME content revision (`content/expansion-85@b9f12870021ce6246c461716ed1ef2e97e809731`, the 80 cards in `src/data/expansion-approved.json`; the five held cards stay held).
+
+Still open, and not resolved by that statement: **artwork approval and licence records** for the cards the readiness matrix lists as "art approval not recorded". The owner should confirm in writing that the artwork rights are held before the production seed SQL is run; the build ships whatever art `scripts/expansion/stage-art.mjs` stages.
