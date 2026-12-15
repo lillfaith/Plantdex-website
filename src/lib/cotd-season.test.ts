@@ -6,6 +6,7 @@ import expansion from '../data/herbs-expansion.json';
 import { COTD_SLOTS, cardWeights, cotdWeight, wheelPosition, type CotdSlot } from './cotd-season';
 
 const sql = readFileSync('supabase/migrations/0030_cotd_season_pick.sql', 'utf8');
+const seed = readFileSync('supabase/seeds/cotd-card-seasons.sql', 'utf8');
 const map = seasons as Record<string, CotdSlot>;
 const cards = [...herbs.herbs, ...expansion.herbs] as { id: string; season: string }[];
 
@@ -17,9 +18,9 @@ describe('Card of the Day follows the season plan', () => {
     }
     expect(Object.keys(map)).toHaveLength(cards.length);
   });
-  it('migration seeds exactly the json', () => {
-    for (const [id, slot] of Object.entries(map)) expect(sql).toContain(`('${id}', '${slot}')`);
-    expect((sql.match(/^  \('[a-z0-9-]+', '[a-z-]+'\)/gm) ?? []).length).toBe(Object.keys(map).length);
+  it('seed file holds exactly the json', () => {
+    for (const [id, slot] of Object.entries(map)) expect(seed).toContain(`('${id}', '${slot}')`);
+    expect((seed.match(/^  \('[a-z0-9-]+', '[a-z-]+'\)/gm) ?? []).length).toBe(Object.keys(map).length);
   });
   it('mirrors the SQL weights and centres', () => {
     for (const w of ['6::numeric', '4::numeric', '2::numeric', '0.5::numeric', '0.05::numeric']) expect(sql).toContain(w);
