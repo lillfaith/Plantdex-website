@@ -20,20 +20,20 @@ import { getCollectibleCard } from '@/lib/deck';
  */
 const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-const configured = Boolean(SB_URL && KEY);
+const configured = Boolean(SB_URL && KEY && process.env.COTD_E2E_PASSWORD);
 const STAMP = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
 type Row = Record<string, unknown>;
 const fresh = (): SupabaseClient => createClient(SB_URL!, KEY!, { auth: { persistSession: false, autoRefreshToken: false } });
 const TODAY = new Date().toISOString().slice(0, 10);
 
-async function account(tag: string): Promise<{ client: SupabaseClient; user: User; email: string; password: string }> {
+/** The two dedicated, pre-confirmed accounts (supabase/seeds/test-cotd-accounts.sql). The password comes from the environment, never from the repository. Re-running on the same UTC day needs the rollback seed first. */
+async function account(tag: 'new' | 'held'): Promise<{ client: SupabaseClient; user: User; email: string; password: string }> {
   const client = fresh();
-  const email = `plantdex-e2e-cotd-${tag}-${STAMP}@mailinator.com`;
-  const password = `Test-Passw0rd-${Math.random().toString(36).slice(2, 10)}`;
-  const { error: upErr } = await client.auth.signUp({ email, password });
-  if (upErr) throw new Error(`signUp failed: ${upErr.message}`);
+  const email = `cotd-e2e-${tag}@plantdex-test.invalid`;
+  const password = process.env.COTD_E2E_PASSWORD;
+  if (!password) throw new Error('COTD_E2E_PASSWORD is not set');
   const { data, error } = await client.auth.signInWithPassword({ email, password });
-  if (error || !data.user) throw new Error(`signIn failed: ${error?.message}`);
+  if (error || !data.user) throw new Error(`signIn failed for ${tag}: ${error?.message}`);
   return { client, user: data.user, email, password };
 }
 
@@ -61,6 +61,7 @@ const evidence: Record<string, unknown> = {};
 describe.skipIf(!configured)('Card of the Day, live (TEST project)', () => {
   let pick = '';
   let photo: Uint8Array;
+  let photoB: Uint8Array;
   let A: Awaited<ReturnType<typeof account>>;
   let B: Awaited<ReturnType<typeof account>>;
   let receiptA: string | null = null;
@@ -72,6 +73,8 @@ describe.skipIf(!configured)('Card of the Day, live (TEST project)', () => {
     pick = String((data as Row).herb_id);
     execFileSync('python3', ['-I', 'e2e/cotd-photo.py', `public/cards/${pick}.webp`, `/tmp/cotd-e2e-${STAMP}.jpg`]);
     photo = new Uint8Array(readFileSync(`/tmp/cotd-e2e-${STAMP}.jpg`));
+    execFileSync('python3', ['-I', 'e2e/cotd-photo.py', `public/cards/${pick}.webp`, `/tmp/cotd-e2e-b-${STAMP}.jpg`, 'b']);
+    photoB = new Uint8Array(readFileSync(`/tmp/cotd-e2e-b-${STAMP}.jpg`));
   });
   afterAll(async () => {
     console.log('COTD_E2E_EVIDENCE', JSON.stringify(evidence));
@@ -157,7 +160,7 @@ describe.skipIf(!configured)('Card of the Day, live (TEST project)', () => {
   it('a plant the player ALREADY HOLDS is still eligible: the daily reward is paid for a repeat capture', async () => {
     const own = await B.client.from('discoveries').insert({ user_id: B.user.id, herb_id: pick, discovered_at: new Date(Date.now() - 30 * 86_400_000).toISOString() });
     expect(own.error, JSON.stringify(own.error)).toBeNull();
-    const r = await capture(B.client, photo, pick);
+    const r = await capture(B.client, photoB, pick);
     expect(r.receiptId, `no receipt for ${pick}; provider answered ${JSON.stringify(r.answer)}`).toBeTruthy();
     const c = (await B.client.rpc('claim_discovery', { p_receipt_id: r.receiptId })).data as Row;
     expect(c.status).toBe('already_held');
