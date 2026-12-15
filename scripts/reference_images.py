@@ -32,7 +32,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public" / "reference" / "regional"
 MANIFEST = ROOT / "src" / "data" / "reference-images.json"
 ROLES = ("whole_plant", "detail")
-ALLOWED_LICENSES = ("cc0", "cc-by")
+ALLOWED_LICENSES = ("cc0",)  # owner decision 2026-12-15: public-domain (CC0) photographs only, no attribution-bound licences
 LICENSE_URL = {
     "cc0": "https://creativecommons.org/publicdomain/zero/1.0/",
     "cc-by": "https://creativecommons.org/licenses/by/4.0/",
@@ -246,7 +246,7 @@ def main() -> None:
     c.add_argument("--species", nargs="+", required=True, help='id="Scientific name"')
     c.add_argument("--out", default="candidates")
     c.add_argument("--want", type=int, default=24)
-    c.add_argument("--licenses", default="cc0,cc-by")
+    c.add_argument("--licenses", default="cc0")
     i = sub.add_parser("ingest")
     i.add_argument("--picks", required=True, help="JSON file: {speciesId: {scientificName, commonName, whole_plant: {observationId, photoId, alt}, detail: {...}}}")
     args = parser.parse_args()
