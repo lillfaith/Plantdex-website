@@ -13,6 +13,8 @@ import { FIELD_FRAMES } from '@/lib/field-frames';
 import { assetPath } from '@/lib/asset-path';
 import { WelcomeCards } from './WelcomeCards';
 import { WelcomeRegion } from './WelcomeRegion';
+import { WelcomeReminders } from './WelcomeReminders';
+import { isNotificationWrapperBuild } from '@/lib/native-wrapper/native-notifications';
 
 /**
  * The tour's scenes, in order. The ORIGINAL six pages in their original order (Welcome to Plantdex, Photograph. Check. Record.,
@@ -43,6 +45,8 @@ export interface SceneProps {
 export interface Scene {
   readonly id: string;
   readonly Component: ComponentType<SceneProps>;
+  /** Only part of the iOS wrapper build (reminders are local notifications; the web has none). */
+  readonly nativeOnly?: boolean;
 }
 
 function Title({ children }: { children: ReactNode }) {
@@ -375,6 +379,10 @@ export const SCENES: readonly Scene[] = [
   { id: 'discover', Component: Discover },
   { id: 'garden', Component: Garden },
   { id: 'region', Component: WelcomeRegion },
+  { id: 'reminders', Component: WelcomeReminders, nativeOnly: true },
   { id: 'board', Component: Board },
   { id: 'explore', Component: Explore },
 ];
+
+/** The scenes this build shows: every scene, minus the native-only ones outside the iOS wrapper. The shell reads this list. */
+export const ACTIVE_SCENES: readonly Scene[] = SCENES.filter((scene) => !scene.nativeOnly || isNotificationWrapperBuild());

@@ -20,7 +20,7 @@ import {
 } from '@/lib/first-run';
 import { TOUR_EVENT } from '@/lib/welcome-tour';
 import { startWalkthrough, useWalkthroughDone } from '@/lib/walkthrough';
-import { SCENES } from './WelcomeScenes';
+import { ACTIVE_SCENES as SCENES } from './WelcomeScenes';
 
 /**
  * ═══════════════════════════════════════════════════════════════════════════════

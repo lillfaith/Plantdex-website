@@ -132,12 +132,12 @@ describe('the traits that pop up with each card', () => {
 
 describe('the pages are the original six, in their original order, plus the location page', () => {
   const scenes = readFileSync('src/components/start/WelcomeScenes.tsx', 'utf8');
-  it('orders the scenes as before 800e58e8 with the card slideshow second per the owner; and only the location page added', () => {
+  it('orders the scenes as before 800e58e8 with the card slideshow second per the owner; plus the location page and the iOS-only reminders page', () => {
     const ids = [...scenes.matchAll(/id: '([a-z]+)', Component/g)].map((m) => m[1]);
     // The original ids were welcome, discover, collect, garden, board, explore; `cards` is the slideshow version of `collect`.
-    expect(ids.filter((id) => id !== 'region')).toEqual(['welcome', 'cards', 'discover', 'garden', 'board', 'explore']);
+    expect(ids.filter((id) => id !== 'region' && id !== 'reminders')).toEqual(['welcome', 'cards', 'discover', 'garden', 'board', 'explore']);
     expect(ids.filter((id) => id === 'region')).toHaveLength(1);
-    expect(ids).toHaveLength(7);
+    expect(ids).toHaveLength(8);
   });
 
   it('keeps the original titles', () => {
@@ -146,5 +146,30 @@ describe('the pages are the original six, in their original order, plus the loca
     }
     expect(CARDS).toContain('Collect the deck');
     expect(scenes).toContain("returning ? 'Find something new' : 'Your First Find'");
+  });
+});
+
+describe('the reminders page (owner request): asked in the welcome, only in the iOS wrapper', () => {
+  const REM = readFileSync('src/components/start/WelcomeReminders.tsx', 'utf8');
+  const SCN = readFileSync('src/components/start/WelcomeScenes.tsx', 'utf8');
+  it('is a native-only scene after the location page, and the shell reads the filtered list', () => {
+    expect(SCN).toMatch(/id: 'reminders', Component: WelcomeReminders, nativeOnly: true/);
+    expect(SCN.indexOf("id: 'region'")).toBeLessThan(SCN.indexOf("id: 'reminders'"));
+    expect(SCN.indexOf("id: 'reminders'")).toBeLessThan(SCN.indexOf("id: 'board'"));
+    expect(SCN).toContain('export const ACTIVE_SCENES');
+    expect(readFileSync('src/components/start/WelcomeIntro.tsx', 'utf8')).toContain('ACTIVE_SCENES as SCENES');
+  });
+  it('asks the phone only from its key, reuses the first-find rules and storage, and never overrides a saved choice', () => {
+    expect(REM).toContain('Turn on reminders (recommended)');
+    expect(REM).toContain('shouldOnboard');
+    expect(REM).toContain('markAsked(scope)');
+    expect(REM).toContain('grantedPrefs');
+    expect(REM.indexOf('native.request()')).toBeGreaterThan(REM.indexOf('onClick={() => void turnOn()}') > -1 ? REM.indexOf('markAsked(scope)') : 0);
+    // Nothing is requested on mount.
+    expect(REM).not.toMatch(/useEffect/);
+  });
+  it('says what reminders are in the app\'s own limits and never promises promotions', () => {
+    expect(REM).toContain('At most one reminder a day');
+    expect(REM).toContain('Never promotional');
   });
 });

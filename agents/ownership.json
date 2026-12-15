@@ -695,6 +695,7 @@
       "globs": [
         "src/components/scan/SaveToFieldNotes.tsx",
         "src/components/game/CardSparkles.tsx",
+        "src/components/start/WelcomeReminders.tsx",
         "src/components/game/card-sparkles.css",
         "src/components/game/card-sparkles.test.ts",
         "src/lib/field-notes-save.ts",

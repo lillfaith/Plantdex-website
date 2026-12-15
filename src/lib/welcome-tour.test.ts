@@ -56,7 +56,7 @@ describe('the card slideshow, location and Garden scenes', () => {
   const code = strip(SCENES);
   it('are part of the tour, in order', () => {
     const ids = [...SCENES.matchAll(/id: '([a-z]+)', Component/g)].map((m) => m[1]);
-    expect(ids).toEqual(['welcome', 'cards', 'discover', 'garden', 'region', 'board', 'explore']);
+    expect(ids).toEqual(['welcome', 'cards', 'discover', 'garden', 'region', 'reminders', 'board', 'explore']);
   });
 
   it('show pictures only: no store, reducer or writer is reachable from the scenes or the slideshow', () => {
