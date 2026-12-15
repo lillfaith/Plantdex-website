@@ -5,13 +5,13 @@ Status: **PREPARED, NOT EXECUTED.** Nothing in this file has been run against pr
 ## What production is, and what this release is
 - Production web: the `claude/planning-session-61zwro` branch (`e3a5d4ed`). This checkout is ~2,300 files ahead of it. **Merging to that branch deploys plantdex.online**, so the web promotion is a separate owner decision from the iOS release.
 - Submitted iOS build: **1.0.0 (1)**, untouched. This release is **1.1.0 (2)** (`release/version.env`). The iOS app is a static bundle talking straight to Supabase, so the backend must be ready **before** the build goes to TestFlight.
-- The TEST ZIPs are not release candidates. A release candidate is built only by `scripts/release/build-ios-release.sh`.
+- The TEST ZIPs are not release candidates. A release candidate is built only by `scripts/release/build-ios-release-1-1.sh`.
 
 ## Tooling added (all guarded, none run against production)
 | Piece | What it does |
 |---|---|
 | `release/flags.production.env` | The reviewed list of production flags, each with the backend prerequisite. Test-only flags (`WHILE_AWAY` fixtures, Georgia preview, Boss Forms, ID location hint) are absent = off. |
-| `scripts/release/build-ios-release.sh` | Builds the iOS package from the environment's production URL + publishable key. Refuses: any other URL, the TEST ref anywhere, a secret/service key, a dirty tree, test flags in the environment. Runs `npm run verify`, builds, audits the bundle before and after `cap sync`, stamps 1.1.0 (2), zips. |
+| `scripts/release/build-ios-release-1-1.sh` | Builds the iOS package from the environment's production URL + publishable key. Refuses: any other URL, the TEST ref anywhere, a secret/service key, a dirty tree, test flags in the environment. Runs `npm run verify`, builds, audits the bundle before and after `cap sync`, stamps 1.1.0 (2), zips. |
 | `scripts/release/check_release_bundle.py` | Fails on the TEST ref, `service_role`, a JWT whose role is not anon, or a bundle that does not contain the production ref. Prints counts only. |
 | `release/version.env` | Version and build number (the only place to change them). |
 Verified with placeholder inputs only: each refusal triggers, and a full dry run with a dummy key builds, passes both bundle audits and stamps 1.1.0 (2). It has never been run with the real key, never opened in Xcode, never run on a device. The dry-run ZIP was deleted.
@@ -83,7 +83,7 @@ Today a signed-in player's phone writes "I found this plant" straight to the dat
 4. Function secrets check, then deploy the functions.
 5. Auth settings above; send one email to a real inbox of yours from production.
 6. Privacy page review and App Store privacy answers (`docs/privacy-app-store-checklist.md`), App Review notes (a working test account), new screenshots (`scripts/ios-appstore-screenshots.mjs`).
-7. Build: `PROD_SUPABASE_URL=https://vygiamigomwlvnwkryyl.supabase.co PROD_SUPABASE_ANON_KEY=<publishable key> scripts/release/build-ios-release.sh`. In Xcode: Product > Archive, upload to TestFlight.
+7. Build: `PROD_SUPABASE_URL=https://vygiamigomwlvnwkryyl.supabase.co PROD_SUPABASE_ANON_KEY=<publishable key> scripts/release/build-ios-release-1-1.sh`. In Xcode: Product > Archive, upload to TestFlight.
 8. **Run the whole phone checklist on the TestFlight build against production with a fresh account** (fresh install, welcome, location allow/deny, reminders, sign up by email, relaunch, sign out/in, reset, scan reward, planting, Learn, Save to Field notes, delete account).
 9. Only then submit 1.1.0 (2) for review. The web promotion (merging to the production branch) is independent and can follow.
 
