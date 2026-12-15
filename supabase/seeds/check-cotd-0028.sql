@@ -64,13 +64,13 @@ begin
   v2 := public.claim_discovery('rcpt_' || substr(md5(u_off::text), 1, 32));
   bal := public.coin_balance(); reset role;
   select count(*) into n from public.research_completions where user_id = u_off and task_id = 'cotd:' || today::text;
-  r := r || jsonb_build_object('test', 'replay_pays_once', 'pass', (v ->> 'coins_awarded')::int = 50 and (v ->> 'xp_awarded')::int = 200 and (v2 ->> 'coins_awarded')::int = 0 and (v2 ->> 'xp_awarded')::int = 0 and bal = 50 and n = 1);
+  r := r || jsonb_build_object('test', 'replay_pays_once', 'pass', (v ->> 'coins_awarded')::int = 50 and (v ->> 'xp_awarded')::int = 200 and (v2 ->> 'coins_awarded')::int = 0 and (v2 ->> 'xp_awarded')::int = 0 and bal = 50 and n = 1, 'bal', bal, 'n', n);
 
   -- 3b. NEW discovery of the day's card: both rewards, the card is recorded.
   perform pg_temp.act_as(u_new); v := public.claim_discovery('rcpt_' || substr(md5(u_new::text), 1, 32)); bal := public.coin_balance(); reset role;
   select count(*) into n from public.discoveries where user_id = u_new and herb_id = pick;
   select count(*) into x from public.research_completions where user_id = u_new and task_id = 'cotd:' || today::text;
-  r := r || jsonb_build_object('test', 'new_discovery_pays_coins_and_xp', 'pass', v ->> 'status' = 'claimed' and (v ->> 'coins_awarded')::int = 50 and (v ->> 'xp_awarded')::int = 200 and bal = 50 and n = 1 and x = 1, 'claim', v);
+  r := r || jsonb_build_object('test', 'new_discovery_pays_coins_and_xp', 'pass', v ->> 'status' = 'claimed' and (v ->> 'coins_awarded')::int = 50 and (v ->> 'xp_awarded')::int = 200 and bal = 50 and n = 1 and x = 1, 'claim', v, 'bal', bal, 'n', n, 'x', x);
   -- 3c. duplicates cannot pay twice: replay, and a second capture of the same card the same day.
   perform pg_temp.act_as(u_new);
   v2 := public.claim_discovery('rcpt_' || substr(md5(u_new::text), 1, 32));
@@ -79,7 +79,7 @@ begin
   select count(*) into x from public.research_completions where user_id = u_new;
   select count(*) into n from public.coin_ledger where user_id = u_new;
   r := r || jsonb_build_object('test', 'duplicate_claims_cannot_pay_twice', 'pass',
-        (v2 ->> 'coins_awarded')::int = 0 and (v2 ->> 'xp_awarded')::int = 0 and (v3 ->> 'coins_awarded')::int = 0 and (v3 ->> 'xp_awarded')::int = 0 and bal = 50 and x = 1 and n = 1, 'replay', v2, 'second_capture', v3);
+        (v2 ->> 'coins_awarded')::int = 0 and (v2 ->> 'xp_awarded')::int = 0 and (v3 ->> 'coins_awarded')::int = 0 and (v3 ->> 'xp_awarded')::int = 0 and bal = 50 and x = 1 and n = 1, 'bal', bal, 'x', x, 'n', n, 'replay', v2, 'second_capture', v3);
 
   -- 3d. a plant held since before the feature still earns the daily reward.
   perform pg_temp.act_as(u_held); v := public.claim_discovery('rcpt_' || substr(md5(u_held::text), 1, 32)); bal := public.coin_balance(); reset role;
