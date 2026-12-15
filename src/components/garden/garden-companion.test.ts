@@ -1,25 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const panel = readFileSync('src/components/garden/GardenCompanion.tsx', 'utf8');
+const panel = readFileSync('src/components/garden/GardenCompanion.tsx', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const view = readFileSync('src/components/garden/GardenView.tsx', 'utf8');
 
-describe('the Garden companion panel is informational', () => {
-  it('has no button and no action-bar styling', () => {
-    expect(panel).not.toMatch(/<button|d2-btn|onClick/);
-  });
-  it('has two links and nothing else: the suggested next plant, and the selected plant\'s own card; never the bar target', () => {
-    expect(panel.match(/<Link/g)).toHaveLength(2);
-    expect(panel).toContain('href={suggestion.href}');
+describe('the bar below the Garden: the common name and a button to the card', () => {
+  it('shows only the plant\'s common name and one link to its card profile', () => {
+    expect(panel.match(/<Link/g)).toHaveLength(1);
     expect(panel).toContain('href={`/herbdex/${herbId}`}');
-    expect(panel).not.toMatch(/href="\/scan|#card-mastery|Learn \$\{/);
+    expect(panel).toContain('{commonName}');
+    expect(panel).not.toMatch(/<button|d2-btn|onClick|PlantSprite|stage|hint|suggestion|cardNumber/);
   });
-  it('is fed by the existing helpers rather than restating them', () => {
-    expect(view).toContain('hint={nextStageHint(selectedEntry.stage)}');
-    expect(view).toContain('MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[selectedEntry.stage]]');
-    expect(view).toContain('nextStep ? [nextStep.herbId] : []');
+  it('is fed the selected plant only', () => {
+    expect(view).toContain('<GardenCompanion herbId={selectedHerb.id} commonName={selectedHerb.commonName} />');
   });
-  it('sits below the scene and above the All your plants disclosure, and keeps the bar', () => {
+  it('sits below the scene and above the All your plants disclosure, and keeps the action bar', () => {
     const i = (t: string) => view.indexOf(t);
     expect(i('d2-gscene')).toBeLessThan(i('<GardenCompanion'));
     expect(i('<GardenCompanion')).toBeLessThan(i('<StickyAction'));

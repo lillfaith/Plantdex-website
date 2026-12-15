@@ -21,7 +21,7 @@ import { GrowthPlaceholder } from '../GrowthLoader';
 import { StickyAction } from '../ui/StickyAction';
 import { assetPath } from '@/lib/asset-path';
 import { plantIdFromHash } from '@/lib/card-reveal-beats';
-import { gardenNextStep, suggestNextPlant } from '@/lib/garden-next-step';
+import { gardenNextStep } from '@/lib/garden-next-step';
 import { GardenNotes } from './GardenNotes';
 import { LookForThese } from '@/components/regional/LookForThese';
 import { herbalismHref, plantingFromSearch, revealFromSearch } from '@/lib/planting';
@@ -177,10 +177,6 @@ export function GardenView() {
         ? { href: '/scan', label: `Find ${selectedHerb.commonName} again` }
         : nextAction ?? { href: '/habitats/', label: 'Explore habitats' }
     : { href: '/scan', label: 'Scan a plant' };
-  // After mastery the panel names another printed card to try; it never names the plant the action bar already points at.
-  const suggestion =
-    selectedEntry?.stage === 'flowering' ? suggestNextPlant(state, selectedEntry.herbId, nextStep ? [nextStep.herbId] : []) : null;
-
   return (
     <main id="main" data-ground="midnight" data-restore="v1" data-l2="garden" className="env-play d2-garden mx-auto max-w-[520px]">
       <WorldHeader active="garden" />
@@ -388,15 +384,7 @@ export function GardenView() {
             <p className="d2-body mt-1 text-violet-200">Scan a plant you find outdoors and it takes root here.</p>
           </div>
         ) : (
-          <GardenCompanion
-            herbId={selectedHerb.id}
-            commonName={selectedHerb.commonName}
-            cardNumber={selectedHerb.cardNumber}
-            stage={selectedEntry.stage}
-            stageWord={bossForms.has(selectedHerb.id) ? 'Boss Form' : MASTERY_STAGE_LABEL[MASTERY_BY_GARDEN_STAGE[selectedEntry.stage]]}
-            hint={nextStageHint(selectedEntry.stage)}
-            suggestion={suggestion}
-          />
+          <GardenCompanion herbId={selectedHerb.id} commonName={selectedHerb.commonName} />
         )}
       </section>
 

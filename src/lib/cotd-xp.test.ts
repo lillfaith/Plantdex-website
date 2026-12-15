@@ -47,3 +47,21 @@ describe('the server side', () => {
     expect(sql).not.toMatch(/create policy|grant (insert|update|delete)/i);
   });
 });
+
+import { slotsCrossedBetween, slotsUnlockedAt } from './field-cards';
+describe('XP from the Card of the Day feeds the XP-card (Field Card) celebration', () => {
+  it('a Card of the Day that carries XP over a Field Card threshold unlocks it, exactly once', () => {
+    // 450 XP is short of the first Field Card (600); a Card of the Day (+200) takes it to 650.
+    const before = 450;
+    const after = before + COTD_XP;
+    const crossed = slotsCrossedBetween(before, after);
+    expect(crossed.map((s) => s.ordinal)).toEqual([1]);
+    expect(slotsUnlockedAt(after).length).toBe(slotsUnlockedAt(before).length + 1);
+    expect(slotsCrossedBetween(after, after)).toEqual([]); // reopening, or the same XP again, announces nothing
+  });
+  it('the unlock is read from the derived XP the provider already watches, so it needs no separate hook', () => {
+    const provider = readFileSync('src/state/HerbdexProvider.tsx', 'utf8');
+    expect(provider).toContain('recordUnlocks(progress.xp');
+    expect(xpForState(withResearch({ 'cotd:2026-12-15': T }))).toBe(COTD_XP);
+  });
+});
