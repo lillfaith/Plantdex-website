@@ -1,0 +1,22 @@
+/* The Habitats tab's trail map. Cropped a little top and bottom so it stands about 245px tall at a 390px screen; every overlay is positioned in the full picture's coordinates, so the crop is a window onto them. */
+.htm { position: relative; width: 100%; aspect-ratio: 192 / 130; overflow: hidden; border-radius: 1rem; border: 1px solid rgb(122 90 150 / 0.5); background: #1b1228; }
+.htm__stage { position: absolute; left: 0; right: 0; top: 50%; aspect-ratio: 192 / 144; transform: translateY(-50%); }
+.htm__hit { position: absolute; display: block; padding: 0; border: 0; background: none; cursor: pointer; }
+.htm__hit:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+/* The mark: a gold disc with a tick once explored, a quiet ring while not. It never takes a tap itself. */
+.htm__mark { position: absolute; width: 19px; height: 19px; margin: -9.5px 0 0 -9.5px; display: grid; place-items: center; border-radius: 9999px; pointer-events: none; }
+.htm__mark[data-status='done'] { background: var(--color-gold-500); color: var(--color-plum-950); border: 2px solid var(--color-plum-950); box-shadow: 0 1px 0 rgb(0 0 0 / 0.35); }
+.htm__mark[data-status='open'] { border: 2px solid rgb(231 215 247 / 0.75); background: rgb(27 18 40 / 0.35); }
+.htm__mark[data-status='current'] { border: 2px solid var(--color-gold-400); background: rgb(27 18 40 / 0.55); }
+.htm__mark[data-status='current']::after { content: ''; width: 6px; height: 6px; border-radius: 9999px; background: var(--color-gold-400); }
+/* The next habitat: its silhouette is outlined in gold and pulses three times, then rests. Not a loop. */
+.htm__next { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+@media (prefers-reduced-motion: no-preference) {
+  .htm__next { animation: htm-pulse 2200ms ease-in-out 3 both; }
+}
+@keyframes htm-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+/* The progress line under the map. */
+.htp { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.5rem; color: var(--color-gold-300); font-size: 0.8rem; font-weight: 800; }
+.htp__pips { display: flex; gap: 4px; }
+.htp__pip { width: 9px; height: 9px; border-radius: 9999px; border: 1.5px solid var(--color-gold-400); }
+.htp__pip[data-on='true'] { background: var(--color-gold-400); }

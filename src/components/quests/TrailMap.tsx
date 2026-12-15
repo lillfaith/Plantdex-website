@@ -40,7 +40,7 @@ const LIFE = ['ripple-a', 'ripple-b', 'sway-0-a', 'sway-0-b', 'sway-1-a', 'sway-
  * text, and nothing that touches the path, the current-stop outline or the ticks. Motion lives in `field-quests.css`; with reduced motion
  * the same layers are a still frame.
  */
-function TrailLife() {
+export function TrailLife() {
   return (
     <div aria-hidden="true" data-trail-life className="pointer-events-none absolute inset-0">
       {LIFE.map((name) => (

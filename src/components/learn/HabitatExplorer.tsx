@@ -15,6 +15,10 @@ import { useRegionSelection } from '@/lib/region-selection-store';
 import { StatePicker } from '@/components/quests/StatePicker';
 import { NoteworthyPlants } from '@/components/regional/NoteworthyPlants';
 import { useActiveQuest } from '@/components/quests/useActiveQuest';
+import { HabitatTrailMap, HabitatTrailProgress } from '@/components/quests/HabitatTrailMap';
+import { habitatTrailView } from '@/lib/habitat-trail-view';
+import { georgiaQuestPreviewEnabled } from '@/lib/region-quest';
+import { stateByCode } from '@/lib/species-regions';
 import { plantsFoundLabel } from '@/lib/explore-browse';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import type { AtlasBand } from './ExploreAtlas';
@@ -83,7 +87,7 @@ function Tile({ tile, onOpen }: { tile: HabitatTile; onOpen: (t: HabitatTile) =>
 
 export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
   const { state, ready } = useHerbdex();
-  const { selection } = useRegionSelection(useRegionScope());
+  const { selection, ready: selectionReady } = useRegionSelection(useRegionScope());
   const view = useMemo(() => exploreHabitats(state.discoveries, selection), [state.discoveries, selection]);
   const { vm, objective } = view;
   const scoped = vm.scope.mode !== 'all' || selection.state !== null;
@@ -100,7 +104,19 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
     else dialogRef.current?.close();
   };
 
+  // THE HABITAT TRAIL MAP (behind the same preview flag as the rest of the Georgia trail). A different system from the five cards below it: the trail asks for one plant in each habitat,
+  // the cards count every eligible species in each, for the selected region. Both read the same discovery records.
+  const trailOn = georgiaQuestPreviewEnabled();
+  const trail = useMemo(() => (trailOn ? habitatTrailView({ stateCode: selection.state, discoveries: state.discoveries }) : null), [trailOn, selection.state, state.discoveries]);
   const sections = vm.habitats;
+  const openHabitat = (habitat: string) => {
+    const i = sections.findIndex((x) => x.habitat === habitat);
+    if (i < 0) return;
+    setIdx(i);
+    setScreen('habitat');
+    document.getElementById('atlas')?.scrollIntoView({ block: 'start' });
+  };
+  const noTrailLine = stateByCode(selection.state)?.name ? `${stateByCode(selection.state)!.name} doesn\u2019t have a habitat trail yet.` : 'Choose a state to see its habitat trail.';
   const sec = sections[idx];
   const band = sec ? bands.find((b) => b.habitat === sec.habitat) : undefined;
   if (!sec) return null;
@@ -119,11 +135,24 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
       {screen === 'browse' ? (
         <>
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-            <h2 id="atlas-heading" className="font-display text-xl leading-tight font-extrabold text-violet-50">Habitats</h2>
+            <h2 id="atlas-heading" className="font-display text-xl leading-tight font-extrabold text-violet-50">{trailOn ? 'Habitat Trail' : 'Habitats'}</h2>
             <StatePicker />
           </div>
 
-          <NoteworthyPlants />
+          {trailOn && (
+            <section aria-labelledby="atlas-heading" className="mt-3" data-habitat-trail={trail ? 'map' : 'none'}>
+              {trail ? (
+                <>
+                  <HabitatTrailMap trail={trail} onSelect={openHabitat} />
+                  {ready && <HabitatTrailProgress done={trail.done} total={trail.total} />}
+                </>
+              ) : (
+                selectionReady && <p className="text-sm text-violet-200" data-no-trail>{noTrailLine}</p>
+              )}
+            </section>
+          )}
+
+          {trailOn ? <h2 className="font-display mt-5 text-xl leading-tight font-extrabold text-violet-50" data-explore-habitats-heading>Explore Habitats</h2> : <NoteworthyPlants />}
 
           {vm.message && vm.state !== 'ready' && (
             <p role="status" className="mt-3 rounded-xl border border-violet-500/40 bg-plum-950/40 px-3 py-2 text-sm text-violet-100">{vm.message}</p>
@@ -131,7 +160,7 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
 
           <ul className="mt-3 grid grid-cols-1 gap-2" aria-label="Habitats" data-habitat-tiles>
             {sections.map((s, i) => {
-              const current = selection.state === 'GA' && quest?.next?.habitat === s.habitat;
+              const current = !trailOn && selection.state === 'GA' && quest?.next?.habitat === s.habitat;
               return (
                 <li key={s.habitat}>
                   <button
@@ -141,7 +170,7 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
                       setScreen('habitat');
                       document.getElementById('atlas')?.scrollIntoView({ block: 'start' });
                     }}
-                    aria-label={`${s.label}, ${plantsFoundLabel(s.count.collected, s.count.total)}${current ? ', current trail stop' : ''}. Open plant list`}
+                    aria-label={`${s.label}, ${plantsFoundLabel(s.count.collected, s.count.total)}${current || (trailOn && trail?.recommended === s.habitat) ? ', next trail habitat' : ''}. Open plant list`}
                     data-habitat-tile={s.habitat}
                     className="relative flex min-h-20 w-full items-center overflow-hidden rounded-2xl border border-violet-500/40 p-3 text-left"
                   >
@@ -172,7 +201,17 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
               );
             })}
           </ul>
-          <p className="mt-3 text-xs leading-relaxed text-violet-300" data-region-data-note>{note}</p>
+          {trailOn ? (
+            <>
+              <NoteworthyPlants />
+              <details className="mt-4 rounded-xl border border-violet-500/30 bg-plum-950/40 px-3" data-about-habitat-data>
+                <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-gold-300">About habitat data</summary>
+                <p className="pb-3 text-xs leading-relaxed text-violet-300" data-region-data-note>{note}</p>
+              </details>
+            </>
+          ) : (
+            <p className="mt-3 text-xs leading-relaxed text-violet-300" data-region-data-note>{note}</p>
+          )}
         </>
       ) : (
         <>

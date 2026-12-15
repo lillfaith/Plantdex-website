@@ -5,7 +5,6 @@ import { GEORGIA } from '@/lib/region-species';
 import { isFindable } from '@/lib/quest-board';
 import type { AtlasBand } from '@/components/learn/ExploreAtlas';
 import { HabitatExplorer } from '@/components/learn/HabitatExplorer';
-import { ExploreQuestSection } from '@/components/quests/ExploreQuestSection';
 import { WorldHeader } from '@/components/world/WorldHeader';
 
 /** Real counts: printed cards of each habitat class that are recorded in Georgia (confirmed or likely). */
@@ -37,13 +36,12 @@ const BANDS: AtlasBand[] = ATLAS.map(({ habitat, total }) => ({
 }));
 
 
-/** World -> Habitats: the quest entry, then the habitat tiles. Explore's Habitats tab opens this same page. */
+/** World -> Habitats: the habitat trail map and the habitat tiles (the trail lives on this page now, so there is no separate quest entry above it). Explore's Habitats tab opens this same page. */
 export default function HabitatsPage() {
   return (
     <main id="main" data-restore="v1" className="d2-explore mx-auto max-w-[520px] pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
       <PageAtmosphere theme="home" />
       <WorldHeader active="habitats" />
-      <ExploreQuestSection />
       <HabitatExplorer bands={BANDS} />
     </main>
   );
