@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newestUnread, noteModes, onePerPlant, placeBubble, seedRevealed } from './garden-notes';
+import { agoLabel, newestUnread, noteModes, onePerPlant, placeBubble, seedRevealed } from './garden-notes';
 import { loadFeed, markNoteRead } from './while-away/store';
 import { readFileSync } from 'node:fs';
 
@@ -49,6 +49,16 @@ describe('garden note bubbles', () => {
     expect(right.left + 248).toBeLessThanOrEqual(382);
     expect(right.left + right.tail).toBeGreaterThan(360);
     expect(placeBubble(200, 178, 390, 20, 52).below).toBe(true);
+  });
+  it('labels a note\'s age in minutes, hours or days', () => {
+    const now = 10_000_000_000;
+    expect(agoLabel(now - 20_000, now)).toBe('1m ago');
+    expect(agoLabel(now - 5 * 60_000, now)).toBe('5m ago');
+    expect(agoLabel(now - 59 * 60_000, now)).toBe('59m ago');
+    expect(agoLabel(now - 60 * 60_000, now)).toBe('1h ago');
+    expect(agoLabel(now - 23.9 * 3_600_000, now)).toBe('23h ago');
+    expect(agoLabel(now - 24 * 3_600_000, now)).toBe('1d ago');
+    expect(agoLabel(now - 3.5 * 86_400_000, now)).toBe('3d ago');
   });
   it('is pure: no clock, store or progression', () => {
     const src = readFileSync('src/lib/garden-notes.ts', 'utf8');

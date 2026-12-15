@@ -46,11 +46,11 @@ export function useAwayFeed(mode: Exclude<ReturnType<typeof whileAwayMode>, 'off
   const owned = useMemo(() => ownedCards(state.discoveries, state), [state]);
   // The feed lives in a tiny per-panel store so effects can publish it without setting React state mid-effect.
   const [feed] = useState(() => {
-    let current: FeedResult | null = null;
+    let current: (FeedResult & { now: number }) | null = null;
     const listeners = new Set<() => void>();
     return {
       get: () => current,
-      set: (next: FeedResult) => {
+      set: (next: FeedResult & { now: number }) => {
         current = next;
         listeners.forEach((listener) => listener());
       },
@@ -79,15 +79,16 @@ export function useAwayFeed(mode: Exclude<ReturnType<typeof whileAwayMode>, 'off
       }
       const { scenario, now: fixedNow } = scenarioFromSearch(window.location.search);
       const now = fixedNow ?? Date.now();
+      const publish = (result: FeedResult) => feed.set({ ...result, now }); // `now` is the clock the feed was computed against (the fixture clock in TEST), so a note's age is stable between renders
       if (station) {
         const preview = mode === 'station-preview';
         if (!stationCtx.feed || !stationCtx.stateCode) {
-          feed.set({ rows: [], snapshotAt: null, built: false, read: [], carried: false });
+          publish({ rows: [], snapshotAt: null, built: false, read: [], carried: false });
           return;
         }
         const regionId = `us-${stationCtx.stateCode.toLowerCase()}`; // an unsupported region has no solar place, so the engine skips it
         const weather = weatherForRules(stationCtx.feed, now);
-        feed.set(
+        publish(
           loadFeed({
             kv,
             scope,
@@ -103,7 +104,7 @@ export function useAwayFeed(mode: Exclude<ReturnType<typeof whileAwayMode>, 'off
         return;
       }
       const live = mode === 'on'; // reserved: no live inputs exist, so there is no context
-      feed.set(
+      publish(
         loadFeed({
           kv,
           scope,
@@ -160,5 +161,5 @@ export function useAwayFeed(mode: Exclude<ReturnType<typeof whileAwayMode>, 'off
 
   const refresh = useCallback(() => latest.current(true), []);
 
-  return { view, ready, markRead, refresh };
+  return { view, ready, markRead, refresh, now: view?.now ?? null };
 }

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { whileAwayMode } from '@/lib/while-away/flag';
 import { glyphFor } from '@/lib/while-away/glyph';
-import { noteModes, onePerPlant, placeBubble, seedRevealed } from '@/lib/garden-notes';
+import { agoLabel, noteModes, onePerPlant, placeBubble, seedRevealed } from '@/lib/garden-notes';
 import { Glyph } from '../while-away/WhileAwayPanel';
 import { useAwayFeed } from '../while-away/useAwayFeed';
 
@@ -43,7 +43,7 @@ export function GardenNotes(props: { plants: NotePlant[]; sceneW: number; }) {
 }
 
 function NotesLayer({ mode, plants, sceneW }: { mode: Exclude<ReturnType<typeof whileAwayMode>, 'off'>; plants: NotePlant[]; sceneW: number; }) {
-  const { view, markRead } = useAwayFeed(mode);
+  const { view, markRead, now } = useAwayFeed(mode);
   const carried = view?.carried ?? false;
   const layerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -124,6 +124,7 @@ function NotesLayer({ mode, plants, sceneW }: { mode: Exclude<ReturnType<typeof 
                           {carried && <span className="gn-open__kicker">Last Garden note</span>}
                           {row.commonName}
                         </span>
+                        {now !== null && <span className="gn-age" data-note-age="true">{agoLabel(row.at, now)}</span>}
                         <button type="button" className="gn-open__collapse" aria-label="Collapse note" aria-expanded="true" onClick={() => setOpenId(null)}>
                           <Chevron up />
                         </button>
@@ -137,6 +138,7 @@ function NotesLayer({ mode, plants, sceneW }: { mode: Exclude<ReturnType<typeof 
                       <span className="gn-pill">
                         {glyph && <Glyph kind={glyph} tone="text-[#4a215c]" />}
                         <span className="gn-title">{row.headline}</span>
+                        {now !== null && <span className="gn-age" data-note-age="true">{agoLabel(row.at, now)}</span>}
                         <Chevron up={false} />
                         <span aria-hidden="true" className="gn-tail" style={{ left: place.tail }} />
                       </span>

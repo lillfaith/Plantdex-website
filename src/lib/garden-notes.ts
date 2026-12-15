@@ -72,3 +72,12 @@ export function placeBubble(anchorX: number, width: number, sceneWidth: number, 
   const tail = Math.min(Math.max(anchorX - left, 14), Math.max(14, w - 14));
   return { left, tail, below: roomAbove < needed };
 }
+
+/** How long ago a note arrived: "5m ago", "3h ago", "3d ago". Under a minute reads as "1m ago"; a future time (clock change) reads the same. */
+export function agoLabel(at: number, now: number): string {
+  const minutes = Math.max(1, Math.floor((now - at) / 60_000));
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return `${Math.floor(hours / 24)}d ago`;
+}

@@ -8,6 +8,7 @@ import { assetPath } from '@/lib/asset-path';
 import { whileAwayMode } from '@/lib/while-away/flag';
 import { glyphFor, type GlyphKind } from '@/lib/while-away/glyph';
 import { homePreviewForRule } from '@/lib/while-away/rules';
+import { agoLabel } from '@/lib/garden-notes';
 import { useAwayFeed } from './useAwayFeed';
 
 /**
@@ -28,7 +29,7 @@ export function WhileAwayPanel() {
 }
 
 function Panel({ mode }: { mode: Exclude<ReturnType<typeof whileAwayMode>, 'off'> }) {
-  const { view, markRead, refresh } = useAwayFeed(mode);
+  const { view, markRead, refresh, now } = useAwayFeed(mode);
   // Expanding is display state only: it never reads, writes or recomputes the snapshot.
   const [expanded, setExpanded] = useState(false);
 
@@ -103,6 +104,7 @@ function Panel({ mode }: { mode: Exclude<ReturnType<typeof whileAwayMode>, 'off'
                     {unread && (
                       <span data-unread-dot="true" role="img" aria-label="Unread" className="mt-[5px] ml-1 inline-block h-[7px] w-[7px] shrink-0 rounded-full bg-[#FFE45C]" />
                     )}
+                    {now !== null && <span data-note-age="true" className="ml-auto shrink-0 pl-2 text-xs font-medium text-violet-300">{agoLabel(row.at, now)}</span>}
                   </span>
                   <span className="mt-[3px] block text-xs leading-tight text-violet-300">{row.commonName}</span>
                   <span className="mt-[3px] block text-[0.8125rem] leading-snug text-violet-100">{homePreviewForRule(row.ruleId, row.note)}</span>
