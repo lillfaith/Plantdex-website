@@ -48,15 +48,8 @@ export default function LearnPage() {
         {/* Guides and reference for the deck: the vocabulary on the cards, not a course in identification. */}
         <p className="d2-sr-only sr-only">Guides and reference for the deck.</p>
       </div>
-      <nav aria-label="Explore sections" className="rc-tabs mx-4 mt-2">
-        {/* Habitats live in World now: this opens the same page and the same progress. */}
-        <Link href="/habitats/" className="rc-tab" data-explore-habitats>Habitats</Link>
-        <a href="#learn" aria-current="true" className="rc-tab rc-tab--cur">Learn</a>
-      </nav>
-
-      <section id="learn" aria-labelledby="learn-heading" className="px-4 pt-8">
-        <h2 id="learn-heading" className="font-display text-xl font-extrabold text-violet-50">Learn</h2>
-        <div className="mt-3 space-y-5">
+      <section id="learn" aria-label="Explore" className="px-4 pt-5">
+        <div className="space-y-5">
           {ROWS.map((row) => (
             <div key={row.caption}>
               <ul className="grid grid-cols-2 gap-3">
