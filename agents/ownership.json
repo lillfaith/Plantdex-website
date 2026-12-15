@@ -695,6 +695,12 @@
       "globs": [
         "src/components/scan/SaveToFieldNotes.tsx",
         "src/components/game/CardSparkles.tsx",
+        "src/lib/auth-email-limits.ts",
+        "e2e-local/auth-email.local.test.ts",
+        "vitest.auth-local.config.ts",
+        "docs/auth-email-upgrade.md",
+        "src/lib/auth-email-limits.test.ts",
+        "src/components/auth/useEmailCooldown.ts",
         "src/components/start/WelcomeReminders.tsx",
         "src/components/game/card-sparkles.css",
         "src/components/game/card-sparkles.test.ts",

@@ -6,6 +6,7 @@ import { returnLabel } from '@/lib/return-to';
 import { getCatalogueEntry } from '@/lib/catalogue';
 import { isUnconfirmedEmailError, UNCONFIRMED_SIGN_IN_MESSAGE } from '@/lib/pending-confirmation';
 import { useAuth } from '@/state/AuthProvider';
+import { useEmailCooldown } from './useEmailCooldown';
 import { track } from '@/lib/analytics';
 
 /**
@@ -38,16 +39,25 @@ export function SignUpForm({
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState<'idle' | 'saving' | 'sent' | 'done'>('idle');
   const [error, setError] = useState<string | null>(null);
+  // A synchronous guard: two taps in one frame both read `status` as 'idle' before either re-render.
+  const submitting = useRef(false);
 
   const onSubmit = useCallback(
     async (event: React.FormEvent) => {
       event.preventDefault();
+      if (submitting.current) return;
+      submitting.current = true;
       setStatus('saving');
       setError(null);
       track('signup_started');
       const result = await signUp(email, password, returnTo);
+      submitting.current = false;
       if (result.error) {
         setError(result.error);
+        setStatus('idle');
+        return;
+      }
+      if (result.rateLimited) {
         setStatus('idle');
         return;
       }
@@ -131,6 +141,11 @@ function SentNotice({
 }) {
   const ref = useFocusOnMount<HTMLDivElement>();
   const where = returnLabel(returnTo);
+  const { resendConfirmation } = useAuth();
+  const [resend, setResend] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [resendError, setResendError] = useState<string | null>(null);
+  // The sign-up that just happened started the cooldown, so the first resend is offered after the minute.
+  const wait = useEmailCooldown('confirm', email, resend);
   return (
     <div ref={ref} tabIndex={-1} role="status" className="space-y-3 text-sm text-violet-200 outline-none">
       <p>
@@ -144,6 +159,23 @@ function SentNotice({
             ? `The link brings you back here${returnTo ? ` and on to ${where}` : ''}. If it opens on a different device or browser, sign in with the same email and password instead.`
             : 'The link brings you back here. If it opens on a different device or browser, sign in with the same email and password instead.'}
       </p>
+      <div>
+        <button
+          type="button"
+          disabled={resend === 'sending' || wait > 0}
+          onClick={async () => {
+            setResend('sending');
+            setResendError(null);
+            const result = await resendConfirmation(email);
+            setResend(result.error || result.rateLimited ? 'idle' : 'sent');
+            if (result.error) setResendError(result.error);
+          }}
+          className="min-h-11 text-sm font-semibold text-gold-400 underline underline-offset-2 hover:text-gold-300 disabled:opacity-60 disabled:no-underline"
+        >
+          {wait > 0 ? `Resend available in ${wait}s` : resend === 'sent' ? 'Sent again. Check your email.' : 'Resend the link'}
+        </button>
+        {resendError && <p role="alert" className="text-sm text-stat-temp">{resendError}</p>}
+      </div>
       {onSwitchToSignIn && (
         <button
           type="button"
@@ -165,6 +197,7 @@ export function SignInForm({ onForgotPassword }: { onForgotPassword: () => void 
   const [error, setError] = useState<string | null>(null);
   const [unconfirmed, setUnconfirmed] = useState(false);
   const [resent, setResent] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const resendWait = useEmailCooldown('confirm', email, resent);
 
   const onSubmit = useCallback(
     async (event: React.FormEvent) => {
@@ -210,15 +243,20 @@ export function SignInForm({ onForgotPassword }: { onForgotPassword: () => void 
       {unconfirmed && (
         <button
           type="button"
-          disabled={resent === 'sending' || !email}
+          disabled={resent === 'sending' || !email || resendWait > 0}
           onClick={async () => {
             setResent('sending');
             const result = await resendConfirmation(email);
-            setResent(result.error ? 'failed' : 'sent');
+            setResent(result.error || result.rateLimited ? 'failed' : 'sent');
+            if (result.error) setError(result.error);
           }}
           className="min-h-11 text-sm font-semibold text-gold-400 underline underline-offset-2 hover:text-gold-300 disabled:opacity-60"
         >
-          {resent === 'sent' ? 'Link sent again. Check your email.' : resent === 'failed' ? 'Could not send. Try again.' : 'Resend the link'}
+          {resendWait > 0
+            ? `${resent === 'sent' ? 'Link sent. ' : ''}Resend available in ${resendWait}s`
+            : resent === 'failed'
+              ? 'Could not send. Try again.'
+              : 'Resend the link'}
         </button>
       )}
       <button type="submit" disabled={saving} className={submitClass}>
@@ -253,10 +291,12 @@ export function ForgotPasswordForm({
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'saving' | 'sent'>('idle');
   const [error, setError] = useState<string | null>(null);
+  const resetWait = useEmailCooldown('recovery', email, status);
 
   const onSubmit = useCallback(
     async (event: React.FormEvent) => {
       event.preventDefault();
+      if (status === 'saving') return;
       setStatus('saving');
       setError(null);
       const result = await requestPasswordReset(email, returnTo);
@@ -267,7 +307,7 @@ export function ForgotPasswordForm({
       }
       setStatus('sent');
     },
-    [email, requestPasswordReset, returnTo],
+    [email, requestPasswordReset, returnTo, status],
   );
 
   if (status === 'sent') {
@@ -306,8 +346,8 @@ export function ForgotPasswordForm({
         />
       </label>
       {error && <p role="alert" className="text-sm text-stat-temp">{error}</p>}
-      <button type="submit" disabled={status === 'saving'} className={submitClass}>
-        {status === 'saving' ? 'Sending…' : 'Send reset link'}
+      <button type="submit" disabled={status === 'saving' || resetWait > 0} className={submitClass}>
+        {status === 'saving' ? 'Sending…' : resetWait > 0 ? `Send again in ${resetWait}s` : 'Send reset link'}
       </button>
       <button
         type="button"

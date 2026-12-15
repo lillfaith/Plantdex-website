@@ -101,7 +101,15 @@ function configure(): SupabaseClient | null {
     }
   }
 
-  return createClient(url, anonKey);
+  /*
+   * THE SESSION OPTIONS ARE SPELLED OUT, NOT LEFT TO THE LIBRARY'S DEFAULTS. Everyday sign-in must not send email, and the thing that makes that true is that a
+   * verified player's session survives closing the app: it is stored on the device (localStorage; in the iOS app that is the WebView's own store, which
+   * persists across launches), refreshed automatically before it expires, and read back at the next launch (`getSession` in AuthProvider). A refresh token
+   * that is still valid signs the player in again with no password and no email. `detectSessionInUrl` stays on for the confirmation and recovery links.
+   */
+  return createClient(url, anonKey, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+  });
 }
 
 export const supabase: SupabaseClient | null = configure();

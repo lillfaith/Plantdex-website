@@ -6,6 +6,15 @@ import { supabase } from '@/lib/supabase-client';
 import { welcomeDebugLog } from '@/lib/first-run';
 import { clearPendingConfirmation, markPendingConfirmation } from '@/lib/pending-confirmation';
 import {
+  browserCooldownStorage,
+  cooldownRemainingS,
+  isEmailRateLimit,
+  RATE_LIMIT_MESSAGE,
+  startCooldown,
+  WAIT_MESSAGE,
+  type EmailKind,
+} from '@/lib/auth-email-limits';
+import {
   passwordResetRedirectUrl,
   signupConfirmRedirectUrl, emailLinkOrigin } from '@/lib/auth-redirect';
 
@@ -18,7 +27,7 @@ import {
  * here can assume a session exists during the static export's initial paint.
  */
 
-export type AuthResult = { error: string | null };
+export type AuthResult = { error: string | null; /** True when the error is a "wait before asking for another email" refusal (ours or Supabase's). */ rateLimited?: boolean };
 
 /**
  * Signup has three outcomes, not two, and the third is what the dashboard's "Confirm email"
@@ -56,6 +65,31 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 const NOT_CONFIGURED = 'Accounts are not set up on this deployment yet.';
+
+/**
+ * EVERY AUTH EMAIL GOES THROUGH HERE. Checks the device's own cooldown first (so a double tap, a second form or a reload cannot send twice), starts it the
+ * moment a request reaches the server, and words a server-side "too many emails" refusal as a wait rather than a failure. One request at a time per kind.
+ */
+const inFlight = new Set<EmailKind>();
+async function guardedEmail<T extends { error: { message: string; code?: string; status?: number } | null }>(
+  kind: EmailKind,
+  email: string,
+  send: () => Promise<T>,
+): Promise<{ result: T | null; refusal: AuthResult | null }> {
+  const storage = browserCooldownStorage();
+  const left = cooldownRemainingS(kind, email, Date.now(), storage);
+  if (left > 0) return { result: null, refusal: { error: WAIT_MESSAGE(left), rateLimited: true } };
+  if (inFlight.has(kind)) return { result: null, refusal: { error: null, rateLimited: true } };
+  inFlight.add(kind);
+  try {
+    startCooldown(kind, email, Date.now(), storage);
+    const result = await send();
+    if (isEmailRateLimit(result.error)) return { result, refusal: { error: RATE_LIMIT_MESSAGE, rateLimited: true } };
+    return { result, refusal: null };
+  } finally {
+    inFlight.delete(kind);
+  }
+}
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   // `supabase` is a module-level constant, known before the first render — an
@@ -115,11 +149,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // confirmation link falls back to whatever the dashboard's Site URL happens to
         // be, so the deployment's base path lives in a setting nobody is looking at
         // rather than in the code that already knows it.
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: signupConfirmRedirectUrl(emailLinkOrigin(window.location.origin), returnTo) },
-        });
+        const { result, refusal } = await guardedEmail('confirm', email, () =>
+          supabase!.auth.signUp({
+            email,
+            password,
+            options: { emailRedirectTo: signupConfirmRedirectUrl(emailLinkOrigin(window.location.origin), returnTo) },
+          }),
+        );
+        if (refusal || !result) return { error: refusal?.error ?? null, rateLimited: true, needsConfirmation: false };
+        const { data, error } = result;
         if (!error && data.session === null) markPendingConfirmation();
         return {
           error: error?.message ?? null,
@@ -132,12 +170,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       },
       async resendConfirmation(email) {
         if (!supabase) return { error: NOT_CONFIGURED };
-        const { error } = await supabase.auth.resend({
-          type: 'signup',
-          email,
-          options: { emailRedirectTo: signupConfirmRedirectUrl(emailLinkOrigin(window.location.origin)) },
-        });
-        return { error: error?.message ?? null };
+        const { result, refusal } = await guardedEmail('confirm', email, () =>
+          supabase!.auth.resend({
+            type: 'signup',
+            email,
+            options: { emailRedirectTo: signupConfirmRedirectUrl(emailLinkOrigin(window.location.origin)) },
+          }),
+        );
+        if (refusal || !result) return refusal ?? { error: null, rateLimited: true };
+        return { error: result.error?.message ?? null };
       },
       async signIn(email, password) {
         if (!supabase) return { error: NOT_CONFIGURED };
@@ -152,10 +193,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       },
       async requestPasswordReset(email, returnTo) {
         if (!supabase) return { error: NOT_CONFIGURED };
-        const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: passwordResetRedirectUrl(emailLinkOrigin(window.location.origin), returnTo),
-        });
-        return { error: error?.message ?? null };
+        const { result, refusal } = await guardedEmail('recovery', email, () =>
+          supabase!.auth.resetPasswordForEmail(email, {
+            redirectTo: passwordResetRedirectUrl(emailLinkOrigin(window.location.origin), returnTo),
+          }),
+        );
+        if (refusal || !result) return refusal ?? { error: null, rateLimited: true };
+        return { error: result.error?.message ?? null };
       },
       async updatePassword(password) {
         if (!supabase) return { error: NOT_CONFIGURED };

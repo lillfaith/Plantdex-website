@@ -55,8 +55,19 @@ export const SIGNUP_CONFIRM_PATH = '/account/';
  */
 export const NATIVE_EMAIL_LINK_ORIGIN = 'https://plantdex.online';
 
+/**
+ * `NEXT_PUBLIC_EMAIL_LINK_ORIGIN` lets a TEST build point its email links at a TEST website instead of the production one. Without it a TEST iPhone build
+ * sent its confirmation and reset links to plantdex.online, which talks to the PRODUCTION Supabase project and cannot exchange a TEST token. Only a bare
+ * https origin is accepted; anything else is ignored and the default applies.
+ */
+export function configuredEmailLinkOrigin(raw: string | undefined): string | null {
+  const value = (raw ?? '').trim().replace(/\/$/, '');
+  return /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(value) ? value : null;
+}
+
 export function emailLinkOrigin(pageOrigin: string): string {
-  return process.env.NEXT_PUBLIC_NATIVE_WRAPPER === 'on' ? NATIVE_EMAIL_LINK_ORIGIN : pageOrigin;
+  if (process.env.NEXT_PUBLIC_NATIVE_WRAPPER !== 'on') return pageOrigin;
+  return configuredEmailLinkOrigin(process.env.NEXT_PUBLIC_EMAIL_LINK_ORIGIN) ?? NATIVE_EMAIL_LINK_ORIGIN;
 }
 
 function absoluteUrl(origin: string, path: string): string {
