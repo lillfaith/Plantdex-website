@@ -52,7 +52,7 @@ describe('Look for These (World > Garden)', () => {
     const photos = read('src/lib/regional-photos.ts');
     expect(photos).toContain('photosFor(herbId)');
     expect(photos).toContain("source: 'card-art'");
-    expect(src).toContain('guidePhotos(herb.id)');
+    expect(src).toContain('guidePhotosForAll(');
   });
 });
 
