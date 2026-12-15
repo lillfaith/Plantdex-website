@@ -1,5 +1,5 @@
 import './world-header.css';
-import Link from 'next/link';
+import { WorldTabLink } from './WorldTabLink';
 
 export type WorldSection = 'garden' | 'seed-shelf' | 'habitats';
 
@@ -22,15 +22,9 @@ export function WorldHeader({ active }: { active: WorldSection }) {
         {WORLD_SECTIONS.map((section) => {
           const current = section.id === active;
           return (
-            <Link
-              key={section.id}
-              href={section.href}
-              aria-current={current ? 'page' : undefined}
-              className={`rc-tab ${current ? 'rc-tab--cur' : ''}`}
-              data-world-tab={section.id}
-            >
+            <WorldTabLink key={section.id} href={section.href} current={current} id={section.id}>
               {section.label}
-            </Link>
+            </WorldTabLink>
           );
         })}
       </nav>

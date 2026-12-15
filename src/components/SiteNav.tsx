@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { PlantdexIcon, type IconName } from './icons/PlantdexIcon';
+import { samePage, scrollToTop } from '@/lib/scroll-top';
 
 /**
  * Primary navigation: FIVE tabs (restore/v1 gate 1: the ORIGINAL live line icons and bar, five destinations, distinct central Scan): Home, Collection, Scan, Garden, Explore.
@@ -84,6 +85,11 @@ export function SiteNav() {
                   event.preventDefault();
                   window.scrollTo(0, 0);
                   window.location.reload();
+                } : active && samePage(pathname, link.href) ? (event) => {
+                  // TAPPING THE TAB YOU ARE ON (World on the Garden, Explore on Explore, ...) goes back to the top of the page. On a page deeper inside the tab
+                  // (Habitats under World, the Plant Library under Explore) the link navigates to the tab's own page, which opens at the top.
+                  event.preventDefault();
+                  scrollToTop();
                 } : undefined}
                 className={link.scan ? 'rn-tab rn-tab--scan' : 'rn-tab'}
               >
