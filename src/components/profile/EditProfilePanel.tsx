@@ -148,8 +148,9 @@ export function EditProfilePanel({
   };
 
   return (
-    <details id={EDIT_PROFILE_ID} className="field-panel group p-4 sm:p-5">
-      <summary className="cursor-pointer list-none">
+    <details id={EDIT_PROFILE_ID} className="field-panel group p-4 sm:p-5 [&:not([open])]:hidden">
+      {/* No visible tab (owner, 2026-12-15): the "Edit profile" button on the hero opens this panel in place. Closed, it takes no room; the summary stays for assistive tech. */}
+      <summary className="sr-only">
         <span className="flex min-h-11 items-center justify-between gap-2">
           <span className="flex items-center gap-1.5">
             <span
@@ -304,6 +305,13 @@ export function EditProfilePanel({
             className="inline-flex min-h-11 items-center rounded-xl bg-gold-500 px-4 text-sm font-bold text-violet-deep disabled:opacity-50"
           >
             {saving ? 'Saving…' : 'Save profile'}
+          </button>
+          <button
+            type="button"
+            onClick={(event) => event.currentTarget.closest('details')?.removeAttribute('open')}
+            className="inline-flex min-h-11 items-center rounded-xl border border-violet-600 px-4 text-sm font-semibold text-violet-200"
+          >
+            Close
           </button>
           <button
             type="button"

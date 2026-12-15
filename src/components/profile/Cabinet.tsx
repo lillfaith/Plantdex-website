@@ -35,9 +35,9 @@ export function Cabinet({ state, stats }: { state: HerbdexState; stats: ProfileS
   const habitatName = stats.topHabitat ? HABITAT_LABEL[stats.topHabitat.habitat] : undefined;
 
   return (
-    <details id="profile-cabinet" className="science-panel group scroll-mt-20 p-4 sm:p-5">
-      <summary className="cursor-pointer list-none">
-        <span className="flex min-h-11 flex-wrap items-center justify-between gap-x-2">
+    <details id="profile-cabinet" className="science-panel group scroll-mt-20 px-4 sm:px-5">
+      <summary className="tap-44 cursor-pointer list-none">
+        <span className="flex min-h-9 flex-wrap items-center justify-between gap-x-2">
           <span className="flex items-center gap-1.5">
             <span
               aria-hidden="true"
@@ -62,7 +62,7 @@ export function Cabinet({ state, stats }: { state: HerbdexState; stats: ProfileS
 
       <h2 className="sr-only">Frames and titles</h2>
 
-      <div className="mt-4 space-y-5">
+      <div className="mt-1 space-y-5">
         <div>
           <p className={`${MICRO_LABEL} text-violet-300`}>Avatar frames</p>
           <ul className="mt-2.5 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
@@ -136,7 +136,7 @@ export function Cabinet({ state, stats }: { state: HerbdexState; stats: ProfileS
         </div>
       </div>
 
-      <p className="mt-4 text-xs text-violet-400">
+      <p className="mt-4 pb-4 text-xs text-violet-400 sm:pb-5">
         Frames and titles are worked out from your collection every time this page loads, so
         anything you have already earned is here whether or not it existed when you earned it.
       </p>

@@ -154,6 +154,7 @@ describe('the profile page order and its Settings section', () => {
   it('follows the production order, ending in Settings', () => {
     const order = [
       '<ProfileHero',
+      '<EditProfilePanel',
       '<FieldRecord ',
       '<HabitatIdentity',
       '<FieldCardsHeld',
@@ -161,9 +162,8 @@ describe('the profile page order and its Settings section', () => {
       '<PinnedAchievements',
       '<AchievementsSection',
       '<RecentFinds',
-      '<GardenPreview',
-      '<EditProfilePanel',
       '<Cabinet',
+      '<GardenPreview',
       'Replay the guided tour',
       '<CommunityInvite',
       'id="profile-settings"',

@@ -126,6 +126,22 @@ export function ProfileView() {
         }
       />
 
+      {/*
+        RENDERED UNCONDITIONALLY, AT A FIXED POSITION. Saving re-renders the hero above this; an editor mounted inside a branch that changed would
+        be recreated underneath itself. It is hidden while closed and opened by the hero's "Edit profile" button, so it has no tab of its own.
+        It is disabled rather than removed while the stores load.
+      */}
+      <div className="mt-4 empty:hidden">
+        <EditProfilePanel
+          profile={stored}
+          state={state}
+          stats={stats}
+          onSave={save}
+          disabled={!ready}
+          error={error}
+        />
+      </div>
+
       {/* Clearance for the sidekick, which stands on the hero's floor and overlaps its bottom edge on a phone. */}
       <div className="mt-8 space-y-3 sm:mt-6">
         <FieldRecord stats={stats} />
@@ -157,26 +173,11 @@ export function ProfileView() {
 
       <div className="mt-7 space-y-3">
         <RecentFinds finds={stats.recentFinds} />
+        <Cabinet state={state} stats={stats} />
         {/* Room above for the sprites, which stand proud of the strip's top edge. */}
         <div className="pt-2">
           <GardenPreview entries={stats.gardenPreview} />
         </div>
-      </div>
-
-      <div className="mt-7 space-y-3">
-        {/*
-          RENDERED UNCONDITIONALLY, AT A FIXED POSITION. Saving re-renders the hero at the top of this page; an editor mounted inside a
-          branch that changed would be recreated underneath itself. It is disabled rather than removed while the stores load.
-        */}
-        <EditProfilePanel
-          profile={stored}
-          state={state}
-          stats={stats}
-          onSave={save}
-          disabled={!ready}
-          error={error}
-        />
-        <Cabinet state={state} stats={stats} />
       </div>
 
       {/* Replay the guided tour of the app. It reads and writes nothing of the collection. */}
