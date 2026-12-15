@@ -66,7 +66,7 @@ export function ReturningHome({ deck, creatures }: { deck?: ReactNode; creatures
   if (which === 'firstDiscovery') primary = { href: `/herbdex/${toLearn[0]!.id}`, label: `Learn ${toLearn[0]!.commonName}` };
   else if (which === 'mastery') primary = { href: '/scan', label: `Master ${toMaster[0]!.commonName}` };
   else if (which === 'learning') primary = { href: `/herbdex/${toLearn[0]!.id}`, label: `Learn ${toLearn[0]!.commonName}` };
-  else if (quest) primary = { href: quest.resumeHref, label: 'Continue Georgia Trail' };
+  else if (quest) primary = { href: quest.resumeHref, label: `Continue ${quest.name.replace(/ Habitat Trail$/, ' Trail')}` };
   else primary = { href: '/scan', label: 'Find a plant' };
 
   // The plant the headline names must be the plant the artwork shows: in the mastery state that is the card

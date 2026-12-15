@@ -38,8 +38,9 @@ describe('one availability check for the Georgia trail', () => {
     // Home chip, Explore/Habitats stamps and the "Current trail stop" tag all read useActiveQuest -> activeQuest
     expect(read('src/components/quests/useActiveQuest.ts')).toMatch(/activeQuest\(/);
     // plant note and Scan return link
-    expect(read('src/lib/quest-entry.ts')).toMatch(/enabled: boolean = georgiaQuestPreviewEnabled\(\)/);
-    expect(read('src/lib/quest-entry.ts')).toMatch(/const enabled = input\.enabled \?\? georgiaQuestPreviewEnabled\(\)/);
+    // one gate per trail: Georgia's own flag for Georgia, the state-trails flag for every other state
+    expect(read('src/lib/quest-entry.ts')).toMatch(/trailId === GEORGIA_TRAIL \? georgiaQuestPreviewEnabled\(\) : stateTrailsPreviewEnabled\(\)/);
+    expect(read('src/lib/quest-entry.ts')).toMatch(/input\.enabled \?\? trailGateOpen\(trailId\)/);
     expect(read('src/components/quests/QuestScanReturn.tsx')).toMatch(/useQuestOrigin/);
     expect(read('src/components/quests/useActiveQuest.ts')).toMatch(/parseQuestOrigin\(raw\)/);
   });

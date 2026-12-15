@@ -11,8 +11,12 @@ export function useActiveQuest(): ActiveQuest | null {
   const scope = useRegionScope();
   const { started, ready: regionReady } = useTrailStart(scope);
   const { state, ready } = useHerbdex();
+  // The most recently started trail that is not finished. Starting a second trail never resets the first; its progress is derived and stays.
   return useMemo(
-    () => (regionReady && ready ? activeQuest({ regionId: started.includes('us-ga') ? 'us-ga' : null, discoveries: state.discoveries }) : null),
+    () =>
+      regionReady && ready
+        ? ([...started].reverse().map((id) => activeQuest({ regionId: id, discoveries: state.discoveries })).find(Boolean) ?? null)
+        : null,
     [regionReady, ready, started, state.discoveries],
   );
 }
@@ -24,4 +28,11 @@ const search = () => (typeof window === 'undefined' ? '' : window.location.searc
 export function useQuestOrigin(): QuestOrigin | null {
   const raw = useSyncExternalStore(noop, search, () => '');
   return useMemo(() => parseQuestOrigin(raw), [raw]);
+}
+
+/** The trail the player most recently started (finished or not), for surfaces that name it: the plant profile's related goal. */
+export function useLatestStartedTrail(): string | null {
+  const scope = useRegionScope();
+  const { started, ready } = useTrailStart(scope);
+  return ready ? (started[started.length - 1] ?? null) : null;
 }

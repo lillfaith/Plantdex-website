@@ -38,7 +38,7 @@ export function HabitatTrailMap({
         {/* eslint-disable-next-line @next/next/no-img-element -- a static export, and the one place that needs nearest-neighbour scaling */}
         <img
           src={assetPath(src)}
-          alt="Pixel-art map of the Georgia habitats: a dirt path winding between woodland, meadow, a pond, a wayside and a small fenced garden."
+          alt={`Pixel-art map of the ${trail.name.replace(/ Habitat Trail$/, '')} habitat trail: a dirt path winding between woodland, meadow, a pond, a wayside and a small fenced garden.`}
           width={width}
           height={height}
           className="block h-full w-full"

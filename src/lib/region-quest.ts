@@ -1,6 +1,8 @@
 import { habitatsViewModel, type HabitatSection } from './habitat-view-model';
 import { EMPTY_PREFERENCE } from './region-preference';
+import { getCatalogueEntry } from './catalogue';
 import { regionById } from './regions';
+import { enabledStateTrail, stateCodeForTrailId } from './state-trails';
 
 /**
  * The Georgia Habitat Trail: ONE complete regional quest over the ORIGINAL 45 cards.
@@ -108,7 +110,7 @@ export function trailProgress(
   discoveries: Readonly<Record<string, unknown>>,
   regionId: string = GEORGIA,
 ): TrailProgress | null {
-  if (regionId !== GEORGIA) return null;
+  if (regionId !== GEORGIA) return stateTrailProgress(discoveries, regionId);
   const region = regionById(regionId);
   if (!region?.launched) return null;
 
@@ -156,5 +158,47 @@ export function trailProgress(
     uniqueCollected: [...unique.values()].filter(Boolean).length,
     uniqueTotal: unique.size,
     occasionalOnly,
+  };
+}
+
+/**
+ * Any other state's trail, measured the same way: a stop is done when ANY of its cards is in `discoveries`, a card may fill several stops, and
+ * unique cards are counted once. The definition comes from `state-trails.ts` (derived, behind the preview flag); no state is special-cased here.
+ */
+function stateTrailProgress(discoveries: Readonly<Record<string, unknown>>, trailId: string): TrailProgress | null {
+  const code = stateCodeForTrailId(trailId);
+  const def = code && code !== 'GA' ? enabledStateTrail(code) : null;
+  if (!def) return null;
+  const steps: TrailStep[] = [];
+  for (const stop of def.stops) {
+    const tiles: TrailTile[] = [];
+    for (const herbId of stop.herbIds) {
+      const entry = getCatalogueEntry(herbId);
+      if (!entry) continue;
+      tiles.push({
+        herbId,
+        commonName: entry.commonName,
+        cardNumber: entry.cardNumber,
+        collected: herbId in discoveries,
+        cardHref: `/herbdex/${herbId}`,
+      });
+    }
+    const collected = tiles.filter((t) => t.collected).length;
+    steps.push({ habitat: stop.habitat, label: stop.label, tiles, collected, done: collected > 0 });
+  }
+  const unique = new Map<string, boolean>();
+  for (const step of steps) for (const t of step.tiles) unique.set(t.herbId, t.collected);
+  const done = steps.filter((s) => s.done).length;
+  return {
+    questId: def.questId,
+    regionId: def.trailId,
+    regionName: def.stateName,
+    steps,
+    done,
+    total: steps.length,
+    complete: steps.length > 0 && done === steps.length,
+    uniqueCollected: [...unique.values()].filter(Boolean).length,
+    uniqueTotal: unique.size,
+    occasionalOnly: [],
   };
 }

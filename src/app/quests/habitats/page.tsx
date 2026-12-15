@@ -8,8 +8,8 @@ import { georgiaQuestPreviewEnabled } from '@/lib/region-quest';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 
 export const metadata: Metadata = {
-  title: 'Georgia Habitat Trail (preview)',
-  description: 'A preview of the Georgia habitat quest, for owner review.',
+  title: 'Habitat Trail (preview)',
+  description: 'A preview of the state habitat trails, for owner review.',
   robots: { index: false, follow: false },
 };
 
@@ -28,11 +28,11 @@ export default function GeorgiaTrailPage() {
       <TrackView event="quest_board_opened" />
       <header>
         <h1 className="font-display text-3xl leading-tight font-extrabold text-gold-plate sm:text-4xl">
-          Georgia Habitat Trail
+          Habitat Trail
         </h1>
         <p className="mt-3 max-w-xl text-base leading-relaxed text-violet-200">
-          One plant from each kind of habitat Georgia&apos;s records cover. Every plant on it is
-          a card from the original deck.
+          One plant from each kind of habitat your state&apos;s records cover. Every plant on it is
+          a Plantdex card.
         </p>
       </header>
       <div className="mt-8">
@@ -40,7 +40,7 @@ export default function GeorgiaTrailPage() {
       </div>
       <p className="mt-8 text-sm text-violet-300">
         <Link href="/quests" className="underline underline-offset-2 hover:text-gold-400">
-          Back to plants in Georgia
+          Back to plants in your state
         </Link>
       </p>
       <div className="mt-8">

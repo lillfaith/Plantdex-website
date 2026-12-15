@@ -16,7 +16,7 @@ import { PixelIsland } from '../game/PixelIsland';
 import { hasSprite } from '@/lib/plant-sprites';
 import { Insignia } from '../ui/Insignia';
 import { useQuestOrigin } from '../quests/useActiveQuest';
-import { backToTrailHref, questAdvance } from '@/lib/quest-entry';
+import { backToTrailHref, questAdvance, trailName } from '@/lib/quest-entry';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { CountUp } from './CountUp';
 import { haptic } from '@/lib/haptics';
@@ -235,7 +235,7 @@ export function DiscoveryCelebration({
   const { state: herbdexState, stageOf, ready } = useHerbdex();
   // Opened from the Georgia trail? Then the reward may say what the trail gained (only when it did) and offers the way back.
   const questOrigin = useQuestOrigin();
-  const questLine = questOrigin && result.awarded ? questAdvance(herbdexState.discoveries, herb.id)?.line ?? null : null;
+  const questLine = questOrigin && result.awarded ? questAdvance(herbdexState.discoveries, herb.id, questOrigin.trailId)?.line ?? null : null;
   // Across every collectible card, so finding an expansion card moves the count it is shown against.
   const { discovered: discoveredCount, total: collectibleTotal } = overallProgress(herbdexState);
   const inGarden = tracksMastery(herb.id);
@@ -708,7 +708,7 @@ export function DiscoveryCelebration({
             </p>
             {questLine && (
               <p className="mt-1 text-xs font-semibold text-violet-200" data-celebration-quest="true">
-                Georgia Habitat Trail: <b className="text-[#FFE45C]">{questLine}</b>
+                {questOrigin ? trailName(questOrigin.trailId) : null}: <b className="text-[#FFE45C]">{questLine}</b>
               </p>
             )}
           </section>

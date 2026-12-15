@@ -8,6 +8,7 @@
  */
 import { EVERYWHERE, type RegionSelection } from './region-selection';
 import { SPECIES_STATES, stateByCode, type SpeciesState } from './species-regions';
+import { enabledStateTrail } from './state-trails';
 
 /** Every state the species data covers, A to Z. */
 export const SELECTABLE_STATES: readonly SpeciesState[] = [...SPECIES_STATES].sort((a, b) => a.name.localeCompare(b.name));
@@ -36,5 +37,7 @@ export const TRAIL_STATES: Readonly<Record<string, { trailId: string; name: stri
 });
 
 export function trailForState(code: string | null | undefined): { trailId: string; name: string } | null {
-  return (code && TRAIL_STATES[code]) || null;
+  if (code && TRAIL_STATES[code]) return TRAIL_STATES[code]!;
+  const other = enabledStateTrail(code);
+  return other ? { trailId: other.trailId, name: other.name } : null;
 }

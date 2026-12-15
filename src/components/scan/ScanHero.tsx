@@ -13,8 +13,8 @@ import './scan-hero.css';
 export function ScanHero() {
   const origin = useQuestOrigin();
   const quest = useActiveQuest();
-  const step = origin && quest ? (quest.steps.find((s) => s.habitat === origin.habitat && !s.done) ?? quest.next) : null;
-  const objective = step ? `Georgia Trail · Find a ${step.label} plant` : null;
+  const step = origin && quest && quest.trailId === origin.trailId ? (quest.steps.find((s) => s.habitat === origin.habitat && !s.done) ?? quest.next) : null;
+  const objective = step ? `${quest?.name.replace(/ Habitat Trail$/, ' Trail')} · Find a ${step.label} plant` : null;
   return (
     <div className="scan-hero" data-scan-hero>
       {objective && (

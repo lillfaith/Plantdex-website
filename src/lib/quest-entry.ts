@@ -12,17 +12,39 @@
  */
 import { HABITATS } from './habitat';
 import { GEORGIA_TRAIL_ID, georgiaQuestPreviewEnabled, trailProgress, type TrailProgress } from './region-quest';
+import { stateCodeForTrailId, stateTrailsPreviewEnabled } from './state-trails';
+import { trailForState } from './state-selection';
+
+/** Georgia's stable trail id; every other state is `us-xx`. */
+export const GEORGIA_TRAIL = 'us-ga';
+/** Whether a trail's preview gate is open: Georgia's own flag for Georgia, the state-trails flag for the rest. */
+export function trailGateOpen(trailId: string): boolean {
+  return trailId === GEORGIA_TRAIL ? georgiaQuestPreviewEnabled() : stateTrailsPreviewEnabled();
+}
+/** The display name of a trail, resolved from its state ("Georgia Habitat Trail", "Montana Habitat Trail"); null when no such trail exists. */
+export function trailName(trailId: string): string | null {
+  const code = stateCodeForTrailId(trailId);
+  return code ? (trailForState(code)?.name ?? (trailId === GEORGIA_TRAIL ? 'Georgia Habitat Trail' : null)) : null;
+}
+/** Short chip name: "Georgia trail". */
+export function trailShortName(trailId: string): string | null {
+  const name = trailName(trailId);
+  return name ? name.replace(/ Habitat Trail$/, ' trail') : null;
+}
 
 type HabitatId = (typeof HABITATS)[number];
 
 export const QUEST_PARAM = 'quest';
 export const FROM_PARAM = 'from';
 export const GEORGIA_QUEST_SLUG = 'georgia-trail';
+/** The `?quest=` value for a trail: Georgia keeps its original slug so existing links work; every other state uses its trail id. */
+export const questSlug = (trailId: string): string => (trailId === GEORGIA_TRAIL ? GEORGIA_QUEST_SLUG : trailId);
 export const TRAIL_PATH = '/quests/habitats/';
 export const QUEST_BOARD_PATH = '/quests/';
 
 export interface ActiveQuest {
-  questId: typeof GEORGIA_TRAIL_ID;
+  questId: string;
+  trailId: string;
   name: string;
   done: number;
   total: number;
@@ -39,25 +61,29 @@ export interface ActiveQuest {
   resumeHref: string;
 }
 
+const questIdOf = (trailId: string): string => `region-quest:${trailId}:habitat-trail`;
 const isHabitat = (value: unknown): value is HabitatId => (HABITATS as readonly string[]).includes(value as string);
 
 /** Scan, opened from the trail. With a habitat, the way back lands on that habitat's section. */
-export function questScanHref(habitat?: string | null): string {
-  return `/scan/?${QUEST_PARAM}=${GEORGIA_QUEST_SLUG}${isHabitat(habitat) ? `&${FROM_PARAM}=${habitat}` : ''}`;
+export function questScanHref(habitat?: string | null, trailId: string = GEORGIA_TRAIL): string {
+  return `/scan/?${QUEST_PARAM}=${questSlug(trailId)}${isHabitat(habitat) ? `&${FROM_PARAM}=${habitat}` : ''}`;
 }
 
 export interface QuestOrigin {
-  questId: typeof GEORGIA_TRAIL_ID;
+  questId: string;
+  trailId: string;
   habitat: HabitatId | null;
 }
 
 /** Read the origin from a query string. Anything unrecognised, or the preview gate shut, is "not from a quest". */
-export function parseQuestOrigin(search: string, enabled: boolean = georgiaQuestPreviewEnabled()): QuestOrigin | null {
-  if (!enabled) return null;
+export function parseQuestOrigin(search: string, enabled?: boolean): QuestOrigin | null {
   const params = new URLSearchParams(search);
-  if (params.get(QUEST_PARAM) !== GEORGIA_QUEST_SLUG) return null;
+  const slug = params.get(QUEST_PARAM);
+  const trailId = slug === GEORGIA_QUEST_SLUG ? GEORGIA_TRAIL : slug && /^us-[a-z]{2}$/.test(slug) ? slug : null;
+  if (!trailId || stateCodeForTrailId(trailId) === null) return null;
+  if (!(enabled ?? trailGateOpen(trailId))) return null;
   const from = params.get(FROM_PARAM);
-  return { questId: GEORGIA_TRAIL_ID, habitat: isHabitat(from) ? from : null };
+  return { questId: questIdOf(trailId), trailId, habitat: isHabitat(from) ? from : null };
 }
 
 /** Back to the trail, at the habitat section the player left from when there is one. */
@@ -76,24 +102,29 @@ export function stepAnchor(habitat: string): string {
  * the trail is not complete. A finished trail is not resumable, so it offers no entry.
  */
 export function activeQuest(input: {
+  /** The started trail to resume (`us-ga`, `us-mt`, ...). The old name is kept because Georgia's callers pass it. */
   regionId: string | null | undefined;
   discoveries: Readonly<Record<string, unknown>>;
   enabled?: boolean;
 }): ActiveQuest | null {
-  const enabled = input.enabled ?? georgiaQuestPreviewEnabled();
-  if (!enabled || input.regionId !== 'us-ga') return null;
-  const progress = trailProgress(input.discoveries, 'us-ga');
+  const trailId = input.regionId;
+  if (!trailId) return null;
+  const enabled = input.enabled ?? trailGateOpen(trailId);
+  const name = trailName(trailId);
+  if (!enabled || !name) return null;
+  const progress = trailProgress(input.discoveries, trailId);
   if (!progress || progress.complete) return null;
   const open = progress.steps.find((step) => !step.done);
   const habitat = open && isHabitat(open.habitat) ? open.habitat : null;
   return {
-    questId: GEORGIA_TRAIL_ID,
-    name: 'Georgia Habitat Trail',
+    questId: progress.questId,
+    trailId,
+    name,
     done: progress.done,
     total: progress.total,
-    chipLabel: `Georgia trail · ${progress.done}/${progress.total}`,
-    ariaLabel: `Resume Georgia Habitat Trail, ${progress.done} of ${progress.total} habitats`,
-    next: open && habitat ? { habitat, label: open.label, action: `Find a ${open.label} plant`, scanHref: questScanHref(habitat) } : null,
+    chipLabel: `${trailShortName(trailId)} · ${progress.done}/${progress.total}`,
+    ariaLabel: `Resume ${name}, ${progress.done} of ${progress.total} habitats`,
+    next: open && habitat ? { habitat, label: open.label, action: `Find a ${open.label} plant`, scanHref: questScanHref(habitat, trailId) } : null,
     steps: progress.steps.filter((step) => isHabitat(step.habitat)).map((step) => ({ habitat: step.habitat as HabitatId, label: step.label, done: step.done })),
     trailHref: TRAIL_PATH,
     resumeHref: open && habitat ? `${TRAIL_PATH}#${stepAnchor(habitat)}` : TRAIL_PATH,
@@ -113,12 +144,12 @@ function stepsById(progress: TrailProgress) {
  * Did this find move the trail? Compares the trail with and without the herb, so it is true only when the card is new to the
  * trail. A repeat, a plant outside the Georgia survey, and a Field Card all return null, and the screen then shows no progress.
  */
-export function questAdvance(discoveriesAfter: Readonly<Record<string, unknown>>, herbId: string): QuestAdvance | null {
+export function questAdvance(discoveriesAfter: Readonly<Record<string, unknown>>, herbId: string, trailId: string = GEORGIA_TRAIL): QuestAdvance | null {
   if (!(herbId in discoveriesAfter)) return null;
   const { [herbId]: _omitted, ...rest } = discoveriesAfter;
   void _omitted;
-  const before = trailProgress(rest, 'us-ga');
-  const after = trailProgress(discoveriesAfter, 'us-ga');
+  const before = trailProgress(rest, trailId);
+  const after = trailProgress(discoveriesAfter, trailId);
   if (!before || !after) return null;
   const was = stepsById(before);
   const newlyDone: string[] = [];
@@ -151,10 +182,11 @@ export interface TrailStopsForPlant {
 export function trailStopsForPlant(
   herbId: string,
   discoveries: Readonly<Record<string, unknown>>,
-  enabled: boolean = georgiaQuestPreviewEnabled(),
+  enabled?: boolean,
+  trailId: string = GEORGIA_TRAIL,
 ): TrailStopsForPlant | null {
-  if (!enabled) return null;
-  const progress = trailProgress(discoveries, 'us-ga');
+  if (!(enabled ?? trailGateOpen(trailId))) return null;
+  const progress = trailProgress(discoveries, trailId);
   if (!progress) return null;
   const stops = progress.steps
     .filter((step) => isHabitat(step.habitat) && step.tiles.some((tile) => tile.herbId === herbId))

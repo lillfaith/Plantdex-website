@@ -8,14 +8,17 @@
  * Anyone who started that way keeps their trail: the legacy `us-ga` counts as started on read. Nothing is rewritten, so nothing is lost.
  */
 export const TRAIL_START_KEY = 'plantdex.trail-start.v1';
-const KNOWN_TRAILS: readonly string[] = ['us-ga'];
+import { stateCodeForTrailId } from './state-trails';
+
+/** A trail id is known when a trail exists for it: Georgia always, any other state only while its preview is on. Resolved on every read, so turning the preview off hides the rest without deleting what was stored. */
+const isKnownTrail = (id: string) => stateCodeForTrailId(id) !== null;
 
 export function parseStarted(raw: string | null): readonly string[] {
   if (raw === null) return [];
   try {
     const value: unknown = JSON.parse(raw);
     if (!Array.isArray(value)) return [];
-    return value.filter((id): id is string => typeof id === 'string' && KNOWN_TRAILS.includes(id));
+    return value.filter((id): id is string => typeof id === 'string' && /^us-[a-z]{2}$/.test(id));
   } catch {
     return [];
   }
@@ -25,11 +28,11 @@ export function parseStarted(raw: string | null): readonly string[] {
 export function startedTrails(raw: string | null, legacyRegionId: string | null): readonly string[] {
   const ids = new Set(parseStarted(raw));
   if (legacyRegionId === 'us-ga') ids.add('us-ga');
-  return [...ids];
+  return [...ids].filter(isKnownTrail);
 }
 
 export function withStarted(raw: string | null, trailId: string): string {
   const ids = new Set(parseStarted(raw));
-  if (KNOWN_TRAILS.includes(trailId)) ids.add(trailId);
+  if (isKnownTrail(trailId)) ids.add(trailId);
   return JSON.stringify([...ids]);
 }

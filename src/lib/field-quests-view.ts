@@ -48,8 +48,8 @@ export function fieldQuestsView(input: {
   const state = stateByCode(input.stateCode);
   const def = trailForState(state?.code);
   const startedHere = Boolean(def && input.started.includes(def.trailId));
-  const progress = def && startedHere ? trailProgress(input.discoveries, 'us-ga') : null;
-  const base = def ? trailProgress({}, 'us-ga') : null;
+  const progress = def && startedHere ? trailProgress(input.discoveries, def.trailId) : null;
+  const base = def ? trailProgress({}, def.trailId) : null;
   let trail: TrailView | null = null;
   let recommended: Habitat | null = null;
   if (def && base) {
@@ -73,14 +73,15 @@ export function fieldQuestsView(input: {
       stops,
       recommended,
       cta: tState === 'notStarted'
-        ? { label: 'Start Georgia Habitat Trail', href: null }
+        ? { label: `Start ${def.name}`, href: null }
         : tState === 'complete'
           ? { label: 'View completed trail', href: TRAIL_PATH }
-          : { label: `Find a ${openLabel} plant`, href: questScanHref(recommended) },
+          : { label: `Find a ${openLabel} plant`, href: questScanHref(recommended, def.trailId) },
     };
   }
-  const resume = !trail && input.started.includes('us-ga')
-    ? activeQuest({ regionId: 'us-ga', discoveries: input.discoveries, enabled: true })
+  // A trail in progress while the browsed state has none (or another one): a way back. The most recently started unfinished trail.
+  const resume = !trail
+    ? ([...input.started].reverse().map((id) => activeQuest({ regionId: id, discoveries: input.discoveries, enabled: true })).find(Boolean) ?? null)
     : null;
 
   // Plants recorded in the state (its own records, the confirmed ones), the recommended stop's first when this state's trail is under way.

@@ -32,7 +32,7 @@ export function habitatTrailView(input: { stateCode: string | null | undefined; 
   const state = stateByCode(input.stateCode);
   const def = trailForState(state?.code);
   if (!def) return null;
-  const progress = trailProgress(input.discoveries, 'us-ga');
+  const progress = trailProgress(input.discoveries, def.trailId);
   if (!progress) return null;
   const byHabitat = new Map(progress.steps.map((step) => [step.habitat, step]));
   const recommended = MAP_ORDER.find((habitat) => byHabitat.has(habitat) && !byHabitat.get(habitat)!.done) ?? null;

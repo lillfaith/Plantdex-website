@@ -35,7 +35,7 @@ describe('active quest', () => {
 
 describe('scan origin', () => {
   it('round-trips a habitat and rejects anything else', () => {
-    expect(parseQuestOrigin('?quest=georgia-trail&from=meadow', true)).toEqual({ questId: 'region-quest:us-ga:habitat-trail', habitat: 'meadow' });
+    expect(parseQuestOrigin('?quest=georgia-trail&from=meadow', true)).toEqual({ questId: 'region-quest:us-ga:habitat-trail', trailId: 'us-ga', habitat: 'meadow' });
     expect(parseQuestOrigin(questScanHref('wetland').split('?')[1]!, true)?.habitat).toBe('wetland');
     expect(parseQuestOrigin('?quest=georgia-trail&from=<script>', true)?.habitat).toBeNull();
     expect(parseQuestOrigin('?quest=other', true)).toBeNull();
@@ -45,8 +45,8 @@ describe('scan origin', () => {
     expect(parseQuestOrigin('?quest=georgia-trail&from=meadow', false)).toBeNull();
   });
   it('the way back lands on the habitat section the player left, or the trail top', () => {
-    expect(backToTrailHref({ questId: 'region-quest:us-ga:habitat-trail', habitat: 'wetland' })).toBe('/quests/habitats/#step-wetland');
-    expect(backToTrailHref({ questId: 'region-quest:us-ga:habitat-trail', habitat: null })).toBe('/quests/habitats/');
+    expect(backToTrailHref({ questId: 'region-quest:us-ga:habitat-trail', trailId: 'us-ga', habitat: 'wetland' })).toBe('/quests/habitats/#step-wetland');
+    expect(backToTrailHref({ questId: 'region-quest:us-ga:habitat-trail', trailId: 'us-ga', habitat: null })).toBe('/quests/habitats/');
   });
   it('the origin is display-only: ScanPanel never hands it to identification', () => {
     const panel = readFileSync(join(__dirname, '../components/scan/ScanPanel.tsx'), 'utf8');
