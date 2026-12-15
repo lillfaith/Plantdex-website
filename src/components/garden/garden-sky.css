@@ -37,9 +37,11 @@
 .d2-gscene[data-sky='dawn'] .d2-gscene__wx[data-phase='dawn'], .d2-gscene[data-sky='day'] .d2-gscene__wx[data-phase='day'],
 .d2-gscene[data-sky='dusk'] .d2-gscene__wx[data-phase='dusk'], .d2-gscene[data-sky='night'] .d2-gscene__wx[data-phase='night'] { opacity: 1; }
 .d2-gscene__wx[data-wx='partly'] { animation: wx-drift 48s steps(24) infinite alternate; }
+/* The overcast bank is drawn 6% wider than the scene so the same slow drift never uncovers an edge. */
+.d2-gscene__wx[data-wx='overcast'] { right: -6%; animation: wx-drift 60s steps(30) infinite alternate; }
 @keyframes wx-drift { from { transform: translateX(0); } to { transform: translateX(-6%); } }
 /* The drop tile is 13 art pixels tall and repeats down the 26-pixel strip; stepping it one tile down loops it without a seam. */
-.d2-gscene__rain { position: absolute; left: 0; right: 0; top: 0; height: calc(100% * 26 / 206); z-index: 0; pointer-events: none; image-rendering: pixelated; background: var(--drops) 0 0 / 100% 50% repeat-y; animation: wx-rain 1300ms steps(6) infinite; }
+.d2-gscene__rain { position: absolute; left: 0; right: 0; top: 0; height: calc(100% * 26 / 206); z-index: 0; pointer-events: none; image-rendering: pixelated; background: var(--drops) 0 0 / 100% 50% repeat-y; animation: wx-rain 650ms steps(13) infinite; }
 @keyframes wx-rain { from { background-position: 0 0; } to { background-position: 0 100%; } }
 /* Snow: sparse flakes drift down the same strip, slower and softer than rain. */
 .d2-gscene__flakes { position: absolute; left: 0; right: 0; top: 0; height: calc(100% * 26 / 206); z-index: 0; pointer-events: none; image-rendering: pixelated; background: var(--flakes) 0 0 / 100% 50% repeat-y; animation: wx-rain 4200ms steps(13) infinite; }

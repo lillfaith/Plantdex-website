@@ -5,7 +5,11 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties }
 import { CountUp } from '@/components/herbdex/CountUp';
 import '@/components/scan/restore-lane2.css';
 import Link from 'next/link';
+import Image from 'next/image';
 import { PlantSprite } from '@/components/PlantSprite';
+import { assetPath } from '@/lib/asset-path';
+import { FIELD_CARD_SLOTS, FIELD_CARDS_NAME } from '@/lib/field-cards';
+import { cardTopHref } from '@/lib/planting';
 import { PixelIsland } from '@/components/game/PixelIsland';
 import { gardenPlantHref } from '@/lib/card-reveal-beats';
 import { getCollectibleCard } from '@/lib/deck';
@@ -43,10 +47,17 @@ export interface MomentCopy {
  * label and blurb from `mastery.ts`, and the card name from the deck. Nothing here states an XP number (the moment never claims a payout) and
  * nothing implies a medicinal effect.
  */
+const fieldCardSlot = (ordinal: number) => FIELD_CARD_SLOTS.find((slot) => slot.ordinal === ordinal);
+const fieldCardName = (ordinal: number): string => fieldCardSlot(ordinal)?.card?.commonName ?? `Field Card ${ordinal}`;
+
 export function describeMoment(moment: EarnedMoment): MomentCopy {
   if (moment.kind === 'level-up') {
     const name = LEVELS.find((level) => level.level === moment.toLevel)?.name ?? null;
     return { kicker: 'Level up', title: `Level ${moment.toLevel}`, detail: name, short: `Level ${moment.toLevel}` };
+  }
+  if (moment.kind === 'field-card') {
+    const name = fieldCardName(moment.ordinal);
+    return { kicker: `${FIELD_CARDS_NAME} unlocked`, title: name, detail: 'Earned with XP, not found outdoors.', short: `${name} unlocked` };
   }
   const name = getCollectibleCard(moment.herbId)?.commonName ?? 'A card';
   return {
@@ -116,6 +127,31 @@ export interface Adventure { href: string; label: string; note: string }
 
 function Row({ moment, labelled, settled, onDismiss, adventure }: { moment: EarnedMoment; labelled: boolean; settled: boolean; onDismiss: () => void; adventure?: Adventure }) {
   const copy = describeMoment(moment);
+  if (moment.kind === 'field-card') {
+    /* A FIELD CARD IS ANNOUNCED ON ITS OWN, AFTER THE DISCOVERY SCREEN THAT EARNED THE XP: the card art, its name, and ONE way to open it. A slot with no card is named by ordinal and offers no link. */
+    const card = fieldCardSlot(moment.ordinal)?.card;
+    return (
+      <li className="earned-row" data-earned-kind="field-card" data-earned-final="true">
+        <span aria-hidden="true" className="earned-ribbon">{copy.kicker}</span>
+        {card && (
+          <div className="earned-final-art">
+            <span aria-hidden="true" className="earned-final-glow" />
+            {!settled && <Burst />}
+            <span className="card-frame block w-28 overflow-hidden rounded-lg shadow-card-lift">
+              <Image src={assetPath(card.thumb)} alt="" width={400} height={648} className="h-full w-full object-cover" />
+            </span>
+          </div>
+        )}
+        <p className="earned-title">{copy.title}</p>
+        <p className="earned-detail">{copy.detail}</p>
+        {card && (
+          <Link href={cardTopHref(card.id)} onClick={onDismiss} className="earned-cta">
+            View your Field Card
+          </Link>
+        )}
+      </li>
+    );
+  }
   const showSprite = moment.kind === 'mastery' && hasSprite(moment.herbId);
   if (moment.kind === 'mastery' && showSprite) {
     /* THE FINAL FORM: the flowering companion, large, on its island under a gold ribbon, with the real XP and ONE next step. */
@@ -204,7 +240,8 @@ function MomentCard({
   // there because the pending list is empty until the provider is ready.
   const [settled, setSettled] = useState(prefersReducedMotion);
   const touched = useRef(false);
-  const isLevel = moments.some((m) => m.kind === 'level-up');
+  // A Field Card is the bigger beat and carries a link, so it gets the longer hold, like a level-up.
+  const isLevel = moments.some((m) => m.kind === 'level-up' || m.kind === 'field-card');
 
   // The one haptic, on the real event. A no-op on iOS web and under reduced motion.
   const firstKind = moments[0]?.kind;
@@ -259,7 +296,7 @@ function MomentCard({
       onPointerDown={() => {
         touched.current = true;
       }}
-      className={`earned-card ${settled ? 'earned-settled' : ''} ${moments.some((m) => m.kind === 'mastery' && hasSprite(m.herbId)) ? 'earned-card--final' : ''}`}
+      className={`earned-card ${settled ? 'earned-settled' : ''} ${moments.some((m) => (m.kind === 'mastery' && hasSprite(m.herbId)) || m.kind === 'field-card') ? 'earned-card--final' : ''}`}
     >
       <div className="earned-head">
         <p className="earned-kicker">{headerKicker(moments)}</p>

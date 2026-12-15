@@ -344,9 +344,11 @@ describe('the celebration is one implementation, not two', () => {
      * its own onward step. The reward body above it stays shared — which is the entire reason
      * this is a prop rather than a second celebration component free to drift.
      */
-    expect(CELEBRATION).toContain("openProfileAnchor('herbal-knowledge')");
+    // "Learn my new card" opens the TOP of the card's own page (no mid-page anchor), so it is read from its first line.
+    expect(CELEBRATION).toContain('cardTopHref(herb.id)');
+    expect(CELEBRATION).not.toContain("openProfileAnchor('herbal-knowledge')");
 
-    const scroll = CELEBRATION.indexOf("openProfileAnchor('herbal-knowledge')");
+    const scroll = CELEBRATION.lastIndexOf('cardTopHref(herb.id)');
     const fallback = CELEBRATION.indexOf('{next ? (');
     expect(fallback, 'the footer must branch on `next`').toBeGreaterThan(-1);
     expect(

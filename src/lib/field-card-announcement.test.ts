@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { deriveEarnedMoments, fieldCardId } from './earned-moments';
+import { describeMoment } from '@/components/ui/EarnedMomentHost';
 import { readFileSync } from 'node:fs';
 import { FIELD_CARD_SLOTS, slotsCrossedBetween, slotsUnlockedAt } from './field-cards';
 import {
@@ -135,15 +137,16 @@ describe('the announcement is in the sequence, not on top of it', () => {
     expect(dialogs).toHaveLength(0);
   });
 
-  it('renders the unlock as a row beside the achievements', () => {
-    expect(code(CELEBRATION)).toMatch(/unlockedNow\.length > 0 && \(\s*<ul/);
-    expect(code(CELEBRATION)).toContain('animate-toast-in');
+  // THE ANNOUNCEMENT HAS ITS OWN SCREEN NOW: the discovery dialog no longer carries an inline line for it. The earned-moment host shows it after the dialog closes.
+  it('is announced by the earned-moment host after the dialog, not as a line inside it', () => {
+    expect(code(CELEBRATION)).not.toMatch(/unlockedNow\.length > 0 && \(\s*<ul/);
+    const host = readFileSync('src/components/ui/EarnedMomentHost.tsx', 'utf8');
+    expect(host).toContain("moment.kind === 'field-card'");
+    expect(host).toContain('View your Field Card');
   });
 
-  // A second live region would interrupt the first mid-sentence.
-  it('folds into the single existing screen-reader announcement', () => {
+  it('keeps one screen-reader live region in the dialog', () => {
     expect(code(CELEBRATION).match(/role="status"/g) ?? []).toHaveLength(1);
-    expect(code(CELEBRATION)).toMatch(/unlockedNow[\s\S]{0,200}commonName/);
   });
 
   it('derives the crossing instead of subscribing to a flag', () => {
@@ -153,6 +156,25 @@ describe('the announcement is in the sequence, not on top of it', () => {
   // An XP unlock is not a find. The dialog must not blur them in the same breath as a real
   // discovery.
   it('says the card was earned with XP rather than found', () => {
-    expect(CELEBRATION).toMatch(/Earned with XP, not found outdoors/);
+    expect(readFileSync('src/components/ui/EarnedMomentHost.tsx', 'utf8')).toMatch(/Earned with XP, not found outdoors/);
+  });
+});
+
+describe('the Field Card earned moment', () => {
+  const none = { level: 1, masteredIds: [] as string[] };
+  it('fires once for a slot the XP just reached, and not for one already held', () => {
+    const before = { ...none, fieldCardOrdinals: [] };
+    const after = { ...none, fieldCardOrdinals: [1] };
+    expect(deriveEarnedMoments(before, after, new Set()).map((m) => m.id)).toEqual([fieldCardId(1)]);
+    expect(deriveEarnedMoments(after, after, new Set())).toEqual([]);
+  });
+  it('is not replayed once announced, and a snapshot without the field is silent', () => {
+    expect(deriveEarnedMoments({ ...none, fieldCardOrdinals: [] }, { ...none, fieldCardOrdinals: [1] }, new Set([fieldCardId(1)]))).toEqual([]);
+    expect(deriveEarnedMoments(none, { ...none, fieldCardOrdinals: [1, 2] }, new Set())).toEqual([]);
+  });
+  it('names the card and the XP rule through describeMoment', () => {
+    const copy = describeMoment({ id: fieldCardId(1), kind: 'field-card', ordinal: 1 });
+    expect(copy.kicker).toBe('Field Cards unlocked');
+    expect(copy.detail).toBe('Earned with XP, not found outdoors.');
   });
 });

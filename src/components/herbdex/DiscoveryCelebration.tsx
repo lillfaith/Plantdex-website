@@ -20,7 +20,7 @@ import { backToTrailHref, questAdvance } from '@/lib/quest-entry';
 import { PlantdexIcon } from '../icons/PlantdexIcon';
 import { CountUp } from './CountUp';
 import { haptic } from '@/lib/haptics';
-import { FIELD_CARDS_NAME, slotsCrossedBetween } from '@/lib/field-cards';
+import { slotsCrossedBetween } from '@/lib/field-cards';
 import { FIELD_FRAMES } from '@/lib/field-frames';
 import { consumeJustUnlocked } from '@/lib/unlocked-field-cards';
 import { levelUpId } from '@/lib/earned-moments';
@@ -28,8 +28,7 @@ import { markAnnounced } from '@/lib/earned-moments-store';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { overallProgress } from '@/lib/collection-progress';
 import { REVEAL_BEATS, type RevealPhase } from '@/lib/card-reveal-beats';
-import { herbalismHref, plantingHref } from '@/lib/planting';
-import { openProfileAnchor } from '@/lib/profile-anchor';
+import { cardTopHref, plantingHref } from '@/lib/planting';
 
 /**
  * The discovery celebration: reveal, reward, progress.
@@ -112,6 +111,8 @@ export function DiscoveryCelebration({
    * player who most wants a way past them.
    */
   const [skipped, setSkipped] = useState(direct);
+  /** The companion can be tapped to turn around (a mirror turn, view only; it records nothing). */
+  const [turned, setTurned] = useState(false);
 
   const xpBefore = xpAfter - result.xpAwarded;
   const before = progressFromXp(xpBefore);
@@ -428,7 +429,7 @@ export function DiscoveryCelebration({
   // From a scan (`next` given) a collected card goes straight to the Garden: the plant's own generated seed packet is tipped into its bed and the sprite
   // pops up, the same animation as the Seed Shelf's "Plant in garden". Reading and learning the card is the secondary step (and the Garden's own prompt).
   const plantFromScan = Boolean(next) && inGarden;
-  const primaryHref = next ? (plantFromScan ? plantingHref(herb.id) : unlearned ? herbalismHref(herb.id) : next.href) : null;
+  const primaryHref = next ? (plantFromScan ? plantingHref(herb.id) : unlearned ? cardTopHref(herb.id) : next.href) : null;
 
   const footer = (
       <div className={`pd-cel-foot ${last ? 'pd-cel-foot--grouped' : ''}`} data-scrolls={last && scrolls ? 'true' : undefined} data-celebration-destinations="true">
@@ -449,18 +450,14 @@ export function DiscoveryCelebration({
                 {plantFromScan ? 'Plant it in your garden' : unlearned ? 'Learn my new card' : next.label} &rarr;
               </Link>
             ) : unlearned ? (
-              <button
-                type="button"
+              <Link
+                href={cardTopHref(herb.id)}
+                onClick={onClose}
                 data-celebration-primary="continue"
-                onClick={() => {
-                  onClose();
-                  // After the dialog has actually closed, or the scroll happens under a modal.
-                  requestAnimationFrame(() => openProfileAnchor('herbal-knowledge'));
-                }}
                 className="ff-btn ff-btn--reward ff-btn--block"
               >
                 Learn my new card &rarr;
-              </button>
+              </Link>
             ) : (
               <button type="button" data-celebration-primary="continue" onClick={onClose} className="ff-btn ff-btn--reward ff-btn--block">
                 Keep exploring
@@ -475,7 +472,7 @@ export function DiscoveryCelebration({
                   </Link>
                 )}
                 {plantFromScan && unlearned && (
-                  <Link href={herbalismHref(herb.id)} onClick={next?.onNavigate} className="pd-cel-quiet" data-celebration-learn="true">
+                  <Link href={cardTopHref(herb.id)} onClick={next?.onNavigate} className="pd-cel-quiet" data-celebration-learn="true">
                     Learn my new card
                   </Link>
                 )}
@@ -512,9 +509,6 @@ export function DiscoveryCelebration({
           ? ` Achievement unlocked: ${achievementIds.map((id) => getAchievement(id)?.name ?? id).join(', ')}.`
           : ''}
         {firstFrame ? ` Card frame unlocked: ${firstFrame.name}.` : ''}
-        {unlockedNow.length > 0
-          ? ` ${FIELD_CARDS_NAME} unlocked: ${unlockedNow.map((slot) => slot.card?.commonName ?? `Field Card ${slot.ordinal}`).join(', ')}.`
-          : ''}
       </p>
 
       {/* Header: progress dots, Skip, Close. In the flow, so it can never collide with the dialog's own padding. */}
@@ -590,9 +584,26 @@ export function DiscoveryCelebration({
             </h2>
             <div className="pd-cel-island mt-4" data-celebration-companion="true">
               <span aria-hidden="true" className="pd-cel-glow" />
-              <span className="pd-cel-companion">{companionArt}</span>
+              <span className="pd-cel-companion">
+                {companion === 'sprite' ? (
+                  <button
+                    type="button"
+                    className="pd-cel-turn"
+                    data-turned={turned ? 'true' : 'false'}
+                    onClick={() => setTurned((value) => !value)}
+                    aria-pressed={turned}
+                    aria-label={`Turn ${herb.commonName} around`}
+                    data-celebration-turn="true"
+                  >
+                    {companionArt}
+                  </button>
+                ) : (
+                  companionArt
+                )}
+              </span>
               <PixelIsland className="pd-cel-isle relative z-0" />
             </div>
+            {companion === 'sprite' && <p className="mt-2 text-xs text-violet-300">Tap your plant to turn it around.</p>}
             <p className="mt-3 text-sm font-semibold text-violet-100">
               {companion === 'sprite'
                 ? `${herb.commonName} joined your Garden.`
@@ -633,26 +644,7 @@ export function DiscoveryCelebration({
               </ul>
             )}
 
-            {/* Field Cards a threshold just opened: one moment with the rest, never a second dialog. A slot with no card is named by ordinal. */}
-            {unlockedNow.length > 0 && (
-              <ul className="mt-3 space-y-2">
-                {unlockedNow.map((slot) => (
-                  <li key={slot.ordinal} className="animate-toast-in ff-notice ff-notice--earned flex items-center gap-3 text-left">
-                    {slot.card && (
-                      <span className="card-frame block w-10 shrink-0 overflow-hidden rounded-lg shadow-card">
-                        <Image src={assetPath(slot.card.thumb)} alt="" width={400} height={648} className="h-full w-full object-cover" />
-                      </span>
-                    )}
-                    <span className="min-w-0">
-                      <p className="text-sm font-bold text-gold-300">
-                        <PlantdexIcon name="mastered" className="text-sm" /> {FIELD_CARDS_NAME} unlocked — {slot.card?.commonName ?? `Field Card ${slot.ordinal}`}
-                      </p>
-                      <p className="text-xs text-violet-200">Earned with XP, not found outdoors.</p>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
+            {/* A Field Card this find unlocked is announced on its own screen right after this one closes (EarnedMomentHost), not as a line in here. */}
 
             {/* A profile cosmetic with the existing equip action; never equipped automatically. */}
             {firstFrame && (

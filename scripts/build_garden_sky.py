@@ -137,12 +137,13 @@ def skyfx(stars) -> None:
 # deterministic: no libm, no random, the same bytes on every machine.
 TINT = {
     #            partly cloud, its shade   overcast band, highlight   rain band, highlight
-    'dawn':  {'cloud': ((255, 226, 232, 235), (240, 200, 220, 235)), 'over': ((112, 100, 130, 255), (134, 122, 152, 255)), 'rain': ((82, 70, 102, 255), (100, 88, 120, 255))},
-    'day':   {'cloud': ((255, 255, 255, 240), (221, 236, 245, 240)), 'over': ((98, 107, 135, 255), (122, 131, 158, 255)), 'rain': ((70, 77, 102, 255), (88, 96, 122, 255))},
-    'dusk':  {'cloud': ((214, 180, 224, 235), (176, 140, 200, 235)), 'over': ((104, 88, 128, 255), (126, 110, 150, 255)), 'rain': ((68, 54, 94, 255), (86, 72, 112, 255))},
-    'night': {'cloud': ((112, 102, 152, 235), (84, 76, 122, 235)), 'over': ((60, 54, 86, 255), (78, 70, 106, 255)), 'rain': ((42, 36, 66, 255), (58, 50, 84, 255))},
+    'dawn':  {'cloud': ((255, 226, 232, 235), (240, 200, 220, 235)), 'over': ((150, 160, 184, 255), (180, 188, 208, 255)), 'rain': ((116, 124, 150, 255), (140, 148, 174, 255))},
+    'day':   {'cloud': ((255, 255, 255, 240), (221, 236, 245, 240)), 'over': ((141, 158, 181, 255), (178, 194, 212, 255)), 'rain': ((100, 116, 142, 255), (126, 142, 168, 255))},
+    'dusk':  {'cloud': ((214, 180, 224, 235), (176, 140, 200, 235)), 'over': ((128, 128, 162, 255), (156, 156, 188, 255)), 'rain': ((92, 92, 124, 255), (116, 116, 148, 255))},
+    'night': {'cloud': ((112, 102, 152, 235), (84, 76, 122, 235)), 'over': ((66, 76, 106, 255), (88, 100, 132, 255)), 'rain': ((48, 56, 84, 255), (66, 74, 104, 255))},
 }
-DROP = (176, 208, 240, 255)
+DROP = (196, 224, 248, 255)
+DROP_TAIL = (150, 186, 226, 255)
 STRIP = 30  # rows of sky the weather bands may cover; the scenery art draws over everything below the ridge
 
 
@@ -150,18 +151,21 @@ PUFFS = [(8, 5, 16), (30, 11, 18), (55, 4, 20), (78, 12, 16), (100, 6, 18), (118
 
 
 def band(w, h, base, hi, ragged):
+    """An opaque grey-blue cloud bank: flat colour (no gradient), a slightly deeper underside in whole-pixel steps, and lighter dome-topped puffs."""
+    lo = tuple(max(0, int(c * 0.91)) for c in base[:3]) + (255,)
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     px = im.load()
     for x in range(w):
         # the band's lower edge sits behind the ridge; a blocky scallop keeps it a cloud rather than a rectangle
         bottom = STRIP - 1 + ((x // 4) % 3 if ragged else 0)
         for y in range(0, bottom + 1):
-            px[x, y] = base
-    # lighter puffs on a fixed lattice, each a two-row dome, so the band reads as stacked cloud and not as stripes
+            px[x, y] = lo if y >= STRIP - 6 else base
+    # lighter puffs on a fixed lattice, each a three-row dome, so the band reads as stacked cloud and not as stripes
     for cx, cy, wd in PUFFS:
-        for i, (dx, rw) in enumerate([(3, wd - 6), (0, wd)]):
+        for i, (dx, rw) in enumerate([(4, wd - 8), (2, wd - 4), (0, wd)]):
             for x in range(cx + dx, min(w, cx + dx + rw)):
-                px[x, cy + i] = hi
+                if cy + i < STRIP:
+                    px[x, cy + i] = hi
     return im
 
 
@@ -187,14 +191,16 @@ def weather_layers() -> None:
     # the rain-drop tile: 13 rows, repeated down the strip and stepped down one tile to loop; a few sparse drops, never a curtain
     tile = Image.new('RGBA', (w, 13), (0, 0, 0, 0))
     tp = tile.load()
-    for x, y in [(12, 1), (41, 7), (66, 3), (93, 9), (118, 5)]:
-        for dy in range(3):
-            tp[x, y + dy] = DROP
+    # slanted two-tone streaks (wind-blown), spread over the whole width on a fixed lattice; each is 4 art pixels long, brighter at the head
+    for x, y in [(6, 0), (17, 6), (28, 2), (39, 9), (50, 4), (61, 11), (72, 1), (83, 7), (94, 3), (105, 10), (116, 5), (124, 12), (33, 8), (88, 12)]:
+        for k in range(4):
+            tx, ty = x + 3 - k, (y + k) % 13
+            tp[min(w - 1, tx), ty] = DROP if k < 2 else DROP_TAIL
     tile.save(ENV / 'garden22-wx-drops.png', optimize=True)
     extra_layers(w, h)
 
 
-THUNDER = {'dawn': ((62, 50, 84, 255), (80, 68, 102, 255)), 'day': ((52, 58, 82, 255), (68, 75, 100, 255)), 'dusk': ((52, 40, 78, 255), (70, 56, 96, 255)), 'night': ((32, 27, 54, 255), (46, 40, 72, 255))}
+THUNDER = {'dawn': ((96, 100, 128, 255), (120, 124, 152, 255)), 'day': ((84, 98, 124, 255), (108, 122, 148, 255)), 'dusk': ((78, 76, 108, 255), (100, 98, 130, 255)), 'night': ((40, 46, 72, 255), (56, 64, 92, 255))}
 SNOWBAND = {'dawn': ((140, 124, 160, 255), (162, 148, 182, 255)), 'day': ((136, 148, 174, 255), (160, 172, 198, 255)), 'dusk': ((126, 108, 154, 255), (148, 130, 176, 255)), 'night': ((86, 80, 116, 255), (106, 100, 136, 255))}
 WINDCLOUD = {'dawn': ((255, 226, 232, 235), (240, 200, 220, 235)), 'day': ((255, 255, 255, 240), (221, 236, 245, 240)), 'dusk': ((214, 180, 224, 235), (176, 140, 200, 235)), 'night': ((112, 102, 152, 235), (84, 76, 122, 235))}
 

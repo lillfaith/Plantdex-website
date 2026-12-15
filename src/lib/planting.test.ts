@@ -5,7 +5,7 @@ import { buildGarden } from './garden';
 import { collectibleCardsInDeckOrder } from './deck';
 import { getCatalogueEntry } from './catalogue';
 import { emptyState } from './herbdex-state';
-import { herbalismHref, packetForSpecies, phaseAt, PLANTING_MS, PLANTING_TIMELINE, plantingFromSearch, plantingHref, SEED_COUNT, SEED_FALL_MS, seedStartMs, revealFromSearch, REVEAL_MS } from './planting';
+import { cardTopHref, herbalismHref, packetForSpecies, phaseAt, PLANTING_MS, PLANTING_TIMELINE, plantingFromSearch, plantingHref, SEED_COUNT, SEED_FALL_MS, seedStartMs, revealFromSearch, REVEAL_MS } from './planting';
 import { normalizeName } from './plant-match';
 import { packetRecipe } from './seed-packet';
 import { mintablePacketInput } from './species-identity';
@@ -130,5 +130,12 @@ describe('it saves and awards nothing, and cannot plant twice', () => {
   it('a plant with pending art keeps a planted seed in its bed', () => {
     expect(garden).toContain('planted seed, art coming soon');
     expect(garden).toContain('className="d2-gscene__seed"');
+  });
+});
+
+describe('cardTopHref', () => {
+  it('is the card page itself, with no anchor, so "Learn my new card" starts at the top', () => {
+    expect(cardTopHref('taraxacum-officinale')).toBe('/herbdex/taraxacum-officinale');
+    expect(cardTopHref('taraxacum-officinale')).not.toContain('#');
   });
 });

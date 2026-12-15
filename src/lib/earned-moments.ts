@@ -1,5 +1,6 @@
 import type { HerbdexState } from './types';
 import { progressFromState } from './progression';
+import { slotsUnlockedAt } from './field-cards';
 
 /**
  * EARNED MOMENTS: a level-up or a mastery, derived from the
@@ -12,20 +13,25 @@ import { progressFromState } from './progression';
  */
 export type EarnedMoment =
   | { id: string; kind: 'level-up'; fromLevel: number; toLevel: number }
-  | { id: string; kind: 'mastery'; herbId: string };
+  | { id: string; kind: 'mastery'; herbId: string }
+  | { id: string; kind: 'field-card'; ordinal: number };
 
 export interface EarnedSnapshot {
   level: number;
   masteredIds: readonly string[];
+  /** The Field Card slots this XP has reached (derived from XP, never stored). Optional so a snapshot built without it announces nothing. */
+  fieldCardOrdinals?: readonly number[];
 }
 
 export const levelUpId = (toLevel: number): string => `level-up:${toLevel}`;
 export const masteryId = (herbId: string): string => `mastery:${herbId}`;
+export const fieldCardId = (ordinal: number): string => `field-card:${ordinal}`;
 
 export function snapshotOf(state: HerbdexState): EarnedSnapshot {
   return {
     level: progressFromState(state).level,
     masteredIds: Object.keys(state.mastered).sort(),
+    fieldCardOrdinals: slotsUnlockedAt(progressFromState(state).xp).map((slot) => slot.ordinal),
   };
 }
 
@@ -53,6 +59,14 @@ export function deriveEarnedMoments(
     }
   }
 
+  // A Field Card the player's XP has just reached: one moment per slot, announced AFTER the discovery screen that earned the XP (the host waits while a dialog is open).
+  if (prev.fieldCardOrdinals && next.fieldCardOrdinals) {
+    const had = new Set(prev.fieldCardOrdinals);
+    for (const ordinal of next.fieldCardOrdinals) {
+      if (!had.has(ordinal)) moments.push({ id: fieldCardId(ordinal), kind: 'field-card', ordinal });
+    }
+  }
+
   return moments.filter((moment) => !announced.has(moment.id));
 }
 
@@ -61,5 +75,6 @@ export function mergeForward(a: EarnedSnapshot, b: EarnedSnapshot): EarnedSnapsh
   return {
     level: Math.max(a.level, b.level),
     masteredIds: [...new Set([...a.masteredIds, ...b.masteredIds])],
+    fieldCardOrdinals: [...new Set([...(a.fieldCardOrdinals ?? []), ...(b.fieldCardOrdinals ?? [])])].sort((x, y) => x - y),
   };
 }

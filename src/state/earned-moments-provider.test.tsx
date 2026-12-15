@@ -244,14 +244,14 @@ describe('earned moments through the mounted HerbdexProvider', () => {
     c.arm(bigger, { masteredIds: [mastered], completedResearchIds: [task], newAchievementIds: [] });
     await poke();
     await flush();
-    expect(ids().sort()).toEqual([levelUpId(finalLevel), `mastery:${mastered}`].sort());
+    expect(ids().filter((id) => !id.startsWith('field-card:')).sort()).toEqual([levelUpId(finalLevel), `mastery:${mastered}`].sort());
     const levelUps = ctx.earnedMoments.filter((x) => x.kind === 'level-up');
     expect(levelUps).toHaveLength(1);
 
     act(() => markAnnounced([levelUpId(finalLevel)]));
     expect(ids().some((id) => id.startsWith('level-up:'))).toBe(false);
     // The research completion that arrived with them pays silently and is never a moment.
-    expect(ids()).toEqual([`mastery:${mastered}`]);
+    expect(ids().filter((id) => !id.startsWith('field-card:'))).toEqual([`mastery:${mastered}`]);
   });
 
   it('(h) acknowledging a moment removes it and it never returns', async () => {

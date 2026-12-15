@@ -3,13 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { OPEN_PROFILE_ANCHOR_EVENT, openProfileAnchor } from './profile-anchor';
 
 describe('opening a section inside a plant-profile tab', () => {
-  it('"Learn this card" and the celebration go through the one door, which opens the tab and then scrolls', () => {
+  it('"Learn this card" goes through the one door, which opens the tab and then scrolls', () => {
     const tabs = readFileSync('src/components/herbdex/ProfileTabs.tsx', 'utf8');
     expect(tabs).toContain("document.addEventListener('click', onClick)"); // next/link pushState fires no hashchange; this hears the link itself
     expect(tabs).toContain('OPEN_PROFILE_ANCHOR_EVENT');
     expect(tabs).toContain("addEventListener('hashchange', fromHash)");
     expect(tabs).toMatch(/setActive\(wanted\);[\s\S]*requestAnimationFrame/); // the tab is switched before the scroll
-    expect(readFileSync('src/components/herbdex/DiscoveryCelebration.tsx', 'utf8')).toContain("openProfileAnchor('herbal-knowledge')");
+    // The celebration's "Learn my new card" now opens the TOP of the card page, so it no longer needs the anchor door.
+    expect(readFileSync('src/components/herbdex/DiscoveryCelebration.tsx', 'utf8')).toContain('cardTopHref(herb.id)');
   });
   it('dispatches a window event carrying the anchor id, and is inert without a window', () => {
     const seen: string[] = [];

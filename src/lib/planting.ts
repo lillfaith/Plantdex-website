@@ -62,6 +62,11 @@ export function herbalismHref(herbId: string): string {
   return `/herbdex/${herbId}#herbal-knowledge`;
 }
 
+/** The top of the species' own card page: where "Learn my new card" lands, so the card is read from its first line and not from a mid-page tab. */
+export function cardTopHref(herbId: string): string {
+  return `/herbdex/${herbId}`;
+}
+
 /** A catalogue id from `?planting=`, or null. Anything else is "not a planting visit". */
 export function plantingFromSearch(search: string): string | null {
   const id = new URLSearchParams(search).get(PLANTING_PARAM);
