@@ -1,0 +1,586 @@
+{
+ "taxon": {
+  "id": 129196,
+  "name": "Rosa carolina",
+  "rank": "species",
+  "wikipedia": "http://en.wikipedia.org/wiki/Rosa_carolina"
+ },
+ "photos": [
+  {
+   "photo_id": 445214273,
+   "observation_id": 249094764,
+   "observation_url": "https://www.inaturalist.org/observations/249094764",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-10-25",
+   "place": "Monson Rd, Monson, MA, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/445214273/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/445214273/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/445214273/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 445214293,
+   "observation_id": 249094764,
+   "observation_url": "https://www.inaturalist.org/observations/249094764",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-10-25",
+   "place": "Monson Rd, Monson, MA, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/445214293/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/445214293/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/445214293/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 290617798,
+   "observation_id": 167745804,
+   "observation_url": "https://www.inaturalist.org/observations/167745804",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-06-16",
+   "place": "Prince William County, VA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/290617798/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/290617798/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/290617798/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1102,
+    "height": 1142
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 290617785,
+   "observation_id": 167745804,
+   "observation_url": "https://www.inaturalist.org/observations/167745804",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-06-16",
+   "place": "Prince William County, VA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/290617785/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/290617785/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/290617785/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1292,
+    "height": 1661
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 8882750,
+   "observation_id": 6948919,
+   "observation_url": "https://www.inaturalist.org/observations/6948919",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2017-07-06",
+   "place": "11-105 Riverview Drive Coventry, CT 06238",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/8882750/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/8882750/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/8882750/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 8882754,
+   "observation_id": 6948919,
+   "observation_url": "https://www.inaturalist.org/observations/6948919",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2017-07-06",
+   "place": "11-105 Riverview Drive Coventry, CT 06238",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/8882754/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/8882754/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/8882754/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 8882757,
+   "observation_id": 6948919,
+   "observation_url": "https://www.inaturalist.org/observations/6948919",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2017-07-06",
+   "place": "11-105 Riverview Drive Coventry, CT 06238",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/8882757/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/8882757/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/8882757/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 201861240,
+   "observation_id": 119413651,
+   "observation_url": "https://www.inaturalist.org/observations/119413651",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-05-27",
+   "place": "Daniel Boone National Forest, Whitley City, KY, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/201861240/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/201861240/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/201861240/medium.jpg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1879
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 204936807,
+   "observation_id": 121125664,
+   "observation_url": "https://www.inaturalist.org/observations/121125664",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-06-09",
+   "place": "Saline Township, MO, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/204936807/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/204936807/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/204936807/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1356,
+    "height": 1538
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 80271553,
+   "observation_id": 50552365,
+   "observation_url": "https://www.inaturalist.org/observations/50552365",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-06-22",
+   "place": "Carol Stream, IL, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/80271553/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/80271553/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/80271553/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 80271580,
+   "observation_id": 50552365,
+   "observation_url": "https://www.inaturalist.org/observations/50552365",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-06-22",
+   "place": "Carol Stream, IL, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/80271580/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/80271580/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/80271580/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 80271613,
+   "observation_id": 50552365,
+   "observation_url": "https://www.inaturalist.org/observations/50552365",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-06-22",
+   "place": "Carol Stream, IL, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/80271613/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/80271613/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/80271613/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 398006884,
+   "observation_id": 224551374,
+   "observation_url": "https://www.inaturalist.org/observations/224551374",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-06-22",
+   "place": "Angell, Ann Arbor, MI, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/398006884/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/398006884/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/398006884/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1537,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 313548844,
+   "observation_id": 180042700,
+   "observation_url": "https://www.inaturalist.org/observations/180042700",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-08-24",
+   "place": "Bennett St, Wadesboro, NC, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/313548844/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/313548844/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/313548844/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1537,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 313548882,
+   "observation_id": 180042700,
+   "observation_url": "https://www.inaturalist.org/observations/180042700",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-08-24",
+   "place": "Bennett St, Wadesboro, NC, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/313548882/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/313548882/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/313548882/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 313548933,
+   "observation_id": 180042700,
+   "observation_url": "https://www.inaturalist.org/observations/180042700",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-08-24",
+   "place": "Bennett St, Wadesboro, NC, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/313548933/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/313548933/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/313548933/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 520343940,
+   "observation_id": 289307270,
+   "observation_url": "https://www.inaturalist.org/observations/289307270",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-06-13",
+   "place": "Cilti Trails, Martinsville, IN, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/520343940/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/520343940/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/520343940/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 131403250,
+   "observation_id": 80186774,
+   "observation_url": "https://www.inaturalist.org/observations/80186774",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-05-23",
+   "place": "Blewett Falls Rd, Rockingham, NC, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/131403250/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/131403250/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/131403250/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 131403379,
+   "observation_id": 80186774,
+   "observation_url": "https://www.inaturalist.org/observations/80186774",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-05-23",
+   "place": "Blewett Falls Rd, Rockingham, NC, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/131403379/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/131403379/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/131403379/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 131403438,
+   "observation_id": 80186774,
+   "observation_url": "https://www.inaturalist.org/observations/80186774",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-05-23",
+   "place": "Blewett Falls Rd, Rockingham, NC, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/131403438/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/131403438/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/131403438/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 192619255,
+   "observation_id": 114045338,
+   "observation_url": "https://www.inaturalist.org/observations/114045338",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-04-30",
+   "place": "Reston, VA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/192619255/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/192619255/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/192619255/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1638,
+    "height": 1609
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 192619204,
+   "observation_id": 114045338,
+   "observation_url": "https://www.inaturalist.org/observations/114045338",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-04-30",
+   "place": "Reston, VA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/192619204/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/192619204/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/192619204/medium.jpg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 395457670,
+   "observation_id": 223204359,
+   "observation_url": "https://www.inaturalist.org/observations/223204359",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-06-16",
+   "place": "Union Township, PA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/395457670/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/395457670/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/395457670/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 395457946,
+   "observation_id": 223204359,
+   "observation_url": "https://www.inaturalist.org/observations/223204359",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-06-16",
+   "place": "Union Township, PA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/395457946/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/395457946/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/395457946/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rosa carolina",
+   "taxon_id": 129196,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  }
+ ]
+}

@@ -1,0 +1,586 @@
+{
+ "taxon": {
+  "id": 54764,
+  "name": "Rhus glabra",
+  "rank": "species",
+  "wikipedia": "http://en.wikipedia.org/wiki/Rhus_glabra"
+ },
+ "photos": [
+  {
+   "photo_id": 84041520,
+   "observation_id": 52855427,
+   "observation_url": "https://www.inaturalist.org/observations/52855427",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-07-12",
+   "place": "Middlesex County, ON, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/84041520/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/84041520/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/84041520/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 84041579,
+   "observation_id": 52855427,
+   "observation_url": "https://www.inaturalist.org/observations/52855427",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-07-12",
+   "place": "Middlesex County, ON, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/84041579/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/84041579/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/84041579/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 273263167,
+   "observation_id": 158100336,
+   "observation_url": "https://www.inaturalist.org/observations/158100336",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-04-28",
+   "place": "Worcester, Massachusetts, United States",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/273263167/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/273263167/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/273263167/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 273263251,
+   "observation_id": 158100336,
+   "observation_url": "https://www.inaturalist.org/observations/158100336",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-04-28",
+   "place": "Worcester, Massachusetts, United States",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/273263251/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/273263251/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/273263251/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 157953195,
+   "observation_id": 95170236,
+   "observation_url": "https://www.inaturalist.org/observations/95170236",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-09-12",
+   "place": "Okanagan-Similkameen, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/157953195/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/157953195/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/157953195/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 157953245,
+   "observation_id": 95170236,
+   "observation_url": "https://www.inaturalist.org/observations/95170236",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-09-12",
+   "place": "Okanagan-Similkameen, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/157953245/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/157953245/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/157953245/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 157953332,
+   "observation_id": 95170236,
+   "observation_url": "https://www.inaturalist.org/observations/95170236",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-09-12",
+   "place": "Okanagan-Similkameen, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/157953332/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/157953332/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/157953332/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 43332615,
+   "observation_id": 27824100,
+   "observation_url": "https://www.inaturalist.org/observations/27824100",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-06-28",
+   "place": "72701, Fayetteville, AR, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/43332615/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/43332615/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/43332615/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 92726149,
+   "observation_id": 58099387,
+   "observation_url": "https://www.inaturalist.org/observations/58099387",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-08-30",
+   "place": "Warr Acres, OK 73132, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/92726149/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/92726149/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/92726149/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1152,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 539550392,
+   "observation_id": 299488200,
+   "observation_url": "https://www.inaturalist.org/observations/299488200",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-19",
+   "place": "Erie County, PA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/539550392/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/539550392/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/539550392/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 539550397,
+   "observation_id": 299488200,
+   "observation_url": "https://www.inaturalist.org/observations/299488200",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-19",
+   "place": "Erie County, PA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/539550397/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/539550397/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/539550397/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 539550419,
+   "observation_id": 299488200,
+   "observation_url": "https://www.inaturalist.org/observations/299488200",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-19",
+   "place": "Erie County, PA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/539550419/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/539550419/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/539550419/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 539550445,
+   "observation_id": 299488200,
+   "observation_url": "https://www.inaturalist.org/observations/299488200",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-19",
+   "place": "Erie County, PA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/539550445/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/539550445/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/539550445/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 283519259,
+   "observation_id": 163892106,
+   "observation_url": "https://www.inaturalist.org/observations/163892106",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-26",
+   "place": "Secondary Road 1759, Lilesville, NC, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/283519259/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/283519259/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/283519259/medium.jpg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 283519400,
+   "observation_id": 163892106,
+   "observation_url": "https://www.inaturalist.org/observations/163892106",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-26",
+   "place": "Secondary Road 1759, Lilesville, NC, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/283519400/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/283519400/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/283519400/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 283519535,
+   "observation_id": 163892106,
+   "observation_url": "https://www.inaturalist.org/observations/163892106",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-26",
+   "place": "Secondary Road 1759, Lilesville, NC, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/283519535/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/283519535/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/283519535/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 283519606,
+   "observation_id": 163892106,
+   "observation_url": "https://www.inaturalist.org/observations/163892106",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-26",
+   "place": "Secondary Road 1759, Lilesville, NC, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/283519606/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/283519606/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/283519606/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 731151159,
+   "observation_id": 398566477,
+   "observation_url": "https://www.inaturalist.org/observations/398566477",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2026-09-08",
+   "place": "Aynsley Cir, Billerica, MA, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/731151159/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/731151159/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/731151159/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 731151179,
+   "observation_id": 398566477,
+   "observation_url": "https://www.inaturalist.org/observations/398566477",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2026-09-08",
+   "place": "Aynsley Cir, Billerica, MA, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/731151179/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/731151179/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/731151179/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 285595355,
+   "observation_id": 165020731,
+   "observation_url": "https://www.inaturalist.org/observations/165020731",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-25",
+   "place": "Kootenay Boundary, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/285595355/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/285595355/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/285595355/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 285595461,
+   "observation_id": 165020731,
+   "observation_url": "https://www.inaturalist.org/observations/165020731",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-25",
+   "place": "Kootenay Boundary, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/285595461/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/285595461/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/285595461/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 285642996,
+   "observation_id": 165046428,
+   "observation_url": "https://www.inaturalist.org/observations/165046428",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-25",
+   "place": "Okanagan-Similkameen, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/285642996/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/285642996/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/285642996/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 264071317,
+   "observation_id": 152933158,
+   "observation_url": "https://www.inaturalist.org/observations/152933158",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2015-07-19",
+   "place": "Roberts County, SD, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/264071317/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/264071317/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/264071317/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 161595400,
+   "observation_id": 97196588,
+   "observation_url": "https://www.inaturalist.org/observations/97196588",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-06-23",
+   "place": "Thompson-Nicola, British Columbia, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/161595400/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/161595400/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/161595400/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Rhus glabra",
+   "taxon_id": 54764,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  }
+ ]
+}

@@ -1,0 +1,586 @@
+{
+ "taxon": {
+  "id": 126887,
+  "name": "Berberis aquifolium",
+  "rank": "species",
+  "wikipedia": "http://en.wikipedia.org/wiki/Mahonia_aquifolium"
+ },
+ "photos": [
+  {
+   "photo_id": 324559166,
+   "observation_id": 185800736,
+   "observation_url": "https://www.inaturalist.org/observations/185800736",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-10-01",
+   "place": "Western, Eugene, OR, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/324559166/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/324559166/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/324559166/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 946,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 185773645,
+   "observation_id": 110151949,
+   "observation_url": "https://www.inaturalist.org/observations/110151949",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-04-01",
+   "place": "Lane County, OR, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/185773645/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/185773645/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/185773645/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1365
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 261637351,
+   "observation_id": 151621311,
+   "observation_url": "https://www.inaturalist.org/observations/151621311",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-03-19",
+   "place": "24020 Ranica BG, Italia",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/261637351/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/261637351/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/261637351/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 16702958,
+   "observation_id": 11686614,
+   "observation_url": "https://www.inaturalist.org/observations/11686614",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2018-04-28",
+   "place": "Los Alamos County, NM 87544, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/16702958/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/16702958/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/16702958/medium.jpg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1365
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 406580246,
+   "observation_id": 229073323,
+   "observation_url": "https://www.inaturalist.org/observations/229073323",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-07-13",
+   "place": "2000 Block Washington, Oregon City, OR 97045, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/406580246/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/406580246/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/406580246/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 406580293,
+   "observation_id": 229073323,
+   "observation_url": "https://www.inaturalist.org/observations/229073323",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-07-13",
+   "place": "2000 Block Washington, Oregon City, OR 97045, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/406580293/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/406580293/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/406580293/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 42145683,
+   "observation_id": 27110422,
+   "observation_url": "https://www.inaturalist.org/observations/27110422",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-06-16",
+   "place": "92127, San Diego, CA, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/42145683/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/42145683/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/42145683/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 42145616,
+   "observation_id": 27110422,
+   "observation_url": "https://www.inaturalist.org/observations/27110422",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-06-16",
+   "place": "92127, San Diego, CA, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/42145616/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/42145616/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/42145616/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 47752154,
+   "observation_id": 30561774,
+   "observation_url": "https://www.inaturalist.org/observations/30561774",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-08-09",
+   "place": "97415, Brookings, OR, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/47752154/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/47752154/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/47752154/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 47752161,
+   "observation_id": 30561774,
+   "observation_url": "https://www.inaturalist.org/observations/30561774",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-08-09",
+   "place": "97415, Brookings, OR, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/47752161/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/47752161/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/47752161/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 148692918,
+   "observation_id": 90003896,
+   "observation_url": "https://www.inaturalist.org/observations/90003896",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-08-04",
+   "place": "Siskiyou County, CA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/148692918/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/148692918/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/148692918/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1365
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 11102844,
+   "observation_id": 8354585,
+   "observation_url": "https://www.inaturalist.org/observations/8354585",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2017-10-10",
+   "place": "Bethany Meadows Park, Portland, OR, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/11102844/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/11102844/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/11102844/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 11102836,
+   "observation_id": 8354585,
+   "observation_url": "https://www.inaturalist.org/observations/8354585",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2017-10-10",
+   "place": "Bethany Meadows Park, Portland, OR, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/11102836/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/11102836/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/11102836/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 11102827,
+   "observation_id": 8354585,
+   "observation_url": "https://www.inaturalist.org/observations/8354585",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2017-10-10",
+   "place": "Bethany Meadows Park, Portland, OR, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/11102827/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/11102827/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/11102827/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 301866055,
+   "observation_id": 173807135,
+   "observation_url": "https://www.inaturalist.org/observations/173807135",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-22",
+   "place": "Okanagan-Similkameen, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/301866055/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/301866055/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/301866055/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 301866080,
+   "observation_id": 173807135,
+   "observation_url": "https://www.inaturalist.org/observations/173807135",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-22",
+   "place": "Okanagan-Similkameen, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/301866080/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/301866080/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/301866080/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 301926064,
+   "observation_id": 173836710,
+   "observation_url": "https://www.inaturalist.org/observations/173836710",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-20",
+   "place": "Okanagan-Similkameen, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/301926064/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/301926064/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/301926064/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 301926083,
+   "observation_id": 173836710,
+   "observation_url": "https://www.inaturalist.org/observations/173836710",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-20",
+   "place": "Okanagan-Similkameen, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/301926083/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/301926083/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/301926083/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 302881736,
+   "observation_id": 174350520,
+   "observation_url": "https://www.inaturalist.org/observations/174350520",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-07-21",
+   "place": "Kootenay Boundary, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/302881736/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/302881736/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/302881736/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1755,
+    "height": 2048
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 290932819,
+   "observation_id": 167913152,
+   "observation_url": "https://www.inaturalist.org/observations/167913152",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-06-16",
+   "place": "Kootenay Boundary, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/290932819/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/290932819/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/290932819/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 290762338,
+   "observation_id": 167817808,
+   "observation_url": "https://www.inaturalist.org/observations/167817808",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-06-05",
+   "place": "Thompson-Nicola, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/290762338/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/290762338/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/290762338/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 443843459,
+   "observation_id": 248409027,
+   "observation_url": "https://www.inaturalist.org/observations/248409027",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-10-17",
+   "place": "North Okanagan, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/443843459/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/443843459/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/443843459/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 443843604,
+   "observation_id": 248409027,
+   "observation_url": "https://www.inaturalist.org/observations/248409027",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-10-17",
+   "place": "North Okanagan, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/443843604/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/443843604/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/443843604/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 443843471,
+   "observation_id": 248409027,
+   "observation_url": "https://www.inaturalist.org/observations/248409027",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-10-17",
+   "place": "North Okanagan, BC, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/443843471/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/443843471/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/443843471/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Berberis aquifolium",
+   "taxon_id": 126887,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  }
+ ]
+}

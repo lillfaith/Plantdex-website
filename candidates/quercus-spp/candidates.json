@@ -1,0 +1,586 @@
+{
+ "taxon": {
+  "id": 54779,
+  "name": "Quercus alba",
+  "rank": "species",
+  "wikipedia": "http://en.wikipedia.org/wiki/Quercus_alba"
+ },
+ "photos": [
+  {
+   "photo_id": 67908115,
+   "observation_id": 42761568,
+   "observation_url": "https://www.inaturalist.org/observations/42761568",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-04-19",
+   "place": "Craven County, NC, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908115/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908115/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908115/medium.jpg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 3,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 67908213,
+   "observation_id": 42761568,
+   "observation_url": "https://www.inaturalist.org/observations/42761568",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-04-19",
+   "place": "Craven County, NC, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908213/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908213/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908213/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1365
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 3,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 67908231,
+   "observation_id": 42761568,
+   "observation_url": "https://www.inaturalist.org/observations/42761568",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-04-19",
+   "place": "Craven County, NC, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908231/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908231/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908231/medium.jpg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 3,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 67908242,
+   "observation_id": 42761568,
+   "observation_url": "https://www.inaturalist.org/observations/42761568",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-04-19",
+   "place": "Craven County, NC, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908242/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908242/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908242/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 3,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 67908292,
+   "observation_id": 42761568,
+   "observation_url": "https://www.inaturalist.org/observations/42761568",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-04-19",
+   "place": "Craven County, NC, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908292/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908292/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/67908292/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 3,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 76847834,
+   "observation_id": 48430951,
+   "observation_url": "https://www.inaturalist.org/observations/48430951",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-06-04",
+   "place": "New York, NY 10019, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/76847834/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/76847834/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/76847834/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 76847852,
+   "observation_id": 48430951,
+   "observation_url": "https://www.inaturalist.org/observations/48430951",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-06-04",
+   "place": "New York, NY 10019, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/76847852/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/76847852/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/76847852/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 76847871,
+   "observation_id": 48430951,
+   "observation_url": "https://www.inaturalist.org/observations/48430951",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-06-04",
+   "place": "New York, NY 10019, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/76847871/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/76847871/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/76847871/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 85643892,
+   "observation_id": 53839062,
+   "observation_url": "https://www.inaturalist.org/observations/53839062",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-07-21",
+   "place": "Raleigh, NC 27614, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/85643892/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/85643892/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/85643892/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 85643917,
+   "observation_id": 53839062,
+   "observation_url": "https://www.inaturalist.org/observations/53839062",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-07-21",
+   "place": "Raleigh, NC 27614, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/85643917/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/85643917/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/85643917/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 427848104,
+   "observation_id": 240173173,
+   "observation_url": "https://www.inaturalist.org/observations/240173173",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-07-29",
+   "place": "Wisconsin, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/427848104/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/427848104/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/427848104/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 427848109,
+   "observation_id": 240173173,
+   "observation_url": "https://www.inaturalist.org/observations/240173173",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-07-29",
+   "place": "Wisconsin, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/427848109/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/427848109/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/427848109/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 427848111,
+   "observation_id": 240173173,
+   "observation_url": "https://www.inaturalist.org/observations/240173173",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-07-29",
+   "place": "Wisconsin, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/427848111/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/427848111/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/427848111/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 116829282,
+   "observation_id": 71731236,
+   "observation_url": "https://www.inaturalist.org/observations/71731236",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-03-21",
+   "place": "Old Lakeshore Rd, Niagara-on-the-Lake, ON, CA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/116829282/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/116829282/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/116829282/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 236615959,
+   "observation_id": 138437920,
+   "observation_url": "https://www.inaturalist.org/observations/138437920",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-10-11",
+   "place": "Crystal Lake Park, Urbana, IL, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/236615959/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/236615959/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/236615959/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 236615988,
+   "observation_id": 138437920,
+   "observation_url": "https://www.inaturalist.org/observations/138437920",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-10-11",
+   "place": "Crystal Lake Park, Urbana, IL, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/236615988/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/236615988/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/236615988/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 236616011,
+   "observation_id": 138437920,
+   "observation_url": "https://www.inaturalist.org/observations/138437920",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-10-11",
+   "place": "Crystal Lake Park, Urbana, IL, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/236616011/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/236616011/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/236616011/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 236616083,
+   "observation_id": 138437920,
+   "observation_url": "https://www.inaturalist.org/observations/138437920",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-10-11",
+   "place": "Crystal Lake Park, Urbana, IL, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/236616083/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/236616083/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/236616083/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 241641459,
+   "observation_id": 141102875,
+   "observation_url": "https://www.inaturalist.org/observations/141102875",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-11-04",
+   "place": "Worcester, Massachusetts, United States",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/241641459/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/241641459/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/241641459/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 3,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 42467757,
+   "observation_id": 27303934,
+   "observation_url": "https://www.inaturalist.org/observations/27303934",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-06-15",
+   "place": "Stone Creek Rd, Huntingdon, PA 16652, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/42467757/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/42467757/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/42467757/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1228,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 42467771,
+   "observation_id": 27303934,
+   "observation_url": "https://www.inaturalist.org/observations/27303934",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-06-15",
+   "place": "Stone Creek Rd, Huntingdon, PA 16652, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/42467771/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/42467771/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/42467771/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1228,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 116843582,
+   "observation_id": 71732985,
+   "observation_url": "https://www.inaturalist.org/observations/71732985",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-03-21",
+   "place": "Old Lakeshore Rd, Niagara-on-the-Lake, ON, CA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/116843582/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/116843582/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/116843582/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 45358745,
+   "observation_id": 29073370,
+   "observation_url": "https://www.inaturalist.org/observations/29073370",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-07-18",
+   "place": "Green-Wood, New York, NY, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/45358745/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/45358745/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/45358745/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 45358775,
+   "observation_id": 29073370,
+   "observation_url": "https://www.inaturalist.org/observations/29073370",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-07-18",
+   "place": "Green-Wood, New York, NY, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/45358775/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/45358775/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/45358775/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Quercus alba",
+   "taxon_id": 54779,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  }
+ ]
+}

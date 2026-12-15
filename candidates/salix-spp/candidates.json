@@ -1,0 +1,586 @@
+{
+ "taxon": {
+  "id": 54847,
+  "name": "Salix nigra",
+  "rank": "species",
+  "wikipedia": "http://en.wikipedia.org/wiki/Salix_nigra"
+ },
+ "photos": [
+  {
+   "photo_id": 33837397,
+   "observation_id": 21843243,
+   "observation_url": "https://www.inaturalist.org/observations/21843243",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-03-31",
+   "place": "McGregor Park, Killeen, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/33837397/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/33837397/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/33837397/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 33837409,
+   "observation_id": 21843243,
+   "observation_url": "https://www.inaturalist.org/observations/21843243",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-03-31",
+   "place": "McGregor Park, Killeen, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/33837409/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/33837409/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/33837409/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 33837438,
+   "observation_id": 21843243,
+   "observation_url": "https://www.inaturalist.org/observations/21843243",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-03-31",
+   "place": "McGregor Park, Killeen, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/33837438/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/33837438/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/33837438/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 33837383,
+   "observation_id": 21843243,
+   "observation_url": "https://www.inaturalist.org/observations/21843243",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-03-31",
+   "place": "McGregor Park, Killeen, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/33837383/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/33837383/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/33837383/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 47159303,
+   "observation_id": 30195626,
+   "observation_url": "https://www.inaturalist.org/observations/30195626",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-08-04",
+   "place": "Meadowvale, Mississauga, ON, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/47159303/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/47159303/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/47159303/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 3,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 47159428,
+   "observation_id": 30195626,
+   "observation_url": "https://www.inaturalist.org/observations/30195626",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-08-04",
+   "place": "Meadowvale, Mississauga, ON, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/47159428/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/47159428/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/47159428/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 3,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 47159448,
+   "observation_id": 30195626,
+   "observation_url": "https://www.inaturalist.org/observations/30195626",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-08-04",
+   "place": "Meadowvale, Mississauga, ON, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/47159448/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/47159448/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/47159448/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 3,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 47159491,
+   "observation_id": 30195626,
+   "observation_url": "https://www.inaturalist.org/observations/30195626",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-08-04",
+   "place": "Meadowvale, Mississauga, ON, Canada",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/47159491/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/47159491/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/47159491/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 3,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 82701823,
+   "observation_id": 52036505,
+   "observation_url": "https://www.inaturalist.org/observations/52036505",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-07-01",
+   "place": "Spring, TX 77379, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/82701823/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/82701823/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/82701823/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1440,
+    "height": 1080
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 82701851,
+   "observation_id": 52036505,
+   "observation_url": "https://www.inaturalist.org/observations/52036505",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-07-01",
+   "place": "Spring, TX 77379, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/82701851/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/82701851/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/82701851/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1440,
+    "height": 1080
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 246263868,
+   "observation_id": 143581128,
+   "observation_url": "https://www.inaturalist.org/observations/143581128",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-12-03",
+   "place": "Scott and White Blvd, Temple, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/246263868/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/246263868/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/246263868/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 246263936,
+   "observation_id": 143581128,
+   "observation_url": "https://www.inaturalist.org/observations/143581128",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-12-03",
+   "place": "Scott and White Blvd, Temple, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/246263936/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/246263936/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/246263936/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 246263994,
+   "observation_id": 143581128,
+   "observation_url": "https://www.inaturalist.org/observations/143581128",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-12-03",
+   "place": "Scott and White Blvd, Temple, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/246263994/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/246263994/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/246263994/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 246267253,
+   "observation_id": 143581128,
+   "observation_url": "https://www.inaturalist.org/observations/143581128",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-12-03",
+   "place": "Scott and White Blvd, Temple, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/246267253/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/246267253/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/246267253/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 166489814,
+   "observation_id": 99822774,
+   "observation_url": "https://www.inaturalist.org/observations/99822774",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-10-30",
+   "place": "Fort Boggy State Park, Leona, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/166489814/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/166489814/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/166489814/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 166489788,
+   "observation_id": 99822774,
+   "observation_url": "https://www.inaturalist.org/observations/99822774",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-10-30",
+   "place": "Fort Boggy State Park, Leona, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/166489788/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/166489788/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/166489788/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 94802870,
+   "observation_id": 59336919,
+   "observation_url": "https://www.inaturalist.org/observations/59336919",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-09-12",
+   "place": "Sorrell Rd, McKinney, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/94802870/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/94802870/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/94802870/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 94802833,
+   "observation_id": 59336919,
+   "observation_url": "https://www.inaturalist.org/observations/59336919",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-09-12",
+   "place": "Sorrell Rd, McKinney, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/94802833/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/94802833/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/94802833/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 94802740,
+   "observation_id": 59336919,
+   "observation_url": "https://www.inaturalist.org/observations/59336919",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-09-12",
+   "place": "Sorrell Rd, McKinney, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/94802740/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/94802740/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/94802740/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 94683261,
+   "observation_id": 59264966,
+   "observation_url": "https://www.inaturalist.org/observations/59264966",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-09-11",
+   "place": "Virginia Pkwy, McKinney, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/94683261/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/94683261/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/94683261/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 94683303,
+   "observation_id": 59264966,
+   "observation_url": "https://www.inaturalist.org/observations/59264966",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2020-09-11",
+   "place": "Virginia Pkwy, McKinney, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/94683303/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/94683303/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/94683303/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 684872670,
+   "observation_id": 374683839,
+   "observation_url": "https://www.inaturalist.org/observations/374683839",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2026-06-23",
+   "place": "Skillman @ Walnut Hill - N - FS, Dallas, TX 75231, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/684872670/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/684872670/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/684872670/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 684872716,
+   "observation_id": 374683839,
+   "observation_url": "https://www.inaturalist.org/observations/374683839",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2026-06-23",
+   "place": "Skillman @ Walnut Hill - N - FS, Dallas, TX 75231, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/684872716/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/684872716/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/684872716/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 445173734,
+   "observation_id": 249083879,
+   "observation_url": "https://www.inaturalist.org/observations/249083879",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-10-24",
+   "place": "Rowlett, TX, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/445173734/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/445173734/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/445173734/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1365
+   },
+   "taxon_name": "Salix nigra",
+   "taxon_id": 54847,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  }
+ ]
+}

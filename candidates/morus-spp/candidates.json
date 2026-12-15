@@ -1,0 +1,586 @@
+{
+ "taxon": {
+  "id": 54801,
+  "name": "Morus rubra",
+  "rank": "species",
+  "wikipedia": "http://en.wikipedia.org/wiki/Morus_rubra"
+ },
+ "photos": [
+  {
+   "photo_id": 10058458,
+   "observation_id": 7679362,
+   "observation_url": "https://www.inaturalist.org/observations/7679362",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2017-08-26",
+   "place": "Bronx, NY, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058458/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058458/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058458/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 10058455,
+   "observation_id": 7679362,
+   "observation_url": "https://www.inaturalist.org/observations/7679362",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2017-08-26",
+   "place": "Bronx, NY, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058455/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058455/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058455/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 10058463,
+   "observation_id": 7679362,
+   "observation_url": "https://www.inaturalist.org/observations/7679362",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2017-08-26",
+   "place": "Bronx, NY, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058463/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058463/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058463/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 10058475,
+   "observation_id": 7679362,
+   "observation_url": "https://www.inaturalist.org/observations/7679362",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2017-08-26",
+   "place": "Bronx, NY, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058475/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058475/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058475/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 10058488,
+   "observation_id": 7679362,
+   "observation_url": "https://www.inaturalist.org/observations/7679362",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2017-08-26",
+   "place": "Bronx, NY, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058488/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058488/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058488/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 10058495,
+   "observation_id": 7679362,
+   "observation_url": "https://www.inaturalist.org/observations/7679362",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2017-08-26",
+   "place": "Bronx, NY, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058495/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058495/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058495/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 10058501,
+   "observation_id": 7679362,
+   "observation_url": "https://www.inaturalist.org/observations/7679362",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2017-08-26",
+   "place": "Bronx, NY, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058501/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058501/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/10058501/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 283175578,
+   "observation_id": 163707858,
+   "observation_url": "https://www.inaturalist.org/observations/163707858",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-25",
+   "place": "Lake Crabtree, Cary, NC, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/283175578/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/283175578/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/283175578/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 283175612,
+   "observation_id": 163707858,
+   "observation_url": "https://www.inaturalist.org/observations/163707858",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-25",
+   "place": "Lake Crabtree, Cary, NC, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/283175612/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/283175612/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/283175612/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 283175656,
+   "observation_id": 163707858,
+   "observation_url": "https://www.inaturalist.org/observations/163707858",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-25",
+   "place": "Lake Crabtree, Cary, NC, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/283175656/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/283175656/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/283175656/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 237929004,
+   "observation_id": 139140366,
+   "observation_url": "https://www.inaturalist.org/observations/139140366",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-10-13",
+   "place": "Pennsylvania, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929004/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929004/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929004/medium.jpg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 237929023,
+   "observation_id": 139140366,
+   "observation_url": "https://www.inaturalist.org/observations/139140366",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-10-13",
+   "place": "Pennsylvania, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929023/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929023/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929023/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 237929043,
+   "observation_id": 139140366,
+   "observation_url": "https://www.inaturalist.org/observations/139140366",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-10-13",
+   "place": "Pennsylvania, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929043/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929043/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929043/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 237929069,
+   "observation_id": 139140366,
+   "observation_url": "https://www.inaturalist.org/observations/139140366",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-10-13",
+   "place": "Pennsylvania, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929069/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929069/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929069/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 237929092,
+   "observation_id": 139140366,
+   "observation_url": "https://www.inaturalist.org/observations/139140366",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-10-13",
+   "place": "Pennsylvania, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929092/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929092/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929092/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 237929143,
+   "observation_id": 139140366,
+   "observation_url": "https://www.inaturalist.org/observations/139140366",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-10-13",
+   "place": "Pennsylvania, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929143/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929143/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929143/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 237929190,
+   "observation_id": 139140366,
+   "observation_url": "https://www.inaturalist.org/observations/139140366",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-10-13",
+   "place": "Pennsylvania, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929190/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929190/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929190/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 237929239,
+   "observation_id": 139140366,
+   "observation_url": "https://www.inaturalist.org/observations/139140366",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2022-10-13",
+   "place": "Pennsylvania, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929239/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929239/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/237929239/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 155408248,
+   "observation_id": 93745068,
+   "observation_url": "https://www.inaturalist.org/observations/93745068",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-09-05",
+   "place": "The Heights, Cincinnati, OH, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/155408248/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/155408248/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/155408248/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 19586660,
+   "observation_id": 13361431,
+   "observation_url": "https://www.inaturalist.org/observations/13361431",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2018-06-11",
+   "place": "10755 Lake Forest Dr, Manassas, VA, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/19586660/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/19586660/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/19586660/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 3,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 25386924,
+   "observation_id": 16813930,
+   "observation_url": "https://www.inaturalist.org/observations/16813930",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2018-09-22",
+   "place": "13822 Lookout Rd, San Antonio, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/25386924/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/25386924/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/25386924/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 25386912,
+   "observation_id": 16813930,
+   "observation_url": "https://www.inaturalist.org/observations/16813930",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2018-09-22",
+   "place": "13822 Lookout Rd, San Antonio, TX, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/25386912/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/25386912/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/25386912/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 54188992,
+   "observation_id": 34431608,
+   "observation_url": "https://www.inaturalist.org/observations/34431608",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-10-15",
+   "place": "River Rd, Indianapolis, IN, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/54188992/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/54188992/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/54188992/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 54188983,
+   "observation_id": 34431608,
+   "observation_url": "https://www.inaturalist.org/observations/34431608",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-10-15",
+   "place": "River Rd, Indianapolis, IN, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/54188983/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/54188983/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/54188983/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Morus rubra",
+   "taxon_id": 54801,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  }
+ ]
+}

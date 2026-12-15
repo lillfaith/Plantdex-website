@@ -1,0 +1,586 @@
+{
+ "taxon": {
+  "id": 82110,
+  "name": "Rubus allegheniensis",
+  "rank": "species",
+  "wikipedia": "http://en.wikipedia.org/wiki/Rubus_allegheniensis"
+ },
+ "photos": [
+  {
+   "photo_id": 537087281,
+   "observation_id": 298187741,
+   "observation_url": "https://www.inaturalist.org/observations/298187741",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-15",
+   "place": "Gary-New Duluth, Duluth, MN, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087281/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087281/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087281/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 537087321,
+   "observation_id": 298187741,
+   "observation_url": "https://www.inaturalist.org/observations/298187741",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-15",
+   "place": "Gary-New Duluth, Duluth, MN, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087321/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087321/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087321/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 537087359,
+   "observation_id": 298187741,
+   "observation_url": "https://www.inaturalist.org/observations/298187741",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-15",
+   "place": "Gary-New Duluth, Duluth, MN, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087359/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087359/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087359/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 537087391,
+   "observation_id": 298187741,
+   "observation_url": "https://www.inaturalist.org/observations/298187741",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-15",
+   "place": "Gary-New Duluth, Duluth, MN, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087391/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087391/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087391/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 537087426,
+   "observation_id": 298187741,
+   "observation_url": "https://www.inaturalist.org/observations/298187741",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-15",
+   "place": "Gary-New Duluth, Duluth, MN, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087426/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087426/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/537087426/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 148631534,
+   "observation_id": 89972093,
+   "observation_url": "https://www.inaturalist.org/observations/89972093",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2021-08-03",
+   "place": "Braidwood, IL, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/148631534/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/148631534/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/148631534/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 46668765,
+   "observation_id": 29887706,
+   "observation_url": "https://www.inaturalist.org/observations/29887706",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-07-30",
+   "place": "West Falls JP Nicely Park, West Falls, NY, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/46668765/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/46668765/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/46668765/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 46668742,
+   "observation_id": 29887706,
+   "observation_url": "https://www.inaturalist.org/observations/29887706",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2019-07-30",
+   "place": "West Falls JP Nicely Park, West Falls, NY, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/46668742/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/46668742/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/46668742/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 669690495,
+   "observation_id": 366747795,
+   "observation_url": "https://www.inaturalist.org/observations/366747795",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2026-05-24",
+   "place": "Sportsman Ln, North Bend, PA, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/669690495/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/669690495/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/669690495/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 669690571,
+   "observation_id": 366747795,
+   "observation_url": "https://www.inaturalist.org/observations/366747795",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2026-05-24",
+   "place": "Sportsman Ln, North Bend, PA, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/669690571/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/669690571/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/669690571/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 391745868,
+   "observation_id": 221218707,
+   "observation_url": "https://www.inaturalist.org/observations/221218707",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-06-05",
+   "place": "Dane County, WI, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/391745868/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/391745868/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/391745868/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1365
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 391745892,
+   "observation_id": 221218707,
+   "observation_url": "https://www.inaturalist.org/observations/221218707",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-06-05",
+   "place": "Dane County, WI, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/391745892/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/391745892/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/391745892/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1365
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 391745866,
+   "observation_id": 221218707,
+   "observation_url": "https://www.inaturalist.org/observations/221218707",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2024-06-05",
+   "place": "Dane County, WI, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/391745866/original.jpeg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/391745866/large.jpeg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/391745866/medium.jpeg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1365
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 542897354,
+   "observation_id": 301284071,
+   "observation_url": "https://www.inaturalist.org/observations/301284071",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-22",
+   "place": "Rockville Centre, NY, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897354/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897354/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897354/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 542897358,
+   "observation_id": 301284071,
+   "observation_url": "https://www.inaturalist.org/observations/301284071",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-22",
+   "place": "Rockville Centre, NY, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897358/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897358/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897358/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 542897356,
+   "observation_id": 301284071,
+   "observation_url": "https://www.inaturalist.org/observations/301284071",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-22",
+   "place": "Rockville Centre, NY, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897356/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897356/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897356/medium.jpg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 542897349,
+   "observation_id": 301284071,
+   "observation_url": "https://www.inaturalist.org/observations/301284071",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-22",
+   "place": "Rockville Centre, NY, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897349/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897349/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897349/medium.jpg"
+   },
+   "dimensions": {
+    "width": 2048,
+    "height": 1536
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 542897290,
+   "observation_id": 301284071,
+   "observation_url": "https://www.inaturalist.org/observations/301284071",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-22",
+   "place": "Rockville Centre, NY, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897290/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897290/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897290/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 542897367,
+   "observation_id": 301284071,
+   "observation_url": "https://www.inaturalist.org/observations/301284071",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2025-07-22",
+   "place": "Rockville Centre, NY, US",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897367/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897367/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/542897367/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 2,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 697218675,
+   "observation_id": 381064022,
+   "observation_url": "https://www.inaturalist.org/observations/381064022",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2026-07-12",
+   "place": "Holtwood, PA 17532, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/697218675/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/697218675/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/697218675/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1152,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 697218721,
+   "observation_id": 381064022,
+   "observation_url": "https://www.inaturalist.org/observations/381064022",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2026-07-12",
+   "place": "Holtwood, PA 17532, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/697218721/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/697218721/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/697218721/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1152,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 279697968,
+   "observation_id": 161798795,
+   "observation_url": "https://www.inaturalist.org/observations/161798795",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-07",
+   "place": "Appalachian Trail, Cumberland County, PA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/279697968/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/279697968/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/279697968/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 279701186,
+   "observation_id": 161798795,
+   "observation_url": "https://www.inaturalist.org/observations/161798795",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-07",
+   "place": "Appalachian Trail, Cumberland County, PA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/279701186/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/279701186/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/279701186/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1536,
+    "height": 2048
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  },
+  {
+   "photo_id": 279701510,
+   "observation_id": 161798795,
+   "observation_url": "https://www.inaturalist.org/observations/161798795",
+   "license_code": "cc0",
+   "license": "CC0 (public domain dedication)",
+   "photographer": "no rights reserved",
+   "observed_on": "2023-05-07",
+   "place": "Appalachian Trail, Cumberland County, PA, USA",
+   "urls": {
+    "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/279701510/original.jpg",
+    "large": "https://inaturalist-open-data.s3.amazonaws.com/photos/279701510/large.jpg",
+    "medium": "https://inaturalist-open-data.s3.amazonaws.com/photos/279701510/medium.jpg"
+   },
+   "dimensions": {
+    "width": 1612,
+    "height": 1920
+   },
+   "taxon_name": "Rubus allegheniensis",
+   "taxon_id": 82110,
+   "quality_grade": "research",
+   "identification_agreements": 1,
+   "identification_disagreements": 0
+  }
+ ]
+}
