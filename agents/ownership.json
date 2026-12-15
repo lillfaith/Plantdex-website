@@ -194,7 +194,16 @@
         "src/components/regional/LookForThese.tsx",
         "src/components/regional/NoteworthyPlants.tsx",
         "src/components/regional/look-for.css",
-        "src/components/regional/regional-sections.test.ts"
+        "src/components/regional/regional-sections.test.ts",
+        "scripts/reference_images.py",
+        ".github/workflows/reference-images.yml",
+        "reference-requests/candidates.txt",
+        "reference-requests/picks.json",
+        "src/data/reference-images.json",
+        "src/lib/reference-images.ts",
+        "src/lib/regional-photos.ts",
+        "src/lib/reference-images.test.ts",
+        "docs/reference-images.md"
       ]
     },
     {

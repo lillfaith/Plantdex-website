@@ -1,0 +1,3 @@
+leonurus-cardiaca=Leonurus cardiaca
+ilex-vomitoria=Ilex vomitoria
+hibiscus-moscheutos=Hibiscus moscheutos
