@@ -30,9 +30,10 @@ const KINDS: ScanOutcomeKind[] = ['pending', 'rejected', 'offline', 'timeout', '
 
 describe('allowance label', () => {
   it('is a limit with the real numbers, not a goal', () => {
-    expect(allowanceLine({ left: 7, limit: 10 })).toBe('Daily limit: 7 of 10 scans left');
-    const html = renderToStaticMarkup(<ScanGoal progress={progressFromXp(0)} ready allowance={{ limit: 5, left: 2, used: 3 }} />);
-    expect(html).toContain('Daily limit: 2 of 5 scans left');
+    expect(allowanceLine({ left: 7, limit: 10 })).toBe('7 of 10 scans left today');
+    const html = renderToStaticMarkup(<ScanGoal allowance={{ limit: 5, left: 2, used: 3 }} />);
+    expect(html).toContain('2 of 5 scans left today');
+    expect(html).not.toMatch(/XP|Level/);
     expect(html).not.toMatch(/goal/i);
     expect(html).not.toContain('earns you XP');
   });
@@ -89,7 +90,9 @@ describe('camera versus library', () => {
     expect(page).not.toContain('<details');
     expect(panel.indexOf('<ScanHero />')).toBeGreaterThan(-1);
     expect(panel.indexOf('<ScanHero />')).toBeLessThan(panel.indexOf('<ScanStageCapture'));
-    expect(read('src/components/scan/ScanHero.tsx')).toContain('<CollectFlow hero />');
+    // The animation is now the pixel companion framed inside the camera panel; the hero keeps only the quest objective line.
+    expect(read('src/components/scan/ScanHero.tsx')).not.toContain('<CollectFlow');
+    expect(read('src/components/scan/ObservationPhotos.tsx')).toContain('data-scan-example');
   });
 });
 

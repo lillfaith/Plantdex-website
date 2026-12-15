@@ -15,7 +15,7 @@ export const FIND_COUNTS_RULE =
 
 /** The limit is a LIMIT, not a goal, and carries its real numbers. */
 export function allowanceLine(a: Pick<ScanAllowance, 'left' | 'limit'>): string {
-  return `Daily limit: ${a.left} of ${a.limit} scans left`;
+  return `${a.left} of ${a.limit} scans left today`;
 }
 
 export const LIBRARY_PATH = {

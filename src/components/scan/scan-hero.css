@@ -147,3 +147,24 @@ html [data-page-theme='scan']::before, html [data-page-theme='scan']::after { di
 
 /* The animation card and the XP card are the SAME width (the camera panel between them is the full-width one). */
 [data-l2='scan'] .scan-xp--attached { width: calc(100% - 24px); margin-left: auto; margin-right: auto; }
+
+/* ── THE CAMERA PANEL (one plum panel): the pixel companion framed as a good first photo, one gold-to-pink action, the muted daily limit. ── */
+[data-l2='scan'] .photo-slot[data-slot-role='primary']:not([data-held='true']) { min-height: 0; padding: 14px 14px 12px; background: #321b49; }
+[data-l2='scan'] .photo-slot[data-slot-role='primary']:not([data-held='true']) .photo-slot-empty { gap: 8px; padding: 0; }
+.scan-cam__example { display: block; }
+.scan-viewfinder--example { display: block; width: 104px; height: 104px; padding: 10px; margin: 0; --vf: var(--color-gold-400); }
+.scan-cam__plant { display: block; width: 100%; }
+.scan-cam__caption { font-size: 0.8125rem; font-weight: 700; color: #f1e6ff; line-height: 1.25; }
+.scan-cam__btn { display: flex; width: 100%; min-height: 3.25rem; align-items: center; justify-content: center; border-radius: 9999px; background: linear-gradient(90deg, var(--color-gold-500), var(--color-pink-accent)); color: #2a1840; font-size: 1.0625rem; font-weight: 800; letter-spacing: 0.01em; box-shadow: inset 0 -3px 0 rgb(42 24 64 / 0.28); }
+.scan-cam__left { font-size: 0.75rem; font-weight: 600; color: #c9b5e6; font-variant-numeric: tabular-nums; }
+
+/* ── Quieter rows beneath the panel: library and Herbal Safety read as links, not as buttons. ── */
+[data-l2='scan'] .scan-row, [data-l2='scan'] .scan-rows .scan-row, [data-l2='scan'] [data-scan-library] { min-height: 40px; border-color: rgb(180 154 215 / 0.28); font-size: 0.8125rem; font-weight: 600; color: #d9c8f0; }
+[data-l2='scan'] .scan-row__note { font-size: 0.6875rem; color: #b8a3d8; }
+
+/* ── A compact header, and the corner trophy and profile marks drawn at 75% inside their full 54px tap targets (the link box does not shrink). ── */
+[data-l2='scan'] h1 { min-height: 44px !important; }
+body:has([data-l2='scan']) a[aria-label='Field Board'] { background: transparent !important; border-color: transparent !important; backdrop-filter: none !important; }
+body:has([data-l2='scan']) a[aria-label='Field Board'] { position: relative !important; }
+body:has([data-l2='scan']) a[aria-label='Field Board']::before { content: ''; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; transform: translate(-50%, -50%); border-radius: 9999px; border: 1px solid var(--color-violet-600); background: rgb(26 12 44 / 0.9); }
+body:has([data-l2='scan']) a[aria-label='Field Board'] > *, body:has([data-l2='scan']) a[aria-label^='Your profile'] > * { position: relative; transform: scale(0.75); }
