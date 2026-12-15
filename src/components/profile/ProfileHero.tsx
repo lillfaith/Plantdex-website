@@ -211,12 +211,12 @@ export function ProfileHero({
               {profile.title ? ` · ${progress.levelName}` : ''}
             </p>
             <CoinPill />
-            {stats.cardOfTheDayCompleted > 0 && (
-              <p data-testid="cotd-count" className={`${MICRO_LABEL} truncate text-violet-400`}>
-                &middot; {stats.cardOfTheDayCompleted} Card{stats.cardOfTheDayCompleted === 1 ? '' : 's'} of the Day
-              </p>
-            )}
           </div>
+          {stats.cardOfTheDayCompleted > 0 && (
+            <p data-testid="cotd-count" className={`${MICRO_LABEL} mt-1 text-gold-400`}>
+              {stats.cardOfTheDayCompleted} Card{stats.cardOfTheDayCompleted === 1 ? '' : 's'} of the Day earned
+            </p>
+          )}
 
           {sidekick && sidekickStage && (
             <p className="mt-2 hidden text-xs text-violet-300 sm:block">
