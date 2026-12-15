@@ -126,22 +126,45 @@ export function createRemoteHerbdexStorage(userId: string): HerbdexStorage {
     return landed;
   }
 
+  /**
+   * THE DAYS THE PLAYER EARNED THE CARD OF THE DAY, as `cotd:<UTC day>` keys.
+   *
+   * The server pays the XP and the coins in one step and records it ONCE, as the coin ledger's `card_of_the_day` row for that day, so that row is the record and there is no second table to
+   * keep in step (research_completions is closed to new rows since 0027, and the Field Board counts it, so it is the wrong place). Merged into `research` only in memory: nothing here is ever
+   * written back. A failure is tolerated and returns nothing, because a project that has no coin ledger yet (production today) must still load its collection.
+   */
+  async function fetchCardOfTheDayDays(): Promise<Record<string, string>> {
+    if (!supabase) return {};
+    try {
+      const { data, error } = await supabase.from('coin_ledger').select('ref, created_at').eq('user_id', userId).eq('reason', 'card_of_the_day');
+      if (error || !data) return {};
+      const out: Record<string, string> = {};
+      for (const row of data as unknown as Record<string, unknown>[]) {
+        if (typeof row.ref === 'string' && typeof row.created_at === 'string') out[`cotd:${row.ref}`] = row.created_at;
+      }
+      return out;
+    } catch {
+      return {};
+    }
+  }
+
   const adapter: HerbdexStorage = {
     async load(): Promise<HerbdexState> {
       if (!supabase) return emptyState();
-      const [discoveries, learned, mastered, research, achievements] = await Promise.all([
+      const [discoveries, learned, mastered, research, achievements, cotdDays] = await Promise.all([
         fetchRecord('discoveries', 'herb_id', 'discovered_at'),
         fetchRecord('learned', 'herb_id', 'learned_at'),
         fetchRecord('mastered', 'herb_id', 'mastered_at'),
         fetchRecord('research_completions', 'task_id', 'completed_at'),
         fetchRecord('unlocked_achievements', 'achievement_id', 'unlocked_at'),
+        fetchCardOfTheDayDays(),
       ]);
       const state: HerbdexState = {
         ...emptyState(),
         discoveries,
         learned,
         mastered,
-        research,
+        research: { ...research, ...cotdDays },
         achievements,
       };
       lastKnown = state;

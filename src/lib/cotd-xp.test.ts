@@ -36,13 +36,12 @@ describe('the server side', () => {
     expect(parseCardOfTheDay(base)?.xpReward).toBe(0);
   });
   const sql = readFileSync('supabase/migrations/0028_cotd_xp.sql', 'utf8');
-  it('pays the XP in the same step as the coins, under the same switch, once per day', () => {
-    expect(sql).toContain("select 200");
-    expect(sql).toContain("'cotd:' || v_day::text");
-    expect(sql).toContain('on conflict (user_id, task_id) do nothing');
-    expect(sql.indexOf('from public.coin_payout_switch')).toBeLessThan(sql.indexOf("'cotd:' ||"));
-    expect(sql.indexOf('if v_n = 1 then')).toBeLessThan(sql.indexOf("'cotd:' ||"));
+  it('pays the XP in the same step as the coins, under the same switch, and records nothing new', () => {
+    expect(sql).toContain('select 200');
+    expect(sql.indexOf('from public.coin_payout_switch')).toBeLessThan(sql.indexOf('v_xp := public.cotd_xp()'));
+    expect(sql.indexOf('if v_n = 1 then')).toBeLessThan(sql.indexOf('v_xp := public.cotd_xp()'));
     expect(sql).toContain("'xp_reward', public.cotd_xp()");
+    expect(sql).not.toMatch(/insert into public\.research_completions/); // closed since 0027, and the Field Board counts it
   });
   it('adds no client write path and no update policy', () => {
     expect(sql).not.toMatch(/create policy|grant (insert|update|delete)/i);

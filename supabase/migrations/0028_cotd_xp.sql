@@ -1,17 +1,13 @@
 -- 0028_cotd_xp.sql  (ADDITIVE; TEST project first; never production without the owner)
 --
--- WHY: earning the Card of the Day now pays 200 XP as well as the 50 coins. XP is DERIVED, never stored, so the award is a write-once
--- completion row the client already sums: public.research_completions, task_id 'cotd:<UTC day>'. The client's progression code prices
--- that id prefix at 200 XP (src/lib/progression.ts COTD_XP). A Card of the Day is not a Field Research task and has no registry entry.
+-- WHY: earning the Card of the Day now pays 200 XP as well as the 50 coins. XP is DERIVED, never stored, so there is nothing new to write: the coin ledger's `card_of_the_day` row for a UTC day
+-- already IS the once-per-day, write-once, server-only record of the award. The client reads those rows (src/lib/remote-herbdex-storage.ts) and src/lib/progression.ts prices each at 200 XP.
+-- (research_completions is NOT used: 0027 closed it to new rows, and the Field Board counts it.)
 --
--- WHO WRITES IT: only claim_discovery, in the same step and under the same conditions as the coin award (payout switch ON, a consumed
--- server-issued capture session, not flagged duplicate, no screen/print flag, the day's card). research_completions has no client insert
--- policy (0013), so a player cannot write one; (user_id, task_id) is the primary key, so a replay is a no-op.
---
--- WHAT: (1) cotd_xp() = 200. (2) card_of_the_day() also returns xp_reward. (3) claim_discovery() = 0023's body, plus the completion row
--- and xp_awarded in its answer. Nothing else in claim_discovery changes. Re-runnable.
--- ROLLBACK: re-apply 0023's claim_discovery and 0022's card_of_the_day, and drop function public.cotd_xp(). Existing 'cotd:' rows are
--- harmless to leave (the client stops pricing them once progression.ts is reverted) or delete with the service role.
+-- WHAT: (1) cotd_xp() = 200. (2) card_of_the_day() also returns xp_reward. (3) claim_discovery() = 0023's body plus `xp_awarded` in its answer, non-zero exactly when the ledger row was
+-- inserted, i.e. under the same conditions as the coins (payout switch ON, a consumed server-issued capture session, not a duplicate image, no screen/print flag, the day's card, once per UTC day).
+-- No table, policy or grant changes. Re-runnable.
+-- ROLLBACK: re-apply 0023's claim_discovery and 0022's card_of_the_day, and drop function public.cotd_xp().
 
 create or replace function public.cotd_xp()
 returns integer language sql immutable set search_path = '' as $$ select 200 $$;
@@ -118,9 +114,6 @@ begin
     get diagnostics v_n = row_count;
     if v_n = 1 then
       v_coins := public.cotd_reward();
-      insert into public.research_completions (user_id, task_id, completed_at)
-        values (v_user, 'cotd:' || v_day::text, v_now)
-        on conflict (user_id, task_id) do nothing;
       v_xp := public.cotd_xp();
     end if;
   end if;

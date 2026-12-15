@@ -53,7 +53,7 @@ begin
   -- 2. Switch OFF: claims succeed as identifications but pay neither coins nor XP.
   perform public.set_coin_payouts(false);
   perform pg_temp.act_as(u_off); v := public.claim_discovery('rcpt_' || substr(md5(u_off::text), 1, 32)); reset role;
-  select count(*) into n from public.research_completions where user_id = u_off;
+  select count(*) into n from public.coin_ledger where user_id = u_off;
   r := r || jsonb_build_object('test', 'switch_off_pays_no_xp_no_coins', 'pass', (v ->> 'ok')::boolean and (v ->> 'coins_awarded')::int = 0 and (v ->> 'xp_awarded')::int = 0 and n = 0, 'claim', v);
 
   -- 3. Switch ON.
@@ -63,20 +63,20 @@ begin
   v := public.claim_discovery('rcpt_' || substr(md5(u_off::text), 1, 32));
   v2 := public.claim_discovery('rcpt_' || substr(md5(u_off::text), 1, 32));
   bal := public.coin_balance(); reset role;
-  select count(*) into n from public.research_completions where user_id = u_off and task_id = 'cotd:' || today::text;
+  select count(*) into n from public.coin_ledger where user_id = u_off and reason = 'card_of_the_day' and ref = today::text;
   r := r || jsonb_build_object('test', 'replay_pays_once', 'pass', (v ->> 'coins_awarded')::int = 50 and (v ->> 'xp_awarded')::int = 200 and (v2 ->> 'coins_awarded')::int = 0 and (v2 ->> 'xp_awarded')::int = 0 and bal = 50 and n = 1, 'bal', bal, 'n', n);
 
   -- 3b. NEW discovery of the day's card: both rewards, the card is recorded.
   perform pg_temp.act_as(u_new); v := public.claim_discovery('rcpt_' || substr(md5(u_new::text), 1, 32)); bal := public.coin_balance(); reset role;
   select count(*) into n from public.discoveries where user_id = u_new and herb_id = pick;
-  select count(*) into x from public.research_completions where user_id = u_new and task_id = 'cotd:' || today::text;
+  select count(*) into x from public.coin_ledger where user_id = u_new and reason = 'card_of_the_day' and ref = today::text;
   r := r || jsonb_build_object('test', 'new_discovery_pays_coins_and_xp', 'pass', v ->> 'status' = 'claimed' and (v ->> 'coins_awarded')::int = 50 and (v ->> 'xp_awarded')::int = 200 and bal = 50 and n = 1 and x = 1, 'claim', v, 'bal', bal, 'n', n, 'x', x);
   -- 3c. duplicates cannot pay twice: replay, and a second capture of the same card the same day.
   perform pg_temp.act_as(u_new);
   v2 := public.claim_discovery('rcpt_' || substr(md5(u_new::text), 1, 32));
   v3 := public.claim_discovery('rcpt_' || repeat('9', 32));
   bal := public.coin_balance(); reset role;
-  select count(*) into x from public.research_completions where user_id = u_new;
+  select count(*) into x from public.coin_ledger where user_id = u_new;
   select count(*) into n from public.coin_ledger where user_id = u_new;
   r := r || jsonb_build_object('test', 'duplicate_claims_cannot_pay_twice', 'pass',
         (v2 ->> 'coins_awarded')::int = 0 and (v2 ->> 'xp_awarded')::int = 0 and (v3 ->> 'coins_awarded')::int = 0 and (v3 ->> 'xp_awarded')::int = 0 and bal = 50 and x = 1 and n = 1, 'bal', bal, 'x', x, 'n', n, 'replay', v2, 'second_capture', v3);
@@ -91,10 +91,10 @@ begin
 
   -- 4. nothing is paid for a suspect session, or for a card that is not the day's.
   perform pg_temp.act_as(u_sus); v := public.claim_discovery('rcpt_' || substr(md5(u_sus::text), 1, 32)); reset role;
-  select count(*) into n from public.research_completions where user_id = u_sus;
+  select count(*) into n from public.coin_ledger where user_id = u_sus;
   r := r || jsonb_build_object('test', 'suspect_session_pays_nothing', 'pass', (v ->> 'ok')::boolean and (v ->> 'xp_awarded')::int = 0 and (v ->> 'coins_awarded')::int = 0 and n = 0);
   perform pg_temp.act_as(u_oth); v := public.claim_discovery('rcpt_' || substr(md5(u_oth::text), 1, 32)); reset role;
-  select count(*) into n from public.research_completions where user_id = u_oth;
+  select count(*) into n from public.coin_ledger where user_id = u_oth;
   r := r || jsonb_build_object('test', 'other_card_pays_nothing', 'pass', (v ->> 'xp_awarded')::int = 0 and n = 0);
 
   -- 5. DAY BOUNDARY: a capture issued yesterday (UTC) pays for YESTERDAY's card and day, even when claimed after midnight; today's capture pays separately.
@@ -103,14 +103,16 @@ begin
   insert into public.capture_receipts (id, user_id, session_id, observation_id, herb_id, observed_taxon_key, observed_taxon_rank, eligibility, rank_position, species_confidence, score, issued_at, expires_at)
     values ('rcpt_' || repeat('8', 32), u_day, s, 'obs_day_y', ypick, 'k', 'species', 'exact', 'top', 'high', 0.9, (today - 1)::timestamptz + interval '23 hours 59 minutes 30 seconds', now() + interval '1 day');
   perform pg_temp.act_as(u_day); v := public.claim_discovery('rcpt_' || repeat('8', 32)); reset role;
-  select count(*) into n from public.research_completions where user_id = u_day and task_id = 'cotd:' || (today - 1)::text;
-  select count(*) into x from public.research_completions where user_id = u_day and task_id = 'cotd:' || today::text;
+  select count(*) into n from public.coin_ledger where user_id = u_day and reason = 'card_of_the_day' and ref = (today - 1)::text;
+  select count(*) into x from public.coin_ledger where user_id = u_day and reason = 'card_of_the_day' and ref = today::text;
   r := r || jsonb_build_object('test', 'capture_issued_yesterday_pays_for_yesterday_only', 'pass', (v ->> 'xp_awarded')::int = 200 and n = 1 and x = 0, 'claim', v);
 
   -- 6. client cannot write a Card of the Day completion or move the day's pick.
   perform pg_temp.act_as(u_sus);
-  ok := false; begin insert into public.research_completions (user_id, task_id) values (u_sus, 'cotd:2099-01-01'); exception when others then ok := true; end;
+  ok := false; begin insert into public.coin_ledger (user_id, amount, reason, ref) values (u_sus, 50, 'card_of_the_day', '2099-01-01'); exception when others then ok := true; end;
   r := r || jsonb_build_object('test', 'client_cannot_write_cotd_completion', 'pass', ok);
+  select count(*) into n from public.research_completions where user_id in (u_off, u_new, u_held, u_mast, u_day);
+  r := r || jsonb_build_object('test', 'field_research_rows_untouched', 'pass', n = 0);
   reset role;
 
   raise exception 'COTD_PROBE_RESULT %', r::text;
