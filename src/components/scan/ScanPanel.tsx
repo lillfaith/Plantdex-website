@@ -198,6 +198,7 @@ export function ScanPanel() {
    * and nothing said so. The card page has celebrated it since the beginning.
    */
   const [coinsAwarded, setCoinsAwarded] = useState(0);
+  const [cotdXp, setCotdXp] = useState(0);
   const [confirmed, setConfirmed] = useState<{
     herbId: string;
     /*
@@ -399,6 +400,7 @@ export function ScanPanel() {
       setResult(null);
       setConfirmed(null);
       setCoinsAwarded(0);
+      setCotdXp(0);
       setScanId(null);
       setShelved(false);
       track('scan_started');
@@ -490,9 +492,13 @@ export function ScanPanel() {
       const claim = shouldClaim(gate) ? await claimDiscovery(receipt!.id) : null;
       // Coins are the server's answer and nothing here computes them. A repeat of a held card claims only for this.
       let coins = claim && claim.ok ? (claim.coinsAwarded ?? 0) : 0;
+      let cotdXpPaid = claim && claim.ok ? (claim.xpAwarded ?? 0) : 0;
       if (shouldClaimRepeat(gate)) {
         const repeat = await claimDiscovery(receipt!.id);
-        if (repeat.ok) coins = repeat.coinsAwarded ?? 0;
+        if (repeat.ok) {
+          coins = repeat.coinsAwarded ?? 0;
+          cotdXpPaid = repeat.xpAwarded ?? 0;
+        }
       }
       const decision = decideConfirm({ ...gate, claim });
       setConfirmBlock(decision.allow ? null : decision.line);
@@ -515,6 +521,7 @@ export function ScanPanel() {
       const outcome = discover(herb);
       track('scan_confirmed');
       setCoinsAwarded(coins);
+      setCotdXp(cotdXpPaid);
       if (coins > 0) window.dispatchEvent(new Event('plantdex:coins-awarded'));
       setConfirmed({
         herbId: herb.id,
@@ -1461,7 +1468,7 @@ export function ScanPanel() {
                   confirmedAt={confirmed.at}
                   celebrated={confirmed.celebrated}
                 />
-                {coinsAwarded > 0 && <CoinCountUp amount={coinsAwarded} />}
+                {coinsAwarded > 0 && <CoinCountUp amount={coinsAwarded} xp={cotdXp} />}
                 {/*
                   ONLY WHEN IT FAILED, and never as reassurance when it worked. A line saying
                   "saved to your journal" after every single find is noise that teaches people

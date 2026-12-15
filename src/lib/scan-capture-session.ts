@@ -32,7 +32,7 @@ export interface CandidateReceipt {
 }
 
 export type ClaimResult =
-  | { ok: true; status: 'claimed' | 'already_claimed' | 'already_held'; coinsAwarded?: number }
+  | { ok: true; status: 'claimed' | 'already_claimed' | 'already_held'; coinsAwarded?: number; xpAwarded?: number }
   | { ok: false; code: 'not_signed_in' | 'receipt_unknown' | 'receipt_expired' | 'receipt_ineligible' | 'not-deployed' | 'network' };
 
 export type RulesResult = { kind: 'known'; enforcing: boolean } | { kind: 'not-deployed' } | { kind: 'unknown' };
@@ -80,7 +80,9 @@ export async function claimDiscovery(receiptId: string): Promise<ClaimResult> {
       const s = data.status;
       if (s === 'claimed' || s === 'already_claimed' || s === 'already_held') {
         const coins = typeof data.coins_awarded === 'number' && data.coins_awarded > 0 ? data.coins_awarded : 0;
-        return coins > 0 ? { ok: true, status: s, coinsAwarded: coins } : { ok: true, status: s };
+        // The server's own answer (0028): non-zero exactly when the Card of the Day ledger row was written by this call.
+        const xp = typeof data.xp_awarded === 'number' && data.xp_awarded > 0 ? data.xp_awarded : 0;
+        return { ok: true, status: s, ...(coins > 0 ? { coinsAwarded: coins } : {}), ...(xp > 0 ? { xpAwarded: xp } : {}) };
       }
       return { ok: false, code: 'network' };
     }

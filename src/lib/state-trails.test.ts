@@ -227,8 +227,11 @@ describe('the preview gate', () => {
     vi.stubEnv('NEXT_PUBLIC_STATE_TRAILS', 'preview');
     expect(m.ts.startedTrails(stored, null)).toEqual(['us-mt', 'us-ga']);
   });
-  it('no release flag file enables it, and the production build script never sets it', () => {
-    expect(readFileSync('release/flags.production.env', 'utf8')).not.toMatch(/NEXT_PUBLIC_STATE_TRAILS/);
+  it('only `on` and `preview` enable it; the release flag file ships it ON (owner-approved), and the build script adds no override', () => {
+    expect(m.st.stateTrailsPreviewEnabled('on')).toBe(true);
+    expect(m.st.stateTrailsPreviewEnabled('preview')).toBe(true);
+    for (const v of ['', 'off', 'true', 'ON']) expect(m.st.stateTrailsPreviewEnabled(v)).toBe(false);
+    expect(readFileSync('release/flags.production.env', 'utf8')).toMatch(/^NEXT_PUBLIC_STATE_TRAILS=on$/m);
     expect(readFileSync('scripts/release/build-ios-release-1-1.sh', 'utf8')).not.toMatch(/NEXT_PUBLIC_STATE_TRAILS/);
   });
   it('the modules award nothing: no reducer, progression or store imports', () => {

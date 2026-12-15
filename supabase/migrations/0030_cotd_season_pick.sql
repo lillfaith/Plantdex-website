@@ -24,7 +24,7 @@ create table if not exists public.cotd_card_seasons (
 alter table public.cotd_card_seasons enable row level security;
 revoke all on public.cotd_card_seasons from public, anon, authenticated;
 
--- Rows are loaded by supabase/seeds/cotd-card-seasons.sql (like the expansion ids: a card list is data, not a migration).
+-- Rows are loaded by 0031_cotd_card_seasons_data.sql (like the expansion ids: a card list is data, not a migration).
 -- A card with no row takes the neutral weight, so applying this migration alone never breaks the pick.
 
 -- Slot centre on the month wheel (January 1 = 0.0, December 31 = 12.0).

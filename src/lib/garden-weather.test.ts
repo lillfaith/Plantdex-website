@@ -40,9 +40,12 @@ describe('a reliable station match', () => {
     expect(reliableAreaFor('IL')).toBe('ok');
     expect(gardenWeatherDecision('IL', feedFor('IL', r), NOW).used).toBe(true);
   });
-  it('refuses a state that spans several regions, however fresh the reading (Georgia)', () => {
-    expect(reliableAreaFor('GA')).toBe('broad-area');
-    expect(gardenWeatherDecision('GA', feedFor('GA', r), NOW)).toEqual({ used: false, reason: 'broad-area' });
+  it('a state that spans several regions (Georgia) gets the APPROXIMATE tier: the sky only, never rain, snow, thunder or wind', () => {
+    expect(reliableAreaFor('GA')).toBe('approximate');
+    expect(gardenWeatherDecision('GA', feedFor('GA', r), NOW)).toMatchObject({ used: true, weather: 'clear', approximate: true });
+    const wet = [{ t: NOW - 10 * MIN, sky: 'overcast' as const, rain: true as const, thunder: true as const, windy: true as const }];
+    expect(gardenWeatherDecision('GA', feedFor('GA', wet), NOW)).toMatchObject({ used: true, weather: 'overcast', approximate: true });
+    expect(gardenWeatherDecision('IL', feedFor('IL', wet), NOW)).toMatchObject({ used: true, weather: 'thunder', approximate: false });
   });
   it('refuses no selection and an unknown state', () => {
     expect(gardenWeatherDecision(null, feedFor('IL', r), NOW)).toEqual({ used: false, reason: 'no-state' });
@@ -124,9 +127,11 @@ describe('the Garden weather layer stays art and stays off by default', () => {
   it('is behind its own build flag, TEST only', () => {
     expect(hook).toContain("process.env.NEXT_PUBLIC_GARDEN_WEATHER === 'on'");
   });
-  it('reuses the shared station source and makes no request for an unreliable area', () => {
+  it('reuses the shared station source and makes no request when there is no state at all', () => {
     expect(hook).toContain("from '@/lib/while-away/station-client'");
-    expect(hook).toContain("reliableAreaFor(code, nearHome) === 'ok'");
+    expect(hook).toContain("reliableAreaFor(code, nearHome) !== 'no-state'");
+    // the saved home state outranks the browsed one, so the sky follows where the player is
+    expect(hook).toMatch(/home\?\.state && reliableAreaFor\(home\.state\) !== 'no-state' \? home\.state : browsed/);
     expect(hook).not.toMatch(/fetch\(|supabase\.functions|api\.weather\.gov/);
   });
   it('is imported by no progression, reducer, rules or notification module', () => {

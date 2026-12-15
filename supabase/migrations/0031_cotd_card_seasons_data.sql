@@ -1,4 +1,8 @@
--- Seeds public.cotd_card_seasons from src/data/cotd-seasons.json (PlantDex-Seasons plan). Safe to re-run.
+-- 0031_cotd_card_seasons_data.sql (DATA ONLY; run after 0030; safe to re-run)
+--
+-- Loads public.cotd_card_seasons from src/data/cotd-seasons.json (the owner's PlantDex-Seasons plan: each card's early/mid/late slot). It is a migration, not a
+-- seed, because seeds are refused for production. It is the one migration besides 0013 and 0020 that names cards, on purpose: the list is the plan itself.
+-- `on conflict do nothing`: re-running never changes a slot someone already loaded; a slot change is a new migration.
 insert into public.cotd_card_seasons (card_id, slot) values
   ('acer-spp', 'early-spring'),
   ('achillea-millefolium', 'early-summer'),

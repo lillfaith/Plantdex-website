@@ -13,5 +13,5 @@ The app derives every trail from canonical inputs (`src/lib/state-trails.ts`): t
 2. Trails use general card habitats plus state occurrence: two separate facts. A trail claims no local sighting and no availability.
 3. No owner decisions recorded (`ownerApproved: null` for every row). `review.csv` decisions stay separate and untouched.
 
-## Flag
-`NEXT_PUBLIC_STATE_TRAILS=preview` (TEST bundles only). Not in `release/flags.production.env`; a test fails if it appears there or in the production build script.
+## Status
+Owner approved the 47 data-backed trails on 2026-12-15 and held Alaska and Hawaii. `NEXT_PUBLIC_STATE_TRAILS=on` is in `release/flags.production.env`; AK/HI stay disabled until confirmed lists exist.

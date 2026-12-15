@@ -66,6 +66,6 @@ describe('0020 eligible_cards', () => {
   it('has no other hard-coded card list in migrations or function entrypoints', () => {
     const hits = execSync(`grep -rlE "'taraxacum-officinale'" supabase/migrations supabase/functions --include=*.sql --include=index.ts || true`, { cwd: root, encoding: 'utf8' })
       .split('\n').filter(Boolean).sort();
-    expect(hits).toEqual(['supabase/migrations/0013_leaderboard_integrity.sql', 'supabase/migrations/0020_eligible_cards.sql']);
+    expect(hits).toEqual(['supabase/migrations/0013_leaderboard_integrity.sql', 'supabase/migrations/0020_eligible_cards.sql', 'supabase/migrations/0031_cotd_card_seasons_data.sql']);
   });
 });

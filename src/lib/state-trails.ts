@@ -13,7 +13,7 @@
  * its stored progress, and is never widened silently. This module only describes the OTHER states. A state whose data cannot support five
  * stops of at least two distinct cards each is DISABLED, and says why (`problems`), rather than shipping a trail that cannot be finished.
  *
- * Gated by `NEXT_PUBLIC_STATE_TRAILS === 'preview'`, which no release flag file sets: this is a TEST preview until the owner approves it.
+ * Gated by `NEXT_PUBLIC_STATE_TRAILS` (`on`/`preview`). The OWNER APPROVED the 47 data-backed trails on 2026-12-15, so the release flag file sets it. Alaska and Hawaii stay disabled (no confirmed data).
  */
 import { HABITATS, HABITAT_LABEL, type HabitatClass } from './habitat';
 import { PRINTED_CARDS } from './deck';
@@ -25,7 +25,8 @@ export const MIN_CARDS_PER_STOP = 2;
 export const TRAIL_HABITATS: readonly HabitatClass[] = ['woodland', 'meadow', 'wetland', 'wayside', 'garden'];
 
 export function stateTrailsPreviewEnabled(value: string | undefined = process.env.NEXT_PUBLIC_STATE_TRAILS): boolean {
-  return value === 'preview';
+  // `on` ships them (owner approved the 47 trails, 2026-12-15); `preview` is the same switch for TEST bundles. Anything else is off.
+  return value === 'on' || value === 'preview';
 }
 
 export interface StateTrailStop {

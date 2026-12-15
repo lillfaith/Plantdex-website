@@ -25,9 +25,9 @@ describe('weather by distance from a coarse point', () => {
     expect(haversineKm(34.3, -83.8, 34.3, -83.8)).toBe(0);
     expect(MAX_STATION_KM).toBeLessThanOrEqual(100);
   });
-  it('a station chosen by distance makes a broad state trustworthy; one near the capital does not', () => {
+  it('a station chosen by distance makes a broad state fully trustworthy; one near the capital gets the sky only', () => {
     // Texas lies in several ecological regions.
-    expect(reliableAreaFor('TX')).toBe('broad-area');
+    expect(reliableAreaFor('TX')).toBe('approximate');
     expect(reliableAreaFor('TX', true)).toBe('ok');
     const feed = parseFeed({
       station: { id: 'KDAL', name: 'Dallas', area: 'Texas', regionId: 'us-tx', distanceKm: 12 },
@@ -37,7 +37,7 @@ describe('weather by distance from a coarse point', () => {
     expect(feed.station.distanceKm).toBe(12);
     expect(gardenWeatherDecision('TX', feed, 1_000_000 + 60_000)).toMatchObject({ used: true, weather: 'clear' });
     const capitalFeed = { ...feed, station: { ...feed.station, distanceKm: undefined } };
-    expect(gardenWeatherDecision('TX', capitalFeed, 1_000_000 + 60_000)).toMatchObject({ used: false, reason: 'broad-area' });
+    expect(gardenWeatherDecision('TX', capitalFeed, 1_000_000 + 60_000)).toMatchObject({ used: true, approximate: true });
   });
   it('the function takes a point only through the rounding helper and refuses a bad one', () => {
     const fn = strip(read('supabase/functions/weather-observations/index.ts'));

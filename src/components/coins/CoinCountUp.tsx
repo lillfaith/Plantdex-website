@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { PixelCoin } from './PixelCoin';
 
-/** "+50 coins" counting up once, in under a second. Reduced motion shows the final number at once. */
-export function CoinCountUp({ amount }: { amount: number }) {
+/** "+50 coins" (and "+200 XP" when the server paid it) counting up once, in under a second. Reduced motion shows the final number at once. */
+export function CoinCountUp({ amount, xp = 0 }: { amount: number; xp?: number }) {
   const reduce = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [shown, setShown] = useState(() => (reduce() ? amount : 0));
   useEffect(() => {
@@ -28,6 +28,7 @@ export function CoinCountUp({ amount }: { amount: number }) {
     >
       <PixelCoin className="h-5 w-5" />
       <span aria-label={`${amount} coins earned`}>+{shown} coins</span>
+      {xp > 0 && <span aria-label={`${xp} experience points earned`} data-testid="cotd-xp">+{xp} XP</span>}
       <span className="font-semibold text-violet-200">Card of the Day</span>
     </p>
   );
