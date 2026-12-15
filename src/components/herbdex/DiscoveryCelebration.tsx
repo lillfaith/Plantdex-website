@@ -28,7 +28,7 @@ import { markAnnounced } from '@/lib/earned-moments-store';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { overallProgress } from '@/lib/collection-progress';
 import { REVEAL_BEATS, type RevealPhase } from '@/lib/card-reveal-beats';
-import { plantingHref } from '@/lib/planting';
+import { herbalismHref, plantingHref } from '@/lib/planting';
 import { openProfileAnchor } from '@/lib/profile-anchor';
 
 /**
@@ -425,7 +425,10 @@ export function DiscoveryCelebration({
       <span aria-hidden="true" className="pd-cel-soon"><CompanionPlaceholder alt="" className="h-full w-full" /></span>
     );
 
-  const primaryHref = next ? (unlearned ? `${next.href}#card-mastery` : next.href) : null;
+  // From a scan (`next` given) a collected card goes straight to the Garden: the plant's own generated seed packet is tipped into its bed and the sprite
+  // pops up, the same animation as the Seed Shelf's "Plant in garden". Reading and learning the card is the secondary step (and the Garden's own prompt).
+  const plantFromScan = Boolean(next) && inGarden;
+  const primaryHref = next ? (plantFromScan ? plantingHref(herb.id) : unlearned ? herbalismHref(herb.id) : next.href) : null;
 
   const footer = (
       <div className={`pd-cel-foot ${last ? 'pd-cel-foot--grouped' : ''}`} data-scrolls={last && scrolls ? 'true' : undefined} data-celebration-destinations="true">
@@ -443,7 +446,7 @@ export function DiscoveryCelebration({
                 data-celebration-primary="continue"
                 className="ff-btn ff-btn--reward ff-btn--block"
               >
-                {unlearned ? 'Learn my new card' : next.label} &rarr;
+                {plantFromScan ? 'Plant it in your garden' : unlearned ? 'Learn my new card' : next.label} &rarr;
               </Link>
             ) : unlearned ? (
               <button
@@ -452,7 +455,7 @@ export function DiscoveryCelebration({
                 onClick={() => {
                   onClose();
                   // After the dialog has actually closed, or the scroll happens under a modal.
-                  requestAnimationFrame(() => openProfileAnchor('card-mastery'));
+                  requestAnimationFrame(() => openProfileAnchor('herbal-knowledge'));
                 }}
                 className="ff-btn ff-btn--reward ff-btn--block"
               >
@@ -466,9 +469,14 @@ export function DiscoveryCelebration({
             {/* Only destinations that are not the primary: with "Keep exploring" as the primary there is no second "Keep exploring". */}
             {(inGarden || next || unlearned || questOrigin) && (
               <div className="pd-cel-secondary" data-celebration-secondary="true">
-                {inGarden && (
+                {inGarden && !plantFromScan && (
                   <Link href={plantingHref(herb.id)} onClick={onClose} className="pd-cel-quiet" data-celebration-plant="true">
                     Plant in garden
+                  </Link>
+                )}
+                {plantFromScan && unlearned && (
+                  <Link href={herbalismHref(herb.id)} onClick={next?.onNavigate} className="pd-cel-quiet" data-celebration-learn="true">
+                    Learn my new card
                   </Link>
                 )}
                 {questOrigin ? (

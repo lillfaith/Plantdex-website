@@ -9,7 +9,7 @@ describe('opening a section inside a plant-profile tab', () => {
     expect(tabs).toContain('OPEN_PROFILE_ANCHOR_EVENT');
     expect(tabs).toContain("addEventListener('hashchange', fromHash)");
     expect(tabs).toMatch(/setActive\(wanted\);[\s\S]*requestAnimationFrame/); // the tab is switched before the scroll
-    expect(readFileSync('src/components/herbdex/DiscoveryCelebration.tsx', 'utf8')).toContain("openProfileAnchor('card-mastery')");
+    expect(readFileSync('src/components/herbdex/DiscoveryCelebration.tsx', 'utf8')).toContain("openProfileAnchor('herbal-knowledge')");
   });
   it('dispatches a window event carrying the anchor id, and is inert without a window', () => {
     const seen: string[] = [];

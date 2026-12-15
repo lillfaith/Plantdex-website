@@ -1,0 +1,16 @@
+/* ── Card profile sparkles: little dim yellow four-point stars round the card, 7 / 8 / 9 at a time, three arrangements taking turns. ── */
+.card-sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.card-sparkles__group { position: absolute; inset: 0; opacity: 0; animation: card-sparkle-group 15s ease-in-out infinite; animation-delay: var(--group-delay, 0s); }
+.card-sparkles__star {
+  position: absolute; display: block; background: #f2c75c; opacity: 0.75;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: card-sparkle-twinkle 2.4s ease-in-out infinite; animation-delay: var(--twinkle-delay, 0s);
+}
+@keyframes card-sparkle-group { 0% { opacity: 0; } 7% { opacity: 1; } 29% { opacity: 1; } 36% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes card-sparkle-twinkle { 0%, 100% { transform: scale(0.8); opacity: 0.45; } 50% { transform: scale(1.1); opacity: 0.9; } }
+.card-sparkles__group { filter: drop-shadow(0 0 3px rgb(242 199 92 / 0.65)); }
+@media (prefers-reduced-motion: reduce) {
+  .card-sparkles__group { animation: none; opacity: 0; }
+  .card-sparkles__group[data-sparkle-group='0'] { opacity: 0.8; }
+  .card-sparkles__star { animation: none; opacity: 0.7; }
+}

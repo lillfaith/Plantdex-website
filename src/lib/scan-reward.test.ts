@@ -344,9 +344,9 @@ describe('the celebration is one implementation, not two', () => {
      * its own onward step. The reward body above it stays shared — which is the entire reason
      * this is a prop rather than a second celebration component free to drift.
      */
-    expect(CELEBRATION).toContain("openProfileAnchor('card-mastery')");
+    expect(CELEBRATION).toContain("openProfileAnchor('herbal-knowledge')");
 
-    const scroll = CELEBRATION.indexOf("openProfileAnchor('card-mastery')");
+    const scroll = CELEBRATION.indexOf("openProfileAnchor('herbal-knowledge')");
     const fallback = CELEBRATION.indexOf('{next ? (');
     expect(fallback, 'the footer must branch on `next`').toBeGreaterThan(-1);
     expect(

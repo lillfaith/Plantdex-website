@@ -11,6 +11,7 @@ import { cardLabel } from '@/lib/collection';
 import { LEAF_ASPECT, pixelLeaf } from '@/lib/pixel-art';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { CardFlip } from '../herbdex/CardFlip';
+import { CardSparkles } from './CardSparkles';
 import { companionAvailable } from '@/lib/plant-sprites';
 import { CompanionPlaceholder } from '../CompanionPlaceholder';
 import { PlantSprite } from '../PlantSprite';
@@ -71,6 +72,7 @@ export function SpeciesHero({
   return (
     <>
       <div className="pd-top">
+        <CardSparkles />
         <CardFlip herb={herb} size="hero" />
       </div>
 

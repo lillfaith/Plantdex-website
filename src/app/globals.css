@@ -5363,3 +5363,4 @@ main [class*='text-gold-plate'][class*='text-4xl'], main p[class*='text-2xl'][cl
      (64px + 1px rule) + the raised Scan key + 16px + the real safe-area inset, computed in CSS so it cannot lag. */
   .site-footer { padding-bottom: max(var(--d2-clear-b), calc(65px + var(--d2-scan-rise) + 16px + env(safe-area-inset-bottom, 0px))); }
 }
+

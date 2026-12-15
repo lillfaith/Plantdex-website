@@ -100,12 +100,22 @@ export function TraitList({
 }) {
   return (
     <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-      {traits.map((trait) => (
-        <li key={trait} className="pixel-tile flex items-center gap-2 px-2 py-1.5">
+      {traits.map((trait, index) => {
+        /* A lone last trait is centred rather than left-aligned (owner, 2026-12-15): two columns on a phone, three from `sm`. */
+        const last = index === traits.length - 1;
+        const loneOnPhone = last && traits.length % 2 === 1;
+        const loneOnWide = last && traits.length % 3 === 1;
+        return (
+        <li
+          key={trait}
+          data-trait-lone={loneOnPhone || loneOnWide ? 'true' : undefined}
+          className={`pixel-tile flex items-center gap-2 px-2 py-1.5 ${loneOnPhone ? 'max-sm:col-span-2 max-sm:w-[calc(50%-0.1875rem)] max-sm:justify-self-center' : ''} ${loneOnWide ? 'sm:col-start-2' : ''}`}
+        >
           <PixelIcon uri={traitBadge(glyphForTrait(trait))} size={28} />
           <span className="text-sm leading-tight font-bold text-violet-50">{render(trait)}</span>
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }
