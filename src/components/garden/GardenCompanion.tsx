@@ -58,6 +58,9 @@ export function GardenCompanion({
             'Mastered. Explore the habitats to find where your next plant grows.'
           )}
         </p>
+        <Link href={`/herbdex/${herbId}`} className="d2-gcomp__open" data-open-card={herbId}>
+          Open {commonName} card <span aria-hidden="true">&rsaquo;</span>
+        </Link>
       </div>
     </div>
   );

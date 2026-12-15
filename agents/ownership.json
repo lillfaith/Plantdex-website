@@ -183,6 +183,7 @@
         "src/lib/garden-notes.test.ts",
         "src/lib/home-lead-handoff.test.ts",
         "src/lib/cotd-xp.test.ts",
+        "src/components/garden/garden-card-link.test.ts",
         "src/lib/habitat-trail-view.ts",
         "src/lib/habitat-trail-view.test.ts",
         "src/components/quests/HabitatTrailMap.tsx",

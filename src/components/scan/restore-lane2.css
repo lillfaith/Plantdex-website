@@ -182,6 +182,8 @@ dialog.pd-learn {
 [data-l2='garden'] .d2-gsheet.px-4 { padding-inline: 1rem; }
 [data-l2='garden'] .d2-gcomp { display: flex; align-items: center; gap: 0.75rem; }
 [data-l2='garden'] .d2-gcomp__art { flex: none; width: 4.5rem; aspect-ratio: 1; }
+[data-l2='garden'] .d2-gcomp__open { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-top: 4px; padding: 0 14px; border: 1.5px solid var(--color-gold-500); border-radius: 9999px; color: var(--color-gold-300); font-weight: 700; font-size: 0.875rem; line-height: 1; text-decoration: none; }
+[data-l2='garden'] .d2-gcomp__open:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 [data-l2='garden'] .d2-gcomp__link { color: var(--color-gold-300); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 [data-l2='garden'] .d2-gcomp .d2-title { font-size: 1.05rem; line-height: 1.2; }
 [data-l2='garden'] .d2-gcomp .d2-body { margin-top: 0.3rem; font-size: 0.9rem; line-height: 1.35; }

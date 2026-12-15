@@ -8,9 +8,10 @@ describe('the Garden companion panel is informational', () => {
   it('has no button and no action-bar styling', () => {
     expect(panel).not.toMatch(/<button|d2-btn|onClick/);
   });
-  it('has exactly one link, to the suggested next plant, and never the bar target', () => {
-    expect(panel.match(/<Link/g)).toHaveLength(1);
+  it('has two links and nothing else: the suggested next plant, and the selected plant\'s own card; never the bar target', () => {
+    expect(panel.match(/<Link/g)).toHaveLength(2);
     expect(panel).toContain('href={suggestion.href}');
+    expect(panel).toContain('href={`/herbdex/${herbId}`}');
     expect(panel).not.toMatch(/href="\/scan|#card-mastery|Learn \$\{/);
   });
   it('is fed by the existing helpers rather than restating them', () => {
