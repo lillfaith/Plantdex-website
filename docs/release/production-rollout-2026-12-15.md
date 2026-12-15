@@ -43,6 +43,7 @@ Edge functions to deploy (OWNER, `deploy-function.yml`, project `vygiamigomwlvnw
 
 ## Owner decisions
 **Decided 2026-12-15 (in chat):**
+0. **Capture enforcement (0016) ON at launch**, approved by the owner. The migration installs it OFF; turning it ON is one owner command, `select public.set_discovery_enforcement(true, <grandfather cutoff>, 'ENFORCE NEW DISCOVERIES')`, run only after 1.1.0 and the new web build are live and a real camera capture has been claimed on production. **Consequence to plan for:** from that moment 1.0.0 players and the current website cannot collect a NEW card (no receipt), so the website must ship the camera flags in the same window (`deploy.yml` currently sets none) or stop offering its two-tap "found it".
 1. **Ship the 80-card expansion.** `NEXT_PUBLIC_EXPANSION=active` in `release/flags.production.env`. Production needs: migration **0020** (not 0015), then `supabase/release/prod-eligible-cards-expansion-80.sql` pasted into the production SQL editor by the owner (it refuses to run unless 0020 is applied and exactly the 54 base cards exist; idempotent; rollback file beside it), and the functions deployed with `expansion_mode=active`. **Open: confirm the artwork rights/licences are held** (`docs/release/expansion/OWNER-APPROVAL.md`, last section).
 2. **Ship the Field Board** (so 0011, 0013, 0019, 0024 are required; probe which are already applied).
 3. **Garden weather ON at launch** (needs `weather-observations` deployed and 0025 + 0026).
@@ -50,7 +51,6 @@ Edge functions to deploy (OWNER, `deploy-function.yml`, project `vygiamigomwlvnw
 5. **Sign in with Apple / Google: not in this release.**
 
 **Still open:**
-- **When to turn on capture enforcement (0016).** Recommendation: launch with it OFF. See the explanation in section "Capture enforcement" below.
 - While You Were Away stays off (fixture mode must not ship; real weather mode is a later decision). Georgia trail stays off.
 - Leftover "Field Researcher" wording and `/terms`; Journal keeps one photo per entry; the 90-place town list.
 
