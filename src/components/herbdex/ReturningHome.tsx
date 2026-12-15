@@ -94,20 +94,20 @@ export function ReturningHome({ deck, creatures }: { deck?: ReactNode; creatures
 
       {/* ONE contextual next objective, with its card and its companion. */}
       <div className={compact ? 'rh-card rh-rise mt-3 !p-3' : 'rh-card rh-rise mt-3'}>
-        {/* The trail chip is a secondary link whenever a card action is featured; it wraps to its own line if the header is too narrow. */}
-        {quest && lead ? (
-          <div className="-my-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-            <p className="rh-tag">{tag}</p>
-            <QuestChip quest={quest} />
+        {/* ONE LINE: "Ready to learn: Dandelion", the plant's name bolder than its label. The trail chip is a secondary link on the same row when a quest is active; it wraps if the row is too narrow. */}
+        {lead ? (
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <h2 id="home-heading" className="rh-hd flex min-w-0 items-baseline gap-2 text-xl leading-tight text-violet-50">
+              <span className="rh-tag rh-hd-tag shrink-0">{tag}:</span>
+              <span className="font-display min-w-0 truncate font-extrabold">{lead.commonName}</span>
+            </h2>
+            {quest && <QuestChip quest={quest} />}
           </div>
         ) : tag ? (
           <p className="rh-tag">{tag}</p>
         ) : null}
-        {lead && (
-          <h2 id="home-heading" className="font-display mt-1 text-2xl leading-tight font-extrabold text-violet-50">{lead.commonName}</h2>
-        )}
         {lead ? (
-          <div className={`rh-thumbrow grid items-center ${compact ? 'mt-1 !gap-2 !grid-cols-[5.5rem_minmax(0,1fr)]' : 'mt-2 gap-3'}`}>
+          <div className={`rh-thumbrow grid items-center ${compact ? 'rh-hero-row mt-1 justify-center' : 'mt-2 gap-3'}`}>
 {which === 'firstDiscovery' || which === 'learning' ? (
               <Link href={`/herbdex/${lead.id}`} aria-label={`Open ${lead.commonName} card`} className="block rounded-[var(--radius-card)]">
                             <Image src={assetPath(lead.thumb)} alt={`The ${lead.commonName} card`} width={400} height={560} className="card-frame h-auto w-full -rotate-2 overflow-hidden rounded-[var(--radius-card)] shadow-card-lift" />
@@ -126,13 +126,13 @@ export function ReturningHome({ deck, creatures }: { deck?: ReactNode; creatures
         ) : null}
 
         {(which === 'firstDiscovery' || which === 'learning') && lead && (
-          <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('discovered')}</p>
+          <p className={`rh-body mt-1 leading-snug text-violet-200 ${compact ? 'text-xs whitespace-nowrap' : 'text-sm leading-relaxed'}`}>{nextStepFor('discovered')}</p>
         )}
         {which === 'mastery' && lead && (
           <>
             {compact ? (
               <>
-                <p className="rh-body mt-0.5 text-sm leading-relaxed text-violet-200">Find and log {lead.commonName} again to master this card.</p>
+                <p className="rh-body mt-0.5 text-xs leading-snug whitespace-nowrap text-violet-200">Find and log {lead.commonName} again to master this card.</p>
               </>
             ) : (
               <>

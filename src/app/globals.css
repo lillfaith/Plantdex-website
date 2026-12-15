@@ -5298,14 +5298,17 @@ body:has(main[data-l2='scan']) [data-header-marks] a[href*='/account'] { display
 /* ===== POLISH/B item 1: returning Home, objective and its key fully above the nav ===== */
 .rh-thumbrow { grid-template-columns: 7.5rem minmax(0, 1fr); }
 .rh-art { max-width: 10rem; margin-inline: auto; width: 100%; }
+/* The hero's card and companion sit side by side, centred as a pair; the card is larger than before because the heading and the line under the art each lost a row. Short screens keep the original card size. */
+.rh-hero-row { grid-template-columns: 6.75rem 7.25rem !important; column-gap: 0.75rem !important; }
 main[data-restore]:has([data-returning-home]) .home-hero-logo img { width: 4.25rem; }
 @media (max-height: 700px) {
   .rh-thumbrow { grid-template-columns: 5rem minmax(0, 1fr); gap: 0.5rem; }
+  .rh-hero-row { grid-template-columns: 5.5rem 7.25rem !important; column-gap: 0.5rem !important; }
   main[data-restore]:has([data-returning-home]) .home-hero-logo { margin-top: 0.25rem; }
   main[data-restore]:has([data-returning-home]) .home-hero-logo img { width: 3.25rem; }
   section[data-returning-home] { margin-top: 0.25rem; }
   [data-returning-home] .rh-card { padding: 0.75rem; margin-top: 0.5rem; }
-  [data-returning-home] .rh-card > .rh-tag, [data-returning-home] .rh-xptext, [data-returning-home] .rh-ach { display: none; }
+  [data-returning-home] .rh-card > .rh-tag, [data-returning-home] .rh-hd-tag, [data-returning-home] .rh-xptext, [data-returning-home] .rh-ach { display: none; }
   .rh-art { max-width: 6.5rem; }
   [data-returning-home] .rh-card h2 { font-size: 1.125rem; margin-top: 0.25rem; }
   [data-returning-home] .rh-card .rh-btn { min-height: 2.75rem !important; margin-top: 0.5rem; }
