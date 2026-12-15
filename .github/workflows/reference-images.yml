@@ -1,0 +1,84 @@
+name: Reference images for the regional guide
+
+# Sources, verifies and ingests REFERENCE PHOTOGRAPHS (see scripts/reference_images.py and docs/reference-images.md).
+#
+#   mode=candidates  searches iNaturalist (research grade, the PHOTO's licence CC0 or CC BY), writes a contact sheet and a provenance JSON per species and pushes them to the
+#                    branch `reference-candidates`. It selects nothing.
+#   mode=ingest      takes the chosen observation/photo pairs, re-verifies each from its observation, writes mobile WebP derivatives to public/reference/regional/ and the manifest
+#                    src/data/reference-images.json, and pushes them to the branch `reference-images-ingest` for review and merge.
+#
+# WHY IT RUNS HERE: the sandbox proxy refuses api.inaturalist.org. It touches no secret, no Supabase and no identification provider, and it pushes only the two branches above.
+# NO PUSH TRIGGER: a job with side effects is started by a person, deliberately.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: candidates or ingest
+        required: true
+        default: candidates
+        type: choice
+        options:
+          - candidates
+          - ingest
+      species:
+        description: 'mode=candidates: one per line, id="Scientific name" (for example leonurus-cardiaca=Leonurus cardiaca)'
+        required: false
+        default: ''
+        type: string
+      picks_json:
+        description: 'mode=ingest: JSON {speciesId: {scientificName, commonName, whole_plant: {observationId, photoId, alt}, detail: {observationId, photoId, alt}}}'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
+      - name: Self-test
+        run: python3 -I scripts/reference_images.py --self-test
+      - name: Candidates
+        if: ${{ inputs.mode == 'candidates' }}
+        env:
+          SPECIES: ${{ inputs.species }}
+        run: |
+          set -euo pipefail
+          mapfile -t LINES < <(printf '%s\n' "$SPECIES" | sed '/^[[:space:]]*$/d')
+          python3 scripts/reference_images.py candidates --species "${LINES[@]}" --out candidates
+      - name: Ingest
+        if: ${{ inputs.mode == 'ingest' }}
+        env:
+          PICKS: ${{ inputs.picks_json }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$PICKS" > /tmp/picks.json
+          python3 scripts/reference_images.py ingest --picks /tmp/picks.json
+      - name: Push the result to its own branch
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          git config user.name "plantdex-reference-images"
+          git config user.email "reference-images@users.noreply.github.com"
+          if [ "$MODE" = "candidates" ]; then
+            BRANCH=reference-candidates
+            git checkout --orphan "$BRANCH"
+            git rm -rf --quiet . >/dev/null 2>&1 || true
+            git add -f candidates
+          else
+            BRANCH=reference-images-ingest
+            git checkout -b "$BRANCH"
+            git add -f public/reference/regional src/data/reference-images.json
+          fi
+          git commit --quiet -m "reference-images: $MODE"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          echo "pushed $BRANCH"
