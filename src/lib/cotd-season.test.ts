@@ -13,7 +13,7 @@ describe('Card of the Day follows the season plan', () => {
   it('places every card, and agrees with the card\'s own season', () => {
     for (const c of cards) {
       expect(map[c.id], c.id).toBeDefined();
-      expect(map[c.id].split('-')[1]).toBe(c.season);
+      expect(map[c.id]?.split('-')[1]).toBe(c.season);
     }
     expect(Object.keys(map)).toHaveLength(cards.length);
   });
@@ -36,7 +36,7 @@ describe('Card of the Day follows the season plan', () => {
     const w = cardWeights(map, ids, pos);
     const total = Object.values(w).reduce((n, v) => n + v, 0);
     const share = (slots: CotdSlot[]) =>
-      ids.filter((id) => slots.includes(map[id])).reduce((n, id) => n + w[id], 0) / total;
+      ids.filter((id) => slots.includes(map[id] as CotdSlot)).reduce((n, id) => n + (w[id] ?? 0), 0) / total;
     expect(share(['early-winter', 'late-autumn', 'late-winter'])).toBeGreaterThan(0.55);
     expect(share(['early-summer', 'mid-summer', 'late-summer'])).toBeLessThan(0.05);
     // a two-card season is not drowned by a thirty-card one

@@ -21,7 +21,7 @@ export const SLOT_POS: Record<CotdSlot, number> = {
 
 /** Position of a UTC calendar date on the wheel. */
 export function wheelPosition(isoDay: string): number {
-  const [y, m, d] = isoDay.split('-').map(Number);
+  const [y = 0, m = 1, d = 1] = isoDay.split('-').map(Number);
   const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
   return m - 1 + (d - 1) / days;
 }
@@ -40,6 +40,14 @@ export function cotdWeight(slot: CotdSlot | null, pos: number): number {
 /** A card's weight in the draw: its slot's weight shared out among the slot's cards. */
 export function cardWeights(slotOf: Record<string, CotdSlot>, ids: string[], pos: number): Record<string, number> {
   const size: Record<string, number> = {};
-  for (const id of ids) size[slotOf[id]] = (size[slotOf[id]] ?? 0) + 1;
-  return Object.fromEntries(ids.map((id) => [id, cotdWeight(slotOf[id] ?? null, pos) / (size[slotOf[id]] ?? 1)]));
+  for (const id of ids) {
+    const slot = slotOf[id];
+    if (slot) size[slot] = (size[slot] ?? 0) + 1;
+  }
+  return Object.fromEntries(
+    ids.map((id) => {
+      const slot = slotOf[id] ?? null;
+      return [id, cotdWeight(slot, pos) / (slot ? (size[slot] ?? 1) : 1)];
+    }),
+  );
 }
