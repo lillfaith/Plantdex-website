@@ -81,9 +81,15 @@ export function CardOfTheDay({ className = '' }: { className?: string }) {
               <span data-testid="cotd-completed" className="inline-flex items-center gap-1 font-bold text-gold-400">
                 <PixelCoin className="h-3.5 w-3.5" /> Completed today
               </span>
-            ) : info.payoutsEnabled && info.reward > 0 ? (
-              <span className="inline-flex items-center gap-1 font-bold text-gold-400">
-                <PixelCoin className="h-4 w-4" /> +{info.reward} coins
+            ) : info.payoutsEnabled && (info.reward > 0 || (info.xpReward ?? 0) > 0) ? (
+              <span data-testid="cotd-reward" className="inline-flex items-center gap-1.5 font-bold text-gold-400">
+                {(info.xpReward ?? 0) > 0 && <span>+{info.xpReward} XP</span>}
+                {(info.xpReward ?? 0) > 0 && info.reward > 0 && <span aria-hidden="true">&middot;</span>}
+                {info.reward > 0 && (
+                  <span className="inline-flex items-center gap-1">
+                    <PixelCoin className="h-4 w-4" /> +{info.reward} coins
+                  </span>
+                )}
               </span>
             ) : null}
           </p>

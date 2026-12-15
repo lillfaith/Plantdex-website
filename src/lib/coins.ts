@@ -13,6 +13,8 @@ export interface CardOfTheDayInfo {
   readonly completed: boolean;
   readonly resetsAt: number;
   readonly payoutsEnabled: boolean;
+  /** XP the day's capture earns. 0 when the server predates it (0028), so nothing is advertised that the server does not pay. */
+  readonly xpReward?: number;
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object';
@@ -28,6 +30,7 @@ export function parseCardOfTheDay(data: unknown): CardOfTheDayInfo | null {
     completed: data.completed === true,
     resetsAt,
     payoutsEnabled: data.payouts_enabled === true,
+    xpReward: typeof data.xp_reward === 'number' && data.xp_reward > 0 ? data.xp_reward : 0,
   };
 }
 

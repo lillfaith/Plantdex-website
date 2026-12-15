@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { emptyState } from './herbdex-state';
+import { cardOfTheDayDays, COTD_XP, progressFromState, xpForState } from './progression';
+import { parseCardOfTheDay } from './coins';
+import { profileStats } from './profile-stats';
+import type { HerbdexState } from './types';
+
+const T = '2026-12-15T12:00:00.000Z';
+const withResearch = (research: Record<string, string>): HerbdexState => ({ ...emptyState(), research });
+
+describe('Card of the Day pays 200 XP, derived from a write-once record', () => {
+  it('each UTC day completed is worth COTD_XP and a repeat of the same id adds nothing', () => {
+    expect(COTD_XP).toBe(200);
+    expect(xpForState(withResearch({ 'cotd:2026-12-15': T }))).toBe(200);
+    expect(xpForState(withResearch({ 'cotd:2026-12-15': T, 'cotd:2026-12-16': T }))).toBe(400);
+    // A record is a key, so the same day cannot be counted twice.
+    expect(cardOfTheDayDays({ 'cotd:2026-12-15': T, 'cotd:2026-12-15 ': T }).length).toBe(1);
+  });
+  it('malformed ids pay nothing', () => {
+    expect(xpForState(withResearch({ 'cotd:soon': T, 'cotd:': T, cotd: T }))).toBe(0);
+  });
+  it('is not a Field Research task: it never counts as one', () => {
+    const stats = profileStats(withResearch({ 'cotd:2026-12-15': T }));
+    expect(stats.researchCompleted).toBe(0);
+    expect(stats.cardOfTheDayCompleted).toBe(1);
+    expect(stats.progress.xp).toBe(200);
+    expect(progressFromState(withResearch({ 'cotd:2026-12-15': T })).xp).toBe(200);
+  });
+});
+
+describe('the server side', () => {
+  it('parses xp_reward and treats an older server (no field) as nothing to advertise', () => {
+    const base = { herb_id: 'taraxacum-officinale', day: '2026-12-15', reward: 50, resets_at: '2026-12-16T00:00:00Z', payouts_enabled: true };
+    expect(parseCardOfTheDay({ ...base, xp_reward: 200 })?.xpReward).toBe(200);
+    expect(parseCardOfTheDay(base)?.xpReward).toBe(0);
+  });
+  const sql = readFileSync('supabase/migrations/0028_cotd_xp.sql', 'utf8');
+  it('pays the XP in the same step as the coins, under the same switch, once per day', () => {
+    expect(sql).toContain("select 200");
+    expect(sql).toContain("'cotd:' || v_day::text");
+    expect(sql).toContain('on conflict (user_id, task_id) do nothing');
+    expect(sql.indexOf('from public.coin_payout_switch')).toBeLessThan(sql.indexOf("'cotd:' ||"));
+    expect(sql.indexOf('if v_n = 1 then')).toBeLessThan(sql.indexOf("'cotd:' ||"));
+    expect(sql).toContain("'xp_reward', public.cotd_xp()");
+  });
+  it('adds no client write path and no update policy', () => {
+    expect(sql).not.toMatch(/create policy|grant (insert|update|delete)/i);
+  });
+});

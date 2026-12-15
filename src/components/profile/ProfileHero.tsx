@@ -211,6 +211,11 @@ export function ProfileHero({
               {profile.title ? ` · ${progress.levelName}` : ''}
             </p>
             <CoinPill />
+            {stats.cardOfTheDayCompleted > 0 && (
+              <p data-testid="cotd-count" className={`${MICRO_LABEL} truncate text-violet-400`}>
+                &middot; {stats.cardOfTheDayCompleted} Card{stats.cardOfTheDayCompleted === 1 ? '' : 's'} of the Day
+              </p>
+            )}
           </div>
 
           {sidekick && sidekickStage && (

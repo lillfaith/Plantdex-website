@@ -182,6 +182,7 @@
         "src/lib/garden-notes.ts",
         "src/lib/garden-notes.test.ts",
         "src/lib/home-lead-handoff.test.ts",
+        "src/lib/cotd-xp.test.ts",
         "src/lib/while-away/**",
         "supabase/functions/weather-observations/**",
         "supabase/migrations/0025_weather_obs_cache.sql",

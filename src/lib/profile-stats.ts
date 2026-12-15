@@ -3,7 +3,7 @@ import { PRINTED_DECK_SIZE, getPrintedCard } from './deck';
 import { buildGarden, type GardenEntry } from './garden';
 import { HABITATS, habitatOf, type HabitatClass } from './habitat';
 import { stageFor, type MasteryStage } from './mastery';
-import { progressFromState, researchKindFromId, type Progress } from './progression';
+import { cardOfTheDayDays, progressFromState, researchKindFromId, type Progress } from './progression';
 import { RARITIES, type HerbdexState, type Rarity } from './types';
 
 /**
@@ -48,6 +48,8 @@ export interface ProfileStats {
   achievementsEarned: number;
   achievementsTotal: number;
   researchCompleted: number;
+  /** Days the player earned the Card of the Day. */
+  cardOfTheDayCompleted: number;
   /** Every habitat, in HABITATS order, with how many of its species have been found. */
   habitats: HabitatStanding[];
   /** The most-worked ground, or null when nothing has been found there yet. */
@@ -150,6 +152,8 @@ export function profileStats(state: HerbdexState): ProfileStats {
     // Priced through `researchKindFromId` so a record whose id belongs to no known kind is
     // not counted — the same rule `progression.ts` applies when paying for one.
     researchCompleted: Object.keys(state.research).filter((id) => researchKindFromId(id)).length,
+    /** Days the player earned the Card of the Day (200 XP and 50 coins each). */
+    cardOfTheDayCompleted: cardOfTheDayDays(state.research).length,
     habitats,
     topHabitat,
     rarestHerbId: rarestDiscovered(state),

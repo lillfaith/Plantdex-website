@@ -55,6 +55,18 @@ export const RESEARCH_XP = {
 
 export type ResearchKind = keyof typeof RESEARCH_XP;
 
+/**
+ * XP for earning the Card of the Day: an in-app camera capture of the day's card. It is recorded as a write-once completion keyed by the UTC day (`cotd:2026-12-15`), written ONLY by the
+ * server's `claim_discovery` in the same step that pays the coins, so a player cannot write one and a replay is a no-op. XP stays derived: this total is summed from those records like every
+ * other. The id prefix is deliberately NOT a `ResearchKind`: a Card of the Day is not a Field Research task, has no entry in the task registry and must not appear on the research page.
+ */
+export const COTD_XP = 200;
+export const COTD_ID_PREFIX = 'cotd:';
+/** The Card of the Day completions among a state's research records. */
+export function cardOfTheDayDays(research: Record<string, string>): string[] {
+  return Object.keys(research).filter((id) => id.startsWith(COTD_ID_PREFIX) && /^\d{4}-\d{2}-\d{2}$/.test(id.slice(COTD_ID_PREFIX.length)));
+}
+
 export interface LevelDefinition {
   level: number;
   name: string;
@@ -187,7 +199,7 @@ export function researchKindFromId(id: string): ResearchKind | null {
 }
 
 function xpForResearch(state: HerbdexState): number {
-  let total = 0;
+  let total = cardOfTheDayDays(state.research).length * COTD_XP;
   for (const id of Object.keys(state.research)) {
     const kind = researchKindFromId(id);
     if (kind) total += RESEARCH_XP[kind];

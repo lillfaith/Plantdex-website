@@ -77,7 +77,10 @@ describe('reports table (migration 0024)', () => {
   });
   it('is the only migration after 0023 that creates a policy, and grants no update anywhere', () => {
     for (const f of readdirSync('supabase/migrations').filter((n) => n >= '0024')) {
-      expect(readFileSync(`supabase/migrations/${f}`, 'utf8')).not.toMatch(/for (update|all)\b/i);
+      // A POLICY for update/all, or a grant of update. (A `select ... for update` row lock inside a function is not a policy.)
+      const sql = readFileSync(`supabase/migrations/${f}`, 'utf8').split('\n').filter((l) => !l.trim().startsWith('--')).join('\n');
+      expect(sql).not.toMatch(/create policy[^;]*\bfor (update|all)\b/i);
+      expect(sql).not.toMatch(/grant[^;]*\bupdate\b[^;]*\bto\b/i);
     }
   });
   it('is guarded so it can be applied twice', () => {
