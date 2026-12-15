@@ -204,7 +204,7 @@ export function HerbCard({
               </span>
             )}
           </p>
-          <p className="flex h-4 items-center justify-between gap-1 text-[0.72rem] leading-none font-medium max-[359px]:h-auto max-[359px]:min-h-4 max-[359px]:flex-wrap max-[359px]:text-[0.64rem]">
+          <p className="flex h-4 items-center justify-between gap-1 text-[0.72rem] leading-none font-medium max-[359px]:h-auto max-[359px]:min-h-4 max-[359px]:flex-wrap">
             <RarityBadge rarity={herb.rarity} tone="quiet" />
             <span className="inline-flex items-center gap-0.5" data-stage-pips={discovered ? stageIndex : 0}>
               <span aria-hidden="true" className="inline-flex items-center gap-0.5">
@@ -218,7 +218,7 @@ export function HerbCard({
                 ))}
               </span>
               <span
-                className={`ml-1 text-[0.72rem] font-bold max-[359px]:ml-0.5 max-[359px]:text-[0.64rem] ${
+                className={`ml-1 text-[0.72rem] font-bold max-[359px]:ml-0.5 ${
                   discovered ? (mastered ? 'text-gold-300' : 'text-ivory-100') : earned ? 'text-gold-400' : 'text-violet-300'
                 }`}
                 data-card-status={discovered ? 'discovered' : 'unknown'}
