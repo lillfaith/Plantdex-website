@@ -20,7 +20,7 @@ The same species uses the same files everywhere: the Garden guide, the Habitats 
 
 ## The flag
 
-`NEXT_PUBLIC_REGIONAL_PHOTOS=on` shows the library. It is **on in the TEST build** and **unset in the store build** (`release/flags.production.env`) until the owner approves the photographs. With it off the guide
+`NEXT_PUBLIC_REGIONAL_PHOTOS=on` shows the library. It is **on in the TEST build** and, since the owner approved the photographs, **on in the store build** (`release/flags.production.env`). With it off the guide
 shows the plant picture from the card's own artwork instead, and nothing else changes.
 
 ## Where a photograph may come from
