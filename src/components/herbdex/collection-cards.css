@@ -1,0 +1,8 @@
+/* ===== COLLECTION CARDS: a brighter frame on a found card, and a quiet mauve silhouette on one not yet found. Sizes are identical (same aspect box) in every set. ===== */
+.hx-found { outline: 2px solid rgb(255 226 122 / 0.9); outline-offset: -2px; }
+.hx-quiet > div:first-child { filter: saturate(0.5) brightness(0.86); }
+.set-picker { background-image: none; }
+.set-picker option { color: #2a1450; }
+
+/* The Collection's corner marks: the trophy stays at full size; the Sign in link is smaller so the title shares its row. */
+body:has([data-collection-header]) a[href^='/account'] { height: 40px !important; min-width: 0 !important; padding-inline: 14px !important; font-size: 15px !important; }

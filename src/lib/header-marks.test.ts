@@ -54,8 +54,8 @@ describe('header marks size', () => {
  * amounts for pages whose first element is not under the cluster's left edge.
  */
 const CLEARS: [string, RegExp][] = [
-  ['src/app/page.tsx', /max-sm:pt-\[70px\]/],
-  ['src/app/herbdex/page.tsx', /\bpt-\[70px\]/],
+  ['src/app/page.tsx', /home-top[\s\S]*pr-\[7\.5rem\]/],
+  ['src/components/herbdex/CollectionHeader.tsx', /pr-\[8\.5rem\]/],
   ['src/components/world/world-header.css', /max-width: 639px\) \{ \.world-header \{ padding-top: 26px/],
   ['src/app/scan/page.tsx', /min-h-\[54px\]/],
   ['src/app/quests/page.tsx', /max-sm:pt-\[26px\]/],

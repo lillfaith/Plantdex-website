@@ -24,11 +24,10 @@ describe('collection counts are distinct', () => {
     expect(bar).toMatch(/expansion \? `\$\{r\.collection\.name\} \\u00b7 \$\{r\.discovered\}\/\$\{r\.total\}` : `\$\{r\.collection\.shortName\} \(active set\)`/);
   });
 
-  it('shows Collected, Learned and Mastered out of the overall total, from overallProgress', () => {
+  it('shows one overall figure, "N of 125 found", from overallProgress (level, XP and the other counts live on Home and the Profile)', () => {
     expect(header).toMatch(/overallProgress\(state\)/);
-    expect(header).toMatch(/value=\{`\$\{overall\.discovered\} \/ \$\{overall\.total\}`\}/);
-    expect(header).toMatch(/value=\{`\$\{overall\.learned\} \/ \$\{overall\.total\}`\}/);
-    expect(header).toMatch(/value=\{`\$\{overall\.mastered\} \/ \$\{overall\.total\}`\}/);
+    expect(header).toMatch(/of \{overall\.total\} found/);
+    expect(header).not.toMatch(/Learned|Mastered/);
   });
 });
 

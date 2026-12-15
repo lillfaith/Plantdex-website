@@ -141,13 +141,10 @@ export function MysteryCard({
         }`}
       >
         <PlantdexIcon name="locked" className={detail ? 'text-lg' : 'text-[0.8rem]'} />
-        <span
-          className={`font-bold tracking-[0.18em] tabular-nums ${
-            detail ? 'text-sm' : 'text-[0.72rem]'
-          }`}
-        >
-          {number}
-        </span>
+        {/* In the grid the card number is printed ONCE, in the tile's footer ("#02 \u00b7 Undiscovered"); the single-card view keeps it here. */}
+        {detail && (
+          <span className="text-sm font-bold tracking-[0.18em] tabular-nums">{number}</span>
+        )}
       </span>
     </div>
   );

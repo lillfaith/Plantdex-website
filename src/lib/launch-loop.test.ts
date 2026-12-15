@@ -118,7 +118,7 @@ describe('the Seed Shelf is reachable without having just saved to it', () => {
      * failed to honour.
      */
     // The block of links under the grid was removed by the owner; the Seed Shelf is now the Collection's sub-tab.
-    expect(readFileSync('src/components/herbdex/HerbGrid.tsx', 'utf8')).toContain('href="/seed-shelf"');
+    expect(readFileSync('src/app/herbdex/page.tsx', 'utf8')).toContain('href="/seed-shelf"');
   });
 });
 

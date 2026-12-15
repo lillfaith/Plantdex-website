@@ -116,7 +116,7 @@ export function HerbCard({
                 ? `${herb.commonName}, card ${number}, ${herb.rarity}. ${stageLabel}.`
                 : `Card ${number}. Not discovered.`
         }
-        className="group card-frame relative z-10 block overflow-hidden rounded-[var(--radius-card)] shadow-card transition-transform duration-200 hover:-translate-y-1 hover:shadow-card-lift focus-visible:-translate-y-1 motion-reduce:hover:translate-y-0"
+        className={`group card-frame relative z-10 block overflow-hidden rounded-[var(--radius-card)] shadow-card transition-transform duration-200 hover:-translate-y-1 hover:shadow-card-lift focus-visible:-translate-y-1 motion-reduce:hover:translate-y-0 ${showFace ? 'hx-found' : 'hx-quiet'}`}
       >
         {/*
           THE NEON IS A REWARD, SO ONLY A FOUND CARD LIGHTS UP. `violet-600` is the deck's
@@ -157,11 +157,7 @@ export function HerbCard({
                 for a printed card and wrong for a locked Field Card, where going outdoors
                 does nothing at all until the XP is earned.
               */}
-              <div className="absolute inset-x-0 bottom-0 flex justify-center pb-8">
-                <span className="text-[0.72rem] leading-tight font-bold tracking-[0.14em] text-plum-950/75 uppercase">
-                  {locked ? `${locked.xp.toLocaleString()} XP to unlock` : 'Not discovered'}
-                </span>
-              </div>
+
             </>
           )}
 
@@ -187,7 +183,9 @@ export function HerbCard({
                   {herb.commonName}
                 </>
               ) : (
-                <span className="tabular-nums">{number}</span>
+                <span className="tabular-nums" data-card-status="undiscovered">
+                  {number} &middot; {locked ? `${locked.xp.toLocaleString()} XP to unlock` : 'Undiscovered'}
+                </span>
               )}
             </span>
             {discovered && (
@@ -208,16 +206,12 @@ export function HerbCard({
                 {[1, 2, 3].map((n) => (
                   <i key={n} className={`block h-2 w-2 rotate-45 ${n <= stageIndex ? (mastered ? 'bg-gold-400' : 'bg-pink-accent') : 'bg-violet-700'}`} />
                 ))}
-                <span className={`ml-1 ${mastered ? 'text-gold-300' : 'text-violet-200'}`}>{stageLabel}</span>
+                <span className={`ml-1 text-[0.78rem] font-bold ${mastered ? 'text-gold-300' : 'text-ivory-100'}`} data-card-status="discovered">{stageLabel}</span>
               </span>
             </p>
           ) : earned ? (
-            <span className="block text-[0.72rem] leading-none font-medium text-gold-400">Earned &middot; not yet found</span>
-          ) : (
-            <span className="block text-[0.72rem] leading-none font-medium text-violet-300">
-              {locked ? `Earned with XP \u00b7 ${locked.xp.toLocaleString()} XP` : 'Find it to reveal'}
-            </span>
-          )}
+            <span className="block text-[0.78rem] leading-none font-bold text-gold-400">Earned &middot; not yet found</span>
+          ) : null}
         </div>
       </Link>
     </div>

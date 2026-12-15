@@ -85,7 +85,7 @@ describe('the Collection page after the shortcut tiles were removed', () => {
   });
 
   it('keeps the Seed Shelf one tap away through the Collection sub-tabs, and drops the block between the expansion box and Recent finds', () => {
-    expect(readFileSync('src/components/herbdex/HerbGrid.tsx', 'utf8')).toContain('href="/seed-shelf"');
+    expect(readFileSync('src/app/herbdex/page.tsx', 'utf8')).toContain('href="/seed-shelf"');
     expect(PAGE).not.toContain('<FirstQuestCard />');
     expect(PAGE).not.toContain('cta={false}');
   });

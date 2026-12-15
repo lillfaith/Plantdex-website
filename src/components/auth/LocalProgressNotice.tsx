@@ -66,7 +66,7 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
-export function LocalProgressNotice() {
+export function LocalProgressNotice({ slim = false }: { slim?: boolean } = {}) {
   const { user, ready: authReady } = useAuth();
   const { state, ready } = useHerbdex();
 
@@ -91,6 +91,25 @@ export function LocalProgressNotice() {
 
   const discoveries = Object.keys(state.discoveries).length;
   if (discoveries < DISCOVERIES_BEFORE_NUDGE) return null;
+
+  if (slim) {
+    return (
+      <aside aria-labelledby="local-progress-heading" data-local-notice="slim" className="mt-1 flex items-center gap-2 text-[0.8rem] leading-tight text-violet-300">
+        <h2 id="local-progress-heading" className="sr-only">
+          Saved on this device
+        </h2>
+        <span>Saved on this device</span>
+        <span aria-hidden="true">&middot;</span>
+        <Link href="/account" className="tap-44 inline-flex items-center text-[0.8rem] font-bold text-gold-300 underline underline-offset-2">
+          Create account
+        </Link>
+        <span className="sr-only">An account keeps your finds safe.</span>
+        <button type="button" onClick={onDismiss} aria-label="Dismiss this notice" className="ml-auto inline-flex min-h-11 min-w-11 items-center justify-center text-base text-violet-300 hover:text-gold-400">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </aside>
+    );
+  }
 
   return (
     <aside

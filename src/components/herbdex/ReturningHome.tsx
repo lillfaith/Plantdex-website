@@ -5,7 +5,6 @@ import './returning-home.css';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useHerbdex } from '@/state/HerbdexProvider';
-import { overallProgress } from '@/lib/collection-progress';
 import { fieldCardProgress } from '@/lib/field-cards';
 import { homeCandidates, homeStateFor, homeWaiting, type HomeStateId } from '@/lib/profile-home-state';
 import { nextStepFor } from '@/lib/mastery';
@@ -45,14 +44,14 @@ const WAITING_HREF: Record<HomeStateId, string> = {
   collector: '/herbdex',
 };
 
-export function ReturningHome({ deck }: { deck?: ReactNode }) {
+export function ReturningHome({ deck, creatures }: { deck?: ReactNode; creatures?: ReactNode }) {
   const { state, progress } = useHerbdex();
   // TEST: with the While You Were Away feed on, the objective card is tightened so "Find it again" stays above the nav.
   const compact = whileAwayMode() !== 'off';
   // The active quest (flag-gated by the Georgia preview gate): a chip in the Ready to Master header, or a compact row when there is no mastery card.
   const quest = useActiveQuest();
   // Every collectible card (Collection 01 plus any active expansion); equals the printed 45 in a default build.
-  const found = overallProgress(state);
+  // the card count lives on the Collection screen
 
   // Field Research is not a Home state and has no screen. The Home choice is mastery, the trail, or a plain scan.
   const input = { state, researchActive: false };
@@ -63,7 +62,7 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
   const recent = recentFinds(state, 4);
 
   let primary: { href: string; label: string };
-  if (which === 'firstDiscovery') primary = { href: `/herbdex/${toLearn[0]!.id}`, label: 'Learn its card' };
+  if (which === 'firstDiscovery') primary = { href: `/herbdex/${toLearn[0]!.id}`, label: `Learn ${toLearn[0]!.commonName}` };
   else if (which === 'mastery') primary = { href: '/scan', label: `Master ${toMaster[0]!.commonName}` };
   else if (which === 'learning') primary = { href: `/herbdex/${toLearn[0]!.id}`, label: `Learn ${toLearn[0]!.commonName}` };
   else if (quest) primary = { href: quest.resumeHref, label: 'Continue Georgia Trail' };
@@ -72,25 +71,22 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
   // The plant the headline names must be the plant the artwork shows: in the mastery state that is the card
   // ready to master, which is not necessarily the newest card still to learn.
   const lead = which === 'mastery' ? toMaster[0] : which === 'firstDiscovery' || which === 'learning' ? toLearn[0] : undefined;
-  const compound = which === 'firstDiscovery' ? lead?.back.compounds[0] : undefined;
-  const tag = which === 'firstDiscovery' ? 'First find' : which === 'mastery' ? 'Ready to master' : which === 'learning' ? 'Ready to learn' : quest ? 'Georgia Habitat Trail' : null;
+  const tag = which === 'firstDiscovery' ? 'Ready to learn' : which === 'mastery' ? 'Ready to master' : which === 'learning' ? 'Ready to learn' : quest ? 'Georgia Habitat Trail' : null;
   const pct = Math.round(progress.fraction * 100);
 
   return (
     <section aria-labelledby="home-heading" data-returning-home={which} className="mx-auto mt-6 max-w-md text-left">
-      {/* Level + one compact gradient bar (the original look); every figure from `progress`. */}
-      <div>
+      {/* A compact level and XP strip; every figure from `progress`. The collection count lives on the Collection screen. */}
+      <div data-home-strip="true">
         <div className="flex items-center justify-between gap-3">
-          <p className="font-display text-lg font-extrabold text-violet-50">{progress.levelName}</p>
-          <span className="rh-lv tabular-nums">Lv. {progress.level}</span>
+          <span className="rh-lv tabular-nums">Lv. {progress.level} &middot; {progress.levelName}</span>
+          <p className="rh-xptext text-sm text-violet-200 tabular-nums">
+            {progress.nextLevelXp !== null ? `${progress.xp.toLocaleString()} / ${progress.nextLevelXp.toLocaleString()} XP` : `${progress.xp.toLocaleString()} XP`}
+          </p>
         </div>
         <div className="rh-xp mt-2" role="progressbar" aria-label="Progress through this level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
           <i className="path-fill" style={{ '--fill': `${progress.xp > 0 ? Math.max(pct, 3) : pct}%` } as React.CSSProperties} />
         </div>
-        <p className="rh-xptext mt-1 text-sm text-violet-200">
-          {progress.nextLevelXp !== null ? `${progress.xp.toLocaleString()} / ${progress.nextLevelXp.toLocaleString()} XP` : `${progress.xp.toLocaleString()} XP`}
-          {' \u00b7 '}{found.discovered} of {found.total} cards found
-        </p>
       </div>
 
       {/* TEST pilot (flag NEXT_PUBLIC_WHILE_AWAY, off by default): the latest update, directly under the progress row. */}
@@ -107,6 +103,9 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
         ) : tag ? (
           <p className="rh-tag">{tag}</p>
         ) : null}
+        {lead && (
+          <h2 id="home-heading" className="font-display mt-1 text-2xl leading-tight font-extrabold text-violet-50">{lead.commonName}</h2>
+        )}
         {lead ? (
           <div className={`rh-thumbrow grid items-center ${compact ? 'mt-1 !gap-2 !grid-cols-[5.5rem_minmax(0,1fr)]' : 'mt-2 gap-3'}`}>
 {which === 'firstDiscovery' || which === 'learning' ? (
@@ -126,32 +125,17 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
           </div>
         ) : null}
 
-        {which === 'firstDiscovery' && lead && (
-          <>
-            <h2 id="home-heading" className="font-display mt-2 text-xl leading-tight font-extrabold text-violet-50">You found {lead.commonName}</h2>
-            <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">
-              {compound
-                ? `Its card names ${compound} among its signature compounds. Read the card and pass its check to learn it.`
-                : 'Read the card and pass its check to learn it.'}
-            </p>
-          </>
-        )}
-        {which === 'learning' && lead && (
-          <>
-            <h2 id="home-heading" className="font-display mt-1 text-xl leading-tight font-extrabold text-violet-50">{lead.commonName}</h2>
-            <p className="rh-body mt-0.5 text-sm leading-relaxed text-violet-200">{nextStepFor('discovered')}</p>
-          </>
+        {(which === 'firstDiscovery' || which === 'learning') && lead && (
+          <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('discovered')}</p>
         )}
         {which === 'mastery' && lead && (
           <>
             {compact ? (
               <>
-                <h2 id="home-heading" className="font-display mt-1 text-xl leading-tight font-extrabold text-violet-50">{lead.commonName}</h2>
                 <p className="rh-body mt-0.5 text-sm leading-relaxed text-violet-200">Find and log {lead.commonName} again to master this card.</p>
               </>
             ) : (
               <>
-                <h2 id="home-heading" className="font-display mt-2 text-xl leading-tight font-extrabold text-violet-50">{lead.commonName}</h2>
                 <p className="rh-body mt-1 text-sm leading-relaxed text-violet-200">{nextStepFor('learned')} Mastery needs a sighting you log yourself.</p>
               </>
             )}
@@ -175,8 +159,11 @@ export function ReturningHome({ deck }: { deck?: ReactNode }) {
         </Link>
       </div>
 
+      {/* The four animated companions sit between the hero and Card of the Day. */}
+      {creatures && <div className="rh-creatures mt-4" data-home-creatures="true">{creatures}</div>}
+
       {/* Secondary to the objective above: compact, directly beneath it. */}
-      <CardOfTheDay className="mt-4" />
+      <CardOfTheDay className="mt-3" />
 
       {recent.length > 0 && (
         <div className="mt-5" data-home-companions="true">

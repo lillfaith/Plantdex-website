@@ -12,10 +12,10 @@ describe('load speed', () => {
     expect(home).toContain("assetPath('/plantdex-logo.webp')");
     expect(home).not.toContain('plantdex-logo.png');
   });
-  it('Collection tiles below the first screenful are not laid out until they scroll near', () => {
+  it('Collection tiles do not use content-visibility, which showed blank stretches on a fast scroll on iPhone', () => {
     const grid = readFileSync('src/components/herbdex/HerbGrid.tsx', 'utf8');
-    expect(grid).toContain("index < 8 ? undefined : 'hx-offscreen'");
-    expect(readFileSync('src/app/globals.css', 'utf8')).toMatch(/\.hx-offscreen \{ content-visibility: auto; contain-intrinsic-size: auto 17rem; \}/);
+    expect(grid).not.toContain('hx-offscreen');
+    expect(readFileSync('src/app/globals.css', 'utf8')).not.toMatch(/\.hx-offscreen/);
   });
   it('link prefetch stays on: turning it off doubled navigation latency when measured', () => {
     expect(readFileSync('src/components/SiteNav.tsx', 'utf8')).not.toMatch(/prefetch=\{false\}/);

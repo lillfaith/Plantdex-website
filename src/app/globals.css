@@ -75,6 +75,7 @@
   --color-violet-100: #f6ebfd;
 
   /* Card gold — display type and frames. */
+  --color-ivory-100: #f7eedb; /* warm ivory: main text on the Home and Collection screens */
   --color-gold-500: #ffd54a;
   --color-gold-400: #ffe27a;
   --color-gold-300: #fff0b3;
@@ -5344,7 +5345,8 @@ main [class*='text-gold-plate'][class*='text-4xl'], main p[class*='text-2xl'][cl
 }
 
 /* Collection grid: tiles below the first screenful are not laid out or painted until they scroll near the viewport. The remembered size (`auto`) keeps the scrollbar steady once seen. */
-.hx-offscreen { content-visibility: auto; contain-intrinsic-size: auto 17rem; }
+/* (No `content-visibility: auto` here any more: its 17rem estimate was shorter than a real tile, and on iPhone a fast scroll through the estimate showed blank stretches before tiles painted. Images stay lazy.) */
+.cg-item { min-width: 0; }
 
 /* ==========================================================================================================================
  * END OF PAGE (phone): ONE owner for the fixed-nav clearance, and it is the footer.

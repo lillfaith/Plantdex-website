@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Herb, Rarity, Season } from '@/lib/types';
 import { RARITIES, SEASONS } from '@/lib/types';
@@ -8,9 +7,9 @@ import { HABITATS, HABITAT_LABEL, matchesHabitatFilter, type HabitatClass } from
 import { SEASON_LABEL } from '@/lib/deck';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { HerbCard } from './HerbCard';
-import { FIELD_CARDS_TOTAL, unlockXpFor } from '@/lib/field-cards';
-import { CURRENT_COLLECTION } from '@/lib/collection';
-import { PlantdexIcon } from '../icons/PlantdexIcon';
+import './collection-cards.css';
+import { unlockXpFor } from '@/lib/field-cards';
+import { CURRENT_COLLECTION, EXPANSION_COLLECTION } from '@/lib/collection';
 
 const VIEW_KEY = 'plantdex.collection.view';
 
@@ -26,8 +25,8 @@ const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
   { value: 'undiscovered', label: 'Not found' },
 ];
 
-/** The four inline pills, as on the original collection. The other stages live in the filter sheet. */
-const PILLS: StatusFilter[] = ['all', 'discovered', 'learned', 'mastered'];
+/** The card sets the picker offers. Status filters live in the Filter sheet. */
+type SetId = 'collection-01' | 'field-cards' | 'expansion';
 
 function Chip({
   active,
@@ -72,17 +71,6 @@ function FunnelIcon() {
   );
 }
 /** The glyph shows what a tap WILL give: `cols` squares across. */
-function GridIcon({ cols }: { cols: 2 | 3 }) {
-  const n = cols; const cell = 16 / (n * 2 - 1);
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" className="h-5 w-5" shapeRendering="crispEdges" fill="currentColor">
-      {Array.from({ length: n * n }, (_, i) => (
-        <rect key={i} x={(i % n) * cell * 2} y={Math.floor(i / n) * cell * 2} width={cell} height={cell} />
-      ))}
-    </svg>
-  );
-}
-
 /**
  * The collection grid and its filters.
  *
@@ -90,7 +78,7 @@ function GridIcon({ cols }: { cols: 2 | 3 }) {
  * scientific names, but only for herbs the player has already discovered — searching by
  * name would otherwise reveal what is hiding behind an undiscovered slot.
  */
-export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards?: Herb[] }) {
+export function HerbGrid({ herbs: printedHerbs, fieldCards = [], expansionCards = [] }: { herbs: readonly Herb[]; fieldCards?: readonly Herb[]; expansionCards?: readonly Herb[] }) {
   const {
     isDiscovered,
     isMastered,
@@ -107,7 +95,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
   const [season, setSeason] = useState<Season | 'all'>('all');
   const [habitat, setHabitat] = useState<HabitatClass | 'all'>('all');
   const [query, setQuery] = useState('');
-  const [density, setDensity] = useState<2 | 3>(2);
+  const [setId, setSetId] = useState<SetId>('collection-01');
   const sheetRef = useRef<HTMLDialogElement>(null);
 
   // Search, filters and scroll survive leaving for a card and coming back (session only).
@@ -123,7 +111,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
         if (typeof v.season === 'string' && (v.season === 'all' || (SEASONS as readonly string[]).includes(v.season))) setSeason(v.season as Season | 'all');
         if (typeof v.habitat === 'string' && (v.habitat === 'all' || (HABITATS as readonly string[]).includes(v.habitat))) setHabitat(v.habitat as HabitatClass | 'all');
         if (typeof v.query === 'string') setQuery(v.query);
-        if (v.density === 3) setDensity(3);
+        if (v.set === 'field-cards' || v.set === 'expansion') setSetId(v.set);
         if (typeof v.scroll === 'number') requestAnimationFrame(() => window.scrollTo(0, v.scroll as number));
       }
     } catch {
@@ -136,7 +124,7 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
     if (!restored) return;
     const save = () => {
       try {
-        sessionStorage.setItem(VIEW_KEY, JSON.stringify({ status, rarity, season, habitat, query, density, scroll: window.scrollY }));
+        sessionStorage.setItem(VIEW_KEY, JSON.stringify({ status, rarity, season, habitat, query, set: setId, scroll: window.scrollY }));
       } catch {
         /* ignore */
       }
@@ -147,12 +135,27 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
       save();
       window.removeEventListener('pagehide', save);
     };
-  }, [restored, status, rarity, season, habitat, query, density]);
+  }, [restored, status, rarity, season, habitat, query, setId]);
+
+  /* THE SET PICKER chooses which set the one grid shows; the card tile is the same size in every set. */
+  const sets = useMemo(
+    () => [
+      { id: 'collection-01' as SetId, label: CURRENT_COLLECTION.shortName, cards: printedHerbs },
+      ...(fieldCards.length > 0 ? [{ id: 'field-cards' as SetId, label: 'Field Cards', cards: fieldCards }] : []),
+      ...(expansionCards.length > 0 ? [{ id: 'expansion' as SetId, label: EXPANSION_COLLECTION.shortName, cards: expansionCards }] : []),
+    ],
+    [printedHerbs, fieldCards, expansionCards],
+  );
+  const activeSet = sets.find((x) => x.id === setId) ?? sets[0]!;
+  const herbs = activeSet.cards;
+  const inFieldSet = activeSet.id === 'field-cards';
+  const setFound = herbs.filter((h) => ready && (inFieldSet ? progress.xp >= (unlockXpFor(h.id) ?? 0) : isDiscovered(h.id))).length;
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return herbs.filter((herb) => {
       const discovered = ready && isDiscovered(herb.id);
+      const nameShown = discovered || (inFieldSet && ready && progress.xp >= (unlockXpFor(herb.id) ?? 0));
 
       if (status === 'discovered' && !discovered) return false;
       if (status === 'undiscovered' && discovered) return false;
@@ -169,76 +172,20 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
        * the five filters a partition: every card appears under exactly one, and the filter
        * means the same thing as the chip on the card.
        */
-      if (habitat !== 'all' && !matchesHabitatFilter(herb.id, habitat)) return false;
+      // Habitat classes are a curated partition of the printed deck only; Field Cards and the expansion carry none, so a habitat filter shows none of them.
+      if (habitat !== 'all' && (activeSet.id !== 'collection-01' || !matchesHabitatFilter(herb.id, habitat))) return false;
 
       if (needle) {
         // Undiscovered herbs are searchable only by card number, so search cannot be
         // used to peek at names the player has not found yet.
-        const haystack = discovered
+        const haystack = nameShown
           ? `${herb.commonName} ${herb.scientificName} #${herb.cardNumber}`
           : `#${herb.cardNumber}`;
         if (!haystack.toLowerCase().includes(needle)) return false;
       }
       return true;
     });
-  }, [herbs, status, rarity, season, habitat, query, isDiscovered, isMastered, ready, state.learned]);
-
-  /*
-   * THE FIELD CARDS RUN THROUGH THE SAME FILTERS, WITH ONE EXEMPTION.
-   *
-   * Status, rarity, season and search all mean the same thing for a Field Card as for a
-   * printed one, so they are applied unchanged. HABITAT is not: `HABITAT_ASSIGNMENTS` is a
-   * curated map over the printed deck, and `habitat.test.ts` pins its five classes as a
-   * PARTITION of those 45 — every card in exactly one, the counts summing to the deck.
-   * Adding four more would either break that partition or quietly change what the habitat
-   * achievement and the habitat research task count, which is a progression change wearing
-   * a filter's clothes.
-   *
-   * So a habitat filter hides the band entirely rather than showing an empty one. That is
-   * the truthful answer: these four carry no habitat class, so none of them matches.
-   */
-  const visibleFieldCards = useMemo(() => {
-    if (habitat !== 'all') return [];
-    const needle = query.trim().toLowerCase();
-    return fieldCards.filter((herb) => {
-      const discovered = ready && isDiscovered(herb.id);
-      const unlockXp = unlockXpFor(herb.id) ?? 0;
-      const earned = ready && progress.xp >= unlockXp;
-
-      if (status === 'discovered' && !discovered) return false;
-      if (status === 'undiscovered' && discovered) return false;
-      if (status === 'learned' && !(ready && state.learned[herb.id])) return false;
-      if (status === 'notlearned' && !(discovered && !state.learned[herb.id])) return false;
-      if (status === 'ready' && !(ready && state.learned[herb.id] && !isMastered(herb.id))) return false;
-      if (status === 'mastered' && !(ready && isMastered(herb.id))) return false;
-      if (rarity !== 'all' && herb.rarity !== rarity) return false;
-      if (season !== 'all' && herb.season !== season) return false;
-
-      if (needle) {
-        // Same rule as the printed grid, against the state that reveals the NAME here:
-        // an earned Field Card shows its face, so its name is already public to this
-        // player and searching it reveals nothing they cannot see.
-        const haystack =
-          discovered || earned
-            ? `${herb.commonName} ${herb.scientificName} #${herb.cardNumber}`
-            : `#${herb.cardNumber}`;
-        if (!haystack.toLowerCase().includes(needle)) return false;
-      }
-      return true;
-    });
-  }, [
-    fieldCards,
-    habitat,
-    status,
-    rarity,
-    season,
-    query,
-    isDiscovered,
-    isMastered,
-    ready,
-    progress.xp,
-    state.learned,
-  ]);
+  }, [herbs, activeSet.id, inFieldSet, progress.xp, status, rarity, season, habitat, query, isDiscovered, isMastered, ready, state.learned]);
 
   // Named, not counted: "2 active" tells a player something is on without telling them
   // what, which is the same problem as hiding it.
@@ -274,8 +221,8 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
   const seasonCount = (x: Season) => herbs.filter((h) => h.season === x).length;
   const habitatCount = (x: HabitatClass) => herbs.filter((h) => matchesHabitatFilter(h.id, x)).length;
 
-  // Auto-fit columns: 2 (or 3) across at normal text, fewer when text is enlarged, so a tile never overflows or clips.
-  const gridCols = density === 3 ? 'grid-cols-[repeat(auto-fill,minmax(min(100%,5.5rem),1fr))]' : 'grid-cols-[repeat(auto-fill,minmax(min(100%,8.5rem),1fr))] sm:grid-cols-3';
+  // Two columns at phone width (auto-fit so enlarged text drops to one, never overflowing), three from `sm` up.
+  const gridCols = 'grid-cols-[repeat(auto-fill,minmax(min(100%,8.5rem),1fr))] sm:grid-cols-3';
 
   const section = (label: string, children: React.ReactNode) => (
     <fieldset className="mt-4 border-0 p-0">
@@ -286,47 +233,47 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
 
   return (
     <div className="-mx-1 px-1">
-      {/* Sub-tabs: the cards are the collection; the Seed Shelf and the Field Journal sit beside them. */}
-      <nav aria-label="Collection sections" className="rc-tabs">
-        <span aria-current="page" className="rc-tab rc-tab--cur">Cards</span>
-        <Link href="/seed-shelf" className="rc-tab">Seed Shelf</Link>
-        <Link href="/journal" className="rc-tab">Journal</Link>
-      </nav>
       <p className="sr-only" data-collection-progress="true">
         {ready
-          ? `${discoveredCount} of ${herbs.length} discovered, ${learnedCount} learned, ${masteredCount} mastered`
-          : `${herbs.length} printed cards`}
+          ? `${setFound} of ${herbs.length} ${inFieldSet ? 'unlocked' : 'discovered'} in this set, ${learnedCount} learned, ${masteredCount} mastered across all cards`
+          : `${herbs.length} cards in this set`}
       </p>
 
-      {/* Status pills: the original gradient segmented control, with the counts. */}
-      <div role="group" aria-label="Show cards by status" className="mt-3 flex flex-wrap rounded-3xl border-2 border-violet-500/70 bg-plum-900/60 p-0.5">
-        {PILLS.map((value) => {
-          const label = STATUS_OPTIONS.find((o) => o.value === value)?.label ?? value;
-          return (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={status === value}
-              onClick={() => setStatus(value)}
-              className={`min-h-11 flex-1 rounded-full px-0.5 text-[0.72rem] min-[360px]:px-1 min-[360px]:text-[0.78rem] font-bold whitespace-nowrap transition-colors ${
-                status === value ? 'bg-gradient-to-b from-pink-accent to-violet-400 text-violet-deep' : 'text-violet-200 hover:text-violet-50'
-              }`}
-            >
-              {label} ({stageCount(value)})
-            </button>
-          );
-        })}
+      {/* The set picker with its own count. */}
+      <div className="mt-4 flex items-center justify-between gap-3" data-set-row="true">
+        <label className="relative block min-w-0 max-w-[15rem] flex-1">
+          <span className="sr-only">Card set</span>
+          <select
+            value={activeSet.id}
+            onChange={(event) => setSetId(event.target.value as SetId)}
+            className="set-picker min-h-11 w-full appearance-none rounded-full border-2 border-gold-500/70 bg-plum-900/70 pr-10 pl-4 text-base font-extrabold text-ivory-100"
+          >
+            {sets.map((x) => (
+              <option key={x.id} value={x.id}>{x.label}</option>
+            ))}
+          </select>
+          <span aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-gold-300">&#9662;</span>
+        </label>
+        <p className="shrink-0 text-sm text-violet-300 tabular-nums" data-set-count="true">
+          {ready ? setFound : 0} of {herbs.length} {inFieldSet ? 'unlocked' : 'in this set'}
+        </p>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-stretch gap-2">
-        <label className="rc-search min-w-[9rem] flex-1">
+      {inFieldSet && (
+        <p className="mt-2 text-xs leading-relaxed text-violet-300">
+          Digital-only cards, earned by XP rather than found outdoors. They pay no XP themselves and are not part of {CURRENT_COLLECTION.shortName}.
+        </p>
+      )}
+
+      <div className="mt-3 flex items-stretch gap-2">
+        <label className="rc-search min-w-0 flex-1">
           <span className="sr-only">Search your discovered herbs by name or card number</span>
           <SearchIcon />
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search"
+            placeholder="Search cards"
           />
         </label>
         <button
@@ -338,15 +285,6 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
         >
           <FunnelIcon />
           <span>Filter{activeFilters.length > 0 ? ` (${activeFilters.length})` : ''}</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setDensity(density === 2 ? 3 : 2)}
-          className="rc-tool rc-tool--icon shrink-0"
-          aria-label={`Cards per row: ${density}. Switch to ${density === 2 ? 3 : 2}`}
-          data-density={density}
-        >
-          <GridIcon cols={density === 2 ? 3 : 2} />
         </button>
       </div>
       {(activeFilters.length > 0 || query.trim() !== '') && (
@@ -443,76 +381,19 @@ export function HerbGrid({ herbs, fieldCards = [] }: { herbs: Herb[]; fieldCards
       ) : (
         <ul className={`mt-3 grid ${gridCols} gap-3 lg:grid-cols-4 xl:grid-cols-6`}>
           {visible.map((herb, index) => (
-            <li key={herb.id} data-tour={index === 0 ? 'first-card' : undefined} className={index < 8 ? undefined : 'hx-offscreen'}>
+            <li key={herb.id} data-tour={index === 0 ? 'first-card' : undefined} className="cg-item">
               <HerbCard
                 herb={herb}
                 discovered={ready && isDiscovered(herb.id)}
                 stage={ready ? stageOf(herb.id) : null}
                 priority={index < 4}
+                unlock={inFieldSet ? (ready && progress.xp >= (unlockXpFor(herb.id) ?? 0) ? { kind: 'earned' } : { kind: 'locked', xp: unlockXpFor(herb.id) ?? 0 }) : undefined}
               />
             </li>
           ))}
         </ul>
       )}
 
-      {/*
-        ── FIELD CARDS ───────────────────────────────────────────────────────────
-        AFTER #45, WHERE THEIR NUMBERS PUT THEM, AND UNDER THEIR OWN NAME.
-
-        The artwork prints #48-51, so this is simply where they belong; running them into
-        the printed grid with no divider would put them in the same reading order and be
-        the more literal answer, but it would also make four digital cards look like part
-        of Collection 01, which is untrue. The heading is what keeps "45 cards · Collection
-        01" honest while the grid holds 49 tiles.
-
-        A `<section>` with its own heading rather than more `<li>`s in the list above: they
-        are a different collection, and a screen reader should hear that boundary rather
-        than a list that silently changes meaning at item 46.
-      */}
-      {visibleFieldCards.length > 0 && (
-        <section aria-labelledby="field-cards-heading" className="mt-10">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t-2 border-violet-600 pt-5">
-            <h2
-              id="field-cards-heading"
-              className="font-display flex scroll-mt-20 items-center gap-2 text-lg font-extrabold text-violet-50"
-            >
-              <PlantdexIcon name="mastered" className="text-base text-gold-400" aria-hidden="true" />
-              Field Cards
-            </h2>
-            <p className="ground-ink text-[0.72rem] font-extrabold tracking-[0.1em] uppercase tabular-nums">
-              {visibleFieldCards.length} of {FIELD_CARDS_TOTAL}
-            </p>
-          </div>
-          {/*
-            Says what they ARE in one line, because the grid above has trained the reader
-            that a tile is a plant you go and find, and these are not that. "Not found
-            outdoors" is the load-bearing half: it is the distinction the whole card page
-            was rebuilt once to protect.
-          */}
-          <p className="mt-1.5 text-xs leading-relaxed text-violet-300">
-            Digital-only cards, earned by XP rather than found outdoors. They pay no XP
-            themselves and are not part of {CURRENT_COLLECTION.shortName}.
-          </p>
-
-          <ul className={`mt-3 grid ${gridCols} gap-3 lg:grid-cols-4 xl:grid-cols-6`}>
-            {visibleFieldCards.map((herb) => {
-              const discovered = ready && isDiscovered(herb.id);
-              const threshold = unlockXpFor(herb.id) ?? 0;
-              const earned = ready && progress.xp >= threshold;
-              return (
-                <li key={herb.id}>
-                  <HerbCard
-                    herb={herb}
-                    discovered={discovered}
-                    stage={ready ? stageOf(herb.id) : null}
-                    unlock={earned ? { kind: 'earned' } : { kind: 'locked', xp: threshold }}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
     </div>
   );
 }

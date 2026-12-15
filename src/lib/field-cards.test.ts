@@ -676,7 +676,7 @@ describe('the Field Card band in the Herbdex grid', () => {
     // "Not discovered" is right for a printed card and wrong here: going outdoors does
     // nothing for a Field Card until the threshold is crossed.
     expect(tile).toContain("XP to unlock");
-    expect(tile).toContain("locked ? `Earned with XP \\u00b7 ${locked.xp.toLocaleString()} XP`");
+    expect(tile).toContain("locked ? `${locked.xp.toLocaleString()} XP to unlock`");
   });
 
   it('orders them by the number printed on the artwork, so they land after #45', () => {
@@ -690,7 +690,8 @@ describe('the Field Card band in the Herbdex grid', () => {
   it('does not let four digital cards read as part of the printed collection', () => {
     // The page header still says "45 cards · Collection 01" while the grid holds 49 tiles.
     // The band's own heading and line are what keep that true.
-    expect(grid).toContain('field-cards-heading');
+    // Field Cards are their own SET in the picker, so they are never mixed into Collection 01's grid.
+    expect(grid).toContain("id: 'field-cards'");
     expect(grid).toContain('Field Cards');
     expect(grid).toMatch(/not part of \{CURRENT_COLLECTION\.shortName\}/);
     for (const card of FIELD_CARDS) {
@@ -761,7 +762,8 @@ describe('the Field Card band in the Herbdex grid', () => {
      * achievement and research task count — a progression change wearing a filter's
      * clothes — so the band steps aside instead.
      */
-    expect(grid).toContain("if (habitat !== 'all') return [];");
+    // A habitat filter shows none of a set that is not the printed deck (Field Cards carry no habitat class).
+    expect(grid).toContain("activeSet.id !== 'collection-01'");
     for (const card of FIELD_CARDS) {
       for (const habitat of HABITATS) {
         expect(matchesHabitatFilter(card.id, habitat), `${card.id} gained a habitat class`)

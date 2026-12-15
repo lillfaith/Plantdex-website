@@ -10,7 +10,7 @@ import { LocalProgressNotice } from '@/components/auth/LocalProgressNotice';
 import { TrackView } from '@/components/analytics/TrackView';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 import { DeckCta } from '@/components/shop/DeckCta';
-import { ExpansionJumpBar, ExpansionSection } from '@/components/expansion/ExpansionSection';
+import { EXPANSION_CARDS } from '@/lib/expansion';
 
 export const metadata: Metadata = {
   title: 'My Collection',
@@ -29,26 +29,26 @@ export default function HerbdexPage() {
   const fieldCards = [...FIELD_CARDS].sort((a, b) => a.cardNumber - b.cardNumber);
 
   return (
-    <main id="main" data-restore="v1" className="mx-auto max-w-6xl px-4 pt-[70px] pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-8">
+    <main id="main" data-restore="v1" className="mx-auto max-w-6xl px-4 pt-2 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-8">
       <PageAtmosphere theme="collection" />
       <TrackView event="herbdex_opened" />
       {/* Above the header, because it is about that progress, and inline in the page flow
           rather than a modal so it never interrupts anyone. It renders nothing until a
           signed-out player has enough collection to be worth protecting. */}
-      <LocalProgressNotice />
       <h1 className="sr-only">My Collection</h1>
-      {/* The player header from the original collection: avatar, level, gradient XP bar and the three counts. */}
+      {/* The title and the overall figure; level, XP and the detailed counts live on Home and the Profile. */}
       <CollectionHeader />
-      {/* One tap to the two things that used to sit below 130 cards. Scan is the central tab, so there is no second "identify" key here. */}
-      <nav aria-label="Collection shortcuts" className="mt-1 flex flex-wrap gap-1.5" data-part="shortcuts">
+      <LocalProgressNotice slim />
+      <div className="mt-2">
+        <HerbGrid herbs={herbs} fieldCards={fieldCards} expansionCards={EXPANSION_CARDS} />
+      </div>
+
+      <nav aria-label="More from your collection" className="mt-6 flex flex-wrap gap-2" data-part="more">
+        <Link href="/seed-shelf" className="rc-chip">Seed Shelf</Link>
+        <Link href="/journal" className="rc-chip">Journal</Link>
         <Link href="/leaderboard" className="rc-chip">Leaderboard</Link>
         <a href="#recent" className="rc-chip">Recent finds</a>
       </nav>
-      <ExpansionJumpBar />
-      <div className="mt-2">
-        <HerbGrid herbs={herbs} fieldCards={fieldCards} />
-      </div>
-      <ExpansionSection />
 
       <div id="recent" className="mt-3 scroll-mt-16" data-part="recent">
         <RecentFindsStrip />

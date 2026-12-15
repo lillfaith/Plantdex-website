@@ -81,16 +81,17 @@ describe('Card of the Day fun fact row', () => {
     expect(src).toContain('funFactFor(herb.id)');
     expect(src).toMatch(/target="_blank"[\s\S]*noopener/);
     expect(src.match(/<section/g)).toHaveLength(1); // no second panel
-    // The note is the LAST thing in the panel, after the scanner action.
+    // A quieter, shorter panel: thumbnail, name, status, ONE action and one fact (the fact is last).
+    expect(src).toContain('data-testid="cotd-status"');
+    expect(src).toContain('View {herb.commonName}'); // discovered: open the card
+    expect(src).toContain('Open the scanner'); // undiscovered: the existing scan action
     expect(src.indexOf('Open the scanner')).toBeLessThan(src.indexOf('A little botanical secret'));
     expect(src).toContain('fact.emoji');
-    // Final proportions: art 70px, companion 76px, pill with a 44px hit area, fun-fact type at the 11px floor.
-    expect(src).toContain('w-[4.375rem]');
-    expect(src).toContain('w-[4.75rem]');
+    expect(src).toContain('w-[3.5rem]');
     expect(src).toMatch(/before:-inset-y-2\.5/);
     expect(src).toContain('text-[0.72rem]');
-    // No box of its own: the note carries no background, ring or padding classes.
+    // No box of its own: the note carries no background, ring or padding classes beyond a hairline rule.
     const noteStart = src.indexOf('data-testid="cotd-fact"');
-    expect(src.slice(noteStart, noteStart + 120)).not.toMatch(/\b(bg-|ring-|border|px-|py-|p-\d)/);
+    expect(src.slice(noteStart, noteStart + 100)).not.toMatch(/\b(bg-|ring-|px-)/);
   });
 });

@@ -72,86 +72,8 @@ export default function HomePage() {
     SHOWCASE_CARDS.includes(herb.id as (typeof SHOWCASE_CARDS)[number]),
   );
 
-  return (
-    <main id="main" data-restore="v1" className="mx-auto max-w-5xl px-4 pt-3 max-sm:pt-[70px] pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-16">
-      <PageAtmosphere theme="home" />
-      <noscript><style>{`.ff-gate{opacity:1!important}`}</style></noscript>
-      <section className="text-center">
-        {/* Species count, not card count: the printed deck is 47 cards because it also
-            carries an icon guide and a disclaimer. /shop states both; saying "45-card deck"
-            here and "47 in all" there is the kind of small inconsistency a buyer notices. */}
-        {/*
-          THE RULES ARE PART OF THE EYEBROW, not a separate ornament. They fade out at the
-          far end rather than stopping, so the line reads as light catching an edge instead
-          of as a border somebody drew. `aria-hidden` on both: the sentence is the content.
-        */}
-        <p className="home-hero-eyebrow flex items-center justify-center gap-3 max-sm:pt-8 text-xs font-bold tracking-[0.25em] text-violet-300 uppercase">
-          <span
-            aria-hidden="true"
-            className="hidden h-px w-16 bg-gradient-to-r from-transparent to-gold-500/50 sm:block"
-          />
-          {PRINTED_DECK_SIZE} illustrated species
-          <span
-            aria-hidden="true"
-            className="hidden h-px w-16 bg-gradient-to-l from-transparent to-gold-500/50 sm:block"
-          />
-        </p>
-        {/*
-          THE LOGO IS THE HEADING, not a picture above one. The badge already carries the
-          word, so rendering both would print "Plantdex" twice at the top of the page and
-          leave a screen reader hearing it twice as well. The <h1> keeps its place in the
-          document outline and the alt text carries the name; `priority` because this is
-          the largest element in the first viewport and lazy-loading it would hand a
-          visitor an empty hero for a beat.
-        */}
-        {/*
-          THE GLOW IS BEHIND THE BADGE, NOT ON IT. A drop-shadow on the image would trace the
-          crest's own outline and read as a sticker; a soft radial behind it reads as the
-          thing being lit. Blurred, gold, and well under the badge's own brightness so the
-          art stays the brightest thing on the page.
-        */}
-        {/*
-          A QUARTER SMALLER THAN IT SHIPPED, AND THE GLOW CAME WITH IT. 160 -> 120 and
-          208 -> 156, which is 0.75 exactly rather than the nearest tidy Tailwind step: the
-          badge is the page's own name, and a logo resized by eye is the one element a
-          visitor compares against every other version of it they have seen.
-
-          The radial behind it moved by the same factor (44 -> 33, 56 -> 42). It was tuned
-          to sit just outside the crest, so leaving it at full size would have turned a lit
-          badge into a badge with a halo around it — the sticker read the glow exists to
-          avoid.
-
-          The asset itself is untouched, and this is its only instance in the app: the
-          favicon is `src/app/icon.png`, a separate file, and the nav badge is the player's
-          own avatar rather than the logo.
-        */}
-        <h1 className="home-hero-logo relative mt-3">
-          <span className="sr-only">Plantdex</span>
-          <span
-            aria-hidden="true"
-            className="absolute top-1/2 left-1/2 -z-10 h-33 w-33 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-500/15 blur-2xl sm:h-42 sm:w-42"
-          />
-          <Image
-            src={assetPath('/plantdex-logo.webp')}
-            alt=""
-            aria-hidden="true"
-            width={640}
-            height={683}
-            priority
-            className="mx-auto h-auto w-30 sm:w-39"
-          />
-        </h1>
-        <p className="home-hero-tagline mx-auto mt-4 max-w-xl text-base leading-relaxed text-violet-200 sm:text-lg">
-          Common wild medicinal plants around you, as a collectible deck.
-        </p>
-
-        {/* A rule with a sparkle on it: the break between the promise and the characters. */}
-        <div aria-hidden="true" className="home-hero-divider mx-auto mt-5 flex max-w-sm items-center gap-3">
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-band-leaf/45" />
-          <PlantdexIcon name="sprout" className="text-sm text-gold-400" />
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-band-leaf/45" />
-        </div>
-
+  const creatures = (
+    <>
         {/*
           The creatures, at full size and full growth.
 
@@ -171,7 +93,7 @@ export default function HomePage() {
         */}
         <ul
           aria-label="Plant characters from the deck"
-          className="home-hero-comp mx-auto mt-8 flex w-full max-w-2xl items-end justify-center gap-2 sm:gap-4"
+          className="home-hero-comp mx-auto mt-4 flex w-full max-w-[11.5rem] items-end justify-center gap-1.5"
         >
           {HERO_CREATURES.map((herbId) => {
             const herb = getPrintedCard(herbId);
@@ -208,7 +130,7 @@ export default function HomePage() {
                     A decoration that eats the word it decorates is not a decoration, so on a
                     phone the label goes back to what it was.
                   */}
-                  <span className="home-hero-name mt-2 max-w-full text-center text-[0.72rem] leading-tight font-semibold text-violet-200 min-[360px]:text-[0.8rem] sm:mt-2 sm:rounded-full sm:border sm:border-gold-500/35 sm:bg-plum-800/70 sm:px-2.5 sm:py-0.5 sm:text-xs">
+                  <span className="home-hero-name sr-only mt-2 max-w-full text-center text-[0.72rem] leading-tight font-semibold text-violet-200 min-[360px]:text-[0.8rem] sm:mt-2 sm:rounded-full sm:border sm:border-gold-500/35 sm:bg-plum-800/70 sm:px-2.5 sm:py-0.5 sm:text-xs">
                     {herb.commonName}
                   </span>
                 </Link>
@@ -217,7 +139,99 @@ export default function HomePage() {
           })}
         </ul>
 
-        <HomeFirstTimeGate first={<><FirstTimeHome deck={<DeckCta placement="home" />} /><CardOfTheDay className="mx-auto mt-4 max-w-md" /></>} returning={<ReturningHome deck={<DeckCta placement="home" />} />}>
+    </>
+  );
+  const introCopy = (
+    <>
+        {/* Species count, not card count: the printed deck is 47 cards because it also
+            carries an icon guide and a disclaimer. /shop states both; saying "45-card deck"
+            here and "47 in all" there is the kind of small inconsistency a buyer notices. */}
+        {/*
+          THE RULES ARE PART OF THE EYEBROW, not a separate ornament. They fade out at the
+          far end rather than stopping, so the line reads as light catching an edge instead
+          of as a border somebody drew. `aria-hidden` on both: the sentence is the content.
+        */}
+        <p className="home-hero-eyebrow flex items-center justify-center gap-3 max-sm:pt-8 text-xs font-bold tracking-[0.25em] text-violet-300 uppercase">
+          <span
+            aria-hidden="true"
+            className="hidden h-px w-16 bg-gradient-to-r from-transparent to-gold-500/50 sm:block"
+          />
+          {PRINTED_DECK_SIZE} illustrated species
+          <span
+            aria-hidden="true"
+            className="hidden h-px w-16 bg-gradient-to-l from-transparent to-gold-500/50 sm:block"
+          />
+        </p>
+        <p className="home-hero-tagline mx-auto mt-4 max-w-xl text-base leading-relaxed text-violet-200 sm:text-lg">
+          Common wild medicinal plants around you, as a collectible deck.
+        </p>
+
+        {/* A rule with a sparkle on it: the break between the promise and the characters. */}
+        <div aria-hidden="true" className="home-hero-divider mx-auto mt-5 flex max-w-sm items-center gap-3">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-band-leaf/45" />
+          <PlantdexIcon name="sprout" className="text-sm text-gold-400" />
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-band-leaf/45" />
+        </div>
+
+    </>
+  );
+
+  return (
+    <main id="main" data-restore="v1" className="mx-auto max-w-5xl px-4 pt-2 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:py-16">
+      <PageAtmosphere theme="home" />
+      <noscript><style>{`.ff-gate{opacity:1!important}`}</style></noscript>
+      <section className="text-center">
+        {/* HEADER ROW: the small crest on the left; the trophy and profile marks are the shell's fixed corner pair on the right, so all three share one row. */}
+        <div data-home-header="true" className="home-top flex min-h-[54px] items-center justify-start pr-[7.5rem] text-left">
+        {/*
+          THE LOGO IS THE HEADING, not a picture above one. The badge already carries the
+          word, so rendering both would print "Plantdex" twice at the top of the page and
+          leave a screen reader hearing it twice as well. The <h1> keeps its place in the
+          document outline and the alt text carries the name; `priority` because this is
+          the largest element in the first viewport and lazy-loading it would hand a
+          visitor an empty hero for a beat.
+        */}
+        {/*
+          THE GLOW IS BEHIND THE BADGE, NOT ON IT. A drop-shadow on the image would trace the
+          crest's own outline and read as a sticker; a soft radial behind it reads as the
+          thing being lit. Blurred, gold, and well under the badge's own brightness so the
+          art stays the brightest thing on the page.
+        */}
+        {/*
+          A QUARTER SMALLER THAN IT SHIPPED, AND THE GLOW CAME WITH IT. 160 -> 120 and
+          208 -> 156, which is 0.75 exactly rather than the nearest tidy Tailwind step: the
+          badge is the page's own name, and a logo resized by eye is the one element a
+          visitor compares against every other version of it they have seen.
+
+          The radial behind it moved by the same factor (44 -> 33, 56 -> 42). It was tuned
+          to sit just outside the crest, so leaving it at full size would have turned a lit
+          badge into a badge with a halo around it — the sticker read the glow exists to
+          avoid.
+
+          The asset itself is untouched, and this is its only instance in the app: the
+          favicon is `src/app/icon.png`, a separate file, and the nav badge is the player's
+          own avatar rather than the logo.
+        */}
+        <h1 className="home-hero-logo relative">
+          <span className="sr-only">Plantdex</span>
+          <span
+            aria-hidden="true"
+            className="absolute top-1/2 left-1/2 -z-10 h-33 w-33 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-500/15 blur-2xl sm:h-42 sm:w-42"
+          />
+          <Image
+            src={assetPath('/plantdex-logo.webp')}
+            alt=""
+            aria-hidden="true"
+            width={640}
+            height={683}
+            priority
+            className="h-auto w-[3.25rem] sm:w-39"
+          />
+        </h1>
+        </div>
+        <HomeFirstTimeGate first={<>{introCopy}{creatures}<FirstTimeHome deck={<DeckCta placement="home" />} /><CardOfTheDay className="mx-auto mt-4 max-w-md" /></>} returning={<ReturningHome creatures={creatures} deck={<DeckCta placement="home" />} />}>
+        {introCopy}
+        {creatures}
         {/* FIRST FIND LEADS. The existing starter objective (the `first-find` achievement and its Amber Ring frame),
             shown to a player with no discoveries and nobody else: it renders nothing once a find exists. It links to /scan
             and pays nothing itself; no new progression. */}
