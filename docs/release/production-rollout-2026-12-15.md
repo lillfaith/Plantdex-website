@@ -61,21 +61,10 @@ Today a signed-in player's phone writes "I found this plant" straight to the dat
 - **Already applied on production:** 0001-0009, 0011-0014, 0016-0024. **Missing:** 0025, 0026, 0027, and 0010 / 0015 (neither is needed: 0010 is unused, 0015 is superseded by 0020).
 - So production already holds the capture tables, the Field Board, coins, scan suspicion and board moderation. **Not yet known:** whether capture enforcement (0016's switch) is already ON, how many cards `eligible_cards` holds, and the coin payout switch. Query 3 (below) answers it; nothing proceeds until we know.
 - Scale: 17 users, 38 discoveries, 10 sightings, 3 profiles, 17 seed-shelf rows. Security posture looks right: every public table has RLS, `profiles` is the only table with a client UPDATE policy, no security-definer function is callable by `anon`, the photo bucket is private with the 8 MiB and jpeg/png/webp limits.
-- **Query 3 (read-only):**
-```sql
-select jsonb_pretty(jsonb_build_object(
-  'enforcement', (select to_jsonb(d) from public.discovery_enforcement d limit 1),
-  'grandfathered_rows', (select count(*) from public.discovery_grandfathered),
-  'eligible_cards_total', (select count(*) from public.eligible_cards),
-  'eligible_by_collection', (select coalesce(jsonb_object_agg(collection_id, n), '{}'::jsonb) from (select collection_id, count(*) n from public.eligible_cards group by 1) x),
-  'capture_receipts', (select count(*) from public.capture_receipts),
-  'capture_sessions', (select count(*) from public.capture_sessions),
-  'coin_payout_switch', (select to_jsonb(c) from public.coin_payout_switch c limit 1),
-  'research_completions', (select count(*) from public.research_completions),
-  'research_daily_offers', (select count(*) from public.research_daily_offers)
-)) as production_state_3;
-```
-- **Migration batch for production (after the gates, one `run-migration.yml` run each):** `0025_weather_obs_cache.sql`, `0026_weather_obs_point_cache.sql`, `0027_research_retired.sql`. **0027 has never been applied or tested on TEST** (only 0025 and 0026 were): apply it on TEST first. Then the expansion seed (0020 is already there). Then the six functions, with `expansion_mode=active`.
+- **Query 3 result (owner, 2026-12-15):** enforcement `enforce = false` (switch changed 2026-12-09, never on, no cutoff); 35 grandfathered rows; 3 capture receipts and 5 capture sessions exist; coin payouts **disabled**; `eligible_cards` = **134** = 45 `collection-01` + 9 `field-cards` + **80 `collection-02-draft`**; 13 research completions, 3 daily offers.
+- **So the expansion seed is ALREADY applied on production** (the 80 are in `eligible_cards`). That step is dropped. What stays open for the expansion: confirm the functions are deployed with `expansion_mode=active` (release checkpoint / function identity will say) and the artwork rights statement.
+- Capture enforcement is installed and OFF, exactly as planned: turning it ON at launch is the single owner command in decision 0. Coin payouts stay off (not part of this release).
+- **Migration batch for production (after the gates, one `run-migration.yml` run each):** `0025_weather_obs_cache.sql`, `0026_weather_obs_point_cache.sql`, `0027_research_retired.sql`. **0027 has never been applied or tested on TEST** (only 0025 and 0026 were): apply it on TEST first. The expansion seed is already on production. Then the six functions, with `expansion_mode=active` (verify what is deployed first).
 
 ## Ordered steps (each OWNER step needs your written go; I can run the workflow dispatches once you say so)
 1. Gates G1 to G6 and the read-only probes (plan sections 2 and 3). Paste the output.
