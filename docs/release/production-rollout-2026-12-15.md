@@ -1,0 +1,68 @@
+# Production rollout, 2026-12-15 (update to `production-promotion-plan.md`)
+
+Status: **PREPARED, NOT EXECUTED.** Nothing in this file has been run against production, and no agent may run a step marked OWNER. It updates `production-promotion-plan.md` (written when the branch was 37 commits behind) for what has been built since: the capture/receipt system, the Field Board, the weather function, research retirement, the reminders and location pages, email via Resend and the `plantdex://` links. Read that plan's gates (section 2) and read-only checks (section 3) first; they still apply unchanged.
+
+## What production is, and what this release is
+- Production web: the `claude/planning-session-61zwro` branch (`e3a5d4ed`). This checkout is ~2,300 files ahead of it. **Merging to that branch deploys plantdex.online**, so the web promotion is a separate owner decision from the iOS release.
+- Submitted iOS build: **1.0.0 (1)**, untouched. This release is **1.1.0 (2)** (`release/version.env`). The iOS app is a static bundle talking straight to Supabase, so the backend must be ready **before** the build goes to TestFlight.
+- The TEST ZIPs are not release candidates. A release candidate is built only by `scripts/release/build-ios-release.sh`.
+
+## Tooling added (all guarded, none run against production)
+| Piece | What it does |
+|---|---|
+| `release/flags.production.env` | The reviewed list of production flags, each with the backend prerequisite. Test-only flags (`WHILE_AWAY` fixtures, Georgia preview, Boss Forms, ID location hint) are absent = off. |
+| `scripts/release/build-ios-release.sh` | Builds the iOS package from the environment's production URL + publishable key. Refuses: any other URL, the TEST ref anywhere, a secret/service key, a dirty tree, test flags in the environment. Runs `npm run verify`, builds, audits the bundle before and after `cap sync`, stamps 1.1.0 (2), zips. |
+| `scripts/release/check_release_bundle.py` | Fails on the TEST ref, `service_role`, a JWT whose role is not anon, or a bundle that does not contain the production ref. Prints counts only. |
+| `release/version.env` | Version and build number (the only place to change them). |
+Verified with placeholder inputs only: each refusal triggers, and a full dry run with a dummy key builds, passes both bundle audits and stamps 1.1.0 (2). It has never been run with the real key, never opened in Xcode, never run on a device. The dry-run ZIP was deleted.
+
+## Backend delta (what production lacks, from `git diff` against the production branch)
+Migrations **not** on the production branch: 0014, 0016 to 0027. Production's applied state has no ledger, so probe it (plan section 3b) before trusting any line below.
+| Migration | Needed by this build? | Note |
+|---|---|---|
+| 0011, 0013 (Field Board, integrity) | Yes, **if the Field Board ships** | Check whether already applied (plan section 1 says 0011 was not). |
+| 0014 `confirm_scan` | Yes (`CONFIRM_SCAN_RPC=on`) | |
+| 0016 capture enforcement | Yes (`CAMERA_CAPTURE=on`) | Adds the capture tables and triggers. **The enforcement switch defaults OFF and the migration never turns it on**; until `set_discovery_enforcement(true, ...)` is run (OWNER), old and new clients behave as today. Decide separately when to enforce (plan gate G5). |
+| 0018 receipt confidence floor | Yes | 0.15, owner-reviewable (`receipt-confidence-decision.md`). |
+| 0019 journal pays 0 on the Field Board | Yes | Closes the "lookup note scores points" gap. |
+| 0021 sighting date not in the future | Yes | |
+| 0022 coins / Card of the Day | Yes | `claim_discovery` returns coins, so the confirm flow expects it. |
+| 0023 scan suspicion | Yes | Screen-signal flag stored with the scan. |
+| 0024 Field Board moderation | Yes, if the Field Board ships | Display-name filter. |
+| 0025, 0026 weather cache | Yes (`GARDEN_WEATHER=on`) | Additive; the function works without 0026. |
+| 0027 research retired | Yes | A trigger that silently skips new `research_completions`. **It also applies to 1.0.0 players**: their new research completions stop being recorded. Earned ones are untouched. |
+| 0017 daily research offers | **No** (research is retired and the server no longer records offers) | Confirm with `test-apply-plan-0017-0019.md` before skipping. |
+| 0015, 0020 expansion | **Only if the expansion ships** (owner decision 1) | 0015's own header says never to production in its present form: use `supabase/release/prod-eligible-cards-expansion-80.sql` as written for production. |
+Edge functions to deploy (OWNER, `deploy-function.yml`, project `vygiamigomwlvnwkryyl`): `identify-plant`, `herbdex-action`, `seed-packet`, `delete-account`, `redeem-deck-code`, and the new `weather-observations`. Not `challenge-submit`. `expansion_mode` stays `off` unless decision 1 says otherwise. Run `check-function-secrets.yml` first (`PLANTNET_API_KEY` or the plant.id pair, `SPECIES_ATTESTATION_SECRET`; `IDENTIFICATION_COMPARISON` and `IDENTIFY_LOCATION_HINT` must be unset).
+
+## Auth on production (OWNER, Supabase dashboard)
+- **Confirm email ON** (check with `check-auth-config.yml`).
+- **Custom SMTP via Resend**, same settings as TEST (`docs/auth-email-upgrade.md` section 2): verified sending domain, a sending-only API key entered only in the dashboard, "Rate limit for sending emails" set, minimum interval 60 s. Use the PRODUCTION sender name (`PlantDex`), not the TEST one.
+- **Redirect allow-list**: `https://plantdex.online/**` (existing), `capacitor://localhost/**`, and **`plantdex://**`** (new, required by `NEXT_PUBLIC_EMAIL_LINK_SCHEME=on`).
+- Name Resend as an email processor in the privacy page and App Store privacy answers.
+
+## Owner decisions that change the build
+1. **Expansion (the 80 extra cards): ship or not.** Default in the flags file is OFF (the 45-card deck, counts read /45). ON needs 0015/0020 and the production seed SQL applied, the functions deployed with `expansion_mode=active`, and the flag uncommented.
+2. **When to switch on capture enforcement** (0016), and the grandfather cutoff.
+3. **Field Board ships or not** (decides 0011/0013/0024 and the page's wording).
+4. **While You Were Away**: the fixture mode must not ship. Real weather mode (`station`) is a separate decision; the flags file leaves the feature off.
+5. **Georgia Habitat Trail** stays behind its preview flag (off in the flags file).
+6. **Weather in the Garden** is on in the flags file (needs the function and 0025/0026). Say if it should wait.
+7. Items from the TEST list that still need an answer: leftover "Field Researcher" wording and `/terms`, Journal entries keep one photo, the 90-place town list.
+
+## Ordered steps (each OWNER step needs your written go; I can run the workflow dispatches once you say so)
+1. Gates G1 to G6 and the read-only probes (plan sections 2 and 3). Paste the output.
+2. Restore point (plan G3).
+3. Migrations, in numeric order, one `run-migration.yml` run each, reading each result before the next.
+4. Function secrets check, then deploy the functions.
+5. Auth settings above; send one email to a real inbox of yours from production.
+6. Privacy page review and App Store privacy answers (`docs/privacy-app-store-checklist.md`), App Review notes (a working test account), new screenshots (`scripts/ios-appstore-screenshots.mjs`).
+7. Build: `PROD_SUPABASE_URL=https://vygiamigomwlvnwkryyl.supabase.co PROD_SUPABASE_ANON_KEY=<publishable key> scripts/release/build-ios-release.sh`. In Xcode: Product > Archive, upload to TestFlight.
+8. **Run the whole phone checklist on the TestFlight build against production with a fresh account** (fresh install, welcome, location allow/deny, reminders, sign up by email, relaunch, sign out/in, reset, scan reward, planting, Learn, Save to Field notes, delete account).
+9. Only then submit 1.1.0 (2) for review. The web promotion (merging to the production branch) is independent and can follow.
+
+## Rollback
+Migrations: each has a rollback file where one exists (0016 has `0016_rollback.sql`); nothing here deletes player rows. Functions: redeploy the previous revision. iOS: 1.0.0 stays live until 1.1.0 is released; keep 1.1.0 on phased release.
+
+## What I could not do
+No production credentials, dashboard or DNS access, no Resend access, no Xcode device run. Everything above is therefore unexecuted and unverified against production.
