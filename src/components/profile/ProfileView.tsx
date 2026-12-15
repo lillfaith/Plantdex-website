@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { PageAtmosphere } from '@/components/PageAtmosphere';
 import Link from 'next/link';
 import { useAuth } from '@/state/AuthProvider';
@@ -59,6 +59,16 @@ import { NotificationSettings } from '@/components/notifications/NotificationSet
  * together. An even rhythm is what made nine sections read as one list.
  */
 export function ProfileView() {
+  const settingsRef = useRef<HTMLDetailsElement>(null);
+  // Closed by default, but a link that points inside Settings (#profile-account, #profile-data) opens it first.
+  useEffect(() => {
+    const open = () => {
+      if (/^#profile-(settings|account|data)$/.test(window.location.hash)) settingsRef.current?.setAttribute('open', '');
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    return () => window.removeEventListener('hashchange', open);
+  }, []);
   const { state, ready: collectionReady } = useHerbdex();
   const { configured, ready: authReady, user, signOut } = useAuth();
   const { profile: stored, ready: profileReady, save, error } = useProfileStore();
@@ -195,16 +205,17 @@ export function ProfileView() {
         Still no `SafetyNotice`: a state, an email address and a delete button raise no question of ingestion, preparation,
         identification or medicinal tradition.
       */}
-      <section id="profile-settings" aria-labelledby="profile-settings-heading" className="mt-8" data-profile-settings>
-        <div className="flex">
-          <h2
-            id="profile-settings-heading"
-            className={`${EYEBROW} rounded-t-xl border border-b-0 border-violet-600/60 bg-plum-900/70 px-4 py-2 text-gold-300`}
-          >
-            Settings
-          </h2>
-        </div>
-        <div className="space-y-3 rounded-b-2xl rounded-tr-2xl border border-violet-600/60 bg-plum-950/40 p-3 sm:p-4">
+      {/* COLLAPSED BY DEFAULT (owner, 2026-12-15): the controls are one tap away, but the page ends on the player's own record, not a long list of settings.
+          The children stay mounted while closed, so deleting an account still cannot unmount its own dialog. */}
+      <details ref={settingsRef} id="profile-settings" className="group mt-8" data-profile-settings>
+        <summary
+          id="profile-settings-heading"
+          className={`${EYEBROW} flex min-h-11 cursor-pointer list-none items-center justify-between rounded-xl border border-violet-600/60 bg-plum-900/70 px-4 py-2 text-gold-300 group-open:rounded-b-none group-open:border-b-0 [&::-webkit-details-marker]:hidden`}
+        >
+          Settings
+          <span aria-hidden="true" className="text-lg text-violet-300 transition-transform group-open:rotate-90 motion-reduce:transition-none">&rsaquo;</span>
+        </summary>
+        <div className="space-y-3 rounded-b-2xl border border-t-0 border-violet-600/60 bg-plum-950/40 p-3 sm:p-4">
           <section aria-labelledby="settings-state" className="science-panel px-4 py-1">
             <h3 id="settings-state" className="sr-only">State</h3>
             <StatePicker variant="row" />
@@ -260,7 +271,7 @@ export function ProfileView() {
             <AccountDataSection userId={user?.id} email={user?.email ?? undefined} />
           </div>
         </div>
-      </section>
+      </details>
 
       <p className="mt-6 px-1 text-xs text-violet-400">
         This profile is yours alone — nobody else can see it. It shows no journal notes and

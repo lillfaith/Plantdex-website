@@ -181,9 +181,10 @@ describe('the profile page order and its Settings section', () => {
     expect(at('<CommunityInvite')).toBeLessThan(settings);
   });
 
-  it('is a visible section, never a collapsed disclosure, and mounts the data controls once', () => {
+  it('is a disclosure that starts collapsed (owner, 2026-12-15), keeps everything mounted, and mounts the data controls once', () => {
     const settings = view.slice(at('id="profile-settings"'));
-    expect(settings).not.toContain('<details');
+    expect(view).toMatch(/<details ref=\{settingsRef\} id="profile-settings"/);
+    expect(view).not.toMatch(/<details[^>]*\sopen[\s>=]/);
     expect(settings.match(/<AccountDataSection/g)).toHaveLength(1);
     // Outside the signed-in branch: deleting an account signs the player out and must not unmount its own dialog.
     const accountData = settings.indexOf('<AccountDataSection');
