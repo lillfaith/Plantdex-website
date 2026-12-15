@@ -23,22 +23,21 @@ export const WELCOME_SLIDESHOW_CARDS = [
 ] as const;
 
 /**
- * Milliseconds each card is held at the front before the ring turns to the next. Long enough to read two short traits and the
- * framing line: never below `WELCOME_SLIDE_MIN_MS`, which `welcome-pages.test.ts` pins.
+ * Milliseconds each card is held at the front before the ring turns to the next. OWNER INSTRUCTION (2026-12-15): the whole spin of the five
+ * cards takes 5 seconds, so one second each; Pause and Next card let a player read at their own pace. Pinned by `welcome-pages.test.ts`.
  */
-export const WELCOME_SLIDE_MS = 4800;
-export const WELCOME_SLIDE_MIN_MS = 4500;
+export const WELCOME_SLIDE_MS = 1000;
+export const WELCOME_SLIDE_MIN_MS = 1000;
 
 /** How many of a card's printed Healing Traits pop up with it. The first two as printed: no choosing, no reordering. */
-export const WELCOME_TRAITS_PER_CARD = 2;
+export const WELCOME_TRAITS_PER_CARD = 3;
 
-/** The label over the traits, and the framing line under them. Traditional use as the deck prints it, never a claim. */
+/** The label over the traits (it is the framing: the owner removed the extra sentence under them). Traditional use as the deck prints it, never a claim. */
 export const WELCOME_TRAITS_LABEL = 'Traditional use';
-export const WELCOME_TRAITS_NOTE = 'As printed on the card. Traditional use, not medical advice.';
 
 /**
- * The traits shown with a card: the first two entries of its printed Healing Traits, verbatim. A pure function of the card's own
- * data, so no trait can appear here that the card does not print, and the same card always shows the same two.
+ * The traits shown with a card: the first three entries of its printed Healing Traits, verbatim. A pure function of the card's own
+ * data, so no trait can appear here that the card does not print, and the same card always shows the same three.
  */
 export function slideTraits(card: { readonly back: { readonly healingTraits: readonly string[] } }): readonly string[] {
   return card.back.healingTraits.slice(0, WELCOME_TRAITS_PER_CARD);

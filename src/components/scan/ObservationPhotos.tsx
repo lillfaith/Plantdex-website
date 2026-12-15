@@ -272,6 +272,12 @@ export function ObservationPhotos({
       </p>
       )}
 
+      {!reviewing && !SLOTS.some((one) => held[one.key]) && (
+        <p data-scan-hook="true" className="mt-3 mb-3 text-center font-display text-[1.05rem] leading-snug font-extrabold text-balance text-gold-300">
+          Did you find something? Let&rsquo;s see what it is!
+        </p>
+      )}
+
       <ol className="grid grid-cols-2 gap-3">
         {SLOTS.map((slot, index) => {
           const one = held[slot.key];
@@ -292,7 +298,7 @@ export function ObservationPhotos({
                   data-scan-add-angle={cameraOn && index === 1 && !one ? 'true' : undefined}
                   data-held={one ? 'true' : 'false'}
                   className={`photo-slot relative block w-full overflow-hidden transition-colors disabled:opacity-60 ${
-                    reviewing ? 'scan-slot-tile' : index === 0 ? 'min-h-[9.5rem] sm:min-h-[11rem]' : 'aspect-[4/3]'
+                    reviewing ? 'scan-slot-tile' : index === 0 ? 'min-h-[6.75rem] sm:min-h-[8rem]' : 'aspect-[4/3]'
                   } ${cameraOn && index === 1 && !one ? 'scan-slot-close' : ''} ${active ? 'photo-slot-next' : ''}`}
                 >
                   {one ? (
@@ -309,7 +315,7 @@ export function ObservationPhotos({
                     <span aria-hidden="true" className="photo-slot-empty flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 text-center">
                       {index === 0 ? (
                         <span className="scan-viewfinder">
-                          <CameraGlyph large />
+                          <CameraGlyph large={false} />
                         </span>
                       ) : (
                         <CameraGlyph large={false} />

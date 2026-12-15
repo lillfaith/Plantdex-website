@@ -8,7 +8,7 @@ import {
   WELCOME_SLIDE_MIN_MS,
   WELCOME_SLIDE_MS,
   WELCOME_SLIDESHOW_CARDS,
-  WELCOME_TRAITS_NOTE,
+  WELCOME_TRAITS_LABEL,
   WELCOME_TRAITS_PER_CARD,
 } from './welcome-pages';
 
@@ -39,7 +39,7 @@ describe('the welcome slideshow', () => {
     expect(CARDS).toContain('prefers-reduced-motion: reduce');
     expect(CARDS).toContain('document.hidden');
     expect(CARDS).toContain("addEventListener('visibilitychange'");
-    expect(CARDS).toContain('const ROUNDS = 3');
+    expect(CARDS).toContain('const ROUNDS = 1');
     expect(CARDS).toContain('motion-reduce:transition-none');
     // A moving page must be stoppable.
     expect(CARDS).toMatch(/\{running \? 'Pause' : 'Play'\}/);
@@ -82,19 +82,20 @@ describe('the traits that pop up with each card', () => {
     }
   });
 
-  it('shows at most two, and they are the first two as printed, in order', () => {
-    expect(WELCOME_TRAITS_PER_CARD).toBe(2);
+  it('shows at most three, and they are the first three as printed, in order', () => {
+    expect(WELCOME_TRAITS_PER_CARD).toBe(3);
     for (const id of WELCOME_SLIDESHOW_CARDS) {
       const printed = raw.find((herb) => herb.id === id)!.back.healingTraits;
-      expect(slideTraits(getPrintedCard(id)!)).toEqual(printed.slice(0, 2));
+      expect(slideTraits(getPrintedCard(id)!)).toEqual(printed.slice(0, 3));
     }
     expect(slideTraits({ back: { healingTraits: [] } })).toEqual([]);
     expect(slideTraits({ back: { healingTraits: ['Only one'] } })).toEqual(['Only one']);
-    expect(slideTraits({ back: { healingTraits: ['A', 'B', 'C'] } })).toEqual(['A', 'B']);
+    expect(slideTraits({ back: { healingTraits: ['A', 'B', 'C', 'D'] } })).toEqual(['A', 'B', 'C']);
   });
 
   it('frames them as traditional use, never as a claim, and invents no wording of its own', () => {
-    expect(WELCOME_TRAITS_NOTE).toMatch(/Traditional use, not medical advice/);
+    expect(WELCOME_TRAITS_LABEL).toBe('Traditional use');
+    expect(CARDS).not.toContain('WELCOME_TRAITS_NOTE');
     expect(CARDS).toContain('WELCOME_TRAITS_LABEL');
     expect(CARDS).toContain('slideTraits(front)');
     // The component never types a trait, and never reads one from anywhere but the card in front.
@@ -111,8 +112,8 @@ describe('the traits that pop up with each card', () => {
     expect(CARDS).toContain('<ul key={front?.id} data-welcome-trait-list');
   });
 
-  it('gives time to read: at least 4.5 s a card, and no timer while paused', () => {
-    expect(WELCOME_SLIDE_MS).toBeGreaterThanOrEqual(4500);
+  it('spins the five cards in 5 s in total (owner instruction), and has no timer while paused', () => {
+    expect(WELCOME_SLIDE_MS * WELCOME_SLIDESHOW_CARDS.length).toBe(5000);
     expect(CARDS).toContain('const running = !reduced && !paused && turnsLeft > 0');
     // Stepping by hand also pauses, so the timer cannot carry a reading player on.
     expect(CARDS).toMatch(/const step = useCallback\(\(\) => \{[\s\S]*?setPaused\(true\)/);

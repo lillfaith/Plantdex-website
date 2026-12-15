@@ -11,7 +11,6 @@ import {
   WELCOME_SLIDE_MS,
   WELCOME_SLIDESHOW_CARDS,
   WELCOME_TRAITS_LABEL,
-  WELCOME_TRAITS_NOTE,
 } from '@/lib/welcome-pages';
 import type { Herb } from '@/lib/types';
 
@@ -25,16 +24,16 @@ import type { Herb } from '@/lib/types';
  * MOTION RULES, because the welcome is the first thing a player sees:
  *   - `prefers-reduced-motion` gets a STILL fan (card 1 in front), no timer and no transition.
  *   - A hidden tab does no work: the timer is stopped on `visibilitychange` and restarted on return.
- *   - EACH CARD IS HELD FOR `WELCOME_SLIDE_MS` (4.8 s, never under 4.5 s) because it now carries up to two of its own printed
+ *   - EACH CARD IS HELD FOR `WELCOME_SLIDE_MS` (1 s: the whole spin of the five cards is 5 s, the owner's instruction) and it carries up to three of its own printed
  *     Healing Traits. They sit in a FIXED-HEIGHT area, so 0, 1 or 2 of them never moves anything. They are the first two as printed,
  *     under the label "Traditional use" and the line "not medical advice": the deck's framing, never a claim.
  *   - Pause stops the timer and nothing restarts it but Play. "Next card" steps by hand and also pauses, so a player who is reading
  *     is never carried on. Under reduced motion there is no timer at all: a still deck, the current card's traits, and "Next card".
- *   - It is not infinite. It turns through three rounds of the five cards and then rests; "Play" starts
+ *   - It is not infinite. It turns through ONE round of the five cards (5 s) and then rests; "Play" starts
  *     another three. "Pause" stops it at any time, which a moving page owes to anybody who needs it.
  */
 
-const ROUNDS = 3;
+const ROUNDS = 1;
 
 const noopSubscribe = () => () => {};
 function subscribeReducedMotion(listener: () => void) {
@@ -123,7 +122,7 @@ export function WelcomeCards() {
         data-running={running ? 'true' : 'false'}
         role="img"
         aria-label={`A spread of ${count} Plantdex cards: ${cards.map((card) => card.commonName).join(', ')}.`}
-        className="relative mx-auto mt-3 h-[15rem] w-full max-w-sm overflow-x-clip select-none [--card-w:7.5rem] [--ring-r:5.75rem]"
+        className="relative mx-auto mt-3 h-[18.5rem] w-full max-w-sm overflow-x-clip select-none [--card-w:9.25rem] [--ring-r:7rem]"
       >
         <ul aria-hidden="true">
           {cards.map((card, index) => {
@@ -133,7 +132,7 @@ export function WelcomeCards() {
               <li
                 key={card.id}
                 style={{ transform: ringTransform(offset), zIndex: 20 - depth }}
-                className="absolute top-1/2 left-1/2 w-[var(--card-w)] transition-transform duration-700 ease-out motion-reduce:transition-none"
+                className="absolute top-1/2 left-1/2 w-[var(--card-w)] transition-transform duration-500 ease-out motion-reduce:transition-none"
               >
                 <span
                   className={`card-frame block overflow-hidden rounded-xl ${depth === 0 ? 'shadow-card-lift' : 'shadow-card'}`}
@@ -162,7 +161,7 @@ export function WelcomeCards() {
         deck turns. Keyed by card, so each pair of traits mounts fresh and pops in once (`welcome-trait`, which reduced motion switches
         off). Not a live region: it changes every few seconds and would otherwise be read out over whatever the player is doing.
       */}
-      <div data-welcome-traits className="mx-auto mt-2 h-[7.25rem] w-full max-w-[19rem] overflow-hidden">
+      <div data-welcome-traits className="mx-auto mt-2 h-[5.75rem] w-full max-w-[19rem] overflow-hidden">
         <p className="text-[0.72rem] font-bold tracking-[0.08em] text-violet-200 uppercase">{WELCOME_TRAITS_LABEL}</p>
         <ul key={front?.id} data-welcome-trait-list className="mt-1.5 flex min-h-[2rem] flex-wrap items-start justify-center gap-1.5">
           {traits.map((trait, index) => (
@@ -176,7 +175,6 @@ export function WelcomeCards() {
             </li>
           ))}
         </ul>
-        <p className="mt-1.5 text-xs leading-snug text-violet-300">{WELCOME_TRAITS_NOTE}</p>
       </div>
 
       <div className="mt-1 flex items-center justify-center gap-1">

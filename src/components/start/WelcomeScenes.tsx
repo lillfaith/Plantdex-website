@@ -10,6 +10,7 @@ import { spriteFor } from '@/lib/plant-sprites';
 import type { GardenStage } from '@/lib/garden';
 import { getAchievement } from '@/lib/achievements';
 import { FIELD_FRAMES } from '@/lib/field-frames';
+import { assetPath } from '@/lib/asset-path';
 import { WelcomeCards } from './WelcomeCards';
 import { WelcomeRegion } from './WelcomeRegion';
 
@@ -196,7 +197,11 @@ function Garden() {
   return (
     <>
       <Title>Grow your garden</Title>
-      <div aria-hidden="true" className="welcome-bed mx-auto mt-3 grid w-full max-w-[19rem] grid-cols-3 gap-x-1 px-2 pt-2 pb-1">
+      <div
+        aria-hidden="true"
+        className="welcome-bed mx-auto mt-3 grid w-full max-w-[19rem] grid-cols-3 gap-x-1 px-2 pt-2 pb-1"
+        style={{ ['--bed-art' as string]: `url(${assetPath('/env/garden22-empty.png')})` }}
+      >
         {BED.map((column) => (
           <div key={column.stage} className="flex flex-col items-center">
             {column.plants.map((herbId) => (
@@ -204,7 +209,7 @@ function Garden() {
                 <PlantSprite herbId={herbId} stage={column.stage} alt="" fit />
               </div>
             ))}
-            <p className="mt-1 text-[0.72rem] leading-tight font-bold text-plum-950">
+            <p className="mt-1 rounded bg-plum-950/75 px-1.5 text-[0.72rem] leading-tight font-bold text-violet-50">
               {column.label}
             </p>
           </div>
