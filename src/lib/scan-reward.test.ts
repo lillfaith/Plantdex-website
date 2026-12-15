@@ -114,7 +114,7 @@ describe('a scan celebrates only what it actually awarded', () => {
     // ledger's answer. A second derivation here would be free to disagree with the record
     // `ScanOutcome` prints directly underneath it.
     expect(SCAN_PANEL).toContain('const outcome = discover(herb);');
-    expect(SCAN_PANEL).toContain('setCelebrating({ herbId: herb.id, result: outcome });');
+    expect(SCAN_PANEL).toContain('setCelebrating({ herbId: herb.id, result: outcome, bonusXp: cotdXpPaid, xpExpected: progress.xp + outcome.xpAwarded + cotdXpPaid });');
     expect(SCAN_PANEL, 'the scan screen must not compute its own XP figure').not.toMatch(
       /xpFor|xpAwarded\s*[:=]\s*\d/,
     );

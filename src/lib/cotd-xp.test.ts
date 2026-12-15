@@ -65,3 +65,13 @@ describe('XP from the Card of the Day feeds the XP-card (Field Card) celebration
     expect(xpForState(withResearch({ 'cotd:2026-12-15': T }))).toBe(COTD_XP);
   });
 });
+
+describe('the unlock celebration counts the Card of the Day XP it was just paid', () => {
+  const read = (f: string) => readFileSync(f, 'utf8');
+  it('the scan panel hands the celebration the paid XP and the total the player now holds; the celebration subtracts it from its starting point', () => {
+    const panel = read('src/components/scan/ScanPanel.tsx');
+    expect(panel).toMatch(/bonusXp: cotdXpPaid, xpExpected: progress\.xp \+ outcome\.xpAwarded \+ cotdXpPaid/);
+    expect(panel).toMatch(/Math\.max\(progress\.xp, celebrating\.xpExpected\)/);
+    expect(read('src/components/herbdex/DiscoveryCelebration.tsx')).toMatch(/xpBefore = xpAfter - result\.xpAwarded - bonusXp/);
+  });
+});

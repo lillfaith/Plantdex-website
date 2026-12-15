@@ -131,7 +131,7 @@ describe('4. an eligible confirmation runs the normal discovery path', () => {
     expect(PANEL).toContain('confirmCandidate(subject.herb, subject.candidate)');
     expect(PANEL).toContain('const outcome = discover(herb);');
     // The existing celebration IS the reveal — face down, then the flip. No second path.
-    expect(PANEL).toContain('setCelebrating({ herbId: herb.id, result: outcome });');
+    expect(PANEL).toContain('setCelebrating({ herbId: herb.id, result: outcome, bonusXp: cotdXpPaid, xpExpected: progress.xp + outcome.xpAwarded + cotdXpPaid });');
     expect(PANEL).toContain('celebrateRef.current?.showModal();');
   });
 

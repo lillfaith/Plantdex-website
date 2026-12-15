@@ -61,12 +61,15 @@ export function DiscoveryCelebration({
   herb,
   result,
   xpAfter,
+  bonusXp = 0,
   onClose,
   next,
 }: {
   herb: Herb;
   result: DiscoveryResult;
   xpAfter: number;
+  /** XP paid by the server for this find beyond the card's own (a Card of the Day capture). It moves the bar, the level and any Field Card threshold exactly like the card's XP. */
+  bonusXp?: number;
   onClose: () => void;
   /**
    * THE FOOTER IS THE ONLY PART OF THIS COMPONENT THAT BELONGS TO ONE PAGE.
@@ -114,7 +117,7 @@ export function DiscoveryCelebration({
   /** The companion can be tapped to turn around (a mirror turn, view only; it records nothing). */
   const [turned, setTurned] = useState(false);
 
-  const xpBefore = xpAfter - result.xpAwarded;
+  const xpBefore = xpAfter - result.xpAwarded - bonusXp;
   const before = progressFromXp(xpBefore);
   const after = progressFromXp(xpAfter);
   const leveledUp = after.level > before.level;
@@ -254,7 +257,7 @@ export function DiscoveryCelebration({
    *                       rewards get their own stage only when there is a lot of them
    */
   const hasRewards =
-    result.xpAwarded > 0 || achievementIds.length > 0 || unlockedNow.length > 0 || !!firstFrame || leveledUp;
+    result.xpAwarded > 0 || bonusXp > 0 || achievementIds.length > 0 || unlockedNow.length > 0 || !!firstFrame || leveledUp;
   const heavyRewards = achievementIds.length > 0 || unlockedNow.length > 0 || !!firstFrame;
   type Step = 'card' | 'companion' | 'rewards' | 'continue';
   const steps: Step[] = firstDiscovery

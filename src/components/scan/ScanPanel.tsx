@@ -251,6 +251,9 @@ export function ScanPanel() {
   const [celebrating, setCelebrating] = useState<{
     herbId: string;
     result: DiscoveryResult;
+    /** XP the server just paid for a Card of the Day capture (0 otherwise), and the total the player now holds, which the provider only learns on its next reload. */
+    bonusXp: number;
+    xpExpected: number;
   } | null>(null);
 
   // Closed with Escape or a backdrop click as well as by the button, so the state that
@@ -572,7 +575,7 @@ export function ScanPanel() {
        * nothing.
        */
       if (outcome.awarded) {
-        setCelebrating({ herbId: herb.id, result: outcome });
+        setCelebrating({ herbId: herb.id, result: outcome, bonusXp: cotdXpPaid, xpExpected: progress.xp + outcome.xpAwarded + cotdXpPaid });
         celebrateRef.current?.showModal();
       }
       } finally {
@@ -1601,7 +1604,8 @@ export function ScanPanel() {
                  * which is what lets the bar and the figure animate from the real previous
                  * value rather than from zero. Same contract as the card page.
                  */
-                xpAfter={progress.xp}
+                xpAfter={celebrating.bonusXp > 0 ? Math.max(progress.xp, celebrating.xpExpected) : progress.xp}
+                bonusXp={celebrating.bonusXp}
                 onClose={() => celebrateRef.current?.close()}
                 next={{
                   href: `/herbdex/${herb.id}`,
