@@ -174,9 +174,14 @@ export function HerbCard({
 
         </div>
 
-        <div className={`space-y-0.5 px-2 pt-1.5 pb-2 ${mastered ? 'bg-[linear-gradient(180deg,#3a2a14,#2a1d35)]' : 'bg-plum-800/90'}`} data-stage-footer={stage ?? (discovered ? 'discovered' : 'none')}>
-          <p className="flex items-center justify-between gap-1">
-            <span className={`text-xs leading-tight font-bold ${showFace ? 'text-violet-100' : 'text-violet-300'}`}>
+        {/*
+          ONE FOOTER, TWO ROWS, IN EVERY STATE. Found and not-found tiles share the same height, padding and row baselines so the card bottoms line up across a row:
+          row 1 is the number and name (or "#02 \u00b7 Undiscovered"), row 2 the rarity tier on the left and the three-diamond progress with its word on the right.
+          Before a find the word is "Unknown" and the diamonds are empty outlines; once found it is Discovered, Learned or Mastered with the filled diamonds.
+        */}
+        <div className={`flex flex-col gap-1 px-2 pt-1.5 pb-2 ${mastered ? 'bg-[linear-gradient(180deg,#3a2a14,#2a1d35)]' : 'bg-plum-800/90'}`} data-stage-footer={stage ?? (discovered ? 'discovered' : 'none')}>
+          <p className="flex h-5 items-center justify-between gap-1">
+            <span className={`min-w-0 truncate text-xs leading-none font-bold ${showFace ? 'text-violet-100' : 'text-violet-300'}`}>
               {showFace ? (
                 <>
                   <span className="mr-1 text-gold-400 tabular-nums">{number}</span>
@@ -190,7 +195,7 @@ export function HerbCard({
             </span>
             {discovered && (
               <span
-                className={`inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[0.72rem] font-bold ${
+                className={`inline-flex shrink-0 h-5 items-center gap-0.5 rounded-full px-1.5 text-[0.72rem] font-bold ${
                   mastered ? 'bg-gold-500 text-violet-deep' : 'bg-plum-950/70 text-gold-400'
                 }`}
               >
@@ -199,19 +204,29 @@ export function HerbCard({
               </span>
             )}
           </p>
-          {discovered ? (
-            <p className="flex flex-wrap items-center justify-between gap-x-1 gap-y-1 text-[0.72rem] leading-none font-medium">
-              <RarityBadge rarity={herb.rarity} tone="quiet" />
-              <span aria-hidden="true" className="inline-flex items-center gap-0.5" data-stage-pips={stageIndex}>
+          <p className="flex h-4 items-center justify-between gap-1 text-[0.72rem] leading-none font-medium max-[359px]:h-auto max-[359px]:min-h-4 max-[359px]:flex-wrap max-[359px]:text-[0.64rem]">
+            <RarityBadge rarity={herb.rarity} tone="quiet" />
+            <span className="inline-flex items-center gap-0.5" data-stage-pips={discovered ? stageIndex : 0}>
+              <span aria-hidden="true" className="inline-flex items-center gap-0.5">
                 {[1, 2, 3].map((n) => (
-                  <i key={n} className={`block h-2 w-2 rotate-45 ${n <= stageIndex ? (mastered ? 'bg-gold-400' : 'bg-pink-accent') : 'bg-violet-700'}`} />
+                  <i
+                    key={n}
+                    className={`block h-2 w-2 rotate-45 ${
+                      discovered && n <= stageIndex ? (mastered ? 'bg-gold-400' : 'bg-pink-accent') : 'border border-violet-400/70'
+                    }`}
+                  />
                 ))}
-                <span className={`ml-1 text-[0.78rem] font-bold ${mastered ? 'text-gold-300' : 'text-ivory-100'}`} data-card-status="discovered">{stageLabel}</span>
               </span>
-            </p>
-          ) : earned ? (
-            <span className="block text-[0.78rem] leading-none font-bold text-gold-400">Earned &middot; not yet found</span>
-          ) : null}
+              <span
+                className={`ml-1 text-[0.72rem] font-bold max-[359px]:ml-0.5 max-[359px]:text-[0.64rem] ${
+                  discovered ? (mastered ? 'text-gold-300' : 'text-ivory-100') : earned ? 'text-gold-400' : 'text-violet-300'
+                }`}
+                data-card-status={discovered ? 'discovered' : 'unknown'}
+              >
+                {discovered ? stageLabel : earned ? <><span aria-hidden="true">Earned</span><span className="sr-only">Earned &middot; not yet found</span></> : 'Unknown'}
+              </span>
+            </span>
+          </p>
         </div>
       </Link>
     </div>
