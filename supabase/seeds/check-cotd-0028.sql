@@ -115,5 +115,5 @@ begin
   r := r || jsonb_build_object('test', 'field_research_rows_untouched', 'pass', n = 0);
   reset role;
 
-  raise exception 'COTD_PROBE_RESULT %', r::text;
+  raise exception 'COTD_PROBE_RESULT %', (select string_agg((e ->> 'test') || '=' || (e ->> 'pass'), ' ') from jsonb_array_elements(r) e);
 end $$;
