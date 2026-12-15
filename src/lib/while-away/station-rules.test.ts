@@ -66,16 +66,16 @@ describe('the same real readings, with and without what the rule needs', () => {
 });
 
 describe('draft rules stay out of the player-facing feed', () => {
-  it('no rule is approved, so the player-facing set is empty and the same perfect inputs produce no card', () => {
-    expect(RULE_REVIEWS).toEqual({});
-    expect(PILOT_RULES.some((r) => isPlayerFacing(r))).toBe(false);
-    expect(playerFacingRules(PILOT_RULES)).toEqual([]);
-    expect(run({ rules: playerFacingRules(PILOT_RULES) })).toEqual([]);
+  it('exactly the five owner-approved pilot rules are player-facing, and nothing else can be', () => {
+    expect(Object.keys(RULE_REVIEWS).sort()).toEqual(['1-rain_onset-flower', '1-rain_onset-mature_seed', '21-local_morning-flower', '73-overcast_onset-flower', '9-sunset-leaf']);
+    expect(playerFacingRules(PILOT_RULES)).toHaveLength(5);
+    expect(isPlayerFacing({ rule_id: '2-not-a-rule' })).toBe(false);
   });
 
-  it('station mode supplies NO plant stages (none can be verified), and only station-preview supplies the labelled fixture', () => {
+  it('live station mode derives stages from sightings and printed seasons (never mastery); only station-preview supplies the labelled fixture', () => {
     const panel = readFileSync('src/components/while-away/useAwayFeed.ts', 'utf8');
-    expect(panel).toContain("stages: preview ? fixtureContext('morning', now).stages : []");
+    expect(panel).toContain("? fixtureContext('morning', now).stages");
+    expect(panel).toContain('deriveStageEvidence({ owned, sightings, printedSeason');
     expect(panel).toContain('rules: preview ? PILOT_RULES : playerFacingRules(PILOT_RULES)');
     expect(panel).toContain("basis: preview ? 'fixture' : 'live'");
     // Home carries no diagnostics and no explanation in the weather modes; they live in the plant page's Sources, in the TEST preview build only.

@@ -13,6 +13,8 @@ import { weatherForRules } from '@/lib/while-away/station-weather';
 import type { whileAwayMode } from '@/lib/while-away/flag';
 import { attachAwayTracking } from '@/lib/while-away/session';
 import { loadFeed, markNoteRead, type FeedResult } from '@/lib/while-away/store';
+import { useSightingsStore } from '@/lib/sightings-store';
+import { deriveStageEvidence } from '@/lib/while-away/stage-evidence';
 import { useStationContext } from './useStationContext';
 
 /**
@@ -43,6 +45,7 @@ export function useAwayFeed(mode: Exclude<ReturnType<typeof whileAwayMode>, 'off
   const { state, ready } = useHerbdex();
   const { user } = useAuth();
   const scope = user?.id ?? ANONYMOUS_SCOPE;
+  const { sightings } = useSightingsStore();
   const owned = useMemo(() => ownedCards(state.discoveries, state), [state]);
   // The feed lives in a tiny per-panel store so effects can publish it without setting React state mid-effect.
   const [feed] = useState(() => {
@@ -94,7 +97,14 @@ export function useAwayFeed(mode: Exclude<ReturnType<typeof whileAwayMode>, 'off
             scope,
             regionId,
             owned,
-            context: { regionId, ...weather, stages: preview ? fixtureContext('morning', now).stages : [] },
+            context: {
+              regionId,
+              ...weather,
+              // Preview: the labelled TEST fixture stages. Live: stages derived from sightings and printed seasons, never from garden mastery.
+              stages: preview
+                ? fixtureContext('morning', now).stages
+                : deriveStageEvidence({ owned, sightings, printedSeason: (id) => getCollectibleCard(id)?.season, regionId, now }),
+            },
             now,
             refresh,
             basis: preview ? 'fixture' : 'live',
@@ -118,7 +128,7 @@ export function useAwayFeed(mode: Exclude<ReturnType<typeof whileAwayMode>, 'off
         }),
       );
     },
-    [mode, station, scope, owned, feed, stationCtx.feed, stationCtx.stateCode],
+    [mode, station, scope, owned, sightings, feed, stationCtx.feed, stationCtx.stateCode],
   );
 
   const latest = useRef(compute);

@@ -36,6 +36,7 @@ SKIP=0; [ "${1:-}" = "--skip-verify" ] && SKIP=1
 # verify runs with a CLEAN environment: the tests pin the default (flags-off) behaviour, so exporting the release flags first fails ~67 of them.
 [ "$SKIP" = 1 ] || { env -u PROD_SUPABASE_ANON_KEY npm run verify; rm -rf out .next; }
 set -a; . release/flags.production.env; set +a
+[ "${NEXT_PUBLIC_WHILE_AWAY:-}" = station ] || fail "NEXT_PUBLIC_WHILE_AWAY must be exactly 'station' in a release build ('fixture' and 'station-preview' show made-up data and are TEST only)"
 export NEXT_PUBLIC_SUPABASE_URL="$PROD_SUPABASE_URL" NEXT_PUBLIC_SUPABASE_ANON_KEY="$PROD_SUPABASE_ANON_KEY"
 unset GITHUB_PAGES SITE_DOMAIN   # a native build has no base path and no custom-domain CNAME
 

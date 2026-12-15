@@ -26,3 +26,4 @@
 
 .gn-age { flex: none; margin-left: auto; font: 600 0.72rem/1 var(--d2-sans); color: var(--d2-ink-2); white-space: nowrap; }
 .gn-open__head .gn-age { margin: 0 2px 0 auto; }
+.gn-open__basis { margin: 0 0 6px; font: 500 0.72rem/1.3 var(--d2-sans); color: var(--d2-ink-2); }

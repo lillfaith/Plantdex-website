@@ -45,15 +45,22 @@ export const PILOT_RULES: readonly WhileAwayRule[] = (pilot.rules as unknown as 
 );
 
 /** Bumped when pilot wording or rules change, so a stored snapshot from older content is not reused. */
-export const CONTENT_VERSION = 'pilot-3';
+export const CONTENT_VERSION = 'pilot-4';
 
 /**
- * OWNER REVIEW DECISIONS, BY RULE ID. EMPTY, AND THAT IS THE POINT: every rule is still `draft_review`, so none may reach a player.
+ * OWNER REVIEW DECISIONS, BY RULE ID. The five pilot rules' wording is approved; the other 196 are not in the bundle at all.
  * A rule becomes player-facing only by an entry here (`'approved'`), made by the owner after reviewing its wording and its evidence.
  * The TEST fixture and preview modes pass the draft pilot rules to the engine directly and label what they show; the player-facing
  * feed asks `playerFacingRules`, which is why a draft rule cannot appear there however good the weather and the plant stage are.
  */
-export const RULE_REVIEWS: Readonly<Record<string, 'approved'>> = Object.freeze({});
+export const RULE_REVIEWS: Readonly<Record<string, 'approved'>> = Object.freeze({
+  // Wording approved by the owner. The notes stay CONDITIONAL ("can", "often"): the stage behind them is a printed-season hint unless the player has logged a recent sighting.
+  '9-sunset-leaf': 'approved',
+  '21-local_morning-flower': 'approved',
+  '73-overcast_onset-flower': 'approved',
+  '1-rain_onset-flower': 'approved',
+  '1-rain_onset-mature_seed': 'approved',
+});
 
 export function isPlayerFacing(rule: Pick<WhileAwayRule, 'rule_id'>): boolean {
   return RULE_REVIEWS[rule.rule_id] === 'approved';

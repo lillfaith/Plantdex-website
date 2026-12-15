@@ -37,6 +37,8 @@ export interface StageEvidence {
   /** The taxon the observation was recorded against. Must equal the rule's `source_taxon`. */
   taxon: string;
   observedAt: number;
+  /** How the stage is known (see `stage-evidence.ts`). Absent means TEST fixture. */
+  basis?: 'sighting' | 'regional' | 'season' | 'fixture';
 }
 
 export interface WeatherEpisode {
@@ -82,6 +84,9 @@ export interface AwayEvent {
   sourceUrl: string;
   /** `fixture` while the stage or weather came from TEST fixtures. Never shown as live. */
   basis: 'fixture' | 'live';
+  /** How sure the plant's real-world stage is: a recent sighting, regional bloom data, a printed-season hint, or a TEST fixture. */
+  stageBasis?: 'sighting' | 'regional' | 'season' | 'fixture';
+  stageObservedAt?: number;
 }
 
 interface Slot {
@@ -142,8 +147,10 @@ export interface EligibleInput {
 }
 
 /** Priority desc, event time desc, planted/grown plants first, then a stable card id. */
+const RANK = { sighting: 3, regional: 2, season: 1, fixture: 0 } as const;
 export function compareEvents(a: AwayEvent, b: AwayEvent): number {
-  return b.priority - a.priority || b.at - a.at || b.growthIndex - a.growthIndex || a.herbId.localeCompare(b.herbId) || a.ruleId.localeCompare(b.ruleId);
+  // Regional bloom data and sightings lift flower-specific notes above a season hint, after priority.
+  return b.priority - a.priority || RANK[b.stageBasis ?? 'fixture'] - RANK[a.stageBasis ?? 'fixture'] || b.at - a.at || b.growthIndex - a.growthIndex || a.herbId.localeCompare(b.herbId) || a.ruleId.localeCompare(b.ruleId);
 }
 
 /**
@@ -189,6 +196,8 @@ export function eligibleEvents({ owned, interval, context, now, rules = PILOT_RU
         sourceTitle: rule.source_title,
         sourceUrl: rule.source_url,
         basis,
+        stageBasis: evidence.basis ?? 'fixture',
+        stageObservedAt: evidence.observedAt,
       });
     }
   }

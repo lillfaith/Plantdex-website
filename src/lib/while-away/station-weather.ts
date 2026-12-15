@@ -109,8 +109,24 @@ export function overcastOnsets(readings: readonly SkyReading[], range: { from: n
   return out;
 }
 
+/**
+ * The first observation of rain after a dry spell: a reading that reports rain, whose predecessor (less than MAX_GAP_MS earlier) did not, with no rain reported in the hour before.
+ * "Not reported" is not "dry" in the feed, but it is the only dry signal an observation gives, so a rain reading with no earlier reading to compare against is never an onset.
+ */
+export function rainOnsets(readings: readonly SkyReading[], range: { from: number; to: number }): number[] {
+  const out: number[] = [];
+  readings.forEach((reading, i) => {
+    if (reading.rain !== true || reading.t < range.from || reading.t > range.to) return;
+    const prev = readings[i - 1];
+    if (!prev || prev.rain === true || reading.t - prev.t > MAX_GAP_MS) return;
+    if (readings.some((r) => r.rain === true && r.t >= reading.t - QUIET_BEFORE_MS && r.t < reading.t)) return;
+    out.push(reading.t);
+  });
+  return out;
+}
+
 export interface WeatherForRules {
-  weather: { kind: 'overcast_onset'; startsAt: number; hours: number }[];
+  weather: ({ kind: 'overcast_onset'; startsAt: number; hours: number } | { kind: 'rain_onset'; startsAt: number; hours: number })[];
   /** When the newest usable reading was observed, or null when there is nothing the rules may rely on (no feed, no readings, or a stale feed). */
   weatherAt: number | null;
 }
@@ -125,7 +141,11 @@ export function weatherForRules(feed: StationFeed | null, now: number): WeatherF
   const readings = usableReadings(feed, now);
   const newest = readings[readings.length - 1];
   if (!newest || now - newest.t > FEED_MAX_AGE_MS) return { weather: [], weatherAt: null };
-  const weather = overcastOnsets(readings, { from: now - WINDOW_MS, to: now }).map((o) => ({ kind: 'overcast_onset' as const, startsAt: o.at, hours: o.hours }));
+  const range = { from: now - WINDOW_MS, to: now };
+  const weather: WeatherForRules['weather'] = [
+    ...overcastOnsets(readings, range).map((o) => ({ kind: 'overcast_onset' as const, startsAt: o.at, hours: o.hours })),
+    ...rainOnsets(readings, range).map((at) => ({ kind: 'rain_onset' as const, startsAt: at, hours: 1 })),
+  ];
   return { weather, weatherAt: newest.t };
 }
 

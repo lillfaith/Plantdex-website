@@ -8,6 +8,7 @@ import { assetPath } from '@/lib/asset-path';
 import { whileAwayMode } from '@/lib/while-away/flag';
 import { glyphFor, type GlyphKind } from '@/lib/while-away/glyph';
 import { homePreviewForRule } from '@/lib/while-away/rules';
+import { stageCaption } from '@/lib/while-away/stage-evidence';
 import { agoLabel } from '@/lib/garden-notes';
 import { useAwayFeed } from './useAwayFeed';
 
@@ -108,6 +109,9 @@ function Panel({ mode }: { mode: Exclude<ReturnType<typeof whileAwayMode>, 'off'
                   </span>
                   <span className="mt-[3px] block text-xs leading-tight text-violet-300">{row.commonName}</span>
                   <span className="mt-[3px] block text-[0.8125rem] leading-snug text-violet-100">{homePreviewForRule(row.ruleId, row.note)}</span>
+                  {now !== null && stageCaption(row.stageBasis, row.stageObservedAt, now) && row.stageBasis !== 'fixture' && (
+                    <span data-stage-basis={row.stageBasis} className="mt-[3px] block text-xs leading-tight text-violet-300">{stageCaption(row.stageBasis, row.stageObservedAt, now)}</span>
+                  )}
                 </span>
               </Link>
             </li>
