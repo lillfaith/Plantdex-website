@@ -129,7 +129,7 @@ export function SaveToFieldNotes(props: SaveToFieldNotesProps) {
           {existing ? 'Add a photo or note to Field notes' : 'Save to Field notes'}
         </button>
         <p className="text-xs leading-relaxed text-violet-300">
-          Optional. Keep a photo and a note in your journal. Nothing is shared.
+          Optional. Nothing is shared.
         </p>
       </div>
     );

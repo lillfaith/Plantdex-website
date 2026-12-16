@@ -65,7 +65,7 @@ describe('copy never claims presence', () => {
   });
   it('the collect and lookup labels say eligibility and disclaim location', () => {
     expect(COLLECT_NOTE).toMatch(/not proof of where/);
-    expect(LOOKUP_NOTICE.heading).toMatch(/not eligible to collect/);
+    expect(`${LOOKUP_NOTICE.heading} ${LOOKUP_NOTICE.body}`).toMatch(/cannot unlock a card/);
     expect(`${COLLECT_NOTE} ${LOOKUP_NOTICE.body}`).not.toMatch(/verified|proves/i);
   });
 });

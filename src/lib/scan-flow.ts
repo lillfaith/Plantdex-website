@@ -52,28 +52,28 @@ export function currentStep(input: {
 }
 
 export const LOOKUP_NOTICE = {
-  heading: 'Identification only - not eligible to collect',
-  body: 'This observation includes a photo from your library, so it can tell you what a plant might be but cannot unlock a new card. To collect, take every photo with the in-app camera.',
+  heading: 'Identification only',
+  body: 'Library photos cannot unlock a card. Use the in-app camera.',
 } as const;
 
 export const SUSPECT_ASK_NOTICE = {
   heading: 'One more angle, please',
-  body: 'This photo looks like it may show a screen, a print or a card. Take one more photo of the plant with the in-app camera. This is a check, not a refusal.',
+  body: 'This looks like a screen or print. Take one more photo of the plant itself.',
 } as const;
 
 export const SUSPECT_LOOKUP_NOTICE = {
-  heading: 'Identification only - not eligible to collect',
-  body: 'These photos look like a screen, a print or a card, so they can tell you what a plant might be but cannot unlock a new card. This check is not proof either way.',
+  heading: 'Looks like a screen or print',
+  body: 'Identification only. No card unlocks from these photos.',
 } as const;
 
 export const CAMERA_OFF_NOTICE = {
   heading: 'Identification only',
-  body: 'Collecting a card needs photos taken with the in-app camera, which is not available here. You can still identify this plant.',
+  body: 'Collecting needs the in-app camera, which is unavailable here.',
 } as const;
 
 export const SIGNED_OUT_NOTICE = {
   heading: 'Sign in to collect',
-  body: 'Scanning and identifying work without an account. Collecting a card needs an account and photos taken with the in-app camera.',
+  body: 'Collecting needs an account and an in-app camera photo.',
 } as const;
 
 export const COLLECT_NOTE =

@@ -43,21 +43,12 @@ export function GuestPreview({
 
   if (plan.kind !== 'retry' && !herb) return null;
   if (collectable && candidates[0]?.match.confirmable) return null;
+  // The review actions already offer "Try another angle"; a second panel saying so was noise.
+  if (plan.kind === 'retry') return null;
 
   return (
     <section aria-label="Plant ID preview" data-guest-preview={plan.kind} className="panel space-y-2 p-4 text-center">
-      {plan.kind === 'retry' ? (
-        <>
-          <p className="text-sm font-bold text-violet-100">Hard to read that one</p>
-          <button
-            type="button"
-            onClick={onAnotherAngle}
-            className="min-h-11 rounded-full border border-gold-500 bg-gold-500/15 px-5 text-sm font-bold text-gold-300"
-          >
-            {plan.cta}
-          </button>
-        </>
-      ) : (
+      {
         <>
           <p className="text-xs font-bold tracking-[0.2em] text-violet-300 uppercase">Possible match</p>
           <p className="font-display text-xl font-bold text-gold-plate">{plan.name}</p>
@@ -84,7 +75,7 @@ export function GuestPreview({
             </button>
           )}
         </>
-      )}
+      }
       <dialog
         ref={dialog}
         aria-label="Card preview"

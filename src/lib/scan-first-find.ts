@@ -11,7 +11,7 @@ import type { ScanAllowance } from './scan-allowance';
 
 /** The one sentence that says when a find counts. */
 export const FIND_COUNTS_RULE =
-  'A find counts when you take the photo with the in-app camera, sign in, and confirm a match with a Plantdex card.';
+  'Collect with the in-app camera.';
 
 /** The limit is a LIMIT, not a goal, and carries its real numbers. */
 export function allowanceLine(a: Pick<ScanAllowance, 'left' | 'limit'>): string {
@@ -114,7 +114,7 @@ const TABLE: Record<Exclude<ScanOutcomeKind, 'confirmed-new' | 'unsupported'>, O
   library: N('library', 'Identification only', 'This observation includes a library photo, so it can suggest a plant but cannot unlock a card.', 'camera', 'Take a photo with the camera'),
   'signed-out': N('signed-out', 'Sign in to collect', 'You can identify plants without an account. Collecting a card needs an account and an in-app camera photo. This result will not be added after you sign in; take a new photo then.', 'sign-in', 'Sign in to collect'),
   weak: N('weak', 'We need a clearer photo', 'The match was too uncertain to unlock a card. A clearer photo or another angle can help. It is a suggestion, not an answer.', 'angle', 'Try another angle'),
-  ambiguous: N('ambiguous', 'Several possible plants', 'More than one plant fits this photo. Compare them, or say none match. You do not have to pick one.', 'angle', 'Try another angle'),
+  ambiguous: N('ambiguous', 'Several possible plants', '', 'angle', 'Try another angle'),
   repeat: N('repeat', 'Already in your collection', 'You already hold this card, so nothing new was added. Open it to see what is left to learn.', 'open-card', 'Open the card'),
   refused: N('refused', 'Not recorded', 'This find could not be recorded, so nothing was unlocked.', 'retry', 'Retry'),
 };
@@ -187,7 +187,7 @@ export const REVIEW_ACTIONS = [
   { id: 'retry', label: 'Retry' },
 ] as const;
 
-export const SUGGESTION_LINE = 'These are suggestions from a photograph, not an identification.';
+export const SUGGESTION_LINE = 'This is not an identification.';
 
 /** Provider shown in consent: from public config when the client can know it, else null. */
 export function configuredProviderName(env: string | undefined): string | null {

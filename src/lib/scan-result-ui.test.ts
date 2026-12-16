@@ -179,7 +179,7 @@ describe('5. the improvement hint is wired to the photographs that were sent', (
 
   it('renders the hint only when there is one', () => {
     expect(PANEL).toContain('{hint && (');
-    expect(PANEL).toContain('Want a stronger match?');
+    expect(PANEL).toContain('data-scan-hint="true"');
   });
 });
 

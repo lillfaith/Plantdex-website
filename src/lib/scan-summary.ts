@@ -191,10 +191,10 @@ export function summariseScan(
        */
       detail:
         top.match.eligibility === 'synonym'
-          ? 'The identifier\u2019s best match is another accepted name for a species Plantdex has a card for. Check it against the card before you record anything.'
+          ? 'Another accepted name for a species with a Plantdex card. Check it against the card.'
           : field.length > 1
-            ? "Plantdex found several close matches, but the photos don't support choosing an exact species confidently yet."
-            : "The identifier settled on the genus, but isn't confident enough about which species within it.",
+            ? "Several close matches. These photos can't pick one species."
+            : '',
     };
   }
 
@@ -232,8 +232,8 @@ export function improvementHint(
    * reason is true and is not what they are standing there for.
    */
   return hasFeaturePhoto
-    ? 'Try a different part \u2014 flower, fruit, seed head, stem or bark.'
-    : 'Add a photo of a flower, fruit, seed head, stem or bark.';
+    ? 'Try a different part: flower, fruit, seed head or bark.'
+    : 'Add a flower, fruit, seed head or bark photo.';
 }
 
 /**

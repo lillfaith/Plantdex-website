@@ -27,9 +27,9 @@ export function ScanCollectGate({
     return (
       <section aria-label="Collecting" data-scan-collect-gate="signed-out" data-compact="true" className="scan-row scan-row--split">
         <Link href={gate.signInHref} className="scan-row__main">
-          <span>{guest === 'used' ? 'Create an account to keep collecting' : gate.primary}</span>
+          <span>{guest === 'used' ? 'Create an account' : gate.primary}</span>
           <span className="scan-row__note">
-            {guest === 'free' ? 'Your first card is free, no account needed' : guest === 'used' ? 'Your first card comes with you' : 'Identify only as a guest'}
+            {guest === 'free' ? 'First card free' : guest === 'used' ? 'Keeps your first card' : 'Identify only as a guest'}
           </span>
         </Link>
         <Link href={gate.browseHref} className="scan-row__aside">

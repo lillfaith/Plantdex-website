@@ -1031,7 +1031,7 @@ export function ScanPanel() {
                 {summary.level !== 'none' && result.candidates[0] && (
                   <p data-match-pct="true" className="mt-1 text-center text-xs font-bold text-violet-100">
                     Match {Math.round(result.candidates[0].score * 100)}%
-                    <span className="font-semibold text-violet-300"> &middot; a suggestion, not a confirmed identification</span>
+                    <span className="font-semibold text-violet-300"> &middot; a suggestion</span>
                   </p>
                 )}
                 {summary.detail && <p className="mt-1 text-center text-sm leading-relaxed text-violet-300">{summary.detail}</p>}
@@ -1214,7 +1214,7 @@ export function ScanPanel() {
                         */}
 
                         {/* The "Plantdex entry available" row was removed (owner decision). What stays is the TAXON fact it carried when a card covers a whole group. */}
-                        {herb && candidate.match.confirmable && (candidate.match.kind === 'genusCard' || candidate.match.kind === 'acceptedScope') && (
+                        {herb && index === 0 && candidate.match.confirmable && (candidate.match.kind === 'genusCard' || candidate.match.kind === 'acceptedScope') && (
                           <p className="mt-2 text-center text-xs leading-relaxed font-semibold text-violet-200">
                             {candidate.match.kind === 'genusCard'
                               ? `One card covers the whole ${genusLabel(herb.scientificName)} genus`
@@ -1305,9 +1305,16 @@ export function ScanPanel() {
                            * identify and stop. The database trigger is the real gate; this is
                            * the client declining to offer what it forbids.
                            */
+                          /* Said ONCE, on the leading row: the same sentence under every candidate buried the one that mattered. */
+                          index > 0 ? null : (
                           <p
                             data-ui-placeholder="lookup-only"
-                            className="mt-2 text-xs leading-relaxed text-violet-300"
+                            data-screen-notice={integrity === 'identification-only' ? 'true' : undefined}
+                            className={
+                              integrity === 'identification-only' && sentChannel === 'lookup'
+                                ? 'mt-2 rounded-lg border-2 border-gold-400 bg-gold-500/15 p-2.5 text-sm leading-snug font-bold text-gold-300'
+                                : 'mt-2 text-xs leading-relaxed text-violet-300'
+                            }
                           >
                             {(() => {
                               const notice =
@@ -1322,7 +1329,9 @@ export function ScanPanel() {
                                       : { heading: `${SIGNED_OUT_NOTICE.heading}.`, body: SIGNED_OUT_NOTICE.body };
                               return (
                                 <>
-                                  <span className="font-semibold text-violet-200">{notice.heading}</span>{' '}
+                                  <span className={integrity === 'identification-only' && sentChannel === 'lookup' ? 'block text-base font-extrabold text-gold-300' : 'font-semibold text-violet-200'}>
+                                    {notice.heading}
+                                  </span>{' '}
                                   {notice.body}
                                   {guestCardUsed && sentChannel === 'collect' && (
                                     <>
@@ -1336,6 +1345,7 @@ export function ScanPanel() {
                               );
                             })()}
                           </p>
+                          )
                         ) : (
                           /*
                            * INSPECT, THEN DECIDE — AND NOTHING IS NAMED UNTIL IT IS EARNED.
@@ -1403,12 +1413,7 @@ export function ScanPanel() {
                 
 
                 {hint && (
-                  <div className="mt-4 rounded-xl border border-violet-700 bg-plum-800/40 p-3">
-                    <p className="text-[0.72rem] font-bold tracking-[0.1em] text-violet-300 uppercase">
-                      Want a stronger match?
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed text-violet-200">{hint}</p>
-                  </div>
+                  <p className="mt-4 text-center text-sm leading-snug text-violet-200" data-scan-hint="true">{hint}</p>
                 )}
               </>
             )}
@@ -1551,8 +1556,7 @@ export function ScanPanel() {
 
       {!user && (
         <p className="text-xs leading-relaxed text-violet-400">
-          You can scan without an account. Signed in, your scan history is kept &mdash; signed
-          out, nothing is saved anywhere.
+          History saves when signed in.
         </p>
       )}
 

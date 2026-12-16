@@ -156,7 +156,7 @@ describe('5. an ineligible relative cannot unlock the card', () => {
   });
 
   it('badges only a confirmable candidate', () => {
-    expect(PANEL).toContain('{herb && candidate.match.confirmable && (');
+    expect(PANEL).toContain('{herb && index === 0 && candidate.match.confirmable && (');
   });
 
   it('leaves eligibility to the matcher, which this flow does not touch', () => {

@@ -58,7 +58,7 @@ export function ScanOutcomeNotice({
       className="panel space-y-2 p-4"
     >
       <h3 className="font-display text-lg font-bold text-gold-plate">{n.heading}</h3>
-      <p className="text-sm leading-relaxed text-violet-200">{n.body}</p>
+      {n.body && <p className="text-sm leading-relaxed text-violet-200">{n.body}</p>}
       {n.nextLabel && onNext && (
         <button type="button" onClick={onNext} className="min-h-11 rounded-full border border-gold-500 bg-gold-500/15 px-5 text-sm font-bold text-gold-300">
           {n.nextLabel}

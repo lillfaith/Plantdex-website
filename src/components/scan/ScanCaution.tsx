@@ -27,10 +27,10 @@ export function ScanCaution() {
       className="scan-caution rounded-xl p-4 text-center"
     >
       <p className="text-[0.72rem] font-bold tracking-[0.1em] text-gold-300 uppercase">
-        Identification tools can make mistakes
+        Suggestions can be wrong
       </p>
       <p className="fine-print mt-2 leading-relaxed text-violet-100">
-        A photo can suggest which plant this might be. It is <strong>not</strong> confirmation.
+        A photo suggests; it does <strong>not</strong> confirm.
       </p>
       <details className="scan-caution__full mt-1">
         <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-bold text-violet-100 underline underline-offset-2">Read the full caution</summary>

@@ -47,7 +47,7 @@ describe('ScanPanel mounts the First Find components', () => {
     if (html) {
       expect(html).toContain('data-scan-collect-gate="signed-out"');
       expect(html).toContain('returnTo=%2Fscan%2F');
-      expect(html).toMatch(/first card is free|Identify only/);
+      expect(html).toMatch(/First card free|Identify only/);
     }
     expect(panelSrc).toMatch(/<ScanCollectGate signedIn=\{false\} compact guest=/);
     // A compact row directly UNDER the camera panel and its footer, not above them.
