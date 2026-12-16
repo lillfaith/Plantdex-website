@@ -1,7 +1,12 @@
 import { DEFAULT_PREFS, NOTIFICATION_CATEGORIES, type NotificationPrefs } from './types';
 
 /**
- * Notification preferences, remembered on this device per account scope.
+ * Notification preferences, remembered on THIS DEVICE, whoever is signed in (owner decision 2026-12-16).
+ *
+ * They used to be keyed by account scope (the user's id when signed in, `device` when signed out). The welcome page turns reminders on BEFORE anyone has
+ * an account, so signing in switched to a scope that had never been written and Settings showed them OFF. Reminders are a property of the phone (the
+ * OS permission is per device and per app), so every notification key now lives under the one `device` scope. The `scope` argument stays on every function
+ * so callers do not change, and is ignored. Keys written under an account scope by an earlier build are ADOPTED once (`adoptLegacyKeys`), never lost.
  *
  * LOCAL ONLY, and that is a decision. The one existing synced preference table is `profiles`,
  * which holds seven named choices and is pinned by `profile-schema.test.ts` to exactly those
@@ -26,7 +31,65 @@ function defaultStore(): Store | null {
     return null;
   }
 }
-const k = (base: string, scope: string) => `${base}:${scope}`;
+export const NOTIFICATION_DEVICE_SCOPE = 'device';
+export const NOTIFICATION_USER_OFF_KEY = 'plantdex.notifications-user-off.v1';
+const BASES = [NOTIFICATION_PREFS_KEY, NOTIFICATION_HISTORY_KEY, NOTIFICATION_PLANNED_KEY, NOTIFICATION_ASKED_KEY, NOTIFICATION_ONBOARDING_KEY, NOTIFICATION_USER_OFF_KEY];
+const adopted = new WeakSet<object>();
+
+/**
+ * One-time adoption of keys an earlier build wrote under an account scope (`base:<user id>`): copied to `base:device` when that does not exist yet. For
+ * preferences the copy that has reminders ON wins, so nobody who had turned them on loses it. Nothing is deleted.
+ */
+export function adoptLegacyKeys(store: Pick<Storage, 'getItem' | 'setItem' | 'key' | 'length'> | null): void {
+  if (!store || adopted.has(store)) return;
+  adopted.add(store);
+  try {
+    for (const base of BASES) {
+      if (store.getItem(`${base}:${NOTIFICATION_DEVICE_SCOPE}`) !== null) continue;
+      let pick: string | null = null;
+      for (let i = 0; i < store.length; i += 1) {
+        const key = store.key(i);
+        if (!key || !key.startsWith(`${base}:`)) continue;
+        const raw = store.getItem(key);
+        if (raw === null) continue;
+        if (base === NOTIFICATION_PREFS_KEY) {
+          try {
+            if ((JSON.parse(raw) as { enabled?: unknown }).enabled === true) {
+              pick = raw;
+              break;
+            }
+          } catch {
+            continue;
+          }
+        }
+        pick ??= raw;
+      }
+      if (pick !== null) store.setItem(`${base}:${NOTIFICATION_DEVICE_SCOPE}`, pick);
+    }
+  } catch {
+    // A store that cannot be listed simply keeps what it has.
+  }
+}
+
+const k = (base: string, _scope: string) => `${base}:${NOTIFICATION_DEVICE_SCOPE}`;
+void k;
+
+/** The player turned reminders OFF themselves in Settings: the one thing the OS-permission sync must never override. */
+export function readUserOff(store: Store | null = defaultStore()): boolean {
+  try {
+    return store?.getItem(k(NOTIFICATION_USER_OFF_KEY, '')) === '1';
+  } catch {
+    return true; // cannot tell => never switch anything on behind their back
+  }
+}
+export function writeUserOff(off: boolean, store: Store | null = defaultStore()): void {
+  try {
+    if (off) store?.setItem(k(NOTIFICATION_USER_OFF_KEY, ''), '1');
+    else store?.removeItem(k(NOTIFICATION_USER_OFF_KEY, ''));
+  } catch {
+    // ignore
+  }
+}
 
 const minutes = (v: unknown, fallback: number) =>
   typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < 1440 ? v : fallback;
@@ -39,10 +102,17 @@ export function parsePrefs(raw: unknown): NotificationPrefs {
   const categories = { ...DEFAULT_PREFS.categories };
   for (const c of NOTIFICATION_CATEGORIES) if (typeof cats[c] === 'boolean') categories[c] = cats[c] as boolean;
   const cap = o.maxPerDay;
+  // Preferences saved by an earlier build that were still EXACTLY its untouched defaults (1 a day at 18:00, Card of the Day 09:00, quiet 21:00 to 08:00) belong to a player who never
+  // changed them, so they move to the current automatic sequence. Anything the player changed is kept as it is.
+  const untouchedLegacy =
+    (cap === undefined || cap === 1) && o.deliveryMinutes === 18 * 60 && o.cardOfTheDayMinutes === 9 * 60 && q.enabled === true && q.startMinutes === 21 * 60 && q.endMinutes === 8 * 60;
+  if (untouchedLegacy) {
+    return { enabled: o.enabled === true, categories, maxPerDay: DEFAULT_PREFS.maxPerDay, deliveryMinutes: DEFAULT_PREFS.deliveryMinutes, cardOfTheDayMinutes: DEFAULT_PREFS.cardOfTheDayMinutes, quietHours: { ...DEFAULT_PREFS.quietHours } };
+  }
   return {
     enabled: o.enabled === true,
     categories,
-    maxPerDay: cap === 2 || cap === 3 ? cap : 1,
+    maxPerDay: cap === 1 || cap === 2 || cap === 3 ? cap : DEFAULT_PREFS.maxPerDay,
     deliveryMinutes: minutes(o.deliveryMinutes, DEFAULT_PREFS.deliveryMinutes),
     cardOfTheDayMinutes: minutes(o.cardOfTheDayMinutes, DEFAULT_PREFS.cardOfTheDayMinutes),
     quietHours: {
@@ -54,6 +124,7 @@ export function parsePrefs(raw: unknown): NotificationPrefs {
 }
 
 export function readPrefs(scope: string, store: Store | null = defaultStore()): NotificationPrefs {
+  adoptLegacyKeys(store as never);
   try {
     const raw = store?.getItem(k(NOTIFICATION_PREFS_KEY, scope));
     return parsePrefs(raw ? JSON.parse(raw) : null);
@@ -76,6 +147,7 @@ export function writePrefs(scope: string, prefs: NotificationPrefs, store: Store
  * `writePrefs` always stores a JSON object.
  */
 export function hasStoredPrefs(scope: string, store: Store | null = defaultStore()): boolean {
+  adoptLegacyKeys(store as never);
   try {
     return store?.getItem(k(NOTIFICATION_PREFS_KEY, scope)) != null;
   } catch {
@@ -93,6 +165,7 @@ export function writeOnboarding(scope: string, outcome: 'granted' | 'denied' | '
 }
 
 export function readOnboarding(scope: string, store: Store | null = defaultStore()): string | null {
+  adoptLegacyKeys(store as never);
   try {
     return store?.getItem(k(NOTIFICATION_ONBOARDING_KEY, scope)) ?? null;
   } catch {
@@ -101,6 +174,7 @@ export function readOnboarding(scope: string, store: Store | null = defaultStore
 }
 
 export function readHistory(scope: string, store: Store | null = defaultStore()): string[] {
+  adoptLegacyKeys(store as never);
   try {
     const v = JSON.parse(store?.getItem(k(NOTIFICATION_HISTORY_KEY, scope)) ?? '[]');
     return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string').slice(-MAX_HISTORY) : [];
@@ -119,6 +193,7 @@ export function writeHistory(scope: string, keys: readonly string[], store: Stor
 
 /** Whether the contextual ask has been made (answered either way) for this scope. */
 export function wasAsked(scope: string, store: Store | null = defaultStore()): boolean {
+  adoptLegacyKeys(store as never);
   try {
     return store?.getItem(k(NOTIFICATION_ASKED_KEY, scope)) === '1';
   } catch {
@@ -136,6 +211,7 @@ export function markAsked(scope: string, store: Store | null = defaultStore()): 
 
 /** The last plan as `[key, fireAtMs]`, so keys whose time has passed can be counted as sent. */
 export function readPlanned(scope: string, store: Store | null = defaultStore()): [string, number][] {
+  adoptLegacyKeys(store as never);
   try {
     const v = JSON.parse(store?.getItem(k(NOTIFICATION_PLANNED_KEY, scope)) ?? '[]');
     return Array.isArray(v)

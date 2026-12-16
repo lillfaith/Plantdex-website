@@ -12,7 +12,8 @@ import { isNotificationWrapperBuild, loadNativeNotifications } from '@/lib/nativ
 import { isAllowedRoute } from '@/lib/notifications/deep-link';
 import { cardOfTheDaySourceFor } from '@/lib/notifications/card-of-the-day-source';
 import { fetchCardOfTheDay, type CardOfTheDayInfo } from '@/lib/coins';
-import { deliveredKeys, readHistory, readPlanned, writeHistory, writePlanned } from '@/lib/notifications/preferences';
+import { deliveredKeys, readHistory, readPrefs, readPlanned, readUserOff, writeHistory, writePlanned } from '@/lib/notifications/preferences';
+import { grantedPrefs, shouldSwitchOnFromPermission } from '@/lib/notifications/onboarding';
 import { useNotificationPrefs } from '@/lib/notifications/prefs-store';
 import { diffPlan, plan } from '@/lib/notifications/schedule';
 import type { BoardSnapshot } from '@/lib/notifications/types';
@@ -31,12 +32,17 @@ export function NotificationBridge() {
   return <Bridge />;
 }
 
+/** The CURRENT stored switch (not a render's snapshot), so the focus-time check never acts on a stale value. */
+function readPrefsEnabled(): boolean {
+  return readPrefs('', undefined).enabled;
+}
+
 function Bridge() {
   const router = useRouter();
   const { user } = useAuth();
   const { state, ready } = useHerbdex();
   const scope = useRegionScope();
-  const { prefs } = useNotificationPrefs(scope);
+  const { prefs, update } = useNotificationPrefs(scope);
   const { selection } = useRegionSelection(scope);
   const [board, setBoard] = useState<BoardSnapshot | null>(null);
   const activeBoard = user?.id && prefs.enabled && prefs.categories.leaderboard ? board : null;
@@ -58,6 +64,28 @@ function Bridge() {
       off?.();
     };
   }, [router]);
+
+  // THE OS PERMISSION AND THE SWITCH AGREE. Checked at launch and every time the app comes back to the foreground (which is when a change made in iOS Settings becomes
+  // visible): if iOS allows reminders and the player has not turned them off here, they are on.
+  useEffect(() => {
+    let live = true;
+    const sync = () =>
+      void loadNativeNotifications().then(async (n) => {
+        if (!n || !live) return;
+        const permission = await n.permission();
+        if (live && shouldSwitchOnFromPermission({ permission, enabled: readPrefsEnabled(), userOff: readUserOff() })) update((current) => grantedPrefs(current));
+      });
+    sync();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') sync();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      live = false;
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Card of the Day: the server's pick, read only for a subscribed, signed-in player.
   useEffect(() => {

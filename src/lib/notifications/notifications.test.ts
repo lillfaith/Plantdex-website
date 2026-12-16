@@ -137,7 +137,7 @@ describe('scheduling', () => {
     const p = plan({ ...base, prefs: sub, cardOfTheDay: cotd });
     const c = p.filter((n) => n.category === 'cardOfTheDay');
     expect(c).toHaveLength(7);
-    expect(c.every((n) => n.fireAt.getHours() === 9)).toBe(true);
+    expect(c.every((n) => n.fireAt.getHours() === 11 && n.fireAt.getMinutes() === 30)).toBe(true);
     expect(p.length).toBeGreaterThan(c.length); // regular notifications still flow
     expect(plan({ ...base, prefs: sub }).some((n) => n.category === 'cardOfTheDay')).toBe(false); // no pick => silent
   });
@@ -192,7 +192,7 @@ describe('preferences and routes', () => {
     expect(parsePrefs(null)).toEqual(DEFAULT_PREFS);
     const p = parsePrefs({ enabled: true, maxPerDay: 9, deliveryMinutes: 99999, evil: 1, categories: { regional: false, nope: true } });
     expect(p.enabled).toBe(true);
-    expect(p.maxPerDay).toBe(1);
+    expect(p.maxPerDay).toBe(DEFAULT_PREFS.maxPerDay);
     expect(p.deliveryMinutes).toBe(DEFAULT_PREFS.deliveryMinutes);
     expect(p.categories.regional).toBe(false);
     expect('evil' in p).toBe(false);

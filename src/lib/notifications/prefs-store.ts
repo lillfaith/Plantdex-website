@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
-import { NOTIFICATION_PREFS_KEY, parsePrefs, readPrefs, writePrefs } from './preferences';
+import { adoptLegacyKeys, NOTIFICATION_DEVICE_SCOPE, NOTIFICATION_PREFS_KEY, parsePrefs, readPrefs, writePrefs } from './preferences';
 import type { NotificationPrefs } from './types';
 
 const listeners = new Set<() => void>();
@@ -19,15 +19,16 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
-function snapshotFor(scope: string): string {
+function snapshotFor(_scope: string): string {
   try {
-    return window.localStorage.getItem(`${NOTIFICATION_PREFS_KEY}:${scope}`) ?? '';
+    adoptLegacyKeys(window.localStorage);
+    return window.localStorage.getItem(`${NOTIFICATION_PREFS_KEY}:${NOTIFICATION_DEVICE_SCOPE}`) ?? '';
   } catch {
     return '';
   }
 }
 
-/** Notification preferences for one account scope, kept in step across components on the page. */
+/** Notification preferences for THIS DEVICE (the `scope` argument is accepted and ignored), kept in step across components on the page. */
 export function useNotificationPrefs(scope: string): {
   prefs: NotificationPrefs;
   ready: boolean;

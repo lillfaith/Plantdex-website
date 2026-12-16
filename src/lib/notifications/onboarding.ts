@@ -23,7 +23,7 @@ export const ONBOARDING_GAMEPLAY_CATEGORIES: readonly NotificationCategory[] = [
 
 /** One line. It names what a reminder can be about, how often, and where to change it. */
 export const ONBOARDING_LINE =
-  'Reminders come at most once a day: plants recorded in your region, the season, your garden growing and card facts. Change them any time in your profile.';
+  'Reminders come up to three times a day, between 10am and 7pm: plants recorded in your region, the season, your garden growing and card facts. Change them any time in your profile.';
 
 export const DENIED_HELP = 'Notifications are turned off for Plantdex in iOS Settings. To turn them on, open Settings, then Plantdex, then Notifications.';
 
@@ -50,6 +50,15 @@ export function grantedPrefs(current: NotificationPrefs): NotificationPrefs {
     categories[category] = ONBOARDING_GAMEPLAY_CATEGORIES.includes(category) ? DEFAULT_PREFS.categories[category] : false;
   }
   return { ...current, enabled: true, categories };
+}
+
+/**
+ * THE OS PERMISSION AND THE IN-APP SWITCH MUST NOT DISAGREE. When iOS says reminders are allowed (the welcome page's alert, the first-find alert, or the
+ * Notifications switch in iOS Settings) and the player has not turned them off themselves in Plantdex, they are ON: the in-app preference is switched on with
+ * the same default categories a grant always produced. A player's own "off" in Settings is the one thing that is never overridden. Pure.
+ */
+export function shouldSwitchOnFromPermission(input: { permission: NotificationPermission; enabled: boolean; userOff: boolean }): boolean {
+  return input.permission === 'granted' && !input.enabled && !input.userOff;
 }
 
 export type OnboardingRecord = { at: string; outcome: NotificationPermission };

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { loadNativeNotifications } from '@/lib/native-wrapper/native-notifications';
-import { hasStoredPrefs, markAsked, wasAsked, writeOnboarding } from '@/lib/notifications/preferences';
+import { hasStoredPrefs, markAsked, readUserOff, wasAsked, writeOnboarding, writeUserOff } from '@/lib/notifications/preferences';
 import { grantedPrefs, needsOsPrompt, shouldOnboard } from '@/lib/notifications/onboarding';
 import { useNotificationPrefs } from '@/lib/notifications/prefs-store';
 import { useRegionScope } from '@/lib/region-scope';
@@ -35,13 +35,18 @@ export function WelcomeReminders() {
       if (!native) return setPhase('unavailable');
       const permission = await native.permission();
       if (!shouldOnboard({ asked: wasAsked(scope), hasStoredPrefs: hasStoredPrefs(scope), permission })) {
-        // A choice already exists here (this device answered before): leave it exactly as it is.
+        // A choice already exists on this device (it answered before, or iOS Settings already allows reminders). Leave a saved choice alone, except that an allowed
+        // permission the player has not themselves turned off means reminders ARE on, so the profile never disagrees with iOS.
+        if (permission === 'granted' && !readUserOff()) update((current) => grantedPrefs(current));
         return setPhase(permission === 'granted' ? 'granted' : 'unavailable');
       }
       markAsked(scope);
       const result = needsOsPrompt(permission) ? await native.request() : permission;
       writeOnboarding(scope, result, new Date());
-      if (result === 'granted') update((current) => grantedPrefs(current));
+      if (result === 'granted') {
+        writeUserOff(false);
+        update((current) => grantedPrefs(current));
+      }
       setPhase(result === 'granted' ? 'granted' : 'denied');
     } catch {
       setPhase('unavailable');
@@ -59,7 +64,7 @@ export function WelcomeReminders() {
 
       <div data-welcome-reminders className="welcome-prop mx-auto mt-3 w-full max-w-[19rem] px-4 py-3 text-left text-sm leading-relaxed text-violet-100">
         <p className="inline-block rounded-full border border-gold-500/60 bg-plum-900/70 px-2.5 py-0.5 text-[0.72rem] font-bold tracking-[0.08em] text-gold-200 uppercase">Recommended</p>
-        <p className="mt-1.5 font-bold text-violet-50">At most one reminder a day, about:</p>
+        <p className="mt-1.5 font-bold text-violet-50">Up to three reminders a day, between 10am and 7pm, about:</p>
         <ul className="mt-1 list-disc space-y-0.5 pl-5">
           <li>Plants recorded in your region.</li>
           <li>The season, and your garden growing.</li>

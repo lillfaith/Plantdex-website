@@ -50,10 +50,13 @@ export const DEFAULT_PREFS: NotificationPrefs = Object.freeze({
     companion: true,
     collection: true,
   }),
-  maxPerDay: 1,
-  deliveryMinutes: 18 * 60,
-  cardOfTheDayMinutes: 9 * 60,
-  quietHours: Object.freeze({ enabled: true, startMinutes: 21 * 60, endMinutes: 8 * 60 }),
+  // THE AUTOMATIC SEQUENCE (owner decision 2026-12-16): up to three reminders a day, all between 10am and 7pm LOCAL time. The first goes at 10:00 and the next two follow
+  // at 13:00 and 16:00 (`SLOT_GAP_MINUTES`); quiet hours are 19:00 to 10:00, so nothing can fall outside the window whatever else changes. Card of the Day, which sits outside the cap,
+  // goes at 11:30.
+  maxPerDay: 3,
+  deliveryMinutes: 10 * 60,
+  cardOfTheDayMinutes: 11 * 60 + 30,
+  quietHours: Object.freeze({ enabled: true, startMinutes: 19 * 60, endMinutes: 10 * 60 }),
 }) as NotificationPrefs;
 
 /** A sentence plus where tapping it goes. `key` is the dedupe identity. */

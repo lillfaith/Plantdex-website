@@ -169,7 +169,7 @@ describe('the reminders page (owner request): asked in the welcome, only in the 
     expect(REM).not.toMatch(/useEffect/);
   });
   it('says what reminders are in the app\'s own limits and never promises promotions', () => {
-    expect(REM).toContain('At most one reminder a day');
+    expect(REM).toContain('Up to three reminders a day, between 10am and 7pm');
     expect(REM).toContain('Never promotional');
   });
 });

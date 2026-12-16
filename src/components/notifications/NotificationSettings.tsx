@@ -7,7 +7,8 @@ import { useRegionScope } from '@/lib/region-scope';
 import { useRegionSelection } from '@/lib/region-selection-store';
 import { isNotificationWrapperBuild, loadNativeNotifications, type NativeNotifications } from '@/lib/native-wrapper/native-notifications';
 import { cardOfTheDaySource } from '@/lib/notifications/card-of-the-day-source';
-import { markAsked } from '@/lib/notifications/preferences';
+import { markAsked, writeUserOff } from '@/lib/notifications/preferences';
+import { grantedPrefs } from '@/lib/notifications/onboarding';
 import { useNotificationPrefs } from '@/lib/notifications/prefs-store';
 import { plan } from '@/lib/notifications/schedule';
 import { CATEGORY_LABEL, NOTIFICATION_CATEGORIES, type NotificationCategory, type NotificationPrefs } from '@/lib/notifications/types';
@@ -39,10 +40,18 @@ function Settings() {
   const [now] = useState(() => new Date());
 
   useEffect(() => {
-    void loadNativeNotifications().then(async (n) => {
-      setNative(n);
-      if (n) setPermission(await n.permission());
-    });
+    // Read the OS answer now and again whenever the app returns to the foreground (a change made in iOS Settings shows up here).
+    const read = () =>
+      void loadNativeNotifications().then(async (n) => {
+        setNative(n);
+        if (n) setPermission(await n.permission());
+      });
+    read();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') read();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
   }, []);
 
   const upcoming = useMemo(
@@ -55,10 +64,15 @@ function Settings() {
     if (!native) return;
     const result = permission === 'granted' ? 'granted' : await native.request();
     setPermission(result);
-    if (result === 'granted') update((p) => ({ ...p, enabled: true }));
+    if (result === 'granted') {
+      writeUserOff(false);
+      update((p) => ({ ...p, enabled: true }));
+    }
   };
   const set = (patch: (p: NotificationPrefs) => NotificationPrefs) => update(patch);
-  const summary = !prefs.enabled ? 'Off' : `On · up to ${prefs.maxPerDay} a day`;
+  // What the player sees is what will happen: iOS denying reminders means they are off, whatever the saved switch says.
+  const osDenied = !!native && permission === 'denied';
+  const summary = osDenied ? 'Off in iOS Settings' : !prefs.enabled ? 'Off' : `On · up to ${prefs.maxPerDay} a day`;
 
   return (
     <details className="panel p-4 sm:p-5" data-notification-settings>
@@ -88,9 +102,15 @@ function Settings() {
           <input
             type="checkbox"
             className="h-5 w-5 accent-gold-400"
-            checked={prefs.enabled}
-            disabled={!!native && permission === 'denied'}
-            onChange={(e) => (e.target.checked ? void turnOn() : set((p) => ({ ...p, enabled: false })))}
+            checked={prefs.enabled && !osDenied}
+            disabled={osDenied}
+            onChange={(e) => {
+              if (e.target.checked) void turnOn();
+              else {
+                writeUserOff(true); // the player's own off: the OS-permission sync never switches it back on
+                set((p) => ({ ...p, enabled: false }));
+              }
+            }}
           />
         </label>
 
