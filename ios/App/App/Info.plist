@@ -67,7 +67,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Plantdex uses the camera so you can photograph a plant you are looking at and get an identification suggestion. Photos are not kept unless you save a sighting.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Plantdex uses your approximate location, only if you choose Set up automatically, to pick your region and to show local weather and While You Were Away notes. It is rounded to about 7 miles before it is used, and it is never sold.</string>
+	<string>Plantdex uses your approximate location, only if you choose Set up automatically or Use my location, to pick your region and to show local weather and While You Were Away notes. It is rounded to about 7 miles before it is used, and it is never sold.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Plantdex never saves photos to your photo library.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
