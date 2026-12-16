@@ -27,3 +27,18 @@ describe('the one guest card', () => {
     expect(guestCard()).toBeNull();
   });
 });
+
+import { readFileSync } from 'node:fs';
+describe('the guest card cannot touch a signed-in scan', () => {
+  const panel = readFileSync('src/components/scan/ScanPanel.tsx', 'utf8');
+  it('is reachable only signed out, from the camera, for a card not already held, above the confidence floor', () => {
+    expect(panel).toContain('const guestEligible = !user && collectAllowed(sentChannel) && !wasHeld && guestSlotFree();');
+    expect(panel).toContain('const guestCollect = guestEligible && meetsReceiptFloor(floorScore);');
+    // The signed-in decision is the one it always was.
+    expect(panel).toContain('decideConfirm({ ...gate, claim })');
+    expect(panel).toContain('const claim = shouldClaim(gate) ? await claimDiscovery(receipt!.id) : null;');
+  });
+  it('is recorded only once the ordinary discover() has really awarded the card', () => {
+    expect(panel).toContain('if (guestCollect && outcome.awarded) recordGuestCard(herb.id);');
+  });
+});

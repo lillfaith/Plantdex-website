@@ -523,7 +523,8 @@ export function ScanPanel() {
         confirmOutcomeKind({
           allow: decision.allow,
           channel: sentChannel,
-          signedIn: Boolean(user),
+          // A guest holding the free slot is judged on the score, exactly as a signed-in player is.
+          signedIn: Boolean(user) || guestEligible,
           wasHeld,
           lowScore: floorScore !== undefined && !meetsReceiptFloor(floorScore),
           claim,
