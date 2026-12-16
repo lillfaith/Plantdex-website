@@ -14,6 +14,7 @@ import { cardArtPhoto, guidePhotosForAll, type GuidePhoto } from '@/lib/regional
 import { hasReferenceImages } from '@/lib/reference-images';
 import { assetPath } from '@/lib/asset-path';
 import { StatePicker } from '@/components/quests/StatePicker';
+import { UseMyLocation } from './UseMyLocation';
 import { PlantdexIcon } from '@/components/icons/PlantdexIcon';
 
 /**
@@ -47,6 +48,7 @@ export function LookForThese() {
       {!stateName ? (
         <div className="lf-choose mt-2" data-look-for-choose="true">
           <p>Choose your state to see plants to look for.</p>
+          <UseMyLocation className="mt-2" />
           <StatePicker className="mt-2" />
         </div>
       ) : picks.length === 0 ? (

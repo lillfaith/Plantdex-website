@@ -56,7 +56,7 @@ const MANUAL_INTRO: Record<ManualWhy, string | null> = {
   outside: 'You do not seem to be in a state Plantdex covers yet. Choose one instead.',
 };
 
-async function readCoarseState(): Promise<CoarseStateResult> {
+export async function readCoarseState(): Promise<CoarseStateResult> {
   if (process.env.NEXT_PUBLIC_WELCOME_LOCATION === 'on') {
     const mod = await import('@/lib/welcome-location');
     return mod.askForCoarseState();

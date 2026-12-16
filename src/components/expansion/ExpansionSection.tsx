@@ -2,10 +2,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { assetPath } from '@/lib/asset-path';
 import { collectionProgress } from '@/lib/collection-progress';
 import { EXPANSION_CARDS, EXPANSION_MODE } from '@/lib/expansion';
 import { EXPANSION_COLLECTION } from '@/lib/collection';
-import { chipArt } from '@/lib/card-art';
 import { useHerbdex } from '@/state/HerbdexProvider';
 
 /**
@@ -43,13 +43,13 @@ export function ExpansionSection() {
             <li key={herb.id}>
               <Link href={`/herbdex/${herb.id}`} className="block text-center text-xs text-violet-100">
                 <Image
-                  src={chipArt(herb)}
+                  src={assetPath(herb.thumb)}
                   alt=""
-                  width={56}
-                  height={90}
+                  width={400}
+                  height={648}
                   unoptimized
                   loading="lazy"
-                  className={found ? '' : 'opacity-60'}
+                  className={found ? 'h-auto w-full' : 'h-auto w-full opacity-60'}
                 />
                 <span className="block truncate">#{herb.cardNumber}</span>
                 <span className="block truncate">{found ? herb.commonName : 'Not found'}</span>

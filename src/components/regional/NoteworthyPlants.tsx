@@ -9,10 +9,10 @@ import { useRegionSelection } from '@/lib/region-selection-store';
 import { EXPANSION_CARDS } from '@/lib/expansion';
 import { stateByCode } from '@/lib/species-regions';
 import { noteworthyForState, NOTEWORTHY_ANCHOR } from '@/lib/regional-collection';
-import { chipArt } from '@/lib/card-art';
 import { assetPath } from '@/lib/asset-path';
 import { guidePhotos } from '@/lib/regional-photos';
 import { StatePicker } from '@/components/quests/StatePicker';
+import { UseMyLocation } from './UseMyLocation';
 
 const COLLAPSED_COUNT = 6;
 /** Whether the page was opened at the section's own anchor (the Garden's "See all" link), read without an effect. */
@@ -50,6 +50,7 @@ export function NoteworthyPlants() {
       {!stateName ? (
         <div className="mt-2" data-noteworthy-choose="true">
           <p className="text-sm text-violet-300">Choose your state to see the plants recorded there.</p>
+          <UseMyLocation className="mt-2" />
           <StatePicker className="mt-2" />
         </div>
       ) : plants.length === 0 ? (
@@ -67,10 +68,10 @@ export function NoteworthyPlants() {
               const art = (
                 <span className="relative block">
                 <Image
-                  src={chipArt(herb)}
+                  src={assetPath(herb.thumb)}
                   alt=""
-                  width={112}
-                  height={181}
+                  width={400}
+                  height={648}
                   unoptimized
                   loading="lazy"
                   className={`h-auto w-full rounded-lg ${got ? 'card-frame' : 'opacity-60 grayscale-[0.6]'}`}

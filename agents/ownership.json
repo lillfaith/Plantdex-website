@@ -184,6 +184,8 @@
         "src/lib/home-lead-handoff.test.ts",
         "src/lib/cotd-xp.test.ts",
         "src/lib/cotd-season.ts",
+        "src/components/regional/UseMyLocation.tsx",
+        "src/components/regional/UseMyLocation.test.tsx",
         "src/components/profile/HomeAreaRow.test.tsx",
         "src/lib/scroll-top.ts",
         "src/components/scroll-top-retap.test.tsx",
