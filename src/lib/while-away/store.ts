@@ -26,10 +26,10 @@ export interface KV {
 }
 
 /**
- * A gap shorter than this is not a "return": opening the app twice in ten minutes, or after lunch, shows the same notes. About four hours is long enough for the sky to
+ * A gap shorter than this is not a "return": opening the app twice in ten minutes, or after lunch, shows the same notes. About two hours (owner decision 2026-12-16, was four) is long enough for the sky to
  * have genuinely changed (rain started, dusk arrived).
  */
-export const MIN_AWAY_MS = 4 * 60 * 60_000;
+export const MIN_AWAY_MS = 2 * 60 * 60_000;
 /** The feed shows the latest one or two notes, never an inbox. */
 export const NOTE_LIMIT = 2;
 /** At most this many NEW notes arrive per local day (a first version to tune in TEST). */
@@ -165,7 +165,7 @@ function stillOwned(rows: readonly AwayEvent[], owned: readonly OwnedCard[]): Aw
 /**
  * Read the feed. THE CADENCE:
  *  - Reopening (or refreshing) shows the SAME one or two notes, with their read state kept. A refresh never turns a note unread and never rotates in older ones.
- *  - After a return of about four hours, a new snapshot is considered: events the player has not been shown before are NEW, and at most NEW_NOTES_PER_DAY new notes arrive per local day.
+ *  - After a return of about two hours, a new snapshot is considered: events the player has not been shown before are NEW, and at most NEW_NOTES_PER_DAY new notes arrive per local day.
  *    New notes come first and the latest previous note fills a second slot, up to NOTE_LIMIT.
  *  - When nothing new happened (or the day's cap is spent) the previous latest note(s) stay, marked `carried`, and surface as "Last Garden note".
  * A snapshot is written only when something changed, and only if nobody wrote since it began.

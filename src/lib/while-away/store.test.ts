@@ -110,11 +110,11 @@ describe('the Home snapshot', () => {
     markHidden(kv, SCOPE, MORNING + 60_000);
     expect(markReturn(kv, SCOPE, MORNING + 11 * 60_000)).toBeNull();
     expect(feed(kv, MORNING + 11 * 60_000).rows.map((r) => r.id)).toEqual(first.rows.map((r) => r.id));
-    markHidden(kv, SCOPE, MORNING + 3 * HOUR);
-    expect(markReturn(kv, SCOPE, MORNING + 3.5 * HOUR)).toBeNull(); // still under four hours
+    markHidden(kv, SCOPE, MORNING + 1 * HOUR);
+    expect(markReturn(kv, SCOPE, MORNING + 1.5 * HOUR)).toBeNull(); // still under two hours
   });
 
-  it('a return of about four hours can bring a new note; the cap is two new notes a day', () => {
+  it('a return of about two hours can bring a new note; the cap is two new notes a day', () => {
     const kv = new MemoryKV();
     returnFromAway(kv);
     const first = feed(kv, MORNING); // two new notes today: the cap is spent
@@ -125,7 +125,7 @@ describe('the Home snapshot', () => {
     const second = feed(kv, left2 + MIN_AWAY_MS, { context: fixtureContext('rotation', left2 + MIN_AWAY_MS) });
     expect(second.rows.map((r) => r.id)).toEqual(first.rows.map((r) => r.id));
     expect(second.carried).toBe(true);
-    expect(MIN_AWAY_MS).toBe(4 * HOUR);
+    expect(MIN_AWAY_MS).toBe(2 * HOUR);
   });
 
   it('with no new event the latest notes stay as the "Last Garden note"', () => {
