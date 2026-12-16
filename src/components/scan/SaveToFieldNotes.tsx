@@ -61,7 +61,9 @@ export function SaveToFieldNotes(props: SaveToFieldNotesProps) {
   const [kept, setKept] = useState<number | null>(defaultKeptPhoto(photos));
   const [date, setDate] = useState(localDateKey);
   const [notes, setNotes] = useState('');
-  const [withPlace, setWithPlace] = useState(false);
+  // Adds the saved home state (never a coordinate) by default when there is one; the toggle stays the player's to turn off.
+  const [placeChoice, setWithPlace] = useState<boolean | null>(null);
+  const withPlace = placeChoice ?? Boolean(placeName);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);

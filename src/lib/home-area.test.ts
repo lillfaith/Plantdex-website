@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   applyLocationResult, clearHomeArea, cleanTown, noteManualRegion, parseHomeArea, readHomeArea, saveDeviceArea, saveManualArea, sharedPoint,
@@ -94,5 +95,27 @@ describe('the daily refresh', () => {
     expect(refreshDue({ source: 'device' }, null, now)).toBe(true);
     expect(refreshDue({ source: 'device' }, now - 1000, now)).toBe(false);
     expect(refreshDue({ source: 'device' }, now - REFRESH_EVERY_MS - 1, now)).toBe(true);
+  });
+});
+
+describe('silent first set-up for somebody who allowed location but never set an area', () => {
+  it('is due only with no area, no chosen state and no earlier removal, and respects the daily attempt window', () => {
+    expect(refreshDue(null, null, 1000, true)).toBe(true);
+    expect(refreshDue(null, null, 1000, false)).toBe(false); // a state is chosen, or the player removed the area
+    expect(refreshDue(null, 1000, 1000 + 60_000, true)).toBe(false); // tried a minute ago
+    expect(refreshDue({ source: 'manual' }, null, 1000, true)).toBe(false); // a manual area is never touched
+  });
+  it('never prompts, honours a removal, and keeps the selected state in step with a saved area', () => {
+    const src = readFileSync('src/components/start/HomeAreaRefresh.tsx', 'utf8');
+    expect(src).toContain('locationAlreadyAllowed()');
+    expect(src).toContain('!homeAreaOptedOut(scope)');
+    expect(src).toMatch(/writeSelection\(scope, selectionForState\(area\.state\)\)/);
+    const area = readFileSync('src/lib/home-area.ts', 'utf8');
+    expect(area).toMatch(/clearHomeArea[\s\S]*setOptOut\(scope, true\)/);
+    expect(area).toMatch(/function write\([\s\S]*setOptOut\(scope, false\)/);
+  });
+  it('the journal region and the field-note place start from the saved home state, and stay editable', () => {
+    expect(readFileSync('src/components/journal/MySightings.tsx', 'utf8')).toContain('regionTyped ?? approximateLocationLabel(homeArea)');
+    expect(readFileSync('src/components/scan/SaveToFieldNotes.tsx', 'utf8')).toContain('placeChoice ?? Boolean(placeName)');
   });
 });

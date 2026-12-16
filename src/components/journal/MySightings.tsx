@@ -14,6 +14,8 @@ import {
 import { localDateKey } from '@/lib/research';
 import { useSightingsStore } from '@/lib/sightings-store';
 import { useAuth } from '@/state/AuthProvider';
+import { useHomeArea } from '@/state/useHomeArea';
+import { approximateLocationLabel } from '@/lib/field-notes-save';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { SightingPhoto } from './SightingPhoto';
 import { PhotoField } from './PhotoField';
@@ -91,7 +93,11 @@ export function MySightings({ herb }: { herb: Herb }) {
   ).includes(herb.id);
 
   const [date, setDate] = useState(todayIso);
-  const [region, setRegion] = useState('');
+  const { area: homeArea } = useHomeArea();
+  // The region starts as the player's saved home state (approximate, never a coordinate) and stays theirs to edit or clear.
+  const [regionTyped, setRegionTyped] = useState<string | null>(null);
+  const region = regionTyped ?? approximateLocationLabel(homeArea) ?? '';
+  const setRegion = setRegionTyped;
   const [notes, setNotes] = useState('');
   const [growthStage, setGrowthStage] = useState<GrowthStage | ''>('');
   const [foundAgain, setFoundAgain] = useState(false);
@@ -103,7 +109,7 @@ export function MySightings({ herb }: { herb: Herb }) {
 
   const reset = useCallback(() => {
     setDate(todayIso());
-    setRegion('');
+    setRegionTyped(null);
     setNotes('');
     setGrowthStage('');
     setFoundAgain(false);

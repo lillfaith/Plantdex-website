@@ -114,8 +114,30 @@ export function readHomeArea(scope: string = ANONYMOUS_SCOPE): HomeArea | null {
   }
 }
 
+/**
+ * "I do not want a place assumed for me": set when the saved area is removed (the profile's Remove, or choosing All states), cleared by any save.
+ * It is what stops the silent set-up below from putting a location back after somebody took it off.
+ */
+export const HOME_AREA_OPTOUT_KEY = 'plantdex.home-area-optout.v1';
+export function homeAreaOptedOut(scope: string): boolean {
+  try {
+    return typeof window !== 'undefined' && window.localStorage.getItem(`${HOME_AREA_OPTOUT_KEY}:${scope}`) === '1';
+  } catch {
+    return false;
+  }
+}
+function setOptOut(scope: string, on: boolean): void {
+  try {
+    if (on) window.localStorage.setItem(`${HOME_AREA_OPTOUT_KEY}:${scope}`, '1');
+    else window.localStorage.removeItem(`${HOME_AREA_OPTOUT_KEY}:${scope}`);
+  } catch {
+    /* worst case a removed area is offered again on the next launch's silent set-up, which still never prompts */
+  }
+}
+
 function write(scope: string, area: HomeArea): void {
   if (typeof window === 'undefined') return;
+  setOptOut(scope, false);
   try {
     window.localStorage.setItem(key(scope), JSON.stringify(area));
   } catch {
@@ -188,6 +210,7 @@ export function noteManualRegion(scope: string, state: string | null, now: numbe
 /** Forget the saved area. The region the player chose stays as it is. */
 export function clearHomeArea(scope: string): void {
   if (typeof window === 'undefined') return;
+  setOptOut(scope, true);
   try {
     window.localStorage.removeItem(key(scope));
   } catch {

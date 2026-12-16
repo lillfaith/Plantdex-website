@@ -1,11 +1,16 @@
 'use client';
 
 import { useEffect } from 'react';
-import { readHomeArea, saveDeviceArea } from '@/lib/home-area';
+import { homeAreaOptedOut, readHomeArea, saveDeviceArea } from '@/lib/home-area';
 import { useRegionScope } from '@/lib/region-scope';
+import { readSelection, useRegionSelection, writeSelection } from '@/lib/region-selection-store';
+import { selectionForState } from '@/lib/state-selection';
 
 /**
- * "FROM NOW ON": a light, silent refresh of a DEVICE home area.
+ * "FROM NOW ON": a light, silent refresh of a DEVICE home area, and the silent first set-up for somebody who allowed location but never set an area
+ * (they skipped the welcome, or upgraded): with permission ALREADY granted, no area saved, no state chosen and no earlier removal, the area is read and saved, which
+ * also selects the state, so "Look for These", Habitats and the quests open on their state with nothing to tap. Never prompts. A player's own removal or state is respected.
+ * The component also keeps the SELECTED state in step with a saved area when none is selected (an area exists but the picker still says nothing).
  *
  * Mounted once in the shell and OFF when `NEXT_PUBLIC_WELCOME_LOCATION` is off (the dynamic import below sits inside
  * that build-time condition, so the geolocation module is not in a flag-off build).
@@ -23,8 +28,9 @@ export const REFRESH_KEY = 'plantdex.home-area-refresh.v1';
 export const REFRESH_EVERY_MS = 24 * 60 * 60 * 1000;
 
 /** Pure: should a refresh be attempted now? */
-export function refreshDue(area: { source: string } | null, lastAttempt: number | null, now: number): boolean {
-  if (!area || area.source !== 'device') return false;
+export function refreshDue(area: { source: string } | null, lastAttempt: number | null, now: number, firstSetUp = false): boolean {
+  if (!area && !firstSetUp) return false;
+  if (area && area.source !== 'device') return false;
   if (lastAttempt !== null && Number.isFinite(lastAttempt) && now - lastAttempt < REFRESH_EVERY_MS && lastAttempt <= now) return false;
   return true;
 }
@@ -48,11 +54,20 @@ function writeAttempt(scope: string, at: number): void {
 
 export function HomeAreaRefresh() {
   const scope = useRegionScope();
+  const { selection, ready: selectionReady } = useRegionSelection(scope);
+  const haveState = selectionReady && Boolean(selection.state);
+  // A saved area with no state selected: select the area's state (a manual choice of "All states" removes the area, so an area here means "my state is this").
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_WELCOME_LOCATION !== 'on' || !selectionReady || haveState) return;
+    const area = readHomeArea(scope);
+    if (area && !readSelection(scope)?.state) writeSelection(scope, selectionForState(area.state));
+  }, [scope, selectionReady, haveState]);
   useEffect(() => {
     let cancelled = false;
     if (process.env.NEXT_PUBLIC_WELCOME_LOCATION === 'on') {
       const now = Date.now();
-      if (refreshDue(readHomeArea(scope), readAttempt(scope), now)) {
+      const firstSetUp = !haveState && !homeAreaOptedOut(scope);
+      if (selectionReady && refreshDue(readHomeArea(scope), readAttempt(scope), now, firstSetUp)) {
         void (async () => {
           const mod = await import('@/lib/welcome-location');
           if (!(await mod.locationAlreadyAllowed()) || cancelled) return;
@@ -66,6 +81,6 @@ export function HomeAreaRefresh() {
     return () => {
       cancelled = true;
     };
-  }, [scope]);
+  }, [scope, selectionReady, haveState]);
   return null;
 }
