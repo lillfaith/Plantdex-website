@@ -77,3 +77,25 @@ describe('the Habitats tab', () => {
     expect(tab).toContain('georgiaQuestPreviewEnabled()');
   });
 });
+
+describe('completed habitats (World tab) instead of explored ones', () => {
+  it('counts only the habitats it is told are completed, and recommends the first that is not', () => {
+    const v = habitatTrailView({ stateCode: 'GA', discoveries: found('cichorium-intybus', 'equisetum-arvense', 'viola-sororia'), completedHabitats: ['wetland'] })!;
+    expect(v.done).toBe(1); // every habitat has a plant found, but only one is completed
+    expect(v.stops.map((s) => [s.habitat, s.status])).toEqual([['woodland', 'current'], ['wetland', 'done'], ['meadow', 'open'], ['wayside', 'open'], ['garden', 'open']]);
+    expect(v.recommended).toBe('woodland');
+    expect(v.stops[1]!.ariaLabel).toContain('completed');
+  });
+  it('none completed is 0 of 5 whatever has been found; all completed is 5 of 5', () => {
+    expect(habitatTrailView({ stateCode: 'GA', discoveries: found('cichorium-intybus'), completedHabitats: [] })!.done).toBe(0);
+    const all = habitatTrailView({ stateCode: 'GA', discoveries: {}, completedHabitats: ['woodland', 'wetland', 'meadow', 'wayside', 'garden'] })!;
+    expect(all.done).toBe(5);
+    expect(all.recommended).toBeNull();
+  });
+  it('the World tab passes completion and says "completed"', () => {
+    const src = readFileSync('src/components/learn/HabitatExplorer.tsx', 'utf8');
+    expect(src).toContain('completedHabitats');
+    expect(src).toMatch(/word="completed"/);
+    expect(src).toMatch(/s\.count\.collected >= s\.count\.total/);
+  });
+});

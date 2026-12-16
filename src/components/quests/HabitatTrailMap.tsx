@@ -81,14 +81,14 @@ export function HabitatTrailMap({
   );
 }
 
-/** "3 of 5 habitats explored", with a pip per habitat. */
-export function HabitatTrailProgress({ done, total }: { done: number; total: number }) {
+/** "3 of 5 habitats completed" (or "explored"), with a pip per habitat. */
+export function HabitatTrailProgress({ done, total, word = 'explored' }: { done: number; total: number; word?: 'explored' | 'completed' }) {
   return (
     <p className="htp" data-trail-progress>
       <span aria-hidden="true" className="htp__pips">
         {Array.from({ length: total }, (_, i) => <i key={i} className="htp__pip" data-on={i < done ? 'true' : 'false'} />)}
       </span>
-      <span>{done} of {total} habitats explored</span>
+      <span>{done} of {total} habitats {word}</span>
     </p>
   );
 }

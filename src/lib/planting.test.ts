@@ -47,7 +47,7 @@ describe('the 2.2 s timeline', () => {
 
 describe('the link in, and what it opens', () => {
   it('opens the Garden on that plant with a one-shot flag, and the Herbalism tab for the prompt', () => {
-    expect(plantingHref('taraxacum-officinale')).toBe('/garden/?planting=taraxacum-officinale#plant-taraxacum-officinale');
+    expect(plantingHref('taraxacum-officinale')).toBe('/garden/?planting=taraxacum-officinale');
     expect(herbalismHref('taraxacum-officinale')).toBe('/herbdex/taraxacum-officinale#herbal-knowledge');
   });
 
@@ -92,7 +92,7 @@ describe('it saves and awards nothing, and cannot plant twice', () => {
   });
 
   it('plays once per visit: the flag is removed at once, a ref guards a second run, and reduced motion skips straight to the result', () => {
-    expect(garden).toContain("window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`)");
+    expect(garden).toContain("window.history.replaceState(null, '', window.location.pathname);");
     expect(garden).toContain('if (!ready || handled.current) return;');
     expect(garden).toContain("window.matchMedia('(prefers-reduced-motion: reduce)').matches) afterPlanting(id, entry.stage)");
     expect(garden).toContain('if (!entry) return; // not collected: there is nothing to plant');
@@ -115,7 +115,7 @@ describe('it saves and awards nothing, and cannot plant twice', () => {
   });
 
   it('a Seed Shelf planting shows the plant\'s card first, then plants; the discovery reveal does not repeat it', () => {
-    expect(plantingHref('portulaca-oleracea', true)).toBe('/garden/?planting=portulaca-oleracea&reveal=card#plant-portulaca-oleracea');
+    expect(plantingHref('portulaca-oleracea', true)).toBe('/garden/?planting=portulaca-oleracea&reveal=card');
     expect(plantingHref('portulaca-oleracea')).not.toContain('reveal');
     expect(revealFromSearch('?planting=x&reveal=card')).toBe(true);
     expect(revealFromSearch('?planting=x')).toBe(false);
@@ -137,5 +137,15 @@ describe('cardTopHref', () => {
   it('is the card page itself, with no anchor, so "Learn my new card" starts at the top', () => {
     expect(cardTopHref('taraxacum-officinale')).toBe('/herbdex/taraxacum-officinale');
     expect(cardTopHref('taraxacum-officinale')).not.toContain('#');
+  });
+});
+
+describe('the planting animation is never missed by scrolling', () => {
+  it('no identification path links to the planting with a tile-scroll hash, and the garden returns to the top before it plays', () => {
+    expect(plantingHref('armeria-x')).not.toContain('#');
+    expect(plantingHref('armeria-x', true)).not.toContain('#');
+    const garden = readFileSync('src/components/garden/GardenView.tsx', 'utf8');
+    expect(garden).toContain("window.history.replaceState(null, '', window.location.pathname);");
+    expect(garden).toMatch(/window\.scrollTo\(\{ top: 0, left: 0, behavior: 'auto' \}\);\s*const entry = garden\.find/);
   });
 });

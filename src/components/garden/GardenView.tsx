@@ -138,7 +138,10 @@ export function GardenView() {
     if (!id) return;
     const withReveal = revealFromSearch(window.location.search);
     handled.current = true;
-    window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`);
+    // Drop the whole query AND any hash: a leftover `#plant-<id>` would scroll the player down to that plant's tile, away from the bed the planting plays over.
+    window.history.replaceState(null, '', window.location.pathname);
+    // The planting plays over the garden scene at the top of the page. Wherever the page was scrolled to on arrival (a hash jump, a restored position), go back to it.
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     const entry = garden.find((e) => e.herbId === id);
     if (!entry) return; // not collected: there is nothing to plant
     // A one-shot read of the URL (an external system) at arrival, guarded by `handled`; it cannot cascade.

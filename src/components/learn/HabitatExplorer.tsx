@@ -107,8 +107,13 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
   // THE HABITAT TRAIL MAP (behind the same preview flag as the rest of the Georgia trail). A different system from the five cards below it: the trail asks for one plant in each habitat,
   // the cards count every eligible species in each, for the selected region. Both read the same discovery records.
   const trailOn = georgiaQuestPreviewEnabled();
-  const trail = useMemo(() => (trailOn ? habitatTrailView({ stateCode: selection.state, discoveries: state.discoveries }) : null), [trailOn, selection.state, state.discoveries]);
   const sections = vm.habitats;
+  // COMPLETED, NOT EXPLORED: a habitat counts when EVERY plant recorded for it in the player's region has been found (the same "x of y plants found" the cards below show).
+  const completedHabitats = useMemo(() => sections.filter((s) => s.count.total > 0 && s.count.collected >= s.count.total).map((s) => s.habitat as string), [sections]);
+  const trail = useMemo(
+    () => (trailOn ? habitatTrailView({ stateCode: selection.state, discoveries: state.discoveries, completedHabitats }) : null),
+    [trailOn, selection.state, state.discoveries, completedHabitats],
+  );
   const openHabitat = (habitat: string) => {
     const i = sections.findIndex((x) => x.habitat === habitat);
     if (i < 0) return;
@@ -144,7 +149,7 @@ export function HabitatExplorer({ bands }: { bands: AtlasBand[] }) {
               {trail ? (
                 <>
                   <HabitatTrailMap trail={trail} onSelect={openHabitat} />
-                  {ready && <HabitatTrailProgress done={trail.done} total={trail.total} />}
+                  {ready && <HabitatTrailProgress done={trail.done} total={trail.total} word="completed" />}
                 </>
               ) : (
                 selectionReady && <p className="text-sm text-violet-200" data-no-trail>{noTrailLine}</p>

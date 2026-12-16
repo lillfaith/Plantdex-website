@@ -27,19 +27,32 @@ export interface HabitatTrailView {
 }
 
 const WORDS: Record<StopStatus, string> = { done: 'explored', current: 'next habitat to explore', open: 'not yet explored' };
+const COMPLETED_WORDS: Record<StopStatus, string> = { done: 'completed, every plant found', current: 'next habitat to complete', open: 'not yet completed' };
 
-export function habitatTrailView(input: { stateCode: string | null | undefined; discoveries: Readonly<Record<string, unknown>> }): HabitatTrailView | null {
+/**
+ * `completedHabitats`, when given, makes the view count COMPLETED habitats (every plant recorded for the habitat, in the player's region, found) instead of
+ * EXPLORED ones (one plant found). The World tab passes it, so "3 of 5 habitats completed" agrees with the "12 of 12 plants found" on the habitat cards
+ * beneath the map; without it the view keeps the one-plant-per-habitat trail rule that Home, Scan and the quest chip use.
+ */
+export function habitatTrailView(input: {
+  stateCode: string | null | undefined;
+  discoveries: Readonly<Record<string, unknown>>;
+  completedHabitats?: readonly string[];
+}): HabitatTrailView | null {
   const state = stateByCode(input.stateCode);
   const def = trailForState(state?.code);
   if (!def) return null;
   const progress = trailProgress(input.discoveries, def.trailId);
   if (!progress) return null;
   const byHabitat = new Map(progress.steps.map((step) => [step.habitat, step]));
-  const recommended = MAP_ORDER.find((habitat) => byHabitat.has(habitat) && !byHabitat.get(habitat)!.done) ?? null;
+  const completed = input.completedHabitats ? new Set(input.completedHabitats) : null;
+  const isDone = (habitat: Habitat) => (completed ? completed.has(habitat) : byHabitat.get(habitat)!.done);
+  const words = completed ? COMPLETED_WORDS : WORDS;
+  const recommended = MAP_ORDER.find((habitat) => byHabitat.has(habitat) && !isDone(habitat)) ?? null;
   const stops = MAP_ORDER.filter((habitat) => byHabitat.has(habitat)).map((habitat) => {
     const step = byHabitat.get(habitat)!;
-    const status: StopStatus = step.done ? 'done' : habitat === recommended ? 'current' : 'open';
-    return { habitat, label: step.label, status, ariaLabel: `${step.label}, ${WORDS[status]}. Open its plants.` };
+    const status: StopStatus = isDone(habitat) ? 'done' : habitat === recommended ? 'current' : 'open';
+    return { habitat, label: step.label, status, ariaLabel: `${step.label}, ${words[status]}. Open its plants.` };
   });
   return { name: def.name, done: stops.filter((s) => s.status === 'done').length, total: stops.length, recommended, stops };
 }

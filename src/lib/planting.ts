@@ -46,9 +46,14 @@ export function phaseAt(ms: number): PlantingPhase {
   return 'done';
 }
 
-/** The Garden, opened on the plant's own bed page with the one-shot flag. The hash is the Garden's existing tile focus. */
+/**
+ * The Garden, opened on the plant's own bed page with the one-shot flag, at the TOP of the page where the planting plays.
+ * NO `#plant-<id>` HASH, deliberately: that hash is the Garden's "scroll to this plant's tile" deep link, and the tile sits far below the scene (in the
+ * regional guide and the plant lists), so a planting link that carried it dropped the player where the animation was not (burdock, the Card of the Day, was
+ * planted off-screen and the animation was missed). Every identification path builds its planting link here, so this is the one place that decides it.
+ */
 export function plantingHref(herbId: string, reveal = false): string {
-  return `/garden/?${PLANTING_PARAM}=${herbId}${reveal ? `&${REVEAL_PARAM}=card` : ''}#plant-${herbId}`;
+  return `/garden/?${PLANTING_PARAM}=${herbId}${reveal ? `&${REVEAL_PARAM}=card` : ''}`;
 }
 
 /** `reveal=card`: the Seed Shelf asks the Garden to show the plant's card first, then plant it. */
