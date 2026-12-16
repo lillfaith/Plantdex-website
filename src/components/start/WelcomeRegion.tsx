@@ -73,7 +73,8 @@ function usesFor(gardenWeather: boolean): readonly string[] {
   ];
 }
 
-export function WelcomeRegion() {
+/** `embedded` is the same page without its welcome headings, for the profile's Location row (so location can be set up after the welcome has been seen or skipped). */
+function RegionBody({ embedded }: { embedded: boolean }) {
   const scope = useRegionScope();
   const { selection, ready } = useRegionSelection(scope);
   const { area } = useHomeArea();
@@ -126,15 +127,19 @@ export function WelcomeRegion() {
 
   return (
     <>
-      <p className="text-[0.72rem] font-bold tracking-[0.28em] text-gold-300 uppercase">&#9670; Your corner of the world &#9670;</p>
-      <h2
-        id="welcome-title"
-        tabIndex={-1}
-        className="font-display mt-1 text-[1.7rem] leading-tight font-bold text-gold-plate"
-        style={{ outline: 'none' }}
-      >
-        {locationOn ? 'Find plants near you' : 'Choose your state'}
-      </h2>
+      {!embedded && (
+        <>
+          <p className="text-[0.72rem] font-bold tracking-[0.28em] text-gold-300 uppercase">&#9670; Your corner of the world &#9670;</p>
+          <h2
+            id="welcome-title"
+            tabIndex={-1}
+            className="font-display mt-1 text-[1.7rem] leading-tight font-bold text-gold-plate"
+            style={{ outline: 'none' }}
+          >
+            {locationOn ? 'Find plants near you' : 'Choose your state'}
+          </h2>
+        </>
+      )}
 
       <div data-welcome-region className="welcome-prop mx-auto mt-3 w-full max-w-[19rem] px-4 py-3 text-left text-sm leading-relaxed text-violet-100">
         {locationOn ? (
@@ -257,4 +262,14 @@ export function WelcomeRegion() {
       </div>
     </>
   );
+}
+
+/** The welcome scene. */
+export function WelcomeRegion() {
+  return <RegionBody embedded={false} />;
+}
+
+/** The same page inside the profile's Location row, without the welcome headings. */
+export function EmbeddedLocationSetup() {
+  return <RegionBody embedded />;
 }
