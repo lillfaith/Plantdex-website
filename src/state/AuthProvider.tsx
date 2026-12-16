@@ -36,7 +36,11 @@ export type AuthResult = { error: string | null; /** True when the error is a "w
  * apart without being told, and telling someone to "check your email" when no email was
  * sent is a dead end they have no way out of.
  */
-export type SignUpResult = AuthResult & { needsConfirmation: boolean };
+export type SignUpResult = AuthResult & {
+  needsConfirmation: boolean;
+  /** Signed in already, with the confirmation link still unopened (project allows unverified sign-ins). */
+  signedInUnconfirmed?: boolean;
+};
 
 interface AuthContextValue {
   /** False until the initial session check has resolved. */
@@ -159,7 +163,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (refusal || !result) return { error: refusal?.error ?? null, rateLimited: true, needsConfirmation: false };
         const { data, error } = result;
         if (!error && data.session === null) markPendingConfirmation();
+        const signedInUnconfirmed = !error && data.session !== null && !data.session.user?.email_confirmed_at;
         return {
+          signedInUnconfirmed,
           error: error?.message ?? null,
           // No session on a successful signup means Supabase is waiting for the visitor to
           // confirm. (Supabase also answers this way for an address that already has an

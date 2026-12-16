@@ -39,6 +39,7 @@ export function SignUpForm({
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState<'idle' | 'saving' | 'sent' | 'done'>('idle');
+  const [confirmationSent, setConfirmationSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // A synchronous guard: two taps in one frame both read `status` as 'idle' before either re-render.
   const submitting = useRef(false);
@@ -68,6 +69,7 @@ export function SignUpForm({
       // Completed means the account exists — whether or not a confirmation mail is still
       // pending. Firing this on form submit instead would count every failed attempt.
       track('signup_completed');
+      setConfirmationSent(Boolean(result.signedInUnconfirmed));
       setStatus(result.needsConfirmation ? 'sent' : 'done');
     },
     [email, password, signUp, returnTo],
@@ -85,6 +87,7 @@ export function SignUpForm({
     return (
       <p role="status" className="text-sm text-violet-200">
         Account created. Signing you in…
+        {confirmationSent && ' We also sent a confirmation link to your email. You can keep using Plantdex now.'}
       </p>
     );
   }

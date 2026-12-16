@@ -9,6 +9,7 @@ import { useAuth } from '@/state/AuthProvider';
 import { AuthEntry } from '@/components/auth/AuthForms';
 import { ImportLocalProgressDialog } from '@/components/auth/ImportLocalProgressDialog';
 import { SafetyNotice } from '@/components/SafetyNotice';
+import { UnconfirmedEmailNote } from '@/components/auth/UnconfirmedEmailNote';
 
 export default function AccountPage() {
   const { ready, configured, user } = useAuth();
@@ -98,6 +99,7 @@ export default function AccountPage() {
           <section className="panel p-5">
             <p className="text-xs font-semibold text-violet-400">Signed in as</p>
             <p className="mt-1 truncate text-sm font-bold text-violet-100">{user.email}</p>
+                <UnconfirmedEmailNote />
             <Link
               href="/profile"
               className="mt-4 inline-flex min-h-11 items-center rounded-full border border-violet-500 px-5 text-sm font-semibold text-violet-200 hover:bg-plum-600"

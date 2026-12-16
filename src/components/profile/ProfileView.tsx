@@ -24,6 +24,7 @@ import { PinnedAchievements, proudestThree } from './PinnedAchievements';
 import { RecentFinds } from './RecentFinds';
 import { CommunityInvite } from '@/components/community/CommunityInvite';
 import { HomeAreaRow } from './HomeAreaRow';
+import { UnconfirmedEmailNote } from '@/components/auth/UnconfirmedEmailNote';
 import { NotificationSettings } from '@/components/notifications/NotificationSettings';
 
 /**
@@ -233,6 +234,7 @@ export function ProfileView() {
               <section className="science-panel p-4 sm:p-5">
                 <p className={`${MICRO_LABEL} text-violet-400`}>Signed in as</p>
                 <p className="mt-1 truncate text-sm font-bold text-violet-100">{user.email}</p>
+                <UnconfirmedEmailNote />
                 <button
                   type="button"
                   onClick={() => void signOut()}
