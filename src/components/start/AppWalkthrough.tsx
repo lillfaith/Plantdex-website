@@ -14,6 +14,8 @@ import {
   type WalkStep,
 } from '@/lib/walkthrough';
 import { useAuth } from '@/state/AuthProvider';
+import { signInHref } from '@/lib/scan-first-find';
+import { StarterTrail } from './StarterTrail';
 
 /**
  * THE GUIDED WALKTHROUGH: a spotlight that walks a new player through the real app.
@@ -353,6 +355,18 @@ export function AppWalkthrough() {
           {step ? step.body : WALK_FINISH.body}
         </p>
         {step?.sample === 'garden-stages' && <GardenStages />}
+        {finishing && (
+          <>
+            <div aria-hidden="true" className="welcome-photo relative mx-auto mt-2 flex h-16 w-full items-end justify-center overflow-hidden rounded-lg">
+              <span className="welcome-scan-line" />
+              <div className="w-20">
+                <PlantSprite herbId="taraxacum-officinale" stage="flowering" alt="" fit frozen />
+              </div>
+            </div>
+            <p className="mt-2 text-xs text-violet-200">No account needed to try. Identifying a plant is not finding it.</p>
+            <StarterTrail done={2} />
+          </>
+        )}
 
         <div className="mt-3 flex items-center gap-3">
           {index > 0 && (
@@ -382,6 +396,18 @@ export function AppWalkthrough() {
             </button>
           )}
         </div>
+        {finishing && (
+          <div className="mt-1 flex items-center justify-center gap-4">
+            {!user && (
+              <Link href={signInHref()} onClick={() => close('finished')} className="tap-44 inline-flex items-center text-sm font-bold text-gold-300 underline-offset-2 hover:underline">
+                Sign in to collect
+              </Link>
+            )}
+            <button type="button" onClick={() => close('finished')} className="tap-44 inline-flex items-center text-sm font-bold text-violet-200 underline-offset-2 hover:underline">
+              Maybe later
+            </button>
+          </div>
+        )}
       </div>
     </>
   );

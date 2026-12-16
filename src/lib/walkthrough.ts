@@ -85,9 +85,9 @@ export const WALK_STEPS: readonly WalkStep[] = [
 
 /** The closing card: no target, one button, and the only link in the tour that leaves it. */
 export const WALK_FINISH = {
-  title: 'Your adventure begins now!',
-  body: 'Somewhere close by, a plant is waiting.',
-  cta: 'Find My First Plant',
+  title: 'Photograph. Check. Record.',
+  body: 'Snap a plant. Meet its possible match.',
+  cta: 'Try plant ID',
   href: '/scan',
 } as const;
 

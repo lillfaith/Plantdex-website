@@ -258,7 +258,10 @@ export function createRemoteHerbdexStorage(userId: string): HerbdexStorage {
         console.warn('[plantdex] mastery/research reconciliation failed', error);
         return null;
       }
-      return data as ReconcileOutcome;
+      const outcome = data as Partial<ReconcileOutcome> | null;
+      // A malformed answer (not the function's own shape) is treated as no answer rather than thrown on later.
+      if (!outcome || !Array.isArray(outcome.masteredIds) || !Array.isArray(outcome.completedResearchIds) || !Array.isArray(outcome.newAchievementIds)) return null;
+      return outcome as ReconcileOutcome;
     },
   };
   return adapter;

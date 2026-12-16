@@ -107,11 +107,24 @@ describe('the walkthrough steps', () => {
 });
 
 describe('the closing card', () => {
-  it('ends on "Your adventure begins now!" with a Find My First Plant button to the scanner', () => {
-    expect(WALK_FINISH.title).toBe('Your adventure begins now!');
-    expect(WALK_FINISH.cta).toBe('Find My First Plant');
+  it('ends on "Photograph. Check. Record." with a Try plant ID button to the scanner', () => {
+    expect(WALK_FINISH.title).toBe('Photograph. Check. Record.');
+    expect(WALK_FINISH.cta).toBe('Try plant ID');
     expect(WALK_FINISH.href).toBe('/scan');
     expect(OVERLAY).toContain('href={WALK_FINISH.href}');
+  });
+});
+
+describe('the onboarding path is one trail', () => {
+  it('shows the starter trail and both ways on from the closing card', () => {
+    expect(OVERLAY).toContain('<StarterTrail done={2} />');
+    expect(OVERLAY).toContain('Sign in to collect');
+    expect(OVERLAY).toContain('Maybe later');
+  });
+  it('keeps the original Photograph. Check. Record. slide in the welcome slideshow, without the scan buttons', () => {
+    const scenes = readFileSync('src/components/start/WelcomeScenes.tsx', 'utf8');
+    expect(scenes).toContain('<Title>Photograph. Check. Record.</Title>');
+    expect(scenes).not.toContain('Try plant ID');
   });
 });
 

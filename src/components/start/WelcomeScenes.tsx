@@ -11,8 +11,6 @@ import type { GardenStage } from '@/lib/garden';
 import { getAchievement } from '@/lib/achievements';
 import { FIELD_FRAMES } from '@/lib/field-frames';
 import { assetPath } from '@/lib/asset-path';
-import { useAuth } from '@/state/AuthProvider';
-import { signInHref } from '@/lib/scan-first-find';
 import { WelcomeCards } from './WelcomeCards';
 import { WelcomeRegion } from './WelcomeRegion';
 import { WelcomeReminders } from './WelcomeReminders';
@@ -148,8 +146,7 @@ function Welcome({ onNext }: SceneProps) {
 
 const SUGGESTIONS = ['Taraxacum officinale', 'Taraxacum campylodes', 'Leontodon hispidus'] as const;
 
-function Discover({ onLeave }: SceneProps) {
-  const { user } = useAuth();
+function Discover() {
   return (
     <>
       <Title>Photograph. Check. Record.</Title>
@@ -182,26 +179,9 @@ function Discover({ onLeave }: SceneProps) {
         </p>
       </div>
       <p className="mx-auto mt-3 max-w-[19rem] text-sm leading-relaxed text-violet-100">
-        Snap a plant, meet its possible match. No account needed to try.{' '}
+        Scan a plant with the in-app camera, review the suggestions, then confirm it only if you really met it.{' '}
         <strong className="text-gold-300">Identifying a plant is not finding it.</strong>
       </p>
-      <Link
-        href="/scan"
-        onClick={onLeave}
-        data-welcome-try-id="true"
-        className="arcade-key mx-auto mt-3 inline-flex min-h-12 w-full max-w-[19rem] items-center justify-center rounded-full welcome-key px-6 text-sm font-bold tracking-wide uppercase transition-colors"
-      >
-        Try plant ID
-      </Link>
-      {!user && (
-        <Link
-          href={signInHref()}
-          onClick={onLeave}
-          className="tap-44 inline-flex items-center justify-center text-sm font-bold text-gold-300 underline-offset-2 hover:text-gold-200 hover:underline"
-        >
-          Sign in to collect
-        </Link>
-      )}
     </>
   );
 }
@@ -318,7 +298,7 @@ function Explore({ returning, onLeave, onTour, tourDone }: SceneProps) {
 
       <div className="welcome-quest mt-4 px-4 py-3">
         <p className="text-[0.72rem] font-bold tracking-[0.18em] text-gold-300 uppercase">
-          {returning ? 'Keep exploring' : 'Your first quest'}
+          {returning ? 'Keep exploring' : 'Your starter trail'}
         </p>
         <Title>{returning ? 'Find something new' : 'Your First Find'}</Title>
         <p className="mt-1 text-sm leading-relaxed text-violet-100">
