@@ -100,6 +100,16 @@ export default function PrivacyPage() {
                 'Which plants you have discovered, learned and mastered; Field Research completions recorded before it was retired, and achievements; your sightings; which cards you have revealed for reading; the current research board; your Seed Shelf — species you identified that have no card yet, with the dates you found them; and your profile settings — a display name you choose, and which plants, frame, title and achievements you have picked for it; and, in the iOS app, your reminder settings (which kinds you want, how many a day, what time, quiet hours) with a short list of reminders already sent so none repeats. Reminders are scheduled on your device by the operating system; no reminder setting, and no device token, is sent to us.',
             },
             {
+              term: 'Reminder settings',
+              detail:
+                'In the iPhone app: whether reminders are on, how many a day (up to three, between 10am and 7pm), and quiet hours. They are kept on this device, not on your account, so signing in or out does not change them. Reminders are scheduled by your phone itself; no server sends them, and iOS decides whether they may appear.',
+            },
+            {
+              term: 'Card preview flag',
+              detail:
+                'One word, \u201cused\u201d, remembering that this device has seen the one-time card preview offered after a signed-out plant identification. The preview adds no discovery, XP, coins or mastery.',
+            },
+            {
               term: 'IndexedDB',
               detail:
                 'Photographs you attach to a sighting. They are held in the browser database because a single phone photo is far larger than local storage can hold.',
@@ -114,6 +124,11 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection id="with-account" heading="If you create an account">
+        <p>
+          Creating an account sends a confirmation link to the address you gave. You can keep
+          using Plantdex while it waits, and the app tells you the link was sent; opening it
+          confirms the address.
+        </p>
         <p>
           An account exists so your collection follows you between devices. Creating one asks
           for an <strong className="text-violet-100">email address and a password</strong>, and
@@ -451,6 +466,11 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection id="plant-id" heading="If you identify a plant from a photo">
+        <p>
+          You do not need an account to try it. A signed-out result shows a possible match and
+          may offer a one-time preview of a card. The preview is a demonstration, not a record
+          of anything you found, and collecting cards still needs an account.
+        </p>
         <p>
           Plant identification sends your photographs to an outside identification service —{' '}
           <strong className="text-violet-100">PlantNet</strong> or{' '}

@@ -48,6 +48,10 @@ const PRACTICE = [
     body: 'Several common plants have look-alikes that range from unpleasant to deadly, and the resemblance is often closest at exactly the growth stage people go looking. Where a card in this deck prints a warning about a look-alike, that warning is shown on the plant’s page before anything else.',
   },
   {
+    title: 'A possible match is a guess',
+    body: 'Plant ID suggests what a plant might be. It can be wrong, and a card preview is only a picture of a card. Neither confirms a species, and neither says a plant is safe to touch, eat or use.',
+  },
+  {
     title: 'Finding is not the same as using',
     body: 'This site is built around recording plants you have found. Logging a discovery is a note that you saw something; it is not a confirmation that you identified it correctly, and it never makes a plant safe to eat, drink, or apply to skin.',
   },

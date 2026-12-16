@@ -41,6 +41,7 @@ import { ScanOutcome } from './ScanOutcome';
 import { SaveToFieldNotes } from './SaveToFieldNotes';
 import { fieldNoteId, newObservationKey } from '@/lib/field-notes-save';
 import { ScanCollectGate } from './ScanCollectGate';
+import { GuestPreview } from './GuestPreview';
 import { ScanOutcomeNotice, ScanReviewActions } from './ScanReviewActions';
 import { confirmFlight, confirmKey, confirmOutcomeKind, withReturnTo, type ScanOutcomeKind } from '@/lib/scan-first-find';
 import { meetsReceiptFloor } from '@/lib/observation-capture-receipt';
@@ -1387,6 +1388,17 @@ export function ScanPanel() {
               </>
             )}
           </section>
+        )}
+
+        {!user && result && !staleRefusal && result.candidates.length > 0 && !confirmed && (
+          <GuestPreview
+            candidates={result.candidates}
+            provider={result.provider}
+            onAnotherAngle={() => {
+              setResult(null);
+              document.querySelector('[data-scan-add-angle], [data-slot-role]')?.scrollIntoView({ block: 'center' });
+            }}
+          />
         )}
 
         {result && !staleRefusal && result.candidates.length > 0 && !confirmed && (

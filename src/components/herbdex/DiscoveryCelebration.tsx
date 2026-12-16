@@ -64,6 +64,7 @@ export function DiscoveryCelebration({
   bonusXp = 0,
   onClose,
   next,
+  preview,
 }: {
   herb: Herb;
   result: DiscoveryResult;
@@ -87,6 +88,12 @@ export function DiscoveryCelebration({
    * drift from this one.
    */
   next?: CelebrationNext;
+  /**
+   * PREVIEW MODE: the same card reveal, with nothing recorded. Used by the guest "Reveal card" moment, where a signed-out
+   * player sees what a collected card looks like. It shows no XP, level, achievement, companion or garden line, calls no
+   * store or reducer, and its final screen is labelled "Card preview". The caller passes a zero result and `xpAfter` 0.
+   */
+  preview?: { startHref: string; startLabel: string; exploreLabel: string; line: string; onStart?: () => void };
 }) {
   /*
    * THE REVEAL IS `card-reveal-beats.ts`'s FOUR BEATS. Reduced motion lands DIRECTLY on the end state at mount,
@@ -267,7 +274,7 @@ export function DiscoveryCelebration({
   const step = steps[Math.min(stepIndex, steps.length - 1)]!;
   const last = step === 'continue';
   const compactRewards = !firstDiscovery && hasRewards && !heavyRewards;
-  const compactCompanion = !firstDiscovery && !!companion;
+  const compactCompanion = !firstDiscovery && !!companion && !preview;
   const rewardsOnScreen = step === 'rewards' || (step === 'card' && compactRewards);
 
   useEffect(() => {
@@ -337,8 +344,9 @@ export function DiscoveryCelebration({
   const shownLevelNumber = shownLevel.level;
   const afterLevelNumber = after.level;
   useEffect(() => {
+    if (preview) return; // a preview announces nothing and records nothing
     markAnnounced([levelUpId(shownLevelNumber), levelUpId(afterLevelNumber)]);
-  }, [shownLevelNumber, afterLevelNumber]);
+  }, [shownLevelNumber, afterLevelNumber, preview]);
   // The reveal is a full-screen moment: the shell's bottom navigation hides while it is open.
   useEffect(() => {
     const root = document.documentElement;
@@ -434,7 +442,28 @@ export function DiscoveryCelebration({
   const plantFromScan = Boolean(next) && inGarden;
   const primaryHref = next ? (plantFromScan ? plantingHref(herb.id) : unlearned ? cardTopHref(herb.id) : next.href) : null;
 
-  const footer = (
+  const previewFooter = preview ? (
+    <div className="pd-cel-foot pd-cel-foot--grouped" data-celebration-destinations="true">
+      {last ? (
+        <>
+          <Link href={preview.startHref} onClick={preview.onStart} data-celebration-primary="continue" className="ff-btn ff-btn--reward ff-btn--block">
+            {preview.startLabel} &rarr;
+          </Link>
+          <div className="pd-cel-secondary" data-celebration-secondary="true">
+            <button type="button" onClick={onClose} className="pd-cel-quiet">
+              {preview.exploreLabel}
+            </button>
+          </div>
+        </>
+      ) : (
+        <button type="button" onClick={advance} data-celebration-primary="next" className="ff-btn ff-btn--primary ff-btn--block">
+          Next
+        </button>
+      )}
+    </div>
+  ) : null;
+
+  const footer = previewFooter ?? (
       <div className={`pd-cel-foot ${last ? 'pd-cel-foot--grouped' : ''}`} data-scrolls={last && scrolls ? 'true' : undefined} data-celebration-destinations="true">
         {!last && (
           <button type="button" onClick={advance} data-celebration-primary="next" className="ff-btn ff-btn--primary ff-btn--block">
@@ -506,7 +535,7 @@ export function DiscoveryCelebration({
 
       {/* One polite announcement covering the whole outcome, rather than one per stage. */}
       <p className="sr-only" role="status">
-        {herb.commonName} discovered. {result.xpAwarded} XP earned. Level {after.level}, {after.levelName}.
+        {preview ? `${herb.commonName} card preview. Nothing was added to a collection.` : `${herb.commonName} discovered. ${result.xpAwarded} XP earned. Level ${after.level}, ${after.levelName}.`}
         {leveledUp ? ` Level up from ${before.level}.` : ''}
         {result.newAchievementIds.length > 0
           ? ` Achievement unlocked: ${achievementIds.map((id) => getAchievement(id)?.name ?? id).join(', ')}.`
@@ -552,7 +581,7 @@ export function DiscoveryCelebration({
               <p className="font-display text-xl leading-tight font-bold text-gold-plate">Your Herbalist Journey Begins!</p>
             ) : (
               <p className="text-xs font-bold tracking-[0.2em] text-violet-300 uppercase">
-                {inGarden ? 'New card collected' : 'New card found'}
+                {preview ? 'Card preview' : inGarden ? 'New card collected' : 'New card found'}
               </p>
             )}
             <h2 id="celebrate-title" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold text-gold-plate outline-none">
@@ -561,7 +590,7 @@ export function DiscoveryCelebration({
             </h2>
             <p className="font-botanical text-sm text-violet-300 italic">{herb.scientificName}</p>
             <div className="mt-3">{cardFlip}</div>
-            {!inGarden && (
+            {!inGarden && !preview && (
               <p className="mt-2 text-xs text-violet-200">A Field Card pays no XP. The record is that you found it.</p>
             )}
             {compactCompanion && (
@@ -668,9 +697,16 @@ export function DiscoveryCelebration({
         {step === 'continue' && (
           <section className="pd-cel-stage pd-cel-final" aria-labelledby="celebrate-continue" data-celebration-final={inGarden ? 'collectible' : 'field-card'}>
             <h2 id="celebrate-continue" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold text-gold-plate outline-none">
-              {herb.commonName} {inGarden ? 'is yours' : 'recorded'}
+              {preview ? herb.commonName : `${herb.commonName} ${inGarden ? 'is yours' : 'recorded'}`}
             </h2>
-            {!inGarden && (
+            {preview && (
+              <p className="pd-cel-label" data-celebration-label="preview">
+                <span aria-hidden="true" />
+                Card preview
+                <span aria-hidden="true" />
+              </p>
+            )}
+            {!inGarden && !preview && (
               <p className="pd-cel-label" data-celebration-label="field-card">
                 <span aria-hidden="true" />
                 Field Card
@@ -686,7 +722,7 @@ export function DiscoveryCelebration({
                 height={1295}
                 className="pd-cel-reward-card shadow-card-lift"
               />
-              {inGarden && companion === 'sprite' && (
+              {inGarden && !preview && companion === 'sprite' && (
                 <span className="pd-cel-reward-sprite" data-celebration-sprite="true">
                   <div className="pd-cel-island pd-cel-island--small mt-3" aria-hidden="true">
                     <span className="pd-cel-companion">{companionArt}</span>
@@ -696,7 +732,9 @@ export function DiscoveryCelebration({
               )}
             </div>
             <p className="mt-3 text-sm font-semibold text-violet-100 tabular-nums" data-celebration-recap="true">
-              {inGarden ? (
+              {preview ? (
+                <span data-celebration-changed="true">{preview.line}</span>
+              ) : inGarden ? (
                 <>
                   {result.xpAwarded > 0 ? `+${result.xpAwarded} XP · ` : ''}
                   <span aria-hidden="true">{discoveredCount} of {collectibleTotal} cards found</span>
