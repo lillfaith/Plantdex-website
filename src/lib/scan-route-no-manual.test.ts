@@ -59,12 +59,22 @@ describe('the card page routes to Scan and unlocks nothing', () => {
 
 describe('no component outside the scan lane writes a discovery', () => {
   const files = walk('src/components').filter(
-    (f) => !f.includes('/components/scan/') && !f.includes('/components/seedshelf/'),
+    (f) => !f.includes('/components/scan/') && !f.includes('/components/seedshelf/') && !f.endsWith('/GuestCardTransfer.tsx'),
   );
 
   it('has no discover( call', () => {
     const offenders = files.filter((f) => /\bdiscover\(/.test(strip(read(f))));
     expect(offenders).toEqual([]);
+  });
+});
+
+describe('the one guest card transfer', () => {
+  const src = read('src/components/start/GuestCardTransfer.tsx');
+  it('is the only other discover( caller, signed in only, once, stamped with the day it was collected', () => {
+    expect(strip(src).match(/\bdiscover\(/g)).toHaveLength(1);
+    expect(src).toContain('if (!user || !ready || ran.current) return;');
+    expect(src).toContain('discover(herb, card.at)');
+    expect(src).toContain('card.transferred');
   });
 });
 

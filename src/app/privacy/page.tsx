@@ -105,6 +105,11 @@ export default function PrivacyPage() {
                 'In the iPhone app: whether reminders are on, how many a day (up to three, between 10am and 7pm), and quiet hours. They are kept on this device, not on your account, so signing in or out does not change them. Reminders are scheduled by your phone itself; no server sends them, and iOS decides whether they may appear.',
             },
             {
+              term: 'Guest card',
+              detail:
+                'The one card a signed-out player may collect from a camera identification: which card, and the day. It is kept on this device. If you later sign in, that single card is added to your account, once, and a note on the device records that it was.',
+            },
+            {
               term: 'Card preview flag',
               detail:
                 'One word, \u201cused\u201d, remembering that this device has seen the one-time card preview offered after a signed-out plant identification. The preview adds no discovery, XP, coins or mastery.',

@@ -23,7 +23,10 @@ export function GuestPreview({
   candidates,
   provider,
   onAnotherAngle,
+  collectable = false,
 }: {
+  /** The player can collect this one for real (free guest card): the preview would only get in the way. */
+  collectable?: boolean;
   candidates: readonly ScanCandidate[];
   provider: string | undefined;
   onAnotherAngle: () => void;
@@ -39,6 +42,7 @@ export function GuestPreview({
   }, [open]);
 
   if (plan.kind !== 'retry' && !herb) return null;
+  if (collectable && candidates[0]?.match.confirmable) return null;
 
   return (
     <section aria-label="Plant ID preview" data-guest-preview={plan.kind} className="panel space-y-2 p-4 text-center">

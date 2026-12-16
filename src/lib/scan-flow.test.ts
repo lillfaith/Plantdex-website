@@ -73,7 +73,7 @@ describe('copy never claims presence', () => {
 describe('the collect rule is wired before the reducer call', () => {
   const panel = readFileSync('src/components/scan/ScanPanel.tsx', 'utf8');
   it('a lookup cannot reach discover() for a card not already held', () => {
-    const decide = panel.indexOf('const decision = decideConfirm(');
+    const decide = panel.indexOf('const decision = guestCollect');
     const refuse = panel.indexOf('if (!decision.allow) return;');
     const call = panel.indexOf('const outcome = discover(herb);');
     expect(decide).toBeGreaterThan(-1);
@@ -99,8 +99,8 @@ describe('the collect rule is wired before the reducer call', () => {
     expect(shelf).not.toContain('Scan it to collect');
     expect(shelf).toContain('Plant in garden');
   });
-  it('the confirm row offers nothing unless channel is collect AND somebody is signed in', () => {
-    expect(panel).toMatch(/!collectAllowed\(sentChannel\) \|\| !user/);
+  it('the confirm row offers nothing unless channel is collect AND somebody is signed in or holds the one free guest slot', () => {
+    expect(panel).toMatch(/!collectAllowed\(sentChannel\) \|\| \(!user && !guestSlotOpen\)/);
   });
   it('the live camera input drops capture= so the library path is plainly a library path', () => {
     expect(readFileSync('src/components/scan/ObservationPhotos.tsx', 'utf8')).toContain("capture={cameraOn ? undefined : 'environment'}");

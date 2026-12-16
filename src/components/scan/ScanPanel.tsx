@@ -42,6 +42,8 @@ import { SaveToFieldNotes } from './SaveToFieldNotes';
 import { fieldNoteId, newObservationKey } from '@/lib/field-notes-save';
 import { ScanCollectGate } from './ScanCollectGate';
 import { GuestPreview } from './GuestPreview';
+import { GUEST_SAVED_LINE, GUEST_SECOND_LINE, guestSlotFree, recordGuestCard, useGuestSlotFree } from '@/lib/guest-card';
+import { signInHref } from '@/lib/scan-first-find';
 import { ScanOutcomeNotice, ScanReviewActions } from './ScanReviewActions';
 import { confirmFlight, confirmKey, confirmOutcomeKind, withReturnTo, type ScanOutcomeKind } from '@/lib/scan-first-find';
 import { meetsReceiptFloor } from '@/lib/observation-capture-receipt';
@@ -62,7 +64,7 @@ import {
   collectAllowed,
   type ObservationChannel,
 } from '@/lib/scan-flow';
-import { decideConfirm, shouldClaim, shouldClaimRepeat } from '@/lib/scan-receipt';
+import { decideConfirm, shouldClaim, shouldClaimRepeat, LINE_LOW_CONFIDENCE } from '@/lib/scan-receipt';
 import { CoinCountUp } from '@/components/coins/CoinCountUp';
 import { claimDiscovery } from '@/lib/scan-capture-session';
 import {
@@ -106,6 +108,7 @@ function relatedGenus(candidates: readonly ScanCandidate[]): string {
 
 export function ScanPanel() {
   const { user } = useAuth();
+  const guestFree = useGuestSlotFree();
   const { discover, isDiscovered, ready, progress } = useHerbdex();
   const { allowance, record: recordAllowance } = useScanAllowance(user?.id ?? null);
   /*
@@ -127,6 +130,8 @@ export function ScanPanel() {
    * `lookup` and cannot unlock a NEW card. `unspecified` (flag off) is today's behaviour.
    */
   const [sentChannel, setSentChannel] = useState<ObservationChannel>('unspecified');
+  const guestSlotOpen = !user && guestFree;
+  const guestCardUsed = !user && !guestFree;
   /* The scan receipt line for the last confirm. MOCK until the discoveries contract lands. */
   const [receiptNote, setReceiptNote] = useState<string | null>(null);
   /* Why a confirm was refused (safe failure state), or null. Nothing is unlocked when set. */
@@ -493,6 +498,10 @@ export function ScanPanel() {
       const wasHeld = isDiscovered(herb.id);
       const receipt = result?.receipts?.[candidate.scientificName];
       const gate = { channel: sentChannel, signedIn: Boolean(user), wasHeld, receipt, score: floorScore };
+      // THE ONE GUEST CARD: a signed-out camera scan may collect exactly one card on this device (no receipt, no claim).
+      const guestEligible = !user && collectAllowed(sentChannel) && !wasHeld && guestSlotFree();
+      // The same confidence floor a signed-in receipt needs: a spam filter, so a guess below it collects nothing.
+      const guestCollect = guestEligible && meetsReceiptFloor(floorScore);
       const claim = shouldClaim(gate) ? await claimDiscovery(receipt!.id) : null;
       // Coins are the server's answer and nothing here computes them. A repeat of a held card claims only for this.
       let coins = claim && claim.ok ? (claim.coinsAwarded ?? 0) : 0;
@@ -504,7 +513,11 @@ export function ScanPanel() {
           cotdXpPaid = repeat.xpAwarded ?? 0;
         }
       }
-      const decision = decideConfirm({ ...gate, claim });
+      const decision = guestCollect
+        ? { allow: true, kind: 'claimed' as const, line: GUEST_SAVED_LINE }
+        : guestEligible
+          ? { allow: false, kind: 'blocked' as const, line: LINE_LOW_CONFIDENCE }
+          : decideConfirm({ ...gate, claim });
       setConfirmBlock(decision.allow ? null : decision.line);
       setConfirmKind(
         confirmOutcomeKind({
@@ -523,6 +536,7 @@ export function ScanPanel() {
       // The player's decision, and the only thing that awards anything. `discover` is the same
       // call the plant page makes, so a repeat awards nothing — idempotency is the reducer's.
       const outcome = discover(herb);
+      if (guestCollect && outcome.awarded) recordGuestCard(herb.id);
       track('scan_confirmed');
       setCoinsAwarded(coins);
       setCotdXp(cotdXpPaid);
@@ -703,7 +717,7 @@ export function ScanPanel() {
         )}
 
         {/* The one framing tip ("Fit one whole plant in the frame.") now sits inside the camera panel itself. */}
-        {scanStage !== 'review' && !user && <ScanCollectGate signedIn={false} compact />}
+        {scanStage !== 'review' && !user && <ScanCollectGate signedIn={false} compact guest={guestFree ? 'free' : 'used'} />}
         {scanStage !== 'review' && (
           <a href="#scan-safety" className="scan-row" data-scan-safety-row>
             <span className="scan-row__main"><span>Herbal Safety</span><span className="scan-row__note">A suggestion, not an identification</span></span>
@@ -1282,7 +1296,7 @@ export function ScanPanel() {
                                 : 'Same card as above'
                               : 'Already in your collection.'}
                           </p>
-                        ) : !collectAllowed(sentChannel) || !user ? (
+                        ) : !collectAllowed(sentChannel) || (!user && !guestSlotOpen) ? (
                           /*
                            * NO PATH FROM HERE TO A CONFIRM. A NEW card unlocks only from the
                            * in-app camera, signed in (see `decideConfirm`), so a library photo,
@@ -1302,11 +1316,21 @@ export function ScanPanel() {
                                     : { heading: `${LOOKUP_NOTICE.heading}.`, body: LOOKUP_NOTICE.body }
                                   : sentChannel === 'unspecified'
                                     ? { heading: `${CAMERA_OFF_NOTICE.heading}.`, body: CAMERA_OFF_NOTICE.body }
-                                    : { heading: `${SIGNED_OUT_NOTICE.heading}.`, body: SIGNED_OUT_NOTICE.body };
+                                    : !user && guestCardUsed
+                                      ? { heading: 'First card collected.', body: GUEST_SECOND_LINE }
+                                      : { heading: `${SIGNED_OUT_NOTICE.heading}.`, body: SIGNED_OUT_NOTICE.body };
                               return (
                                 <>
                                   <span className="font-semibold text-violet-200">{notice.heading}</span>{' '}
                                   {notice.body}
+                                  {guestCardUsed && sentChannel === 'collect' && (
+                                    <>
+                                      {' '}
+                                      <Link href={signInHref()} className="font-bold text-gold-300 underline underline-offset-2">
+                                        Create account
+                                      </Link>
+                                    </>
+                                  )}
                                 </>
                               );
                             })()}
@@ -1392,6 +1416,7 @@ export function ScanPanel() {
 
         {!user && result && !staleRefusal && result.candidates.length > 0 && !confirmed && (
           <GuestPreview
+            collectable={guestSlotOpen && collectAllowed(sentChannel)}
             candidates={result.candidates}
             provider={result.provider}
             onAnotherAngle={() => {

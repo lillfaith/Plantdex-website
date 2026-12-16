@@ -115,6 +115,7 @@
         "src/components/herbdex/ProfileTabs.tsx",
         "src/components/scan/scan-steps.css",
         "src/lib/guest-preview.ts",
+        "src/lib/guest-card.ts",
         "src/lib/scan-steps.ts",
         "src/lib/scan-steps.test.ts",
         "src/components/profile/ProfileHero.tsx",

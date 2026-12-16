@@ -3,6 +3,7 @@ import { Outfit, Fraunces } from 'next/font/google';
 import { HerbdexProvider } from '@/state/HerbdexProvider';
 import { WelcomeIntro } from '@/components/start/WelcomeIntro';
 import { HomeAreaRefresh } from '@/components/start/HomeAreaRefresh';
+import { GuestCardTransfer } from '@/components/start/GuestCardTransfer';
 import { AuthProvider } from '@/state/AuthProvider';
 import { SiteDecor } from '@/components/SiteDecor';
 import { SiteNav } from '@/components/SiteNav';
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <WelcomeIntro />
             {/* Silent once-a-day refresh of a device home area; renders nothing, never prompts, off with the flag. */}
             <HomeAreaRefresh />
+            <GuestCardTransfer />
             {/* The guided walkthrough that follows the intro. Renders nothing until asked. */}
             <AppWalkthrough />
             <NotificationBridge />
