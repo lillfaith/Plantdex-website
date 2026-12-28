@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Herb, Rarity, Season } from '@/lib/types';
 import { RARITIES, SEASONS } from '@/lib/types';
+import { TRAIT_GROUPS, groupById, matchesTraitGroup } from '@/lib/trait-groups';
 import { HABITATS, HABITAT_LABEL, matchesHabitatFilter, type HabitatClass } from '@/lib/habitat';
 import { SEASON_LABEL } from '@/lib/deck';
 import { useHerbdex } from '@/state/HerbdexProvider';
@@ -94,6 +95,7 @@ export function HerbGrid({ herbs: printedHerbs, fieldCards = [], expansionCards 
   const [rarity, setRarity] = useState<Rarity | 'all'>('all');
   const [season, setSeason] = useState<Season | 'all'>('all');
   const [habitat, setHabitat] = useState<HabitatClass | 'all'>('all');
+  const [useGroup, setUseGroup] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [setId, setSetId] = useState<SetId>('collection-01');
   const sheetRef = useRef<HTMLDialogElement>(null);
@@ -110,6 +112,7 @@ export function HerbGrid({ herbs: printedHerbs, fieldCards = [], expansionCards 
         if (typeof v.rarity === 'string' && (v.rarity === 'all' || (RARITIES as readonly string[]).includes(v.rarity))) setRarity(v.rarity as Rarity | 'all');
         if (typeof v.season === 'string' && (v.season === 'all' || (SEASONS as readonly string[]).includes(v.season))) setSeason(v.season as Season | 'all');
         if (typeof v.habitat === 'string' && (v.habitat === 'all' || (HABITATS as readonly string[]).includes(v.habitat))) setHabitat(v.habitat as HabitatClass | 'all');
+        if (typeof v.useGroup === 'string' && (v.useGroup === 'all' || groupById(v.useGroup))) setUseGroup(v.useGroup);
         if (typeof v.query === 'string') setQuery(v.query);
         if (v.set === 'field-cards' || v.set === 'expansion') setSetId(v.set);
         if (typeof v.scroll === 'number') requestAnimationFrame(() => window.scrollTo(0, v.scroll as number));
@@ -124,7 +127,7 @@ export function HerbGrid({ herbs: printedHerbs, fieldCards = [], expansionCards 
     if (!restored) return;
     const save = () => {
       try {
-        sessionStorage.setItem(VIEW_KEY, JSON.stringify({ status, rarity, season, habitat, query, set: setId, scroll: window.scrollY }));
+        sessionStorage.setItem(VIEW_KEY, JSON.stringify({ status, rarity, season, habitat, useGroup, query, set: setId, scroll: window.scrollY }));
       } catch {
         /* ignore */
       }
@@ -175,6 +178,9 @@ export function HerbGrid({ herbs: printedHerbs, fieldCards = [], expansionCards 
       // Habitat classes are a curated partition of the printed deck only; Field Cards and the expansion carry none, so a habitat filter shows none of them.
       if (habitat !== 'all' && (activeSet.id !== 'collection-01' || !matchesHabitatFilter(herb.id, habitat))) return false;
 
+      // Traditional use: matched on FOUND cards only, so the filter cannot reveal which unfound plants carry a trait.
+      if (useGroup !== 'all' && !(nameShown && matchesTraitGroup(herb, useGroup))) return false;
+
       if (needle) {
         // Undiscovered herbs are searchable only by card number, so search cannot be
         // used to peek at names the player has not found yet.
@@ -185,7 +191,7 @@ export function HerbGrid({ herbs: printedHerbs, fieldCards = [], expansionCards 
       }
       return true;
     });
-  }, [herbs, activeSet.id, inFieldSet, progress.xp, status, rarity, season, habitat, query, isDiscovered, isMastered, ready, state.learned]);
+  }, [herbs, activeSet.id, inFieldSet, progress.xp, status, rarity, season, habitat, useGroup, query, isDiscovered, isMastered, ready, state.learned]);
 
   // Named, not counted: "2 active" tells a player something is on without telling them
   // what, which is the same problem as hiding it.
@@ -194,6 +200,7 @@ export function HerbGrid({ herbs: printedHerbs, fieldCards = [], expansionCards 
     rarity !== 'all' ? rarity : null,
     season !== 'all' ? SEASON_LABEL[season] : null,
     habitat !== 'all' ? HABITAT_LABEL[habitat] : null,
+    useGroup !== 'all' ? (groupById(useGroup)?.label ?? null) : null,
   ].filter((label): label is string => Boolean(label));
 
   const resetAll = () => {
@@ -201,6 +208,7 @@ export function HerbGrid({ herbs: printedHerbs, fieldCards = [], expansionCards 
     setRarity('all');
     setSeason('all');
     setHabitat('all');
+    setUseGroup('all');
     setQuery('');
   };
 
@@ -219,6 +227,7 @@ export function HerbGrid({ herbs: printedHerbs, fieldCards = [], expansionCards 
     }).length;
   const rarityCount = (r: Rarity) => herbs.filter((h) => h.rarity === r).length;
   const seasonCount = (x: Season) => herbs.filter((h) => h.season === x).length;
+  const useCount = (id: string) => herbs.filter((h) => ready && isDiscovered(h.id) && matchesTraitGroup(h, id)).length;
   const habitatCount = (x: HabitatClass) => herbs.filter((h) => matchesHabitatFilter(h.id, x)).length;
 
   // Two columns at phone width (auto-fit so enlarged text drops to one, never overflowing), three from `sm` up.
@@ -335,6 +344,17 @@ export function HerbGrid({ herbs: printedHerbs, fieldCards = [], expansionCards 
             <Chip active={habitat === 'all'} onClick={() => setHabitat('all')}>Any ({herbs.length})</Chip>
             {HABITATS.map((v) => (
               <Chip key={v} active={habitat === v} onClick={() => setHabitat(v)}>{HABITAT_LABEL[v]} ({habitatCount(v)})</Chip>
+            ))}
+          </>,
+        )}
+        {section(
+          'Traditional use (found cards)',
+          <>
+            <Chip active={useGroup === 'all'} onClick={() => setUseGroup('all')}>Any</Chip>
+            {TRAIT_GROUPS.map((group) => (
+              <Chip key={group.id} active={useGroup === group.id} onClick={() => setUseGroup(group.id)}>
+                {group.label} ({useCount(group.id)})
+              </Chip>
             ))}
           </>,
         )}

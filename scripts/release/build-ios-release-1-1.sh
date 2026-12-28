@@ -38,6 +38,14 @@ SKIP=0; [ "${1:-}" = "--skip-verify" ] && SKIP=1
 set -a; . release/flags.production.env; set +a
 [ "${NEXT_PUBLIC_WHILE_AWAY:-}" = station ] || fail "NEXT_PUBLIC_WHILE_AWAY must be exactly 'station' in a release build ('fixture' and 'station-preview' show made-up data and are TEST only)"
 export NEXT_PUBLIC_SUPABASE_URL="$PROD_SUPABASE_URL" NEXT_PUBLIC_SUPABASE_ANON_KEY="$PROD_SUPABASE_ANON_KEY"
+# THE DECK STORE IN THE APP (owner, 2026-12): the "The deck" / shop page shows its Buy button only when the Stripe Payment Link AND the display price are
+# supplied. Both are public values (a Payment Link carries no secret) and they are owner inputs, so they come from the environment and are never
+# committed: PROD_DECK_PAYMENT_LINK=https://buy.stripe.com/... PROD_DECK_PRICE='$NN.NN'. Unset, the page stays on its honest "not on sale yet" state.
+if [ -n "${PROD_DECK_PAYMENT_LINK:-}" ] || [ -n "${PROD_DECK_PRICE:-}" ]; then
+  [ -n "${PROD_DECK_PAYMENT_LINK:-}" ] && [ -n "${PROD_DECK_PRICE:-}" ] || fail "supply BOTH PROD_DECK_PAYMENT_LINK and PROD_DECK_PRICE, or neither"
+  case "$PROD_DECK_PAYMENT_LINK" in https://buy.stripe.com/*) ;; *) fail "PROD_DECK_PAYMENT_LINK must be a https://buy.stripe.com/ link";; esac
+  export NEXT_PUBLIC_STRIPE_PAYMENT_LINK="$PROD_DECK_PAYMENT_LINK" NEXT_PUBLIC_DECK_PRICE="$PROD_DECK_PRICE"
+fi
 unset GITHUB_PAGES SITE_DOMAIN   # a native build has no base path and no custom-domain CNAME
 
 rm -rf out .next
