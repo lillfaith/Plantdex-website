@@ -1,6 +1,7 @@
 import type { Sighting } from '../sightings';
 import type { OwnedCard, StageEvidence } from './engine';
 import { PILOT_RULES, ruleStage, type FieldStage, type WhileAwayRule } from './rules';
+import { CALENDAR_RECORDS, CALENDAR_RULES, QUALIFYING_GROWTH, recordFor, type CalendarRecord } from './regional-calendar';
 
 /**
  * WHERE A REAL-WORLD PLANT STAGE COMES FROM, AND HOW SURE IT IS. Garden mastery (sprout, growing, flowering) is game progress and is NEVER read here: a plant the player has mastered
@@ -11,8 +12,8 @@ import { PILOT_RULES, ruleStage, type FieldStage, type WhileAwayRule } from './r
  *  3. `season`: the card's printed season equals the current season. A BROAD HINT only: it says the plant is plausibly at that stage, not that it is. The note stays conditional.
  * Nothing here awards anything, and nothing here is stored.
  */
-export type StageBasis = 'sighting' | 'regional' | 'season' | 'fixture';
-export const STAGE_BASIS_RANK: Record<StageBasis, number> = { sighting: 3, regional: 2, season: 1, fixture: 0 };
+export type StageBasis = 'sighting' | 'regional' | 'season' | 'fixture' | 'calendar';
+export const STAGE_BASIS_RANK: Record<StageBasis, number> = { sighting: 3, regional: 2, calendar: 2, season: 1, fixture: 0 };
 
 /** A recent sighting only confirms a stage for this long. */
 export const SIGHTING_MAX_AGE_MS = 14 * 24 * 3_600_000;
@@ -33,6 +34,10 @@ const SIGHTING_STAGES: Record<FieldStage, readonly string[]> = {
   flower: ['flowering', 'budding'],
   mature_seed: ['seeding', 'fruiting'],
   leaf: ['leafing', 'emerging'],
+  // Calendar stages: only what a player can honestly log. A fruit record is never confirmed by a flowering sighting, and the reverse.
+  fruit: QUALIFYING_GROWTH.fruit!,
+  winter_fruit: QUALIFYING_GROWTH.winter_fruit!,
+  flower_or_fruit: QUALIFYING_GROWTH.flower_or_fruit!,
 };
 
 function inMonthWindow(now: number, start: number, end: number): boolean {
@@ -77,8 +82,43 @@ export function deriveStageEvidence(opts: {
   return out;
 }
 
+/**
+ * What a calendar note may rest on besides its window: for each approved calendar rule whose record says a stage observation is required, the newest sighting
+ * (within 14 days) of a growth stage that qualifies it. A rule with no such record contributes nothing. Never reads garden mastery.
+ */
+export function deriveCalendarContext(opts: {
+  owned: readonly OwnedCard[];
+  sightings: readonly Pick<Sighting, 'herbId' | 'growthStage' | 'date'>[];
+  stateCode: string | null;
+  now: number;
+  rules?: readonly WhileAwayRule[];
+  records?: readonly CalendarRecord[];
+}): { stateCode: string | null; qualified: Record<string, number> } {
+  const { owned, sightings, stateCode, now, rules = CALENDAR_RULES, records = CALENDAR_RECORDS } = opts;
+  const qualified: Record<string, number> = {};
+  if (!stateCode) return { stateCode, qualified };
+  for (const rule of rules) {
+    const record = recordFor(records, rule, stateCode);
+    const card = owned.find((c) => c.cardNumber === rule.card_id);
+    if (!record || !card || !record.qualified_stage_observation_required_before_firing) continue;
+    const wanted = QUALIFYING_GROWTH[record.rule_stage] ?? [];
+    const seen = sightings
+      .filter((s) => s.herbId === card.herbId && s.growthStage && wanted.includes(s.growthStage))
+      .map((s) => Date.parse(`${s.date}T12:00:00`))
+      .filter((t) => Number.isFinite(t) && t <= now && now - t <= SIGHTING_MAX_AGE_MS)
+      .sort((a, b) => b - a)[0];
+    if (seen !== undefined) qualified[rule.rule_id] = seen;
+  }
+  return { stateCode, qualified };
+}
+
 /** The short caption under a note saying how sure the stage is. Always honest about being a hint. */
-export function stageCaption(basis: StageBasis | undefined, observedAt: number | undefined, now: number): string | null {
+export function stageCaption(basis: StageBasis | undefined, observedAt: number | undefined, now: number, calendarCaption?: string): string | null {
+  if (basis === 'calendar') {
+    // The window's own caption always stays: month-level dates never read as an observation, even when a sighting qualified the stage.
+    const confirmed = observedAt !== undefined ? ` ${stageCaption('sighting', observedAt, now)}` : '';
+    return calendarCaption ? `${calendarCaption}${confirmed}` : null;
+  }
   if (basis === 'sighting' && observedAt !== undefined) {
     const days = Math.max(0, Math.floor((now - observedAt) / 86_400_000));
     return days === 0 ? 'Confirmed by your sighting today.' : `Confirmed by your sighting ${days}d ago.`;

@@ -1,0 +1,5 @@
+{
+  "note": "OWNER DECISIONS ONLY. An agent never adds an entry here on the owner's behalf. A calendar rule reaches the app only when BOTH its rule id is in `rules` (exact wording approved) AND a record key is in `records` (that region's window reviewed). Both lists are empty: nothing from the phenology import is player-facing.",
+  "rules": [],
+  "records": []
+}

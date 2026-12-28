@@ -12,8 +12,9 @@ const WHEN: Record<WhileAwayRule['trigger'], string> = {
   local_morning: 'in the morning',
   rain_onset: 'in rain',
   overcast_onset: 'under clouds',
+  local_stage_start: 'when the local season begins',
 };
-const PART: Record<string, string> = { flower: 'Flowers', leaf: 'Leaves', mature_seed: 'Seed heads' };
+const PART: Record<string, string> = { flower: 'Flowers', leaf: 'Leaves', mature_seed: 'Seed heads', fruit: 'Fruit', flower_or_fruit: 'Flowers or fruit', winter_fruit: 'Winter fruit' };
 
 /** A label that tells two notes for one plant apart at a glance: what part, and when ("Seed heads in rain"). */
 export function noteLabel(rule: WhileAwayRule): string {

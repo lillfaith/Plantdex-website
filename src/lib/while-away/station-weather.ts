@@ -11,6 +11,11 @@
  *   3. it holds: at least two readings in the hour that follows, and most of them overcast.
  * A reading with no sky data is not a reading (the server already drops it). Nothing here guesses clear skies from silence.
  *
+ * MEASURED HISTORY. A reading may also carry temperature, humidity, wind, gust and last-hour precipitation (`tempC`, `rh`, `windMs`, `gustMs`, `precipMm`), each
+ * present only when the station reported it and the provider did not flag it as failed. `hourlyHistory` lays them out hour by hour for the rules that will need them.
+ * NO TRIGGER READS THEM YET: temperature, humidity and wind thresholds need rule-specific validation (nobody has supplied any), so `weatherForRules` still emits only
+ * overcast and rain onsets and every trigger that would need a threshold stays disabled (`UNSUPPORTED_TRIGGERS` in `rules.ts`).
+ *
  * SKIPPED, NEVER INFERRED: a feed whose newest reading is older than `FEED_MAX_AGE_MS` produces no note at all, and so does a feed with no
  * usable readings. The note says only what a station reported: where, and when. No plant is named and nothing is predicted.
  */
@@ -32,6 +37,11 @@ export interface SkyReading {
   thunder?: true;
   snow?: true;
   windy?: true;
+  tempC?: number;
+  rh?: number;
+  windMs?: number;
+  gustMs?: number;
+  precipMm?: number;
 }
 
 export interface StationMeta {
@@ -57,6 +67,18 @@ export interface OvercastOnset {
   hours: number;
 }
 
+/** Ranges a measured value must sit in to be believed. Anything outside, or not a finite number, is dropped (never clamped, never zeroed). */
+const RANGES = { tempC: [-60, 60], rh: [0, 100], windMs: [0, 100], gustMs: [0, 100], precipMm: [0, 500] } as const;
+
+function numeric(r: Record<string, unknown>): Pick<SkyReading, 'tempC' | 'rh' | 'windMs' | 'gustMs' | 'precipMm'> {
+  const out: Record<string, number> = {};
+  for (const [key, [low, high]] of Object.entries(RANGES)) {
+    const v = r[key];
+    if (typeof v === 'number' && Number.isFinite(v) && v >= low && v <= high) out[key] = v;
+  }
+  return out;
+}
+
 const SKIES: readonly string[] = ['clear', 'few', 'scattered', 'broken', 'overcast'];
 
 /** Strictly validate an untrusted feed (a function response or a stored copy). Anything malformed is "no feed". */
@@ -75,6 +97,7 @@ export function parseFeed(value: unknown): StationFeed | null {
         ...(r.thunder === true ? { thunder: true as const } : {}),
         ...(r.snow === true ? { snow: true as const } : {}),
         ...(r.windy === true ? { windy: true as const } : {}),
+        ...numeric(r as Record<string, unknown>),
       });
     }
   }
@@ -147,6 +170,68 @@ export function weatherForRules(feed: StationFeed | null, now: number): WeatherF
     ...rainOnsets(readings, range).map((at) => ({ kind: 'rain_onset' as const, startsAt: at, hours: 1 })),
   ];
   return { weather, weatherAt: newest.t };
+}
+
+export interface HourlyObservation {
+  /** UTC start of the hour. */
+  hourStart: number;
+  /** When the last reading of the hour was observed (ISO 8601 UTC: `new Date(observedAt).toISOString()`). */
+  observedAt: number;
+  stationId: string;
+  /** The state the station speaks for, e.g. `us-ga`. */
+  regionId: string;
+  /** Each is null when no reading in the hour carried it: missing is unknown, never 0. */
+  tempC: number | null;
+  rh: number | null;
+  windMs: number | null;
+  gustMs: number | null;
+  precipMm: number | null;
+  sky: Sky | null;
+  /** True if any reading in the hour reported rain, thunder or snow at the station. */
+  precipitating: boolean;
+  samples: number;
+}
+
+/**
+ * Observed history laid out one row per UTC hour, oldest first, over the last 72 hours. The hour keeps its LAST reading's values (each field taken from the last reading
+ * that carried it) and never an average that would hide a gap. A feed that is missing or stale returns nothing: stale weather is not weather, and an old row never reads as
+ * "still true". Forecasts are not observations and never enter this feed.
+ */
+export function hourlyHistory(feed: StationFeed | null, now: number): HourlyObservation[] {
+  if (!feed) return [];
+  const readings = usableReadings(feed, now);
+  const newest = readings[readings.length - 1];
+  if (!newest || now - newest.t > FEED_MAX_AGE_MS) return [];
+  const byHour = new Map<number, SkyReading[]>();
+  for (const reading of readings) {
+    const hour = Math.floor(reading.t / HOUR) * HOUR;
+    byHour.set(hour, [...(byHour.get(hour) ?? []), reading]);
+  }
+  return [...byHour.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([hourStart, rows]) => {
+      const last = <K extends 'tempC' | 'rh' | 'windMs' | 'gustMs' | 'precipMm'>(key: K): number | null => {
+        for (let i = rows.length - 1; i >= 0; i -= 1) {
+          const v = rows[i]![key];
+          if (typeof v === 'number') return v;
+        }
+        return null;
+      };
+      return {
+        hourStart,
+        observedAt: rows[rows.length - 1]!.t,
+        stationId: feed.station.id,
+        regionId: feed.station.regionId,
+        tempC: last('tempC'),
+        rh: last('rh'),
+        windMs: last('windMs'),
+        gustMs: last('gustMs'),
+        precipMm: last('precipMm'),
+        sky: rows[rows.length - 1]!.sky,
+        precipitating: rows.some((r) => r.rain === true || r.thunder === true || r.snow === true),
+        samples: rows.length,
+      };
+    });
 }
 
 export interface StationDiagnostics {

@@ -9,12 +9,13 @@ import { ANONYMOUS_SCOPE } from '@/lib/first-run';
 import type { OwnedCard } from '@/lib/while-away/engine';
 import { fixtureContext, fixtureRules, FIXTURE_REGION, scenarioFromSearch } from '@/lib/while-away/fixtures';
 import { PILOT_RULES, playerFacingRules } from '@/lib/while-away/rules';
+import { CALENDAR_RULES } from '@/lib/while-away/regional-calendar';
 import { weatherForRules } from '@/lib/while-away/station-weather';
 import type { whileAwayMode } from '@/lib/while-away/flag';
 import { attachAwayTracking } from '@/lib/while-away/session';
 import { loadFeed, markNoteRead, type FeedResult } from '@/lib/while-away/store';
 import { useSightingsStore } from '@/lib/sightings-store';
-import { deriveStageEvidence } from '@/lib/while-away/stage-evidence';
+import { deriveCalendarContext, deriveStageEvidence } from '@/lib/while-away/stage-evidence';
 import { useStationContext } from './useStationContext';
 
 /**
@@ -85,12 +86,14 @@ export function useAwayFeed(mode: Exclude<ReturnType<typeof whileAwayMode>, 'off
       const publish = (result: FeedResult) => feed.set({ ...result, now }); // `now` is the clock the feed was computed against (the fixture clock in TEST), so a note's age is stable between renders
       if (station) {
         const preview = mode === 'station-preview';
-        if (!stationCtx.feed || !stationCtx.stateCode) {
+        // A calendar note needs only the chosen state, never the weather feed, so a feed that is down costs only the weather notes.
+        const calendarOnly = !stationCtx.feed;
+        if ((calendarOnly && (preview || CALENDAR_RULES.length === 0)) || !stationCtx.stateCode) {
           publish({ rows: [], snapshotAt: null, built: false, read: [], carried: false });
           return;
         }
-        const regionId = `us-${stationCtx.stateCode.toLowerCase()}`; // an unsupported region has no solar place, so the engine skips it
-        const weather = weatherForRules(stationCtx.feed, now);
+        const regionId = `us-${stationCtx.stateCode.toLowerCase()}`; // an unsupported region has no solar place, so the engine skips its solar and weather notes
+        const weather = stationCtx.feed ? weatherForRules(stationCtx.feed, now) : { weather: [], weatherAt: null };
         publish(
           loadFeed({
             kv,
@@ -104,11 +107,12 @@ export function useAwayFeed(mode: Exclude<ReturnType<typeof whileAwayMode>, 'off
               stages: preview
                 ? fixtureContext('morning', now).stages
                 : deriveStageEvidence({ owned, sightings, printedSeason: (id) => getCollectibleCard(id)?.season, regionId, now }),
+              calendar: deriveCalendarContext({ owned, sightings, stateCode: stationCtx.stateCode, now }),
             },
             now,
             refresh,
             basis: preview ? 'fixture' : 'live',
-            rules: preview ? PILOT_RULES : playerFacingRules(PILOT_RULES),
+            rules: preview ? PILOT_RULES : playerFacingRules(calendarOnly ? CALENDAR_RULES : [...PILOT_RULES, ...CALENDAR_RULES]),
           }),
         );
         return;

@@ -2,8 +2,11 @@
  * NWS STATION OBSERVATIONS, NORMALISED. Pure: no network, no Deno APIs, no clock (the caller passes `now`), so the same file is
  * unit-tested under vitest and imported by the edge function.
  *
- * WHAT IS KEPT. Only the sky cover of each usable reading and when it was observed. Not the raw METAR, not temperature, not wind:
- * the app asks one factual question (was it overcast?) and the cache holds nothing it does not answer it with.
+ * WHAT IS KEPT. The sky cover of each usable reading and when it was observed, plus five measured values when the observation carries them: air temperature,
+ * relative humidity, sustained wind, gust and precipitation over the last hour (`tempC`, `rh`, `windMs`, `gustMs`, `precipMm`). Not the raw METAR, and no value the
+ * provider flagged as failed, questionable or bad. A value the observation does not carry is ABSENT, never zero: a missing reading is not a dry, calm or freezing one.
+ * Today only the sky and the flags below feed a note. The measured values are history for rules that need rule-specific thresholds nobody has validated yet,
+ * so no trigger reads them.
  *
  * WHAT IS DISCARDED, and why it matters. Measured against a real KGVL response (see `fixtures/`), more than a third of a station's
  * 5-minute rows carry NO sky data at all (`cloudLayers: []`, `textDescription: ""`) even when their raw message says CLR. An empty
@@ -92,6 +95,16 @@ export interface SkyReading {
   thunder?: true;
   snow?: true;
   windy?: true;
+  /** Air temperature, degrees Celsius. */
+  tempC?: number;
+  /** Relative humidity, percent. */
+  rh?: number;
+  /** Sustained wind, metres per second. */
+  windMs?: number;
+  /** Peak gust, metres per second. */
+  gustMs?: number;
+  /** Precipitation over the last hour, millimetres. Absent when the station did not report it (most do not). */
+  precipMm?: number;
 }
 
 const RANK: Readonly<Record<string, number>> = { CLR: 0, SKC: 0, FEW: 1, SCT: 2, BKN: 3, OVC: 4, VV: 4 };
@@ -151,6 +164,8 @@ export const WINDY_GUST_KMH = 48;
 function kmh(q: unknown): number | null {
   const v = (q as { value?: unknown; unitCode?: unknown } | null)?.value;
   if (typeof v !== 'number' || !Number.isFinite(v)) return null;
+  const qc = (q as { qualityControl?: unknown }).qualityControl;
+  if (typeof qc === 'string' && REJECTED_QC.has(qc)) return null; // a value the provider flagged as failed is not a wind reading, so it cannot make a "windy" flag either
   const unit = String((q as { unitCode?: unknown }).unitCode ?? '');
   if (unit.includes('m_s')) return v * 3.6;
   if (unit.includes('mi_h')) return v * 1.609344;
@@ -161,6 +176,66 @@ export function windyFromObservation(props: Record<string, unknown>): boolean {
   const sustained = kmh(props.windSpeed);
   const gust = kmh(props.windGust);
   return (sustained !== null && sustained >= WINDY_SUSTAINED_KMH) || (gust !== null && gust >= WINDY_GUST_KMH);
+}
+
+/** NWS quality-control codes that say the value failed: X failed, Q questionable, B bad, T erroneous. Anything else, including no code, is kept. */
+const REJECTED_QC: ReadonlySet<string> = new Set(['X', 'Q', 'B', 'T']);
+
+/** The numeric `value` of an NWS quantity, unless it is missing, not finite, or carries a failing quality code. Never a default. */
+function measured(q: unknown): { value: number; unit: string } | null {
+  const quantity = q as { value?: unknown; unitCode?: unknown; qualityControl?: unknown } | null;
+  if (typeof quantity?.value !== 'number' || !Number.isFinite(quantity.value)) return null;
+  if (typeof quantity.qualityControl === 'string' && REJECTED_QC.has(quantity.qualityControl)) return null;
+  return { value: quantity.value, unit: String(quantity.unitCode ?? '') };
+}
+
+const within = (value: number, low: number, high: number): number | null => (value >= low && value <= high ? value : null);
+const round1 = (value: number) => Math.round(value * 10) / 10;
+
+export function temperatureC(q: unknown): number | null {
+  const m = measured(q);
+  if (!m) return null;
+  const c = m.unit.includes('degF') ? (m.value - 32) * (5 / 9) : m.unit.includes('K') ? m.value - 273.15 : m.value;
+  const ok = within(c, -60, 60);
+  return ok === null ? null : round1(ok);
+}
+
+export function humidityPct(q: unknown): number | null {
+  const m = measured(q);
+  const ok = m ? within(m.value, 0, 100) : null;
+  return ok === null ? null : Math.round(ok);
+}
+
+/** Metres per second from the NWS speed quantity (km/h by default, as `kmh` reads it). */
+export function speedMs(q: unknown): number | null {
+  const km = kmh(q);
+  if (km === null) return null;
+  const ms = within(km / 3.6, 0, 100);
+  return ms === null ? null : round1(ms);
+}
+
+export function precipitationMm(q: unknown): number | null {
+  const m = measured(q);
+  if (!m) return null;
+  const mm = m.unit.endsWith(':m') ? m.value * 1000 : m.unit.includes('cm') ? m.value * 10 : m.unit.includes(':in') ? m.value * 25.4 : m.value;
+  const ok = within(mm, 0, 500);
+  return ok === null ? null : round1(ok);
+}
+
+/** The measured values one observation carries, each present only when real. */
+export function measuredValues(props: Record<string, unknown>): Pick<SkyReading, 'tempC' | 'rh' | 'windMs' | 'gustMs' | 'precipMm'> {
+  const out: Pick<SkyReading, 'tempC' | 'rh' | 'windMs' | 'gustMs' | 'precipMm'> = {};
+  const t = temperatureC(props.temperature);
+  const rh = humidityPct(props.relativeHumidity);
+  const wind = speedMs(props.windSpeed);
+  const gust = speedMs(props.windGust);
+  const rain = precipitationMm(props.precipitationLastHour);
+  if (t !== null) out.tempC = t;
+  if (rh !== null) out.rh = rh;
+  if (wind !== null) out.windMs = wind;
+  if (gust !== null) out.gustMs = gust;
+  if (rain !== null) out.precipMm = rain;
+  return out;
 }
 
 /** Usable readings inside the 72-hour window, oldest first, one per timestamp. Anything else is dropped, not guessed at. */
@@ -178,7 +253,7 @@ export function normalizeObservations(raw: unknown, now: number): SkyReading[] {
     // A reading with no cloud data is dropped, unless it reports precipitation: that falls from cloud, so it is overcast rather than unknown.
     const sky = skyFromLayers(props.cloudLayers) ?? (falling ? 'overcast' : null);
     if (sky === null) continue;
-    byTime.set(t, { t, sky, ...cond, ...(windyFromObservation(props) ? { windy: true as const } : {}) });
+    byTime.set(t, { t, sky, ...cond, ...(windyFromObservation(props) ? { windy: true as const } : {}), ...measuredValues(props) });
   }
   return [...byTime.values()].sort((a, b) => a.t - b.t);
 }

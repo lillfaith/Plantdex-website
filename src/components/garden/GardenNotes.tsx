@@ -131,8 +131,8 @@ function NotesLayer({ mode, plants, sceneW }: { mode: Exclude<ReturnType<typeof 
                         </button>
                       </div>
                       <p className="gn-open__note">{row.note}</p>
-                      {now !== null && row.stageBasis !== 'fixture' && row.stageBasis !== 'season' && stageCaption(row.stageBasis, row.stageObservedAt, now) && (
-                        <p className="gn-open__basis" data-stage-basis={row.stageBasis}>{stageCaption(row.stageBasis, row.stageObservedAt, now)}</p>
+                      {now !== null && row.stageBasis !== 'fixture' && row.stageBasis !== 'season' && stageCaption(row.stageBasis, row.stageObservedAt, now, row.calendarCaption) && (
+                        <p className="gn-open__basis" data-stage-basis={row.stageBasis}>{stageCaption(row.stageBasis, row.stageObservedAt, now, row.calendarCaption)}</p>
                       )}
                       <Link href={`/herbdex/${row.herbId}`} className="gn-open__link">View plant →</Link>
                       <span aria-hidden="true" className="gn-tail" style={{ left: place.tail }} />

@@ -76,7 +76,8 @@ describe('draft rules stay out of the player-facing feed', () => {
     const panel = readFileSync('src/components/while-away/useAwayFeed.ts', 'utf8');
     expect(panel).toContain("? fixtureContext('morning', now).stages");
     expect(panel).toContain('deriveStageEvidence({ owned, sightings, printedSeason');
-    expect(panel).toContain('rules: preview ? PILOT_RULES : playerFacingRules(PILOT_RULES)');
+    // Calendar rules join only through the owner-approved bundle (empty today); with no weather feed the live feed offers calendar notes alone.
+    expect(panel).toContain('rules: preview ? PILOT_RULES : playerFacingRules(calendarOnly ? CALENDAR_RULES : [...PILOT_RULES, ...CALENDAR_RULES])');
     expect(panel).toContain("basis: preview ? 'fixture' : 'live'");
     // Home carries no diagnostics and no explanation in the weather modes; they live in the plant page's Sources, in the TEST preview build only.
     expect(panel).not.toMatch(/StationDiagnostics|TEST diagnostics|TEST preview|real weather|stationDiagnostics/);

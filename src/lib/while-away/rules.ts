@@ -1,4 +1,5 @@
 import pilot from './pilot-rules.json';
+import { CALENDAR_RULES } from './regional-calendar';
 
 /**
  * THE PILOT ALLOWLIST. FIVE RULES ARE ACTIVE; THE OTHER 196 ARE NOT EVEN IN THE BUNDLE.
@@ -9,8 +10,29 @@ import pilot from './pilot-rules.json';
  * cannot be switched on by accident because the app does not hold it.
  */
 
-export type RuleTrigger = 'sunset' | 'local_morning' | 'rain_onset' | 'overcast_onset';
-export type FieldStage = 'leaf' | 'flower' | 'mature_seed';
+export type RuleTrigger = 'sunset' | 'local_morning' | 'rain_onset' | 'overcast_onset' | 'local_stage_start';
+export type FieldStage = 'leaf' | 'flower' | 'mature_seed' | 'fruit' | 'flower_or_fruit' | 'winter_fruit';
+
+/** The triggers the engine can evaluate. Anything else in the notification table is research, not behaviour. */
+export const SUPPORTED_TRIGGERS: readonly RuleTrigger[] = ['sunset', 'local_morning', 'rain_onset', 'overcast_onset', 'local_stage_start'];
+
+/**
+ * TRIGGERS THAT STAY DISABLED, AND WHY. None can fire, and none is bundled. The measured weather history now exists (`hourlyHistory`), but each of the weather ones
+ * needs a threshold the research says must be validated per rule ("not invented global thresholds"), and the rest need an input the app has no source for.
+ */
+export const UNSUPPORTED_TRIGGERS: Readonly<Record<string, string>> = Object.freeze({
+  drying_after_wet: 'needs a validated rainless-hours and falling-humidity threshold',
+  warm_morning: 'needs a locally validated warm-weather temperature filter',
+  warm_sunny_midmorning: 'needs a regionally validated warm, clear-hour filter',
+  bright_morning: 'needs a validated first-clear-hour definition',
+  breeze_onset: 'needs a validated wind threshold',
+  regional_wet_period: 'needs a validated multi-day wetness definition',
+  solar_noon: 'needs a validated solar-noon event definition',
+  late_afternoon: 'needs a validated late-afternoon event definition',
+  winter_window_start: 'needs reviewed winter windows per region',
+  field_stage_verified: 'needs a verified field-stage source the app does not have',
+  photo_followup: 'needs a photo follow-up flow the app does not have',
+});
 
 export interface WhileAwayRule {
   rule_id: string;
@@ -78,6 +100,8 @@ export const RULE_REVIEWS: Readonly<Record<string, 'approved'>> = Object.freeze(
   '102-overcast_onset-flower': 'approved',
   '102-sunset-flower': 'approved',
   '126-local_morning-flower': 'approved',
+  // Calendar rules appear in the bundle ONLY when the owner has approved both their wording and a region's window (`calendar-approvals.json`); empty today.
+  ...Object.fromEntries(CALENDAR_RULES.map((rule) => [rule.rule_id, 'approved' as const])),
 });
 
 export function isPlayerFacing(rule: Pick<WhileAwayRule, 'rule_id'>): boolean {
@@ -91,6 +115,11 @@ export function playerFacingRules(rules: readonly WhileAwayRule[]): WhileAwayRul
 /** The stage a rule needs is the end of its id: `9-sunset-leaf` needs a leaf-stage plant. */
 export function ruleStage(rule: Pick<WhileAwayRule, 'rule_id'>): FieldStage {
   const id = rule.rule_id;
+  // A calendar rule names its own stage, which is NOT a weather rule's stage: `fruit` is never read as `mature_seed`, and a cone stage is not supported at all.
+  if (id.includes('-local_stage_start-')) {
+    for (const stage of ['flower_or_fruit', 'winter_fruit', 'flower', 'fruit'] as const) if (id.endsWith(`-${stage}`)) return stage;
+    throw new Error(`unsupported calendar stage in ${id}`);
+  }
   if (id.endsWith('-mature_seed') || id.endsWith('-mature_cone')) return 'mature_seed';
   if (id.endsWith('-leaf')) return 'leaf';
   if (id.endsWith('-flower')) return 'flower';

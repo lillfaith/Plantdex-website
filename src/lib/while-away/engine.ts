@@ -1,5 +1,6 @@
-import { homePreview, PILOT_RULES, ruleStage, type FieldStage, type RuleTrigger, type WhileAwayRule } from './rules';
+import { homePreview, PILOT_RULES, ruleStage, SUPPORTED_TRIGGERS, type FieldStage, type RuleTrigger, type WhileAwayRule } from './rules';
 import { placeFor, solarDaysBetween, type Place } from './solar';
+import { calendarCaption, calendarSlots, CALENDAR_RECORDS, QUALIFYING_GROWTH, recordFor, STATE_ZONES, type CalendarRecord } from './regional-calendar';
 
 /**
  * THE WHILE-YOU-WERE-AWAY ENGINE: PURE, NO CLOCK, NO STORAGE, NO NETWORK.
@@ -41,6 +42,14 @@ export interface StageEvidence {
   basis?: 'sighting' | 'regional' | 'season' | 'fixture';
 }
 
+/** Calendar notes read the player's state and recent sightings, never garden mastery. */
+export interface CalendarContext {
+  /** The two-letter state the player chose, or null. A state with no reviewed record has no calendar note. */
+  stateCode: string | null;
+  /** Rule id to when a recent sighting of the matching stage was logged (only a record that needs a qualified stage reads this). */
+  qualified: Readonly<Record<string, number>>;
+}
+
 export interface WeatherEpisode {
   kind: 'rain_onset' | 'overcast_onset';
   startsAt: number;
@@ -56,6 +65,7 @@ export interface AwayContext {
   /** When the weather was fetched/recorded; null means unknown, which disables weather rules. */
   weatherAt: number | null;
   stages: StageEvidence[];
+  calendar?: CalendarContext;
 }
 
 export interface AwayInterval {
@@ -85,8 +95,10 @@ export interface AwayEvent {
   /** `fixture` while the stage or weather came from TEST fixtures. Never shown as live. */
   basis: 'fixture' | 'live';
   /** How sure the plant's real-world stage is: a recent sighting, regional bloom data, a printed-season hint, or a TEST fixture. */
-  stageBasis?: 'sighting' | 'regional' | 'season' | 'fixture';
+  stageBasis?: 'sighting' | 'regional' | 'season' | 'fixture' | 'calendar';
   stageObservedAt?: number;
+  /** For a calendar note: where the window comes from and how coarse it is. Always shown beneath the note, so month-level data never reads as an observation. */
+  calendarCaption?: string;
 }
 
 interface Slot {
@@ -144,10 +156,12 @@ export interface EligibleInput {
   now: number;
   rules?: readonly WhileAwayRule[];
   basis?: 'fixture' | 'live';
+  /** Reviewed regional calendars. Defaults to the owner-approved bundle, which is empty today. */
+  calendar?: readonly CalendarRecord[];
 }
 
 /** Priority desc, event time desc, planted/grown plants first, then a stable card id. */
-const RANK = { sighting: 3, regional: 2, season: 1, fixture: 0 } as const;
+const RANK = { sighting: 3, regional: 2, calendar: 2, season: 1, fixture: 0 } as const;
 export function compareEvents(a: AwayEvent, b: AwayEvent): number {
   // Regional bloom data and sightings lift flower-specific notes above a season hint, after priority.
   return b.priority - a.priority || RANK[b.stageBasis ?? 'fixture'] - RANK[a.stageBasis ?? 'fixture'] || b.at - a.at || b.growthIndex - a.growthIndex || a.herbId.localeCompare(b.herbId) || a.ruleId.localeCompare(b.ruleId);
@@ -157,19 +171,24 @@ export function compareEvents(a: AwayEvent, b: AwayEvent): number {
  * Every event a returning player is eligible to see, already ordered and de-duplicated by card.
  * Anything missing, unknown or unsupported yields NO event rather than a guess.
  */
-export function eligibleEvents({ owned, interval, context, now, rules = PILOT_RULES, basis = 'fixture' }: EligibleInput): AwayEvent[] {
+export function eligibleEvents({ owned, interval, context, now, rules = PILOT_RULES, basis = 'fixture', calendar = CALENDAR_RECORDS }: EligibleInput): AwayEvent[] {
   if (!interval || !context || interval.end <= interval.start) return [];
-  const place = placeFor(context.regionId);
-  if (!place) return []; // unsupported or missing region
+  const place = placeFor(context.regionId); // null (unsupported or missing region) still allows calendar notes, which need a state, not a solar place
   const from = Math.max(interval.start, now - LOOKBACK_MS);
   const to = Math.min(interval.end, now);
   if (to <= from) return [];
 
   const events: AwayEvent[] = [];
   for (const rule of rules) {
+    if (!SUPPORTED_TRIGGERS.includes(rule.trigger)) continue; // an unsupported trigger is research, never behaviour
     const card = owned.find((c) => c.cardNumber === rule.card_id);
     if (!card) continue; // not owned
     if (card.scientificName !== rule.source_taxon) continue; // species-specific: a genus match is not enough
+    if (rule.trigger === 'local_stage_start') {
+      events.push(...calendarEvents(rule, card, context, calendar, now, from, to, basis));
+      continue;
+    }
+    if (!place) continue; // solar and weather rules need a supported place
     const stage = ruleStage(rule);
     const evidence = context.stages.find(
       (e) => e.herbId === card.herbId && e.stage === stage && e.taxon === rule.source_taxon && now - e.observedAt <= STAGE_MAX_AGE_MS,
@@ -204,6 +223,52 @@ export function eligibleEvents({ owned, interval, context, now, rules = PILOT_RU
   events.sort(compareEvents);
   const seen = new Set<string>();
   return events.filter((event) => (seen.has(event.herbId) ? false : (seen.add(event.herbId), true)));
+}
+
+/**
+ * A reviewed regional window opening during the absence. ALL of: a record for exactly this rule, this taxon and this STATE (a missing or conflicting record is
+ * ineligible, never defaulted), a zone to read its dates in, a real start date, and, for a record that says a stage observation is required, a recent sighting of
+ * that stage. The note is offered once per opening and expires with its TTL or the window's own end.
+ */
+function calendarEvents(rule: WhileAwayRule, card: OwnedCard, context: AwayContext, records: readonly CalendarRecord[], now: number, from: number, to: number, basis: 'fixture' | 'live'): AwayEvent[] {
+  const stateCode = context.calendar?.stateCode ?? null;
+  if (!stateCode) return [];
+  const zone = STATE_ZONES[stateCode];
+  if (!zone) return [];
+  const record = recordFor(records, rule, stateCode);
+  if (!record || record.card_id !== card.cardNumber) return [];
+  let observedAt: number | undefined;
+  if (record.qualified_stage_observation_required_before_firing) {
+    if (!QUALIFYING_GROWTH[record.rule_stage]) return [];
+    observedAt = context.calendar?.qualified[rule.rule_id];
+    if (observedAt === undefined || now - observedAt > STAGE_MAX_AGE_MS) return [];
+  }
+  const out: AwayEvent[] = [];
+  for (const slot of calendarSlots(rule, record, zone, from, to)) {
+    if (slot.at < card.discoveredAt || now >= slot.expiresAt) continue;
+    out.push({
+      id: `${rule.rule_id}@${slot.at}`,
+      ruleId: rule.rule_id,
+      trigger: rule.trigger,
+      herbId: card.herbId,
+      commonName: card.commonName,
+      cardNumber: card.cardNumber,
+      headline: rule.headline,
+      note: rule.notification,
+      preview: homePreview(rule),
+      priority: rule.priority,
+      at: slot.at,
+      expiresAt: slot.expiresAt,
+      growthIndex: card.growthIndex,
+      sourceTitle: record.source_title,
+      sourceUrl: record.source_url,
+      basis,
+      stageBasis: 'calendar',
+      ...(observedAt !== undefined ? { stageObservedAt: observedAt } : {}),
+      calendarCaption: calendarCaption(record),
+    });
+  }
+  return out;
 }
 
 export interface FeedPick {
