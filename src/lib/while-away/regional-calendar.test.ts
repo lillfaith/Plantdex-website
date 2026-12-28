@@ -279,11 +279,12 @@ describe('wording that names a place', () => {
   });
 });
 
-describe('Home stays a short line', () => {
-  it('the Home panel never prints a calendar note\'s source-and-precision caption (the Garden\'s opened note carries it)', () => {
+describe('notes stay a short line', () => {
+  it('neither Home nor the Garden prints a calendar note\'s source-and-precision caption (the owner removed it from both)', () => {
     const panel = readFileSync('src/components/while-away/WhileAwayPanel.tsx', 'utf8');
     expect(panel).toContain("row.stageBasis !== 'calendar'");
     const garden = readFileSync('src/components/garden/GardenNotes.tsx', 'utf8');
-    expect(garden).toContain('row.calendarCaption');
+    expect(garden).not.toContain('calendarCaption');
+    expect(garden).not.toContain('stageCaption');
   });
 });

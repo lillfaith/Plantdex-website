@@ -138,7 +138,7 @@ export function HerbGrid({ herbs: printedHerbs, fieldCards = [], expansionCards 
       save();
       window.removeEventListener('pagehide', save);
     };
-  }, [restored, status, rarity, season, habitat, query, setId]);
+  }, [restored, status, rarity, season, habitat, useGroup, query, setId]);
 
   /* THE SET PICKER chooses which set the one grid shows; the card tile is the same size in every set. */
   const sets = useMemo(

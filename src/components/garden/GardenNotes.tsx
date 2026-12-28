@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from 'react';
 import { whileAwayMode } from '@/lib/while-away/flag';
 import { glyphFor } from '@/lib/while-away/glyph';
 import { agoLabel, noteModes, onePerPlant, placeBubble, seedRevealed } from '@/lib/garden-notes';
-import { stageCaption } from '@/lib/while-away/stage-evidence';
 import { Glyph } from '../while-away/WhileAwayPanel';
 import { useAwayFeed } from '../while-away/useAwayFeed';
 
@@ -131,9 +130,6 @@ function NotesLayer({ mode, plants, sceneW }: { mode: Exclude<ReturnType<typeof 
                         </button>
                       </div>
                       <p className="gn-open__note">{row.note}</p>
-                      {now !== null && row.stageBasis !== 'fixture' && row.stageBasis !== 'season' && stageCaption(row.stageBasis, row.stageObservedAt, now, row.calendarCaption) && (
-                        <p className="gn-open__basis" data-stage-basis={row.stageBasis}>{stageCaption(row.stageBasis, row.stageObservedAt, now, row.calendarCaption)}</p>
-                      )}
                       <Link href={`/herbdex/${row.herbId}`} className="gn-open__link">View plant →</Link>
                       <span aria-hidden="true" className="gn-tail" style={{ left: place.tail }} />
                     </div>

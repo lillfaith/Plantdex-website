@@ -11,6 +11,8 @@
 
 ## Decision 1: the standard caption (once, for every note)
 
+> **Update, owner instruction 2026-12-28: the app no longer shows this caption on Home or in the Garden.** Notes show only their headline and text. The captions below are kept as the research record of what each window's source says and how coarse it is.
+
 Under every calendar note the player reads one line built from the record. Month-level sources never read as an observation: it says the season **may be** beginning and, unless the source gives a day, that **no day is known**.
 
 > **The local season may be beginning, though no day is known.** North Carolina reports April to August by month (Vascular Plants of North Carolina). *It reports more than this one stage.* (only for combined flower/fruit proxies)

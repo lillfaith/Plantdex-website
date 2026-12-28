@@ -121,6 +121,7 @@ def md_text(data):
       "One note per opening, offered for up to 72 hours, ending sooner if the window itself ends.")
     A("- Where a record says a **recent sighting is required** (a combined flower/fruit season, or an ambiguous stage), the note also needs the player to have logged that stage in the last 14 days.\n")
     A("## Decision 1: the standard caption (once, for every note)\n")
+    A("> **Update, owner instruction 2026-12-28: the app no longer shows this caption on Home or in the Garden.** Notes show only their headline and text. The captions below are kept as the research record of what each window's source says and how coarse it is.\n")
     A("Under every calendar note the player reads one line built from the record. Month-level sources never read as an observation: it says the season **may be** beginning and, "
       "unless the source gives a day, that **no day is known**.\n")
     A("> **The local season may be beginning, though no day is known.** North Carolina reports April to August by month (Vascular Plants of North Carolina). *It reports more than this one stage.* (only for combined flower/fruit proxies)\n")

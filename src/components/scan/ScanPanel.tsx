@@ -15,7 +15,6 @@ import {
   confirmScan,
   identifyPlant,
   isScanFailure,
-  observedTaxonFields,
   recordScan,
   type ObservationPhoto,
   type ScanResult,
@@ -39,7 +38,7 @@ import { IdentifyTraitsPanel } from './IdentifyTraitsPanel';
 import { ScanCaution } from './ScanCaution';
 import { ScanOutcome } from './ScanOutcome';
 import { SaveToFieldNotes } from './SaveToFieldNotes';
-import { fieldNoteId, newObservationKey } from '@/lib/field-notes-save';
+import { newObservationKey } from '@/lib/field-notes-save';
 import { ScanCollectGate } from './ScanCollectGate';
 import { GuestPreview } from './GuestPreview';
 import { useRouter } from 'next/navigation';
