@@ -34,52 +34,54 @@ function orient(beta: number, gamma: number) {
 }
 
 describe('CardTilt', () => {
-  it('leans with the phone, slides the holographic edge and ticks on a foil tier', async () => {
+  it('leans with the phone and ticks on a foil tier', async () => {
     root = createRoot(el);
-    await act(async () => root!.render(<CardTilt rarity="Rare"><div id="card" /></CardTilt>));
-    expect(el.querySelector('[data-tilt-edge]')).not.toBeNull();
+    await act(async () => root!.render(<CardTilt rarity="Rare"><div className="flip-scene" id="card" /></CardTilt>));
+    expect(el.querySelector('[data-tilt-edge], [data-tilt-enable]')).toBeNull(); // no frame and no button
     await act(async () => orient(40, 0)); // neutral pose
     expect(tick).not.toHaveBeenCalled();
     for (let g = 0; g <= 30; g += 3) await act(async () => orient(40, g));
-    const host = el.querySelector<HTMLElement>('.card-tilt-host')!;
+    const host = el.querySelector<HTMLElement>('.flip-scene')!;
     expect(host.style.transform).toMatch(/rotateY\(/);
     expect(Number(host.style.getPropertyValue('--tilt-x'))).toBeGreaterThan(0);
   });
 
-  it('a Common card leans but has no holographic edge and no ticks', async () => {
+  it('a Common card leans with no ticks', async () => {
     root = createRoot(el);
-    await act(async () => root!.render(<CardTilt rarity="Common"><div /></CardTilt>));
-    expect(el.querySelector('[data-tilt-edge]')).toBeNull();
+    await act(async () => root!.render(<CardTilt rarity="Common"><div className="flip-scene" /></CardTilt>));
     await act(async () => orient(40, 0));
     await act(async () => orient(40, 25));
     expect(tick).not.toHaveBeenCalled();
-    expect(el.querySelector<HTMLElement>('.card-tilt-host')!.style.transform).toMatch(/rotateY/);
+    expect(el.querySelector<HTMLElement>('.flip-scene')!.style.transform).toMatch(/rotateY/);
   });
 
   it('does nothing at all under reduced motion', async () => {
     window.matchMedia = ((q: string) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as typeof window.matchMedia;
     root = createRoot(el);
-    await act(async () => root!.render(<CardTilt rarity="Epic"><div /></CardTilt>));
+    await act(async () => root!.render(<CardTilt rarity="Epic"><div className="flip-scene" /></CardTilt>));
     await act(async () => orient(40, 0));
     await act(async () => orient(40, 25));
-    expect(el.querySelector<HTMLElement>('.card-tilt-host')!.style.transform).toBe('');
+    expect(el.querySelector<HTMLElement>('.flip-scene')!.style.transform).toBe('');
     expect(tick).not.toHaveBeenCalled();
   });
 
-  it('asks first on iOS: no sensor is read until "Tilt the card" is tapped and approved', async () => {
+  it('asks first on iOS: no sensor is read until the player taps the card and approves', async () => {
     (window as unknown as { DeviceOrientationEvent: unknown }).DeviceOrientationEvent = Object.assign(class {}, { requestPermission: async () => 'granted' });
     root = createRoot(el);
-    await act(async () => root!.render(<CardTilt rarity="Rare"><div /></CardTilt>));
+    await act(async () => root!.render(<CardTilt rarity="Rare"><div className="flip-scene" /></CardTilt>));
     await act(async () => orient(40, 0));
     await act(async () => orient(40, 25));
-    expect(el.querySelector<HTMLElement>('.card-tilt-host')!.style.transform).toBe('');
+    expect(el.querySelector<HTMLElement>('.flip-scene')!.style.transform).toBe('');
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 20));
     });
-    await act(async () => el.querySelector<HTMLElement>('[data-tilt-enable]')!.click());
+    expect(el.textContent).not.toMatch(/tilt the card/i);
+    await act(async () => {
+      el.querySelector<HTMLElement>('.flip-scene')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
     await act(async () => orient(40, 0));
     await act(async () => orient(40, 25));
-    expect(el.querySelector<HTMLElement>('.card-tilt-host')!.style.transform).toMatch(/rotateY/);
+    expect(el.querySelector<HTMLElement>('.flip-scene')!.style.transform).toMatch(/rotateY/);
     expect(window.localStorage.getItem('plantdex.card-tilt.v1')).toBe('on');
   });
 });

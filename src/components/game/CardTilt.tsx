@@ -25,7 +25,7 @@ const STORAGE_KEY = 'plantdex.card-tilt.v1';
  * silent. Position is written straight onto the element's custom properties (no React state per frame). Under `prefers-reduced-motion` the wrapper does
  * nothing at all, and the edge and ticks exist only for the tiers that already carry foil (`CARD_FOIL`); a Common card tilts without either.
  *
- * iOS asks first: the sensor is only read after the player taps "Tilt the card" and approves the system prompt (the app's motion usage string says the
+ * iOS asks first: the sensor is only read after the player's first tap on the card (no extra button or label) and the system prompt it raises (the app's motion usage string says the
  * readings stay on the phone). The choice is remembered so a returning player's card simply leans.
  */
 export function CardTilt({ rarity, children }: { rarity: Rarity; children: ReactNode }) {
@@ -62,7 +62,9 @@ export function CardTilt({ rarity, children }: { rarity: Rarity; children: React
 
   useEffect(() => {
     if (!running) return;
-    const node = host.current;
+    const root = host.current;
+    // The lean and the edge belong to the CARD itself (the flip scene), not to the Front/Back controls beneath it.
+    const node = root?.querySelector<HTMLElement>('.flip-scene') ?? root;
     if (!node) return;
     let neutral: { beta: number; gamma: number } | null = null;
     let current: Tilt = { x: 0, y: 0 };
@@ -110,20 +112,9 @@ export function CardTilt({ rarity, children }: { rarity: Rarity; children: React
 
   return (
     <div data-card-tilt="true">
-      <div ref={host} className="card-tilt-host relative will-change-transform" style={{ ['--tilt-x' as string]: 0, ['--tilt-y' as string]: 0, ['--tilt-mag' as string]: 0 }}>
+      <div ref={host} className="card-tilt-host relative" onClick={offer ? () => void enable() : undefined}>
         {children}
-        {holo && <span aria-hidden="true" data-tilt-edge="true" className="card-tilt-edge" />}
       </div>
-      {offer && (
-        <button
-          type="button"
-          onClick={() => void enable()}
-          data-tilt-enable="true"
-          className="tap-44 mx-auto mt-2 flex items-center justify-center rounded-full border border-gold-500/70 px-4 text-xs font-bold text-gold-300 hover:bg-gold-500/15"
-        >
-          Tilt the card
-        </button>
-      )}
     </div>
   );
 }

@@ -5371,27 +5371,14 @@ main [class*='text-gold-plate'][class*='text-4xl'], main p[class*='text-2xl'][cl
 }
 
 
-/*
- * THE TILTING CARD'S HOLOGRAPHIC EDGE (`CardTilt.tsx`). A thin prismatic frame whose colours slide as the phone leans: the gradient is wider than the card
- * and its position follows `--tilt-x`; its strength follows `--tilt-mag`. Only foil tiers mount it. No keyframes: it moves only while the player moves.
- */
-.card-tilt-edge {
-  position: absolute;
-  inset: 0;
-  border-radius: 1.1rem;
-  padding: 3px;
-  pointer-events: none;
-  background: linear-gradient(115deg, #ff6ad5, #ffd54a, #6affc1, #6ac8ff, #c06aff, #ff6ad5);
-  background-size: 300% 100%;
-  background-position: calc(50% + var(--tilt-x, 0) * 50%) 50%;
-  opacity: calc(0.22 + var(--tilt-mag, 0) * 0.78);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  z-index: 3;
+/* THE TILTING CARD (`CardTilt.tsx`): the lean is written inline from the phone's orientation; there is no frame, edge or label, and no keyframes. */
+.card-tilt-host .flip-scene {
+  --tilt-x: 0;
+  --tilt-y: 0;
+  --tilt-mag: 0;
+  position: relative;
+  will-change: transform;
 }
 @media (prefers-reduced-motion: reduce) {
-  .card-tilt-edge { display: none; }
-  .card-tilt-host { transform: none !important; }
+  .card-tilt-host .flip-scene { transform: none !important; }
 }
