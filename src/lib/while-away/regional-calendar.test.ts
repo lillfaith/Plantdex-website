@@ -278,3 +278,12 @@ describe('wording that names a place', () => {
     expect((py.match(/'[A-Z]{2}': '/g) ?? []).length).toBe(Object.keys(STATE_NAMES).length);
   });
 });
+
+describe('Home stays a short line', () => {
+  it('the Home panel never prints a calendar note\'s source-and-precision caption (the Garden\'s opened note carries it)', () => {
+    const panel = readFileSync('src/components/while-away/WhileAwayPanel.tsx', 'utf8');
+    expect(panel).toContain("row.stageBasis !== 'calendar'");
+    const garden = readFileSync('src/components/garden/GardenNotes.tsx', 'utf8');
+    expect(garden).toContain('row.calendarCaption');
+  });
+});

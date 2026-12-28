@@ -109,7 +109,8 @@ function Panel({ mode }: { mode: Exclude<ReturnType<typeof whileAwayMode>, 'off'
                   </span>
                   <span className="mt-[3px] block text-xs leading-tight text-violet-300">{row.commonName}</span>
                   <span className="mt-[3px] block text-[0.8125rem] leading-snug text-violet-100">{homePreviewForRule(row.ruleId, row.note)}</span>
-                  {now !== null && row.stageBasis !== 'season' && stageCaption(row.stageBasis, row.stageObservedAt, now, row.calendarCaption) && row.stageBasis !== 'fixture' && (
+                  {/* A calendar note carries its source and how coarse the date is in the Garden's opened note, not here: Home stays a short line, not a research report. */}
+                  {now !== null && row.stageBasis !== 'season' && row.stageBasis !== 'calendar' && stageCaption(row.stageBasis, row.stageObservedAt, now, row.calendarCaption) && row.stageBasis !== 'fixture' && (
                     <span data-stage-basis={row.stageBasis} className="mt-[3px] block text-xs leading-tight text-violet-300">{stageCaption(row.stageBasis, row.stageObservedAt, now, row.calendarCaption)}</span>
                   )}
                 </span>
