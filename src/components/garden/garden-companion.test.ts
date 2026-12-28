@@ -5,10 +5,12 @@ const panel = readFileSync('src/components/garden/GardenCompanion.tsx', 'utf8').
 const view = readFileSync('src/components/garden/GardenView.tsx', 'utf8');
 
 describe('the bar below the Garden: the common name and a button to the card', () => {
-  it('shows only the plant\'s common name and one link to its card profile', () => {
-    expect(panel.match(/<Link/g)).toHaveLength(1);
-    expect(panel).toContain('href={`/herbdex/${herbId}`}');
+  it('shows only the plant\'s common name; tapping a plant opens its card, so there is no Open card button', () => {
+    expect(panel).not.toContain('<Link');
+    expect(panel).not.toContain('Open card');
     expect(panel).toContain('{commonName}');
+    expect(view).toContain('const openCard = (id: string) => router.push(`/herbdex/${id}`);');
+    expect(view.match(/onClick=\{\(\) => openCard\(herbId\)\}/g)).toHaveLength(2);
     expect(panel).not.toMatch(/<button|d2-btn|onClick|PlantSprite|stage|hint|suggestion|cardNumber/);
   });
   it('is fed the selected plant only', () => {

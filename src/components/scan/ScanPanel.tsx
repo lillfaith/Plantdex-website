@@ -53,6 +53,7 @@ import { integrityVerdict } from '@/lib/screen-signal';
 import { useProviderConsent } from './ProviderConsent';
 import { useFirstScanAgreement } from './useFirstScanAgreement';
 import { FirstScanAgreement } from './FirstScanAgreement';
+import { consentBodyFor } from '@/lib/scan-consent';
 import {
   CAMERA_OFF_NOTICE,
   LOOKUP_NOTICE,
@@ -731,7 +732,17 @@ export function ScanPanel() {
             <FirstScanAgreement
               declined={agreement.declined}
               onDecline={agreement.decline}
-              onAccept={() => agreement.accept()}
+              photoCount={photos.length}
+              sendNotice={consent.required && !(consent.known && consent.accepted) ? [consentBodyFor(process.env.NEXT_PUBLIC_IDENTIFICATION_PROVIDER)] : undefined}
+              onAccept={() => {
+                // ONE acceptance covers both the terms and where the photos go, so a first scan has one page and one checkbox.
+                agreement.accept();
+                if (consent.required && !(consent.known && consent.accepted)) {
+                  consent.accept();
+                  setConsentRequested(false);
+                  void run(photos);
+                }
+              }}
             />
           </div>
         )}

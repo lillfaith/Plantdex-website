@@ -6,6 +6,7 @@ import '@/components/scan/restore-lane2.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { COLLECTIBLE_CARDS, getCollectibleCard, collectibleCardsInDeckOrder } from '@/lib/deck';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { buildGarden, nextStageHint, MASTERY_BY_GARDEN_STAGE } from '@/lib/garden';
@@ -46,6 +47,7 @@ import { PlantingCardReveal } from './PlantingCardReveal';
  * artwork to be the only thing carrying it.
  */
 export function GardenView() {
+  const router = useRouter();
   const { state, ready, masteredCount } = useHerbdex();
 
   const order = collectibleCardsInDeckOrder().map((herb) => herb.id);
@@ -160,6 +162,8 @@ export function GardenView() {
   const scene = Math.min(page ?? (selectedIndex >= 0 ? Math.floor(selectedIndex / BEDS_PER_SCENE) : 0), scenes - 1);
   const onScene = garden.slice(scene * BEDS_PER_SCENE, (scene + 1) * BEDS_PER_SCENE);
   const art = sceneFor(onScene.length);
+  // Tapping a plant in the garden goes straight to its card profile.
+  const openCard = (id: string) => router.push(`/herbdex/${id}`);
   const select = (id: string) => {
     setPicked(id);
     setPage(null);
@@ -261,7 +265,7 @@ export function GardenView() {
                   aria-label={`${herb.commonName}, planted seed, art coming soon`}
                   data-selected={herbId === selectedId ? 'true' : undefined}
                   data-planting={planting === herbId ? 'true' : undefined}
-                  onClick={() => select(herbId)}
+                  onClick={() => openCard(herbId)}
                   style={{ left: `${(bed.foot[0] / SCENE_W) * 100}%`, top: `${(bed.foot[1] / SCENE_H) * 100}%` }}
                 />
               );
@@ -278,7 +282,7 @@ export function GardenView() {
                 aria-label={`${herb.commonName}, ${word}`}
                 data-selected={selected ? 'true' : undefined}
                 data-planting={planting === herbId ? 'true' : undefined}
-                onClick={() => select(herbId)}
+                onClick={() => openCard(herbId)}
                 style={{
                   left: `${(bed.foot[0] / SCENE_W) * 100}%`,
                   top: `${(bed.foot[1] / SCENE_H) * 100}%`,
