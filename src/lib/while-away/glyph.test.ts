@@ -74,13 +74,22 @@ describe('Home shows no Source line, but the citation stays in the data', () => 
   });
 });
 
-describe('the five exact Home descriptions, by rule id', () => {
+describe('the exact Home descriptions, by rule id', () => {
   const EXPECTED: Record<string, string> = {
     '1-rain_onset-flower': 'Yellow flower heads can close in rain.',
     '1-rain_onset-mature_seed': 'Mature seed parachutes can fold inward when wet.',
     '9-sunset-leaf': 'Heart-shaped leaflets can fold after sunset.',
     '21-local_morning-flower': 'Blue flowers often open in the morning.',
     '73-overcast_onset-flower': 'Its striped flowers can close under clouds.',
+    '9-overcast_onset-leaf': 'Heart-shaped leaflets can fold under cloud.',
+    '13-rain_onset-flower': 'Tiny white flowers can close in rain.',
+    '14-rain_onset-mature_seed': 'Wet seeds can gain a sticky gel coat.',
+    '65-local_morning-flower': 'Flowers can open above the water by morning.',
+    '73-sunset-flower': 'Striped flowers can fold shut after sunset.',
+    '80-sunset-leaf': 'Leaflets can fold together after dusk.',
+    '102-overcast_onset-flower': 'Blooms can close early under cloud.',
+    '102-sunset-flower': 'Blooms often fold shut after sunset.',
+    '126-local_morning-flower': 'A new flower can open by morning.',
   };
 
   it('serves exactly the supplied text for each rule, and keeps the Dandelion variants separate', () => {

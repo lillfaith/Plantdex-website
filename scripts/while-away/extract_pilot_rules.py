@@ -4,7 +4,7 @@
     python3 scripts/while-away/extract_pilot_rules.py            # check that pilot-rules.json is current
     python3 scripts/while-away/extract_pilot_rules.py --write    # regenerate it
 
-All 201 records are validated structurally; only the five pilot rules are copied into the app bundle.
+All 201 records are validated structurally; only the player-facing rules are copied into the app bundle.
 The other 196 stay in docs/while-away/ and are never read at runtime (they are inactive by construction).
 """
 import json, re, sys
@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "docs/while-away/notification-rules.source.json"
 OUT = ROOT / "src/lib/while-away/pilot-rules.json"
-PILOT = ["9-sunset-leaf", "21-local_morning-flower", "73-overcast_onset-flower", "1-rain_onset-flower", "1-rain_onset-mature_seed"]
+PILOT = ["1-rain_onset-flower", "1-rain_onset-mature_seed", "9-overcast_onset-leaf", "9-sunset-leaf", "13-rain_onset-flower", "14-rain_onset-mature_seed", "21-local_morning-flower", "65-local_morning-flower", "73-overcast_onset-flower", "73-sunset-flower", "80-sunset-leaf", "102-overcast_onset-flower", "102-sunset-flower", "126-local_morning-flower"]
 REQUIRED = ["rule_id", "card_id", "plant", "catalog_taxon", "source_taxon", "trigger", "user_elements", "event_condition", "eligibility",
             "signal_data", "evidence_window", "priority", "ttl_hours", "notification", "source_title", "source_url", "evidence_type",
             "publish_status", "implementation_notes", "headline", "expanded_action", "action_target"]
@@ -60,7 +60,7 @@ def main():
     if missing:
         print("missing pilot rules:", missing)
         return 1
-    out = {"schema_version": 1, "note": "TEST pilot allowlist. Extracted by scripts/while-away/extract_pilot_rules.py. All rows are draft_review.",
+    out = {"schema_version": 1, "note": "TEST pilot allowlist. Extracted by scripts/while-away/extract_pilot_rules.py. Source rows are draft_review; the app approves them by id in rules.ts.",
            "rules": [{k: by_id[i][k] for k in KEEP} for i in PILOT]}
     text = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
     if "--write" in sys.argv:

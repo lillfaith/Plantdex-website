@@ -33,11 +33,20 @@ export interface WhileAwayRule {
 }
 
 export const PILOT_RULE_IDS = [
-  '9-sunset-leaf',
-  '21-local_morning-flower',
-  '73-overcast_onset-flower',
   '1-rain_onset-flower',
   '1-rain_onset-mature_seed',
+  '9-overcast_onset-leaf',
+  '9-sunset-leaf',
+  '13-rain_onset-flower',
+  '14-rain_onset-mature_seed',
+  '21-local_morning-flower',
+  '65-local_morning-flower',
+  '73-overcast_onset-flower',
+  '73-sunset-flower',
+  '80-sunset-leaf',
+  '102-overcast_onset-flower',
+  '102-sunset-flower',
+  '126-local_morning-flower',
 ] as const;
 
 export const PILOT_RULES: readonly WhileAwayRule[] = (pilot.rules as unknown as WhileAwayRule[]).filter((rule) =>
@@ -45,7 +54,7 @@ export const PILOT_RULES: readonly WhileAwayRule[] = (pilot.rules as unknown as 
 );
 
 /** Bumped when pilot wording or rules change, so a stored snapshot from older content is not reused. */
-export const CONTENT_VERSION = 'pilot-4';
+export const CONTENT_VERSION = 'pilot-5';
 
 /**
  * OWNER REVIEW DECISIONS, BY RULE ID. The five pilot rules' wording is approved; the other 196 are not in the bundle at all.
@@ -54,12 +63,21 @@ export const CONTENT_VERSION = 'pilot-4';
  * feed asks `playerFacingRules`, which is why a draft rule cannot appear there however good the weather and the plant stage are.
  */
 export const RULE_REVIEWS: Readonly<Record<string, 'approved'>> = Object.freeze({
-  // Wording approved by the owner. The notes stay CONDITIONAL ("can", "often"): the stage behind them is a printed-season hint unless the player has logged a recent sighting.
-  '9-sunset-leaf': 'approved',
-  '21-local_morning-flower': 'approved',
-  '73-overcast_onset-flower': 'approved',
+  // Owner decision 2026-12: the sunset, morning, rain and overcast rules from the reviewed table are ACTIVE. Notes stay conditional ("can", "often").
   '1-rain_onset-flower': 'approved',
   '1-rain_onset-mature_seed': 'approved',
+  '9-overcast_onset-leaf': 'approved',
+  '9-sunset-leaf': 'approved',
+  '13-rain_onset-flower': 'approved',
+  '14-rain_onset-mature_seed': 'approved',
+  '21-local_morning-flower': 'approved',
+  '65-local_morning-flower': 'approved',
+  '73-overcast_onset-flower': 'approved',
+  '73-sunset-flower': 'approved',
+  '80-sunset-leaf': 'approved',
+  '102-overcast_onset-flower': 'approved',
+  '102-sunset-flower': 'approved',
+  '126-local_morning-flower': 'approved',
 });
 
 export function isPlayerFacing(rule: Pick<WhileAwayRule, 'rule_id'>): boolean {
@@ -73,7 +91,7 @@ export function playerFacingRules(rules: readonly WhileAwayRule[]): WhileAwayRul
 /** The stage a rule needs is the end of its id: `9-sunset-leaf` needs a leaf-stage plant. */
 export function ruleStage(rule: Pick<WhileAwayRule, 'rule_id'>): FieldStage {
   const id = rule.rule_id;
-  if (id.endsWith('-mature_seed')) return 'mature_seed';
+  if (id.endsWith('-mature_seed') || id.endsWith('-mature_cone')) return 'mature_seed';
   if (id.endsWith('-leaf')) return 'leaf';
   if (id.endsWith('-flower')) return 'flower';
   throw new Error(`unsupported stage in ${id}`);
@@ -90,6 +108,15 @@ export const HOME_PREVIEWS: Readonly<Record<string, string>> = {
   '9-sunset-leaf': 'Heart-shaped leaflets can fold after sunset.',
   '21-local_morning-flower': 'Blue flowers often open in the morning.',
   '73-overcast_onset-flower': 'Its striped flowers can close under clouds.',
+  '9-overcast_onset-leaf': 'Heart-shaped leaflets can fold under cloud.',
+  '13-rain_onset-flower': 'Tiny white flowers can close in rain.',
+  '14-rain_onset-mature_seed': 'Wet seeds can gain a sticky gel coat.',
+  '65-local_morning-flower': 'Flowers can open above the water by morning.',
+  '73-sunset-flower': 'Striped flowers can fold shut after sunset.',
+  '80-sunset-leaf': 'Leaflets can fold together after dusk.',
+  '102-overcast_onset-flower': 'Blooms can close early under cloud.',
+  '102-sunset-flower': 'Blooms often fold shut after sunset.',
+  '126-local_morning-flower': 'A new flower can open by morning.',
 };
 
 /**

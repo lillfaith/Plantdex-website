@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { normalizeObservations, stationInfo } from '../../../supabase/functions/weather-observations/nws';
 import { eligibleEvents, type AwayContext, type OwnedCard, type StageEvidence } from './engine';
 import { fixtureContext } from './fixtures';
-import { isPlayerFacing, PILOT_RULES, playerFacingRules, RULE_REVIEWS } from './rules';
+import { isPlayerFacing, PILOT_RULE_IDS, PILOT_RULES, playerFacingRules, RULE_REVIEWS } from './rules';
 import { HOUR, weatherForRules, type StationFeed } from './station-weather';
 
 /**
@@ -66,9 +66,9 @@ describe('the same real readings, with and without what the rule needs', () => {
 });
 
 describe('draft rules stay out of the player-facing feed', () => {
-  it('exactly the five owner-approved pilot rules are player-facing, and nothing else can be', () => {
-    expect(Object.keys(RULE_REVIEWS).sort()).toEqual(['1-rain_onset-flower', '1-rain_onset-mature_seed', '21-local_morning-flower', '73-overcast_onset-flower', '9-sunset-leaf']);
-    expect(playerFacingRules(PILOT_RULES)).toHaveLength(5);
+  it('exactly the owner-approved pilot rules are player-facing, and nothing else can be', () => {
+    expect(Object.keys(RULE_REVIEWS).sort()).toEqual([...PILOT_RULE_IDS].sort());
+    expect(playerFacingRules(PILOT_RULES)).toHaveLength(PILOT_RULES.length);
     expect(isPlayerFacing({ rule_id: '2-not-a-rule' })).toBe(false);
   });
 
