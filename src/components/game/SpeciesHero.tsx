@@ -3,12 +3,9 @@
 import type { Herb } from '@/lib/types';
 import type { MasteryStage } from '@/lib/mastery';
 import { MASTERY_STAGE_LABEL, MASTERY_STAGES } from '@/lib/mastery';
-import { traitLabel } from '@/lib/trait-labels';
-import { findTerm } from '@/lib/glossary';
 import { growCtaLabel } from '@/lib/grow-track';
 import Link from 'next/link';
 import { cardLabel } from '@/lib/collection';
-import { LEAF_ASPECT, pixelLeaf } from '@/lib/pixel-art';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { CardFlip } from '../herbdex/CardFlip';
 import { CardSparkles } from './CardSparkles';
@@ -26,8 +23,8 @@ import type { SpriteStage } from '@/lib/plant-sprites';
  * The ORIGINAL live presentation, with the modern logic kept underneath it. Top: the collectible at the V1.2 centred
  * proportions with the small Front / Back / Enlarge controls beneath it (never shrunk to make room for them). Under it, the
  * original plum character panel: the companion on its floating island, rarity and mastery as colour, the three-stage growth
- * strip, ONE next action, then the traditional uses AS PRINTED (three tiles, with the whole printed list one tap away) and the
- * way into the full profile.
+ * strip and ONE next action. The traditional-uses tiles, the shortcut links and the "Explore full plant profile" button were removed (owner, 2026-12): the
+ * profile tabs sit directly below.
  *
  * Nothing here is invented or reworded: every figure is read from the card and from the collection records, trait names come
  * from `traitLabel`, and printed warnings (`children`) sit directly under the identity, above the uses, never behind a control.
@@ -59,7 +56,6 @@ export function SpeciesHero({
   const discoveredAt = state.discoveries[herb.id];
   const mastered = discovered && stage === 'mastered';
   const reachedIndex = discovered && stage ? MASTERY_STAGES.indexOf(stage) : -1;
-  const traits = herb.back.healingTraits;
   const label = discovered && stage ? growCtaLabel(stage) : null;
   const action = !discovered || !stage
     ? null
@@ -178,65 +174,6 @@ export function SpeciesHero({
 
         {/* Printed warnings and corrections: directly under the identity, above the uses, never collapsed. */}
         {children && <div className="mt-4">{children}</div>}
-
-        {/* Medicinal (traditional) uses: the tiles first, the WHOLE printed list one tap away. Framed as tradition once. */}
-        {traits.length > 0 && (
-          <section data-testid="hero-traditional-uses" aria-labelledby="pd-uses" className="mt-5">
-            <h2 id="pd-uses" className="flex items-center gap-1.5 text-[0.72rem] font-extrabold tracking-[0.14em] text-botanical-200 uppercase">
-              <PlantdexIcon name="leaves" className="text-sm" />
-              Traditional Uses
-            </h2>
-            <ul className="uses-tiles mt-1.5 grid grid-cols-3 overflow-hidden rounded-2xl">
-              {traits.slice(0, 3).map((trait) => (
-                <li key={trait} className="flex flex-col items-center gap-1 px-1.5 py-2.5 text-center">
-                  <span
-                    aria-hidden="true"
-                    className="block w-[22px]"
-                    style={{ aspectRatio: LEAF_ASPECT, backgroundImage: pixelLeaf(), backgroundSize: '100% 100%', imageRendering: 'pixelated' }}
-                  />
-                  <span className="text-xs leading-tight font-bold text-botanical-50">{trait}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-1.5 text-center text-[0.8rem] text-pink-accent/90 italic">Traditional use, not proven treatment.</p>
-
-            <details className="mt-2 rounded-2xl border border-violet-600/40 bg-plum-950/30 px-3">
-              <summary className="tap-44 flex cursor-pointer items-center justify-between text-sm font-bold text-violet-100">
-                All {traits.length} printed Healing Traits
-                <span aria-hidden="true" className="text-violet-300">&rsaquo;</span>
-              </summary>
-              <p className="pb-1 text-[0.8rem] text-violet-200">As printed on the card. Not advice to use any plant.</p>
-              <ul className="divide-y divide-violet-700/40 pb-2">
-                {traits.map((trait) => {
-                  const name = traitLabel(trait);
-                  const def = findTerm(name)?.short;
-                  return (
-                    <li key={trait} className="py-2">
-                      <span className="block text-sm font-bold text-violet-50">{name}</span>
-                      {def && <span className="block text-[0.8rem] text-violet-200">{def}</span>}
-                    </li>
-                  );
-                })}
-              </ul>
-            </details>
-          </section>
-        )}
-
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm font-bold">
-          {discovered && (
-            <>
-              <Link href="/garden" className="tap-44 inline-flex items-center text-gold-300 underline underline-offset-4">See in Garden</Link>
-              <Link href="/journal" className="tap-44 inline-flex items-center text-gold-300 underline underline-offset-4">Field Journal</Link>
-            </>
-          )}
-          <a href="#safety" className="tap-44 inline-flex items-center text-violet-50 underline underline-offset-4">Safety notes</a>
-        </div>
-
-        <a href="#field-identification" className="profile-cta mt-3 flex min-h-14 items-center justify-center gap-2.5 rounded-full px-5 text-[0.95rem] font-extrabold tracking-[0.03em] text-white">
-          <PlantdexIcon name="learn" className="text-xl" />
-          Explore full plant profile
-          <span aria-hidden="true">&rarr;</span>
-        </a>
       </section>
     </>
   );

@@ -1,11 +1,10 @@
 import type { IconName } from '../icons/PlantdexIcon';
-import Link from 'next/link';
 import type { Herb } from '@/lib/types';
 import { BACK_SECTION_LABEL } from '@/lib/deck';
 import { ArtTile, HerbalPanel, PixelIcon, TraitList } from './HerbalVisuals';
 import { PREP_ART, artFor, illustration } from '@/lib/pixel-icons';
 import { ProvenanceChip } from '../game/Provenance';
-import { glossaryForCard, traitLabel } from '@/lib/trait-labels';
+import { traitLabel } from '@/lib/trait-labels';
 import { evidenceFor, STANDING_LABEL } from '@/lib/trait-evidence';
 import { isFieldCard } from '@/lib/field-cards';
 import { MICRO_LABEL } from '../ui/accents';
@@ -137,20 +136,12 @@ export function PreparationsSection({ herb }: { herb: Herb }) {
               <PixelIcon uri={illustration(artFor(PREP_ART, prep))} size={24} />
               <span className="herbal-tile-word">{prep}</span>
               {/* The guide link and its "?" definition sit together on one short row at the foot of the tile. */}
-              {(entry?.guide || hasDefinition) && (
+              {hasDefinition && (
                 <span
                   data-testid="prep-guide-row"
                   className="mt-auto flex min-h-5 items-center justify-center gap-1.5 [&>button]:ml-0"
                 >
-                  {entry?.guide && (
-                    <Link
-                      href={`/learn/preparations#${entry.guide}`}
-                      className="inline-flex min-h-5 items-center whitespace-nowrap text-[0.72rem] [overflow-wrap:normal] font-semibold text-violet-200 underline underline-offset-2 hover:text-gold-300"
-                    >
-                      Guide
-                    </Link>
-                  )}
-                  <GlossaryTermLink word={prep} />
+                  <GlossaryTermLink word={prep} guideHref={entry?.guide ? `/learn/preparations#${entry.guide}` : undefined} />
                 </span>
               )}
             </li>
@@ -170,29 +161,8 @@ export function HealingTraitsSection({ herb }: { herb: Herb }) {
         {/* The framing ("traditional use, not proven treatment") is stated once, in the profile's Medicinal uses summary. */}
         <TraitList traits={traits} render={(trait) => <Term>{traitLabel(trait)}</Term>} />
         <TraitEvidenceNote herb={herb} />
-        <TermsOnCard herb={herb} />
       </div>
     </HerbalPanel>
-  );
-}
-
-/** Existing glossary definitions, only for words printed on this card. Short inline, long expandable. */
-function TermsOnCard({ herb }: { herb: Herb }) {
-  const terms = glossaryForCard(herb);
-  if (!terms.length) return null;
-  return (
-    <div data-testid="terms-on-card" className="space-y-1.5">
-      <p className={`${MICRO_LABEL} text-violet-200`}>Words on this card</p>
-      {terms.map((t) => (
-        <details key={t.id} className="rounded-lg border border-violet-700/60 bg-plum-800/45 px-3 py-2">
-          <summary className="cursor-pointer text-sm font-bold text-violet-50">
-            {t.term}
-            <span className="block text-xs font-normal text-violet-200">{t.short}</span>
-          </summary>
-          <p className="mt-2 text-xs leading-relaxed text-violet-200">{t.long}</p>
-        </details>
-      ))}
-    </div>
   );
 }
 

@@ -93,16 +93,13 @@ describe('Preparations and Usable Parts', () => {
     expect(css).toMatch(/\.herbal-pair\s*\{[^}]*flex-wrap:\s*wrap/);
   });
 
-  it('puts the "?" directly beside the Guide link, on one row, and not beside the word', () => {
+  it('has no Guide link in a tile: the "?" opens a popup instead, and the popup carries the way to the full guide', () => {
     const el = mount(<PartsAndPreparations herb={herb('hypericum-perforatum')} />);
     const rows = [...el.querySelectorAll('[data-testid="prep-guide-row"]')];
     expect(rows.length).toBeGreaterThan(0);
-    const both = rows.filter((row) => row.querySelector(':scope > a') && row.querySelector(':scope > button'));
-    expect(both.length, 'Infusion has both a guide and a definition').toBeGreaterThan(0);
-    for (const row of both) {
-      // The definition's <dialog> is the button's own sibling and is not drawn until opened.
-      const kids = [...row.children].map((c) => c.tagName);
-      expect(kids).toEqual(['A', 'BUTTON', 'DIALOG']);
+    for (const row of rows) {
+      expect(row.querySelector(':scope > a')).toBeNull();
+      expect([...row.children].map((c) => c.tagName)).toEqual(['BUTTON', 'DIALOG']);
     }
     // The word itself carries no "?" any more.
     for (const word of el.querySelectorAll('.herbal-tile-grid--preps .herbal-tile-word')) {
@@ -110,10 +107,11 @@ describe('Preparations and Usable Parts', () => {
     }
   });
 
-  it('keeps every guide link a real link to its preparation guide', () => {
-    const el = mount(<PartsAndPreparations herb={dandelion} />);
-    const hrefs = [...el.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+  it('keeps the full preparation guide one tap inside the popup, never as a link that leaves the page from the tile', () => {
+    const el = mount(<PartsAndPreparations herb={herb('hypericum-perforatum')} />);
+    const hrefs = [...el.querySelectorAll('dialog a')].map((a) => a.getAttribute('href'));
     expect(hrefs).toContain('/learn/preparations#infusion');
+    expect([...el.querySelectorAll('[data-testid="prep-guide-row"] > a')]).toHaveLength(0);
   });
 
   it('never splits a word: tile words opt out of the reading skin\'s anywhere-wrapping', () => {

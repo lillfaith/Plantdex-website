@@ -10,7 +10,7 @@ import { findTerm } from '@/lib/glossary';
  * Renders nothing extra when the word is not in the glossary, so plant pages can wrap any
  * card wording safely and terms can be added later without touching the plant pages.
  */
-export function GlossaryTermLink({ word }: { word: string }) {
+export function GlossaryTermLink({ word, guideHref }: { word: string; guideHref?: string }) {
   const term = findTerm(word);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -45,6 +45,11 @@ export function GlossaryTermLink({ word }: { word: string }) {
         <p className="mt-2 text-sm font-semibold text-violet-100">{term.short}</p>
         <p className="mt-2 text-sm leading-relaxed text-violet-200">{term.long}</p>
         <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
+          {guideHref && (
+            <Link href={guideHref} className="text-xs font-semibold text-gold-300 underline underline-offset-2 hover:text-gold-400">
+              Read the full guide →
+            </Link>
+          )}
           <Link
             href="/learn/glossary"
             className="text-xs font-semibold text-violet-300 underline underline-offset-2 hover:text-gold-400"

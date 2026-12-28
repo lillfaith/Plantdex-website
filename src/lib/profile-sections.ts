@@ -49,7 +49,7 @@ export const PROFILE_SECTION_IDS = [
 export type ProfileSectionId = (typeof PROFILE_SECTION_IDS)[number];
 
 /**
- * THE FOUR TABS OF THE EXPANDED PROFILE, in the order they appear, owner-approved. Field
+ * THE THREE TABS OF THE EXPANDED PROFILE (the old Progress tab was folded into Challenges, owner 2026-12: the two read as redundant), in the order they appear, owner-approved. Field
  * Identification is first in the bar (the Herbalism tab is the one OPEN by default, see `defaultTabFor`); it supersedes the earlier
  * "traditional use first" sandwich. `label` is the full heading (shown inside each panel); `short` is the tab-button text on a phone. `hash` is the native anchor that opens the tab, so the
  * Learn library and the card view can deep-link to it with no extra route.
@@ -58,7 +58,6 @@ export const PROFILE_TABS = [
   { id: 'field-identification', label: 'Field Identification', short: 'Identify' },
   { id: 'herbal-knowledge', label: 'Herbal Knowledge', short: 'Herbalism' },
   { id: 'mastery-challenges', label: 'Mastery Challenges', short: 'Challenges' },
-  { id: 'your-progress', label: 'Your Progress', short: 'Progress' },
 ] as const;
 export type ProfileTabId = (typeof PROFILE_TABS)[number]['id'];
 
@@ -191,10 +190,10 @@ export const PROFILE_SECTIONS: readonly ProfileSection[] = [
   },
   {
     id: 'sightings',
-    tab: 'your-progress',
+    tab: 'mastery-challenges',
     measure: 'wide',
     requires: 'discovered',
-    rationale: 'Your own record of the plant. Only meaningful once it has been found.',
+    rationale: 'Your own record of the plant (the field log), under its challenges. Only meaningful once it has been found.',
   },
 ];
 

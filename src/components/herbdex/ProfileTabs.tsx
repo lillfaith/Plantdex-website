@@ -28,15 +28,17 @@ import { SourcesSection } from './SourcesSection';
 import { FieldNoteSources } from '../ui/FieldNoteSources';
 import { TrailStopNote } from '../quests/TrailStopNote';
 import { MySightings } from '../journal/MySightings';
-import { LookalikeCompare, ReferencePhotos, RegionalReferenceCredits } from './ReferencePhotos';
-import { JourneyPanel, LockedJourney } from './JourneyPanels';
+import { HerbalPhotos, LookalikeCompare, ReferencePhotos, RegionalReferenceCredits } from './ReferencePhotos';
+import { referenceImagesFor, regionalPhotosEnabled } from '@/lib/reference-images';
+import { fieldNotesFor } from '@/lib/card-field-notes';
+import { LockedJourney } from './JourneyPanels';
 import { HabitatChips } from '../game/HabitatChip';
 import { HerbalHero, PixelIcon } from './HerbalVisuals';
 import { traitBadge, type TraitGlyph } from '@/lib/pixel-icons';
 import { USE_LABEL } from '@/lib/deck';
 
 /**
- * THE EXPANDED PROFILE: FOUR TABS, ONE PAGE, ONE SET OF DATA.
+ * THE EXPANDED PROFILE: THREE TABS, ONE PAGE, ONE SET OF DATA.
  *
  * Field Identification is first in the bar; the Herbalism tab is the one OPEN by default (see `defaultTabFor`). Every panel stays MOUNTED and the
  * inactive ones are merely `hidden`: the Mastery panel owns the knowledge-check dialog, and
@@ -117,7 +119,6 @@ const PLACEHOLDER: Record<ProfileTabId, string> = {
   'herbal-knowledge':
     'Traditional uses, compounds, preparations and taste unlock when you find this plant. The safety information above and the identification guide are always open.',
   'mastery-challenges': 'Find this plant to start its mastery journey.',
-  'your-progress': 'Find this plant to start its journal and progress.',
 };
 
 /** Anchors that live inside a tab open that tab too: the growth button points at the track. */
@@ -195,7 +196,7 @@ export function ProfileTabs({ herb, access }: { herb: Herb; access: ProfileAcces
       <div
         role="tablist"
         aria-label="Plant profile"
-        className="grid grid-cols-4 gap-1 border-b border-violet-700"
+        className="grid grid-cols-3 gap-1 border-b border-violet-700"
       >
         {PROFILE_TABS.map((tab, index) => {
           const selected = tab.id === active;
@@ -255,7 +256,11 @@ export function ProfileTabs({ herb, access }: { herb: Herb; access: ProfileAcces
             {tab.id === 'herbal-knowledge' && access !== 'locked' && (
               /* The card's own use categories, drawn as the card's circular badges. */
               <div className="space-y-2">
-                <HerbalHero herb={herb} />
+                {regionalPhotosEnabled() && referenceImagesFor(herb.id).length > 0 ? (
+                  <HerbalPhotos herb={herb} description={fieldNotesFor(herb)?.habitat ?? null} />
+                ) : (
+                  <HerbalHero herb={herb} />
+                )}
                 <div className="flex items-start gap-2 px-1">
                   {/* The name is already the page's heading (D2.3.1): not repeated here. */}
                   <ul
@@ -277,24 +282,13 @@ export function ProfileTabs({ herb, access }: { herb: Herb; access: ProfileAcces
                 </div>
               </div>
             )}
-            {tab.id === 'your-progress' && access === 'discovered' && (
-              /* Stages, dates, next step and the account-wide XP; no per-plant level is invented. */
-              <JourneyPanel herb={herb} />
-            )}
             {/* The field goal this plant counts toward (the Georgia trail, when it is available): part of the plant's progress, not a banner above the card. */}
-            {tab.id === 'your-progress' && <TrailStopNote herbId={herb.id} />}
-            {tab.id === 'your-progress' && access !== 'discovered' && (
-              <LockedJourney
-                herb={herb}
-                heading="Your journey starts here"
-                line="Your journal, XP and progress begin with your first sighting of this plant."
-              />
-            )}
+            {tab.id === 'mastery-challenges' && <TrailStopNote herbId={herb.id} />}
             {tab.id === 'mastery-challenges' && access !== 'discovered' && (
               <LockedJourney
                 herb={herb}
                 heading="Master this plant"
-                line="Find it, learn its card, then see it again. Each stage grows it in your Garden."
+                line="Find it, learn its card, then see it again. Each stage grows it in your Garden. Your field log and progress start with your first sighting."
               />
             )}
             {rows.map((row) => {

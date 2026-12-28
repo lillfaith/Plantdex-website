@@ -15,19 +15,17 @@ import {
 const order = PROFILE_SECTIONS.map((section) => section.id);
 const at = (id: ProfileSectionId) => order.indexOf(id);
 
-describe('profile structure (four tabs, Field Identification first)', () => {
-  it('has the four approved tabs in order, and Field Identification is first', () => {
+describe('profile structure (three tabs, Field Identification first)', () => {
+  it('has the three approved tabs in order, and Field Identification is first', () => {
     expect(PROFILE_TABS.map((tab) => tab.id)).toEqual([
       'field-identification',
       'herbal-knowledge',
       'mastery-challenges',
-      'your-progress',
     ]);
     expect(PROFILE_TABS.map((tab) => tab.label)).toEqual([
       'Field Identification',
       'Herbal Knowledge',
       'Mastery Challenges',
-      'Your Progress',
     ]);
   });
 

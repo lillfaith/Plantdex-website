@@ -192,3 +192,33 @@ export function RegionalReferenceCredits({ herb }: { herb: Herb }) {
     </section>
   );
 }
+
+/**
+ * THE HERBALISM TAB'S OPENING: the same two iNaturalist photographs the Identify tab shows (a whole plant and a close-up, CC0 and credited),
+ * in place of the crop of the card's own front photo, with a one-line description from the plant's field notes when it has one. Renders nothing
+ * when the library holds no images or the build does not show them, and the caller then falls back to the card photo.
+ */
+export function HerbalPhotos({ herb, description }: { herb: Herb; description?: string | null }) {
+  const images = regionalPhotosEnabled() ? referenceImagesFor(herb.id).slice(0, 2) : [];
+  if (images.length === 0) return null;
+  return (
+    <section aria-label={`${herb.commonName} photographs`} data-herbal-photos="true" className="space-y-2">
+      <ul className="grid grid-cols-2 gap-2">
+        {images.map((image) => (
+          <li key={image.path} className="min-w-0">
+            <span className="block bg-white p-1 shadow-[2px_2px_0_rgba(59,38,22,0.35)]">
+              <Image src={assetPath(image.path)} alt={image.alt} width={image.width} height={image.height} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            </span>
+            <p className="mt-1 text-[0.72rem] leading-snug text-violet-300">
+              {ROLE_LABEL[image.role]} &middot; {image.photographer ?? 'iNaturalist contributor'} &middot;{' '}
+              <a href={image.licenseUrl} rel="noreferrer" className="underline underline-offset-2">
+                {image.license}
+              </a>
+            </p>
+          </li>
+        ))}
+      </ul>
+      {description && <p className="px-1 text-sm leading-snug text-violet-100">{description}</p>}
+    </section>
+  );
+}
