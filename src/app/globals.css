@@ -5371,14 +5371,78 @@ main [class*='text-gold-plate'][class*='text-4xl'], main p[class*='text-2xl'][cl
 }
 
 
-/* THE TILTING CARD (`CardTilt.tsx`): the lean is written inline from the phone's orientation; there is no frame, edge or label, and no keyframes. */
+/*
+ * THE TILTING CARD (`CardTilt.tsx`): the lean is written inline from the phone's orientation. On foil tiers four foil edges sit inside the card's own box
+ * and each is lit only while ITS side is tipped toward the viewer (`--edge-l/r/t/b`, 0 below the threshold in `card-tilt.ts`), like the bevel of a real
+ * holographic card. Each side is a thin prismatic ring (`i`) faded out toward the far corners by its wrapper's mask, and its colours slide with the tilt.
+ * No keyframes: it moves only while the player moves.
+ */
 .card-tilt-host .flip-scene {
   --tilt-x: 0;
   --tilt-y: 0;
   --tilt-mag: 0;
+  --edge-l: 0;
+  --edge-r: 0;
+  --edge-t: 0;
+  --edge-b: 0;
   position: relative;
   will-change: transform;
 }
+.holo-edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+.holo-side {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.holo-side > i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: var(--radius-card);
+  padding: 3px;
+  background: linear-gradient(115deg, #ff6ad5, #ffd54a, #6affc1, #6ac8ff, #c06aff, #ff6ad5, #ffd54a, #6affc1);
+  background-size: 300% 300%;
+  background-position: calc(50% + var(--tilt-x, 0) * 50%) calc(50% + var(--tilt-y, 0) * 50%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.55));
+}
+.holo-side-l {
+  opacity: var(--edge-l, 0);
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 18%, transparent 46%);
+  mask-image: linear-gradient(to right, #000 0, #000 18%, transparent 46%);
+}
+.holo-side-r {
+  opacity: var(--edge-r, 0);
+  -webkit-mask-image: linear-gradient(to left, #000 0, #000 18%, transparent 46%);
+  mask-image: linear-gradient(to left, #000 0, #000 18%, transparent 46%);
+}
+.holo-side-t {
+  opacity: var(--edge-t, 0);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 12%, transparent 34%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 12%, transparent 34%);
+}
+.holo-side-b {
+  opacity: var(--edge-b, 0);
+  -webkit-mask-image: linear-gradient(to top, #000 0, #000 12%, transparent 34%);
+  mask-image: linear-gradient(to top, #000 0, #000 12%, transparent 34%);
+}
 @media (prefers-reduced-motion: reduce) {
+  .holo-edge { display: none; }
   .card-tilt-host .flip-scene { transform: none !important; }
 }

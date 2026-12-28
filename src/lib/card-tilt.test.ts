@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BAND_STOPS, MIN_TICK_GAP_MS, bandStop, leanDegrees, shouldTick, smooth, tiltFromOrientation } from './card-tilt';
+import { BAND_STOPS, EDGE_APPEARS_AT, EDGE_FULL_AT, edgeSides, MIN_TICK_GAP_MS, bandStop, leanDegrees, shouldTick, smooth, tiltFromOrientation } from './card-tilt';
 
 describe('card tilt maths', () => {
   it('measures from the first pose, however the phone is held', () => {
@@ -28,5 +28,34 @@ describe('card tilt maths', () => {
     const lean = leanDegrees({ x: 1, y: -1 });
     expect(Math.abs(lean.rotateX)).toBeLessThanOrEqual(12);
     expect(Math.abs(lean.rotateY)).toBeLessThanOrEqual(12);
+  });
+});
+
+describe('edgeSides', () => {
+  it('has no edge while the card is held roughly level', () => {
+    expect(edgeSides({ x: 0, y: 0 })).toEqual({ left: 0, right: 0, top: 0, bottom: 0 });
+    expect(edgeSides({ x: EDGE_APPEARS_AT - 0.01, y: -(EDGE_APPEARS_AT - 0.01) })).toEqual({ left: 0, right: 0, top: 0, bottom: 0 });
+  });
+
+  it('lights only the sides tipped toward the viewer, matching the lean direction', () => {
+    const tilt = { x: 0.8, y: -0.8 };
+    const lean = leanDegrees(tilt);
+    // rotateY > 0 swings the LEFT side toward the viewer; rotateX > 0 swings the BOTTOM toward the viewer.
+    expect(lean.rotateY).toBeGreaterThan(0);
+    expect(lean.rotateX).toBeGreaterThan(0);
+    const sides = edgeSides(tilt);
+    expect(sides.left).toBe(1);
+    expect(sides.bottom).toBe(1);
+    expect(sides.right).toBe(0);
+    expect(sides.top).toBe(0);
+    const mirrored = edgeSides({ x: -0.8, y: 0.8 });
+    expect(mirrored).toEqual({ left: 0, right: 1, top: 1, bottom: 0 });
+  });
+
+  it('rises smoothly between the thresholds', () => {
+    const mid = edgeSides({ x: (EDGE_APPEARS_AT + EDGE_FULL_AT) / 2, y: 0 }).left;
+    expect(mid).toBeGreaterThan(0);
+    expect(mid).toBeLessThan(1);
+    expect(edgeSides({ x: EDGE_FULL_AT, y: 0 }).left).toBe(1);
   });
 });

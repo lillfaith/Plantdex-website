@@ -43,6 +43,9 @@ describe('CardTilt', () => {
     for (let g = 0; g <= 30; g += 3) await act(async () => orient(40, g));
     const host = el.querySelector<HTMLElement>('.flip-scene')!;
     expect(host.style.transform).toMatch(/rotateY\(/);
+    expect(Number(host.style.getPropertyValue('--edge-l'))).toBeGreaterThan(0); // gamma + swings the left side toward the viewer
+    expect(host.style.getPropertyValue('--edge-r')).toBe('0.000');
+    expect(host.querySelector('[data-holo-edge]')).not.toBeNull();
     expect(Number(host.style.getPropertyValue('--tilt-x'))).toBeGreaterThan(0);
   });
 
@@ -53,6 +56,7 @@ describe('CardTilt', () => {
     await act(async () => orient(40, 25));
     expect(tick).not.toHaveBeenCalled();
     expect(el.querySelector<HTMLElement>('.flip-scene')!.style.transform).toMatch(/rotateY/);
+    expect(el.querySelector('[data-holo-edge]')).toBeNull();
   });
 
   it('does nothing at all under reduced motion', async () => {
