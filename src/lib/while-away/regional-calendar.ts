@@ -1,5 +1,5 @@
 import bundle from './calendar-rules.json';
-import { addDays, localYmd, type Ymd } from './solar';
+import { addDays, localYmd, STATE_PLACES, type Ymd } from './solar';
 import type { WhileAwayRule } from './rules';
 
 /**
@@ -63,16 +63,10 @@ export const CALENDAR_RULES: readonly WhileAwayRule[] = bundle.rules as unknown 
 export const CALENDAR_RECORDS: readonly CalendarRecord[] = bundle.records as unknown as CalendarRecord[];
 
 /**
- * The IANA zone each state's calendar is read in: the zone of its capital. A state that spans two zones is read in this one, which moves a window boundary
- * by at most an hour and never by a day (the boundary is local midnight).
+ * The IANA zone each state's calendar is read in: the zone of its capital (`STATE_PLACES`). A state that spans two zones is read in this one, which moves a window
+ * boundary by at most an hour and never by a day (the boundary is local midnight).
  */
-export const STATE_ZONES: Readonly<Record<string, string>> = Object.freeze({
-  CA: 'America/Los_Angeles', CO: 'America/Denver', GA: 'America/New_York', IA: 'America/Chicago', ID: 'America/Boise', IL: 'America/Chicago',
-  KS: 'America/Chicago', KY: 'America/New_York', MO: 'America/Chicago', MS: 'America/Chicago', MT: 'America/Denver', NC: 'America/New_York',
-  ND: 'America/Chicago', NM: 'America/Denver', OR: 'America/Los_Angeles', PA: 'America/New_York', SC: 'America/New_York', SD: 'America/Chicago',
-  TN: 'America/Chicago', TX: 'America/Chicago', UT: 'America/Denver', VA: 'America/New_York', WA: 'America/Los_Angeles', WI: 'America/Chicago',
-  WV: 'America/New_York', WY: 'America/Denver',
-});
+export const STATE_ZONES: Readonly<Record<string, string>> = Object.freeze(Object.fromEntries(STATE_PLACES.map(([code, , , zone]) => [code, zone])));
 
 const HOUR = 3_600_000;
 
@@ -169,6 +163,20 @@ export function statesNamedIn(text: string, plantName: string): string[] {
   }
   return [...found].sort();
 }
+
+/** A card that names a whole genus ("Rubus spp.") rather than one species. */
+export function isGenusCard(scientificName: string): boolean {
+  return /^[A-Z][a-z]+ spp\.$/.test(scientificName);
+}
+
+/** True when `speciesTaxon` ("Rubus allegheniensis") is a species of the genus a genus card names. */
+export function isSpeciesOfGenusCard(cardScientificName: string, speciesTaxon: string): boolean {
+  return isGenusCard(cardScientificName) && /^[A-Z][a-z]+ [a-z-]+$/.test(speciesTaxon) && speciesTaxon.split(' ')[0] === cardScientificName.split(' ')[0];
+}
+
+/** Species-level ranks, and the confidences that count as a verified species. A section, a genus or an unresolved answer is none of these. */
+export const SPECIES_RANKS: readonly string[] = ['species', 'subspecies', 'variety', 'form'];
+export const VERIFIED_CONFIDENCES: readonly string[] = ['high', 'moderate'];
 
 /** The one record that governs a rule in a state, or null: none, or more than one (an unresolved conflict is never guessed at). */
 export function recordFor(records: readonly CalendarRecord[], rule: Pick<WhileAwayRule, 'rule_id' | 'source_taxon'> & Partial<Pick<WhileAwayRule, 'headline' | 'notification' | 'plant'>>, stateCode: string): CalendarRecord | null {

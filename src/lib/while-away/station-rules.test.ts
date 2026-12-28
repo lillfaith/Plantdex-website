@@ -55,7 +55,7 @@ describe('the same real readings, with and without what the rule needs', () => {
   });
 
   it('WITHOUT a supported region: nothing', () => {
-    expect(run({ regionId: 'us-ok' })).toEqual([]);
+    expect(run({ regionId: 'us-ak' })).toEqual([]);
     expect(run({ regionId: '' })).toEqual([]);
   });
 

@@ -88,7 +88,7 @@ describe('eligibility', () => {
 
   it('skips everything without a region, or in an unsupported one', () => {
     const base = fixtureContext('evening', EVENING);
-    for (const regionId of [null, 'us-fl', 'ca-on']) {
+    for (const regionId of [null, 'us-ak', 'us-hi', 'ca-on']) {
       expect(eligibleEvents({ owned: ALL, interval: EVENING_AWAY, context: { ...base, regionId }, now: EVENING })).toEqual([]);
     }
   });

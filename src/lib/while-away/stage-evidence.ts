@@ -1,7 +1,7 @@
 import type { Sighting } from '../sightings';
 import type { OwnedCard, StageEvidence } from './engine';
 import { PILOT_RULES, ruleStage, type FieldStage, type WhileAwayRule } from './rules';
-import { CALENDAR_RECORDS, CALENDAR_RULES, QUALIFYING_GROWTH, recordFor, type CalendarRecord } from './regional-calendar';
+import { CALENDAR_RECORDS, CALENDAR_RULES, isSpeciesOfGenusCard, QUALIFYING_GROWTH, recordFor, SPECIES_RANKS, VERIFIED_CONFIDENCES, type CalendarRecord } from './regional-calendar';
 
 /**
  * WHERE A REAL-WORLD PLANT STAGE COMES FROM, AND HOW SURE IT IS. Garden mastery (sprout, growing, flowering) is game progress and is NEVER read here: a plant the player has mastered
@@ -88,7 +88,7 @@ export function deriveStageEvidence(opts: {
  */
 export function deriveCalendarContext(opts: {
   owned: readonly OwnedCard[];
-  sightings: readonly Pick<Sighting, 'herbId' | 'growthStage' | 'date'>[];
+  sightings: readonly Pick<Sighting, 'herbId' | 'growthStage' | 'date' | 'observedTaxonName' | 'observedTaxonRank' | 'speciesConfidence'>[];
   stateCode: string | null;
   now: number;
   rules?: readonly WhileAwayRule[];
@@ -100,10 +100,13 @@ export function deriveCalendarContext(opts: {
   for (const rule of rules) {
     const record = recordFor(records, rule, stateCode);
     const card = owned.find((c) => c.cardNumber === rule.card_id);
-    if (!record || !card || !record.qualified_stage_observation_required_before_firing) continue;
+    const genusCard = !!card && isSpeciesOfGenusCard(card.scientificName, rule.source_taxon);
+    if (!record || !card || !(record.qualified_stage_observation_required_before_firing || genusCard)) continue;
     const wanted = QUALIFYING_GROWTH[record.rule_stage] ?? [];
     const seen = sightings
       .filter((s) => s.herbId === card.herbId && s.growthStage && wanted.includes(s.growthStage))
+      // A genus card needs the sighting to have named exactly the rule's species, at species rank, with a confident answer.
+      .filter((s) => !genusCard || (s.observedTaxonName === rule.source_taxon && SPECIES_RANKS.includes(s.observedTaxonRank ?? '') && VERIFIED_CONFIDENCES.includes(s.speciesConfidence ?? '')))
       .map((s) => Date.parse(`${s.date}T12:00:00`))
       .filter((t) => Number.isFinite(t) && t <= now && now - t <= SIGHTING_MAX_AGE_MS)
       .sort((a, b) => b - a)[0];

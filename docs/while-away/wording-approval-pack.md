@@ -1,10 +1,10 @@
 # While You Were Away: wording approval pack
 
-**Decision recorded by the owner on 2026-12-28: 66 notes and 103 state windows approved; 2 held for rewording.** Approval is recorded in `docs/while-away/calendar-approvals.json`. It is NOT a deployment: the edge function and the app release are separate steps the owner times. The rest of this document is the pack as it was presented for the decision.
+**Decision recorded by the owner on 2026-12-28: 68 notes and 105 state windows approved; 0 held, 2 approved with owner-chosen state-neutral rewording (see `reworded` in the approvals file).** Approval is recorded in `docs/while-away/calendar-approvals.json`. It is NOT a deployment: the edge function and the app release are separate steps the owner times. The rest of this document is the pack as it was presented for the decision.
 
 ## What you are approving
 
-- **66 calendar notes** (a note that says a plant's local season may be beginning), covering **56 cards**, with **103 state windows** across **26 states**.
+- **68 calendar notes** (a note that says a plant's local season may be beginning), covering **58 cards**, with **105 state windows** across **26 states**.
 - Each note's **headline and text** are the existing wording from the notification table (unchanged), with the **standard caption** below it.
 - A note fires only for a player who **owns the card**, whose **chosen state** has a window for that plant, and only when that window **opens during their absence**. One note per opening, offered for up to 72 hours, ending sooner if the window itself ends.
 - Where a record says a **recent sighting is required** (a combined flower/fruit season, or an ambiguous stage), the note also needs the player to have logged that stage in the last 14 days.
@@ -19,7 +19,7 @@ If a sighting qualified the note, the caption ends with: *Confirmed by your sigh
 
 | How the source gives dates | Caption wording | State windows |
 |---|---|---|
-| `month` | reports … **by month** | 89 |
+| `month` | reports … **by month** | 91 |
 | `partial_month` | reports … **by part of a month** | 5 |
 | `meteorological_season` | reports … **by season** | 4 |
 | `month_start_event_end` | reports … **by month, ending with a local event rather than a date** | 2 |
@@ -43,6 +43,7 @@ Mark each as **approve / change (with your wording) / hold**. Per-state windows,
 | 10 | Red Clover (*Trifolium pratense*) | One head, many flowers | That round Red Clover head is made up of many little pink flowers. | NC | all |
 | 11 | Purple Dead Nettle (*Lamium purpureum*) | Purple at the tips | Purple Dead Nettle may be showing little flowers among the upper leaves. | SD | no |
 | 12 | Wild Violet (*Viola sororia*) | Violet takes the stage | Wild Violet may be sending up its showy open flowers on slender stalks. | SD | all |
+| 13 | Chickweed (*Stellaria media*) | Cool-season blooms | Chickweed can bloom through the cooler months, with tiny white flowers low to the ground. | NC | all |
 | 14 | Broad Leaf Plantain (*Plantago major*) | Follow the flower spike | Look along Broad Leaf Plantain’s upright spikes for flowers or developing seeds. | NC | no |
 | 15 | Cleavers (*Galium aparine*) | Hide-and-seek flowers | Cleavers may have tiny flowers tucked along its climbing stems. | KS, NC, ND, NM, SC, WV | no |
 | 16 | Ground Ivy (*Glechoma hederacea*) | Purple in the ground cover | Ground Ivy may be adding small purple flowers to its patches of creeping leaves. | CA, IL, KS, KY, NC, SC, TX, WV | no |
@@ -58,6 +59,7 @@ Mark each as **approve / change (with your wording) / hold**. Per-state windows,
 | 34 | Jewelweed (*Impatiens capensis*) | Spots of orange | Jewelweed’s spotted orange flowers may be hanging from their stalks. | NC | no |
 | 35 | Lemon Balm (*Melissa officinalis*) | Look near the upper leaves | Lemon Balm may have small flowers tucked near its upper leaves. | NC | all |
 | 38 | Willow (*Salix discolor*) | Catkins before leaves | Pussy Willow can show catkins before its leaves open. | NC | all |
+| 39 | Wild Geranium (*Geranium maculatum*) | A spring woodland cameo | Wild Geranium may be blooming in spring woods. | NC | no |
 | 40 | Honeysuckle (*Lonicera japonica*) | Little trumpets on the vine | Japanese Honeysuckle may be carrying tubular flowers on its vines. | NC | all |
 | 42 | Mulberry (*Morus rubra*) | Summer on the Mulberry | Red Mulberry’s clustered fruits may be developing through summer. | NC | all |
 | 43 | Passion Flower (*Passiflora incarnata*) | The flower with a fringe | In its local flowering window, look for Passion Flower’s fringed blooms. | NC | no |
@@ -100,24 +102,15 @@ Mark each as **approve / change (with your wording) / hold**. Per-state windows,
 | 141 | Lingonberry (*Vaccinium vitis-idaea*) | Little bells on evergreen stems | Lingonberry may be opening small bell-shaped flowers above its glossy leaves. | WI | no |
 | 141 | Lingonberry (*Vaccinium vitis-idaea*) | Lingonberry’s fruit window | Lingonberry may be moving into fruiting season. | WI | no |
 
-### Notes to reword before they can be approved
-
-These notes name a place, and every window the research found for them is in a different state, so the app refuses to show them (a player in North Carolina would read about another state). Approve the proposed state-neutral wording, supply your own, or hold them.
-
-| # | Card | Current headline / text | Names | Window state(s) | Proposed headline / text |
-|---|---|---|---|---|---|
-| 13 | Chickweed | **Florida’s cool-season blooms** Chickweed can bloom through the cooler months in Florida, with tiny white flowers low to the ground. | FL | NC | **Cool-season blooms** Chickweed can bloom through the cooler months, with tiny white flowers low to the ground. |
-| 39 | Wild Geranium | **A spring woodland cameo** Wild Geranium may be blooming in North Georgia’s spring woods. | GA | NC | **A spring woodland cameo** Wild Geranium may be blooming in spring woods. |
-
 ## Decision 3: states
 
-Windows are state-level and read in the state's own time zone. States with a window today: **CA, CO, GA, IA, ID, IL, KS, KY, MO, MS, MT, NC, ND, NM, OR, PA, SC, SD, TN, TX, UT, VA, WA, WI, WV, WY**. North Carolina carries most of the research (54 windows); most other states have 1 to 3. A plant with no window for a player's state shows no calendar note: there is no national default.
+Windows are state-level and read in the state's own time zone. States with a window today: **CA, CO, GA, IA, ID, IL, KS, KY, MO, MS, MT, NC, ND, NM, OR, PA, SC, SD, TN, TX, UT, VA, WA, WI, WV, WY**. North Carolina carries most of the research (56 windows); most other states have 1 to 3. A plant with no window for a player's state shows no calendar note: there is no national default.
 
 ## Not requested now (research kept, nothing to approve)
 
 - **25 records for named regions or localities** (for example DeKalb County, Blue Ridge, Great Plains). The app knows a player's state, not their county or ecoregion, and there is no reviewed mapping, so these never fire.
 - **2 records with no distinct onset** (year-round bloom): never schedule an onset.
-- **92 of the 158 calendar rules have no state-level window yet.** Their wording is not in this pack. They need more research (the legacy month clues in the old table are unverified for region and are not used).
+- **90 of the 158 calendar rules have no state-level window yet.** Their wording is not in this pack. They need more research (the legacy month clues in the old table are unverified for region and are not used).
 - **28 rules use triggers that stay disabled** (11 trigger types). The measured weather history now exists, but each needs a threshold the research says must be validated per rule:
 
 | Trigger | Rules | Why still disabled |

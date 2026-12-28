@@ -1,6 +1,6 @@
 import { homePreview, PILOT_RULES, ruleStage, SUPPORTED_TRIGGERS, type FieldStage, type RuleTrigger, type WhileAwayRule } from './rules';
 import { placeFor, solarDaysBetween, type Place } from './solar';
-import { calendarCaption, calendarSlots, CALENDAR_RECORDS, QUALIFYING_GROWTH, recordFor, STATE_ZONES, type CalendarRecord } from './regional-calendar';
+import { calendarCaption, calendarSlots, CALENDAR_RECORDS, isSpeciesOfGenusCard, QUALIFYING_GROWTH, recordFor, STATE_ZONES, type CalendarRecord } from './regional-calendar';
 
 /**
  * THE WHILE-YOU-WERE-AWAY ENGINE: PURE, NO CLOCK, NO STORAGE, NO NETWORK.
@@ -183,9 +183,12 @@ export function eligibleEvents({ owned, interval, context, now, rules = PILOT_RU
     if (!SUPPORTED_TRIGGERS.includes(rule.trigger)) continue; // an unsupported trigger is research, never behaviour
     const card = owned.find((c) => c.cardNumber === rule.card_id);
     if (!card) continue; // not owned
-    if (card.scientificName !== rule.source_taxon) continue; // species-specific: a genus match is not enough
+    // Species-specific: a genus match is not enough. The ONE exception is a calendar note for a species of a genus card ("Rubus spp."), which also needs the player's
+    // own sighting to have identified exactly that species (see `calendarEvents`).
+    const genusCard = rule.trigger === 'local_stage_start' && isSpeciesOfGenusCard(card.scientificName, rule.source_taxon);
+    if (card.scientificName !== rule.source_taxon && !genusCard) continue;
     if (rule.trigger === 'local_stage_start') {
-      events.push(...calendarEvents(rule, card, context, calendar, now, from, to, basis));
+      events.push(...calendarEvents(rule, card, context, calendar, now, from, to, basis, genusCard));
       continue;
     }
     if (!place) continue; // solar and weather rules need a supported place
@@ -230,7 +233,7 @@ export function eligibleEvents({ owned, interval, context, now, rules = PILOT_RU
  * ineligible, never defaulted), a zone to read its dates in, a real start date, and, for a record that says a stage observation is required, a recent sighting of
  * that stage. The note is offered once per opening and expires with its TTL or the window's own end.
  */
-function calendarEvents(rule: WhileAwayRule, card: OwnedCard, context: AwayContext, records: readonly CalendarRecord[], now: number, from: number, to: number, basis: 'fixture' | 'live'): AwayEvent[] {
+function calendarEvents(rule: WhileAwayRule, card: OwnedCard, context: AwayContext, records: readonly CalendarRecord[], now: number, from: number, to: number, basis: 'fixture' | 'live', genusCard: boolean): AwayEvent[] {
   const stateCode = context.calendar?.stateCode ?? null;
   if (!stateCode) return [];
   const zone = STATE_ZONES[stateCode];
@@ -238,7 +241,8 @@ function calendarEvents(rule: WhileAwayRule, card: OwnedCard, context: AwayConte
   const record = recordFor(records, rule, stateCode);
   if (!record || record.card_id !== card.cardNumber) return [];
   let observedAt: number | undefined;
-  if (record.qualified_stage_observation_required_before_firing) {
+  // A genus card says nothing about which species the player found: only a sighting that identified exactly this species can carry the note.
+  if (record.qualified_stage_observation_required_before_firing || genusCard) {
     if (!QUALIFYING_GROWTH[record.rule_stage]) return [];
     observedAt = context.calendar?.qualified[rule.rule_id];
     if (observedAt === undefined || now - observedAt > STAGE_MAX_AGE_MS) return [];

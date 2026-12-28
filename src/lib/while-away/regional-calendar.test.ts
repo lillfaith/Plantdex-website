@@ -45,20 +45,27 @@ describe('the imported research of record', () => {
     expect(CALENDAR_RECORDS.map((r) => r.key).sort()).toEqual([...approvals.records].sort());
   });
 
-  it('the owner\'s approvals only name state windows whose rule is approved, and hold what names another state', () => {
-    const held = Object.keys((approvals as unknown as { held: Record<string, string> }).held);
-    expect(held.sort()).toEqual(['13-local_stage_start-flower', '39-local_stage_start-flower']);
-    for (const id of held) expect(approvals.rules).not.toContain(id);
+  it('the owner\'s approvals only name state windows whose rule is approved, and the engine accepts every one', () => {
+    const doc = approvals as unknown as { held: Record<string, string>; reworded: Record<string, { was: { notification: string }; now: { headline: string; notification: string } }> };
+    expect(Object.keys(doc.held)).toEqual([]);
+    // The two notes that named another state were approved only after the owner chose state-neutral wording, which is what the table now says.
+    expect(Object.keys(doc.reworded).sort()).toEqual(['13-local_stage_start-flower', '39-local_stage_start-flower']);
+    for (const [id, change] of Object.entries(doc.reworded)) {
+      expect(approvals.rules).toContain(id);
+      expect(rule(id).notification).toBe(change.now.notification);
+      expect(rule(id).headline).toBe(change.now.headline);
+      expect(statesNamedIn(change.was.notification, rule(id).plant).length).toBe(1); // the old text did name a state
+      expect(statesNamedIn(`${change.now.headline} ${change.now.notification}`, rule(id).plant)).toEqual([]);
+    }
     for (const key of approvals.records) {
       const rec = record(key);
       expect(rec.region_type, key).toBe('state');
       expect(rec.start_month_day, key).not.toBeNull();
       expect(approvals.rules, key).toContain(rec.rule_id);
-      const r = rule(rec.rule_id);
-      expect(recordFor([rec], r, rec.region_code), key).not.toBeNull(); // the engine would accept it
+      expect(recordFor([rec], rule(rec.rule_id), rec.region_code), key).not.toBeNull();
     }
-    expect(approvals.rules).toHaveLength(66);
-    expect(approvals.records).toHaveLength(103);
+    expect(approvals.rules).toHaveLength(68);
+    expect(approvals.records).toHaveLength(105);
     expect(CALENDAR_RECORDS.every((r) => r.region_type === 'state')).toBe(true);
   });
 
@@ -162,10 +169,10 @@ describe('a calendar note (every approval here is a TEST fixture, not the owner\
     expect(live('NC')).toEqual([]); // NC's Dandelion record is the no-onset one and is not approved
   });
 
-  it('a held or unapproved rule has no presence in the bundle', () => {
+  it('an unapproved rule has no presence in the bundle', () => {
     const ids = new Set(CALENDAR_RULES.map((r) => r.rule_id));
-    expect(ids.has('13-local_stage_start-flower')).toBe(false);
-    expect(ids.has('39-local_stage_start-flower')).toBe(false);
+    expect(ids.has('13-local_stage_start-flower')).toBe(true); // approved after rewording
+    expect(ids.has('2-not-a-rule')).toBe(false);
     expect(CALENDAR_RECORDS.some((r) => r.key.includes('|GA-DEKALB') || r.key.includes('|US-'))).toBe(false);
   });
 
@@ -219,13 +226,14 @@ describe('wording that names a place', () => {
   });
 
   it('a note that names a state is matched only to that state (so a North Carolina player never reads about Florida)', () => {
-    const chickweed = rule('13-local_stage_start-flower');
     const nc = record('13-local_stage_start-flower|NC');
-    expect(statesNamedIn(`${chickweed.headline} ${chickweed.notification}`, chickweed.plant)).toEqual(['FL']);
-    expect(recordFor([nc], chickweed, 'NC')).toBeNull();
-    const geranium = rule('39-local_stage_start-flower');
-    expect(recordFor([record('39-local_stage_start-flower|NC')], geranium, 'NC')).toBeNull(); // "North Georgia" with an NC window
-    // A name-neutral note, and a plant whose own name contains a state, are unaffected.
+    const naming = { ...rule('13-local_stage_start-flower'), notification: 'Chickweed can bloom through the cooler months in Florida.' }; // the original wording
+    expect(statesNamedIn(`${naming.headline} ${naming.notification}`, naming.plant)).toEqual(['FL']);
+    expect(recordFor([nc], naming, 'NC')).toBeNull();
+    const fl = { ...nc, region_code: 'FL', key: '13-local_stage_start-flower|FL' };
+    expect(recordFor([fl], naming, 'FL')).not.toBeNull(); // the state it names is fine
+    expect(recordFor([nc], rule('13-local_stage_start-flower'), 'NC')).not.toBeNull(); // the reworded note
+    // A plant whose own name contains a state is unaffected.
     expect(recordFor([record('1-local_stage_start-flower|GA')], rule('1-local_stage_start-flower'), 'GA')).not.toBeNull();
     expect(recordFor([record('71-local_stage_start-flower_or_fruit|NC')], rule('71-local_stage_start-flower_or_fruit'), 'NC')).not.toBeNull();
   });

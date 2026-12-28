@@ -2,11 +2,8 @@
   "note": "OWNER DECISIONS ONLY (recorded here at the owner's instruction). An agent never adds an entry on its own initiative. A calendar rule reaches the app only when BOTH its rule id is in `rules` (exact wording approved) AND a record key is in `records` (that region's window reviewed).",
   "decided_by": "owner",
   "decided_on": "2026-12-28",
-  "decision": "Approve all notes and state windows in the wording approval pack except the two that name another state (held for rewording).",
-  "held": {
-    "13-local_stage_start-flower": "text names Florida; its only window is North Carolina. Awaiting reworded text.",
-    "39-local_stage_start-flower": "text names North Georgia; its windows are North Carolina (and a Georgia county). Awaiting reworded text."
-  },
+  "decision": "Approve all notes and state windows in the wording approval pack. Two notes that named another state were approved on 2026-12-28 with the owner's instruction to use the proposed state-neutral wording (see `reworded`).",
+  "held": {},
   "rules": [
     "1-local_stage_start-flower",
     "2-local_stage_start-flower",
@@ -18,6 +15,7 @@
     "10-local_stage_start-flower",
     "11-local_stage_start-flower",
     "12-local_stage_start-flower",
+    "13-local_stage_start-flower",
     "14-local_stage_start-flower_or_fruit",
     "15-local_stage_start-flower",
     "16-local_stage_start-flower",
@@ -33,6 +31,7 @@
     "34-local_stage_start-flower",
     "35-local_stage_start-flower",
     "38-local_stage_start-flower",
+    "39-local_stage_start-flower",
     "40-local_stage_start-flower",
     "42-local_stage_start-fruit",
     "43-local_stage_start-flower",
@@ -90,6 +89,7 @@
     "10-local_stage_start-flower|NC",
     "11-local_stage_start-flower|SD",
     "12-local_stage_start-flower|SD",
+    "13-local_stage_start-flower|NC",
     "130-local_stage_start-flower|WI",
     "130-local_stage_start-fruit|WI",
     "14-local_stage_start-flower_or_fruit|NC",
@@ -135,6 +135,7 @@
     "34-local_stage_start-flower|NC",
     "35-local_stage_start-flower|NC",
     "38-local_stage_start-flower|NC",
+    "39-local_stage_start-flower|NC",
     "4-local_stage_start-flower|NC",
     "40-local_stage_start-flower|NC",
     "42-local_stage_start-fruit|NC",
@@ -179,5 +180,29 @@
     "99-local_stage_start-flower|GA",
     "99-local_stage_start-flower|NC",
     "99-local_stage_start-fruit|GA"
-  ]
+  ],
+  "reworded": {
+    "13-local_stage_start-flower": {
+      "was": {
+        "headline": "Florida\u2019s cool-season blooms",
+        "notification": "Chickweed can bloom through the cooler months in Florida, with tiny white flowers low to the ground."
+      },
+      "now": {
+        "headline": "Cool-season blooms",
+        "notification": "Chickweed can bloom through the cooler months, with tiny white flowers low to the ground."
+      },
+      "reason": "text named another state than its window"
+    },
+    "39-local_stage_start-flower": {
+      "was": {
+        "headline": "A spring woodland cameo",
+        "notification": "Wild Geranium may be blooming in North Georgia\u2019s spring woods."
+      },
+      "now": {
+        "headline": "A spring woodland cameo",
+        "notification": "Wild Geranium may be blooming in spring woods."
+      },
+      "reason": "text named another state than its window"
+    }
+  }
 }

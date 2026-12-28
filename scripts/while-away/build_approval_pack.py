@@ -108,7 +108,7 @@ def md_text(data):
     A("# While You Were Away: wording approval pack\n")
     if APPROVALS["rules"]:
         A(f"**Decision recorded by the owner on {APPROVALS['decided_on']}: {len(APPROVALS['rules'])} notes and {len(APPROVALS['records'])} state windows approved; "
-          f"{len(APPROVALS.get('held', {}))} held for rewording.** Approval is recorded in `docs/while-away/calendar-approvals.json`. It is NOT a deployment: the edge function and the app release are separate steps the owner times. "
+          f"{len(APPROVALS.get('held', {}))} held, {len(APPROVALS.get('reworded', {}))} approved with owner-chosen state-neutral rewording (see `reworded` in the approvals file).** Approval is recorded in `docs/while-away/calendar-approvals.json`. It is NOT a deployment: the edge function and the app release are separate steps the owner times. "
           "The rest of this document is the pack as it was presented for the decision.\n")
     else:
         A("**Nothing in this pack is approved, enabled or deployed.** Every row below is a draft waiting for your decision. A note reaches players only when you approve BOTH "
