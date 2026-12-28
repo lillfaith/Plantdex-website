@@ -99,6 +99,15 @@ const EXPANDABLE: Partial<
 
 const GROUP: Partial<Record<ProfileSectionId, string>> = {};
 
+/** The Herbalism tab's collapsible sections and their summary words. */
+const COLLAPSE_LABEL: Partial<Record<ProfileSectionId, string>> = {
+  healing: 'Healing traits',
+  compounds: 'Signature compounds',
+  parts: 'Parts & preparations',
+  taste: 'Taste & aroma',
+  sources: 'Sources',
+};
+
 const USE_GLYPH: Record<string, TraitGlyph> = {
   digestive: 'digestive',
   tea: 'leaf',
@@ -305,11 +314,22 @@ export function ProfileTabs({ herb, access }: { herb: Herb; access: ProfileAcces
                 >
                   {row.sections
                     .filter((section) => section.id !== 'preparations')
-                    .map((section) => (
-                      <div key={section.id} className={GROUP[section.id]}>
-                        {RENDERERS[section.id](herb)}
-                      </div>
-                    ))}
+                    .map((section) =>
+                      tab.id === 'herbal-knowledge' && COLLAPSE_LABEL[section.id] ? (
+                        // The Herbalism tab is a stack of collapsed sections: the first (healing traits) opens by default, the rest are one tap away.
+                        <details key={section.id} open={section.id === 'healing'} data-collapsible-section={section.id} className="group rounded-2xl border border-violet-600/50 bg-plum-900/40 px-2 py-1">
+                          <summary className="tap-44 flex cursor-pointer list-none items-center justify-between px-2 text-sm font-extrabold tracking-wide text-gold-300 uppercase [&::-webkit-details-marker]:hidden">
+                            {COLLAPSE_LABEL[section.id]}
+                            <span aria-hidden="true" className="text-lg text-violet-300 transition-transform group-open:rotate-90 motion-reduce:transition-none">&rsaquo;</span>
+                          </summary>
+                          <div className={`pt-1 pb-2 ${GROUP[section.id] ?? ''}`}>{RENDERERS[section.id](herb)}</div>
+                        </details>
+                      ) : (
+                        <div key={section.id} className={GROUP[section.id]}>
+                          {RENDERERS[section.id](herb)}
+                        </div>
+                      ),
+                    )}
                 </div>
               );
             })}

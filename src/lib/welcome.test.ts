@@ -154,18 +154,14 @@ describe('what the welcome says', () => {
     expect(SCENES).toContain('Identifying a plant is not finding it.');
   });
 
-  it('ends on the first objective', () => {
-    expect(SCENES).toContain('Your First Find');
-    expect(SCENES).toMatch(/Scan a plant with the in-app camera to unlock its card/);
-    expect(SCENES.indexOf("id: 'explore'")).toBeGreaterThan(SCENES.indexOf("id: 'discover'"));
+  it('hands over to the guided tour at the end instead of a final objective page', () => {
+    expect(SCENES).not.toContain('Your First Find');
+    expect(SCENES.indexOf("id: 'region'")).toBeGreaterThan(SCENES.indexOf("id: 'discover'"));
   });
 
   // The Amber Ring is a profile frame; it is shown on the avatar, never on a card.
-  it('shows the Amber Ring on the profile avatar, from its own definition', () => {
-    expect(SCENES).toContain('<ProfileAvatar');
-    expect(SCENES).toContain('frame={amberRing}');
-    expect(SCENES).toMatch(/profile frame/);
-    expect(SCENES).toContain('badge.name');
+  it('no longer shows the Amber Ring page (it belonged to the removed final page)', () => {
+    expect(SCENES).not.toContain('<ProfileAvatar');
   });
 
   // A number in a button is a promise, and which plant somebody finds decides what it pays.

@@ -233,7 +233,7 @@ export function WelcomeIntro() {
         </div>
       </div>
 
-      {!last && index > 0 && (
+      {index > 0 && (
         <footer className="relative mx-auto flex w-full max-w-md items-center gap-3 px-6 pb-6">
           <button
             type="button"
@@ -245,10 +245,19 @@ export function WelcomeIntro() {
           </button>
           <button
             type="button"
-            onClick={() => setIndex((one) => Math.min(SCENES.length - 1, one + 1))}
+            onClick={() => {
+              if (last) {
+                // The last page hands straight over to the guided tour ("Show me around"): close the intro (which records it was seen), then start it.
+                dismiss('skip');
+                startWalkthrough();
+                return;
+              }
+              setIndex((one) => Math.min(SCENES.length - 1, one + 1));
+            }}
+            data-welcome-next={last ? 'tour' : 'next'}
             className="arcade-key ml-auto inline-flex min-h-12 min-w-[9.5rem] items-center justify-center rounded-full welcome-key px-8 text-sm font-bold tracking-wide uppercase transition-colors"
           >
-            Next
+            {last ? 'Show me around' : 'Next'}
           </button>
         </footer>
       )}

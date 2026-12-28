@@ -1,15 +1,10 @@
 'use client';
 
 import '@/components/scan/restore-lane2.css';
-import Link from 'next/link';
 import type { ComponentType, ReactNode } from 'react';
 import { PlantSprite } from '../PlantSprite';
-import { PlantdexIcon } from '../icons/PlantdexIcon';
-import { ProfileAvatar } from '../profile/ProfileAvatar';
 import { spriteFor } from '@/lib/plant-sprites';
 import type { GardenStage } from '@/lib/garden';
-import { getAchievement } from '@/lib/achievements';
-import { FIELD_FRAMES } from '@/lib/field-frames';
 import { assetPath } from '@/lib/asset-path';
 import { WelcomeCards } from './WelcomeCards';
 import { WelcomeRegion } from './WelcomeRegion';
@@ -18,7 +13,7 @@ import { isNotificationWrapperBuild } from '@/lib/native-wrapper/native-notifica
 
 /**
  * The tour's scenes, in order. The ORIGINAL six pages in their original order (Welcome to Plantdex, Photograph. Check. Record.,
- * Collect the deck, Grow your garden, Meet the Field Board, Your First Find) plus ONE addition, the location page, which sits after
+ * Collect the deck, Grow your garden, the Field Board and First Find pages were removed in 2026-12) plus ONE addition, the location page, which sits after
  * the Garden. "Collect the deck" is now the automatic card slideshow rather than the flip card. `docs/welcome-original-vs-current.md`
  * is the table. Each scene is drawn to fit a small phone. The shell only knows this list.
  *
@@ -227,150 +222,9 @@ function Garden() {
   );
 }
 
-/**
- * FIELD BOARD. A spotlight, not a sign-up: it says what the board is, that joining is a choice
- * and that every score is self-reported, then shows where to find it. Static artwork only, so
- * no store, reducer or writer is reachable from here (`welcome-tour.test.ts` pins that), and
- * the one link leaves the tour the same way the last scene's links do.
- */
-function Board({ onLeave }: SceneProps) {
-  return (
-    <>
-      <Title>Meet the Field Board</Title>
-      <div
-        aria-hidden="true"
-        className="welcome-prop mx-auto mt-3 flex w-full max-w-[19rem] items-center gap-3 px-4 py-3 text-left"
-      >
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold-500/15 text-3xl text-gold-300 ring-1 ring-gold-500/40">
-          <PlantdexIcon name="trophy" />
-        </span>
-        <span>
-          <span className="block text-sm font-bold text-gold-300">Field Board</span>
-          <span className="block text-[0.72rem] leading-tight text-violet-300">
-            Species found, with your own journal notes
-          </span>
-        </span>
-      </div>
-      <p className="mx-auto mt-3 max-w-[19rem] text-sm leading-relaxed text-violet-100">
-        An optional leaderboard built from your field work. You only appear if you choose to
-        join, and every score is self-reported and provisional.
-      </p>
-      <p className="mx-auto mt-2 max-w-[19rem] text-sm leading-relaxed text-violet-200">
-        Find it any time from the trophy at the top of the screen or on your Collection page.
-      </p>
-      <Link
-        href="/leaderboard"
-        onClick={onLeave}
-        className="tap-44 mt-1 inline-flex items-center justify-center text-sm font-bold text-gold-300 underline-offset-2 hover:text-gold-200 hover:underline"
-      >
-        Take a look now
-      </Link>
-    </>
-  );
-}
-
-const EXPLORE_TILES = [
-  { icon: 'journal', label: 'Field Journal', note: 'Your finds' },
-  { icon: 'compass', label: 'Regional quests', note: 'Plants to seek' },
-  { icon: 'trophy', label: 'Field Board', note: 'Opt in only' },
-] as const;
-
-function Explore({ returning, onLeave, onTour, tourDone }: SceneProps) {
-  const badge = getAchievement('first-find');
-  const amberRing = FIELD_FRAMES.find((entry) => entry.id === 'amber-ring');
-
-  return (
-    <>
-      <ul className="grid grid-cols-3 gap-2">
-        {EXPLORE_TILES.map((tile) => (
-          <li
-            key={tile.icon}
-            className={`welcome-prop px-1 py-2 ${tile.icon === 'journal' ? 'welcome-journal' : ''}`}
-          >
-            <PlantdexIcon name={tile.icon} className="mx-auto text-2xl text-gold-300" />
-            <p className="mt-1 text-[0.72rem] leading-tight font-bold text-violet-100">
-              {tile.label}
-            </p>
-            <p className="text-[0.72rem] leading-tight text-violet-300">{tile.note}</p>
-          </li>
-        ))}
-      </ul>
-
-      <div className="welcome-quest mt-4 px-4 py-3">
-        <p className="text-[0.72rem] font-bold tracking-[0.18em] text-gold-300 uppercase">
-          {returning ? 'Keep exploring' : 'Your starter trail'}
-        </p>
-        <Title>{returning ? 'Find something new' : 'Your First Find'}</Title>
-        <p className="mt-1 text-sm leading-relaxed text-violet-100">
-          Scan a plant with the in-app camera to unlock its card.
-        </p>
-        {!returning && badge && amberRing && (
-          <div className="mt-3 flex items-center justify-center gap-4">
-            <div className="text-center">
-              <PlantdexIcon name="sprout" className="mx-auto text-3xl text-gold-400" />
-              <p className="mt-1 text-[0.72rem] leading-tight font-bold text-gold-300">
-                {badge.name}
-                <br />
-                badge
-              </p>
-            </div>
-            <div className="text-center">
-              <ProfileAvatar
-                herbId={GREETER}
-                herbName="Dandelion"
-                frame={amberRing}
-                size="sm"
-              />
-              <p className="mt-1 text-[0.72rem] leading-tight font-bold text-gold-300">
-                {amberRing.name}
-                <br />
-                profile frame
-              </p>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/*
-        THE INTRO HANDS OVER TO THE WALKTHROUGH. The tour of the real app is the next thing a new
-        player is offered, so it takes the main key; scanning is one tap away beneath it, and is
-        the main key again once the tour has been finished or skipped.
-      */}
-      {tourDone ? (
-        <Link
-          href="/scan"
-          onClick={onLeave}
-          className="arcade-key mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full welcome-key px-6 text-sm font-bold tracking-wide uppercase transition-colors"
-        >
-          {returning ? 'Go scan a plant' : 'Find my first plant'}
-        </Link>
-      ) : (
-        <>
-          <button
-            type="button"
-            onClick={onTour}
-            className="arcade-key mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full welcome-key px-6 text-sm font-bold tracking-wide uppercase transition-colors"
-          >
-            Show me around
-          </button>
-          <Link
-            href="/scan"
-            onClick={onLeave}
-            className="tap-44 mt-1 inline-flex items-center justify-center text-sm font-bold text-gold-300 underline-offset-2 hover:text-gold-200 hover:underline"
-          >
-            {returning ? 'Or go scan a plant' : 'Skip the tour and find my first plant'}
-          </Link>
-        </>
-      )}
-      <Link
-        href="/herbdex"
-        onClick={onLeave}
-        className="tap-44 inline-flex items-center justify-center text-sm font-bold text-violet-200 underline-offset-2 hover:text-violet-100 hover:underline"
-      >
-        Or look around the deck first
-      </Link>
-    </>
-  );
+/** The location page: carries the player on to the next page by itself once the area is saved. */
+function RegionScene({ onNext }: SceneProps) {
+  return <WelcomeRegion onNext={onNext} />;
 }
 
 export const SCENES: readonly Scene[] = [
@@ -378,10 +232,8 @@ export const SCENES: readonly Scene[] = [
   { id: 'cards', Component: WelcomeCards },
   { id: 'discover', Component: Discover },
   { id: 'garden', Component: Garden },
-  { id: 'region', Component: WelcomeRegion },
+  { id: 'region', Component: RegionScene },
   { id: 'reminders', Component: WelcomeReminders, nativeOnly: true },
-  { id: 'board', Component: Board },
-  { id: 'explore', Component: Explore },
 ];
 
 /** The scenes this build shows: every scene, minus the native-only ones outside the iOS wrapper. The shell reads this list. */

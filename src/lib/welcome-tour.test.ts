@@ -29,9 +29,9 @@ describe('Take the tour', () => {
     expect(HOME).toContain('<TakeTourButton');
   });
 
-  it('shows a returning player a different last scene, without the first-find rewards', () => {
-    expect(SCENES).toMatch(/returning \? 'Find something new'/);
-    expect(SCENES).toMatch(/!returning && badge && amberRing/);
+  it('ends the slideshow on the guided tour: the last page\'s key is "Show me around"', () => {
+    expect(WELCOME).toContain("{last ? 'Show me around' : 'Next'}");
+    expect(WELCOME).toContain('startWalkthrough()');
   });
 });
 
@@ -56,7 +56,7 @@ describe('the card slideshow, location and Garden scenes', () => {
   const code = strip(SCENES);
   it('are part of the tour, in order', () => {
     const ids = [...SCENES.matchAll(/id: '([a-z]+)', Component/g)].map((m) => m[1]);
-    expect(ids).toEqual(['welcome', 'cards', 'discover', 'garden', 'region', 'reminders', 'board', 'explore']);
+    expect(ids).toEqual(['welcome', 'cards', 'discover', 'garden', 'region', 'reminders']);
   });
 
   it('show pictures only: no store, reducer or writer is reachable from the scenes or the slideshow', () => {
@@ -91,8 +91,9 @@ describe('the location page opens with a choice and never dead-ends', () => {
     expect(region).toContain('Choose my area myself');
     expect(region).not.toMatch(/Not now|You can skip this|Nothing here is required|Allow location/);
     const auto = region.indexOf('Set up automatically (recommended)');
-    const key = region.slice(region.lastIndexOf('<button', auto), auto);
-    expect(key).toContain('arcade-key');
+    const key = region.slice(region.lastIndexOf('<PointedKey', auto), auto);
+    expect(key).toContain('<PointedKey');
+    expect(readFileSync('src/components/start/PointedKey.tsx', 'utf8')).toContain('arcade-key');
     const manual = region.indexOf('Choose my area myself');
     const link = region.slice(region.lastIndexOf('<button', manual), manual);
     expect(link).not.toMatch(/arcade-key|border|bg-/);

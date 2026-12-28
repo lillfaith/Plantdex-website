@@ -6,6 +6,9 @@ import { hasStoredPrefs, markAsked, readUserOff, wasAsked, writeOnboarding, writ
 import { grantedPrefs, needsOsPrompt, shouldOnboard } from '@/lib/notifications/onboarding';
 import { useNotificationPrefs } from '@/lib/notifications/prefs-store';
 import { useRegionScope } from '@/lib/region-scope';
+import { useRegionSelection } from '@/lib/region-selection-store';
+import { stateChipLabel } from '@/lib/state-selection';
+import { PointedKey } from './PointedKey';
 
 /**
  * THE WELCOME'S REMINDERS PAGE (owner request, 2026-12-15): ask for notifications in the welcome, in context, in the same tone as the location page.
@@ -22,6 +25,8 @@ type Phase = 'choose' | 'asking' | 'granted' | 'denied' | 'unavailable';
 
 export function WelcomeReminders() {
   const scope = useRegionScope();
+  const { selection, ready } = useRegionSelection(scope);
+  const stateName = ready && selection.state ? stateChipLabel(selection) : null;
   const { update } = useNotificationPrefs(scope);
   const [phase, setPhase] = useState<Phase>('choose');
   const busy = useRef(false);
@@ -57,6 +62,11 @@ export function WelcomeReminders() {
 
   return (
     <>
+      {stateName && (
+        <p data-welcome-state className="mb-1 text-base font-extrabold text-gold-200">
+          <span aria-hidden="true">{'\u{1F4CD}'}</span> {stateName}
+        </p>
+      )}
       <p className="text-[0.72rem] font-bold tracking-[0.28em] text-gold-300 uppercase">&#9670; Gentle reminders &#9670;</p>
       <h2 id="welcome-title" tabIndex={-1} className="font-display mt-1 text-[1.7rem] leading-tight font-bold text-gold-plate" style={{ outline: 'none' }}>
         Stay in the loop
@@ -76,14 +86,9 @@ export function WelcomeReminders() {
       <div className="mx-auto mt-3 w-full max-w-[19rem]" aria-live="polite">
         {(phase === 'choose' || phase === 'asking') && (
           <>
-            <button
-              type="button"
-              disabled={phase === 'asking'}
-              onClick={() => void turnOn()}
-              className="arcade-key mx-auto inline-flex min-h-12 w-full items-center justify-center rounded-full welcome-key px-6 text-sm font-bold tracking-wide uppercase transition-colors disabled:opacity-60"
-            >
+            <PointedKey disabled={phase === 'asking'} onClick={() => void turnOn()}>
               Turn on reminders (recommended)
-            </button>
+            </PointedKey>
             <p className="mt-1 text-xs text-violet-300">Maybe later? Tap Next. You can turn them on in your profile.</p>
           </>
         )}

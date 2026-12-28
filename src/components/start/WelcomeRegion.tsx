@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { PointedKey } from './PointedKey';
 import { StatePicker } from '@/components/quests/StatePicker';
 import { track } from '@/lib/analytics';
 import { applyLocationResult, saveManualArea } from '@/lib/home-area';
@@ -74,7 +75,7 @@ function usesFor(gardenWeather: boolean): readonly string[] {
 }
 
 /** `embedded` is the same page without its welcome headings, for the profile's Location row (so location can be set up after the welcome has been seen or skipped). */
-function RegionBody({ embedded }: { embedded: boolean }) {
+function RegionBody({ embedded, onNext }: { embedded: boolean; onNext?: () => void }) {
   const scope = useRegionScope();
   const { selection, ready } = useRegionSelection(scope);
   const { area } = useHomeArea();
@@ -122,6 +123,14 @@ function RegionBody({ embedded }: { embedded: boolean }) {
     setSavedManual(true);
   }
 
+  // Once the area is saved the welcome moves on by itself (the next page confirms the state), so a player taps once and is carried forward.
+  const locatedStep = phase.step === 'located';
+  useEffect(() => {
+    if (!locatedStep || embedded || !onNext) return;
+    const timer = setTimeout(onNext, 900);
+    return () => clearTimeout(timer);
+  }, [locatedStep, embedded, onNext]);
+
   const located = phase.step === 'located' ? stateByCode(phase.code) : null;
   const stateName = state ? stateChipLabel(selection) : null;
 
@@ -166,13 +175,7 @@ function RegionBody({ embedded }: { embedded: boolean }) {
       <div className="mx-auto mt-3 w-full max-w-[19rem]" aria-live="polite">
         {locationOn && phase.step === 'choose' && (
           <>
-            <button
-              type="button"
-              onClick={() => void setUpAutomatically()}
-              className="arcade-key mx-auto inline-flex min-h-12 w-full items-center justify-center rounded-full welcome-key px-6 text-sm font-bold tracking-wide uppercase transition-colors"
-            >
-              Set up automatically (recommended)
-            </button>
+            <PointedKey onClick={() => void setUpAutomatically()}>Set up automatically (recommended)</PointedKey>
             <button
               type="button"
               onClick={() => setPhase({ step: 'manual', why: 'chosen' })}
@@ -265,8 +268,8 @@ function RegionBody({ embedded }: { embedded: boolean }) {
 }
 
 /** The welcome scene. */
-export function WelcomeRegion() {
-  return <RegionBody embedded={false} />;
+export function WelcomeRegion({ onNext }: { onNext?: () => void } = {}) {
+  return <RegionBody embedded={false} onNext={onNext} />;
 }
 
 /** The same page inside the profile's Location row, without the welcome headings. */
