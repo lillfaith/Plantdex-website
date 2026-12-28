@@ -1,6 +1,6 @@
 # While You Were Away: wording approval pack
 
-**Nothing in this pack is approved, enabled or deployed.** Every row below is a draft waiting for your decision. A note reaches players only when you approve BOTH (1) its exact wording and (2) a state's window, and a developer then records that in `docs/while-away/calendar-approvals.json`. Production deployment is a separate step you time.
+**Decision recorded by the owner on 2026-12-28: 66 notes and 103 state windows approved; 2 held for rewording.** Approval is recorded in `docs/while-away/calendar-approvals.json`. It is NOT a deployment: the edge function and the app release are separate steps the owner times. The rest of this document is the pack as it was presented for the decision.
 
 ## What you are approving
 

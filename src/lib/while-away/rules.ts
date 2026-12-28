@@ -76,7 +76,7 @@ export const PILOT_RULES: readonly WhileAwayRule[] = (pilot.rules as unknown as 
 );
 
 /** Bumped when pilot wording or rules change, so a stored snapshot from older content is not reused. */
-export const CONTENT_VERSION = 'pilot-5';
+export const CONTENT_VERSION = 'pilot-6';
 
 /**
  * OWNER REVIEW DECISIONS, BY RULE ID. The five pilot rules' wording is approved; the other 196 are not in the bundle at all.
@@ -100,7 +100,7 @@ export const RULE_REVIEWS: Readonly<Record<string, 'approved'>> = Object.freeze(
   '102-overcast_onset-flower': 'approved',
   '102-sunset-flower': 'approved',
   '126-local_morning-flower': 'approved',
-  // Calendar rules appear in the bundle ONLY when the owner has approved both their wording and a region's window (`calendar-approvals.json`); empty today.
+  // Calendar rules appear in the bundle ONLY when the owner has approved both their wording and a region's window (`calendar-approvals.json`).
   ...Object.fromEntries(CALENDAR_RULES.map((rule) => [rule.rule_id, 'approved' as const])),
 });
 

@@ -67,7 +67,7 @@ export function useAwayFeed(mode: Exclude<ReturnType<typeof whileAwayMode>, 'off
   const view = useSyncExternalStore(feed.subscribe, feed.get, () => null);
 
   // STATION MODES: real NWS observations are INPUT to the existing plant rules, never a card of their own. `station` is the player-facing feed:
-  // only owner-approved rules (none yet) and only VERIFIED plant stages (no source exists, so none), so it is always empty today. `station-preview`
+  // only owner-approved rules and only stages the player's own sightings, a printed season or an approved regional window support. `station-preview`
   // is TEST: the draft pilot rules and FIXTURE stages, with the station facts in a diagnostics block.
   const station = mode === 'station' || mode === 'station-preview';
   const nowMs = useCallback(() => scenarioFromSearch(window.location.search).now ?? Date.now(), []);

@@ -34,16 +34,32 @@ describe('the imported research of record', () => {
     }
   });
 
-  it('arrives inert: nothing approved, nothing enabled, and the bundled data is empty because no approval exists', () => {
+  it('arrives inert: the research keeps its own unreviewed status, and only the owner\'s approvals reach the bundle', () => {
     for (const rec of source.records) {
       expect(rec.calendar_review_status).toBe('needs_editorial_review');
       expect(rec.publish_status).toBe('draft_review');
       expect((rec as unknown as { runtime_enabled: boolean }).runtime_enabled).toBe(false);
     }
-    expect(approvals.rules).toEqual([]);
-    expect(approvals.records).toEqual([]);
-    expect(CALENDAR_RULES).toHaveLength(0);
-    expect(CALENDAR_RECORDS).toHaveLength(0);
+    // The bundle is exactly the approvals: nothing the owner did not approve, and nothing approved that is missing.
+    expect(CALENDAR_RULES.map((r) => r.rule_id).sort()).toEqual([...approvals.rules].sort());
+    expect(CALENDAR_RECORDS.map((r) => r.key).sort()).toEqual([...approvals.records].sort());
+  });
+
+  it('the owner\'s approvals only name state windows whose rule is approved, and hold what names another state', () => {
+    const held = Object.keys((approvals as unknown as { held: Record<string, string> }).held);
+    expect(held.sort()).toEqual(['13-local_stage_start-flower', '39-local_stage_start-flower']);
+    for (const id of held) expect(approvals.rules).not.toContain(id);
+    for (const key of approvals.records) {
+      const rec = record(key);
+      expect(rec.region_type, key).toBe('state');
+      expect(rec.start_month_day, key).not.toBeNull();
+      expect(approvals.rules, key).toContain(rec.rule_id);
+      const r = rule(rec.rule_id);
+      expect(recordFor([rec], r, rec.region_code), key).not.toBeNull(); // the engine would accept it
+    }
+    expect(approvals.rules).toHaveLength(66);
+    expect(approvals.records).toHaveLength(103);
+    expect(CALENDAR_RECORDS.every((r) => r.region_type === 'state')).toBe(true);
   });
 
   it('keeps regional restrictions, precision and qualification exactly as supplied', () => {
@@ -138,9 +154,19 @@ describe('a calendar note (every approval here is a TEST fixture, not the owner\
     expect(run({ rules: [ruleOne], records: [noOnset], ctx: context('NC'), away: ['2025-01-01T00:00:00Z', '2027-02-02T14:00:00Z'], now: '2027-02-02T15:00:00Z' })).toEqual([]);
   });
 
-  it('with the real (empty) bundle, no calendar note exists at all', () => {
-    const events = eligibleEvents({ owned: [dandelion], interval: interval(...away), context: context('GA'), now: Date.parse('2027-02-02T15:00:00Z'), rules: [ruleOne] });
-    expect(events).toEqual([]);
+  it('with the real approved bundle: the Georgia Dandelion window opens a note, and a state without a window does not', () => {
+    const live = (state: string) =>
+      eligibleEvents({ owned: [dandelion], interval: interval(...away), context: context(state), now: Date.parse('2027-02-02T15:00:00Z'), rules: CALENDAR_RULES });
+    expect(live('GA').map((e) => e.ruleId)).toEqual(['1-local_stage_start-flower']);
+    expect(live('AK')).toEqual([]);
+    expect(live('NC')).toEqual([]); // NC's Dandelion record is the no-onset one and is not approved
+  });
+
+  it('a held or unapproved rule has no presence in the bundle', () => {
+    const ids = new Set(CALENDAR_RULES.map((r) => r.rule_id));
+    expect(ids.has('13-local_stage_start-flower')).toBe(false);
+    expect(ids.has('39-local_stage_start-flower')).toBe(false);
+    expect(CALENDAR_RECORDS.some((r) => r.key.includes('|GA-DEKALB') || r.key.includes('|US-'))).toBe(false);
   });
 
   it('a record that needs a qualified stage fires only with a recent sighting of that stage, and keeps its own caption', () => {
@@ -233,7 +259,8 @@ describe('wording that names a place', () => {
       const fires = rec.region_type === 'state' && rec.start_month_day !== null && recordFor([rec], r, rec.region_code) !== null;
       expect(csvRow.can_fire_in_app === 'yes', rec.key).toBe(fires);
       expect(csvRow.player_caption, rec.key).toBe(fires ? calendarCaption(rec) : '');
-      expect(csvRow.owner_decision, rec.key).toBe(''); // nothing is decided on the owner's behalf
+      // The column records only what the owner decided in calendar-approvals.json.
+      expect(csvRow.owner_decision, rec.key).toBe(approvals.records.includes(rec.key) ? 'approve' : csvRow.owner_decision === 'hold' ? 'hold' : '');
     }
   });
 

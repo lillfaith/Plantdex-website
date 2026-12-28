@@ -18,6 +18,7 @@ from _states import states_named_in  # noqa: E402
 CAL = json.loads((ROOT / "docs/while-away/regional-calendar.source.json").read_text())
 RULES = {r["rule_id"]: r for r in json.loads((ROOT / "docs/while-away/notification-rules.source.json").read_text())["rules"]}
 LIVE = [r["rule_id"] for r in json.loads((ROOT / "src/lib/while-away/pilot-rules.json").read_text())["rules"]]
+APPROVALS = json.loads((ROOT / "docs/while-away/calendar-approvals.json").read_text())
 MD_OUT = ROOT / "docs/while-away/wording-approval-pack.md"
 CSV_OUT = ROOT / "docs/while-away/wording-approval-pack.csv"
 
@@ -81,7 +82,7 @@ def rows():
             "evidence_quality": rec["evidence_quality"], "needs_recent_sighting": "yes" if rec["qualified_stage_observation_required_before_firing"] else "no",
             "can_fire_in_app": "yes" if fires else ("no: " + (f"wording names {', '.join(named)}" if wrong_state else "no distinct onset" if rec["region_type"] == "state" else f"{rec['region_type']} has no reviewed state mapping")),
             "source_title": rec["source_title"], "source_url": rec["source_url"], "player_caption": caption(rec) if fires else "",
-            "owner_decision": "",
+            "owner_decision": "approve" if rec["key"] in APPROVALS["records"] else ("hold" if rec["rule_id"] in APPROVALS.get("held", {}) and rec["region_type"] == "state" else ""),
         })
     return out
 
@@ -105,8 +106,13 @@ def md_text(data):
     lines = []
     A = lines.append
     A("# While You Were Away: wording approval pack\n")
-    A("**Nothing in this pack is approved, enabled or deployed.** Every row below is a draft waiting for your decision. A note reaches players only when you approve BOTH "
-      "(1) its exact wording and (2) a state's window, and a developer then records that in `docs/while-away/calendar-approvals.json`. Production deployment is a separate step you time.\n")
+    if APPROVALS["rules"]:
+        A(f"**Decision recorded by the owner on {APPROVALS['decided_on']}: {len(APPROVALS['rules'])} notes and {len(APPROVALS['records'])} state windows approved; "
+          f"{len(APPROVALS.get('held', {}))} held for rewording.** Approval is recorded in `docs/while-away/calendar-approvals.json`. It is NOT a deployment: the edge function and the app release are separate steps the owner times. "
+          "The rest of this document is the pack as it was presented for the decision.\n")
+    else:
+        A("**Nothing in this pack is approved, enabled or deployed.** Every row below is a draft waiting for your decision. A note reaches players only when you approve BOTH "
+          "(1) its exact wording and (2) a state's window, and a developer then records that in `docs/while-away/calendar-approvals.json`. Production deployment is a separate step you time.\n")
     A("## What you are approving\n")
     A(f"- **{len(by_rule)} calendar notes** (a note that says a plant's local season may be beginning), covering **{len({r['card_number'] for r in fire})} cards**, with **{len(fire)} state windows** across "
       f"**{len({r['region_code'] for r in fire})} states**.")

@@ -7,7 +7,7 @@ import type { WhileAwayRule } from './rules';
  *
  * Source of record: `docs/while-away/regional-calendar.source.json`, imported from the phenology research handoff by
  * `scripts/while-away/import_phenology.py`. THIS MODULE READS ONLY `calendar-rules.json`, which `extract_calendar.py` fills from the OWNER'S approvals
- * (`calendar-approvals.json`) and which is EMPTY today. So nothing here reaches a player until the owner has approved a rule's wording and a region's window.
+ * (`calendar-approvals.json`: 66 notes and 103 state windows approved 2026-12-28; two held for rewording). Nothing reaches a player that the owner has not approved.
  *
  * WHAT A RECORD MAY AND MAY NOT SAY.
  *  - It is joined by RULE ID, the card's EXACT scientific name and a STATE code. A named region or a locality has no reviewed mapping onto the state the app
@@ -58,7 +58,7 @@ export interface CalendarRecord {
   publish_status: string;
 }
 
-/** Approved rules and records only. Empty until the owner signs off. */
+/** Approved rules and records only: exactly what `calendar-approvals.json` lists. */
 export const CALENDAR_RULES: readonly WhileAwayRule[] = bundle.rules as unknown as WhileAwayRule[];
 export const CALENDAR_RECORDS: readonly CalendarRecord[] = bundle.records as unknown as CalendarRecord[];
 

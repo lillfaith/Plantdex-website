@@ -156,7 +156,7 @@ export interface EligibleInput {
   now: number;
   rules?: readonly WhileAwayRule[];
   basis?: 'fixture' | 'live';
-  /** Reviewed regional calendars. Defaults to the owner-approved bundle, which is empty today. */
+  /** Reviewed regional calendars. Defaults to the owner-approved bundle. */
   calendar?: readonly CalendarRecord[];
 }
 

@@ -74,7 +74,7 @@ describe('the pilot allowlist', () => {
     const code = files('src/lib/while-away').filter((f) => /\.(ts|tsx)$/.test(f) && !f.includes('.test.')).map(read).join('\n') + read('src/components/while-away/WhileAwayPanel.tsx');
     // Only a RULE ID (card number, trigger, stage) would be a candidate shipped in code. Naming a trigger the engine supports or deliberately disables is not that.
     expect(code).not.toMatch(/\b\d+-(local_stage_start|photo_followup|field_stage_verified|winter_window_start|drying_after_wet|warm_morning)-/);
-    expect(CONTENT_VERSION).toBe('pilot-5');
+    expect(CONTENT_VERSION).toBe('pilot-6');
   });
 });
 

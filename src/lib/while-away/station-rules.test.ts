@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { normalizeObservations, stationInfo } from '../../../supabase/functions/weather-observations/nws';
 import { eligibleEvents, type AwayContext, type OwnedCard, type StageEvidence } from './engine';
 import { fixtureContext } from './fixtures';
+import { CALENDAR_RULES } from './regional-calendar';
 import { isPlayerFacing, PILOT_RULE_IDS, PILOT_RULES, playerFacingRules, RULE_REVIEWS } from './rules';
 import { HOUR, weatherForRules, type StationFeed } from './station-weather';
 
@@ -66,8 +67,8 @@ describe('the same real readings, with and without what the rule needs', () => {
 });
 
 describe('draft rules stay out of the player-facing feed', () => {
-  it('exactly the owner-approved pilot rules are player-facing, and nothing else can be', () => {
-    expect(Object.keys(RULE_REVIEWS).sort()).toEqual([...PILOT_RULE_IDS].sort());
+  it('exactly the owner-approved rules are player-facing (the pilot rules plus the approved calendar rules), and nothing else can be', () => {
+    expect(Object.keys(RULE_REVIEWS).sort()).toEqual([...PILOT_RULE_IDS, ...CALENDAR_RULES.map((r) => r.rule_id)].sort());
     expect(playerFacingRules(PILOT_RULES)).toHaveLength(PILOT_RULES.length);
     expect(isPlayerFacing({ rule_id: '2-not-a-rule' })).toBe(false);
   });
@@ -76,7 +77,7 @@ describe('draft rules stay out of the player-facing feed', () => {
     const panel = readFileSync('src/components/while-away/useAwayFeed.ts', 'utf8');
     expect(panel).toContain("? fixtureContext('morning', now).stages");
     expect(panel).toContain('deriveStageEvidence({ owned, sightings, printedSeason');
-    // Calendar rules join only through the owner-approved bundle (empty today); with no weather feed the live feed offers calendar notes alone.
+    // Calendar rules join only through the owner-approved bundle; with no weather feed the live feed offers calendar notes alone.
     expect(panel).toContain('rules: preview ? PILOT_RULES : playerFacingRules(calendarOnly ? CALENDAR_RULES : [...PILOT_RULES, ...CALENDAR_RULES])');
     expect(panel).toContain("basis: preview ? 'fixture' : 'live'");
     // Home carries no diagnostics and no explanation in the weather modes; they live in the plant page's Sources, in the TEST preview build only.
