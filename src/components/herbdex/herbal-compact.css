@@ -67,3 +67,14 @@
   word-break: normal;
   hyphens: manual;
 }
+
+/* Inside a collapsible Herbalism section the summary IS the heading, so the panel's own heading is kept for screen readers and hidden on screen (no doubled title). */
+[data-collapsible-section] .panel-pill {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -158,7 +158,8 @@ export function HealingTraitsSection({ herb }: { herb: Herb }) {
   return (
     <HerbalPanel id="healing-heading" icon="leaf" title={BACK_SECTION_LABEL.healingTraits}>
       <div className="space-y-2 px-2 pb-2">
-        {/* The framing ("traditional use, not proven treatment") is stated once, in the profile's Medicinal uses summary. */}
+        {/* The non-claim framing lives HERE now, under the heading it qualifies (the hero's uses tiles that used to carry it were removed). */}
+        <p data-testid="healing-framing" className="text-[0.8rem] italic text-pink-accent/90">Traditional use, not proven treatment.</p>
         <TraitList traits={traits} render={(trait) => <Term>{traitLabel(trait)}</Term>} />
         <TraitEvidenceNote herb={herb} />
       </div>

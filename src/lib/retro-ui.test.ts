@@ -74,6 +74,8 @@ describe('the retro layer is scenery and objects, never a redrawn plant', () => 
     // The traditional-uses tiles and printed list were removed from this panel (owner, 2026-12); the printed list lives in the Herbalism tab.
     expect(hero).not.toContain('traits.map((trait)');
     expect(hero).not.toContain('Explore full plant profile');
+    // The non-claim framing now sits under the Healing Traits heading it qualifies.
+    expect(read('src/components/herbdex/CardBackDetails.tsx')).toContain('Traditional use, not proven treatment.');
     expect(hero).toContain('<CardFlip herb={herb} size="hero" />');
   });
 });
