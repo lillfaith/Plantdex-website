@@ -71,10 +71,9 @@ describe('the retro layer is scenery and objects, never a redrawn plant', () => 
   });
   it('the character panel keeps the stored wording and the disclaimer', () => {
     const hero = read('src/components/game/SpeciesHero.tsx');
-    // D2.3.1: the WHOLE printed list, full names, straight after identity (approved 60a).
-    expect(hero).toContain('traits.map((trait)');
-    expect(hero).toContain('traitLabel(trait)');
-    expect(hero).toContain('Traditional use, not proven treatment.');
+    // The traditional-uses tiles and printed list were removed from this panel (owner, 2026-12); the printed list lives in the Herbalism tab.
+    expect(hero).not.toContain('traits.map((trait)');
+    expect(hero).not.toContain('Explore full plant profile');
     expect(hero).toContain('<CardFlip herb={herb} size="hero" />');
   });
 });

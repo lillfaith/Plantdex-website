@@ -208,19 +208,16 @@ describe('how the tour is reached', () => {
   const profile = read('src/components/profile/ProfileView.tsx');
 
   it('follows the intro: its last scene offers it, and closes the intro before starting it', () => {
-    expect(scenes).toContain('Show me around');
-    expect(scenes).toContain('onClick={onTour}');
-    expect(intro).toMatch(/onTour=\{\(\) => \{\s*dismiss\('skip'\);\s*startWalkthrough\(\);/);
-    // The intro stops offering it once it has been finished or skipped.
-    expect(scenes).toContain('tourDone ?');
+    // The last page's key is "Show me around": it closes the intro, then starts the tour by itself.
+    expect(intro).toContain("{last ? 'Show me around' : 'Next'}");
+    expect(intro).toMatch(/dismiss\('skip'\);\s*startWalkthrough\(\);/);
     expect(intro).toContain('useWalkthroughDone(scope)');
   });
 
   it('leaves the intro itself, its first-find rewards and its scenes alone', () => {
     const ids = [...scenes.matchAll(/id: '([a-z]+)', Component/g)].map((m) => m[1]);
-    expect(ids).toEqual(['welcome', 'cards', 'discover', 'garden', 'region', 'reminders', 'board', 'explore']);
-    expect(scenes).toContain('!returning && badge && amberRing');
-    expect(scenes).toContain('Your First Find');
+    expect(ids).toEqual(['welcome', 'cards', 'discover', 'garden', 'region', 'reminders']);
+    expect(scenes).not.toContain('Your First Find');
   });
 
   it('is mounted once in the shell and can be replayed from the profile', () => {

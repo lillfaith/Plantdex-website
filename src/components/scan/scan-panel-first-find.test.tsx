@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 const auth = vi.hoisted(() => ({ user: null as null | { id: string } }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: () => undefined }), usePathname: () => '/scan', useSearchParams: () => new URLSearchParams() }));
 vi.mock('@/state/AuthProvider', () => ({
   useAuth: () => ({ user: auth.user, ready: true, configured: true }),
 }));

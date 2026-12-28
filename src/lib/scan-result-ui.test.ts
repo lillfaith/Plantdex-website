@@ -193,7 +193,7 @@ describe('6. discovery eligibility is untouched', () => {
   });
 
   it('writes the card, the sighting and the scan row from one place', () => {
-    expect(PANEL).toContain('void addSighting({');
+    expect(PANEL).toContain('void addSighting(\n        buildFieldNote(');
     expect(PANEL).toContain('void confirmScan(user.id, scanId, herb.id, candidate);');
   });
 });

@@ -76,37 +76,46 @@ function JournalRow({ sighting, learned }: { sighting: Sighting; learned: boolea
   if (sighting.region) details.push(sighting.region);
   if (sighting.growthStage) details.push(GROWTH_STAGE_LABEL[sighting.growthStage]);
   if (sighting.foundAgain) details.push('Found again');
-  return (
-    <li className="jp-row">
-      <div className="jp-main">
-        {herb ? (
-          <span className="jp-tile" aria-hidden="true">
-            <SightingSprite herbId={herb.id} name={herb.commonName} size="h-full w-full" bare />
-          </span>
-        ) : (
-          <span className="jp-tile" aria-hidden="true" />
-        )}
-        <div className="jp-body">
-          {herb ? (
-            <Link href={`/herbdex/${herb.id}`} className="jp-name">
-              {herb.commonName}
-            </Link>
-          ) : (
-            <span className="jp-name">Unknown plant</span>
-          )}
-          {details.length > 0 && <p className="jp-meta">{details.join(' · ')}</p>}
-          {offerLearn && herb && (
-            <Link href={`/herbdex/${herb.id}#card-mastery`} className="jp-learn">
-              Learn {herb.commonName}
-            </Link>
-          )}
-        </div>
-        {herb && (
-          <svg className="jp-chev" {...svgProps} strokeWidth={2.4}>
-            <path d="m9 5 7 7-7 7" />
-          </svg>
-        )}
+  const time = (() => {
+    const at = Date.parse(sighting.createdAt);
+    return Number.isFinite(at) ? new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : null;
+  })();
+  if (time) details.unshift(time);
+  const body = (
+    <>
+      {herb ? (
+        <span className="jp-tile" aria-hidden="true">
+          <SightingSprite herbId={herb.id} name={herb.commonName} size="h-full w-full" bare />
+        </span>
+      ) : (
+        <span className="jp-tile" aria-hidden="true" />
+      )}
+      <div className="jp-body">
+        <span className="jp-name">{herb ? herb.commonName : 'Unknown plant'}</span>
+        {details.length > 0 && <p className="jp-meta">{details.join(' · ')}</p>}
       </div>
+      {herb && (
+        <svg className="jp-chev" {...svgProps} strokeWidth={2.4}>
+          <path d="m9 5 7 7-7 7" />
+        </svg>
+      )}
+    </>
+  );
+  return (
+    <li className="jp-row" id={`sighting-${sighting.id}`} data-sighting-row={sighting.id}>
+      {/* The whole entry opens the plant's card profile. */}
+      {herb ? (
+        <Link href={`/herbdex/${herb.id}`} className="jp-main" aria-label={`${herb.commonName}, open its card`}>
+          {body}
+        </Link>
+      ) : (
+        <div className="jp-main">{body}</div>
+      )}
+      {offerLearn && herb && (
+        <Link href={`/herbdex/${herb.id}#card-mastery`} className="jp-learn">
+          Learn {herb.commonName}
+        </Link>
+      )}
       {sighting.photoId && (
         <div className="jp-photo">
           <SightingPhoto photoId={sighting.photoId} alt={`Photo from ${formatDate(sighting.date)}`} />

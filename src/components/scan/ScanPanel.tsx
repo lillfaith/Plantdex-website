@@ -42,6 +42,9 @@ import { SaveToFieldNotes } from './SaveToFieldNotes';
 import { fieldNoteId, newObservationKey } from '@/lib/field-notes-save';
 import { ScanCollectGate } from './ScanCollectGate';
 import { GuestPreview } from './GuestPreview';
+import { useRouter } from 'next/navigation';
+import { useHomeArea } from '@/state/useHomeArea';
+import { approximateLocationLabel, buildFieldNote, defaultKeptPhoto } from '@/lib/field-notes-save';
 import { GUEST_SAVED_LINE, GUEST_SECOND_LINE, guestSlotFree, recordGuestCard, useGuestSlotFree } from '@/lib/guest-card';
 import { signInHref } from '@/lib/scan-first-find';
 import { ScanOutcomeNotice, ScanReviewActions } from './ScanReviewActions';
@@ -118,6 +121,9 @@ export function ScanPanel() {
    * locally" the SAME code path rather than a second anonymous history to keep in step.
    */
   const { addSighting } = useSightingsStore();
+  const router = useRouter();
+  const { area: homeArea } = useHomeArea();
+  const homePlace = approximateLocationLabel(homeArea);
   /*
    * WHERE PHOTOS GO, ACKNOWLEDGED BEFORE THE FIRST SEND. Inert unless the consent flag or the
    * camera pilot is on. Per account (device when signed out), re-asked when the wording or the
@@ -471,6 +477,37 @@ export function ScanPanel() {
   );
 
   /*
+   * A PLANT THE PLAYER ALREADY HOLDS: "Log your field sighting?" writes the same journal entry a first find writes (this observation's photograph, the day
+   * and time, the saved state) and takes them to it. It awards nothing and never touches the collection: the card was collected before.
+   */
+  const logFieldSighting = useCallback(
+    async (herb: NonNullable<ReturnType<typeof getCatalogueEntry>>, candidate: ScanCandidate) => {
+      const key = result?.observationId ?? runKey;
+      const keptPhoto = defaultKeptPhoto(sentPhotos);
+      const note = buildFieldNote(
+        {
+          herbId: herb.id,
+          candidate,
+          provider: result?.provider,
+          date: localDateKey(),
+          notes: '',
+          region: homePlace,
+          photo: keptPhoto === null ? null : (sentPhotos[keptPhoto]?.file ?? null),
+          channel: sentChannel,
+        },
+        key,
+      );
+      try {
+        await addSighting(note);
+      } catch (error) {
+        console.warn('[plantdex] could not log the sighting', error);
+      }
+      router.push(`/journal#sighting-${note.id}`);
+    },
+    [addSighting, homePlace, result, router, runKey, sentChannel, sentPhotos],
+  );
+
+  /*
    * ONE CONFIRM, TWO ENTRY POINTS.
    *
    * The leading candidate confirms in a single tap; a lower-ranked card candidate reaches the
@@ -566,12 +603,26 @@ export function ScanPanel() {
        * and the plant cannot drift apart at this call site. Dated where the player is, never
        * in UTC. IT DOES NOT MASTER THE CARD BY ITSELF: `qualifiesForMastery` needs `learned`.
        */
-      void addSighting({
-        id: fieldNoteId(result?.observationId ?? runKey),
-        herbId: herb.id,
-        date: localDateKey(),
-        ...observedTaxonFields(candidate, result?.provider),
-      }).catch((error: unknown) => {
+      /*
+       * THE JOURNAL ENTRY WRITES ITSELF: the plant, the day (createdAt carries the time), the saved state as the place (never a coordinate) and the best photograph of the
+       * observation, re-encoded and stored by the sightings store. The same deterministic id as the optional "Save to Field notes" panel, so that panel edits this row.
+       */
+      const keptPhoto = defaultKeptPhoto(sentPhotos);
+      void addSighting(
+        buildFieldNote(
+          {
+            herbId: herb.id,
+            candidate,
+            provider: result?.provider,
+            date: localDateKey(),
+            notes: '',
+            region: homePlace,
+            photo: keptPhoto === null ? null : (sentPhotos[keptPhoto]?.file ?? null),
+            channel: sentChannel,
+          },
+          result?.observationId ?? runKey,
+        ),
+      ).catch((error: unknown) => {
         // Never throw out of the confirm: the discovery is already recorded and losing it
         // would be the larger harm. The panel says the journal entry did not save.
         console.warn('[plantdex] could not log the sighting', error);
@@ -599,7 +650,7 @@ export function ScanPanel() {
         confirmFlight.end(flightKey, succeeded);
       }
     },
-    [addSighting, discover, isDiscovered, result, runKey, scanId, sentChannel, user],
+    [addSighting, discover, isDiscovered, result, runKey, scanId, sentChannel, user, sentPhotos, homePlace],
   );
 
   /*
@@ -1300,6 +1351,7 @@ export function ScanPanel() {
                            * plant is in your collection NOW. ALREADY means before this scan,
                            * and for the species just confirmed that is false.
                            */
+                          <>
                           <p className="mt-2 text-xs font-semibold text-gold-300">
                             {confirmed?.herbId === herb.id
                               ? // Two candidates can name the same card (a synonym and its section). Only the first row carries the tick.
@@ -1308,6 +1360,17 @@ export function ScanPanel() {
                                 : 'Same card as above'
                               : 'Already in your collection.'}
                           </p>
+                          {confirmed?.herbId !== herb.id && (
+                            <button
+                              type="button"
+                              data-log-sighting={herb.id}
+                              onClick={() => void logFieldSighting(herb, candidate)}
+                              className="mt-2 min-h-11 w-full rounded-full border-2 border-gold-500 bg-gold-500/15 px-4 text-sm font-extrabold text-gold-300 hover:bg-gold-500/25"
+                            >
+                              Log your field sighting?
+                            </button>
+                          )}
+                          </>
                         ) : !collectAllowed(sentChannel) || (!user && !guestSlotOpen) ? (
                           /*
                            * NO PATH FROM HERE TO A CONFIRM. A NEW card unlocks only from the

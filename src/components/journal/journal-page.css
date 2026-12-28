@@ -111,7 +111,9 @@
 .jp-group + .jp-group { margin-top: 1.5rem; }
 .jp-list { margin: 0.9rem 0 0; padding: 0; list-style: none; }
 
-.jp-row { border-bottom: 2px solid var(--d2-lav-300); padding: 0.85rem 0; }
+.jp-row { border-bottom: 2px solid var(--d2-lav-300); padding: 0.85rem 0; scroll-margin-top: 5rem; }
+.jp-row:target { background: rgb(255 213 74 / 0.14); border-radius: 0.75rem; }
+.jp-main { text-decoration: none; color: inherit; }
 .jp-main {
   position: relative;
   display: flex;

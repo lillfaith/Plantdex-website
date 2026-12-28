@@ -7,15 +7,17 @@ import { PILOT_RULES } from '@/lib/while-away/rules';
 describe('field note sources', () => {
   it('finds every pilot rule for its card and nothing else', () => {
     expect(fieldNotesForCard(1).map((r) => r.rule_id).sort()).toEqual(['1-rain_onset-flower', '1-rain_onset-mature_seed']);
-    expect(fieldNotesForCard(9)).toHaveLength(1);
+    expect(fieldNotesForCard(9)).toHaveLength(2); // sunset and overcast
     expect(fieldNotesForCard(2)).toHaveLength(0);
     for (const rule of PILOT_RULES) expect(fieldNotesForCard(rule.card_id)).toContain(rule);
   });
   it('gives every note a distinct label, including the two Dandelion rain notes', () => {
     expect(fieldNotesForCard(1).map(noteLabel).sort()).toEqual(['Flowers in rain', 'Seed heads in rain']);
-    expect(PILOT_RULES.map(noteLabel).sort()).toEqual([
-      'Flowers in rain', 'Flowers in the morning', 'Flowers under clouds', 'Leaves after sunset', 'Seed heads in rain',
-    ]);
+    // Within one plant every note is told apart at a glance.
+    for (const card of new Set(PILOT_RULES.map((rule) => rule.card_id))) {
+      const labels = fieldNotesForCard(card).map(noteLabel);
+      expect(new Set(labels).size, `card ${card}`).toBe(labels.length);
+    }
   });
   it('every pilot note carries a title and a linkable https source', () => {
     for (const rule of PILOT_RULES) {

@@ -23,7 +23,7 @@ import type { SpriteStage } from '@/lib/plant-sprites';
  * The ORIGINAL live presentation, with the modern logic kept underneath it. Top: the collectible at the V1.2 centred
  * proportions with the small Front / Back / Enlarge controls beneath it (never shrunk to make room for them). Under it, the
  * original plum character panel: the companion on its floating island, rarity and mastery as colour, the three-stage growth
- * strip and ONE next action. The traditional-uses tiles, the shortcut links and the "Explore full plant profile" button were removed (owner, 2026-12): the
+ * strip and ONE next action. The traditional-uses tiles, the shortcut links and the profile shortcut button were removed (owner, 2026-12): the
  * profile tabs sit directly below.
  *
  * Nothing here is invented or reworded: every figure is read from the card and from the collection records, trait names come

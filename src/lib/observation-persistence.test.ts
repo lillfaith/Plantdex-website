@@ -391,7 +391,7 @@ describe('the scan screen actually calls the path above', () => {
   const panel = readFileSync('src/components/scan/ScanPanel.tsx', 'utf8');
 
   it('logs a sighting when a candidate is confirmed', () => {
-    expect(panel).toContain('void addSighting({');
+    expect(panel).toContain('void addSighting(\n        buildFieldNote(');
     /*
      * `result?.provider`, optionally chained, because the confirm handler is now a
      * component-level `useCallback` shared by the leading candidate's one-tap confirm and by
@@ -401,7 +401,8 @@ describe('the scan screen actually calls the path above', () => {
      * worse than a question mark. The assertion is unchanged in substance: the taxon fields
      * come from the candidate and the provider, together, at this one call site.
      */
-    expect(panel).toMatch(/\.\.\.observedTaxonFields\(candidate, result\??\.provider\)/);
+    // The observed taxon comes through the one field-note builder, from the candidate and the provider together.
+    expect(panel).toMatch(/buildFieldNote\(\s*\{\s*herbId: herb\.id,\s*candidate,\s*provider: result\??\.provider/);
     // Through the facade, so signed out writes localStorage by the same call.
     expect(panel).toContain("import { useSightingsStore } from '@/lib/sightings-store';");
   });
@@ -420,7 +421,7 @@ describe('the scan screen actually calls the path above', () => {
   it('never fails the confirm because the journal write failed', () => {
     // The discovery is already recorded by the time the sighting is attempted. Throwing out
     // of the handler would lose the larger record to save the smaller one.
-    expect(panel).toMatch(/\}\)\.catch\(\(error: unknown\) => \{/);
+    expect(panel).toMatch(/\)\.catch\(\(error: unknown\) => \{/);
     expect(panel).toContain('journalled: false');
   });
 

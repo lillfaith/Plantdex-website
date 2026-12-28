@@ -62,12 +62,9 @@ describe('where the Field Board can be reached from', () => {
     expect(links).not.toContain('/leaderboard');
   });
 
-  it('has a Field Board scene in the tour that says joining is a choice and scores are provisional', () => {
-    expect(SCENES).toContain("id: 'board', Component: Board");
-    expect(SCENES).toContain('Meet the Field Board');
-    expect(SCENES).toMatch(/only appear if you choose to\s+join/);
-    expect(SCENES).toMatch(/self-reported and provisional/);
-    expect(SCENES).toContain('href="/leaderboard"');
+  it('no longer has a Field Board page in the welcome slideshow (removed, owner 2026-12); the guided tour still explains it', () => {
+    expect(SCENES).not.toContain("id: 'board'");
+    expect(SCENES).not.toContain('Meet the Field Board');
   });
 });
 
