@@ -227,7 +227,7 @@ export function HerbGrid({ herbs: printedHerbs, fieldCards = [], expansionCards 
     }).length;
   const rarityCount = (r: Rarity) => herbs.filter((h) => h.rarity === r).length;
   const seasonCount = (x: Season) => herbs.filter((h) => h.season === x).length;
-  const useCount = (id: string) => herbs.filter((h) => ready && isDiscovered(h.id) && matchesTraitGroup(h, id)).length;
+  const countForGroup = (id: string) => herbs.filter((h) => ready && isDiscovered(h.id) && matchesTraitGroup(h, id)).length;
   const habitatCount = (x: HabitatClass) => herbs.filter((h) => matchesHabitatFilter(h.id, x)).length;
 
   // Two columns at phone width (auto-fit so enlarged text drops to one, never overflowing), three from `sm` up.
@@ -353,7 +353,7 @@ export function HerbGrid({ herbs: printedHerbs, fieldCards = [], expansionCards 
             <Chip active={useGroup === 'all'} onClick={() => setUseGroup('all')}>Any</Chip>
             {TRAIT_GROUPS.map((group) => (
               <Chip key={group.id} active={useGroup === group.id} onClick={() => setUseGroup(group.id)}>
-                {group.label} ({useCount(group.id)})
+                {group.label} ({countForGroup(group.id)})
               </Chip>
             ))}
           </>,

@@ -9,6 +9,7 @@ import { cardLabel } from '@/lib/collection';
 import { useHerbdex } from '@/state/HerbdexProvider';
 import { CardFlip } from '../herbdex/CardFlip';
 import { CardSparkles } from './CardSparkles';
+import { CardTilt } from './CardTilt';
 import { companionAvailable } from '@/lib/plant-sprites';
 import { CompanionPlaceholder } from '../CompanionPlaceholder';
 import { PlantSprite } from '../PlantSprite';
@@ -69,7 +70,9 @@ export function SpeciesHero({
     <>
       <div className="pd-top">
         <CardSparkles />
-        <CardFlip herb={herb} size="hero" />
+        <CardTilt rarity={herb.rarity}>
+          <CardFlip herb={herb} size="hero" />
+        </CardTilt>
       </div>
 
       <section aria-label={`${herb.commonName} overview`} className="character-panel relative mx-4 mt-7 min-w-0 rounded-[1.75rem] p-4 pt-6 sm:mx-auto sm:max-w-xl">
